@@ -1,4 +1,4 @@
-import QuantumAlgorithmDev.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6PhaseEnclosure
+import QuantumAlgorithm.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6PhaseEnclosure
 import Mathlib.Data.Rat.Cast.Order
 
 namespace QuantumAlgorithm.MUB6Phase.Exact

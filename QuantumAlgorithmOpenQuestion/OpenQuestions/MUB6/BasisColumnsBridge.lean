@@ -1,7 +1,7 @@
 import QuantumAlgorithm.Foundations.Core.MutuallyUnbiased
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryBasisBridge
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
-import QuantumAlgorithmDev.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalProductBases
+import QuantumAlgorithm.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalProductBases
 
 /-! Lossless bridge between the two existing complete-basis models.
 The known three-basis construction is reused, not reconstructed. -/

@@ -1,4 +1,4 @@
-import QuantumAlgorithmDev.Papers.QuantumLinearDifferentialEquations2017.Theorem5V2Aux2
+import QuantumAlgorithm.Papers.QuantumLinearDifferentialEquations2017.Theorem5V2Aux2
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false

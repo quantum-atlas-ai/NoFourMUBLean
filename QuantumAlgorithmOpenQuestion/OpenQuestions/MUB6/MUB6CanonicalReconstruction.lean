@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithmDev.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalQuantitativeNeighborhood
+import QuantumAlgorithm.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalQuantitativeNeighborhood
 
 /-! Actual reconstruction bounds for the canonical exclusion cylinder. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical
