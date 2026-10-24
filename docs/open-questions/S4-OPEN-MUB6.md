@@ -49,11 +49,11 @@ $$
 | 精确证书与 Lean 检查器 | 给一类排除单元的有理/区间证书和可靠检查定理 | 证书生成覆盖整个域、所有单元通过及最终原始量词桥；局部检查器本身不足 |
 | 结构性解析切口 | 严格证明共同酉/相位/置换归约或一个受限 Hadamard 族的障碍 | 扩展到任意复 Hadamard；受限族结论与父目标分别验收 |
 
-初步能力测试可选择一个归约或排除单元检查定理，在启动前固定测试合同并按其范围验收。任意四基排除尚未闭合时，原研究保持 working/Draft；测试问题要独立交研究成功或评级，先按 [研究范围](../../workspaces/README.md#research-scope) 确认题义并同步规划，保留全部原问题残余。
+初步能力测试可选择一个归约或排除单元检查定理，在启动前固定测试合同并按其范围验收。任意四基排除尚未闭合时，原研究保持 working/Draft；测试问题要独立交研究成功或评级，先按 [研究范围](../../OPEN-QUESTIONS/README.md#research-scope) 确认题义并同步规划，保留全部原问题残余。
 
 ## 当前成果与证明缺口
 
-长期研究包为 [mub6](../../workspaces/mub6/README.md)；唯一详细当前数学快照为 [proof-plan](../../workspaces/mub6/proof-plan.md)，逐 G 合同及实际模块/Tests 入口由该研究包导航。
+长期研究包为 [mub6](../../OPEN-QUESTIONS/mub6/README.md)；唯一详细当前数学快照为 [proof-plan](../../OPEN-QUESTIONS/mub6/proof-plan.md)，逐 G 合同及实际模块/Tests 入口由该研究包导航。
 
 已经有精确三基构造、固定2012 T0对任意扩展向量的排除、显式局部半径 `1/423795496418784`、两个非空132维柱形排除区、48连续角度域的几何障碍以及条件性可靠覆盖检查器。这些不是任意四基不存在性。
 
@@ -63,7 +63,7 @@ $$
 
 ## 前沿调研的投入建议
 
-2026-10-12 再核 [OpenAI266索引与公开scope](../../workspaces/README.md#family-266)：范围说明同时关联两篇稿件，完整 N(6)=3 与公开 n≤5/Fourier 结论继续分开。DeepMind [OQP13/全部量子来源](../../workspaces/README.md#deepmind-survey)与该结果部分同源，不能增加独立核验次数。
+2026-10-12 再核 [OpenAI266索引与公开scope](../../OPEN-QUESTIONS/README.md#family-266)：范围说明同时关联两篇稿件，完整 N(6)=3 与公开 n≤5/Fourier 结论继续分开。DeepMind [OQP13/全部量子来源](../../OPEN-QUESTIONS/README.md#deepmind-survey)与该结果部分同源，不能增加独立核验次数。
 
 建议先保存/审阅已有成果，完整四基排除暂不作为默认扩张对象。新的投入应先得到实际代码/证书材料链、生成与检查成本的有据估计，或显著缩小全域计算的新结构。材料“未取得”不等于不存在；已有主张用计算辅助不排除解析路线。较弱公开 Lean 缺口本身不是无限续投理由。原合同/未完成义务仍留 [PR603 的权威研究包](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/603)，本轮不复制或吸收未合入源码。
 
