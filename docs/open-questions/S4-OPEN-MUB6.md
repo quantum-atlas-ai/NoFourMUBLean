@@ -71,7 +71,7 @@ $$
 
 父 unit 为 `S4-OPEN-MUB6`，见 [GOALS/units/S4-OPEN-MUB6.json](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/GOALS/units/S4-OPEN-MUB6.json)。完整工作链由 `S4-MUB6-MODELS / SEED-COVER / STAGE-A / REFINEMENT / STAGE-C / GLOBAL-CERTIFICATE` 表达；`S4-MUB6-LOCAL` 与 `S4-MUB6-ALGEBRAIC132` 保留独立局部/备用终点，不强加为主路线必需前置。详细精确ID、依赖、已有FQN和残余见唯一数学快照；GOALS不存运行状态或helper完成比例。
 
-2012、Sun、OpenAI来源结果保持真实数学归属；三篇真实 QAtlas paper ID 仍待绑定，依用户2026-10-12批准以固定书目及 `qatlas_id_pending` 暂收受限/部分覆盖，不造 `qa_`、不把原文主定理预填为已证。合同采用 `603:Gn` 与 `631:Gn` 独立编号，原终点不因融合而缩小。验证和执行证据在 [PR #603](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/603)及被引用的 [PR #631](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/631)；#631 已关闭且研究内容由 #603 融合保留，#603 是否吸收入库以当时 Ready/集成PR的真实状态为准。
+2012、Sun、OpenAI来源结果保持真实数学归属；三篇真实 QuantumAtlas paper ID 仍待绑定，依用户2026-10-12批准以固定书目及 `qatlas_id_pending` 暂收受限/部分覆盖，不造 `qa_`、不把原文主定理预填为已证。合同采用 `603:Gn` 与 `631:Gn` 独立编号，原终点不因融合而缩小。验证和执行证据在 [PR #603](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/603)及被引用的 [PR #631](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/631)；#631 已关闭且研究内容由 #603 融合保留，#603 是否吸收入库以当时 Ready/集成PR的真实状态为准。
 
 问题、证据类别、约定终点或来源版本变化时，同 PR 同步卡片与 GOALS，保留既有冻结范围。核验完整后更新本入口与剩余规划，已知结果的普通后续形式化回到 GOALS/metadata。
 
