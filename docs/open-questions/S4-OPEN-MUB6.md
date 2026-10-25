@@ -63,7 +63,7 @@ $$
 
 ## 前沿调研的投入建议
 
-2026-10-12 再核 [OpenAI266索引与公开scope](../../OPEN-QUESTIONS/README.md#family-266)：范围说明同时关联两篇稿件，完整 N(6)=3 与公开 n≤5/Fourier 结论继续分开。DeepMind [OQP13/全部量子来源](../../OPEN-QUESTIONS/README.md#deepmind-survey)与该结果部分同源，不能增加独立核验次数。
+2026-10-12 再核 [OpenAI266索引与公开scope（当时记录）](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/6afdcd2bff2ce7c039b1d3623665a26f0f36114d/OPEN-QUESTIONS/research-history.md#family-266)：范围说明同时关联两篇稿件，完整 N(6)=3 与公开 n≤5/Fourier 结论继续分开。DeepMind [OQP13/全部量子来源（当时记录）](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/6afdcd2bff2ce7c039b1d3623665a26f0f36114d/OPEN-QUESTIONS/research-history.md#deepmind-survey)与该结果部分同源，不能增加独立核验次数。
 
 建议先保存/审阅已有成果，完整四基排除暂不作为默认扩张对象。新的投入应先得到实际代码/证书材料链、生成与检查成本的有据估计，或显著缩小全域计算的新结构。材料“未取得”不等于不存在；已有主张用计算辅助不排除解析路线。较弱公开 Lean 缺口本身不是无限续投理由。原合同/未完成义务仍留 [PR603 的权威研究包](https://github.com/TMYTiMidlY/qatlas-lean-lib/pull/603)，本轮不复制或吸收未合入源码。
 
