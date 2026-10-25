@@ -11,7 +11,7 @@
 
 ## 证据与范围
 
-**2026-10-24 更新。** 原 OpenAI 发布目录所缺的执行附件与后来独立重实现须分开：现在已有公开独立搜索、覆盖检查器和跨库 root 检查，不能继续概称“没有可执行材料”。本轮实际取得 Jaswal v2 并由两位审阅者分别核 C.4/C.5 的等价变换与 normal-form 归约，未见缺口；没有重跑完整搜索或审核完后续所有几何/算术链。下一检验已推进到实际 seed/dual-rule 接合。版本、证明范围及未做事项见[本轮详细评审](../assess-20261024-candidates.md#mub-refresh)；原题与正式验收不变。
+**2026-10-24 更新。** 原 OpenAI 发布目录所缺的执行附件与后来独立重实现须分开：现在已有公开独立搜索、覆盖检查器和跨库 root 检查，不能继续概称“没有可执行材料”。本轮实际取得 Jaswal v2 并由两位审阅者分别核 C.4/C.5 的等价变换与 normal-form 归约，未见缺口；没有重跑完整搜索或审核完后续所有几何/算术链。下一检验已推进到实际 seed/dual-rule 接合。版本、证明范围及未做事项见[本轮详细评审](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/2290b9ca91256f9b4e3ed009e5cb7e918c018135/docs/assess-20261024-candidates.md#mub-refresh)；原题与正式验收不变。
 
 以下保留 2026-10-11 的原发布目录核读，不能将其材料缺失判断套到后续独立仓库。
 
@@ -80,3 +80,5 @@ $$
 问题、证据类别、约定终点或来源版本变化时，同 PR 同步卡片与 GOALS，保留既有冻结范围。核验完整后更新本入口与剩余规划，已知结果的普通后续形式化回到 GOALS/metadata。
 
 [返回问题目录](../open-questions.md)。
+
+2026-10-25 的新复评已继续核 C.6–C.9 与 dual bound，并原样重放 200/22,829 个 X；不是全域完成。当前证据与下一检验见[评价 PR #53](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/53)；旧记录保留其原日期与执行范围。
