@@ -1849,6 +1849,135 @@ example :
         18 * Complex.normSq (0 : ℂ) :=
   normSq_sub_add_le_weighted_eight 1 0 0
 
+example :
+    ∀ (u : Fin 4 → ℂ),
+      Complex.normSq (∑ k : Fin 4, u k) ≤ 4 * ∑ k : Fin 4, Complex.normSq (u k) :=
+  @normSq_sum_fin4_le
+
+example :
+    ∀ (Jtheta : Fin 4 → Fin 16 → ℂ) (theta : Fin 4 → ℝ) (h : ℝ),
+      0 ≤ h →
+      (∀ k : Fin 4, |theta k| ≤ h) →
+      ∀ (i : Fin 16),
+        Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i) ≤
+          4 * h ^ 2 * ∑ k : Fin 4, Complex.normSq (Jtheta k i) :=
+  @normSq_sum_theta_Jtheta_le
+
+example :
+    ∀ (Jtheta : Fin 4 → Fin 16 → ℂ) (theta : Fin 4 → ℝ) (h : ℝ),
+      0 ≤ h →
+      (∀ k : Fin 4, |theta k| ≤ h) →
+      (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤
+        4 * h ^ 2 * ∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i) :=
+  @sum_normSq_theta_Jtheta_le
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      Complex.normSq a = 1 →
+      (∀ j, Complex.normSq (b j) = 1) →
+      (∀ j, Complex.normSq (c j) = 1) →
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+        (Rs h z2 JFrob2 : ℝ),
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        0 ≤ h →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2 →
+        (∑ i : Fin 16,
+          Complex.normSq
+            (Dactual i - D i -
+              stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤
+          (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+            72 * h ^ 2 * JFrob2 :=
+  @general_four_mode_box_remainder_le
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+        (Rs h Er m z2 JFrob2 : ℝ),
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        0 ≤ h →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2 →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+          72 * h ^ 2 * JFrob2 ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+          ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+            stageARemainderSupport D (fun _ => 0) y Rs Er) +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) :=
+  @general_four_mode_box_cell_excluded
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
+      1 + a + (∑ j, b j) = 0 →
+      1 + a + (∑ j, c j) = 0 →
+      ∀ (w : Fin 4 → ℝ) (D : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+        (Rs h Er m z2 JFrob2 : ℝ),
+        (∀ i j, Complex.normSq (H i j) = 1) →
+        Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        0 ≤ h →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        completionBlockE H = seedBlockE
+          (a * Complex.exp (Complex.I * (s 0 : ℂ))) →
+        completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+        completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+        (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2 →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+          72 * h ^ 2 * JFrob2 ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+          ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+            stageARemainderSupport D (fun _ => 0) y Rs Er) +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) :=
+  @general_four_mode_actual_source_box_cell_excluded
+
+/-- Concrete evaluation of `normSq_sum_fin4_le` on the constant unit vector `fun _ => 1`. -/
+example :
+    Complex.normSq (∑ _k : Fin 4, (1 : ℂ)) ≤
+      4 * ∑ _k : Fin 4, Complex.normSq (1 : ℂ) :=
+  normSq_sum_fin4_le (fun _ => 1)
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -1934,5 +2063,11 @@ example :
 #print axioms general_four_mode_full_remainder_le
 #print axioms general_four_mode_full_cell_excluded
 #print axioms general_four_mode_actual_source_full_cell_excluded
+#print axioms normSq_sum_fin4_le
+#print axioms normSq_sum_theta_Jtheta_le
+#print axioms sum_normSq_theta_Jtheta_le
+#print axioms general_four_mode_box_remainder_le
+#print axioms general_four_mode_box_cell_excluded
+#print axioms general_four_mode_actual_source_box_cell_excluded
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

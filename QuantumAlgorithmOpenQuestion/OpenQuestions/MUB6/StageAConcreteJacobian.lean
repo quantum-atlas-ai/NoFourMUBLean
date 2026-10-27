@@ -4309,4 +4309,242 @@ theorem general_four_mode_actual_source_full_cell_excluded
     a b c hConst w D (flattenMatrix4 (completionBlockD H)) Jtheta y s theta Rs h Er m z2 zTheta2
     ha hb hc hRs hSeed hTheta hExactX hExactY hZTheta hEr hErSq hm hy hZ hMargin hFlatD
 
+/-- Four-term complex Cauchy-Schwarz inequality `‖∑_{k=0}^3 u_k‖² ≤ 4 ∑_{k=0}^3 ‖u_k‖²`,
+proved via the exact 6-pair sum-of-squares identity. -/
+theorem normSq_sum_fin4_le (u : Fin 4 → ℂ) :
+    Complex.normSq (∑ k : Fin 4, u k) ≤ 4 * ∑ k : Fin 4, Complex.normSq (u k) := by
+  simp only [Fin.sum_univ_four]
+  have hRe01 : 0 ≤ ((u 0).re - (u 1).re) ^ 2 := sq_nonneg _
+  have hRe02 : 0 ≤ ((u 0).re - (u 2).re) ^ 2 := sq_nonneg _
+  have hRe03 : 0 ≤ ((u 0).re - (u 3).re) ^ 2 := sq_nonneg _
+  have hRe12 : 0 ≤ ((u 1).re - (u 2).re) ^ 2 := sq_nonneg _
+  have hRe13 : 0 ≤ ((u 1).re - (u 3).re) ^ 2 := sq_nonneg _
+  have hRe23 : 0 ≤ ((u 2).re - (u 3).re) ^ 2 := sq_nonneg _
+  have hIm01 : 0 ≤ ((u 0).im - (u 1).im) ^ 2 := sq_nonneg _
+  have hIm02 : 0 ≤ ((u 0).im - (u 2).im) ^ 2 := sq_nonneg _
+  have hIm03 : 0 ≤ ((u 0).im - (u 3).im) ^ 2 := sq_nonneg _
+  have hIm12 : 0 ≤ ((u 1).im - (u 2).im) ^ 2 := sq_nonneg _
+  have hIm13 : 0 ≤ ((u 1).im - (u 3).im) ^ 2 := sq_nonneg _
+  have hIm23 : 0 ≤ ((u 2).im - (u 3).im) ^ 2 := sq_nonneg _
+  have hId :
+      4 * (Complex.normSq (u 0) + Complex.normSq (u 1) +
+        Complex.normSq (u 2) + Complex.normSq (u 3)) -
+        Complex.normSq (u 0 + u 1 + u 2 + u 3) =
+      ((u 0).re - (u 1).re) ^ 2 + ((u 0).re - (u 2).re) ^ 2 +
+        ((u 0).re - (u 3).re) ^ 2 + ((u 1).re - (u 2).re) ^ 2 +
+        ((u 1).re - (u 3).re) ^ 2 + ((u 2).re - (u 3).re) ^ 2 +
+        (((u 0).im - (u 1).im) ^ 2 + ((u 0).im - (u 2).im) ^ 2 +
+          ((u 0).im - (u 3).im) ^ 2 + ((u 1).im - (u 2).im) ^ 2 +
+          ((u 1).im - (u 3).im) ^ 2 + ((u 2).im - (u 3).im) ^ 2) := by
+    simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im]
+    ring
+  linarith
+
+/-- Coordinatewise box bound for the 4-mode angular linear perturbation: on the box
+`∀ k, |theta k| ≤ h`, `‖∑_k theta_k Jtheta_{k,i}‖² ≤ 4 h² ∑_k ‖Jtheta_{k,i}‖²`. -/
+theorem normSq_sum_theta_Jtheta_le
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (theta : Fin 4 → ℝ) (h : ℝ)
+    (_hh : 0 ≤ h) (htheta : ∀ k : Fin 4, |theta k| ≤ h) (i : Fin 16) :
+    Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i) ≤
+      4 * h ^ 2 * ∑ k : Fin 4, Complex.normSq (Jtheta k i) := by
+  have hCS := normSq_sum_fin4_le (fun k : Fin 4 => (theta k : ℂ) * Jtheta k i)
+  have hMulNormSq (k : Fin 4) :
+      Complex.normSq ((theta k : ℂ) * Jtheta k i) =
+        theta k ^ 2 * Complex.normSq (Jtheta k i) := by
+    simp only [Complex.normSq_apply, Complex.mul_re, Complex.mul_im,
+      Complex.ofReal_re, Complex.ofReal_im]
+    ring
+  have hTermLe (k : Fin 4) :
+      theta k ^ 2 * Complex.normSq (Jtheta k i) ≤
+        h ^ 2 * Complex.normSq (Jtheta k i) := by
+    have hPos : theta k ≤ h := (le_abs_self (theta k)).trans (htheta k)
+    have hNeg : -theta k ≤ h := (neg_le_abs (theta k)).trans (htheta k)
+    have hProd : 0 ≤ (h - theta k) * (h + theta k) :=
+      mul_nonneg (by linarith [hPos]) (by linarith [hNeg])
+    have hId : (h - theta k) * (h + theta k) = h ^ 2 - theta k ^ 2 := by ring
+    have hSq : theta k ^ 2 ≤ h ^ 2 := by linarith [hProd, hId]
+    exact mul_le_mul_of_nonneg_right hSq (Complex.normSq_nonneg (Jtheta k i))
+  have hSumLe :
+      (∑ k : Fin 4, Complex.normSq ((theta k : ℂ) * Jtheta k i)) ≤
+        h ^ 2 * ∑ k : Fin 4, Complex.normSq (Jtheta k i) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro k _
+    rw [hMulNormSq k]
+    exact hTermLe k
+  have hAssoc :
+      4 * (h ^ 2 * ∑ k : Fin 4, Complex.normSq (Jtheta k i)) =
+        4 * h ^ 2 * ∑ k : Fin 4, Complex.normSq (Jtheta k i) := by ring
+  linarith [hCS, hSumLe, hAssoc]
+
+/-- Global box-and-Frobenius bound for the 4-mode angular linear perturbation energy across
+all 16 flat coordinates on the box `∀ k, |theta k| ≤ h`. -/
+theorem sum_normSq_theta_Jtheta_le
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (theta : Fin 4 → ℝ) (h : ℝ)
+    (hh : 0 ≤ h) (htheta : ∀ k : Fin 4, |theta k| ≤ h) :
+    (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤
+      4 * h ^ 2 * ∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i) := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  exact normSq_sum_theta_Jtheta_le Jtheta theta h hh htheta i
+
+/-- Box-and-Frobenius weighted `(9/8, 18, 72)` quadratic remainder bound for `generalFourModeJSeed`
+on `|theta_k| ≤ h` with Frobenius bound `∑ i, ∑ k, ‖Jtheta k i‖² ≤ JFrob2` at any
+vanishing-constant unit seed center `(a, b, c)`. -/
+theorem general_four_mode_box_remainder_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h z2 JFrob2 : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hh : 0 ≤ h)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hJFrob :
+      (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (Dactual i - D i -
+          stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+        72 * h ^ 2 * JFrob2 := by
+  have hThetaSum := sum_normSq_theta_Jtheta_le Jtheta theta h hh hTheta
+  have hFourNonneg : 0 ≤ 4 * h ^ 2 := mul_nonneg (by norm_num) (sq_nonneg h)
+  have hFrobScaled :
+      4 * h ^ 2 * (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤
+        4 * h ^ 2 * JFrob2 :=
+    mul_le_mul_of_nonneg_left hJFrob hFourNonneg
+  have hZTheta :
+      (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤
+        4 * h ^ 2 * JFrob2 :=
+    hThetaSum.trans hFrobScaled
+  have hFull := general_four_mode_full_remainder_le
+    a b c ha hb hc hConst w D Dactual Jtheta s theta Rs z2 (4 * h ^ 2 * JFrob2)
+    hSeed hExactX hExactY hZ hZTheta
+  have h72 : 18 * (4 * h ^ 2 * JFrob2) = 72 * h ^ 2 * JFrob2 := by ring
+  linarith [hFull, h72]
+
+/-- Box-certified general-center 4-mode Stage-A cell exclusion theorem where the `theta`
+perturbation energy is bounded purely by the box half-width `h` and the `theta`-independent
+Frobenius bound `∑ i, ∑ k, ‖Jtheta k i‖² ≤ JFrob2`. -/
+theorem general_four_mode_box_cell_excluded
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 JFrob2 : ℝ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hh : 0 ≤ h) (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hJFrob :
+      (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+        72 * h ^ 2 * JFrob2 ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) := by
+  have hRem0 := general_four_mode_box_remainder_le
+    a b c ha hb hc hConst w D Dactual Jtheta s theta Rs h z2 JFrob2
+    hSeed hh hTheta hExactX hExactY hZ hJFrob
+  have hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation
+              (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤ Er ^ 2 :=
+    hRem0.trans hErSq
+  exact general_four_mode_stage_a_cell_excluded_of_uncoupled
+    a b c hConst w D Dactual Jtheta y s theta Rs h Er m z2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ hMargin
+
+/-- Box-certified general-center actual-Hadamard-source Stage-A cell exclusion at any
+exact unit seed center `(a, b, c)` using only the `theta`-independent Frobenius bound
+`∑ i, ∑ k, ‖Jtheta k i‖² ≤ JFrob2`. -/
+theorem general_four_mode_actual_source_box_cell_excluded
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hCenterX : 1 + a + ∑ j, b j = 0)
+    (hCenterY : 1 + a + ∑ j, c j = 0)
+    (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 JFrob2 : ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hh : 0 ≤ h) (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hE : completionBlockE H = seedBlockE
+      (a * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))))
+    (hJFrob :
+      (∑ i : Fin 16, ∑ k : Fin 4, Complex.normSq (Jtheta k i)) ≤ JFrob2)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) +
+        72 * h ^ 2 * JFrob2 ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) := by
+  intro hZ
+  obtain ⟨hExactX, hExactY⟩ :=
+    shared_seed_equations_of_general_seed_blocks H a b c s hColumn hRow hE hB hC
+  have hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0 :=
+    stageASeedConstant_zero_of_exact_center a b c hCenterX hCenterY
+  have hFlatD : ∀ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i) = 1 :=
+    flattenMatrix4_normSq_eq_one (completionBlockD H)
+      (fun r col => hFlat (Fin.natAdd 2 r) (Fin.natAdd 2 col))
+  exact general_four_mode_box_cell_excluded
+    a b c hConst w D (flattenMatrix4 (completionBlockD H)) Jtheta y s theta Rs h Er m z2 JFrob2
+    ha hb hc hRs hSeed hh hTheta hExactX hExactY hJFrob hEr hErSq hm hy hZ hMargin hFlatD
+
 end QuantumAlgorithm.OpenQuestions.MUB6
