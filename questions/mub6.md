@@ -1,22 +1,22 @@
 ---
 slug: mub6
-title: "Existence and Complete Exclusion Certificates for MUBs in Six-Dimensional Complex Space"
-title_zh: "六维复空间 MUB 的存在性与完整排除证书"
+title: "Existence and Complete Exclusion Certificates for Four MUBs in Six-Dimensional Complex Space"
+title_zh: "六维复空间中四组 MUB 的存在性与完整排除证书"
 dev_unit: S4-OPEN-MUB6
 status: pursuing
 ---
 
-# Existence and Complete Exclusion Certificates for MUBs in Six-Dimensional Complex Space
+# Existence and Complete Exclusion Certificates for Four MUBs in Six-Dimensional Complex Space
 
-中文题名：六维复空间 MUB 的存在性与完整排除证书。
+中文题名：六维复空间中四组 MUB 的存在性与完整排除证书。
 
 ## 提出背景与来源
 
-本卡沿用既有问题；本仓可追溯的卡片引入记录为 [2026-10-19 的提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/17b63d4e771e7635262a7575c5a8bd6cabaff24b/docs/open-questions/S4-OPEN-MUB6.md)。该记录说明卡片进入本仓的版本，不代替原始文献的提出日期。题义、来源和提出动机保留在下文及所引材料中。
+本卡沿用既有问题，在本仓中的可追溯引入记录为 [2026-10-19 的提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/17b63d4e771e7635262a7575c5a8bd6cabaff24b/docs/open-questions/S4-OPEN-MUB6.md)。该记录仅标明卡片进入本仓的版本，不代表原始文献提出该问题的日期。题义、来源与提出动机保留在下文及所引材料中。
 
 ## 研究入口
 
-[进入 pursuit 工作区](../pursuits/mub6/README.md)。本卡保留提出背景和身份关联；下文原卡中的路线与阶段叙述按迁移前版本保留，作为历史背景。当前路线、障碍和研究结果由工作区维护。
+[进入 pursuit 工作区](../pursuits/mub6/README.md)。本卡保留问题的提出背景与身份关联；下文原卡中的路线与阶段叙述按迁移前版本保留，仅作历史背景参考。当前研究路线、关键障碍与成果均由工作区维护。
 
 类型：open-question-card。主系列：量子信息数学与构造工具。对象：量子测量基的存在性与极值。证据类别：近期证明主张待核。当前研究入口：独立核验与完整形式化；精确证书改进另作待源审的研究线索。
 
