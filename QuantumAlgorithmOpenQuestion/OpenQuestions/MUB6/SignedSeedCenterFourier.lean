@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMatrix
+import QuantumAlgorithm.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6GlobalTwoCliques
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
@@ -592,5 +593,166 @@ theorem fullCenter_is_complex_hadamard (b : Fin 2 → Fin 2 → Bool)
       fullCenter b * (fullCenter b)ᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
       ∀ i j, Complex.normSq (fullCenter b i j) = 1 :=
   ⟨fullCenter_column_gram b hb, fullCenter_row_gram b hb, fullCenter_flat b⟩
+
+/-- Exact cycle phase `(ρᵢ κⱼ) / 6` of the `(i, j)` entry of `canonicalCenter`. -/
+noncomputable def canonicalCyclePhase (i j : Fin 6) : ℝ :=
+  ((fourierRowExp i * fourierColExp j : ℕ) : ℝ) / 6
+
+/-- Exact cycle phase of the `(i, j)` entry of `fullCenter b` via the permutation orbit. -/
+noncomputable def fullCenterCyclePhase (b : Fin 2 → Fin 2 → Bool) (i j : Fin 6) : ℝ :=
+  canonicalCyclePhase (centerRowPerm b i) (centerColPerm b j)
+
+/-- The primitive sixth root of unity `ζ₆` equals `phase (2π · (1/6))`. -/
+theorem zeta6_eq_phase :
+    zeta6 = QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (1 / 6)) := by
+  unfold zeta6 QuantumAlgorithm.MUB6Phase.phase
+  have harg : Complex.I * ((2 * Real.pi * (1 / 6) : ℝ) : ℂ) =
+      ((Real.pi / 3 : ℝ) : ℂ) * Complex.I := by
+    push_cast
+    ring
+  rw [harg, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+    Real.cos_pi_div_three, Real.sin_pi_div_three]
+  push_cast
+  ring
+
+/-- Every natural power `ζ₆^n` equals `phase (2π · (n/6))`. -/
+theorem zeta6_pow_eq_phase (n : ℕ) :
+    zeta6 ^ n = QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((n : ℝ) / 6)) := by
+  rw [zeta6_eq_phase]
+  unfold QuantumAlgorithm.MUB6Phase.phase
+  rw [← Complex.exp_nat_mul]
+  congr 1
+  push_cast
+  ring
+
+/-- Every entry of `canonicalCenter` is `phase (2π · canonicalCyclePhase i j)`. -/
+theorem canonicalCenter_eq_phase (i j : Fin 6) :
+    canonicalCenter i j =
+      QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * canonicalCyclePhase i j) := by
+  rw [canonicalCenter_eq_fourier, zeta6_pow_eq_phase]
+  rfl
+
+/-- Every entry of a unitary signed center `fullCenter b` is
+`phase (2π · fullCenterCyclePhase b i j)`. -/
+theorem fullCenter_eq_phase (b : Fin 2 → Fin 2 → Bool)
+    (hb : goodSigns b = true) (i j : Fin 6) :
+    fullCenter b i j =
+      QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * fullCenterCyclePhase b i j) := by
+  rw [fullCenter_fourier_orbit b hb, zeta6_pow_eq_phase]
+  rfl
+
+/-- Every normalized column of `fullCenter b` (`goodSigns b = true`) is the exact
+`MUB6Global.cycleVector` of its column cycle-phase profile `fun i => fullCenterCyclePhase b i j`. -/
+theorem normalizeHadamard_fullCenter_eq_cycleVector (b : Fin 2 → Fin 2 → Bool)
+    (hb : goodSigns b = true) (j : Fin 6) :
+    (fun i => QuantumAlgorithm.MUB.normalizeHadamard (fullCenter b) i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector (fun i => fullCenterCyclePhase b i j) := by
+  funext i
+  simp only [QuantumAlgorithm.MUB.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QuantumAlgorithm.MUB6Global.cycleVector, fullCenter_eq_phase b hb i j]
+
+/-- Every normalized column of a cycle-phase perturbation `H` of `fullCenter b`
+equals `MUB6Global.cycleVector (fun i => fullCenterCyclePhase b i j + φ i j)`. -/
+theorem normalizeHadamard_eq_perturbed_cycleVector
+    (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true)
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (φ : Fin 6 → Fin 6 → ℝ)
+    (hPhase : ∀ i j, H i j = fullCenter b i j *
+      Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
+    (j : Fin 6) :
+    (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector
+        (fun i => fullCenterCyclePhase b i j + φ i j) := by
+  funext i
+  simp only [QuantumAlgorithm.MUB.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QuantumAlgorithm.MUB6Global.cycleVector, hPhase i j, fullCenter_eq_phase b hb i j]
+  congr 1
+  unfold QuantumAlgorithm.MUB6Phase.phase
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- Centering the `j`-th column of a cycle-phase perturbation `φ` by its column mean
+places the normalized column of `H` inside `MUB6Global.InBall` of radius `r_φ` around
+`fun i => fullCenterCyclePhase b i j`. -/
+theorem normalizeHadamard_column_inBall
+    (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true)
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (φ : Fin 6 → Fin 6 → ℝ) (r_φ : ℝ)
+    (hPhase : ∀ i j, H i j = fullCenter b i j *
+      Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
+    (hSumSq : (∑ i, ∑ j, (φ i j) ^ 2) ≤ r_φ ^ 2)
+    (j : Fin 6) :
+    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => fullCenterCyclePhase b i j) r_φ
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) := by
+  let μ : ℝ := (∑ k : Fin 6, φ k j) / 6
+  let x : QuantumAlgorithm.MUB6Global.Phase6 := fun i => φ i j - μ
+  let c : ℂ := QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * μ)
+  have hsum_φ : ∑ k : Fin 6, φ k j =
+      φ 0 j + φ 1 j + φ 2 j + φ 3 j + φ 4 j + φ 5 j :=
+    Fin.sum_univ_six (fun k => φ k j)
+  have hx_zero : (∑ i : Fin 6, x i) = 0 := by
+    rw [Fin.sum_univ_six]
+    dsimp [x, μ]
+    rw [hsum_φ]
+    ring
+  have hx_col : (∑ i : Fin 6, (x i) ^ 2) ≤ ∑ i : Fin 6, (φ i j) ^ 2 := by
+    have hdiff : (∑ i : Fin 6, (φ i j) ^ 2) - (∑ i : Fin 6, (x i) ^ 2) = 6 * μ ^ 2 := by
+      rw [Fin.sum_univ_six, Fin.sum_univ_six]
+      dsimp [x, μ]
+      rw [hsum_φ]
+      ring
+    nlinarith [sq_nonneg μ]
+  have hcol_mat : (∑ i : Fin 6, (φ i j) ^ 2) ≤ ∑ i : Fin 6, ∑ k : Fin 6, (φ i k) ^ 2 := by
+    rw [Finset.sum_comm]
+    exact Finset.single_le_sum
+      (fun k _ => Finset.sum_nonneg (fun i _ => sq_nonneg (φ i k)))
+      (Finset.mem_univ j)
+  have hx_sq : (∑ i : Fin 6, (x i) ^ 2) ≤ r_φ ^ 2 :=
+    (hx_col.trans hcol_mat).trans hSumSq
+  have hc_normSq : Complex.normSq c = 1 := by
+    dsimp [c]
+    rw [Complex.normSq_eq_norm_sq, QuantumAlgorithm.MUB6Phase.phase_norm, one_pow]
+  have hvec : (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) =
+      fun i => c * QuantumAlgorithm.MUB6Global.cycleVector
+        ((fun k => fullCenterCyclePhase b k j) + x) i := by
+    rw [normalizeHadamard_eq_perturbed_cycleVector b hb H φ hPhase j]
+    funext i
+    dsimp only [QuantumAlgorithm.MUB6Global.cycleVector]
+    rw [mul_left_comm]
+    congr 1
+    dsimp [c, x]
+    unfold QuantumAlgorithm.MUB6Phase.phase
+    rw [← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  exact ⟨x, c, hx_zero, hx_sq, hc_normSq, hvec⟩
+
+/-- Every actual complex Hadamard source in the closed nine-phase signed-seed ball
+of radius `1/32` has all six normalized columns inside `MUB6Global.InBall` of
+cycle-phase radius `1/36` around one of the eight unitary signed centers. -/
+theorem actual_source_columns_in_cycle_ball
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
+      ∀ j : Fin 6,
+        QuantumAlgorithm.MUB6Global.InBall
+          (fun i => fullCenterCyclePhase b i j) (1 / 36)
+          (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) := by
+  obtain ⟨b, φ, hgood, _hunit, _hDSq, _hFullSq, _hFull, _hφ, hPhase, hSumSq, _hSqrt36, _hSqrt100⟩ :=
+    actual_source_grid_free_full_matrix_with_cycles_phase H s
+      hFlat hColumn hRow hEnergy hE hB hC
+  exact ⟨b, hgood, fun j =>
+    normalizeHadamard_column_inBall b hgood H φ (1 / 36) hPhase hSumSq.le j⟩
 
 end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed

@@ -577,4 +577,303 @@ theorem signed_seed_full_matrix_same_input_bridge
         (dephasedFourBasisHadamard b) (SignedSeed.fullCenter b_sign) (1 / 6)
         hFull.le (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p)⟩⟩⟩
 
+/-! ## §4. Permutation-Orbit Reduction to the Single Canonical Fourier Center -/
+
+/-- Coordinate permutation action on a six-dimensional quantum state `ψ : QState (Fin 6)`. -/
+def permuteState (σ : Equiv.Perm (Fin 6))
+    (ψ : QuantumAlgorithm.QState (Fin 6)) : QuantumAlgorithm.QState (Fin 6) :=
+  fun i => ψ (σ.symm i)
+
+/-- Coordinate permutation action on a six-component cycles-phase vector `v : Phase6`. -/
+def permutePhase6 (σ : Equiv.Perm (Fin 6))
+    (v : QuantumAlgorithm.MUB6Global.Phase6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+  fun i => v (σ.symm i)
+
+/-- Permuting coordinates preserves the flat coordinate-modulus condition `|ψ_i|^2 = 1/6`. -/
+theorem permuteState_flat
+    (σ : Equiv.Perm (Fin 6))
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : ∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) (i : Fin 6) :
+    Complex.normSq (permuteState σ ψ i) = (1 : ℝ) / 6 :=
+  hψ (σ.symm i)
+
+/-- Permuting both state vectors by the same permutation `σ` preserves `QuantumAlgorithm.Inner`. -/
+theorem inner_permuteState
+    (σ : Equiv.Perm (Fin 6))
+    (ψ φ : QuantumAlgorithm.QState (Fin 6)) :
+    QuantumAlgorithm.Inner (permuteState σ ψ) (permuteState σ φ) =
+      QuantumAlgorithm.Inner ψ φ := by
+  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply]
+  exact Equiv.sum_comp σ.symm (fun i => (starRingEnd ℂ) (ψ i) * φ i)
+
+/-- Simultaneous coordinate permutation preserves `MUB.IsFamily`. -/
+theorem isFamily_permuteState {k : ℕ}
+    (σ : Equiv.Perm (Fin 6))
+    (B : Fin k → Fin 6 → QuantumAlgorithm.QState (Fin 6))
+    (hB : QuantumAlgorithm.MUB.IsFamily B) :
+    QuantumAlgorithm.MUB.IsFamily (fun r j => permuteState σ (B r j)) := by
+  refine ⟨fun r i j => ?_, fun r s hrs i j => ?_⟩
+  · rw [inner_permuteState]
+    exact hB.1 r i j
+  · rw [inner_permuteState]
+    exact hB.2 r s hrs i j
+
+/-- `cycleVector` is equivariant with respect to coordinate permutations. -/
+theorem permuteState_cycleVector
+    (σ : Equiv.Perm (Fin 6))
+    (v : QuantumAlgorithm.MUB6Global.Phase6) :
+    permuteState σ (QuantumAlgorithm.MUB6Global.cycleVector v) =
+      QuantumAlgorithm.MUB6Global.cycleVector (permutePhase6 σ v) :=
+  rfl
+
+/-- Stage C cycle-ball membership `MUB6Global.InBall` is equivariant under coordinate permutations. -/
+theorem inBall_permuteState
+    (σ : Equiv.Perm (Fin 6))
+    (v : QuantumAlgorithm.MUB6Global.Phase6) (s : ℝ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (h : QuantumAlgorithm.MUB6Global.InBall v s ψ) :
+    QuantumAlgorithm.MUB6Global.InBall (permutePhase6 σ v) s (permuteState σ ψ) := by
+  obtain ⟨x, c, hzero, hx, hc, rfl⟩ := h
+  refine ⟨permutePhase6 σ x, c, ?_, ?_, hc, rfl⟩
+  · rw [← hzero]
+    exact Equiv.sum_comp σ.symm x
+  · rw [show (∑ j : Fin 6, (permutePhase6 σ x j) ^ 2) = ∑ j : Fin 6, x j ^ 2 from
+      Equiv.sum_comp σ.symm (fun j => x j ^ 2)]
+    exact hx
+
+/-- Column overlap against a row/column-permuted submatrix `M.submatrix σ τ` equals the
+column overlap at `τ j` against `M` and the row-permuted state `permuteState σ ψ`. -/
+theorem inner_submatrix_column_eq_permuteState
+    (M : Matrix (Fin 6) (Fin 6) ℂ)
+    (σ τ : Equiv.Perm (Fin 6))
+    (ψ : QuantumAlgorithm.QState (Fin 6)) (j : Fin 6) :
+    QuantumAlgorithm.Inner (fun i => (M.submatrix σ τ) i j) ψ =
+      QuantumAlgorithm.Inner (fun i => M i (τ j)) (permuteState σ ψ) := by
+  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply,
+    ← Equiv.sum_comp σ (fun i => (starRingEnd ℂ) (M i (τ j)) * permuteState σ ψ i)]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Matrix.submatrix_apply, permuteState, Equiv.symm_apply_apply]
+
+/-- Normalized Hadamard column overlap against `M.submatrix σ τ` equals the normalized
+Hadamard column overlap at `τ j` against `M` and `permuteState σ ψ`. -/
+theorem inner_normalizeHadamard_submatrix_eq_permuteState
+    (M : Matrix (Fin 6) (Fin 6) ℂ)
+    (σ τ : Equiv.Perm (Fin 6))
+    (ψ : QuantumAlgorithm.QState (Fin 6)) (j : Fin 6) :
+    QuantumAlgorithm.Inner
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard (M.submatrix σ τ) i j) ψ =
+      QuantumAlgorithm.Inner
+        (fun i => QuantumAlgorithm.MUB.normalizeHadamard M i (τ j))
+        (permuteState σ ψ) :=
+  inner_submatrix_column_eq_permuteState
+    (QuantumAlgorithm.MUB.normalizeHadamard M) σ τ ψ j
+
+/-- The Frobenius norm `spectralFrobenius` is invariant under row and column permutations. -/
+theorem spectralFrobenius_submatrix_equiv {m n : ℕ}
+    (M : Matrix (Fin m) (Fin n) ℂ)
+    (σ : Equiv.Perm (Fin m)) (τ : Equiv.Perm (Fin n)) :
+    QuantumAlgorithm.spectralFrobenius (M.submatrix σ τ) =
+      QuantumAlgorithm.spectralFrobenius M := by
+  apply (sq_eq_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    (QuantumAlgorithm.spectralFrobenius_nonneg _)).mp
+  rw [QuantumAlgorithm.spectralFrobenius_sq, QuantumAlgorithm.spectralFrobenius_sq]
+  simp only [Matrix.submatrix_apply]
+  refine (Equiv.sum_comp σ (fun i => ∑ j : Fin n, Complex.normSq (M i (τ j)))).trans ?_
+  apply Finset.sum_congr rfl
+  intro i _
+  exact Equiv.sum_comp τ (fun j => Complex.normSq (M i j))
+
+/-- Any exact `CommonCandidate (M.submatrix σ τ) ψ` becomes `CommonCandidate M (permuteState σ ψ)`
+after permuting state coordinates by `σ` (the column permutation `τ` merely reindexes the
+six unbiasedness conditions). -/
+theorem commonCandidate_submatrix_imp_permuteState
+    (M : Matrix (Fin 6) (Fin 6) ℂ)
+    (σ τ : Equiv.Perm (Fin 6))
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (M.submatrix σ τ) ψ) :
+    QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate M (permuteState σ ψ) := by
+  refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
+  have hj := hCan.2 (τ.symm j)
+  rw [inner_normalizeHadamard_submatrix_eq_permuteState M σ τ ψ (τ.symm j)] at hj
+  simpa only [Equiv.apply_symm_apply] using hj
+
+/-- Any perturbed candidate `CenterPerturbedCandidate (M.submatrix σ τ) r_H ψ` becomes
+`CenterPerturbedCandidate M r_H (permuteState σ ψ)` after permuting state coordinates by `σ`. -/
+theorem centerPerturbedCandidate_submatrix_imp_permuteState
+    (M : Matrix (Fin 6) (Fin 6) ℂ)
+    (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate (M.submatrix σ τ) r_H ψ) :
+    CenterPerturbedCandidate M r_H (permuteState σ ψ) := by
+  refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
+  have hj := hCan.2 (τ.symm j)
+  rw [inner_normalizeHadamard_submatrix_eq_permuteState M σ τ ψ (τ.symm j)] at hj
+  simpa only [Equiv.apply_symm_apply] using hj
+
+/-- Every unitary signed center `SignedSeed.fullCenter b` (`goodSigns b = true`) is a
+row/column permutation submatrix of the explicit sixth-root-of-unity Fourier matrix
+`SignedSeed.canonicalCenter`. -/
+theorem fullCenter_eq_submatrix_canonicalCenter
+    (b : Fin 2 → Fin 2 → Bool)
+    (hb : SignedSeed.goodSigns b = true) :
+    SignedSeed.fullCenter b =
+      SignedSeed.canonicalCenter.submatrix
+        (SignedSeed.centerRowPerm b) (SignedSeed.centerColPerm b) := by
+  rw [SignedSeed.fullCenter_eq_submatrix_canonical b hb,
+    SignedSeed.fullCenter_canonicalSigns_eq_canonicalCenter]
+
+/-- Any `CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ` at a unitary sign vertex
+`b` (`goodSigns b = true`) maps via `permuteState (SignedSeed.centerRowPerm b)` to a
+`CenterPerturbedCandidate SignedSeed.canonicalCenter r_H` on the single canonical Fourier center. -/
+theorem centerPerturbedCandidate_fullCenter_imp_canonicalCenter
+    (b : Fin 2 → Fin 2 → Bool)
+    (hb : SignedSeed.goodSigns b = true) (r_H : ℝ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ) :
+    CenterPerturbedCandidate SignedSeed.canonicalCenter r_H
+      (permuteState (SignedSeed.centerRowPerm b) ψ) := by
+  rw [fullCenter_eq_submatrix_canonicalCenter b hb] at hCan
+  exact centerPerturbedCandidate_submatrix_imp_permuteState
+    SignedSeed.canonicalCenter (SignedSeed.centerRowPerm b) (SignedSeed.centerColPerm b)
+    r_H ψ hCan
+
+/-- **Submatrix-Orbit Stage C Same-Input Bridge**: if `dephasedFourBasisHadamard b` lies within
+Frobenius radius `r_H` of a permuted center `H0.submatrix σ τ`, and Stage C ball coverage +
+graph exclusion hold for `CenterPerturbedCandidate H0 r_H` on the single unpermuted center `H0`,
+then `¬ BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_submatrix_center_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (H0 : Matrix (Fin 6) (Fin 6) ℂ)
+    (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - H0.submatrix σ τ) ≤ r_H)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
+    (O U : ι → ι → Prop)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hO : ∀ a c ψ φ,
+      CenterPerturbedCandidate H0 r_H ψ →
+      CenterPerturbedCandidate H0 r_H φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+    (hU : ∀ a c ψ φ,
+      CenterPerturbedCandidate H0 r_H ψ →
+      CenterPerturbedCandidate H0 r_H φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+    (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+    ¬ BasisMUBFamily b := by
+  intro hb
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
+  let B_perm : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+    fun r j => permuteState σ (B r j)
+  have hFam_perm : QuantumAlgorithm.MUB.IsFamily B_perm :=
+    isFamily_permuteState σ B hFam
+  have hCan_perm (p : QuantumAlgorithm.MUB6Global.Slot) :
+      CenterPerturbedCandidate H0 r_H
+        (B_perm (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) :=
+    centerPerturbedCandidate_submatrix_imp_permuteState H0 σ τ r_H
+      (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (commonCandidate_imp_centerPerturbedCandidate
+        (dephasedFourBasisHadamard b) (H0.submatrix σ τ) r_H hFrob
+        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p))
+  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s hs O U
+    (fun _ ψ => CenterPerturbedCandidate H0 r_H ψ)
+    () hno (fun _ => hO) (fun _ => hU) B_perm hCan_perm
+    (fun p => hcover _ (hCan_perm p)) hFam_perm
+
+/-- **Signed-Seed Single Canonical Center Same-Input Bridge**: for any complete four-MUB family
+`b : Fin 4 → Basis6` whose deterministic dephased matrix `H := dephasedFourBasisHadamard b`
+lies in the closed nine-phase signed-seed ball `∑ k, s k^2 ≤ (1/32)^2`, permuting the
+candidate basis vectors by `SignedSeed.centerRowPerm b_sign` reduces all eight signed centers
+to the **single** canonical sixth-root-of-unity Fourier center `SignedSeed.canonicalCenter`
+at Frobenius radius `1/6`. -/
+theorem signed_seed_canonical_center_same_input_bridge
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    let H := dephasedFourBasisHadamard b
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      SignedSeed.fullCenter b_sign =
+        SignedSeed.canonicalCenter.submatrix
+          (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign) ∧
+      QuantumAlgorithm.spectralFrobenius
+        (H - SignedSeed.canonicalCenter.submatrix
+          (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B_can ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
+            (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+  dsimp only
+  obtain ⟨b_sign, _φ, hgood, _hunit, _hHad, _hFullSq, hFull, _hφ, _hPhase,
+      _hSqrt36, _hSqrt100, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩ :=
+    signed_seed_full_matrix_same_input_bridge b hb s hEnergy hE hB hC
+  have hSub := fullCenter_eq_submatrix_canonicalCenter b_sign hgood
+  have hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - SignedSeed.canonicalCenter.submatrix
+        (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 := by
+    rwa [← hSub]
+  refine ⟨b_sign, hgood, hSub, hFrob,
+    ⟨fun r j => permuteState (SignedSeed.centerRowPerm b_sign) (B r j),
+      isFamily_permuteState (SignedSeed.centerRowPerm b_sign) B hFam,
+      fun p => centerPerturbedCandidate_fullCenter_imp_canonicalCenter
+        b_sign hgood (1 / 6) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+        (hCan p).2⟩⟩
+
+/-- **Single-Center Signed-Seed Stage C Exclusion Theorem**: a Stage C ball-graph certificate
+`(v, s_ball, O, U)` on the **single** canonical sixth-root-of-unity Fourier center
+`SignedSeed.canonicalCenter` at Frobenius radius `1/6` excludes `BasisMUBFamily b` across the
+entire closed nine-phase signed-seed ball `∑ k, s_seed k^2 ≤ (1/32)^2`. -/
+theorem no_complete_four_bases_of_signed_seed_canonical_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
+    (O U : ι → ι → Prop)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hO : ∀ a c ψ φ,
+      CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s_ball c) φ →
+      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+    (hU : ∀ a c ψ φ,
+      CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s_ball c) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+    (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+    ¬ BasisMUBFamily b := by
+  intro hb
+  obtain ⟨_b_sign, _hgood, _hSub, _hFrob, ⟨B_can, hFam_can, hCan_can⟩⟩ :=
+    signed_seed_canonical_center_same_input_bridge b hb s_seed hEnergy hE hB hC
+  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s_ball hs O U
+    (fun _ ψ => CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ)
+    () hno (fun _ => hO) (fun _ => hU) B_can hCan_can
+    (fun p => hcover _ (hCan_can p)) hFam_can
+
 end QuantumAlgorithm.OpenQuestions.MUB6

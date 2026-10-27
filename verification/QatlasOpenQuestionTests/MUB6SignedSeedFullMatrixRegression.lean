@@ -133,6 +133,83 @@ example : ∃ b : Fin 2 → Fin 2 → Bool, ∃ φ : Fin 6 → Fin 6 → ℝ,
     fullCenter_fourier_orbit b hgood, hFullSq, hFull,
     hφ, hPhase, hSumSq, hSqrt36, hSqrt100⟩
 
+/-- Full binders: sixth-root-of-unity Fourier entries as `MUB6Phase.phase` and
+normalized columns as `MUB6Global.cycleVector`. -/
+example (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true) (i j : Fin 6) :
+    zeta6 = QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (1 / 6)) ∧
+    canonicalCenter i j =
+      QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * canonicalCyclePhase i j) ∧
+    fullCenter b i j =
+      QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * fullCenterCyclePhase b i j) ∧
+    (fun k => QuantumAlgorithm.MUB.normalizeHadamard (fullCenter b) k j) =
+      QuantumAlgorithm.MUB6Global.cycleVector (fun k => fullCenterCyclePhase b k j) :=
+  ⟨zeta6_eq_phase,
+    canonicalCenter_eq_phase i j,
+    fullCenter_eq_phase b hb i j,
+    normalizeHadamard_fullCenter_eq_cycleVector b hb j⟩
+
+/-- Full binders: cycle-phase column ball membership `MUB6Global.InBall`. -/
+example (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true)
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (φ : Fin 6 → Fin 6 → ℝ) (r_φ : ℝ)
+    (hPhase : ∀ i j, H i j = fullCenter b i j *
+      Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
+    (hSumSq : (∑ i, ∑ j, (φ i j) ^ 2) ≤ r_φ ^ 2) (j : Fin 6) :
+    (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector
+        (fun i => fullCenterCyclePhase b i j + φ i j) ∧
+    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => fullCenterCyclePhase b i j) r_φ
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) :=
+  ⟨normalizeHadamard_eq_perturbed_cycleVector b hb H φ hPhase j,
+    normalizeHadamard_column_inBall b hb H φ r_φ hPhase hSumSq j⟩
+
+/-- Full binders: every actual source in the closed nine-phase ball of radius `1/32`
+has all six normalized columns inside `MUB6Global.InBall` of radius `1/36`. -/
+example (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
+      ∀ j : Fin 6,
+        QuantumAlgorithm.MUB6Global.InBall
+          (fun i => fullCenterCyclePhase b i j) (1 / 36)
+          (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) :=
+  actual_source_columns_in_cycle_ball H s hFlat hColumn hRow hEnergy hE hB hC
+
+/-- Concrete nonzero-displaced Hadamard fixture consumed end-to-end by
+`actual_source_columns_in_cycle_ball`. -/
+example : ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
+    (∀ i j, fullCenter b i j =
+      QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * fullCenterCyclePhase b i j)) ∧
+    (∀ j, (fun i => QuantumAlgorithm.MUB.normalizeHadamard (fullCenter b) i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector (fun i => fullCenterCyclePhase b i j)) ∧
+    (∀ j : Fin 6,
+      QuantumAlgorithm.MUB6Global.InBall
+        (fun i => fullCenterCyclePhase b i j) (1 / 36)
+        (fun i => QuantumAlgorithm.MUB.normalizeHadamard
+          (MUB6SignedSeedNonzero.H (radianPhase (1 / 64))) i j)) := by
+  have hz := phase_normSq (1 / 64)
+  obtain ⟨b, hgood, hCols⟩ :=
+    actual_source_columns_in_cycle_ball
+      (MUB6SignedSeedNonzero.H (radianPhase (1 / 64)))
+      (MUB6SignedSeedNonzero.displacement (1 / 64))
+      (MUB6SignedSeedNonzero.H_flat _ hz)
+      (MUB6SignedSeedNonzero.H_column_gram _ hz)
+      (MUB6SignedSeedNonzero.H_row_gram _ hz)
+      (by rw [MUB6SignedSeedNonzero.displacement_energy]; norm_num)
+      (MUB6SignedSeedNonzero.E_match _)
+      (MUB6SignedSeedNonzero.B_match _)
+      (MUB6SignedSeedNonzero.C_match _)
+  exact ⟨b, hgood, fullCenter_eq_phase b hgood,
+    normalizeHadamard_fullCenter_eq_cycleVector b hgood, hCols⟩
+
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.completion_block_frobenius_sq
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_grid_free_lower_block_sharp
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_grid_free_full_matrix
@@ -143,5 +220,13 @@ example : ∃ b : Fin 2 → Fin 2 → Bool, ∃ φ : Fin 6 → Fin 6 → ℝ,
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.fullCenter_eq_submatrix_canonical
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.fullCenter_fourier_orbit
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.fullCenter_is_complex_hadamard
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.zeta6_eq_phase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.zeta6_pow_eq_phase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.canonicalCenter_eq_phase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.fullCenter_eq_phase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.normalizeHadamard_fullCenter_eq_cycleVector
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.normalizeHadamard_eq_perturbed_cycleVector
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.normalizeHadamard_column_inBall
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_columns_in_cycle_ball
 
 end QuantumAlgorithm.Tests.MUB6SignedSeedFullMatrix
