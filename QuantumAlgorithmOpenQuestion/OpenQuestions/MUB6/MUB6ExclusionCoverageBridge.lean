@@ -1,0 +1,580 @@
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisColumnsBridge
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FourBasisDephasing
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PolynomialBounds
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeCenters
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMatrix
+import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
+import QuantumAlgorithm.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6GlobalTwoCliques
+
+/-!
+# Exclusion / Coverage Same-Input Bridge for Six-Dimensional MUBs
+
+This module formalizes the exact same-input bridge between:
+1. The complete-ONB dephased Hadamard representation (`four_basis_dephased_hadamard_representation`
+   in `FourBasisDephasing.lean`), which feeds the seed / Stage A / G32–G34 Frobenius coverage chain;
+2. The Frobenius-to-overlap perturbation bounds transferring exact mutual-unbiasedness overlaps
+   on a dephased matrix `H` to perturbed overlap bounds on a coverage center `H0` for the
+   **exact same candidate vector**; and
+3. The Sun 48-domain polynomial phase-cover consumer (`MUB6Root.no_four_of_polynomial_cover`) and
+   the OpenAI Stage C global two-clique ball-graph consumer (`MUB6Global.no_four_of_ball_graphs`)
+   in the `QState (Fin 6)` / `MUB.IsFamily` model.
+
+No global four-basis exclusion or completed full-root / full-seed certificate is claimed here;
+all remaining coverage and graph-exclusion premises stay explicit in the theorem types.
+-/
+
+set_option autoImplicit false
+
+open scoped BigOperators Matrix Matrix.Norms.L2Operator
+
+namespace QuantumAlgorithm.OpenQuestions.MUB6
+
+/-! ## §1. Entrywise and Columnwise Bounds from Frobenius Coverage -/
+
+/-- Every entry of a `6 × 6` complex matrix is bounded in norm by its exact Frobenius norm. -/
+theorem entry_norm_le_frobenius_six
+    (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) :
+    ‖A i j‖ ≤ QuantumAlgorithm.spectralFrobenius A := by
+  have hj : Complex.normSq (A i j) ≤ ∑ k : Fin 6, Complex.normSq (A i k) :=
+    Finset.single_le_sum (fun k _ => Complex.normSq_nonneg (A i k)) (Finset.mem_univ j)
+  have hi : (∑ k : Fin 6, Complex.normSq (A i k)) ≤
+      ∑ l : Fin 6, ∑ k : Fin 6, Complex.normSq (A l k) :=
+    Finset.single_le_sum (fun l _ => Finset.sum_nonneg
+      (fun k _ => Complex.normSq_nonneg (A l k))) (Finset.mem_univ i)
+  have h := hj.trans hi
+  rw [← QuantumAlgorithm.spectralFrobenius_sq, ← Complex.sq_norm] at h
+  nlinarith [norm_nonneg (A i j), QuantumAlgorithm.spectralFrobenius_nonneg A]
+
+/-- A Frobenius ball bound `spectralFrobenius (H - H0) ≤ r_H` implies the entrywise enclosure
+required by `MUB6Root.polynomialWitness_bounds` and `MUB6Root.no_four_of_polynomial_cover`. -/
+theorem entry_sub_norm_le_of_frobenius_le
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (i j : Fin 6) :
+    ‖H i j - H0 i j‖ ≤ r_H :=
+  (entry_norm_le_frobenius_six (H - H0) i j).trans hFrob
+
+/-- Unit-modulus entries satisfy the entrywise norm bound `‖H i j‖ ≤ 1`. -/
+theorem flat_entry_norm_le_one
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (i j : Fin 6) :
+    ‖H i j‖ ≤ 1 := by
+  have h := hFlat i j
+  rw [← Complex.sq_norm] at h
+  nlinarith [norm_nonneg (H i j)]
+
+/-- Every column's squared L2 norm is bounded by the matrix squared Frobenius norm. -/
+theorem column_normSq_le_frobenius_sq
+    (A : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6) :
+    (∑ i : Fin 6, Complex.normSq (A i j)) ≤
+      QuantumAlgorithm.spectralFrobenius A ^ 2 := by
+  rw [QuantumAlgorithm.spectralFrobenius_sq, Finset.sum_comm]
+  exact Finset.single_le_sum (fun k _ => Finset.sum_nonneg
+    (fun i _ => Complex.normSq_nonneg (A i k))) (Finset.mem_univ j)
+
+/-! ## §2. Overlap Perturbation Bridge on the Same Candidate Vector -/
+
+/-- Cauchy–Schwarz inequality for `QuantumAlgorithm.Inner` on `QState (Fin 6)`. -/
+theorem normSq_inner_le
+    (x y : QuantumAlgorithm.QState (Fin 6)) :
+    Complex.normSq (QuantumAlgorithm.Inner x y) ≤
+      (∑ i : Fin 6, Complex.normSq (x i)) *
+        (∑ i : Fin 6, Complex.normSq (y i)) := by
+  have hsum : ‖QuantumAlgorithm.Inner x y‖ ≤ ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
+    rw [QuantumAlgorithm.inner_apply]
+    calc
+      ‖∑ i : Fin 6, (starRingEnd ℂ) (x i) * y i‖ ≤
+          ∑ i : Fin 6, ‖(starRingEnd ℂ) (x i) * y i‖ := norm_sum_le _ _
+      _ = ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [norm_mul, Complex.norm_conj]
+  have hsq : ‖QuantumAlgorithm.Inner x y‖ ^ 2 ≤ (∑ i : Fin 6, ‖x i‖ * ‖y i‖) ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) hsum 2
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+    (fun i : Fin 6 => ‖x i‖) (fun i : Fin 6 => ‖y i‖)
+  rw [Complex.normSq_eq_norm_sq]
+  simp only [Complex.normSq_eq_norm_sq]
+  exact hsq.trans hcs
+
+/-- Linearity of column inner products in the left matrix argument. -/
+theorem inner_column_sub
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
+    (v : QuantumAlgorithm.QState (Fin 6)) :
+    QuantumAlgorithm.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Inner (fun i => H0 i j) v =
+      QuantumAlgorithm.Inner (fun i => (H - H0) i j) v := by
+  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply,
+    QuantumAlgorithm.inner_apply, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Matrix.sub_apply, map_sub, sub_mul]
+
+/-- Squared overlap difference between corresponding columns of `H` and `H0` against the same `v`. -/
+theorem inner_column_diff_normSq_le
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
+    (v : QuantumAlgorithm.QState (Fin 6)) :
+    Complex.normSq (QuantumAlgorithm.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Inner (fun i => H0 i j) v) ≤
+      QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 *
+        (∑ i : Fin 6, Complex.normSq (v i)) := by
+  rw [inner_column_sub]
+  exact (normSq_inner_le (fun i => (H - H0) i j) v).trans
+    (mul_le_mul_of_nonneg_right (column_normSq_le_frobenius_sq (H - H0) j)
+      (Finset.sum_nonneg (fun i _ => Complex.normSq_nonneg (v i))))
+
+/-- For an unnormalized flat vector `v` (`|v_i|^2 = 1`), `spectralFrobenius (H - H0) ≤ r_H`
+bounds the complex column overlap shift by `√6 * r_H`. -/
+theorem unnormalized_column_overlap_diff_bound
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (v : QuantumAlgorithm.QState (Fin 6))
+    (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6) :
+    ‖QuantumAlgorithm.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ≤ Real.sqrt 6 * r_H := by
+  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.spectralFrobenius_nonneg _).trans hFrob
+  have hsum : (∑ i : Fin 6, Complex.normSq (v i)) = 6 := by
+    simp [hv]
+  have hdiff := inner_column_diff_normSq_le H H0 j v
+  rw [hsum, Complex.normSq_eq_norm_sq] at hdiff
+  have hf2 : QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
+    pow_le_pow_left₀ (QuantumAlgorithm.spectralFrobenius_nonneg _) hFrob 2
+  have hsq : ‖QuantumAlgorithm.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ^ 2 ≤ (Real.sqrt 6 * r_H) ^ 2 := by
+    calc
+      ‖QuantumAlgorithm.Inner (fun i => H i j) v -
+          QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ^ 2 ≤
+          QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 * 6 := hdiff
+      _ ≤ r_H ^ 2 * 6 := mul_le_mul_of_nonneg_right hf2 (by norm_num)
+      _ = (Real.sqrt 6) ^ 2 * r_H ^ 2 := by
+        rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]; ring
+      _ = (Real.sqrt 6 * r_H) ^ 2 := by ring
+  exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg 6) hr0)).mp hsq
+
+/-- Exact unnormalized overlap perturbation bridge on the **same** center matrix `H0` and
+candidate vector `v`: if `spectralFrobenius (H - H0) ≤ r_H` and `|⟨col_j(H), v⟩|^2 = 6`,
+then `|‖⟨col_j(H0), v⟩‖ - √6| ≤ √6 * r_H` and `||⟨col_j(H0), v⟩|^2 - 6| ≤ 6 * r_H * (2 + r_H)`. -/
+theorem unnormalized_overlap_perturbation_bridge
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (v : QuantumAlgorithm.QState (Fin 6))
+    (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6)
+    (hunbiased : Complex.normSq (QuantumAlgorithm.Inner (fun i => H i j) v) = 6) :
+    |‖QuantumAlgorithm.Inner (fun i => H0 i j) v‖ - Real.sqrt 6| ≤
+        Real.sqrt 6 * r_H ∧
+      |Complex.normSq (QuantumAlgorithm.Inner (fun i => H0 i j) v) - 6| ≤
+        6 * r_H * (2 + r_H) := by
+  let z := QuantumAlgorithm.Inner (fun i => H i j) v
+  let w := QuantumAlgorithm.Inner (fun i => H0 i j) v
+  have hdiff : ‖z - w‖ ≤ Real.sqrt 6 * r_H :=
+    unnormalized_column_overlap_diff_bound H H0 r_H hFrob v hv j
+  have hz_norm : ‖z‖ = Real.sqrt 6 := by
+    apply (sq_eq_sq₀ (norm_nonneg z) (Real.sqrt_nonneg 6)).mp
+    rw [← Complex.normSq_eq_norm_sq, hunbiased, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+  have habs : |‖w‖ - Real.sqrt 6| ≤ Real.sqrt 6 * r_H := by
+    have h1 := abs_norm_sub_norm_le w z
+    rw [norm_sub_rev, hz_norm] at h1
+    exact h1.trans hdiff
+  refine ⟨habs, ?_⟩
+  have hw_le : ‖w‖ ≤ Real.sqrt 6 * (1 + r_H) := by
+    have hupper := (abs_le.mp habs).2
+    linarith
+  have hsum_le : ‖w‖ + Real.sqrt 6 ≤ Real.sqrt 6 * (2 + r_H) := by linarith
+  have hsum_nonneg : 0 ≤ ‖w‖ + Real.sqrt 6 :=
+    add_nonneg (norm_nonneg w) (Real.sqrt_nonneg 6)
+  have h6 : (Real.sqrt 6) ^ 2 = 6 := Real.sq_sqrt (by norm_num)
+  rw [Complex.normSq_eq_norm_sq]
+  calc
+    |‖w‖ ^ 2 - 6| = |‖w‖ ^ 2 - (Real.sqrt 6) ^ 2| := by rw [h6]
+    _ = |‖w‖ - Real.sqrt 6| * (‖w‖ + Real.sqrt 6) := by
+      rw [show ‖w‖ ^ 2 - (Real.sqrt 6) ^ 2 = (‖w‖ - Real.sqrt 6) * (‖w‖ + Real.sqrt 6) by ring,
+        abs_mul, abs_of_nonneg hsum_nonneg]
+    _ ≤ (Real.sqrt 6 * r_H) * (Real.sqrt 6 * (2 + r_H)) :=
+      mul_le_mul habs hsum_le hsum_nonneg
+        ((abs_nonneg _).trans habs)
+    _ = (Real.sqrt 6) ^ 2 * r_H * (2 + r_H) := by ring
+    _ = 6 * r_H * (2 + r_H) := by rw [h6]
+
+/-- Every exact `PhaseSolution H θ` of a matrix `H` within Frobenius distance `r_H` of `H0`
+has its center phase residual `MUB6Root.residual H0 θ` bounded by `6 * r_H * (2 + r_H)`. -/
+theorem phaseSolution_center_residual_bound
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (θ : Fin 5 → ℝ)
+    (hSol : QuantumAlgorithm.MUB6Phase.Exact.PhaseSolution H θ)
+    (j : Fin 5) :
+    |QuantumAlgorithm.MUB6Root.residual H0 θ j| ≤ 6 * r_H * (2 + r_H) := by
+  have hv (i : Fin 6) : Complex.normSq (QuantumAlgorithm.MUB6Phase.phaseVector θ i) = 1 := by
+    rw [Complex.normSq_eq_norm_sq, QuantumAlgorithm.MUB6Root.phaseVector_norm, one_pow]
+  exact (unnormalized_overlap_perturbation_bridge H H0 r_H hFrob
+    (QuantumAlgorithm.MUB6Phase.phaseVector θ) hv j.castSucc (hSol j.castSucc)).2
+
+/-- Perturbed candidate predicate on a coverage center `H0` with Frobenius radius `r_H`,
+retaining the exact normalized state `ψ` and its perturbed overlaps against `H0`. -/
+def CenterPerturbedCandidate
+    (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (ψ : QuantumAlgorithm.QState (Fin 6)) : Prop :=
+  (∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) ∧
+  ∀ j, |‖QuantumAlgorithm.Inner
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ‖ -
+    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    QuantumAlgorithm.MUB.sixthAmplitude * r_H ∧
+    |Complex.normSq (QuantumAlgorithm.Inner
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ) -
+      (1 : ℝ) / 6| ≤ (1 / 6 : ℝ) * r_H * (2 + r_H)
+
+/-- Any `CommonCandidate H ψ` for a source `H` with `spectralFrobenius (H - H0) ≤ r_H`
+satisfies `CenterPerturbedCandidate H0 r_H ψ` on the **exact same state `ψ`**. -/
+theorem commonCandidate_imp_centerPerturbedCandidate
+    (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H ψ) :
+    CenterPerturbedCandidate H0 r_H ψ := by
+  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.spectralFrobenius_nonneg _).trans hFrob
+  have hq0 : 0 ≤ QuantumAlgorithm.MUB.sixthAmplitude :=
+    QuantumAlgorithm.MUB.sixthAmplitude_pos.le
+  refine ⟨hCan.1, fun j => ?_⟩
+  have hsum : (∑ i : Fin 6, Complex.normSq (ψ i)) = 1 := by
+    simp [hCan.1]
+  have hdiff_raw := inner_column_diff_normSq_le H H0 j ψ
+  rw [hsum, mul_one, Complex.normSq_eq_norm_sq] at hdiff_raw
+  have hf2 : QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
+    pow_le_pow_left₀ (QuantumAlgorithm.spectralFrobenius_nonneg _) hFrob 2
+  have hraw_norm : ‖QuantumAlgorithm.Inner (fun i => H i j) ψ -
+      QuantumAlgorithm.Inner (fun i => H0 i j) ψ‖ ≤ r_H :=
+    (sq_le_sq₀ (norm_nonneg _) hr0).mp (hdiff_raw.trans hf2)
+  let z := QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ψ
+  let w := QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ
+  have hscale (A : Matrix (Fin 6) (Fin 6) ℂ) :
+      QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard A i j) ψ =
+        (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) *
+          QuantumAlgorithm.Inner (fun i => A i j) ψ := by
+    rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [QuantumAlgorithm.MUB.normalizeHadamard]
+    rw [Matrix.smul_apply, smul_eq_mul, map_mul, Complex.conj_ofReal, mul_assoc]
+  have hzw : z - w = (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) *
+      (QuantumAlgorithm.Inner (fun i => H i j) ψ -
+        QuantumAlgorithm.Inner (fun i => H0 i j) ψ) := by
+    dsimp only [z, w]
+    rw [hscale H, hscale H0, ← mul_sub]
+  have hdiff : ‖z - w‖ ≤ QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+    rw [hzw, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hq0]
+    exact mul_le_mul_of_nonneg_left hraw_norm hq0
+  have hz_norm : ‖z‖ = QuantumAlgorithm.MUB.sixthAmplitude := by
+    apply (sq_eq_sq₀ (norm_nonneg z) hq0).mp
+    rw [← Complex.normSq_eq_norm_sq, hCan.2 j, QuantumAlgorithm.MUB.sixthAmplitude_sq]
+  have habs : |‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+    have h1 := abs_norm_sub_norm_le w z
+    rw [norm_sub_rev, hz_norm] at h1
+    exact h1.trans hdiff
+  refine ⟨habs, ?_⟩
+  have hw_le : ‖w‖ ≤ QuantumAlgorithm.MUB.sixthAmplitude * (1 + r_H) := by
+    have hupper := (abs_le.mp habs).2
+    linarith
+  have hsum_le : ‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude ≤
+      QuantumAlgorithm.MUB.sixthAmplitude * (2 + r_H) := by linarith
+  have hsum_nonneg : 0 ≤ ‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude :=
+    add_nonneg (norm_nonneg w) hq0
+  rw [Complex.normSq_eq_norm_sq]
+  calc
+    |‖w‖ ^ 2 - (1 : ℝ) / 6| =
+        |‖w‖ ^ 2 - QuantumAlgorithm.MUB.sixthAmplitude ^ 2| := by
+      rw [QuantumAlgorithm.MUB.sixthAmplitude_sq]
+    _ = |‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude| *
+          (‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude) := by
+      rw [show ‖w‖ ^ 2 - QuantumAlgorithm.MUB.sixthAmplitude ^ 2 =
+          (‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude) *
+            (‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude) by ring,
+        abs_mul, abs_of_nonneg hsum_nonneg]
+    _ ≤ (QuantumAlgorithm.MUB.sixthAmplitude * r_H) *
+        (QuantumAlgorithm.MUB.sixthAmplitude * (2 + r_H)) :=
+      mul_le_mul habs hsum_le hsum_nonneg ((abs_nonneg _).trans habs)
+    _ = QuantumAlgorithm.MUB.sixthAmplitude ^ 2 * r_H * (2 + r_H) := by ring
+    _ = (1 / 6 : ℝ) * r_H * (2 + r_H) := by
+      rw [QuantumAlgorithm.MUB.sixthAmplitude_sq]
+
+/-! ## §3. Unified Same-Input Bridge from `BasisMUBFamily` to Exclusion Consumers -/
+
+/-- The canonical dephased second-basis Hadamard matrix extracted deterministically
+from a four-basis family `b : Fin 4 → Basis6` in `four_basis_dephased_hadamard_representation`. -/
+noncomputable def dephasedFourBasisHadamard (b : Fin 4 → Basis6) :
+    Matrix (Fin 6) (Fin 6) ℂ :=
+  let A : Fin 4 → Matrix (Fin 6) (Fin 6) ℂ :=
+    fun r => basisCoordinateMatrix (b 0) (b r)
+  let H0 : Matrix (Fin 6) (Fin 6) ℂ := (Real.sqrt 6 : ℝ) • A 1
+  let rho : Fin 6 → ℂ := fun i => (starRingEnd ℂ) (H0 i 0)
+  let kappa : Fin 6 → ℂ := fun j => H0 0 0 * (starRingEnd ℂ) (H0 0 j)
+  Matrix.diagonal rho * H0 * Matrix.diagonal kappa
+
+private theorem sixthAmplitude_mul_sqrt6 :
+    QuantumAlgorithm.MUB.sixthAmplitude * Real.sqrt 6 = 1 := by
+  apply (sq_eq_sq₀ (mul_nonneg QuantumAlgorithm.MUB.sixthAmplitude_pos.le (Real.sqrt_nonneg 6))
+    zero_le_one).mp
+  rw [mul_pow, QuantumAlgorithm.MUB.sixthAmplitude_sq,
+    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+  norm_num
+
+/-- **Unified Same-Input Bridge**: for any complete four-MUB family `b : Fin 4 → Basis6`,
+the deterministic dephased matrix `H := dephasedFourBasisHadamard b` simultaneously satisfies:
+1. the full unnormalized Hadamard and dephasing contract required by the seed / Stage A / G32–G34
+   coverage chain, and
+2. existence of a `QState (Fin 6)` four-MUB family `B` with `B 0 = Ket`,
+   `B 1 = normalizeHadamard H`, and `CommonCandidate H` for all 12 vectors of `B 2` and `B 3`. -/
+theorem four_basis_dephased_same_input_bridge
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) :
+    let H := dephasedFourBasisHadamard b
+    Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
+    H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
+    (∀ i j, Complex.normSq (H i j) = 1) ∧
+    (∀ j, H 0 j = 1) ∧ (∀ i, H i 0 = 1) ∧
+    ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+      QuantumAlgorithm.MUB.IsFamily B ∧
+      (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
+      (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
+      (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+        QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
+          (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+  dsimp only
+  rcases four_basis_dephased_hadamard_representation b hb with
+    ⟨hCol, hRow, hFlat, hR0, hC0, hU0, hHU, _hUUnit, _hUPair, ⟨b', hb', _hb'0, hCoords⟩⟩
+  let H := dephasedFourBasisHadamard b
+  let B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+    fun r => columnsFromBasis (b' r)
+  have hFam : QuantumAlgorithm.MUB.IsFamily B :=
+    columns_from_family_isFamily b' hb'
+  have hB0 (j : Fin 6) : B 0 j = QuantumAlgorithm.Ket j := by
+    funext i
+    change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 0) i j =
+      QuantumAlgorithm.Ket j i
+    rw [hCoords 0, hU0, Matrix.one_apply, QuantumAlgorithm.ket_apply]
+  have hB1 (j : Fin 6) : B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j := by
+    funext i
+    change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 1) i j =
+      (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) * (dephasedFourBasisHadamard b) i j
+    rw [hCoords 1]
+    dsimp only [dephasedFourBasisHadamard]
+    rw [hHU]
+    simp only [Matrix.smul_apply, Complex.real_smul, ← mul_assoc]
+    have h1 : (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) * (Real.sqrt 6 : ℂ) = 1 := by
+      exact_mod_cast sixthAmplitude_mul_sqrt6
+    rw [h1, one_mul]
+  have hCan (p : QuantumAlgorithm.MUB6Global.Slot) :
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
+        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) := by
+    have hne0 : (0 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+      intro he
+      have hv := congrArg Fin.val he
+      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_zero] at hv
+      omega
+    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+      intro he
+      have hv := congrArg Fin.val he
+      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_one] at hv
+      omega
+    refine ⟨fun i => ?_, fun k => ?_⟩
+    · exact QuantumAlgorithm.MUB.coordinate_normSq_of_ket_basis B hFam 0
+        (QuantumAlgorithm.MUB6Global.extraIndex p.1) hB0 hne0 i p.2
+    · have hk := hFam.2 1 (QuantumAlgorithm.MUB6Global.extraIndex p.1) hne1 k p.2
+      rw [hB1 k] at hk
+      exact hk
+  exact ⟨hCol, hRow, hFlat, hR0, hC0, ⟨B, hFam, hB0, hB1, hCan⟩⟩
+
+/-- **Sun 48-Domain Same-Input Bridge**: a Frobenius enclosure
+`spectralFrobenius (dephasedFourBasisHadamard b - sourceCast A) ≤ eta` together with an accepted
+polynomial `CoverTree` on `phaseRoot` directly excludes `BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_frobenius_polynomial_cover
+    (b : Fin 4 → Basis6)
+    (A : QuantumAlgorithm.MUB6Root.QSource) (eta : ℚ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - QuantumAlgorithm.MUB6Root.sourceCast A) ≤ (eta : ℝ))
+    (c : QuantumAlgorithm.MUB6Root.CoverTree 5 48)
+    (hc : QuantumAlgorithm.MUB6Root.coverCheck
+      QuantumAlgorithm.MUB6Root.phaseTarget
+      (QuantumAlgorithm.MUB6Root.polynomialBoundsCheck A eta)
+      QuantumAlgorithm.MUB6Root.phaseRoot c = true) :
+    ¬ BasisMUBFamily b := by
+  intro hb
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨_hCol, _hRow, hFlat, _hR0, _hC0, ⟨B, hFam, hB0, hB1, _hCan⟩⟩
+  exact QuantumAlgorithm.MUB6Root.no_four_of_polynomial_cover
+    (dephasedFourBasisHadamard b) A eta
+    (flat_entry_norm_le_one (dephasedFourBasisHadamard b) hFlat)
+    (entry_sub_norm_le_of_frobenius_le (dephasedFourBasisHadamard b)
+      (QuantumAlgorithm.MUB6Root.sourceCast A) (eta : ℝ) hFrob)
+    c hc B hB0 hB1 hFam
+
+/-- **Stage C Same-Input Bridge on `dephasedFourBasisHadamard b`**:
+if all `CommonCandidate (dephasedFourBasisHadamard b)` states are covered by Stage C cycle balls
+whose compatibility graphs `(O, U)` exclude `TwoSixPattern O U`, then `¬ BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_dephased_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
+    (O U : ι → ι → Prop)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hO : ∀ a c ψ φ,
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+    (hU : ∀ a c ψ φ,
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+    (hcover : ∀ ψ,
+      QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+    ¬ BasisMUBFamily b := by
+  intro hb
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
+  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s hs O U
+    (fun _ ψ => QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ)
+    () hno (fun _ => hO) (fun _ => hU) B hCan (fun p => hcover _ (hCan p)) hFam
+
+/-- **Center-Ball Stage C Same-Input Bridge**: if `dephasedFourBasisHadamard b` lies within
+Frobenius radius `r_H` of a center matrix `H0`, and Stage C ball coverage + graph exclusion
+hold for `CenterPerturbedCandidate H0 r_H`, then `¬ BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_center_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
+    (O U : ι → ι → Prop)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hO : ∀ a c ψ φ,
+      CenterPerturbedCandidate H0 r_H ψ →
+      CenterPerturbedCandidate H0 r_H φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+    (hU : ∀ a c ψ φ,
+      CenterPerturbedCandidate H0 r_H ψ →
+      CenterPerturbedCandidate H0 r_H φ →
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+    (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+    ¬ BasisMUBFamily b := by
+  apply no_complete_four_bases_of_dephased_ball_graphs b v s hs O U hno
+  · intro a c ψ φ hψ hφ ha hc horth
+    exact hO a c ψ φ
+      (commonCandidate_imp_centerPerturbedCandidate _ H0 r_H hFrob ψ hψ)
+      (commonCandidate_imp_centerPerturbedCandidate _ H0 r_H hFrob φ hφ)
+      ha hc horth
+  · intro a c ψ φ hψ hφ ha hc hunb
+    exact hU a c ψ φ
+      (commonCandidate_imp_centerPerturbedCandidate _ H0 r_H hFrob ψ hψ)
+      (commonCandidate_imp_centerPerturbedCandidate _ H0 r_H hFrob φ hφ)
+      ha hc hunb
+  · intro ψ hψ
+    exact hcover ψ (commonCandidate_imp_centerPerturbedCandidate _ H0 r_H hFrob ψ hψ)
+
+/-- **Signed-Seed 8-Center Same-Input Bridge**: for any complete four-MUB family `b : Fin 4 → Basis6`
+whose deterministic dephased matrix `H := dephasedFourBasisHadamard b` lies in the closed
+nine-phase signed-seed ball `∑ k, s k^2 ≤ (1/32)^2`, the G34 grid-free eight-center localization
+and the `QState (Fin 6)` candidate-basis extraction hold simultaneously on the **exact same `H`**
+without external flatness or Gram hypotheses. -/
+theorem signed_seed_eight_center_same_input_bridge
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    let H := dephasedFourBasisHadamard b
+    (∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      SignedSeed.vertex b_sign ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
+      QuantumAlgorithm.spectralFrobenius
+        (completionBlockD H - SignedSeed.comparison (SignedSeed.vertex b_sign)) < 1 / 4) ∧
+    (∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+      QuantumAlgorithm.MUB.IsFamily B ∧
+      (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
+      (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
+      (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+        QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
+          (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+  dsimp only
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨hCol, hRow, hFlat, _hR0, _hC0, hB_pack⟩
+  exact ⟨SignedSeed.actual_source_grid_free_eight_centers
+    (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC, hB_pack⟩
+
+/-- **Signed-Seed Full-Matrix & Center-Perturbed Same-Input Bridge (G35 + Exclusion Bridge)**:
+for any complete four-MUB family `b : Fin 4 → Basis6` whose deterministic dephased matrix
+`H := dephasedFourBasisHadamard b` lies in the closed nine-phase signed-seed ball
+`∑ k, s k^2 ≤ (1/32)^2`, there exist a unitary sign matrix `b_sign`, a principal cycles-phase
+matrix `φ`, and a `QState (Fin 6)` four-MUB family `B` such that on the **exact same `H`**:
+1. `SignedSeed.fullCenter b_sign` is a genuine `6 × 6` complex Hadamard matrix in the single
+   permutation orbit of `SignedSeed.canonicalCenter`,
+2. `spectralFrobenius (H - SignedSeed.fullCenter b_sign) < 1 / 6` and the cycles-phase norm
+   satisfies `Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 < 3 / 100`, and
+3. all 12 vectors of `B 2` and `B 3` satisfy both `CommonCandidate H` and
+   `CenterPerturbedCandidate (SignedSeed.fullCenter b_sign) (1 / 6)`. -/
+theorem signed_seed_full_matrix_same_input_bridge
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    let H := dephasedFourBasisHadamard b
+    ∃ b_sign : Fin 2 → Fin 2 → Bool, ∃ φ : Fin 6 → Fin 6 → ℝ,
+      SignedSeed.goodSigns b_sign = true ∧
+      SignedSeed.vertex b_sign ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
+      ((SignedSeed.fullCenter b_sign)ᴴ * SignedSeed.fullCenter b_sign =
+        (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
+        SignedSeed.fullCenter b_sign * (SignedSeed.fullCenter b_sign)ᴴ =
+          (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
+        ∀ i j, Complex.normSq (SignedSeed.fullCenter b_sign i j) = 1) ∧
+      QuantumAlgorithm.spectralFrobenius
+        (H - SignedSeed.fullCenter b_sign) ^ 2 < 663169 / 26214400 ∧
+      QuantumAlgorithm.spectralFrobenius (H - SignedSeed.fullCenter b_sign) < 1 / 6 ∧
+      (∀ i j, |φ i j| ≤ 1 / 6) ∧
+      (∀ i j, H i j = SignedSeed.fullCenter b_sign i j *
+        Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ))) ∧
+      Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 ∧
+      Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 3 / 100 ∧
+      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B ∧
+        (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
+        (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
+            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) ∧
+          CenterPerturbedCandidate (SignedSeed.fullCenter b_sign) (1 / 6)
+            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+  dsimp only
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, hB0, hB1, hCan⟩⟩
+  obtain ⟨b_sign, φ, hgood, hunit, _hDSq, hFullSq, hFull, hφ, hPhase, _hSumSq, hSqrt36, hSqrt100⟩ :=
+    SignedSeed.actual_source_grid_free_full_matrix_with_cycles_phase
+      (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
+  refine ⟨b_sign, φ, hgood, hunit,
+    SignedSeed.fullCenter_is_complex_hadamard b_sign hgood,
+    hFullSq, hFull, hφ, hPhase, hSqrt36, hSqrt100,
+    ⟨B, hFam, hB0, hB1, fun p => ⟨hCan p,
+      commonCandidate_imp_centerPerturbedCandidate
+        (dephasedFourBasisHadamard b) (SignedSeed.fullCenter b_sign) (1 / 6)
+        hFull.le (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p)⟩⟩⟩
+
+end QuantumAlgorithm.OpenQuestions.MUB6
