@@ -1290,6 +1290,95 @@ example :
         (Fin.castAdd 4 k) = 0 :=
   @generalFourModeStageAJacobian_vecMul_seed
 
+noncomputable example :
+    (a : ℂ) → (b c : Fin 4 → ℂ) → (w : Fin 4 → ℝ) →
+      (D : Fin 16 → ℂ) → (Jtheta : Fin 4 → Fin 16 → ℂ) →
+      Matrix (Fin 20) (Fin 13) ℝ :=
+  @generalFourModeStageAJacobian
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (D : Fin 16 → ℂ)
+      (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ) (k : Fin 9),
+      (Fin.append (fun _ : Fin 4 => (0 : ℝ)) y ᵥ*
+          stageAJacobian a b c D (fun _ _ => 0) Jtheta)
+        (Fin.castAdd 4 k) = 0 :=
+  @stageAJacobian_zero_vecMul_seed
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+      (D : Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+      (y : Fin 16 → ℝ) (Rs h : ℝ),
+      stageALinearSupport
+          (generalFourModeStageAJacobian a b c w D Jtheta)
+          (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs h =
+        stageALinearSupport
+          (stageAJacobian a b c D (fun _ _ => 0) Jtheta)
+          (fun _ => 0) y Rs h :=
+  @generalFourModeStageAJacobian_linearSupport_eq
+
+example :
+    ∀ (D : Fin 16 → ℂ) (w : Fin 4 → ℝ) (y : Fin 16 → ℝ) (Rs Er : ℝ),
+      stageARemainderSupport D
+          (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs Er ≤
+        (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er :=
+  @generalFourModeStageAJacobian_remainderSupport_le_l1
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (D : Fin 16 → ℂ) (w : Fin 4 → ℝ) (y : Fin 16 → ℝ),
+        stageAConstantDefect a b c D
+            (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y =
+          stageAConstantDefect a b c D (fun _ => 0) y :=
+  @generalFourModeStageAJacobian_constantDefect_eq
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (Rs h Er m z2 : ℝ),
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        0 ≤ Er →
+        (∑ i : Fin 16,
+          Complex.normSq
+            (Dactual i - D i -
+              stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+          ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+            stageARemainderSupport D (fun _ => 0) y Rs Er) +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) :=
+  @general_four_mode_stage_a_cell_excluded_of_uncoupled
+
+/-- Concrete specialization of `generalFourModeStageAJacobian_constantDefect_eq` at the
+signed seed center `(-1, SignedSeed.signs, SignedSeed.signs)` via
+`signedSeed_stageASeedConstant_zero`. -/
+example
+    (D : Fin 16 → ℂ) (w : Fin 4 → ℝ) (y : Fin 16 → ℝ) :
+    stageAConstantDefect (-1) SignedSeed.signs SignedSeed.signs D
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y =
+      stageAConstantDefect (-1) SignedSeed.signs SignedSeed.signs D (fun _ => 0) y :=
+  generalFourModeStageAJacobian_constantDefect_eq
+    (-1) SignedSeed.signs SignedSeed.signs
+    signedSeed_stageASeedConstant_zero D w y
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -1347,5 +1436,11 @@ example :
 #print axioms actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
 #print axioms generalFourModeJSeed_align
 #print axioms generalFourModeStageAJacobian_vecMul_seed
+#print axioms generalFourModeStageAJacobian
+#print axioms stageAJacobian_zero_vecMul_seed
+#print axioms generalFourModeStageAJacobian_linearSupport_eq
+#print axioms generalFourModeStageAJacobian_remainderSupport_le_l1
+#print axioms generalFourModeStageAJacobian_constantDefect_eq
+#print axioms general_four_mode_stage_a_cell_excluded_of_uncoupled
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

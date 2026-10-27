@@ -817,6 +817,78 @@ example : ∀ (b : Fin 4 → Basis6),
                 (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) :=
   four_basis_signed_seed_canonical_column_u_compatible
 
+example : (Fin 2 → Fin 2 → Bool) → Fin 6 → QuantumAlgorithm.MUB6Global.Phase6 → ℝ → Prop :=
+  fullCenterColumnCandidateUCompatible
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ},
+    sc ≤ sc' →
+    fullCenterColumnCandidateUCompatible b j vc sc →
+    fullCenterColumnCandidateUCompatible b j vc sc' :=
+  fullCenterColumnCandidateUCompatible_mono
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6),
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc) =
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (permutePhase6 (SignedSeed.centerRowPerm b) vc)) :=
+  cycleVector_fullCenterColumnPhase_candidate_inner_eq
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    fullCenterColumnCandidateUCompatible b j vc sc ↔
+      canonicalColumnCandidateUCompatible
+        (SignedSeed.centerColPerm b j)
+        (permutePhase6 (SignedSeed.centerRowPerm b) vc) sc :=
+  fullCenterColumnCandidateUCompatible_permutePhase6_iff
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
+    fullCenterColumnCandidateUCompatible b j (fullCenterColumnPhase b k) (1 / 36) ↔
+      ballPairUnbiasedGraph (fullCenterColumnPhase b) (fun _ => 1 / 36) j k :=
+  fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_iff
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) {sc : ℝ},
+    sc ≤ 1 / 36 →
+    ¬ fullCenterColumnCandidateUCompatible b j (fullCenterColumnPhase b k) sc :=
+  not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+
+example : ∀ (b : Fin 4 → Basis6),
+    BasisMUBFamily b →
+    ∀ (s : Fin 9 → ℝ),
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+        (fun j : Fin 4 => SignedSeed.signs j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+        (fun i : Fin 4 => SignedSeed.signs i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ b_sign : Fin 2 → Fin 2 → Bool,
+        SignedSeed.goodSigns b_sign = true ∧
+        ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+          QuantumAlgorithm.MUB.IsFamily B ∧
+          (∀ j : Fin 6, B 0 j = QuantumAlgorithm.Ket j) ∧
+          (∀ j : Fin 6,
+            QuantumAlgorithm.MUB6Global.InBall
+              (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j)) ∧
+          (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+            (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+              0 ≤ sc →
+              QuantumAlgorithm.MUB6Global.InBall vc sc
+                (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+              ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc sc) ∧
+            (∀ (k : Fin 6) (sc : ℝ),
+              0 ≤ sc → sc ≤ 1 / 36 →
+              ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b_sign k) sc
+                (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) :=
+  four_basis_signed_seed_fullCenter_column_u_compatible
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -1144,6 +1216,79 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
     ⟨fun vc hψ j => (hU p).1 vc (2 / 125 : ℝ) (by norm_num) hψ j,
       fun k => (hU p).2 k (1 / 36 : ℝ) (by norm_num) (le_refl (1 / 36))⟩⟩
 
+/-- Concrete specialization of `cycleVector_fullCenterColumnPhase_candidate_inner_eq` and
+`fullCenterColumnCandidateUCompatible_permutePhase6_iff` at
+`SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column `4`, and Stage C fine cycle radius
+`sc = 2 / 125 = 0.016`. -/
+example (vc : QuantumAlgorithm.MUB6Global.Phase6) :
+    let b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b0 4))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc) =
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b0 4)))
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (permutePhase6 (SignedSeed.centerRowPerm b0) vc)) ∧
+    (fullCenterColumnCandidateUCompatible b0 4 vc (2 / 125 : ℝ) ↔
+      canonicalColumnCandidateUCompatible
+        (SignedSeed.centerColPerm b0 4)
+        (permutePhase6 (SignedSeed.centerRowPerm b0) vc) (2 / 125 : ℝ)) :=
+  ⟨cycleVector_fullCenterColumnPhase_candidate_inner_eq
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 vc,
+    fullCenterColumnCandidateUCompatible_permutePhase6_iff
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 vc (2 / 125 : ℝ)⟩
+
+/-- Concrete non-vacuous specializations of
+`not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le` at
+`SignedSeed.canonicalSigns` (`(0, 0)`, `sc = 1 / 36`) and
+`SignedSeed.flipCol1 SignedSeed.canonicalSigns` (`(4, 5)`, `sc = 0` and `sc = 2 / 125 = 0.016`). -/
+example :
+    ¬ fullCenterColumnCandidateUCompatible SignedSeed.canonicalSigns 0
+      (fullCenterColumnPhase SignedSeed.canonicalSigns 0) (1 / 36 : ℝ) ∧
+    ¬ fullCenterColumnCandidateUCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 5) (0 : ℝ) ∧
+    ¬ fullCenterColumnCandidateUCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 5) (2 / 125 : ℝ) :=
+  ⟨not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+      SignedSeed.canonicalSigns 0 0 (le_refl (1 / 36)),
+    not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 5 (by norm_num : (0 : ℝ) ≤ 1 / 36),
+    not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 5 (by norm_num : (2 / 125 : ℝ) ≤ 1 / 36)⟩
+
+/-- Concrete specialization of `four_basis_signed_seed_fullCenter_column_u_compatible` at
+Stage C fine cycle radius `sc = 2 / 125 = 0.016` and signed-center column radius `1 / 36`. -/
+example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6),
+            QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ)
+              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc (2 / 125 : ℝ)) ∧
+          (∀ k : Fin 6,
+            ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b_sign k) (1 / 36 : ℝ)
+              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+  obtain ⟨b_sign, hgood, B, hFam, _hB0, _hColBall, hU⟩ :=
+    four_basis_signed_seed_fullCenter_column_u_compatible b hb s hEnergy hE hB hC
+  exact ⟨b_sign, hgood, B, hFam, fun p =>
+    ⟨fun vc hψ j => (hU p).1 vc (2 / 125 : ℝ) (by norm_num) hψ j,
+      fun k => (hU p).2 k (1 / 36 : ℝ) (by norm_num) (le_refl (1 / 36))⟩⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -1214,5 +1359,12 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnCandidateUCompatible_canonicalColumnPhase_iff
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_canonical_column_u_compatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterColumnCandidateUCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterColumnCandidateUCompatible_mono
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_fullCenterColumnPhase_candidate_inner_eq
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterColumnCandidateUCompatible_permutePhase6_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_fullCenter_column_u_compatible
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression

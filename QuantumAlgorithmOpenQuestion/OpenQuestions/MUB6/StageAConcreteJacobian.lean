@@ -42,7 +42,11 @@ We prove:
    `--` modes) rejection `signed_seed_two_mode_rejected_cell_stage_a_excluded` with
    exact rational margin `287 / 6144 > 0`, concrete full 4-mode (`w = ![3/2, 3/2, 3/2, 3/2]`)
    rejection `signed_seed_full_four_mode_rejected_cell_stage_a_excluded`, general-center
-   4-mode seed column cancellation `generalFourModeStageAJacobian_vecMul_seed`, and the
+   4-mode seed column cancellation `generalFourModeStageAJacobian_vecMul_seed` with
+   general-center support/defect reductions `generalFourModeStageAJacobian_linearSupport_eq`,
+   `generalFourModeStageAJacobian_remainderSupport_le_l1`,
+   `generalFourModeStageAJacobian_constantDefect_eq`, and cell exclusion reduction
+   `general_four_mode_stage_a_cell_excluded_of_uncoupled`, and the
    end-to-end source-to-48-bin rejection theorems
    `actual_source_surviving_cells_via_stage_a_jacobian`,
    `actual_source_surviving_cells_via_coupled_stage_a_jacobian`,
@@ -3381,5 +3385,133 @@ theorem generalFourModeStageAJacobian_vecMul_seed
     (generalFourModeJSeed a b c w) Jtheta
     (fun r i => w r * (D i).re) y
     (generalFourModeJSeed_align a b c w D) k
+
+/-- Concrete `20 × 13` Stage-A Jacobian matrix at an arbitrary seed center `(a, b, c)`
+and comparison center `D` with 4-mode seed-comparison coupling `generalFourModeJSeed a b c w`. -/
+noncomputable def generalFourModeStageAJacobian
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ) :
+    Matrix (Fin 20) (Fin 13) ℝ :=
+  stageAJacobian a b c D (generalFourModeJSeed a b c w) Jtheta
+
+/-- At `Jseed = 0` and dual seed multiplier `x = 0`, all 9 seed columns of
+`stageAJacobian` vanish identically. -/
+theorem stageAJacobian_zero_vecMul_seed
+    (a : ℂ) (b c : Fin 4 → ℂ) (D : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ) (k : Fin 9) :
+    (Fin.append (fun _ : Fin 4 => (0 : ℝ)) y ᵥ*
+        stageAJacobian a b c D (fun _ _ => 0) Jtheta)
+      (Fin.castAdd 4 k) = 0 := by
+  rw [stageAJacobian_vecMul_seed]
+  simp only [zero_mul, mul_zero, Complex.zero_re, Finset.sum_const_zero, add_zero]
+
+/-- Choosing the dual seed multiplier `x r = -(∑ i, y i * (D i).re) * w r` reduces
+`stageALinearSupport` of `generalFourModeStageAJacobian` to the uncoupled `Jseed = 0, x = 0`
+linear support at any center `(a, b, c)` and comparison center `D`. -/
+theorem generalFourModeStageAJacobian_linearSupport_eq
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ) (Rs h : ℝ) :
+    stageALinearSupport
+        (generalFourModeStageAJacobian a b c w D Jtheta)
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs h =
+      stageALinearSupport
+        (stageAJacobian a b c D (fun _ _ => 0) Jtheta)
+        (fun _ => 0) y Rs h := by
+  dsimp only [stageALinearSupport, generalFourModeStageAJacobian]
+  simp only [generalFourModeStageAJacobian_vecMul_seed,
+    stageAJacobian_zero_vecMul_seed,
+    stageAJacobian_vecMul_theta]
+
+/-- Explicit `ℓ₁`-weighted upper bound on `stageARemainderSupport` for the general-center
+4-mode dual seed multiplier `x r = -(∑ i, y i * (D i).re) * w r`. -/
+theorem generalFourModeStageAJacobian_remainderSupport_le_l1
+    (D : Fin 16 → ℂ) (w : Fin 4 → ℝ) (y : Fin 16 → ℝ) (Rs Er : ℝ) :
+    stageARemainderSupport D
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs Er ≤
+      (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+        stageARemainderSupport D (fun _ => 0) y Rs Er := by
+  let c : ℝ := ∑ i : Fin 16, y i * (D i).re
+  have hNeg :
+      (fun r : Fin 4 => -c * w r) = (fun r : Fin 4 => -(c * w r)) := by
+    funext r
+    ring
+  have hAbs :
+      (∑ r : Fin 4, |c * w r|) = |c| * (∑ r : Fin 4, |w r|) := by
+    simp_rw [abs_mul]
+    rw [← Finset.mul_sum]
+  have hBase := signedSeedFourModeStageAJacobian_remainderSupport_le_l1
+    D (fun r : Fin 4 => c * w r) y Rs Er
+  change stageARemainderSupport D (fun r : Fin 4 => -c * w r) y Rs Er ≤
+    (Rs ^ 2 / 2) * |c| * (∑ r : Fin 4, |w r|) +
+      stageARemainderSupport D (fun _ => 0) y Rs Er
+  rw [hNeg]
+  rw [hAbs, ← mul_assoc] at hBase
+  exact hBase
+
+/-- At any exact vanishing-constant seed center (`∀ r, stageASeedConstant a b c r = 0`),
+the dual seed multiplier `x` does not change `stageAConstantDefect`. -/
+theorem generalFourModeStageAJacobian_constantDefect_eq
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (D : Fin 16 → ℂ) (w : Fin 4 → ℝ) (y : Fin 16 → ℝ) :
+    stageAConstantDefect a b c D
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y =
+      stageAConstantDefect a b c D (fun _ => 0) y := by
+  dsimp only [stageAConstantDefect]
+  simp only [hConst, mul_zero, Finset.sum_const_zero, zero_add]
+
+/-- General-center 4-mode Stage-A cell exclusion reduction: at any unit seed center `(a, b, c)`
+with vanishing seed constants (`∀ r, stageASeedConstant a b c r = 0`), if the uncoupled
+`Jseed = 0, x = 0` certificate has positive margin exceeding the 4-mode seed remainder
+overhead `(Rs ^ 2 / 2) * |∑ i, y i * (D i).re| * (∑ r, |w r|)`, then any candidate
+completion `Dactual` on the coupled 4-mode `(s, theta)` cell with seed perturbation
+`generalFourModeJSeed a b c w` is excluded from being entrywise unit-modulus. -/
+theorem general_four_mode_stage_a_cell_excluded_of_uncoupled
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 : ℝ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hEr : 0 ≤ Er)
+    (hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) := by
+  have hLin := generalFourModeStageAJacobian_linearSupport_eq a b c w D Jtheta y Rs h
+  dsimp only [generalFourModeStageAJacobian] at hLin
+  have hRemLe := generalFourModeStageAJacobian_remainderSupport_le_l1 D w y Rs Er
+  have hDef := generalFourModeStageAJacobian_constantDefect_eq a b c hConst D w y
+  exact not_stage_a_cell_of_jacobian_certificate
+    a b c D Dactual (generalFourModeJSeed a b c w) Jtheta
+    (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y s theta
+    Rs h Er m z2 ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ
+    (by linarith [hLin, hRemLe, hDef, hMargin])
 
 end QuantumAlgorithm.OpenQuestions.MUB6

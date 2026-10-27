@@ -1808,4 +1808,145 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
     exact not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le k k hsc_le
       (((hObs p).2 (canonicalColumnPhase k) sc hsc0 hψ k).1)
 
+/-- Analytic Stage C `U`-compatibility between column `j` of the signed Hadamard center
+`SignedSeed.fullCenter b` (at cycle radius `1 / 36`) and an arbitrary candidate cycle ball
+`(vc, sc)`. -/
+def fullCenterColumnCandidateUCompatible
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc)
+
+/-- Monotonicity of `fullCenterColumnCandidateUCompatible` in the candidate ball radius `sc`. -/
+theorem fullCenterColumnCandidateUCompatible_mono
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ}
+    (hle : sc ≤ sc')
+    (h : fullCenterColumnCandidateUCompatible b j vc sc) :
+    fullCenterColumnCandidateUCompatible b j vc sc' := by
+  unfold fullCenterColumnCandidateUCompatible at h ⊢
+  have hpos : 0 ≤ 2 * Real.pi / Real.sqrt 6 := by positivity
+  exact h.trans (mul_le_mul_of_nonneg_left (by linarith) hpos)
+
+/-- Exact permutation-orbit inner-product identity between column `j` of `fullCenterColumnPhase b`
+and an arbitrary candidate phase `vc`. -/
+theorem cycleVector_fullCenterColumnPhase_candidate_inner_eq
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) :
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc) =
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (permutePhase6 (SignedSeed.centerRowPerm b) vc)) := by
+  rw [← inner_permuteState (SignedSeed.centerRowPerm b),
+    permuteState_cycleVector, permuteState_cycleVector,
+    permutePhase6_fullCenterColumnPhase]
+
+/-- `fullCenterColumnCandidateUCompatible` for center `b` and column `j` is equivalent under
+row/column permutation to `canonicalColumnCandidateUCompatible` for column `centerColPerm b j`
+and permuted candidate phase `permutePhase6 (centerRowPerm b) vc`. -/
+theorem fullCenterColumnCandidateUCompatible_permutePhase6_iff
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) :
+    fullCenterColumnCandidateUCompatible b j vc sc ↔
+      canonicalColumnCandidateUCompatible
+        (SignedSeed.centerColPerm b j)
+        (permutePhase6 (SignedSeed.centerRowPerm b) vc) sc := by
+  unfold fullCenterColumnCandidateUCompatible canonicalColumnCandidateUCompatible
+  rw [cycleVector_fullCenterColumnPhase_candidate_inner_eq]
+
+/-- When `(vc, sc) = (fullCenterColumnPhase b k, 1 / 36)`, `fullCenterColumnCandidateUCompatible`
+coincides with `ballPairUnbiasedGraph (fullCenterColumnPhase b) (fun _ => 1 / 36) j k`. -/
+theorem fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_iff
+    (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
+    fullCenterColumnCandidateUCompatible b j (fullCenterColumnPhase b k) (1 / 36) ↔
+      ballPairUnbiasedGraph (fullCenterColumnPhase b) (fun _ => 1 / 36) j k := by
+  rfl
+
+/-- No signed-center column phase `fullCenterColumnPhase b k` with radius `sc ≤ 1 / 36`
+is analytically `U`-compatible with any signed-center column `j` at radius `1 / 36`. -/
+theorem not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+    (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) {sc : ℝ} (hsc : sc ≤ 1 / 36) :
+    ¬ fullCenterColumnCandidateUCompatible b j (fullCenterColumnPhase b k) sc := by
+  intro h
+  exact not_ballPairUnbiasedGraph_fullCenterColumnPhase b j k
+    (fullCenterColumnCandidateUCompatible_mono b j (fullCenterColumnPhase b k) hsc h)
+
+/-- End-to-end 8-center Stage C analytic `U`-compatibility and column-ball disjointness
+theorem for any 4-basis MUB family in the closed signed-seed ball `∑ s_k^2 ≤ (1/32)^2`:
+there exists a good sign vertex `b_sign` such that the dephased basis family `B` has all 6 columns
+of basis 1 inside `InBall (fullCenterColumnPhase b_sign j) (1 / 36)`, every candidate ball
+`(vc, sc)` containing any 3rd/4th-basis state `B (extraIndex p.1) p.2` is simultaneously
+`fullCenterColumnCandidateUCompatible b_sign j vc sc` with all 6 columns `j`, and no
+3rd/4th-basis state can lie in `InBall (fullCenterColumnPhase b_sign k) sc` for `0 ≤ sc ≤ 1 / 36`. -/
+theorem four_basis_signed_seed_fullCenter_column_u_compatible
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B ∧
+        (∀ j : Fin 6, B 0 j = QuantumAlgorithm.Ket j) ∧
+        (∀ j : Fin 6,
+          QuantumAlgorithm.MUB6Global.InBall
+            (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j)) ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+            0 ≤ sc →
+            QuantumAlgorithm.MUB6Global.InBall vc sc
+              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc sc) ∧
+          (∀ (k : Fin 6) (sc : ℝ),
+            0 ≤ sc → sc ≤ 1 / 36 →
+            ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b_sign k) sc
+              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, hB0, hB1, _hCan⟩⟩
+  obtain ⟨b_sign, hgood, hcols⟩ :=
+    SignedSeed.actual_source_columns_in_cycle_ball
+      (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
+  have hColBall (j : Fin 6) :
+      QuantumAlgorithm.MUB6Global.InBall
+        (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j) := by
+    rw [hB1 j]
+    exact hcols j
+  have hU (p : QuantumAlgorithm.MUB6Global.Slot)
+      (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
+      (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc
+        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))
+      (j : Fin 6) :
+      fullCenterColumnCandidateUCompatible b_sign j vc sc := by
+    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+      intro he
+      have hv := congrArg Fin.val he
+      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_one] at hv
+      omega
+    have hunb :
+        Complex.normSq
+          (QuantumAlgorithm.Inner (B 1 j)
+            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
+      hFam.2 1 (QuantumAlgorithm.MUB6Global.extraIndex p.1) hne1 j p.2
+    exact fullCenter_column_ball_candidate_center_overlap_bound
+      b_sign j (1 / 36) vc sc (by norm_num) hsc
+      (B 1 j) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (hColBall j) hψ hunb
+  refine ⟨b_sign, hgood, B, hFam, hB0, hColBall, fun p => ⟨hU p, ?_⟩⟩
+  intro k sc hsc0 hsc_le hψ
+  exact not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
+    b_sign k k hsc_le (hU p (fullCenterColumnPhase b_sign k) sc hsc0 hψ k)
+
 end QuantumAlgorithm.OpenQuestions.MUB6
