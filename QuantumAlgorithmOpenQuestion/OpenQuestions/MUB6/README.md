@@ -1,6 +1,6 @@
 # 六维 MUB：完整模型、归约与条件证书
 
-长期研究包：[mub6](../../../OPEN-QUESTIONS/mub6/README.md)；唯一当前数学快照：[proof-plan](../../../OPEN-QUESTIONS/mub6/proof-plan.md)。公共入口为 `QuantumAlgorithm.OpenQuestions.MUB6`，两分支全部数学模块接入同一子聚合，`QuantumAlgorithm.OpenQuestions` 只导入该入口。既有 namespace/FQN 不改名：603接口主要在 `QuantumAlgorithm.MUB`，631接口在 `QuantumAlgorithm.OpenQuestions.MUB6`。
+长期研究包：[mub6](../../../pursuits/mub6/README.md)；唯一当前数学快照：[proof-plan](../../../pursuits/mub6/proof-plan.md)。公共入口为 `QuantumAlgorithm.OpenQuestions.MUB6`，两分支全部数学模块接入同一子聚合，`QuantumAlgorithm.OpenQuestions` 只导入该入口。既有 namespace/FQN 不改名：603接口主要在 `QuantumAlgorithm.MUB`，631接口在 `QuantumAlgorithm.OpenQuestions.MUB6`。
 
 | 模块组 | 实际作用与边界 |
 | --- | --- |
@@ -32,4 +32,4 @@
 
 严格回归归 [verification/Tests](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/docs/dev-doc/lean-validation.md)，保留两套原消费者、全binder绑定、真实非实/端点/零半径fixture以及新增完整模型/同cell组合回归。既有验证只绑定原实际版本，当前组合必须重验，不使用本机私有 `MUB6Research` 图。
 
-论文统一身份与coverage缺口见研究包；不将源级组合、局部编译、公理打印或有限数据接受称作 `¬FourBasesExist` / `N(6)=3`，不为绕过metadata移走有明确来源的成果。已有成果按[吸收清单](../../../OPEN-QUESTIONS/mub6/absorption.md)整理；实际来源准入、当前版本验证及合并状态由PR记账，不提前宣称main入库。G32/G33的完整通用类型另由 `Tests.MUB6AbsorptionRegression` 绑定；完整H半径草稿保留为研究材料，不是本目录的已证接口。
+论文统一身份与coverage缺口见研究包；不将源级组合、局部编译、公理打印或有限数据接受称作 `¬FourBasesExist` / `N(6)=3`，不为绕过metadata移走有明确来源的成果。已有成果按[吸收清单](../../../pursuits/mub6/absorption.md)整理；实际来源准入、当前版本验证及合并状态由PR记账，不提前宣称main入库。G32/G33的完整通用类型另由 `Tests.MUB6AbsorptionRegression` 绑定；完整H半径草稿保留为研究材料，不是本目录的已证接口。
