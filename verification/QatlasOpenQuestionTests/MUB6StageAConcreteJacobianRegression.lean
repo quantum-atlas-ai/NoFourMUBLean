@@ -800,6 +800,111 @@ example
   refine ⟨jt, ?_, h24, h39⟩
   exact decide_eq_false (by omega)
 
+example :
+    ∀ (s : Fin 9 → ℝ),
+      (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0 →
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0 →
+      ∀ r : Fin 4,
+        stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s r ^ 2 ≤
+          (1 / 2048 : ℝ) ^ 2 :=
+  @signedSeed_stageASeedLinear_sq_le
+
+example :
+    ∀ (w : Fin 4 → ℝ) (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (i : Fin 16),
+      stageALinearPerturbation (signedSeedFourModeJSeed w) Jtheta s (fun _ => 0) i =
+        ((∑ r : Fin 4, w r *
+          stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s r : ℝ) : ℂ) :=
+  @stageALinearPerturbation_fourMode_zero
+
+example :
+    ∀ (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (i : Fin 16),
+      stageALinearPerturbation signedSeedTwoModeJSeed Jtheta s (fun _ => 0) i =
+        (((3 / 2 : ℝ) *
+            stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0 +
+          (3 / 2 : ℝ) *
+            stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 2 : ℝ) : ℂ) :=
+  @stageALinearPerturbation_twoMode_zero
+
+example :
+    ∀ (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ),
+      (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0 →
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0 →
+      (∑ i : Fin 16,
+        Complex.normSq
+          (stageALinearPerturbation signedSeedTwoModeJSeed Jtheta s (fun _ => 0) i)) ≤
+        (3 / 512 : ℝ) ^ 2 :=
+  @sum_normSq_stageALinearPerturbation_twoMode_le
+
+example :
+    ∀ (Rs A : ℝ),
+      0 ≤ Rs →
+      Rs ≤ 1 / 32 →
+      0 ≤ A →
+      A ≤ 2 →
+      SignedSeed.budget Rs A ≤ 27 / 256 :=
+  @signedSeed_budget_le_27_div_256
+
+/-- Concrete evaluation of `signedSeed_budget_le_27_div_256` at `Rs = 1/32, A = 2`. -/
+example : SignedSeed.budget (1 / 32) 2 ≤ 27 / 256 :=
+  signedSeed_budget_le_27_div_256 (1 / 32) 2
+    (by norm_num) (le_refl _) (by norm_num) (le_refl _)
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ),
+      (∀ i j, Complex.normSq (H i j) = 1) →
+      Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE H = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ ja : Fin 128, ∃ jt : Fin 64, ∃ jb jc : Fin 256,
+        24 ≤ jt.val ∧ jt.val ≤ 39 ∧
+        let U := unitaryRadianMatrix
+          (2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256))
+          (SignedSeed.mixAngle jt)
+          (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
+          (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
+        QuantumAlgorithm.spectralFrobenius
+          (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
+  @actual_source_surviving_cells_via_two_mode_stage_a_jacobian
+
+/-- Concrete consumer of `actual_source_surviving_cells_via_two_mode_stage_a_jacobian`
+certifying that any actual source in the closed signed-seed ball (`Rs = 1/32`) lands in
+an unrejected mixing bin (`SignedSeed.rejectMixing jt = false`) via the simultaneous
+2-mode (`b` and `c` `--` modes) certificate (`x = ![-3/2, 0, -3/2, 0]`). -/
+example
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ jt : Fin 64, SignedSeed.rejectMixing jt = false ∧ 24 ≤ jt.val ∧ jt.val ≤ 39 := by
+  obtain ⟨_ja, jt, _jb, _jc, h24, h39, _hDist⟩ :=
+    actual_source_surviving_cells_via_two_mode_stage_a_jacobian
+      H s hFlat hColumn hRow hEnergy hE hB hC
+  refine ⟨jt, ?_, h24, h39⟩
+  exact decide_eq_false (by omega)
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -837,5 +942,11 @@ example
 #print axioms signedSeed_budget_le_61_div_512
 #print axioms normSq_sub_le_weighted
 #print axioms actual_source_surviving_cells_via_coupled_stage_a_jacobian
+#print axioms signedSeed_stageASeedLinear_sq_le
+#print axioms stageALinearPerturbation_fourMode_zero
+#print axioms stageALinearPerturbation_twoMode_zero
+#print axioms sum_normSq_stageALinearPerturbation_twoMode_le
+#print axioms signedSeed_budget_le_27_div_256
+#print axioms actual_source_surviving_cells_via_two_mode_stage_a_jacobian
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

@@ -1451,4 +1451,144 @@ theorem not_twoSixPattern_canonicalColumnPhase :
   rintro ⟨label, _hO, hU⟩
   exact not_ballPairUnbiasedGraph_canonicalColumnPhase (label (0, 0)) (label (1, 0)) (hU 0 0)
 
+/-- The `j`-th column cycle-phase profile of `SignedSeed.fullCenter b` as a `Phase6` vector. -/
+noncomputable def fullCenterColumnPhase
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+  fun i => SignedSeed.fullCenterCyclePhase b i j
+
+/-- Permuting the `j`-th column cycle-phase profile of `SignedSeed.fullCenter b` by
+`SignedSeed.centerRowPerm b` yields the `SignedSeed.centerColPerm b j`-th canonical column
+cycle-phase profile. -/
+theorem permutePhase6_fullCenterColumnPhase
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) :
+    permutePhase6 (SignedSeed.centerRowPerm b) (fullCenterColumnPhase b j) =
+      canonicalColumnPhase (SignedSeed.centerColPerm b j) := by
+  funext i
+  simp only [permutePhase6, fullCenterColumnPhase, canonicalColumnPhase,
+    SignedSeed.fullCenterCyclePhase, Equiv.apply_symm_apply]
+
+/-- Exact complex inner-product invariance reducing any pair of column cycle vectors of
+`SignedSeed.fullCenter b` to the corresponding `SignedSeed.centerColPerm b`-reindexed columns
+of `SignedSeed.canonicalCenter`. -/
+theorem cycleVector_fullCenterColumnPhase_inner_eq
+    (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b k)) =
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b k))) := by
+  rw [← inner_permuteState (SignedSeed.centerRowPerm b),
+    permuteState_cycleVector, permuteState_cycleVector,
+    permutePhase6_fullCenterColumnPhase, permutePhase6_fullCenterColumnPhase]
+
+/-- Complete classification of the `6 × 6` column orthogonality compatibility graph at radius
+`1 / 36` for every signed center `b`: `ballPairOrthogonalGraph (fullCenterColumnPhase b)
+canonicalColumnRadius j k` holds iff `j ≠ k` (the off-diagonal complete graph `K_6`). -/
+theorem ballPairOrthogonalGraph_fullCenterColumnPhase_iff
+    (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
+    ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius j k ↔ j ≠ k := by
+  have heq :
+      ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius j k ↔
+        ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius
+          (SignedSeed.centerColPerm b j) (SignedSeed.centerColPerm b k) := by
+    unfold ballPairOrthogonalGraph canonicalColumnRadius
+    rw [cycleVector_fullCenterColumnPhase_inner_eq]
+  rw [heq, ballPairOrthogonalGraph_canonicalColumnPhase_iff,
+    (SignedSeed.centerColPerm b).injective.ne_iff]
+
+/-- Complete classification of the `6 × 6` column unbiasedness compatibility graph at radius
+`1 / 36` for every signed center `b`: `ballPairUnbiasedGraph (fullCenterColumnPhase b)
+canonicalColumnRadius j k` is false for all `36` pairs `(j, k)`. -/
+theorem not_ballPairUnbiasedGraph_fullCenterColumnPhase
+    (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
+    ¬ ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius j k := by
+  intro h
+  unfold ballPairUnbiasedGraph canonicalColumnRadius at h
+  rw [cycleVector_fullCenterColumnPhase_inner_eq] at h
+  exact not_ballPairUnbiasedGraph_canonicalColumnPhase
+    (SignedSeed.centerColPerm b j) (SignedSeed.centerColPerm b k) h
+
+/-- For every signed center `b`, the six column balls of `SignedSeed.fullCenter b` at radius
+`1 / 36` exclude `TwoSixPattern` under their analytic compatibility graphs. -/
+theorem not_twoSixPattern_fullCenterColumnPhase
+    (b : Fin 2 → Fin 2 → Bool) :
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius)
+      (ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius) := by
+  rintro ⟨label, _hO, hU⟩
+  exact not_ballPairUnbiasedGraph_fullCenterColumnPhase b (label (0, 0)) (label (1, 0)) (hU 0 0)
+
+/-! ## §7. Candidate-to-Cycle-Ball Center Overlap Transport -/
+
+/-- Every Stage C center vector `cycleVector v` lies in its own cycle ball of radius `0`. -/
+theorem cycleVector_mem_inBall_zero
+    (v : QuantumAlgorithm.MUB6Global.Phase6) :
+    QuantumAlgorithm.MUB6Global.InBall v 0
+      (QuantumAlgorithm.MUB6Global.cycleVector v) := by
+  refine ⟨0, 1, by simp, by simp, Complex.normSq_one, ?_⟩
+  funext i
+  simp
+
+/-- **Frobenius-to-Cycle-Ball Center Overlap Transport**: if a state `ψ` satisfies both
+`CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ` and `InBall vc sc ψ` (`0 ≤ sc`),
+then for every canonical column `j : Fin 6`, the center overlap magnitude
+`‖⟨cycleVector (canonicalColumnPhase j), cycleVector vc⟩‖` lies within
+`sixthAmplitude * r_H + (2π / √6) * sc` of `sixthAmplitude`. -/
+theorem centerPerturbedCandidate_inBall_center_overlap_bound
+    (r_H : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (hsc : 0 ≤ sc) (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+        (2 * Real.pi / Real.sqrt 6) * sc := by
+  have h1 :
+      |‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ‖ -
+        QuantumAlgorithm.MUB.sixthAmplitude| ≤
+        QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+    unfold canonicalColumnPhase
+    rw [← normalizeHadamard_canonicalCenter_eq_cycleVector j]
+    exact (hCan.2 j).1
+  have h2 := inBall_pair_inner_norm_diff_le (canonicalColumnPhase j) vc 0 sc
+    le_rfl hsc
+    (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ
+    (cycleVector_mem_inBall_zero (canonicalColumnPhase j)) hψ
+  rw [zero_add, abs_sub_comm] at h2
+  have htri := abs_sub_le
+    ‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖
+    ‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ‖
+    QuantumAlgorithm.MUB.sixthAmplitude
+  linarith
+
+/-- **Column-Cycle-Ball-to-Candidate Center Overlap Transport**: if a second-basis column state
+`col_j ∈ InBall (canonicalColumnPhase j) s_col` (`0 ≤ s_col`) is mutually unbiased to a candidate
+state `ψ ∈ InBall vc sc` (`0 ≤ sc`), then the center overlap magnitude
+`‖⟨cycleVector (canonicalColumnPhase j), cycleVector vc⟩‖` lies within
+`(2π / √6) * (s_col + sc)` of `sixthAmplitude`. -/
+theorem canonical_column_ball_candidate_center_overlap_bound
+    (j : Fin 6) (s_col : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (hs_col : 0 ≤ s_col) (hsc : 0 ≤ sc)
+    (col_j ψ : QuantumAlgorithm.QState (Fin 6))
+    (hcol : QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase j) s_col col_j)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      (2 * Real.pi / Real.sqrt 6) * (s_col + sc) := by
+  by_contra hnot
+  exact inBall_pair_inner_normSq_ne_one_div_six
+    (canonicalColumnPhase j) vc s_col sc hs_col hsc (not_le.mp hnot) col_j ψ hcol hψ hunb
+
 end QuantumAlgorithm.OpenQuestions.MUB6

@@ -630,6 +630,71 @@ example :
       (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) :=
   not_twoSixPattern_canonicalColumnPhase
 
+noncomputable example : (Fin 2 → Fin 2 → Bool) → Fin 6 → QuantumAlgorithm.MUB6Global.Phase6 :=
+  fullCenterColumnPhase
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6),
+    permutePhase6 (SignedSeed.centerRowPerm b) (fullCenterColumnPhase b j) =
+      canonicalColumnPhase (SignedSeed.centerColPerm b j) :=
+  permutePhase6_fullCenterColumnPhase
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b k)) =
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
+      (QuantumAlgorithm.MUB6Global.cycleVector
+        (canonicalColumnPhase (SignedSeed.centerColPerm b k))) :=
+  cycleVector_fullCenterColumnPhase_inner_eq
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
+    ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius j k ↔ j ≠ k :=
+  ballPairOrthogonalGraph_fullCenterColumnPhase_iff
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
+    ¬ ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius j k :=
+  not_ballPairUnbiasedGraph_fullCenterColumnPhase
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool),
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius)
+      (ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius) :=
+  not_twoSixPattern_fullCenterColumnPhase
+
+example : ∀ (v : QuantumAlgorithm.MUB6Global.Phase6),
+    QuantumAlgorithm.MUB6Global.InBall v 0
+      (QuantumAlgorithm.MUB6Global.cycleVector v) :=
+  cycleVector_mem_inBall_zero
+
+example : ∀ (r_H : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    0 ≤ sc →
+    ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+      CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ →
+      QuantumAlgorithm.MUB6Global.InBall vc sc ψ →
+      ∀ (j : Fin 6),
+        |‖QuantumAlgorithm.Inner
+            (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+            (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+          QuantumAlgorithm.MUB.sixthAmplitude| ≤
+          QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+            (2 * Real.pi / Real.sqrt 6) * sc :=
+  centerPerturbedCandidate_inBall_center_overlap_bound
+
+example : ∀ (j : Fin 6) (s_col : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    0 ≤ s_col → 0 ≤ sc →
+    ∀ (col_j ψ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase j) s_col col_j →
+      QuantumAlgorithm.MUB6Global.InBall vc sc ψ →
+      Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6 →
+      |‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+        QuantumAlgorithm.MUB.sixthAmplitude| ≤
+        (2 * Real.pi / Real.sqrt 6) * (s_col + sc) :=
+  canonical_column_ball_candidate_center_overlap_bound
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -769,6 +834,76 @@ example :
     not_ballPairUnbiasedGraph_canonicalColumnPhase 0 1,
     not_twoSixPattern_canonicalColumnPhase⟩
 
+/-- Concrete signed-center column compatibility graph classification at `SignedSeed.canonicalSigns`
+and `SignedSeed.flipCol1 SignedSeed.canonicalSigns`: `O` is `K_6`, `U` is empty, and
+`TwoSixPattern` is excluded. -/
+example :
+    ballPairOrthogonalGraph (fullCenterColumnPhase SignedSeed.canonicalSigns)
+      canonicalColumnRadius 0 1 ∧
+    ¬ ballPairOrthogonalGraph (fullCenterColumnPhase SignedSeed.canonicalSigns)
+      canonicalColumnRadius 0 0 ∧
+    ¬ ballPairUnbiasedGraph (fullCenterColumnPhase SignedSeed.canonicalSigns)
+      canonicalColumnRadius 0 1 ∧
+    ballPairOrthogonalGraph
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
+      canonicalColumnRadius 4 5 ∧
+    ¬ ballPairUnbiasedGraph
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
+      canonicalColumnRadius 4 5 ∧
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
+        canonicalColumnRadius)
+      (ballPairUnbiasedGraph
+        (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
+        canonicalColumnRadius) :=
+  ⟨(ballPairOrthogonalGraph_fullCenterColumnPhase_iff SignedSeed.canonicalSigns 0 1).mpr
+      (by decide),
+    fun h =>
+      (ballPairOrthogonalGraph_fullCenterColumnPhase_iff SignedSeed.canonicalSigns 0 0).mp h rfl,
+    not_ballPairUnbiasedGraph_fullCenterColumnPhase SignedSeed.canonicalSigns 0 1,
+    (ballPairOrthogonalGraph_fullCenterColumnPhase_iff
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 5).mpr (by decide),
+    not_ballPairUnbiasedGraph_fullCenterColumnPhase
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 4 5,
+    not_twoSixPattern_fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns)⟩
+
+/-- Concrete radius-`0` cycle-ball membership for the `0`-th canonical column cycle vector. -/
+example :
+    QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase 0) 0
+      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase 0)) :=
+  cycleVector_mem_inBall_zero (canonicalColumnPhase 0)
+
+/-- Concrete specialization of `centerPerturbedCandidate_inBall_center_overlap_bound` at
+Frobenius radius `r_H = 1 / 6` and Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
+example (vc : QuantumAlgorithm.MUB6Global.Phase6)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6 : ℝ) ψ)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6 : ℝ) +
+        (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ) :=
+  centerPerturbedCandidate_inBall_center_overlap_bound
+    (1 / 6 : ℝ) vc (2 / 125 : ℝ) (by norm_num) ψ hCan hψ j
+
+/-- Concrete specialization of `canonical_column_ball_candidate_center_overlap_bound` at
+column cycle radius `s_col = 1 / 36` and Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
+example (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6)
+    (col_j ψ : QuantumAlgorithm.QState (Fin 6))
+    (hcol : QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase j) (1 / 36 : ℝ) col_j)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ) ψ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (2 / 125 : ℝ)) :=
+  canonical_column_ball_candidate_center_overlap_bound
+    j (1 / 36 : ℝ) vc (2 / 125 : ℝ) (by norm_num) (by norm_num) col_j ψ hcol hψ hunb
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -822,5 +957,14 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairOrthogonalGraph_canonicalColumnPhase_iff
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_ballPairUnbiasedGraph_canonicalColumnPhase
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_twoSixPattern_canonicalColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.permutePhase6_fullCenterColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_fullCenterColumnPhase_inner_eq
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairOrthogonalGraph_fullCenterColumnPhase_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_ballPairUnbiasedGraph_fullCenterColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_twoSixPattern_fullCenterColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_mem_inBall_zero
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.centerPerturbedCandidate_inBall_center_overlap_bound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonical_column_ball_candidate_center_overlap_bound
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression
