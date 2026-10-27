@@ -2362,4 +2362,112 @@ theorem fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
     (fullCenter_perturbedCandidate_inBall_imp_uCompatible
       b hb (v a) (s_ball a) (hs0 a) ψ hCan ha j).1⟩, ha⟩
 
+/-- `canonicalUCompatibleIndex_to_fullCenter` is a right inverse to
+`fullCenterUCompatibleIndex_to_canonical`. -/
+theorem fullCenterUCompatibleIndex_to_canonical_right_inv
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : CanonicalUCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
+    fullCenterUCompatibleIndex_to_canonical b v s_ball
+      (canonicalUCompatibleIndex_to_fullCenter b v s_ball a') = a' :=
+  Subtype.ext rfl
+
+/-- `canonicalFrobeniusCompatibleIndex_to_fullCenter` is a right inverse to
+`fullCenterFrobeniusCompatibleIndex_to_canonical`. -/
+theorem fullCenterFrobeniusCompatibleIndex_to_canonical_right_inv
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : CanonicalFrobeniusCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
+    fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball
+      (canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball a') = a' :=
+  Subtype.ext rfl
+
+/-- Explicit equivalence (`Equiv`) between `FullCenterUCompatibleIndex b v s_ball` and
+`CanonicalUCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
+def fullCenterUCompatibleIndex_equiv_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    FullCenterUCompatibleIndex b v s_ball ≃
+      CanonicalUCompatibleIndex
+        (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball where
+  toFun := fullCenterUCompatibleIndex_to_canonical b v s_ball
+  invFun := canonicalUCompatibleIndex_to_fullCenter b v s_ball
+  left_inv := fullCenterUCompatibleIndex_to_canonical_left_inv b v s_ball
+  right_inv := fullCenterUCompatibleIndex_to_canonical_right_inv b v s_ball
+
+/-- Explicit equivalence (`Equiv`) between `FullCenterFrobeniusCompatibleIndex b v s_ball` and
+`CanonicalFrobeniusCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
+def fullCenterFrobeniusCompatibleIndex_equiv_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    FullCenterFrobeniusCompatibleIndex b v s_ball ≃
+      CanonicalFrobeniusCompatibleIndex
+        (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball where
+  toFun := fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball
+  invFun := canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball
+  left_inv := fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv b v s_ball
+  right_inv := fullCenterFrobeniusCompatibleIndex_to_canonical_right_inv b v s_ball
+
+/-- **All-8-Center Pruned `U`-Compatible Stage C Exclusion Consumer**: for any unitary signed center
+`b0` (`goodSigns b0 = true`) and any four-basis candidate `b` within Frobenius radius `1 / 6` of
+`SignedSeed.fullCenter b0`, excluding `TwoSixPattern` on `FullCenterUCompatibleIndex b0 v s_ball`
+suffices to exclude `BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_fullCenter_pruned_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hs : ∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun a' : FullCenterUCompatibleIndex b0 v s_ball => v a'.1)
+        (fun a' : FullCenterUCompatibleIndex b0 v s_ball => s_ball a'.1))
+      (ballPairUnbiasedGraph
+        (fun a' : FullCenterUCompatibleIndex b0 v s_ball => v a'.1)
+        (fun a' : FullCenterUCompatibleIndex b0 v s_ball => s_ball a'.1))) :
+    ¬ BasisMUBFamily b := by
+  exact no_complete_four_bases_of_analytic_center_ball_graphs
+    b (SignedSeed.fullCenter b0) (1 / 6) hFrob
+    (fun a' : FullCenterUCompatibleIndex b0 v s_ball => v a'.1)
+    (fun a' : FullCenterUCompatibleIndex b0 v s_ball => s_ball a'.1)
+    (fun a' => ⟨hs0 a'.1, hs a'⟩)
+    hno
+    (fullCenter_perturbedCandidate_cover_pruned_uCompatible b0 hb0 v s_ball hs0 hcover)
+
+/-- **All-8-Center Pruned Frobenius-Compatible Stage C Exclusion Consumer**: for any unitary signed
+center `b0` (`goodSigns b0 = true`) and any four-basis candidate `b` within Frobenius radius `1 / 6`
+of `SignedSeed.fullCenter b0`, excluding `TwoSixPattern` on the tighter subtype
+`FullCenterFrobeniusCompatibleIndex b0 v s_ball` suffices to exclude `BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_fullCenter_frobenius_pruned_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hs : ∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => v a'.1)
+        (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => s_ball a'.1))
+      (ballPairUnbiasedGraph
+        (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => v a'.1)
+        (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => s_ball a'.1))) :
+    ¬ BasisMUBFamily b := by
+  exact no_complete_four_bases_of_analytic_center_ball_graphs
+    b (SignedSeed.fullCenter b0) (1 / 6) hFrob
+    (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => v a'.1)
+    (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => s_ball a'.1)
+    (fun a' => ⟨hs0 a'.1, hs a'⟩)
+    hno
+    (fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible b0 hb0 v s_ball hs0 hcover)
+
 end QuantumAlgorithm.OpenQuestions.MUB6

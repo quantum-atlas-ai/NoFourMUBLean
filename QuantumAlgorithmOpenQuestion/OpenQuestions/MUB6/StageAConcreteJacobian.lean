@@ -4122,4 +4122,191 @@ theorem general_four_mode_actual_source_theta_zero_cell_excluded
     a b c hConst w D (flattenMatrix4 (completionBlockD H)) Jtheta y s Rs h Er m z2
     ha hb hc hRs hSeed hh hExactX hExactY hEr hErSq hm hy hZ hMargin hFlatD
 
+/-- Decomposition of `stageALinearPerturbation` into its `Jtheta = 0` seed part
+and its 4-mode angular perturbation `∑ k : Fin 4, (theta k : ℂ) * Jtheta k i`. -/
+lemma stageALinearPerturbation_eq_add_zero_Jtheta
+    (Jseed : Fin 9 → Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (i : Fin 16) :
+    stageALinearPerturbation Jseed Jtheta s theta i =
+      stageALinearPerturbation Jseed (fun _ _ => 0) s theta i +
+        (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i) := by
+  dsimp only [stageALinearPerturbation]
+  simp only [mul_zero, Finset.sum_const_zero, add_zero]
+
+/-- Three-term square-root-free weighted Young inequality for `Complex.normSq (u - (v + w))`
+with weights `(9/8, 18, 18)`. -/
+lemma normSq_sub_add_le_weighted_eight (u v w : ℂ) :
+    Complex.normSq (u - (v + w)) ≤
+      (9 / 8 : ℝ) * Complex.normSq u + 18 * Complex.normSq v + 18 * Complex.normSq w := by
+  have hRe1 : 0 ≤ (u.re + 8 * v.re + 8 * w.re) ^ 2 := sq_nonneg _
+  have hIm1 : 0 ≤ (u.im + 8 * v.im + 8 * w.im) ^ 2 := sq_nonneg _
+  have hRe2 : 0 ≤ (v.re - w.re) ^ 2 := sq_nonneg _
+  have hIm2 : 0 ≤ (v.im - w.im) ^ 2 := sq_nonneg _
+  have hId :
+      (9 / 8 : ℝ) * Complex.normSq u + 18 * Complex.normSq v + 18 * Complex.normSq w -
+        Complex.normSq (u - (v + w)) =
+      (1 / 8 : ℝ) * ((u.re + 8 * v.re + 8 * w.re) ^ 2 + (u.im + 8 * v.im + 8 * w.im) ^ 2) +
+        9 * ((v.re - w.re) ^ 2 + (v.im - w.im) ^ 2) := by
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.add_re, Complex.add_im]
+    ring
+  linarith
+
+/-- Full weighted `(9/8, 18, 18)` quadratic remainder bound for `generalFourModeJSeed`
+with arbitrary non-zero `(Jtheta, theta)` at any vanishing-constant unit seed center `(a, b, c)`. -/
+theorem general_four_mode_full_remainder_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs z2 zTheta2 : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hZTheta :
+      (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤ zTheta2) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (Dactual i - D i -
+          stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) + 18 * zTheta2 := by
+  have hSumWeighted :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤
+      (9 / 8 : ℝ) * (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) +
+        18 * (∑ i : Fin 16,
+          Complex.normSq
+            (stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) +
+        18 * (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) := by
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    rw [stageALinearPerturbation_eq_add_zero_Jtheta]
+    exact normSq_sub_add_le_weighted_eight _ _ _
+  have hPert := sum_normSq_generalFourModeJSeed_perturbation_zero_Jtheta_le
+    a b c ha hb hc hConst w s theta Rs hSeed hExactX hExactY
+  linarith [hSumWeighted, hZ, hPert, hZTheta]
+
+/-- Full general-center 4-mode Stage-A cell exclusion theorem with arbitrary non-zero
+`(Jtheta, theta)`, automatically discharging `hRem` from the 3-term weighted quadratic
+envelope `(9/8) z2 + 18 * (64 * (∑ w_r^2) * (Rs^2/2)^2) + 18 * zTheta2 ≤ Er^2`. -/
+theorem general_four_mode_full_cell_excluded
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 zTheta2 : ℝ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hZTheta :
+      (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤ zTheta2)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) + 18 * zTheta2 ≤
+        Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) := by
+  have hRem0 := general_four_mode_full_remainder_le
+    a b c ha hb hc hConst w D Dactual Jtheta s theta Rs z2 zTheta2
+    hSeed hExactX hExactY hZ hZTheta
+  have hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation
+              (generalFourModeJSeed a b c w) Jtheta s theta i)) ≤ Er ^ 2 :=
+    hRem0.trans hErSq
+  exact general_four_mode_stage_a_cell_excluded_of_uncoupled
+    a b c hConst w D Dactual Jtheta y s theta Rs h Er m z2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ hMargin
+
+/-- Full general-center actual-Hadamard-source Stage-A cell exclusion with arbitrary
+non-zero `(Jtheta, theta)` at any exact unit seed center `(a, b, c)`. -/
+theorem general_four_mode_actual_source_full_cell_excluded
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hCenterX : 1 + a + ∑ j, b j = 0)
+    (hCenterY : 1 + a + ∑ j, c j = 0)
+    (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 zTheta2 : ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hE : completionBlockE H = seedBlockE
+      (a * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))))
+    (hZTheta :
+      (∑ i : Fin 16, Complex.normSq (∑ k : Fin 4, (theta k : ℂ) * Jtheta k i)) ≤ zTheta2)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 18 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) + 18 * zTheta2 ≤
+        Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) := by
+  intro hZ
+  obtain ⟨hExactX, hExactY⟩ :=
+    shared_seed_equations_of_general_seed_blocks H a b c s hColumn hRow hE hB hC
+  have hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0 :=
+    stageASeedConstant_zero_of_exact_center a b c hCenterX hCenterY
+  have hFlatD : ∀ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i) = 1 :=
+    flattenMatrix4_normSq_eq_one (completionBlockD H)
+      (fun r col => hFlat (Fin.natAdd 2 r) (Fin.natAdd 2 col))
+  exact general_four_mode_full_cell_excluded
+    a b c hConst w D (flattenMatrix4 (completionBlockD H)) Jtheta y s theta Rs h Er m z2 zTheta2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hZTheta hEr hErSq hm hy hZ hMargin hFlatD
+
 end QuantumAlgorithm.OpenQuestions.MUB6
