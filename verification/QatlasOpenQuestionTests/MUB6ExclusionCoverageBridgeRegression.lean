@@ -695,6 +695,77 @@ example : ∀ (j : Fin 6) (s_col : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6
         (2 * Real.pi / Real.sqrt 6) * (s_col + sc) :=
   canonical_column_ball_candidate_center_overlap_bound
 
+example : ∀ (b : Fin 2 → Fin 2 → Bool),
+    SignedSeed.goodSigns b = true →
+    ∀ (r_H : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+      0 ≤ sc →
+      ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+        CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ →
+        QuantumAlgorithm.MUB6Global.InBall vc sc ψ →
+        ∀ (j : Fin 6),
+          |‖QuantumAlgorithm.Inner
+              (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+              (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+            QuantumAlgorithm.MUB.sixthAmplitude| ≤
+            QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+              (2 * Real.pi / Real.sqrt 6) * sc :=
+  fullCenter_perturbedCandidate_inBall_center_overlap_bound
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) (s_col : ℝ)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    0 ≤ s_col → 0 ≤ sc →
+    ∀ (col_j ψ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b j) s_col col_j →
+      QuantumAlgorithm.MUB6Global.InBall vc sc ψ →
+      Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6 →
+      |‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
+          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+        QuantumAlgorithm.MUB.sixthAmplitude| ≤
+        (2 * Real.pi / Real.sqrt 6) * (s_col + sc) :=
+  fullCenter_column_ball_candidate_center_overlap_bound
+
+example : ∀ (b : Fin 4 → Basis6),
+    BasisMUBFamily b →
+    ∀ (s : Fin 9 → ℝ),
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+        (fun j : Fin 4 => SignedSeed.signs j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+        (fun i : Fin 4 => SignedSeed.signs i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ b_sign : Fin 2 → Fin 2 → Bool,
+        SignedSeed.goodSigns b_sign = true ∧
+        ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+          QuantumAlgorithm.MUB.IsFamily B_can ∧
+          (∀ j : Fin 6,
+            QuantumAlgorithm.MUB6Global.InBall
+              (canonicalColumnPhase j) (1 / 36)
+              (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
+          (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+            CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) ∧
+            ∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+              0 ≤ sc →
+              QuantumAlgorithm.MUB6Global.InBall vc sc
+                (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+              ∀ j : Fin 6,
+                |‖QuantumAlgorithm.Inner
+                    (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+                    (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+                  QuantumAlgorithm.MUB.sixthAmplitude| ≤
+                  (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc) ∧
+                |‖QuantumAlgorithm.Inner
+                    (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+                    (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+                  QuantumAlgorithm.MUB.sixthAmplitude| ≤
+                  QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6) +
+                    (2 * Real.pi / Real.sqrt 6) * sc) :=
+  four_basis_signed_seed_canonical_column_candidate_overlap_bound
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -904,6 +975,81 @@ example (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6)
   canonical_column_ball_candidate_center_overlap_bound
     j (1 / 36 : ℝ) vc (2 / 125 : ℝ) (by norm_num) (by norm_num) col_j ψ hcol hψ hunb
 
+/-- Concrete specialization of `fullCenter_perturbedCandidate_inBall_center_overlap_bound` at
+`SignedSeed.flipCol1 SignedSeed.canonicalSigns`, Frobenius radius `r_H = 1 / 6`, and Stage C
+fine cycle radius `sc = 2 / 125 = 0.016`. -/
+example (vc : QuantumAlgorithm.MUB6Global.Phase6)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate
+      (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6 : ℝ) ψ)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector
+          (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6 : ℝ) +
+        (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ) :=
+  fullCenter_perturbedCandidate_inBall_center_overlap_bound
+    (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl
+    (1 / 6 : ℝ) vc (2 / 125 : ℝ) (by norm_num) ψ hCan hψ j
+
+/-- Concrete specialization of `fullCenter_column_ball_candidate_center_overlap_bound` at
+`SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column cycle radius `s_col = 1 / 36`, and
+Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
+example (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6)
+    (col_j ψ : QuantumAlgorithm.QState (Fin 6))
+    (hcol : QuantumAlgorithm.MUB6Global.InBall
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j) (1 / 36 : ℝ) col_j)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ) ψ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector
+          (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j))
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+      (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (2 / 125 : ℝ)) :=
+  fullCenter_column_ball_candidate_center_overlap_bound
+    (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j (1 / 36 : ℝ) vc (2 / 125 : ℝ)
+    (by norm_num) (by norm_num) col_j ψ hcol hψ hunb
+
+/-- Concrete specialization of `four_basis_signed_seed_canonical_column_candidate_overlap_bound`
+instantiated at Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
+example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B_can ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          ∀ (vc : QuantumAlgorithm.MUB6Global.Phase6),
+            QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ)
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            ∀ j : Fin 6,
+              |‖QuantumAlgorithm.Inner
+                  (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+                  (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+                QuantumAlgorithm.MUB.sixthAmplitude| ≤
+                (2 * Real.pi / Real.sqrt 6) * (1 / 36 + (2 / 125 : ℝ)) ∧
+              |‖QuantumAlgorithm.Inner
+                  (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+                  (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+                QuantumAlgorithm.MUB.sixthAmplitude| ≤
+                QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6) +
+                  (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ)) := by
+  obtain ⟨b_sign, hgood, B_can, hFam, _hColBall, hCan⟩ :=
+    four_basis_signed_seed_canonical_column_candidate_overlap_bound b hb s hEnergy hE hB hC
+  exact ⟨b_sign, hgood, B_can, hFam, fun p vc hψ j =>
+    (hCan p).2 vc (2 / 125 : ℝ) (by norm_num) hψ j⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -966,5 +1112,8 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_mem_inBall_zero
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.centerPerturbedCandidate_inBall_center_overlap_bound
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonical_column_ball_candidate_center_overlap_bound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_inBall_center_overlap_bound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_column_ball_candidate_center_overlap_bound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_canonical_column_candidate_overlap_bound
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression
