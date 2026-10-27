@@ -3514,4 +3514,234 @@ theorem general_four_mode_stage_a_cell_excluded_of_uncoupled
     Rs h Er m z2 ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ
     (by linarith [hLin, hRemLe, hDef, hMargin])
 
+/-- The signed-seed 4-mode perturbation `signedSeedFourModeJSeed w` is definitionally
+the specialization of `generalFourModeJSeed` to `(-1, SignedSeed.signs, SignedSeed.signs)`. -/
+theorem signedSeedFourModeJSeed_eq_generalFourModeJSeed (w : Fin 4 → ℝ) :
+    signedSeedFourModeJSeed w =
+      generalFourModeJSeed (-1) SignedSeed.signs SignedSeed.signs w := rfl
+
+/-- The signed-seed 4-mode Stage-A Jacobian `signedSeedFourModeStageAJacobian w A0 T0 B0 G0`
+is definitionally the specialization of `generalFourModeStageAJacobian` to
+`(-1, SignedSeed.signs, SignedSeed.signs)`, `signedSeedComparisonFlat A0 T0 B0 G0`,
+and `signedSeedJTheta A0 T0 B0 G0`. -/
+theorem signedSeedFourModeStageAJacobian_eq_generalFourModeStageAJacobian
+    (w : Fin 4 → ℝ) (A0 T0 B0 G0 : ℝ) :
+    signedSeedFourModeStageAJacobian w A0 T0 B0 G0 =
+      generalFourModeStageAJacobian (-1) SignedSeed.signs SignedSeed.signs w
+        (signedSeedComparisonFlat A0 T0 B0 G0)
+        (signedSeedJTheta A0 T0 B0 G0) := rfl
+
+/-- At any unit seed center `(a, b, c)` with vanishing constant seed defects
+(`∀ r : Fin 4, stageASeedConstant a b c r = 0`), any phase vector `s : Fin 9 → ℝ`
+on the closed ball `∑ k, s k ^ 2 ≤ Rs ^ 2` satisfying the exact 5-term shared-seed
+phase equations has all four real linear seed forms
+`stageASeedLinear a b c s r = ∑ k : Fin 9, stageASeedJacobianRow a b c r k * s k`
+bounded in square by `(Rs ^ 2 / 2) ^ 2`. -/
+theorem general_stageASeedLinear_sq_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (s : Fin 9 → ℝ) (Rs : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (r : Fin 4) :
+    stageASeedLinear a b c s r ^ 2 ≤ (Rs ^ 2 / 2) ^ 2 := by
+  obtain ⟨rhoX, rhoY, hEq, hRhoX, hRhoY⟩ :=
+    stage_a_seed_equations_from_shared a b c s Rs ha hb hc hSeed hExactX hExactY
+  have hNormX : rhoX.re ^ 2 + rhoX.im ^ 2 = Complex.normSq rhoX := by
+    rw [Complex.normSq_apply]
+    ring
+  have hNormY : rhoY.re ^ 2 + rhoY.im ^ 2 = Complex.normSq rhoY := by
+    rw [Complex.normSq_apply]
+    ring
+  fin_cases r
+  · have hEq0 := hEq 0
+    rw [hConst 0, zero_add] at hEq0
+    dsimp only [stageASeedRemainder, Matrix.cons_val_zero] at hEq0
+    have hNeg : stageASeedLinear a b c s 0 = -rhoX.re := by linarith [hEq0]
+    change stageASeedLinear a b c s 0 ^ 2 ≤ (Rs ^ 2 / 2) ^ 2
+    rw [hNeg]
+    nlinarith [hNormX, hRhoX, sq_nonneg rhoX.im]
+  · have hEq1 := hEq 1
+    rw [hConst 1, zero_add] at hEq1
+    dsimp only [stageASeedRemainder] at hEq1
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at hEq1
+    have hNeg : stageASeedLinear a b c s 1 = -rhoX.im := by linarith [hEq1]
+    change stageASeedLinear a b c s 1 ^ 2 ≤ (Rs ^ 2 / 2) ^ 2
+    rw [hNeg]
+    nlinarith [hNormX, hRhoX, sq_nonneg rhoX.re]
+  · have hEq2 := hEq 2
+    rw [hConst 2, zero_add] at hEq2
+    dsimp only [stageASeedRemainder] at hEq2
+    simp only [Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hEq2
+    have hNeg : stageASeedLinear a b c s 2 = -rhoY.re := by linarith [hEq2]
+    change stageASeedLinear a b c s 2 ^ 2 ≤ (Rs ^ 2 / 2) ^ 2
+    rw [hNeg]
+    nlinarith [hNormY, hRhoY, sq_nonneg rhoY.im]
+  · have hEq3 := hEq 3
+    rw [hConst 3, zero_add] at hEq3
+    dsimp only [stageASeedRemainder] at hEq3
+    simp only [Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons] at hEq3
+    have hNeg : stageASeedLinear a b c s 3 = -rhoY.im := by linarith [hEq3]
+    change stageASeedLinear a b c s 3 ^ 2 ≤ (Rs ^ 2 / 2) ^ 2
+    rw [hNeg]
+    nlinarith [hNormY, hRhoY, sq_nonneg rhoY.re]
+
+/-- At `theta = 0`, `stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i`
+evaluates to the 4-mode linear combination `∑ r : Fin 4, w r * stageASeedLinear a b c s r`. -/
+lemma stageALinearPerturbation_generalFourMode_zero
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (i : Fin 16) :
+    stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i =
+      ((∑ r : Fin 4, w r * stageASeedLinear a b c s r : ℝ) : ℂ) := by
+  dsimp only [stageALinearPerturbation, generalFourModeJSeed, stageASeedLinear]
+  simp only [Complex.ofReal_zero, zero_mul, Finset.sum_const_zero, add_zero]
+  push_cast
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro r _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+/-- At `Jtheta = 0`, `stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i`
+evaluates to the 4-mode linear combination `∑ r : Fin 4, w r * stageASeedLinear a b c s r`. -/
+lemma stageALinearPerturbation_generalFourMode_zero_Jtheta
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (i : Fin 16) :
+    stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i =
+      ((∑ r : Fin 4, w r * stageASeedLinear a b c s r : ℝ) : ℂ) := by
+  dsimp only [stageALinearPerturbation, generalFourModeJSeed, stageASeedLinear]
+  simp only [mul_zero, Finset.sum_const_zero, add_zero]
+  push_cast
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro r _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+/-- Across all 16 flat coordinates, at any unit seed center `(a, b, c)` with
+vanishing seed constants (`∀ r : Fin 4, stageASeedConstant a b c r = 0`), the
+Frobenius energy of `stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0)`
+on the closed ball `∑ k, s k ^ 2 ≤ Rs ^ 2` is bounded by
+`64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2`. -/
+theorem sum_normSq_generalFourModeJSeed_perturbation_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (Rs : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) ≤
+      64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2 := by
+  let L : Fin 4 → ℝ := fun r => stageASeedLinear a b c s r
+  have hCS :
+      (∑ r : Fin 4, w r * L r) ^ 2 ≤
+        (∑ r : Fin 4, w r ^ 2) * (∑ r : Fin 4, L r ^ 2) := by
+    simp only [Fin.sum_univ_four]
+    have hLagrange :
+        (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 + w 3 ^ 2) *
+          (L 0 ^ 2 + L 1 ^ 2 + L 2 ^ 2 + L 3 ^ 2) -
+          (w 0 * L 0 + w 1 * L 1 + w 2 * L 2 + w 3 * L 3) ^ 2 =
+        (w 0 * L 1 - w 1 * L 0) ^ 2 + (w 0 * L 2 - w 2 * L 0) ^ 2 +
+          (w 0 * L 3 - w 3 * L 0) ^ 2 + (w 1 * L 2 - w 2 * L 1) ^ 2 +
+          (w 1 * L 3 - w 3 * L 1) ^ 2 + (w 2 * L 3 - w 3 * L 2) ^ 2 := by ring
+    have h01 : 0 ≤ (w 0 * L 1 - w 1 * L 0) ^ 2 := sq_nonneg _
+    have h02 : 0 ≤ (w 0 * L 2 - w 2 * L 0) ^ 2 := sq_nonneg _
+    have h03 : 0 ≤ (w 0 * L 3 - w 3 * L 0) ^ 2 := sq_nonneg _
+    have h12 : 0 ≤ (w 1 * L 2 - w 2 * L 1) ^ 2 := sq_nonneg _
+    have h13 : 0 ≤ (w 1 * L 3 - w 3 * L 1) ^ 2 := sq_nonneg _
+    have h23 : 0 ≤ (w 2 * L 3 - w 3 * L 2) ^ 2 := sq_nonneg _
+    linarith
+  have hLSum :
+      (∑ r : Fin 4, L r ^ 2) ≤ 4 * (Rs ^ 2 / 2) ^ 2 := by
+    have hLe :
+        (∑ r : Fin 4, L r ^ 2) ≤ ∑ _r : Fin 4, (Rs ^ 2 / 2) ^ 2 :=
+      Finset.sum_le_sum (fun r _ =>
+        general_stageASeedLinear_sq_le a b c ha hb hc hConst s Rs hSeed hExactX hExactY r)
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, Nat.cast_ofNat] at hLe
+    linarith [hLe]
+  have hWNonneg : 0 ≤ ∑ r : Fin 4, w r ^ 2 :=
+    Finset.sum_nonneg (fun r _ => sq_nonneg (w r))
+  have hProd :
+      (∑ r : Fin 4, w r * L r) ^ 2 ≤
+        4 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2 := by
+    have h1 := mul_le_mul_of_nonneg_left hLSum hWNonneg
+    have hAssoc :
+        (∑ r : Fin 4, w r ^ 2) * (4 * (Rs ^ 2 / 2) ^ 2) =
+          4 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2 := by ring
+    linarith [hCS, h1, hAssoc]
+  have hTerm (i : Fin 16) :
+      Complex.normSq
+        (stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i) =
+      (∑ r : Fin 4, w r * L r) ^ 2 := by
+    rw [stageALinearPerturbation_generalFourMode_zero, Complex.normSq_ofReal]
+    dsimp only [L]
+    ring
+  simp_rw [hTerm]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, Nat.cast_ofNat]
+  have h64 :
+      16 * (4 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) =
+        64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2 := by ring
+  linarith [hProd, h64]
+
+/-- Across all 16 flat coordinates, at `Jtheta = 0` and any angular offset `theta`,
+the Frobenius energy of `stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta`
+on the closed ball `∑ k, s k ^ 2 ≤ Rs ^ 2` is bounded by
+`64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2`. -/
+theorem sum_normSq_generalFourModeJSeed_perturbation_zero_Jtheta_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ) (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (Rs : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) ≤
+      64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2 := by
+  have hEq (i : Fin 16) :
+      stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i =
+        stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s (fun _ => 0) i := by
+    rw [stageALinearPerturbation_generalFourMode_zero_Jtheta,
+      stageALinearPerturbation_generalFourMode_zero]
+  simp_rw [hEq]
+  exact sum_normSq_generalFourModeJSeed_perturbation_le
+    a b c ha hb hc hConst w (fun _ _ => 0) s Rs hSeed hExactX hExactY
+
 end QuantumAlgorithm.OpenQuestions.MUB6

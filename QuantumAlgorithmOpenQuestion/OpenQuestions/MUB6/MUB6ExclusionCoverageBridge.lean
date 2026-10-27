@@ -1949,4 +1949,134 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
   exact not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le
     b_sign k k hsc_le (hU p (fullCenterColumnPhase b_sign k) sc hsc0 hψ k)
 
+/-! ## §8. Stage C Candidate-Ball Pruning & Filtered Analytic Ball-Graph Exclusion -/
+
+/-- Analytic Stage C Frobenius-perturbed center-overlap compatibility predicate between the `j`-th
+canonical column `canonicalColumnPhase j` and a candidate cycle ball `(vc, sc)` at Frobenius
+radius `r_H`. -/
+def canonicalFrobeniusCandidateCompatible
+    (r_H : ℝ) (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+      (2 * Real.pi / Real.sqrt 6) * sc
+
+/-- At Frobenius radius `r_H = 1 / 6`, the center overlap perturbation budget
+`sixthAmplitude * (1 / 6)` is strictly tighter than the `1 / 36` column cycle-ball budget
+`(2π / √6) * (1 / 36)` because `3 < π`. -/
+theorem frobenius_one_div_six_lt_column_ball_one_div_36 :
+    QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6 : ℝ) <
+      (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) := by
+  have hsqrt6_pos : (0 : ℝ) < Real.sqrt 6 := Real.sqrt_pos.mpr (by norm_num)
+  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.MUB.sixthAmplitude := by
+    rw [div_eq_iff (ne_of_gt hsqrt6_pos)]
+    exact sixthAmplitude_mul_sqrt6.symm
+  have hrewrite :
+      (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) =
+        (Real.pi / 18) * QuantumAlgorithm.MUB.sixthAmplitude := by
+    calc
+      (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) =
+          (Real.pi / 18) * (1 / Real.sqrt 6) := by ring
+      _ = (Real.pi / 18) * QuantumAlgorithm.MUB.sixthAmplitude := by rw [hsixth_eq]
+  rw [hrewrite]
+  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  nlinarith [Real.pi_gt_three]
+
+/-- Frobenius candidate compatibility at `r_H = 1 / 6` implies `canonicalColumnCandidateUCompatible`. -/
+theorem canonicalFrobeniusCandidateCompatible_imp_uCompatible
+    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (h : canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc) :
+    canonicalColumnCandidateUCompatible j vc sc := by
+  unfold canonicalFrobeniusCandidateCompatible at h
+  unfold canonicalColumnCandidateUCompatible
+  have hlt := frobenius_one_div_six_lt_column_ball_one_div_36
+  linarith
+
+/-- Any state `ψ` satisfying `CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ` and
+lying in `InBall vc sc ψ` (`0 ≤ sc`) forces `(vc, sc)` to satisfy both
+`canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc` and
+`canonicalColumnCandidateUCompatible j vc sc` for all six canonical columns `j : Fin 6`. -/
+theorem centerPerturbedCandidate_inBall_imp_uCompatible
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ)
+    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
+    canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc ∧
+      canonicalColumnCandidateUCompatible j vc sc := by
+  have hFrob : canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc :=
+    centerPerturbedCandidate_inBall_center_overlap_bound (1 / 6) vc sc hsc ψ hCan hψ j
+  exact ⟨hFrob, canonicalFrobeniusCandidateCompatible_imp_uCompatible j vc sc hFrob⟩
+
+/-- No state `ψ` satisfying `CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ`
+can lie in any canonical column ball `InBall (canonicalColumnPhase k) sc` of radius `0 ≤ sc ≤ 1 / 36`. -/
+theorem centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le
+    (k : Fin 6) {sc : ℝ} (hsc0 : 0 ≤ sc) (hsc_le : sc ≤ 1 / 36)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
+    ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) sc ψ := by
+  intro hψ
+  exact not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le k k hsc_le
+    (centerPerturbedCandidate_inBall_imp_uCompatible
+      (canonicalColumnPhase k) sc hsc0 ψ hCan hψ k).2
+
+/-- Subtype of candidate ball indices `a : ι` whose cycle balls `(v a, s_ball a)` are
+simultaneously `U`-compatible with all six canonical columns `j : Fin 6`. -/
+abbrev CanonicalUCompatibleIndex {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+  {a : ι // ∀ j : Fin 6, canonicalColumnCandidateUCompatible j (v a) (s_ball a)}
+
+/-- **Stage C Automatic Candidate-Cover Pruning**: any cycle-ball cover `(v, s_ball)` of
+`CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)` with `0 ≤ s_ball a` automatically
+restricts to a cover indexed by the pruned subtype `CanonicalUCompatibleIndex v s_ball`. -/
+theorem centerPerturbedCandidate_cover_pruned_uCompatible
+    {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
+    ∃ a' : CanonicalUCompatibleIndex v s_ball,
+      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+  obtain ⟨a, ha⟩ := hcover ψ hCan
+  exact ⟨⟨a, fun j =>
+    (centerPerturbedCandidate_inBall_imp_uCompatible
+      (v a) (s_ball a) (hs0 a) ψ hCan ha j).2⟩, ha⟩
+
+/-- **Pruned Single-Center Signed-Seed Analytic Stage C Exclusion Consumer**:
+excludes `BasisMUBFamily b` across the entire closed nine-phase signed-seed ball
+`∑ k, s_seed k^2 ≤ (1/32)^2` whenever an unpruned cover `(v, s_ball)` of
+`CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)` has no `TwoSixPattern` on the
+pruned `U`-compatible subtype `CanonicalUCompatibleIndex v s_ball`. -/
+theorem no_complete_four_bases_of_signed_seed_pruned_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
+    (hno_pruned : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
+        (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1))
+      (ballPairUnbiasedGraph
+        (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
+        (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1)))
+    (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+    ¬ BasisMUBFamily b := by
+  exact no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
+    b s_seed hEnergy hE hB hC
+    (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
+    (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1)
+    (fun a' => hs a'.1) hno_pruned
+    (centerPerturbedCandidate_cover_pruned_uCompatible v s_ball (fun a => (hs a).1) hcover)
+
 end QuantumAlgorithm.OpenQuestions.MUB6
