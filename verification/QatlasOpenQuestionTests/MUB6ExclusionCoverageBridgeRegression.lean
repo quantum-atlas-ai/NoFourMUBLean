@@ -563,6 +563,73 @@ example : ∀ (j k : Fin 6), j ≠ k →
       Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
   inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
 
+example : ∀ {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (a c : ι),
+    0 ≤ s a → 0 ≤ s c →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Inner ψ φ = 0 →
+      ballPairOrthogonalGraph v s a c :=
+  ballPairOrthogonalGraph_sound
+
+example : ∀ {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (a c : ι),
+    0 ≤ s a → 0 ≤ s c →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 →
+      ballPairUnbiasedGraph v s a c :=
+  ballPairUnbiasedGraph_sound
+
+example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
+    (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ),
+    QuantumAlgorithm.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H →
+    ∀ (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ),
+      (∀ a, 0 ≤ s a ∧ s a < 1 / 10) →
+      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+        (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s) →
+      (∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) →
+      ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_analytic_center_ball_graphs
+
+example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
+    (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+    completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))) →
+    completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))) →
+    completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
+    ∀ (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+      (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
+      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+        (ballPairOrthogonalGraph v s_ball) (ballPairUnbiasedGraph v s_ball) →
+      (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) →
+      ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
+
+example : ∀ (j k : Fin 6),
+    ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius j k ↔ j ≠ k :=
+  ballPairOrthogonalGraph_canonicalColumnPhase_iff
+
+example : ∀ (j k : Fin 6),
+    ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k :=
+  not_ballPairUnbiasedGraph_canonicalColumnPhase
+
+example :
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
+      (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) :=
+  not_twoSixPattern_canonicalColumnPhase
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -685,6 +752,23 @@ example :
     (QuantumAlgorithm.MUB6Global.cycleVector v1) hin0 hin1
   exact ⟨hin0, hin1, hsame.1, hsame.2, hdist⟩
 
+/-- Concrete classification of the canonical column compatibility graphs at `0` and `1`:
+`ballPairOrthogonalGraph` holds on `(0, 1)` and fails on `(0, 0)`, `ballPairUnbiasedGraph`
+fails on both `(0, 0)` and `(0, 1)`, and `TwoSixPattern` is excluded across all 6 columns. -/
+example :
+    ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius 0 1 ∧
+    ¬ ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius 0 0 ∧
+    ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius 0 0 ∧
+    ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius 0 1 ∧
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
+      (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) :=
+  ⟨(ballPairOrthogonalGraph_canonicalColumnPhase_iff 0 1).mpr (by decide),
+    fun h => (ballPairOrthogonalGraph_canonicalColumnPhase_iff 0 0).mp h rfl,
+    not_ballPairUnbiasedGraph_canonicalColumnPhase 0 0,
+    not_ballPairUnbiasedGraph_canonicalColumnPhase 0 1,
+    not_twoSixPattern_canonicalColumnPhase⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -727,5 +811,16 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalCyclePhase_column_inner_eq_zero
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairOrthogonalGraph
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairUnbiasedGraph
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairOrthogonalGraph_sound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairUnbiasedGraph_sound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_analytic_center_ball_graphs
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnRadius
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.ballPairOrthogonalGraph_canonicalColumnPhase_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_ballPairUnbiasedGraph_canonicalColumnPhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_twoSixPattern_canonicalColumnPhase
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression

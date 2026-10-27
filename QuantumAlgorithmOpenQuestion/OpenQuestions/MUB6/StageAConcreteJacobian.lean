@@ -21,8 +21,8 @@ We prove:
 1. The exact matrix-vector multiplication decompositions `stageAJacobian_mulVec_seed`,
    `stageAJacobian_mulVec_flat`, and `stageAJacobian_dotProduct_mulVec`, together
    with the transposed dual-multiplier formulas `stageAJacobian_vecMul_seed` and
-   `stageAJacobian_vecMul_theta` and the seed-flat column cancellation identity
-   `stageAJacobian_seed_row_cancellation`.
+   `stageAJacobian_vecMul_theta` and the seed-flat column cancellation identities
+   `stageAJacobian_seed_row_cancellation` and `stageAJacobian_four_row_cancellation`.
 2. The unified 20×13 Stage-A directional bound `stage_a_jacobian_direction_bound`
    and cell exclusion certificate `not_stage_a_cell_of_jacobian_certificate`,
    combining `shared_jacobian_support_bound`, `seed_shared_phase_equations`,
@@ -35,8 +35,12 @@ We prove:
    rejected mixing slices `j : Fin 64` with `SignedSeed.rejectMixing j = true`,
    including the concrete cell `j = 0`) with exact rational margin `37 / 768 > 0`,
    the coupled `--` seed-row mode certificate (`x = ![-3/2, 0, 0, 0]`) with
-   exact rational margin `583 / 12288 > 0`, and the end-to-end source-to-48-bin
-   rejection theorem `actual_source_surviving_cells_via_stage_a_jacobian`.
+   exact rational margin `583 / 12288 > 0`, the general 4-mode signed-seed
+   certificate `signedSeedFourModeStageAJacobian` and simultaneous 2-mode (`b` and `c`
+   `--` modes) rejection `signed_seed_two_mode_rejected_cell_stage_a_excluded` with
+   exact rational margin `287 / 6144 > 0`, and the end-to-end source-to-48-bin
+   rejection theorems `actual_source_surviving_cells_via_stage_a_jacobian` and
+   `actual_source_surviving_cells_via_coupled_stage_a_jacobian`.
 -/
 
 set_option autoImplicit false
@@ -375,6 +379,36 @@ theorem stageAJacobian_seed_row_cancellation
   have hFactor :
       (∑ i : Fin 16, y i * (coeff i * stageASeedJacobianRow a b c 0 k)) =
         (∑ i : Fin 16, y i * coeff i) * stageASeedJacobianRow a b c 0 k := by
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [hFactor]
+  ring
+
+/-- When a flat seed perturbation is a linear combination of all four seed rows
+`stageASeedJacobianRow a b c r` (`r : Fin 4`), choosing the four seed multipliers
+`x r = -∑ i, y i * coeff r i` cancels all nine seed columns of
+`Fin.append x y ᵥ* stageAJacobian` identically to zero. -/
+theorem stageAJacobian_four_row_cancellation
+    (a : ℂ) (b c : Fin 4 → ℂ) (D : Fin 16 → ℂ)
+    (Jseed : Fin 9 → Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (coeff : Fin 4 → Fin 16 → ℝ) (y : Fin 16 → ℝ)
+    (hAlign : ∀ i : Fin 16, ∀ k : Fin 9,
+      (star (D i) * Jseed k i).re =
+        ∑ r : Fin 4, coeff r i * stageASeedJacobianRow a b c r k)
+    (k : Fin 9) :
+    (Fin.append (fun r : Fin 4 => -∑ i : Fin 16, y i * coeff r i) y ᵥ*
+        stageAJacobian a b c D Jseed Jtheta)
+      (Fin.castAdd 4 k) = 0 := by
+  rw [stageAJacobian_vecMul_seed]
+  simp only [hAlign, Finset.mul_sum]
+  rw [Finset.sum_comm, ← Finset.sum_add_distrib]
+  apply Finset.sum_eq_zero
+  intro r _
+  have hFactor :
+      (∑ i : Fin 16, y i * (coeff r i * stageASeedJacobianRow a b c r k)) =
+        (∑ i : Fin 16, y i * coeff r i) * stageASeedJacobianRow a b c r k := by
     rw [Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
@@ -1760,6 +1794,322 @@ theorem signed_seed_coupled_rejected_cell_stage_a_excluded
     (by dsimp only [signedSeedCoupledStageAJacobian] at hMargin; linarith [hMargin])
     hFlat16
 
+/-! ## General 4-Mode Signed-Seed Certificate and Simultaneous 2-Mode `(b, c)` Rejection -/
+
+/-- General 4-mode first-order seed perturbation aligned with all four rows of
+`stageASeedJacobianRow (-1) SignedSeed.signs SignedSeed.signs` with mode weights `w : Fin 4 → ℝ`. -/
+noncomputable def signedSeedFourModeJSeed (w : Fin 4 → ℝ) (k : Fin 9) (_i : Fin 16) : ℂ :=
+  ((∑ r : Fin 4, w r *
+    stageASeedJacobianRow (-1) SignedSeed.signs SignedSeed.signs r k : ℝ) : ℂ)
+
+/-- Concrete 20×13 Stage-A Jacobian matrix at the signed seed with 4-mode
+seed-to-flat perturbation `signedSeedFourModeJSeed w` and angular velocity
+block `signedSeedJTheta`. -/
+noncomputable def signedSeedFourModeStageAJacobian (w : Fin 4 → ℝ) (A0 T0 B0 G0 : ℝ) :
+    Matrix (Fin 20) (Fin 13) ℝ :=
+  stageAJacobian (-1) SignedSeed.signs SignedSeed.signs
+    (signedSeedComparisonFlat A0 T0 B0 G0)
+    (signedSeedFourModeJSeed w)
+    (signedSeedJTheta A0 T0 B0 G0)
+
+lemma signedSeedFourModeJSeed_align
+    (w : Fin 4 → ℝ) (D : Fin 16 → ℂ) (i : Fin 16) (k : Fin 9) :
+    (star (D i) * signedSeedFourModeJSeed w k i).re =
+      ∑ r : Fin 4, (w r * (D i).re) *
+        stageASeedJacobianRow (-1) SignedSeed.signs SignedSeed.signs r k := by
+  dsimp only [signedSeedFourModeJSeed]
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.star_def, Complex.conj_re, Complex.conj_im, mul_zero, sub_zero,
+    Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  ring
+
+lemma signedSeedSmallFlatWeights_sum_re_one (A0 T0 B0 G0 : ℝ) :
+    (∑ i : Fin 16,
+        signedSeedSmallFlatWeights i *
+          (signedSeedComparisonFlat A0 T0 B0 G0 i).re) = 1 := by
+  dsimp only [signedSeedSmallFlatWeights]
+  rw [sum_row0FlatVector_mul, Fin.sum_univ_four]
+  simp only [signedSeedSmallRow0Weights, signedSeedComparisonFlat, flattenMatrix4,
+    Fin.append_left, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    zero_mul, zero_add]
+  have hRe := signedSeed_comparison_re_02_03 (unitaryRadianMatrix A0 T0 B0 G0)
+  linarith [hRe]
+
+lemma signedSeedLargeFlatWeights_sum_re_one (A0 T0 B0 G0 : ℝ) :
+    (∑ i : Fin 16,
+        signedSeedLargeFlatWeights i *
+          (signedSeedComparisonFlat A0 T0 B0 G0 i).re) = 1 := by
+  dsimp only [signedSeedLargeFlatWeights]
+  rw [sum_row0FlatVector_mul, Fin.sum_univ_four]
+  simp only [signedSeedLargeRow0Weights, signedSeedComparisonFlat, flattenMatrix4,
+    Fin.append_left, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    zero_mul, add_zero]
+  have hRe := signedSeed_comparison_re_00_01 (unitaryRadianMatrix A0 T0 B0 G0)
+  linarith [hRe]
+
+lemma signedSeedBinFlatWeights_sum_re_one (j : Fin 64) (A0 T0 B0 G0 : ℝ) :
+    (∑ i : Fin 16,
+        signedSeedBinFlatWeights j i *
+          (signedSeedComparisonFlat A0 T0 B0 G0 i).re) = 1 := by
+  by_cases hj : j.val ≤ 23
+  · simp only [signedSeedBinFlatWeights, if_pos hj]
+    exact signedSeedSmallFlatWeights_sum_re_one A0 T0 B0 G0
+  · simp only [signedSeedBinFlatWeights, if_neg hj]
+    exact signedSeedLargeFlatWeights_sum_re_one A0 T0 B0 G0
+
+lemma signedSeedBinFlatWeights_sum_fourMode
+    (w : Fin 4 → ℝ) (j : Fin 64) (A0 T0 B0 G0 : ℝ) (r : Fin 4) :
+    -∑ i : Fin 16,
+        signedSeedBinFlatWeights j i *
+          (w r * (signedSeedComparisonFlat A0 T0 B0 G0 i).re) = -w r := by
+  have hFactor :
+      (∑ i : Fin 16,
+        signedSeedBinFlatWeights j i *
+          (w r * (signedSeedComparisonFlat A0 T0 B0 G0 i).re)) =
+      w r * (∑ i : Fin 16,
+        signedSeedBinFlatWeights j i *
+          (signedSeedComparisonFlat A0 T0 B0 G0 i).re) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  rw [hFactor, signedSeedBinFlatWeights_sum_re_one, mul_one]
+
+/-- All 9 seed columns of
+`Fin.append (fun r => -w r) (signedSeedBinFlatWeights j) ᵥ* signedSeedFourModeStageAJacobian w A0 T0 B0 G0`
+cancel identically to zero by `stageAJacobian_four_row_cancellation`. -/
+theorem signedSeedFourModeStageAJacobian_vecMul_seed
+    (w : Fin 4 → ℝ) (j : Fin 64) (A0 T0 B0 G0 : ℝ) (k : Fin 9) :
+    (Fin.append (fun r : Fin 4 => -w r) (signedSeedBinFlatWeights j) ᵥ*
+        signedSeedFourModeStageAJacobian w A0 T0 B0 G0)
+      (Fin.castAdd 4 k) = 0 := by
+  dsimp only [signedSeedFourModeStageAJacobian]
+  have hWeights :
+      (fun r : Fin 4 => -w r) =
+        (fun r : Fin 4 =>
+          -∑ i : Fin 16,
+            signedSeedBinFlatWeights j i *
+              (w r * (signedSeedComparisonFlat A0 T0 B0 G0 i).re)) := by
+    funext r
+    exact (signedSeedBinFlatWeights_sum_fourMode w j A0 T0 B0 G0 r).symm
+  rw [hWeights]
+  exact stageAJacobian_four_row_cancellation
+    (-1) SignedSeed.signs SignedSeed.signs
+    (signedSeedComparisonFlat A0 T0 B0 G0)
+    (signedSeedFourModeJSeed w)
+    (signedSeedJTheta A0 T0 B0 G0)
+    (fun r i => w r * (signedSeedComparisonFlat A0 T0 B0 G0 i).re)
+    (signedSeedBinFlatWeights j)
+    (signedSeedFourModeJSeed_align w (signedSeedComparisonFlat A0 T0 B0 G0))
+    k
+
+theorem signedSeedFourModeStageAJacobian_vecMul_theta_eq
+    (w : Fin 4 → ℝ) (j : Fin 64) (A0 T0 B0 G0 : ℝ) (k : Fin 4) :
+    (Fin.append (fun r : Fin 4 => -w r) (signedSeedBinFlatWeights j) ᵥ*
+        signedSeedFourModeStageAJacobian w A0 T0 B0 G0)
+      (Fin.natAdd 9 k) =
+    (Fin.append (fun _ : Fin 4 => (0 : ℝ)) (signedSeedBinFlatWeights j) ᵥ*
+        signedSeedStageAJacobian A0 T0 B0 G0)
+      (Fin.natAdd 9 k) := by
+  dsimp only [signedSeedFourModeStageAJacobian, signedSeedStageAJacobian]
+  rw [stageAJacobian_vecMul_theta, stageAJacobian_vecMul_theta]
+
+theorem signedSeedFourModeStageAJacobian_linearSupport_eq
+    (w : Fin 4 → ℝ) (j : Fin 64) (A0 T0 B0 G0 Rs h : ℝ) :
+    stageALinearSupport
+        (signedSeedFourModeStageAJacobian w A0 T0 B0 G0)
+        (fun r : Fin 4 => -w r) (signedSeedBinFlatWeights j) Rs h =
+      stageALinearSupport
+        (signedSeedStageAJacobian A0 T0 B0 G0)
+        (fun _ => 0) (signedSeedBinFlatWeights j) Rs h := by
+  dsimp only [stageALinearSupport]
+  simp only [signedSeedFourModeStageAJacobian_vecMul_seed,
+    signedSeedStageAJacobian_bin_vecMul_seed,
+    signedSeedFourModeStageAJacobian_vecMul_theta_eq]
+
+theorem signedSeedFourModeStageAJacobian_constantDefect_eq
+    (D : Fin 16 → ℂ) (x : Fin 4 → ℝ) (y : Fin 16 → ℝ) :
+    stageAConstantDefect (-1) SignedSeed.signs SignedSeed.signs D x y =
+      stageAConstantDefect (-1) SignedSeed.signs SignedSeed.signs D (fun _ => 0) y := by
+  dsimp only [stageAConstantDefect]
+  simp only [signedSeed_stageASeedConstant_zero, mul_zero,
+    Finset.sum_const_zero, zero_add]
+
+/-- Mode weights `w = ![3/2, 0, 3/2, 0]` coupling both the `b`-block `--` seed row
+(Row 0) and the `c`-block `--` seed row (Row 2) simultaneously. -/
+noncomputable def signedSeedTwoModeRowWeights : Fin 4 → ℝ := ![3 / 2, 0, 3 / 2, 0]
+
+/-- Dual seed multiplier `x = ![-3/2, 0, -3/2, 0]` cancelling both coupled `--`
+seed rows (`r = 0` and `r = 2`) simultaneously. -/
+noncomputable def signedSeedTwoModeWeights : Fin 4 → ℝ := ![-3 / 2, 0, -3 / 2, 0]
+
+/-- Simultaneous 2-mode (`b` and `c` `--` modes) first-order seed perturbation. -/
+noncomputable def signedSeedTwoModeJSeed : Fin 9 → Fin 16 → ℂ :=
+  signedSeedFourModeJSeed signedSeedTwoModeRowWeights
+
+/-- Concrete 20×13 Stage-A Jacobian matrix at the signed seed with simultaneous
+2-mode (`b` and `c` `--` modes) seed-to-flat coupling. -/
+noncomputable def signedSeedTwoModeStageAJacobian (A0 T0 B0 G0 : ℝ) :
+    Matrix (Fin 20) (Fin 13) ℝ :=
+  signedSeedFourModeStageAJacobian signedSeedTwoModeRowWeights A0 T0 B0 G0
+
+lemma signedSeedTwoModeWeights_eq_neg :
+    signedSeedTwoModeWeights = (fun r : Fin 4 => -signedSeedTwoModeRowWeights r) := by
+  funext r
+  fin_cases r <;>
+    norm_num [signedSeedTwoModeWeights, signedSeedTwoModeRowWeights]
+
+theorem signedSeedTwoModeStageAJacobian_vecMul_seed
+    (j : Fin 64) (A0 T0 B0 G0 : ℝ) (k : Fin 9) :
+    (Fin.append signedSeedTwoModeWeights (signedSeedBinFlatWeights j) ᵥ*
+        signedSeedTwoModeStageAJacobian A0 T0 B0 G0)
+      (Fin.castAdd 4 k) = 0 := by
+  rw [signedSeedTwoModeWeights_eq_neg]
+  exact signedSeedFourModeStageAJacobian_vecMul_seed
+    signedSeedTwoModeRowWeights j A0 T0 B0 G0 k
+
+theorem signedSeedTwoModeWeights_remainder_term (Rs : ℝ) :
+    (Rs ^ 2 / 2) *
+      (Real.sqrt
+        (signedSeedTwoModeWeights 0 ^ 2 + signedSeedTwoModeWeights 1 ^ 2) +
+        Real.sqrt
+          (signedSeedTwoModeWeights 2 ^ 2 + signedSeedTwoModeWeights 3 ^ 2)) =
+      (3 / 2) * Rs ^ 2 := by
+  dsimp only [signedSeedTwoModeWeights]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    zero_sq, add_zero]
+  have hSq : (-3 / 2 : ℝ) ^ 2 = (3 / 2 : ℝ) ^ 2 := by ring
+  rw [hSq, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)]
+  ring
+
+theorem signedSeedTwoModeStageAJacobian_remainderSupport
+    (D : Fin 16 → ℂ) (y : Fin 16 → ℝ) (Rs Er : ℝ) :
+    stageARemainderSupport D signedSeedTwoModeWeights y Rs Er =
+      (3 / 2) * Rs ^ 2 + stageARemainderSupport D (fun _ => 0) y Rs Er := by
+  dsimp only [stageARemainderSupport]
+  rw [signedSeedTwoModeWeights_remainder_term]
+  simp only [zero_sq, add_zero, Real.sqrt_zero, mul_zero, zero_add]
+
+/-- Across all 48 rejected mixing bins (`SignedSeed.rejectMixing j = true`),
+the simultaneous 2-mode (`b` and `c` `--` modes) 20×13 Stage-A Jacobian certificate
+with dual seed multiplier `signedSeedTwoModeWeights = ![-3/2, 0, -3/2, 0]` has an
+exact uniform positive rational margin `37 / 768 - 3 / 2048 = 287 / 6144 > 0`. -/
+theorem signedSeedTwoModeStageAJacobian_rejected_margin_positive
+    (j : Fin 64) (hj : SignedSeed.rejectMixing j = true)
+    (A0 B0 G0 Rs h Er z2 : ℝ)
+    (hRs0 : 0 ≤ Rs) (hRs : Rs ≤ 1 / 32)
+    (hh0 : 0 ≤ h) (hh : h ≤ Real.pi / 256)
+    (hEr0 : 0 ≤ Er) (hEr : Er ≤ 1 / 8)
+    (hz2 : z2 ≤ (1 / 8) ^ 2) :
+    stageALinearSupport
+        (signedSeedTwoModeStageAJacobian A0 (SignedSeed.mixAngle j) B0 G0)
+        signedSeedTwoModeWeights (signedSeedBinFlatWeights j) Rs h +
+      stageARemainderSupport
+        (signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0)
+        signedSeedTwoModeWeights (signedSeedBinFlatWeights j) Rs Er +
+      1 * z2 / 2 + 287 / 6144 ≤
+    stageAConstantDefect (-1) SignedSeed.signs SignedSeed.signs
+      (signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0)
+      signedSeedTwoModeWeights (signedSeedBinFlatWeights j) := by
+  have hLin :
+      stageALinearSupport
+        (signedSeedTwoModeStageAJacobian A0 (SignedSeed.mixAngle j) B0 G0)
+        signedSeedTwoModeWeights (signedSeedBinFlatWeights j) Rs h =
+      stageALinearSupport
+        (signedSeedStageAJacobian A0 (SignedSeed.mixAngle j) B0 G0)
+        (fun _ => 0) (signedSeedBinFlatWeights j) Rs h := by
+    rw [signedSeedTwoModeWeights_eq_neg]
+    exact signedSeedFourModeStageAJacobian_linearSupport_eq
+      signedSeedTwoModeRowWeights j A0 (SignedSeed.mixAngle j) B0 G0 Rs h
+  rw [hLin,
+    signedSeedTwoModeStageAJacobian_remainderSupport,
+    signedSeedFourModeStageAJacobian_constantDefect_eq]
+  have hRsSq : Rs ^ 2 ≤ (1 / 32 : ℝ) ^ 2 := by nlinarith
+  have hBase := signedSeedStageAJacobian_rejected_margin_positive
+    j hj A0 B0 G0 Rs h Er z2 hh0 hh hEr0 hEr hz2
+  linarith
+
+/-- Positive-width cell exclusion (`Rs = 1/32, h = π/256`) across all 48 rejected
+mixing bins (`SignedSeed.rejectMixing j = true`) under simultaneous 2-mode (`b` and `c`
+`--` modes) seed perturbation `signedSeedTwoModeJSeed` and dual seed multiplier
+`x = signedSeedTwoModeWeights = ![-3/2, 0, -3/2, 0]`. -/
+theorem signed_seed_two_mode_rejected_cell_stage_a_excluded
+    (j : Fin 64) (hj : SignedSeed.rejectMixing j = true)
+    (A0 B0 G0 : ℝ) (Dactual : Matrix (Fin 4) (Fin 4) ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ Real.pi / 256)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0)
+    (hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 Dactual i -
+            signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0 i -
+            stageALinearPerturbation signedSeedTwoModeJSeed
+              (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
+        (1 / 8 : ℝ) ^ 2)
+    (hZ :
+      QuantumAlgorithm.spectralFrobenius
+        (Dactual - SignedSeed.comparison
+          (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
+    ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
+  intro hFlat
+  have hFlat16 : ∀ i : Fin 16, Complex.normSq (flattenMatrix4 Dactual i) = 1 :=
+    flattenMatrix4_normSq_eq_one Dactual hFlat
+  have hZ16 :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 Dactual i -
+            signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0 i)) ≤
+        (1 / 8 : ℝ) ^ 2 := by
+    have hSub (i : Fin 16) :
+        flattenMatrix4 Dactual i -
+          signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0 i =
+        flattenMatrix4
+          (Dactual - SignedSeed.comparison
+            (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i :=
+      flattenMatrix4_sub Dactual
+        (SignedSeed.comparison
+          (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
+    simp_rw [hSub, sum_normSq_flattenMatrix4]
+    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+      (by norm_num)).mpr hZ
+  have ha : Complex.normSq (-1 : ℂ) = 1 := by norm_num
+  have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
+    div_nonneg Real.pi_pos.le (by norm_num)
+  have hMargin := signedSeedTwoModeStageAJacobian_rejected_margin_positive
+    j hj A0 B0 G0 (1 / 32) (Real.pi / 256) (1 / 8) ((1 / 8) ^ 2)
+    (by norm_num) (le_refl _) hh0 (le_refl _) (by norm_num) (le_refl _) (le_refl _)
+  exact not_stage_a_cell_of_jacobian_certificate
+    (-1) SignedSeed.signs SignedSeed.signs
+    (signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0)
+    (flattenMatrix4 Dactual)
+    signedSeedTwoModeJSeed
+    (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0)
+    signedSeedTwoModeWeights (signedSeedBinFlatWeights j) s theta
+    (1 / 32) (Real.pi / 256) (1 / 8) 1 ((1 / 8) ^ 2)
+    ha SignedSeed.signs_unit SignedSeed.signs_unit
+    (by norm_num) hSeed hTheta hExactX hExactY (by norm_num) hRem
+    (by norm_num) (signedSeedBinFlatWeights_neg_le_one j) hZ16
+    (by
+      dsimp only [signedSeedTwoModeStageAJacobian,
+        signedSeedFourModeStageAJacobian] at hMargin
+      dsimp only [signedSeedTwoModeJSeed]
+      linarith [hMargin])
+    hFlat16
+
 /-! ## End-to-End Source-to-48-Bin Stage-A Rejection -/
 
 private lemma seedBlockE_row_gram_10 (a' : ℂ) :
@@ -1912,6 +2262,266 @@ theorem actual_source_surviving_cells_via_stage_a_jacobian
     | true =>
       exfalso
       exact signed_seed_rejected_cell_stage_a_excluded jt he a b c
+        (completionBlockD H) s (fun _ => 0) hEnergy hTheta hExactX hExactY hRem hd.le hf
+  have hi : ¬ (jt.val ≤ 23 ∨ 40 ≤ jt.val) := of_decide_eq_false hn
+  refine ⟨ja, jt, jb, jc, by omega, by omega, ?_⟩
+  exact hd
+
+/-- At `theta = 0`, `stageALinearPerturbation signedSeedCoupledJSeed Jtheta s (fun _ => 0) i`
+evaluates to `(3 / 2) * stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0`. -/
+lemma stageALinearPerturbation_coupled_zero
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (i : Fin 16) :
+    stageALinearPerturbation signedSeedCoupledJSeed Jtheta s (fun _ => 0) i =
+      (((3 / 2 : ℝ) *
+        stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0 : ℝ) : ℂ) := by
+  dsimp only [stageALinearPerturbation, signedSeedCoupledJSeed, stageASeedLinear]
+  simp only [Complex.ofReal_zero, zero_mul, Finset.sum_const_zero, add_zero]
+  rw [Finset.mul_sum]
+  push_cast
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+/-- On the signed-seed ball `∑ k, s k ^ 2 ≤ (1 / 32) ^ 2`, any phase vector `s`
+satisfying the exact 5-term shared-seed phase equations has first-row linear
+seed form bounded in square by `(1 / 2048) ^ 2`. -/
+theorem signedSeed_stageASeedLinear_zero_sq_le
+    (s : Fin 9 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0) :
+    stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0 ^ 2 ≤
+      (1 / 2048 : ℝ) ^ 2 := by
+  have ha : Complex.normSq (-1 : ℂ) = 1 := by norm_num
+  obtain ⟨rhoX, rhoY, hEq, hRhoX, _⟩ :=
+    stage_a_seed_equations_from_shared (-1) SignedSeed.signs SignedSeed.signs
+      s (1 / 32) ha SignedSeed.signs_unit SignedSeed.signs_unit hSeed hExactX hExactY
+  have hEq0 := hEq 0
+  rw [signedSeed_stageASeedConstant_zero 0, zero_add] at hEq0
+  dsimp only [stageASeedRemainder, Matrix.cons_val_zero] at hEq0
+  have hNormX : rhoX.re ^ 2 + rhoX.im ^ 2 = Complex.normSq rhoX := by
+    rw [Complex.normSq_apply]
+    ring
+  have hNeg :
+      stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0 = -rhoX.re := by
+    linarith [hEq0]
+  rw [hNeg]
+  nlinarith [hNormX, hRhoX, sq_nonneg rhoX.im]
+
+/-- Across all 16 flat coordinates, the Frobenius energy of
+`stageALinearPerturbation signedSeedCoupledJSeed Jtheta s (fun _ => 0)` on the
+signed-seed ball `Rs = 1 / 32` is bounded by `(3 / 1024) ^ 2`. -/
+theorem sum_normSq_stageALinearPerturbation_coupled_le
+    (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (stageALinearPerturbation signedSeedCoupledJSeed Jtheta s (fun _ => 0) i)) ≤
+      (3 / 1024 : ℝ) ^ 2 := by
+  have hLinSq := signedSeed_stageASeedLinear_zero_sq_le s hSeed hExactX hExactY
+  have hTerm (i : Fin 16) :
+      Complex.normSq
+        (stageALinearPerturbation signedSeedCoupledJSeed Jtheta s (fun _ => 0) i) =
+      (9 / 4 : ℝ) *
+        stageASeedLinear (-1) SignedSeed.signs SignedSeed.signs s 0 ^ 2 := by
+    rw [stageALinearPerturbation_coupled_zero, Complex.normSq_ofReal]
+    ring
+  simp_rw [hTerm]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  linarith [hLinSq]
+
+/-- Tighter rational upper bound `SignedSeed.budget Rs A ≤ 61 / 512` for
+`0 ≤ Rs ≤ 1 / 32` and `0 ≤ A ≤ 2`, using `Real.sqrt 6 ≤ 5 / 2`. -/
+theorem signedSeed_budget_le_61_div_512
+    (Rs A : ℝ) (hr : 0 ≤ Rs) (hr1 : Rs ≤ 1 / 32)
+    (ha : 0 ≤ A) (ha2 : A ≤ 2) :
+    SignedSeed.budget Rs A ≤ 61 / 512 := by
+  let q := Rs ^ 2 * (1 + (A ^ 2 + 6) / 4)
+  have hrSq : Rs ^ 2 ≤ (1 / 1024 : ℝ) := by nlinarith
+  have hfactor : 1 + (A ^ 2 + 6) / 4 ≤ (7 / 2 : ℝ) := by nlinarith
+  have hq0 : 0 ≤ q := by dsimp [q]; positivity
+  have hq : q ≤ (7 / 2048 : ℝ) := calc
+    q ≤ Rs ^ 2 * (7 / 2) := mul_le_mul_of_nonneg_left hfactor (sq_nonneg Rs)
+    _ ≤ (1 / 1024) * (7 / 2) := mul_le_mul_of_nonneg_right hrSq (by norm_num)
+    _ = _ := by norm_num
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)
+  have hs0 := Real.sqrt_nonneg (6 : ℝ)
+  have hs2 : (2 : ℝ) ≤ Real.sqrt 6 := by nlinarith
+  have hs25 : Real.sqrt 6 ≤ (5 / 2 : ℝ) := by nlinarith
+  have hd : (2 : ℝ) ≤ Real.sqrt 6 + Real.sqrt (6 - q) :=
+    hs2.trans (le_add_of_nonneg_right (Real.sqrt_nonneg _))
+  have hdp : 0 < Real.sqrt 6 + Real.sqrt (6 - q) := by linarith
+  have hp0 : 0 ≤ q / (Real.sqrt 6 + Real.sqrt (6 - q)) := div_nonneg hq0 hdp.le
+  have hp : q / (Real.sqrt 6 + Real.sqrt (6 - q)) ≤ (1 / 512 : ℝ) := by
+    apply (div_le_iff₀ hdp).mpr
+    nlinarith
+  have ht0 : 0 ≤ Rs * (Real.sqrt 6 + A) / 2 := by positivity
+  have ht : Rs * (Real.sqrt 6 + A) / 2 ≤ (9 / 128 : ℝ) := by
+    have hprod := mul_le_mul hr1 (show Real.sqrt 6 + A ≤ 9 / 2 by linarith)
+      (by positivity : 0 ≤ Real.sqrt 6 + A) (by norm_num : (0 : ℝ) ≤ 1 / 32)
+    linarith
+  have hu0 : 0 ≤ 6 * Real.pi / 256 + q / (Real.sqrt 6 + Real.sqrt (6 - q)) :=
+    add_nonneg (by positivity) hp0
+  have hu : 6 * Real.pi / 256 + q / (Real.sqrt 6 + Real.sqrt (6 - q)) ≤ (49 / 512 : ℝ) := by
+    linarith [Real.pi_lt_four]
+  change Real.sqrt ((Rs * (Real.sqrt 6 + A) / 2) ^ 2 +
+    (6 * Real.pi / 256 + q / (Real.sqrt 6 + Real.sqrt (6 - q))) ^ 2) ≤ 61 / 512
+  calc
+    Real.sqrt ((Rs * (Real.sqrt 6 + A) / 2) ^ 2 +
+        (6 * Real.pi / 256 + q / (Real.sqrt 6 + Real.sqrt (6 - q))) ^ 2) ≤
+      Real.sqrt ((61 / 512 : ℝ) ^ 2) :=
+      Real.sqrt_le_sqrt (by nlinarith)
+    _ = 61 / 512 := Real.sqrt_sq (by norm_num)
+
+/-- Square-root-free weighted Young inequality for `Complex.normSq (u - v)`. -/
+lemma normSq_sub_le_weighted (u v : ℂ) :
+    Complex.normSq (u - v) ≤
+      (33 / 32 : ℝ) * Complex.normSq u + 33 * Complex.normSq v := by
+  have hRe : 0 ≤ (u.re + 32 * v.re) ^ 2 := sq_nonneg _
+  have hIm : 0 ≤ (u.im + 32 * v.im) ^ 2 := sq_nonneg _
+  have hId :
+      (33 / 32 : ℝ) * Complex.normSq u + 33 * Complex.normSq v -
+        Complex.normSq (u - v) =
+      (1 / 32 : ℝ) * ((u.re + 32 * v.re) ^ 2 + (u.im + 32 * v.im) ^ 2) := by
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
+    ring
+  linarith
+
+/-- Coupled end-to-end Stage-A Jacobian source cover: any actual `6 × 6` complex
+Hadamard matrix `H` in the closed signed-seed ball (`Rs = 1/32`) is covered by a
+surviving angular cell (`24 ≤ jt.val ∧ jt.val ≤ 39`) with comparison distance `< 1/8`,
+where all 48 rejected mixing bins (`SignedSeed.rejectMixing jt = true`) are ruled out
+directly via the coupled `--` mode certificate
+`signed_seed_coupled_rejected_cell_stage_a_excluded` (`x = ![-3/2, 0, 0, 0]`). -/
+theorem actual_source_surviving_cells_via_coupled_stage_a_jacobian
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ ja : Fin 128, ∃ jt : Fin 64, ∃ jb jc : Fin 256,
+      24 ≤ jt.val ∧ jt.val ≤ 39 ∧
+      let U := unitaryRadianMatrix
+        (2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256))
+        (SignedSeed.mixAngle jt)
+        (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
+        (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
+      QuantumAlgorithm.spectralFrobenius
+        (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
+  let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
+  have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
+  have hA2 : Astar ≤ 2 := min_le_left _ _
+  have hb := SignedSeed.budget_small (1 / 32) Astar (by norm_num) le_rfl hA0 hA2
+  have hb61 := signedSeed_budget_le_61_div_512
+    (1 / 32) Astar (by norm_num) le_rfl hA0 hA2
+  have hgen := completion_phase_cell_z_bound H (-1)
+    SignedSeed.signs SignedSeed.signs s (1 / 32) 2 2
+    SignedSeed.K SignedSeed.K SignedSeed.G SignedSeed.G 256
+    (by norm_num) SignedSeed.signs_unit SignedSeed.signs_unit
+    (by norm_num) hEnergy
+    (by norm_num) (by norm_num) (by norm_num) (by decide)
+    hColumn hRow SignedSeed.K_gram SignedSeed.K_gram
+    SignedSeed.B_kernel SignedSeed.B_inverse SignedSeed.range_projection
+    (by rw [SignedSeed.C_star]; exact SignedSeed.range_projection)
+    (by rw [SignedSeed.G_norm]) (by rw [SignedSeed.G_norm])
+  have hq : (1 / 32 : ℝ) ^ 2 * (1 + (Astar ^ 2 + 6) / (2 : ℝ) ^ 2) < 6 := by
+    simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using hb.1
+  obtain ⟨V, hV, hp, ja, jt, jb, jc, hv, hz⟩ := hgen hE hB hC hq
+  let a := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256)
+  let b := 2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256)
+  let c := 2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256)
+  let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
+  have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
+    dsimp [SignedSeed.mixAngle]; ring
+  have hz' : QuantumAlgorithm.spectralFrobenius
+      (completionBlockD H - SignedSeed.comparison U) ≤
+        SignedSeed.budget (1 / 32) Astar := by
+    simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+  have hd := hz'.trans_lt hb.2
+  have hd61 : QuantumAlgorithm.spectralFrobenius
+      (completionBlockD H - SignedSeed.comparison U) ≤ 61 / 512 :=
+    hz'.trans hb61
+  have hf : ∀ i j, Complex.normSq (completionBlockD H i j) = 1 :=
+    fun i j => hFlat (Fin.natAdd 2 i) (Fin.natAdd 2 j)
+  obtain ⟨hExactX, hExactY⟩ :=
+    shared_seed_equations_of_signed_seed_blocks H s hColumn hRow hE hB hC
+  have hTheta : ∀ k : Fin 4, |(0 : ℝ)| ≤ Real.pi / 256 := by
+    intro _
+    rw [abs_zero]
+    exact div_nonneg Real.pi_pos.le (by norm_num)
+  have hUSq :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 (completionBlockD H) i -
+            signedSeedComparisonFlat a (SignedSeed.mixAngle jt) b c i)) ≤
+        (61 / 512 : ℝ) ^ 2 := by
+    have hSub (i : Fin 16) :
+        flattenMatrix4 (completionBlockD H) i -
+          signedSeedComparisonFlat a (SignedSeed.mixAngle jt) b c i =
+        flattenMatrix4 (completionBlockD H - SignedSeed.comparison U) i :=
+      flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
+    simp_rw [hSub, sum_normSq_flattenMatrix4]
+    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+      (by norm_num)).mpr hd61
+  have hVSq := sum_normSq_stageALinearPerturbation_coupled_le
+    (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s hEnergy hExactX hExactY
+  have hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 (completionBlockD H) i -
+            signedSeedComparisonFlat a (SignedSeed.mixAngle jt) b c i -
+            stageALinearPerturbation signedSeedCoupledJSeed
+              (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s (fun _ => 0) i)) ≤
+        (1 / 8 : ℝ) ^ 2 := by
+    have hSumWeighted :
+        (∑ i : Fin 16,
+          Complex.normSq
+            (flattenMatrix4 (completionBlockD H) i -
+              signedSeedComparisonFlat a (SignedSeed.mixAngle jt) b c i -
+              stageALinearPerturbation signedSeedCoupledJSeed
+                (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s (fun _ => 0) i)) ≤
+        (33 / 32 : ℝ) *
+          (∑ i : Fin 16,
+            Complex.normSq
+              (flattenMatrix4 (completionBlockD H) i -
+                signedSeedComparisonFlat a (SignedSeed.mixAngle jt) b c i)) +
+          33 *
+          (∑ i : Fin 16,
+            Complex.normSq
+              (stageALinearPerturbation signedSeedCoupledJSeed
+                (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s (fun _ => 0) i)) := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_le_sum
+      intro i _
+      exact normSq_sub_le_weighted _ _
+    linarith [hSumWeighted, hUSq, hVSq]
+  have hn : SignedSeed.rejectMixing jt = false := by
+    cases he : SignedSeed.rejectMixing jt with
+    | false => rfl
+    | true =>
+      exfalso
+      exact signed_seed_coupled_rejected_cell_stage_a_excluded jt he a b c
         (completionBlockD H) s (fun _ => 0) hEnergy hTheta hExactX hExactY hRem hd.le hf
   have hi : ¬ (jt.val ≤ 23 ∨ 40 ≤ jt.val) := of_decide_eq_false hn
   refine ⟨ja, jt, jb, jc, by omega, by omega, ?_⟩

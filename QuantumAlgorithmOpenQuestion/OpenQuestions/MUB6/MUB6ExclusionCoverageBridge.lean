@@ -1296,4 +1296,159 @@ theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
     abs_of_pos QuantumAlgorithm.MUB.sixthAmplitude_pos]
   exact pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
 
+/-! ## §6. Analytic Stage C Center-Ball Compatibility Graphs & Canonical Column Classification -/
+
+/-- Analytic Stage C orthogonality compatibility graph (`O`-graph) induced by center cycle vectors
+`v` and radii `s`: an edge `(a, c)` is retained iff the center overlap magnitude is at most the
+worst-case pair-ball perturbation `(2π / √6) * (s a + s c)`. -/
+def ballPairOrthogonalGraph {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
+  ‖QuantumAlgorithm.Inner
+    (QuantumAlgorithm.MUB6Global.cycleVector (v a))
+    (QuantumAlgorithm.MUB6Global.cycleVector (v c))‖ ≤
+    (2 * Real.pi / Real.sqrt 6) * (s a + s c)
+
+/-- Analytic Stage C unbiasedness compatibility graph (`U`-graph) induced by center cycle vectors
+`v` and radii `s`: an edge `(a, c)` is retained iff the center overlap magnitude lies within
+`(2π / √6) * (s a + s c)` of `sixthAmplitude = 1 / √6`. -/
+def ballPairUnbiasedGraph {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
+  |‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (v a))
+      (QuantumAlgorithm.MUB6Global.cycleVector (v c))‖ -
+    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (2 * Real.pi / Real.sqrt 6) * (s a + s c)
+
+/-- Soundness of `ballPairOrthogonalGraph`: any orthogonal pair `ψ ∈ InBall (v a) (s a)` and
+`φ ∈ InBall (v c) (s c)` with `0 ≤ s a`, `0 ≤ s c` forces `ballPairOrthogonalGraph v s a c`. -/
+theorem ballPairOrthogonalGraph_sound {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ)
+    (horth : QuantumAlgorithm.Inner ψ φ = 0) :
+    ballPairOrthogonalGraph v s a c := by
+  by_contra hnot
+  rw [ballPairOrthogonalGraph, not_le] at hnot
+  exact inBall_pair_inner_ne_zero (v a) (v c) (s a) (s c) hsa hsc hnot ψ φ hψ hφ horth
+
+/-- Soundness of `ballPairUnbiasedGraph`: any mutually unbiased pair `ψ ∈ InBall (v a) (s a)` and
+`φ ∈ InBall (v c) (s c)` with `0 ≤ s a`, `0 ≤ s c` forces `ballPairUnbiasedGraph v s a c`. -/
+theorem ballPairUnbiasedGraph_sound {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6) :
+    ballPairUnbiasedGraph v s a c := by
+  by_contra hnot
+  rw [ballPairUnbiasedGraph, not_le] at hnot
+  exact inBall_pair_inner_normSq_ne_one_div_six (v a) (v c) (s a) (s c) hsa hsc hnot ψ φ hψ hφ hunb
+
+/-- **Analytic Center-Ball Stage C Exclusion Consumer**: eliminates the abstract compatibility
+graphs `O`, `U` and edge-retention hypotheses `hO`, `hU` from
+`no_complete_four_bases_of_center_ball_graphs` using `ballPairOrthogonalGraph` and
+`ballPairUnbiasedGraph`. -/
+theorem no_complete_four_bases_of_analytic_center_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s))
+    (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+    ¬ BasisMUBFamily b := by
+  exact no_complete_four_bases_of_center_ball_graphs b H0 r_H hFrob v s hs
+    (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s) hno
+    (fun a c ψ φ _hψ _hφ ha hc horth =>
+      ballPairOrthogonalGraph_sound v s a c (hs a).1 (hs c).1 ψ φ ha hc horth)
+    (fun a c ψ φ _hψ _hφ ha hc hunb =>
+      ballPairUnbiasedGraph_sound v s a c (hs a).1 (hs c).1 ψ φ ha hc hunb)
+    hcover
+
+/-- **Single-Center Signed-Seed Analytic Stage C Exclusion Consumer**: eliminates the abstract
+compatibility graphs `O`, `U` and edge-retention hypotheses `hO`, `hU` from
+`no_complete_four_bases_of_signed_seed_canonical_ball_graphs`. -/
+theorem no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
+    {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
+    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph v s_ball) (ballPairUnbiasedGraph v s_ball))
+    (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+    ¬ BasisMUBFamily b := by
+  exact no_complete_four_bases_of_signed_seed_canonical_ball_graphs
+    b s_seed hEnergy hE hB hC v s_ball hs
+    (ballPairOrthogonalGraph v s_ball) (ballPairUnbiasedGraph v s_ball) hno
+    (fun a c ψ φ _hψ _hφ ha hc horth =>
+      ballPairOrthogonalGraph_sound v s_ball a c (hs a).1 (hs c).1 ψ φ ha hc horth)
+    (fun a c ψ φ _hψ _hφ ha hc hunb =>
+      ballPairUnbiasedGraph_sound v s_ball a c (hs a).1 (hs c).1 ψ φ ha hc hunb)
+    hcover
+
+/-- The `j`-th column cycle-phase profile of `SignedSeed.canonicalCenter` as a `Phase6` vector. -/
+noncomputable def canonicalColumnPhase (j : Fin 6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+  fun i => SignedSeed.canonicalCyclePhase i j
+
+/-- Uniform Stage C cycle-ball radius `1 / 36` on the six canonical columns. -/
+noncomputable def canonicalColumnRadius : Fin 6 → ℝ :=
+  fun _ => 1 / 36
+
+/-- Complete classification of the `6 × 6` canonical column orthogonality compatibility graph
+at radius `1 / 36`: `ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius j k`
+holds if and only if `j ≠ k` (the off-diagonal complete graph `K_6`). -/
+theorem ballPairOrthogonalGraph_canonicalColumnPhase_iff (j k : Fin 6) :
+    ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius j k ↔ j ≠ k := by
+  constructor
+  · intro h hjk
+    subst hjk
+    unfold ballPairOrthogonalGraph canonicalColumnRadius at h
+    rw [cycleVector_inner_self, norm_one] at h
+    have hbudget := pair_ball_overlap_budget_at_one_div_36
+    have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+    linarith
+  · intro hjk
+    unfold ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius
+    rw [canonicalCyclePhase_column_inner_eq_zero j k hjk, norm_zero]
+    positivity
+
+/-- Complete classification of the `6 × 6` canonical column unbiasedness compatibility graph
+at radius `1 / 36`: `ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k`
+is false for all `36` pairs `(j, k)` (empty graph). -/
+theorem not_ballPairUnbiasedGraph_canonicalColumnPhase (j k : Fin 6) :
+    ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k := by
+  intro h
+  unfold ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius at h
+  by_cases hjk : j = k
+  · subst hjk
+    rw [cycleVector_inner_self, norm_one] at h
+    linarith [le_abs_self (1 - QuantumAlgorithm.MUB.sixthAmplitude),
+      pair_ball_overlap_budget_at_one_div_36]
+  · rw [canonicalCyclePhase_column_inner_eq_zero j k hjk, norm_zero, zero_sub, abs_neg] at h
+    linarith [le_abs_self QuantumAlgorithm.MUB.sixthAmplitude,
+      pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36]
+
+/-- The six canonical column balls at radius `1 / 36` do not admit a `TwoSixPattern` under
+their analytic compatibility graphs. -/
+theorem not_twoSixPattern_canonicalColumnPhase :
+    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
+      (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) := by
+  rintro ⟨label, _hO, hU⟩
+  exact not_ballPairUnbiasedGraph_canonicalColumnPhase (label (0, 0)) (label (1, 0)) (hU 0 0)
+
 end QuantumAlgorithm.OpenQuestions.MUB6
