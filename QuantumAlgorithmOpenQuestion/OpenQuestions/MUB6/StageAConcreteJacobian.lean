@@ -3959,4 +3959,167 @@ theorem general_four_mode_theta_zero_cell_excluded
     a b c hConst w D Dactual Jtheta y s (fun _ => 0) Rs h Er m z2
     ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ hMargin
 
+/-- At any seed center `(a, b, c)` satisfying both exact 5-term center sum equations
+`1 + a + ∑ j, b j = 0` and `1 + a + ∑ j, c j = 0`, all four real constant seed defects
+`stageASeedConstant a b c r` vanish identically. -/
+theorem stageASeedConstant_zero_of_exact_center
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hCenterX : 1 + a + ∑ j, b j = 0)
+    (hCenterY : 1 + a + ∑ j, c j = 0)
+    (r : Fin 4) :
+    stageASeedConstant a b c r = 0 := by
+  fin_cases r
+  · change stageASeedConstant a b c 0 = 0
+    simp only [stageASeedConstant, hCenterX, zero_div, Complex.zero_re, Matrix.cons_val_zero]
+  · change stageASeedConstant a b c 1 = 0
+    simp only [stageASeedConstant, hCenterX, zero_div, Complex.zero_im,
+      Matrix.cons_val_one, Matrix.cons_val_zero]
+  · change stageASeedConstant a b c 2 = 0
+    simp only [stageASeedConstant, hCenterY, zero_div, Complex.zero_re,
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  · change stageASeedConstant a b c 3 = 0
+    simp only [stageASeedConstant, hCenterY, zero_div, Complex.zero_im,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+
+/-- Any `6 × 6` matrix `H` satisfying the row and column Gram identities whose
+top-left `2 × 2`, top-right `2 × 4`, and bottom-left `4 × 2` blocks have the
+general-center phase form around `(a, b, c)` satisfies both exact 5-term
+shared-seed phase equations. -/
+theorem shared_seed_equations_of_general_seed_blocks
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (a : ℂ) (b c : Fin 4 → ℂ) (s : Fin 9 → ℝ)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hE : completionBlockE H = seedBlockE
+      (a * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    (1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+      (∑ l : Fin 4, b l * Complex.exp
+        (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0) ∧
+    (1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+      (∑ l : Fin 4, c l * Complex.exp
+        (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0) := by
+  have hGrams := completion_actual_block_grams H hColumn hRow
+  have hEB := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 0) hGrams.2.2.1
+  have hEC := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) hGrams.1
+  dsimp only at hEB hEC
+  rw [hE, hB, Matrix.add_apply, seedBlockE_row_gram_10, seedBlockB_row_gram_10] at hEB
+  rw [hE, hC, Matrix.add_apply, seedBlockE_col_gram_01, seedBlockC_col_gram_01] at hEC
+  have hRhs10 : ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 0 = 0 := by
+    norm_num [Matrix.smul_apply, Matrix.one_apply]
+  have hRhs01 : ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 1 = 0 := by
+    norm_num [Matrix.smul_apply, Matrix.one_apply]
+  rw [hRhs10] at hEB
+  rw [hRhs01] at hEC
+  exact ⟨hEB, hEC⟩
+
+/-- General-center actual-Hadamard-source Stage-A cell exclusion at `Jtheta = 0`:
+for any exact unit seed center `(a, b, c)` with `1 + a + ∑ j, b j = 0` and
+`1 + a + ∑ j, c j = 0`, any actual `6 × 6` complex Hadamard matrix `H` in the
+closed seed ball `∑ k, s k ^ 2 ≤ Rs ^ 2` around `(a, b, c)` cannot have
+`completionBlockD H` within squared Frobenius distance `z2` of `D` whenever
+the uncoupled `Jtheta = 0` margin exceeds the 4-mode seed remainder overhead. -/
+theorem general_four_mode_actual_source_zero_jtheta_cell_excluded
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hCenterX : 1 + a + ∑ j, b j = 0)
+    (hCenterY : 1 + a + ∑ j, c j = 0)
+    (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 : ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hE : completionBlockE H = seedBlockE
+      (a * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))))
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hMargin :
+      (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+        stageARemainderSupport D (fun _ => 0) y Rs Er +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) := by
+  intro hZ
+  obtain ⟨hExactX, hExactY⟩ :=
+    shared_seed_equations_of_general_seed_blocks H a b c s hColumn hRow hE hB hC
+  have hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0 :=
+    stageASeedConstant_zero_of_exact_center a b c hCenterX hCenterY
+  have hFlatD : ∀ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i) = 1 :=
+    flattenMatrix4_normSq_eq_one (completionBlockD H)
+      (fun r col => hFlat (Fin.natAdd 2 r) (Fin.natAdd 2 col))
+  exact general_four_mode_zero_jtheta_cell_excluded
+    a b c hConst w D (flattenMatrix4 (completionBlockD H)) y s theta Rs h Er m z2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hEr hErSq hm hy hZ hMargin hFlatD
+
+/-- General-center actual-Hadamard-source Stage-A cell exclusion at `theta = 0`:
+for any exact unit seed center `(a, b, c)` with `1 + a + ∑ j, b j = 0` and
+`1 + a + ∑ j, c j = 0`, any actual `6 × 6` complex Hadamard matrix `H` in the
+closed seed ball `∑ k, s k ^ 2 ≤ Rs ^ 2` around `(a, b, c)` cannot have
+`completionBlockD H` within squared Frobenius distance `z2` of `D` whenever
+the uncoupled `theta = 0` margin exceeds the 4-mode seed remainder overhead. -/
+theorem general_four_mode_actual_source_theta_zero_cell_excluded
+    (H : Matrix (Fin 6) (Fin 6) ℂ)
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hCenterX : 1 + a + ∑ j, b j = 0)
+    (hCenterY : 1 + a + ∑ j, c j = 0)
+    (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ)
+    (Rs h Er m z2 : ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hh : 0 ≤ h)
+    (hE : completionBlockE H = seedBlockE
+      (a * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))))
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) := by
+  intro hZ
+  obtain ⟨hExactX, hExactY⟩ :=
+    shared_seed_equations_of_general_seed_blocks H a b c s hColumn hRow hE hB hC
+  have hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0 :=
+    stageASeedConstant_zero_of_exact_center a b c hCenterX hCenterY
+  have hFlatD : ∀ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i) = 1 :=
+    flattenMatrix4_normSq_eq_one (completionBlockD H)
+      (fun r col => hFlat (Fin.natAdd 2 r) (Fin.natAdd 2 col))
+  exact general_four_mode_theta_zero_cell_excluded
+    a b c hConst w D (flattenMatrix4 (completionBlockD H)) Jtheta y s Rs h Er m z2
+    ha hb hc hRs hSeed hh hExactX hExactY hEr hErSq hm hy hZ hMargin hFlatD
+
 end QuantumAlgorithm.OpenQuestions.MUB6

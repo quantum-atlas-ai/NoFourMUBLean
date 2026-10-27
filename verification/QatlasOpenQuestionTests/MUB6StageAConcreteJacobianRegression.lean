@@ -1629,6 +1629,108 @@ example
     (signedSeedComparisonFlat A0 T0 B0 G0)
     (signedSeedBinFlatWeights ⟨0, by decide⟩) Rs h
 
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      1 + a + (∑ j, b j) = 0 →
+      1 + a + (∑ j, c j) = 0 →
+      ∀ r : Fin 4,
+        stageASeedConstant a b c r = 0 :=
+  @stageASeedConstant_zero_of_exact_center
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ) (s : Fin 9 → ℝ),
+      Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      completionBlockE H = seedBlockE
+        (a * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      (1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l : Fin 4, b l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0) ∧
+      (1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l : Fin 4, c l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0) :=
+  @shared_seed_equations_of_general_seed_blocks
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
+      1 + a + (∑ j, b j) = 0 →
+      1 + a + (∑ j, c j) = 0 →
+      ∀ (w : Fin 4 → ℝ) (D : Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (Rs h Er m z2 : ℝ),
+        (∀ i j, Complex.normSq (H i j) = 1) →
+        Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        completionBlockE H = seedBlockE
+          (a * Complex.exp (Complex.I * (s 0 : ℂ))) →
+        completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+        completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) :=
+  @general_four_mode_actual_source_zero_jtheta_cell_excluded
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
+      1 + a + (∑ j, b j) = 0 →
+      1 + a + (∑ j, c j) = 0 →
+      ∀ (w : Fin 4 → ℝ) (D : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (Rs h Er m z2 : ℝ),
+        (∀ i j, Complex.normSq (H i j) = 1) →
+        Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        0 ≤ h →
+        completionBlockE H = seedBlockE
+          (a * Complex.exp (Complex.I * (s 0 : ℂ))) →
+        completionBlockB H = seedBlockB (fun j : Fin 4 => b j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+        completionBlockC H = seedBlockC (fun i : Fin 4 => c i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+          ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+            stageARemainderSupport D (fun _ => 0) y Rs Er) +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ ((∑ i : Fin 16, Complex.normSq (flattenMatrix4 (completionBlockD H) i - D i)) ≤ z2) :=
+  @general_four_mode_actual_source_theta_zero_cell_excluded
+
+/-- Concrete specialization of `stageASeedConstant_zero_of_exact_center` to
+`(-1, SignedSeed.signs, SignedSeed.signs)`. -/
+example (r : Fin 4) :
+    stageASeedConstant (-1) SignedSeed.signs SignedSeed.signs r = 0 := by
+  have hSum : (1 : ℂ) + (-1 : ℂ) + (∑ j, SignedSeed.signs j) = 0 := by
+    rw [SignedSeed.signs_sum]
+    ring
+  exact stageASeedConstant_zero_of_exact_center
+    (-1) SignedSeed.signs SignedSeed.signs hSum hSum r
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -1705,5 +1807,9 @@ example
 #print axioms general_four_mode_theta_zero_remainder_le
 #print axioms general_four_mode_zero_jtheta_cell_excluded
 #print axioms general_four_mode_theta_zero_cell_excluded
+#print axioms stageASeedConstant_zero_of_exact_center
+#print axioms shared_seed_equations_of_general_seed_blocks
+#print axioms general_four_mode_actual_source_zero_jtheta_cell_excluded
+#print axioms general_four_mode_actual_source_theta_zero_cell_excluded
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

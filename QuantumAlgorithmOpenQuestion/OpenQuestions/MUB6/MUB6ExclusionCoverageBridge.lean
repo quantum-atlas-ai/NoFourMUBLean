@@ -2214,4 +2214,152 @@ theorem fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
     (fullCenter_perturbedCandidate_inBall_imp_uCompatible
       b hb (fullCenterColumnPhase b k) sc hsc0 ψ hCan hψ k).2
 
+/-- Subtype of candidate ball indices `a : ι` whose cycle balls `(v a, s_ball a)` are
+simultaneously `U`-compatible with all six columns `j : Fin 6` of `SignedSeed.fullCenter b`
+at column cycle radius `1 / 36`. -/
+abbrev FullCenterUCompatibleIndex {ι : Type*}
+    (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+  {a : ι // ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b j (v a) (s_ball a)}
+
+/-- Subtype of candidate ball indices `a : ι` whose cycle balls `(v a, s_ball a)` satisfy
+the tighter Frobenius overlap-compatibility predicate `fullCenterFrobeniusCandidateCompatible b (1 / 6)`
+with all six columns `j : Fin 6` of `SignedSeed.fullCenter b`. -/
+abbrev FullCenterFrobeniusCompatibleIndex {ι : Type*}
+    (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+  {a : ι // ∀ j : Fin 6, fullCenterFrobeniusCandidateCompatible b (1 / 6) j (v a) (s_ball a)}
+
+/-- Canonical embedding from the 8-center Frobenius-compatible subtype into the 8-center
+`U`-compatible subtype. -/
+def fullCenterFrobeniusCompatibleIndex_to_uCompatible
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
+    FullCenterUCompatibleIndex b v s_ball :=
+  ⟨a'.1, fun j =>
+    fullCenterFrobeniusCandidateCompatible_imp_uCompatible b j (v a'.1) (s_ball a'.1) (a'.2 j)⟩
+
+/-- The canonical embedding `fullCenterFrobeniusCompatibleIndex_to_uCompatible` is injective. -/
+theorem fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    Function.Injective (fullCenterFrobeniusCompatibleIndex_to_uCompatible b v s_ball) := by
+  intro a₁ a₂ h
+  exact Subtype.ext (congrArg (fun x : FullCenterUCompatibleIndex b v s_ball => x.1) h)
+
+/-- Permutation transport from `FullCenterUCompatibleIndex b v s_ball` to
+`CanonicalUCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
+def fullCenterUCompatibleIndex_to_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterUCompatibleIndex b v s_ball) :
+    CanonicalUCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
+  ⟨a'.1, fun j => by
+    have h := (fullCenterColumnCandidateUCompatible_permutePhase6_iff
+      b ((SignedSeed.centerColPerm b).symm j) (v a'.1) (s_ball a'.1)).mp
+      (a'.2 ((SignedSeed.centerColPerm b).symm j))
+    rwa [Equiv.apply_symm_apply] at h⟩
+
+/-- Inverse permutation transport from
+`CanonicalUCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`
+back to `FullCenterUCompatibleIndex b v s_ball`. -/
+def canonicalUCompatibleIndex_to_fullCenter
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : CanonicalUCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
+    FullCenterUCompatibleIndex b v s_ball :=
+  ⟨a'.1, fun j =>
+    (fullCenterColumnCandidateUCompatible_permutePhase6_iff
+      b j (v a'.1) (s_ball a'.1)).mpr
+      (a'.2 (SignedSeed.centerColPerm b j))⟩
+
+/-- `canonicalUCompatibleIndex_to_fullCenter` is a left inverse to
+`fullCenterUCompatibleIndex_to_canonical`. -/
+theorem fullCenterUCompatibleIndex_to_canonical_left_inv
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterUCompatibleIndex b v s_ball) :
+    canonicalUCompatibleIndex_to_fullCenter b v s_ball
+      (fullCenterUCompatibleIndex_to_canonical b v s_ball a') = a' :=
+  Subtype.ext rfl
+
+/-- Permutation transport from `FullCenterFrobeniusCompatibleIndex b v s_ball` to
+`CanonicalFrobeniusCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
+def fullCenterFrobeniusCompatibleIndex_to_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
+    CanonicalFrobeniusCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
+  ⟨a'.1, fun j => by
+    have h := (fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
+      b (1 / 6) ((SignedSeed.centerColPerm b).symm j) (v a'.1) (s_ball a'.1)).mp
+      (a'.2 ((SignedSeed.centerColPerm b).symm j))
+    rwa [Equiv.apply_symm_apply] at h⟩
+
+/-- Inverse permutation transport from
+`CanonicalFrobeniusCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`
+back to `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
+def canonicalFrobeniusCompatibleIndex_to_fullCenter
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : CanonicalFrobeniusCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
+    FullCenterFrobeniusCompatibleIndex b v s_ball :=
+  ⟨a'.1, fun j =>
+    (fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
+      b (1 / 6) j (v a'.1) (s_ball a'.1)).mpr
+      (a'.2 (SignedSeed.centerColPerm b j))⟩
+
+/-- `canonicalFrobeniusCompatibleIndex_to_fullCenter` is a left inverse to
+`fullCenterFrobeniusCompatibleIndex_to_canonical`. -/
+theorem fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
+    canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball
+      (fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball a') = a' :=
+  Subtype.ext rfl
+
+/-- **All-8-Center Stage C Automatic `U`-Compatible Candidate-Cover Pruning**: for any unitary
+signed center `b` (`goodSigns b = true`), any cycle-ball cover `(v, s_ball)` of
+`CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6)` with `0 ≤ s_ball a` automatically
+restricts to a cover indexed by `FullCenterUCompatibleIndex b v s_ball`. -/
+theorem fullCenter_perturbedCandidate_cover_pruned_uCompatible
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
+    ∃ a' : FullCenterUCompatibleIndex b v s_ball,
+      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+  obtain ⟨a, ha⟩ := hcover ψ hCan
+  exact ⟨⟨a, fun j =>
+    (fullCenter_perturbedCandidate_inBall_imp_uCompatible
+      b hb (v a) (s_ball a) (hs0 a) ψ hCan ha j).2⟩, ha⟩
+
+/-- **All-8-Center Stage C Automatic Frobenius-Compatible Candidate-Cover Pruning**: for any
+unitary signed center `b` (`goodSigns b = true`), any cycle-ball cover `(v, s_ball)` of
+`CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6)` with `0 ≤ s_ball a` automatically
+restricts to a cover indexed by the tighter `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
+theorem fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
+    ∃ a' : FullCenterFrobeniusCompatibleIndex b v s_ball,
+      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+  obtain ⟨a, ha⟩ := hcover ψ hCan
+  exact ⟨⟨a, fun j =>
+    (fullCenter_perturbedCandidate_inBall_imp_uCompatible
+      b hb (v a) (s_ball a) (hs0 a) ψ hCan ha j).1⟩, ha⟩
+
 end QuantumAlgorithm.OpenQuestions.MUB6

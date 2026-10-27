@@ -1046,6 +1046,95 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool),
         ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b k) sc ψ :=
   fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
 
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    FullCenterUCompatibleIndex b v s_ball =
+      {a : ι // ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b j (v a) (s_ball a)} :=
+  fun _ _ _ => rfl
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    FullCenterFrobeniusCompatibleIndex b v s_ball =
+      {a : ι // ∀ j : Fin 6, fullCenterFrobeniusCandidateCompatible b (1 / 6) j (v a) (s_ball a)} :=
+  fun _ _ _ => rfl
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    FullCenterFrobeniusCompatibleIndex b v s_ball →
+    FullCenterUCompatibleIndex b v s_ball :=
+  fullCenterFrobeniusCompatibleIndex_to_uCompatible
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    Function.Injective (fullCenterFrobeniusCompatibleIndex_to_uCompatible b v s_ball) :=
+  fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    FullCenterUCompatibleIndex b v s_ball →
+    CanonicalUCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
+  fullCenterUCompatibleIndex_to_canonical
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    CanonicalUCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball →
+    FullCenterUCompatibleIndex b v s_ball :=
+  canonicalUCompatibleIndex_to_fullCenter
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterUCompatibleIndex b v s_ball),
+    canonicalUCompatibleIndex_to_fullCenter b v s_ball
+      (fullCenterUCompatibleIndex_to_canonical b v s_ball a') = a' :=
+  fullCenterUCompatibleIndex_to_canonical_left_inv
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    FullCenterFrobeniusCompatibleIndex b v s_ball →
+    CanonicalFrobeniusCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
+  fullCenterFrobeniusCompatibleIndex_to_canonical
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    CanonicalFrobeniusCompatibleIndex
+      (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball →
+    FullCenterFrobeniusCompatibleIndex b v s_ball :=
+  canonicalFrobeniusCompatibleIndex_to_fullCenter
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (a' : FullCenterFrobeniusCompatibleIndex b v s_ball),
+    canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball
+      (fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball a') = a' :=
+  fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool),
+    SignedSeed.goodSigns b = true →
+    ∀ (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+      (∀ a, 0 ≤ s_ball a) →
+      (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) →
+      ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+        CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        ∃ a' : FullCenterUCompatibleIndex b v s_ball,
+          QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ :=
+  fullCenter_perturbedCandidate_cover_pruned_uCompatible
+
+example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool),
+    SignedSeed.goodSigns b = true →
+    ∀ (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+      (∀ a, 0 ≤ s_ball a) →
+      (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) →
+      ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+        CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        ∃ a' : FullCenterFrobeniusCompatibleIndex b v s_ball,
+          QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ :=
+  fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -1554,6 +1643,38 @@ example (vc : QuantumAlgorithm.MUB6Global.Phase6)
       (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl 0
       (by norm_num : (0 : ℝ) ≤ 1 / 36) (le_refl (1 / 36)) φ hCan1⟩
 
+/-- Concrete specialization of `fullCenter_perturbedCandidate_cover_pruned_uCompatible`,
+`fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible`, and
+`fullCenterUCompatibleIndex_to_canonical_left_inv` at
+`SignedSeed.flipCol1 SignedSeed.canonicalSigns` and uniform Stage C fine radius
+`s_ball = fun _ => 2 / 125 = 0.016`. -/
+example {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (hcover : ∀ ψ,
+      CenterPerturbedCandidate
+        (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (2 / 125 : ℝ) ψ)
+    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hCan : CenterPerturbedCandidate
+      (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6) ψ) :
+    let b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns
+    let s0 : ι → ℝ := fun _ => (2 / 125 : ℝ)
+    (∃ a' : FullCenterUCompatibleIndex b0 v s0,
+      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
+      canonicalUCompatibleIndex_to_fullCenter b0 v s0
+        (fullCenterUCompatibleIndex_to_canonical b0 v s0 a') = a') ∧
+    (∃ a' : FullCenterFrobeniusCompatibleIndex b0 v s0,
+      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
+      canonicalFrobeniusCompatibleIndex_to_fullCenter b0 v s0
+        (fullCenterFrobeniusCompatibleIndex_to_canonical b0 v s0 a') = a') := by
+  intro b0 s0
+  obtain ⟨aU, haU⟩ := fullCenter_perturbedCandidate_cover_pruned_uCompatible
+    b0 rfl v s0 (fun _ => by norm_num) hcover ψ hCan
+  obtain ⟨aF, haF⟩ := fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
+    b0 rfl v s0 (fun _ => by norm_num) hcover ψ hCan
+  exact ⟨⟨aU, haU, fullCenterUCompatibleIndex_to_canonical_left_inv b0 v s0 aU⟩,
+    ⟨aF, haF, fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv b0 v s0 aF⟩⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -1649,5 +1770,17 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCandidateCompatible_imp_uCompatible
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_inBall_imp_uCompatible
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.FullCenterUCompatibleIndex
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.FullCenterFrobeniusCompatibleIndex
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCompatibleIndex_to_uCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterUCompatibleIndex_to_canonical
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalUCompatibleIndex_to_fullCenter
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterUCompatibleIndex_to_canonical_left_inv
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCompatibleIndex_to_canonical
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalFrobeniusCompatibleIndex_to_fullCenter
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_cover_pruned_uCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression
