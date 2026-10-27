@@ -395,6 +395,174 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
         ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_canonical_ball_graphs
 
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6),
+    permutePhase6 (SignedSeed.centerRowPerm b)
+      (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) =
+      fun i => SignedSeed.canonicalCyclePhase i j :=
+  permutePhase6_fullCenterCyclePhase
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (r_φ : ℝ)
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6),
+    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) →
+    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.canonicalCyclePhase i j) r_φ
+      (permuteState (SignedSeed.centerRowPerm b)
+        (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :=
+  inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
+
+example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ),
+    (∀ i j, Complex.normSq (H i j) = 1) →
+    Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+    H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+    (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+    completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+    completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+    completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+    ∃ b : Fin 2 → Fin 2 → Bool, SignedSeed.goodSigns b = true ∧
+      ∀ j : Fin 6,
+        QuantumAlgorithm.MUB6Global.InBall
+          (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
+          (permuteState (SignedSeed.centerRowPerm b)
+            (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i
+              ((SignedSeed.centerColPerm b).symm j))) :=
+  actual_source_permuted_columns_in_canonical_cycle_ball
+
+example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
+    ∀ (s : Fin 9 → ℝ),
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+        (fun j : Fin 4 => SignedSeed.signs j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+        (fun i : Fin 4 => SignedSeed.signs i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ b_sign : Fin 2 → Fin 2 → Bool,
+        SignedSeed.goodSigns b_sign = true ∧
+        ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+          QuantumAlgorithm.MUB.IsFamily B_can ∧
+          (∀ j : Fin 6,
+            QuantumAlgorithm.MUB6Global.InBall
+              (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
+              (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
+          (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+            CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) :=
+  four_basis_signed_seed_canonical_cycle_ball_bridge
+
+example : ∀ (u w : QuantumAlgorithm.MUB6Global.Phase6),
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector u)
+      (QuantumAlgorithm.MUB6Global.cycleVector w) =
+      (1 / 6 : ℂ) * ∑ j : Fin 6,
+        QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (w j - u j)) :=
+  cycle_inner_two_centers
+
+example : ∀ (x : QuantumAlgorithm.MUB6Global.Phase6) (s : ℝ),
+    0 ≤ s → (∑ j : Fin 6, x j ^ 2) ≤ s ^ 2 →
+    (∑ j : Fin 6, |x j|) ≤ Real.sqrt 6 * s :=
+  phase6_l1_le_sqrt6_mul
+
+example : ∀ (va vc xa xc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ),
+    0 ≤ sa → 0 ≤ sc →
+    (∑ j : Fin 6, xa j ^ 2) ≤ sa ^ 2 →
+    (∑ j : Fin 6, xc j ^ 2) ≤ sc ^ 2 →
+    ‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (va + xa))
+        (QuantumAlgorithm.MUB6Global.cycleVector (vc + xc)) -
+      QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector va)
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ ≤
+      (2 * Real.pi / Real.sqrt 6) * (sa + sc) :=
+  cycleVector_inner_perturbation_le
+
+example : ∀ (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ),
+    0 ≤ sa → 0 ≤ sc →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall va sa ψ →
+      QuantumAlgorithm.MUB6Global.InBall vc sc φ →
+      |‖QuantumAlgorithm.Inner ψ φ‖ -
+        ‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector va)
+          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖| ≤
+        (2 * Real.pi / Real.sqrt 6) * (sa + sc) :=
+  inBall_pair_inner_norm_diff_le
+
+example : ∀ (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ),
+    0 ≤ sa → 0 ≤ sc →
+    (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
+      ‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector va)
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall va sa ψ →
+      QuantumAlgorithm.MUB6Global.InBall vc sc φ →
+      QuantumAlgorithm.Inner ψ φ ≠ 0 :=
+  inBall_pair_inner_ne_zero
+
+example : ∀ (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ),
+    0 ≤ sa → 0 ≤ sc →
+    (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
+      |‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector va)
+          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+        QuantumAlgorithm.MUB.sixthAmplitude| →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall va sa ψ →
+      QuantumAlgorithm.MUB6Global.InBall vc sc φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
+  inBall_pair_inner_normSq_ne_one_div_six
+
+example : ∀ (v : QuantumAlgorithm.MUB6Global.Phase6),
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector v)
+      (QuantumAlgorithm.MUB6Global.cycleVector v) = 1 :=
+  cycleVector_inner_self
+
+example : (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
+    1 - QuantumAlgorithm.MUB.sixthAmplitude :=
+  pair_ball_overlap_budget_at_one_div_36
+
+example : ∀ (v : QuantumAlgorithm.MUB6Global.Phase6)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+    QuantumAlgorithm.MUB6Global.InBall v (1 / 36) ψ →
+    QuantumAlgorithm.MUB6Global.InBall v (1 / 36) φ →
+    QuantumAlgorithm.Inner ψ φ ≠ 0 ∧
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
+  inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
+
+example : ∀ (j : Fin 6),
+    (fun i => QuantumAlgorithm.MUB.normalizeHadamard SignedSeed.canonicalCenter i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector
+        (fun i => SignedSeed.canonicalCyclePhase i j) :=
+  normalizeHadamard_canonicalCenter_eq_cycleVector
+
+example : ∀ (j k : Fin 6), j ≠ k →
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
+      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
+      0 :=
+  canonicalCyclePhase_column_inner_eq_zero
+
+example : (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
+    QuantumAlgorithm.MUB.sixthAmplitude :=
+  pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
+
+example : ∀ (j k : Fin 6), j ≠ k →
+    ∀ (ψ φ : QuantumAlgorithm.QState (Fin 6)),
+      QuantumAlgorithm.MUB6Global.InBall
+        (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36) ψ →
+      QuantumAlgorithm.MUB6Global.InBall
+        (fun i => SignedSeed.canonicalCyclePhase i k) (1 / 36) φ →
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
+  inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -463,6 +631,60 @@ example (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
   norm_num at h ⊢
   exact h
 
+/-- Concrete canonical-center cycle-phase alignment at `canonicalSigns` and column `0`:
+permuting `fullCenterCyclePhase canonicalSigns · ((centerColPerm canonicalSigns).symm 0)` by
+`centerRowPerm canonicalSigns` yields `canonicalCyclePhase · 0`. -/
+example :
+    permutePhase6 (SignedSeed.centerRowPerm SignedSeed.canonicalSigns)
+      (fun i => SignedSeed.fullCenterCyclePhase SignedSeed.canonicalSigns i
+        ((SignedSeed.centerColPerm SignedSeed.canonicalSigns).symm 0)) =
+      fun i => SignedSeed.canonicalCyclePhase i 0 :=
+  permutePhase6_fullCenterCyclePhase SignedSeed.canonicalSigns 0
+
+/-- Non-vacuous witness at `sa = sc = 1 / 36`: the canonical column cycle vectors
+`cycleVector (canonicalCyclePhase · 0)` and `cycleVector (canonicalCyclePhase · 1)` belong to
+their respective `1 / 36` cycle balls, `inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six`
+rules out both orthogonality (`O`-edge) and mutual unbiasedness (`U`-edge) on column `0`, and
+`inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six` rules out mutual
+unbiasedness (`U`-edge) between columns `0` and `1`. -/
+example :
+    let v0 : QuantumAlgorithm.MUB6Global.Phase6 :=
+      fun i => SignedSeed.canonicalCyclePhase i 0
+    let v1 : QuantumAlgorithm.MUB6Global.Phase6 :=
+      fun i => SignedSeed.canonicalCyclePhase i 1
+    QuantumAlgorithm.MUB6Global.InBall v0 (1 / 36)
+      (QuantumAlgorithm.MUB6Global.cycleVector v0) ∧
+    QuantumAlgorithm.MUB6Global.InBall v1 (1 / 36)
+      (QuantumAlgorithm.MUB6Global.cycleVector v1) ∧
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector v0)
+      (QuantumAlgorithm.MUB6Global.cycleVector v0) ≠ 0 ∧
+    Complex.normSq (QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector v0)
+      (QuantumAlgorithm.MUB6Global.cycleVector v0)) ≠ (1 : ℝ) / 6 ∧
+    Complex.normSq (QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector v0)
+      (QuantumAlgorithm.MUB6Global.cycleVector v1)) ≠ (1 : ℝ) / 6 := by
+  intro v0 v1
+  have hin0 : QuantumAlgorithm.MUB6Global.InBall v0 (1 / 36)
+      (QuantumAlgorithm.MUB6Global.cycleVector v0) := by
+    refine ⟨0, 1, by simp, by norm_num, Complex.normSq_one, ?_⟩
+    funext i
+    simp
+  have hin1 : QuantumAlgorithm.MUB6Global.InBall v1 (1 / 36)
+      (QuantumAlgorithm.MUB6Global.cycleVector v1) := by
+    refine ⟨0, 1, by simp, by norm_num, Complex.normSq_one, ?_⟩
+    funext i
+    simp
+  have hsame := inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six v0
+    (QuantumAlgorithm.MUB6Global.cycleVector v0)
+    (QuantumAlgorithm.MUB6Global.cycleVector v0) hin0 hin0
+  have hdist := inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
+    0 1 (by decide)
+    (QuantumAlgorithm.MUB6Global.cycleVector v0)
+    (QuantumAlgorithm.MUB6Global.cycleVector v1) hin0 hin1
+  exact ⟨hin0, hin1, hsame.1, hsame.2, hdist⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -488,5 +710,22 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_submatrix_center_ball_graphs
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.signed_seed_canonical_center_same_input_bridge
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_signed_seed_canonical_ball_graphs
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.permutePhase6_fullCenterCyclePhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.actual_source_permuted_columns_in_canonical_cycle_ball
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_canonical_cycle_ball_bridge
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycle_inner_two_centers
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.phase6_l1_le_sqrt6_mul
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_inner_perturbation_le
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_pair_inner_norm_diff_le
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_pair_inner_ne_zero
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_pair_inner_normSq_ne_one_div_six
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.cycleVector_inner_self
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.pair_ball_overlap_budget_at_one_div_36
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.normalizeHadamard_canonicalCenter_eq_cycleVector
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalCyclePhase_column_inner_eq_zero
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression

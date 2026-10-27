@@ -876,4 +876,424 @@ theorem no_complete_four_bases_of_signed_seed_canonical_ball_graphs
     () hno (fun _ => hO) (fun _ => hU) B_can hCan_can
     (fun p => hcover _ (hCan_can p)) hFam_can
 
+/-- Permuting a signed center's column cycle-phase profile at column `(centerColPerm b).symm j`
+by `centerRowPerm b` yields the `j`-th column cycle-phase profile of `canonicalCenter`. -/
+theorem permutePhase6_fullCenterCyclePhase
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) :
+    permutePhase6 (SignedSeed.centerRowPerm b)
+      (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) =
+      fun i => SignedSeed.canonicalCyclePhase i j := by
+  funext i
+  simp only [permutePhase6, SignedSeed.fullCenterCyclePhase, Equiv.apply_symm_apply]
+
+/-- Permuting the `(centerColPerm b).symm j`-th normalized column of `H` by `centerRowPerm b`
+transports `InBall (fullCenterCyclePhase b · ((centerColPerm b).symm j)) r_φ` to
+`InBall (canonicalCyclePhase · j) r_φ` on the single canonical Fourier center. -/
+theorem inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
+    (b : Fin 2 → Fin 2 → Bool) (r_φ : ℝ)
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
+    (h : QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :
+    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.canonicalCyclePhase i j) r_φ
+      (permuteState (SignedSeed.centerRowPerm b)
+        (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) := by
+  simpa only [permutePhase6_fullCenterCyclePhase] using
+    inBall_permuteState (SignedSeed.centerRowPerm b)
+      (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
+      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) h
+
+/-- Every actual complex Hadamard source `H` in the closed nine-phase signed-seed ball of radius
+`1/32` has all six row/column-permuted normalized columns inside `MUB6Global.InBall` of
+cycle-phase radius `1/36` around the six columns of `SignedSeed.canonicalCenter`. -/
+theorem actual_source_permuted_columns_in_canonical_cycle_ball
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b : Fin 2 → Fin 2 → Bool, SignedSeed.goodSigns b = true ∧
+      ∀ j : Fin 6,
+        QuantumAlgorithm.MUB6Global.InBall
+          (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
+          (permuteState (SignedSeed.centerRowPerm b)
+            (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i
+              ((SignedSeed.centerColPerm b).symm j))) := by
+  obtain ⟨b, hgood, hcols⟩ :=
+    SignedSeed.actual_source_columns_in_cycle_ball H s
+      hFlat hColumn hRow hEnergy hE hB hC
+  exact ⟨b, hgood, fun j =>
+    inBall_fullCenterCyclePhase_imp_canonicalCyclePhase b (1 / 36) H j
+      (hcols ((SignedSeed.centerColPerm b).symm j))⟩
+
+/-- **Signed-Seed Canonical Cycle-Ball & Candidate Same-Input Bridge**:
+for any complete four-MUB family `b : Fin 4 → Basis6` whose deterministic dephased matrix
+`H := dephasedFourBasisHadamard b` lies in the closed nine-phase signed-seed ball
+`∑ k, s k^2 ≤ (1/32)^2`, permuting the extracted `QState (Fin 6)` family by
+`SignedSeed.centerRowPerm b_sign` yields a four-MUB family `B_can` on the **exact same `b_sign`**
+whose second-basis vectors lie in `InBall (canonicalCyclePhase · j) (1/36)` and whose third- and
+fourth-basis vectors satisfy `CenterPerturbedCandidate SignedSeed.canonicalCenter (1/6)`. -/
+theorem four_basis_signed_seed_canonical_cycle_ball_bridge
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B_can ∧
+        (∀ j : Fin 6,
+          QuantumAlgorithm.MUB6Global.InBall
+            (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
+            (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
+            (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+  rcases four_basis_dephased_same_input_bridge b hb with
+    ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, hB1, hCan⟩⟩
+  obtain ⟨b_sign, φ, hgood, _hunit, _hDSq, _hFullSq, hFull, _hφ, hPhase,
+      hSumSq, _hSqrt36, _hSqrt100⟩ :=
+    SignedSeed.actual_source_grid_free_full_matrix_with_cycles_phase
+      (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
+  let B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+    fun r j => permuteState (SignedSeed.centerRowPerm b_sign) (B r j)
+  refine ⟨b_sign, hgood, ⟨B_can,
+    isFamily_permuteState (SignedSeed.centerRowPerm b_sign) B hFam,
+    fun j => ?_, fun p => ?_⟩⟩
+  · dsimp only [B_can]
+    rw [hB1 ((SignedSeed.centerColPerm b_sign).symm j)]
+    exact inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
+      b_sign (1 / 36) (dephasedFourBasisHadamard b) j
+      (SignedSeed.normalizeHadamard_column_inBall b_sign hgood
+        (dephasedFourBasisHadamard b) φ (1 / 36) hPhase hSumSq.le
+        ((SignedSeed.centerColPerm b_sign).symm j))
+  · exact centerPerturbedCandidate_fullCenter_imp_canonicalCenter
+      b_sign hgood (1 / 6) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (commonCandidate_imp_centerPerturbedCandidate
+        (dephasedFourBasisHadamard b) (SignedSeed.fullCenter b_sign) (1 / 6)
+        hFull.le (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p))
+
+/-! ## §5. Stage C Pair-Ball Overlap Perturbation & Edge-Exclusion Soundness -/
+
+/-- Exact Hermitian inner product between two Stage C cycle vectors `cycleVector u`
+and `cycleVector w` at arbitrary cycle-phase centers `u, w : Phase6`. -/
+theorem cycle_inner_two_centers
+    (u w : QuantumAlgorithm.MUB6Global.Phase6) :
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector u)
+      (QuantumAlgorithm.MUB6Global.cycleVector w) =
+      (1 / 6 : ℂ) * ∑ j : Fin 6,
+        QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (w j - u j)) := by
+  simpa only [zero_add] using QuantumAlgorithm.MUB6Global.cycle_inner 0 u w
+
+/-- Cauchy–Schwarz L1-to-L2 bound on `Phase6`: if `∑ j, x j^2 ≤ s^2` with `0 ≤ s`,
+then `∑ j, |x j| ≤ √6 * s`. -/
+theorem phase6_l1_le_sqrt6_mul
+    (x : QuantumAlgorithm.MUB6Global.Phase6) (s : ℝ)
+    (hs : 0 ≤ s) (hx : (∑ j : Fin 6, x j ^ 2) ≤ s ^ 2) :
+    (∑ j : Fin 6, |x j|) ≤ Real.sqrt 6 * s := by
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+    (fun j : Fin 6 => |x j|) (fun _ : Fin 6 => (1 : ℝ))
+  simp only [mul_one, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, Nat.cast_ofNat, sq_abs] at hcs
+  have hsq : (∑ j : Fin 6, |x j|) ^ 2 ≤ (Real.sqrt 6 * s) ^ 2 := by
+    calc
+      (∑ j : Fin 6, |x j|) ^ 2 ≤ (∑ j : Fin 6, x j ^ 2) * 6 := hcs
+      _ ≤ s ^ 2 * 6 := mul_le_mul_of_nonneg_right hx (by norm_num)
+      _ = (Real.sqrt 6) ^ 2 * s ^ 2 := by
+        rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]; ring
+      _ = (Real.sqrt 6 * s) ^ 2 := by ring
+  have hsum_nonneg : 0 ≤ ∑ j : Fin 6, |x j| :=
+    Finset.sum_nonneg (fun j _ => abs_nonneg (x j))
+  exact (sq_le_sq₀ hsum_nonneg (mul_nonneg (Real.sqrt_nonneg 6) hs)).mp hsq
+
+/-- Perturbation bound for the Hermitian inner product of two Stage C cycle vectors:
+if `∑ j, xa j^2 ≤ sa^2` and `∑ j, xc j^2 ≤ sc^2` with `0 ≤ sa`, `0 ≤ sc`, then
+`‖⟨cycleVector (va + xa), cycleVector (vc + xc)⟩ - ⟨cycleVector va, cycleVector vc⟩‖ ≤ (2π / √6) * (sa + sc)`. -/
+theorem cycleVector_inner_perturbation_le
+    (va vc xa xc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
+    (hxa : (∑ j : Fin 6, xa j ^ 2) ≤ sa ^ 2)
+    (hxc : (∑ j : Fin 6, xc j ^ 2) ≤ sc ^ 2) :
+    ‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector (va + xa))
+        (QuantumAlgorithm.MUB6Global.cycleVector (vc + xc)) -
+      QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector va)
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ ≤
+      (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
+  rw [cycle_inner_two_centers (va + xa) (vc + xc), cycle_inner_two_centers va vc,
+    ← mul_sub, ← Finset.sum_sub_distrib, norm_mul]
+  have hnorm_six : ‖(1 / 6 : ℂ)‖ = (1 / 6 : ℝ) := by norm_num
+  rw [hnorm_six]
+  have heach (j : Fin 6) :
+      ‖QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+        QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j))‖ ≤
+        2 * Real.pi * (|xa j| + |xc j|) := by
+    have hdist := QuantumAlgorithm.MUB6Phase.phase_distance
+      (2 * Real.pi * ((vc + xc) j - (va + xa) j))
+      (2 * Real.pi * (vc j - va j))
+    have harg :
+        2 * Real.pi * ((vc + xc) j - (va + xa) j) - 2 * Real.pi * (vc j - va j) =
+          (2 * Real.pi) * (xc j - xa j) := by
+      simp only [Pi.add_apply]
+      ring
+    rw [harg, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi)] at hdist
+    have htri := abs_sub_le (xc j) 0 (xa j)
+    simp only [sub_zero, zero_sub, abs_neg] at htri
+    exact hdist.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
+  have hsum :
+      ‖∑ j : Fin 6,
+        (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+          QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+        2 * Real.pi * ((∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|)) := by
+    calc
+      ‖∑ j : Fin 6,
+          (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+            QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+          ∑ j : Fin 6,
+            ‖QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+              QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j))‖ :=
+        norm_sum_le _ _
+      _ ≤ ∑ j : Fin 6, 2 * Real.pi * (|xa j| + |xc j|) :=
+        Finset.sum_le_sum (fun j _ => heach j)
+      _ = 2 * Real.pi * ((∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|)) := by
+        rw [← Finset.mul_sum, Finset.sum_add_distrib]
+  have hl1 :
+      (∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|) ≤ Real.sqrt 6 * (sa + sc) := by
+    have hla := phase6_l1_le_sqrt6_mul xa sa hsa hxa
+    have hlc := phase6_l1_le_sqrt6_mul xc sc hsc hxc
+    linarith
+  have hsqrt6_ne : Real.sqrt 6 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
+  have hsqrt6_div : (1 / 6 : ℝ) * Real.sqrt 6 = 1 / Real.sqrt 6 := by
+    rw [eq_div_iff hsqrt6_ne]
+    calc
+      (1 / 6 : ℝ) * Real.sqrt 6 * Real.sqrt 6 = (1 / 6 : ℝ) * (Real.sqrt 6) ^ 2 := by ring
+      _ = (1 / 6 : ℝ) * 6 := by rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+      _ = 1 := by norm_num
+  calc
+    (1 / 6 : ℝ) *
+        ‖∑ j : Fin 6,
+          (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+            QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+        (1 / 6 : ℝ) * (2 * Real.pi * ((∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|))) :=
+      mul_le_mul_of_nonneg_left hsum (by norm_num)
+    _ ≤ (1 / 6 : ℝ) * (2 * Real.pi * (Real.sqrt 6 * (sa + sc))) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hl1 (by positivity))
+        (by norm_num)
+    _ = 2 * Real.pi * ((1 / 6 : ℝ) * Real.sqrt 6) * (sa + sc) := by ring
+    _ = 2 * Real.pi * (1 / Real.sqrt 6) * (sa + sc) := by rw [hsqrt6_div]
+    _ = (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by ring
+
+/-- **Stage C Pair-Ball Overlap Perturbation Bound**:
+for any two states `ψ ∈ InBall va sa` and `φ ∈ InBall vc sc` with `0 ≤ sa`, `0 ≤ sc`,
+the overlap magnitude `‖Inner ψ φ‖` differs from the center overlap magnitude
+`‖Inner (cycleVector va) (cycleVector vc)‖` by at most `(2π / √6) * (sa + sc)`. -/
+theorem inBall_pair_inner_norm_diff_le
+    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
+    |‖QuantumAlgorithm.Inner ψ φ‖ -
+      ‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector va)
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖| ≤
+      (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
+  obtain ⟨xa, ca, _hza, hxa, hca, rfl⟩ := hψ
+  obtain ⟨xc, cc, _hzc, hxc, hcc, rfl⟩ := hφ
+  have hnorm :
+      ‖QuantumAlgorithm.Inner
+          (fun i => ca * QuantumAlgorithm.MUB6Global.cycleVector (va + xa) i)
+          (fun i => cc * QuantumAlgorithm.MUB6Global.cycleVector (vc + xc) i)‖ =
+        ‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector (va + xa))
+          (QuantumAlgorithm.MUB6Global.cycleVector (vc + xc))‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
+      QuantumAlgorithm.MUB.inner_rephase, Complex.normSq_mul, Complex.normSq_mul,
+      Complex.normSq_conj, hca, hcc, one_mul, one_mul]
+  rw [hnorm]
+  exact (abs_norm_sub_norm_le _ _).trans
+    (cycleVector_inner_perturbation_le va vc xa xc sa sc hsa hsc hxa hxc)
+
+/-- **Stage C Orthogonality-Edge (`O`-Edge) Exclusion Soundness**:
+if `(2π / √6) * (sa + sc) < ‖⟨cycleVector va, cycleVector vc⟩‖`, then no state `ψ ∈ InBall va sa`
+can be orthogonal to any state `φ ∈ InBall vc sc` (`Inner ψ φ ≠ 0`). -/
+theorem inBall_pair_inner_ne_zero
+    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
+    (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
+      ‖QuantumAlgorithm.Inner
+        (QuantumAlgorithm.MUB6Global.cycleVector va)
+        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
+    QuantumAlgorithm.Inner ψ φ ≠ 0 := by
+  intro horth
+  have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
+  rw [horth, norm_zero] at hdiff
+  have hlow := (abs_le.mp hdiff).1
+  linarith
+
+/-- **Stage C Unbiasedness-Edge (`U`-Edge) Exclusion Soundness**:
+if `(2π / √6) * (sa + sc) < |‖⟨cycleVector va, cycleVector vc⟩‖ - sixthAmplitude|`, then no
+state `ψ ∈ InBall va sa` can be mutually unbiased to any state `φ ∈ InBall vc sc`
+(`Complex.normSq (Inner ψ φ) ≠ 1 / 6`). -/
+theorem inBall_pair_inner_normSq_ne_one_div_six
+    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
+    (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
+      |‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector va)
+          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+        QuantumAlgorithm.MUB.sixthAmplitude|)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
+    Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+  intro hunb
+  have hnorm_eq : ‖QuantumAlgorithm.Inner ψ φ‖ = QuantumAlgorithm.MUB.sixthAmplitude := by
+    apply (sq_eq_sq₀ (norm_nonneg _) QuantumAlgorithm.MUB.sixthAmplitude_pos.le).mp
+    rw [← Complex.normSq_eq_norm_sq, hunb, QuantumAlgorithm.MUB.sixthAmplitude_sq]
+  have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
+  rw [hnorm_eq, abs_sub_comm] at hdiff
+  linarith
+
+/-- Every Stage C cycle vector `cycleVector v` has unit self-inner product. -/
+theorem cycleVector_inner_self
+    (v : QuantumAlgorithm.MUB6Global.Phase6) :
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector v)
+      (QuantumAlgorithm.MUB6Global.cycleVector v) = 1 := by
+  rw [cycle_inner_two_centers]
+  simp [QuantumAlgorithm.MUB6Phase.phase]
+
+/-- At the proved signed-seed column cycle radius `sa = sc = 1 / 36`, the pair-ball overlap
+perturbation `(2π / √6) * (1 / 36 + 1 / 36)` is strictly below `1 - sixthAmplitude`. -/
+theorem pair_ball_overlap_budget_at_one_div_36 :
+    (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
+      1 - QuantumAlgorithm.MUB.sixthAmplitude := by
+  have hsqrt6_gt_two : (2 : ℝ) < Real.sqrt 6 := by
+    apply (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg 6)).mp
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+    norm_num
+  have hsixth_lt_half : QuantumAlgorithm.MUB.sixthAmplitude < 1 / 2 := by
+    have hmul : QuantumAlgorithm.MUB.sixthAmplitude * 2 <
+        QuantumAlgorithm.MUB.sixthAmplitude * Real.sqrt 6 :=
+      mul_lt_mul_of_pos_left hsqrt6_gt_two QuantumAlgorithm.MUB.sixthAmplitude_pos
+    rw [sixthAmplitude_mul_sqrt6] at hmul
+    linarith
+  have hdiv_lt_four : 2 * Real.pi / Real.sqrt 6 < 4 := by
+    rw [div_lt_iff₀ (Real.sqrt_pos.mpr (by norm_num))]
+    nlinarith [Real.pi_pos, Real.pi_lt_four, hsqrt6_gt_two]
+  linarith
+
+/-- Non-vacuous specialization of `inBall_pair_inner_ne_zero` and
+`inBall_pair_inner_normSq_ne_one_div_six` at `sa = sc = 1 / 36`: any two states in the same
+`1 / 36` cycle ball satisfy both `Inner ψ φ ≠ 0` and `Complex.normSq (Inner ψ φ) ≠ 1 / 6`. -/
+theorem inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
+    (v : QuantumAlgorithm.MUB6Global.Phase6)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall v (1 / 36) ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall v (1 / 36) φ) :
+    QuantumAlgorithm.Inner ψ φ ≠ 0 ∧
+      Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+  have hnorm1 :
+      ‖QuantumAlgorithm.Inner
+          (QuantumAlgorithm.MUB6Global.cycleVector v)
+          (QuantumAlgorithm.MUB6Global.cycleVector v)‖ = 1 := by
+    rw [cycleVector_inner_self, norm_one]
+  have hbudget := pair_ball_overlap_budget_at_one_div_36
+  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  have hpos : 0 < (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) := by
+    positivity
+  refine ⟨inBall_pair_inner_ne_zero v v (1 / 36) (1 / 36)
+      (by norm_num) (by norm_num) ?_ ψ φ hψ hφ,
+    inBall_pair_inner_normSq_ne_one_div_six v v (1 / 36) (1 / 36)
+      (by norm_num) (by norm_num) ?_ ψ φ hψ hφ⟩
+  · rw [hnorm1]
+    linarith
+  · rw [hnorm1, abs_of_pos (by linarith)]
+    exact hbudget
+
+/-- Every normalized column of `SignedSeed.canonicalCenter` is the exact `cycleVector`
+of its column cycle-phase profile `fun i => SignedSeed.canonicalCyclePhase i j`. -/
+theorem normalizeHadamard_canonicalCenter_eq_cycleVector (j : Fin 6) :
+    (fun i => QuantumAlgorithm.MUB.normalizeHadamard SignedSeed.canonicalCenter i j) =
+      QuantumAlgorithm.MUB6Global.cycleVector
+        (fun i => SignedSeed.canonicalCyclePhase i j) := by
+  funext i
+  simp only [QuantumAlgorithm.MUB.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QuantumAlgorithm.MUB6Global.cycleVector, SignedSeed.canonicalCenter_eq_phase i j]
+
+/-- Distinct columns `j ≠ k` of `SignedSeed.canonicalCenter` have orthogonal cycle vectors. -/
+theorem canonicalCyclePhase_column_inner_eq_zero
+    (j k : Fin 6) (hjk : j ≠ k) :
+    QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
+      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
+      0 := by
+  rw [← normalizeHadamard_canonicalCenter_eq_cycleVector j,
+    ← normalizeHadamard_canonicalCenter_eq_cycleVector k,
+    QuantumAlgorithm.MUB.inner_matrixColumns,
+    QuantumAlgorithm.MUB.normalizeHadamard_relative_apply,
+    SignedSeed.canonicalCenter_column_gram]
+  simp [Matrix.one_apply_ne hjk]
+
+/-- At `sa = sc = 1 / 36`, the pair-ball overlap perturbation `(2π / √6) * (1 / 36 + 1 / 36)`
+is strictly below `sixthAmplitude = 1 / √6`. -/
+theorem pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36 :
+    (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
+      QuantumAlgorithm.MUB.sixthAmplitude := by
+  have hsqrt6_pos : (0 : ℝ) < Real.sqrt 6 := Real.sqrt_pos.mpr (by norm_num)
+  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.MUB.sixthAmplitude := by
+    rw [div_eq_iff (ne_of_gt hsqrt6_pos)]
+    exact sixthAmplitude_mul_sqrt6.symm
+  have hrewrite :
+      (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) =
+        (Real.pi / 9) * QuantumAlgorithm.MUB.sixthAmplitude := by
+    calc
+      (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) =
+          (Real.pi / 9) * (1 / Real.sqrt 6) := by ring
+      _ = (Real.pi / 9) * QuantumAlgorithm.MUB.sixthAmplitude := by rw [hsixth_eq]
+  rw [hrewrite]
+  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  nlinarith [Real.pi_lt_four]
+
+/-- Non-vacuous distinct-center specialization of `inBall_pair_inner_normSq_ne_one_div_six`:
+for any two distinct columns `j ≠ k` of `SignedSeed.canonicalCenter`, no state in the `1 / 36`
+cycle ball around column `j` can be mutually unbiased to any state in the `1 / 36` cycle ball
+around column `k`. -/
+theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
+    (j k : Fin 6) (hjk : j ≠ k)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hψ : QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36) ψ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall
+      (fun i => SignedSeed.canonicalCyclePhase i k) (1 / 36) φ) :
+    Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+  apply inBall_pair_inner_normSq_ne_one_div_six
+    (fun i => SignedSeed.canonicalCyclePhase i j)
+    (fun i => SignedSeed.canonicalCyclePhase i k)
+    (1 / 36) (1 / 36) (by norm_num) (by norm_num) ?_ ψ φ hψ hφ
+  rw [canonicalCyclePhase_column_inner_eq_zero j k hjk, norm_zero, zero_sub, abs_neg,
+    abs_of_pos QuantumAlgorithm.MUB.sixthAmplitude_pos]
+  exact pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
+
 end QuantumAlgorithm.OpenQuestions.MUB6
