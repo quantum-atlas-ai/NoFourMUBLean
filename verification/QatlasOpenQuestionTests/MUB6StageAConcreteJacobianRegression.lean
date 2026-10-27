@@ -1489,6 +1489,146 @@ example
     signedSeed_stageASeedConstant_zero w s theta (1 / 32)
     hSeed hExactX hExactY
 
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (D : Fin 16 → ℂ)
+      (y : Fin 16 → ℝ) (Rs h : ℝ),
+      stageALinearSupport
+        (stageAJacobian a b c D (fun _ _ => 0) (fun _ _ => 0))
+        (fun _ => 0) y Rs h = 0 :=
+  @stageALinearSupport_zero_jseed_zero_jtheta
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+      (D : Fin 16 → ℂ) (y : Fin 16 → ℝ) (Rs h : ℝ),
+      stageALinearSupport
+          (generalFourModeStageAJacobian a b c w D (fun _ _ => 0))
+          (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs h = 0 :=
+  @generalFourModeStageAJacobian_zero_jtheta_linearSupport_eq_zero
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      Complex.normSq a = 1 →
+      (∀ j, Complex.normSq (b j) = 1) →
+      (∀ j, Complex.normSq (c j) = 1) →
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (Rs z2 : ℝ),
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        (∑ i : Fin 16,
+          Complex.normSq
+            (Dactual i - D i -
+              stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) ≤
+          (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) :=
+  @general_four_mode_zero_jtheta_remainder_le
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      Complex.normSq a = 1 →
+      (∀ j, Complex.normSq (b j) = 1) →
+      (∀ j, Complex.normSq (c j) = 1) →
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (s : Fin 9 → ℝ) (Rs z2 : ℝ),
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        (∑ i : Fin 16,
+          Complex.normSq
+            (Dactual i - D i -
+              stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) ≤
+          (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) :=
+  @general_four_mode_theta_zero_remainder_le
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ) (Rs h Er m z2 : ℝ),
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        (∀ k : Fin 4, |theta k| ≤ h) →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) :=
+  @general_four_mode_zero_jtheta_cell_excluded
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ),
+      (∀ r : Fin 4, stageASeedConstant a b c r = 0) →
+      ∀ (w : Fin 4 → ℝ) (D Dactual : Fin 16 → ℂ)
+        (Jtheta : Fin 4 → Fin 16 → ℂ) (y : Fin 16 → ℝ)
+        (s : Fin 9 → ℝ) (Rs h Er m z2 : ℝ),
+        Complex.normSq a = 1 →
+        (∀ j, Complex.normSq (b j) = 1) →
+        (∀ j, Complex.normSq (c j) = 1) →
+        0 ≤ Rs →
+        (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2 →
+        0 ≤ h →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, b j * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0 →
+        1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ j, c j * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0 →
+        0 ≤ Er →
+        (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2 →
+        0 ≤ m →
+        (∀ i : Fin 16, -y i ≤ m) →
+        (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2 →
+        stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+          ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+            stageARemainderSupport D (fun _ => 0) y Rs Er) +
+          m * z2 / 2 <
+          stageAConstantDefect a b c D (fun _ => 0) y →
+        ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) :=
+  @general_four_mode_theta_zero_cell_excluded
+
+/-- Concrete specialization of `generalFourModeStageAJacobian_zero_jtheta_linearSupport_eq_zero`
+at the signed seed center `(-1, SignedSeed.signs, SignedSeed.signs)` and slice `0 : Fin 64`. -/
+example
+    (w : Fin 4 → ℝ) (A0 T0 B0 G0 Rs h : ℝ) :
+    stageALinearSupport
+        (generalFourModeStageAJacobian
+          (-1) SignedSeed.signs SignedSeed.signs w
+          (signedSeedComparisonFlat A0 T0 B0 G0) (fun _ _ => 0))
+        (fun r : Fin 4 =>
+          -(∑ i : Fin 16,
+              signedSeedBinFlatWeights ⟨0, by decide⟩ i *
+                (signedSeedComparisonFlat A0 T0 B0 G0 i).re) * w r)
+        (signedSeedBinFlatWeights ⟨0, by decide⟩) Rs h = 0 :=
+  generalFourModeStageAJacobian_zero_jtheta_linearSupport_eq_zero
+    (-1) SignedSeed.signs SignedSeed.signs w
+    (signedSeedComparisonFlat A0 T0 B0 G0)
+    (signedSeedBinFlatWeights ⟨0, by decide⟩) Rs h
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -1559,5 +1699,11 @@ example
 #print axioms stageALinearPerturbation_generalFourMode_zero_Jtheta
 #print axioms sum_normSq_generalFourModeJSeed_perturbation_le
 #print axioms sum_normSq_generalFourModeJSeed_perturbation_zero_Jtheta_le
+#print axioms stageALinearSupport_zero_jseed_zero_jtheta
+#print axioms generalFourModeStageAJacobian_zero_jtheta_linearSupport_eq_zero
+#print axioms general_four_mode_zero_jtheta_remainder_le
+#print axioms general_four_mode_theta_zero_remainder_le
+#print axioms general_four_mode_zero_jtheta_cell_excluded
+#print axioms general_four_mode_theta_zero_cell_excluded
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

@@ -959,6 +959,93 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_pruned_ball_graphs
 
+example : ∀ {ι : Type*}
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    CanonicalFrobeniusCompatibleIndex v s_ball =
+      {a : ι // ∀ j : Fin 6, canonicalFrobeniusCandidateCompatible (1 / 6) j (v a) (s_ball a)} :=
+  fun _ _ => rfl
+
+example : ∀ {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    CanonicalFrobeniusCompatibleIndex v s_ball →
+    CanonicalUCompatibleIndex v s_ball :=
+  canonicalFrobeniusCompatibleIndex_to_uCompatible
+
+example : ∀ {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    Function.Injective (canonicalFrobeniusCompatibleIndex_to_uCompatible v s_ball) :=
+  canonicalFrobeniusCompatibleIndex_to_uCompatible_injective
+
+example : ∀ {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+    (∀ a, 0 ≤ s_ball a) →
+    (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) →
+    ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+      CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a' : CanonicalFrobeniusCompatibleIndex v s_ball,
+        QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ :=
+  centerPerturbedCandidate_cover_pruned_frobeniusCompatible
+
+example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
+    (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+    completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))) →
+    completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))) →
+    completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
+    ∀ (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ),
+      (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
+      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+        (ballPairOrthogonalGraph
+          (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
+          (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1))
+        (ballPairUnbiasedGraph
+          (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
+          (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1)) →
+      (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) →
+      ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
+
+example : (Fin 2 → Fin 2 → Bool) → ℝ → Fin 6 → QuantumAlgorithm.MUB6Global.Phase6 → ℝ → Prop :=
+  fullCenterFrobeniusCandidateCompatible
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    fullCenterFrobeniusCandidateCompatible b r_H j vc sc ↔
+      canonicalFrobeniusCandidateCompatible r_H
+        (SignedSeed.centerColPerm b j)
+        (permutePhase6 (SignedSeed.centerRowPerm b) vc) sc :=
+  fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
+    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+    fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc →
+    fullCenterColumnCandidateUCompatible b j vc sc :=
+  fullCenterFrobeniusCandidateCompatible_imp_uCompatible
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool),
+    SignedSeed.goodSigns b = true →
+    ∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+      0 ≤ sc →
+      ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+        CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        QuantumAlgorithm.MUB6Global.InBall vc sc ψ →
+        ∀ (j : Fin 6),
+          fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc ∧
+            fullCenterColumnCandidateUCompatible b j vc sc :=
+  fullCenter_perturbedCandidate_inBall_imp_uCompatible
+
+example : ∀ (b : Fin 2 → Fin 2 → Bool),
+    SignedSeed.goodSigns b = true →
+    ∀ (k : Fin 6) {sc : ℝ},
+      0 ≤ sc → sc ≤ 1 / 36 →
+      ∀ (ψ : QuantumAlgorithm.QState (Fin 6)),
+        CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
+        ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b k) sc ψ :=
+  fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -1410,6 +1497,63 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
   no_complete_four_bases_of_signed_seed_pruned_ball_graphs b s_seed hEnergy hE hB hC
     v (fun _ => (2 / 125 : ℝ)) (fun _ => ⟨by norm_num, by norm_num⟩) hno_pruned hcover
 
+/-- Concrete specialization of `no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs`
+for a uniform Stage C fine-radius cover `s_ball = fun _ => 2 / 125 = 0.016`. -/
+example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (hno_frob : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun a' : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
+        (fun _ : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ)))
+      (ballPairUnbiasedGraph
+        (fun a' : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
+        (fun _ : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ))))
+    (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (2 / 125 : ℝ) ψ) :
+    ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs b s_seed hEnergy hE hB hC
+    v (fun _ => (2 / 125 : ℝ)) (fun _ => ⟨by norm_num, by norm_num⟩) hno_frob hcover
+
+/-- Concrete specialization of `fullCenter_perturbedCandidate_inBall_imp_uCompatible` and
+`fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le` at unitary sign centers
+`SignedSeed.canonicalSigns` and `SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column `0`,
+and radii `sc = 2 / 125 = 0.016` and `sc = 1 / 36`. -/
+example (vc : QuantumAlgorithm.MUB6Global.Phase6)
+    (ψ φ : QuantumAlgorithm.QState (Fin 6))
+    (hCan0 : CenterPerturbedCandidate (SignedSeed.fullCenter SignedSeed.canonicalSigns) (1 / 6 : ℝ) ψ)
+    (hCan1 : CenterPerturbedCandidate
+      (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6 : ℝ) φ)
+    (hφ : QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ) φ) :
+    fullCenterFrobeniusCandidateCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) (1 / 6 : ℝ) 0 vc (2 / 125 : ℝ) ∧
+    fullCenterColumnCandidateUCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 0 vc (2 / 125 : ℝ) ∧
+    ¬ QuantumAlgorithm.MUB6Global.InBall
+      (fullCenterColumnPhase SignedSeed.canonicalSigns 0) (1 / 36 : ℝ) ψ ∧
+    ¬ QuantumAlgorithm.MUB6Global.InBall
+      (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 0) (1 / 36 : ℝ) φ :=
+  ⟨(fullCenter_perturbedCandidate_inBall_imp_uCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl vc (2 / 125 : ℝ)
+      (by norm_num) φ hCan1 hφ 0).1,
+    (fullCenter_perturbedCandidate_inBall_imp_uCompatible
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl vc (2 / 125 : ℝ)
+      (by norm_num) φ hCan1 hφ 0).2,
+    fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
+      SignedSeed.canonicalSigns SignedSeed.canonicalSigns_good 0
+      (by norm_num : (0 : ℝ) ≤ 1 / 36) (le_refl (1 / 36)) ψ hCan0,
+    fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
+      (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl 0
+      (by norm_num : (0 : ℝ) ≤ 1 / 36) (le_refl (1 / 36)) φ hCan1⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -1495,5 +1639,15 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.CanonicalUCompatibleIndex
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.centerPerturbedCandidate_cover_pruned_uCompatible
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_signed_seed_pruned_ball_graphs
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.CanonicalFrobeniusCompatibleIndex
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalFrobeniusCompatibleIndex_to_uCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalFrobeniusCompatibleIndex_to_uCompatible_injective
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.centerPerturbedCandidate_cover_pruned_frobeniusCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCandidateCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenterFrobeniusCandidateCompatible_imp_uCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_inBall_imp_uCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression

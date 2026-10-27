@@ -3744,4 +3744,219 @@ theorem sum_normSq_generalFourModeJSeed_perturbation_zero_Jtheta_le
   exact sum_normSq_generalFourModeJSeed_perturbation_le
     a b c ha hb hc hConst w (fun _ _ => 0) s Rs hSeed hExactX hExactY
 
+/-- When both `Jseed` and `Jtheta` vanish and `x = 0`, the Stage-A linear support vanishes. -/
+theorem stageALinearSupport_zero_jseed_zero_jtheta
+    (a : ℂ) (b c : Fin 4 → ℂ) (D : Fin 16 → ℂ)
+    (y : Fin 16 → ℝ) (Rs h : ℝ) :
+    stageALinearSupport
+      (stageAJacobian a b c D (fun _ _ => 0) (fun _ _ => 0))
+      (fun _ => 0) y Rs h = 0 := by
+  dsimp only [stageALinearSupport]
+  simp only [stageAJacobian_zero_vecMul_seed, stageAJacobian_vecMul_theta,
+    zero_sq, mul_zero, Complex.zero_re, Finset.sum_const_zero,
+    Real.sqrt_zero, abs_zero, add_zero]
+
+/-- For `generalFourModeStageAJacobian` with `Jtheta = 0`, the dual multiplier
+`x_r = -(∑ i, y_i Re(D_i)) w_r` makes `stageALinearSupport` identically zero. -/
+theorem generalFourModeStageAJacobian_zero_jtheta_linearSupport_eq_zero
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ) (y : Fin 16 → ℝ) (Rs h : ℝ) :
+    stageALinearSupport
+        (generalFourModeStageAJacobian a b c w D (fun _ _ => 0))
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y Rs h = 0 := by
+  rw [generalFourModeStageAJacobian_linearSupport_eq,
+    stageALinearSupport_zero_jseed_zero_jtheta]
+
+/-- Weighted `(9/8, 9)` quadratic remainder bound for `generalFourModeJSeed` when `Jtheta = 0`
+at any vanishing-constant unit seed center `(a, b, c)`. -/
+theorem general_four_mode_zero_jtheta_remainder_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs z2 : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (Dactual i - D i -
+          stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) ≤
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) := by
+  have hSumWeighted :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) ≤
+      (9 / 8 : ℝ) * (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) +
+        9 * (∑ i : Fin 16,
+          Complex.normSq
+            (stageALinearPerturbation (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    exact normSq_sub_le_weighted_eight _ _
+  have hPert := sum_normSq_generalFourModeJSeed_perturbation_zero_Jtheta_le
+    a b c ha hb hc hConst w s theta Rs hSeed hExactX hExactY
+  linarith [hSumWeighted, hZ, hPert]
+
+/-- Weighted `(9/8, 9)` quadratic remainder bound for `generalFourModeJSeed` at `theta = 0`
+at any vanishing-constant unit seed center `(a, b, c)`. -/
+theorem general_four_mode_theta_zero_remainder_le
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (s : Fin 9 → ℝ) (Rs z2 : ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2) :
+    (∑ i : Fin 16,
+      Complex.normSq
+        (Dactual i - D i -
+          stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) ≤
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) := by
+  have hSumWeighted :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) ≤
+      (9 / 8 : ℝ) * (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) +
+        9 * (∑ i : Fin 16,
+          Complex.normSq
+            (stageALinearPerturbation (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    exact normSq_sub_le_weighted_eight _ _
+  have hPert := sum_normSq_generalFourModeJSeed_perturbation_le
+    a b c ha hb hc hConst w Jtheta s Rs hSeed hExactX hExactY
+  linarith [hSumWeighted, hZ, hPert]
+
+/-- Self-contained Stage-A cell exclusion theorem for `generalFourModeStageAJacobian` with
+`Jtheta = 0` at any vanishing-constant unit seed center `(a, b, c)`, automatically discharging
+the Taylor remainder hypothesis `hRem` from `(9/8) z2 + 576 (∑ w_r^2) (Rs^2/2)^2 ≤ Er^2`. -/
+theorem general_four_mode_zero_jtheta_cell_excluded
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (Rs h Er m z2 : ℝ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hMargin :
+      (Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+        stageARemainderSupport D (fun _ => 0) y Rs Er +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) := by
+  have hRem0 := general_four_mode_zero_jtheta_remainder_le
+    a b c ha hb hc hConst w D Dactual s theta Rs z2 hSeed hExactX hExactY hZ
+  have hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation
+              (generalFourModeJSeed a b c w) (fun _ _ => 0) s theta i)) ≤ Er ^ 2 :=
+    hRem0.trans hErSq
+  have hLin0 := stageALinearSupport_zero_jseed_zero_jtheta a b c D y Rs h
+  exact general_four_mode_stage_a_cell_excluded_of_uncoupled
+    a b c hConst w D Dactual (fun _ _ => 0) y s theta Rs h Er m z2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ
+    (by linarith [hLin0, hMargin])
+
+/-- Self-contained Stage-A cell exclusion theorem for `generalFourModeStageAJacobian` at
+`theta = 0` at any vanishing-constant unit seed center `(a, b, c)`, automatically discharging
+`hRem` from `(9/8) z2 + 576 (∑ w_r^2) (Rs^2/2)^2 ≤ Er^2`. -/
+theorem general_four_mode_theta_zero_cell_excluded
+    (a : ℂ) (b c : Fin 4 → ℂ)
+    (hConst : ∀ r : Fin 4, stageASeedConstant a b c r = 0)
+    (w : Fin 4 → ℝ)
+    (D Dactual : Fin 16 → ℂ)
+    (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ)
+    (s : Fin 9 → ℝ)
+    (Rs h Er m z2 : ℝ)
+    (ha : Complex.normSq a = 1)
+    (hb : ∀ j, Complex.normSq (b j) = 1)
+    (hc : ∀ j, Complex.normSq (c j) = 1)
+    (hRs : 0 ≤ Rs) (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ Rs ^ 2)
+    (hh : 0 ≤ h)
+    (hExactX :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, b j * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) = 0)
+    (hExactY :
+      1 + a * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ j, c j * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))) = 0)
+    (hEr : 0 ≤ Er)
+    (hErSq :
+      (9 / 8 : ℝ) * z2 + 9 * (64 * (∑ r : Fin 4, w r ^ 2) * (Rs ^ 2 / 2) ^ 2) ≤ Er ^ 2)
+    (hm : 0 ≤ m) (hy : ∀ i : Fin 16, -y i ≤ m)
+    (hZ : (∑ i : Fin 16, Complex.normSq (Dactual i - D i)) ≤ z2)
+    (hMargin :
+      stageALinearSupport (stageAJacobian a b c D (fun _ _ => 0) Jtheta) (fun _ => 0) y Rs h +
+        ((Rs ^ 2 / 2) * |∑ i : Fin 16, y i * (D i).re| * (∑ r : Fin 4, |w r|) +
+          stageARemainderSupport D (fun _ => 0) y Rs Er) +
+        m * z2 / 2 <
+        stageAConstantDefect a b c D (fun _ => 0) y) :
+    ¬ (∀ i : Fin 16, Complex.normSq (Dactual i) = 1) := by
+  have hTheta : ∀ k : Fin 4, |(0 : ℝ)| ≤ h := by
+    intro _
+    rw [abs_zero]
+    exact hh
+  have hRem0 := general_four_mode_theta_zero_remainder_le
+    a b c ha hb hc hConst w D Dactual Jtheta s Rs z2 hSeed hExactX hExactY hZ
+  have hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (Dactual i - D i -
+            stageALinearPerturbation
+              (generalFourModeJSeed a b c w) Jtheta s (fun _ => 0) i)) ≤ Er ^ 2 :=
+    hRem0.trans hErSq
+  exact general_four_mode_stage_a_cell_excluded_of_uncoupled
+    a b c hConst w D Dactual Jtheta y s (fun _ => 0) Rs h Er m z2
+    ha hb hc hRs hSeed hTheta hExactX hExactY hEr hRem hm hy hZ hMargin
+
 end QuantumAlgorithm.OpenQuestions.MUB6
