@@ -1125,6 +1125,171 @@ example
   refine ⟨jt, ?_, h24, h39⟩
   exact decide_eq_false (by omega)
 
+example :
+    (∑ r : Fin 4, |signedSeedFullFourModeRowWeights r|) = 6 :=
+  @signedSeedFullFourModeRowWeights_l1_eq
+
+example :
+    (∑ r : Fin 4, signedSeedFullFourModeRowWeights r ^ 2) = 9 :=
+  @signedSeedFullFourModeRowWeights_l2_eq
+
+example :
+    ∀ (j : Fin 64) (A0 T0 B0 G0 : ℝ) (k : Fin 9),
+      (Fin.append signedSeedFullFourModeSeedWeights (signedSeedBinFlatWeights j) ᵥ*
+          signedSeedFullFourModeStageAJacobian A0 T0 B0 G0)
+        (Fin.castAdd 4 k) = 0 :=
+  @signedSeedFullFourModeStageAJacobian_vecMul_seed
+
+example :
+    ∀ (j : Fin 64),
+      SignedSeed.rejectMixing j = true →
+      ∀ (A0 B0 G0 : ℝ) (Dactual : Matrix (Fin 4) (Fin 4) ℂ)
+        (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ),
+        (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+        (∀ k : Fin 4, |theta k| ≤ Real.pi / 256) →
+        1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ l, SignedSeed.signs l * Complex.exp
+            (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0 →
+        1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+          (∑ l, SignedSeed.signs l * Complex.exp
+            (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0 →
+        (∑ i : Fin 16,
+          Complex.normSq
+            (flattenMatrix4 Dactual i -
+              signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0 i -
+              stageALinearPerturbation signedSeedFullFourModeJSeed
+                (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
+          (1 / 8 : ℝ) ^ 2 →
+        QuantumAlgorithm.spectralFrobenius
+          (Dactual - SignedSeed.comparison
+            (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
+        ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
+  @signed_seed_full_four_mode_rejected_cell_stage_a_excluded
+
+/-- Concrete non-vacuous full 4-mode (`signedSeedFullFourModeJSeed`) cell exclusion
+at small-mixing slice `j = 0` (`Rs = 1/32`, `h = π/256`). -/
+example
+    (A0 B0 G0 : ℝ) (Dactual : Matrix (Fin 4) (Fin 4) ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ Real.pi / 256)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0)
+    (hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 Dactual i -
+            signedSeedComparisonFlat A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0 i -
+            stageALinearPerturbation signedSeedFullFourModeJSeed
+              (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0) s theta i)) ≤
+        (1 / 8 : ℝ) ^ 2)
+    (hZ :
+      QuantumAlgorithm.spectralFrobenius
+        (Dactual - SignedSeed.comparison
+          (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0)) ≤ 1 / 8) :
+    ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
+  signed_seed_full_four_mode_rejected_cell_stage_a_excluded ⟨0, by decide⟩ (by decide)
+    A0 B0 G0 Dactual s theta hSeed hTheta hExactX hExactY hRem hZ
+
+/-- Concrete non-vacuous full 4-mode (`signedSeedFullFourModeJSeed`) cell exclusion
+at large-mixing slice `j = 63` (`Rs = 1/32`, `h = π/256`). -/
+example
+    (A0 B0 G0 : ℝ) (Dactual : Matrix (Fin 4) (Fin 4) ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ Real.pi / 256)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0)
+    (hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 Dactual i -
+            signedSeedComparisonFlat A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0 i -
+            stageALinearPerturbation signedSeedFullFourModeJSeed
+              (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
+        (1 / 8 : ℝ) ^ 2)
+    (hZ :
+      QuantumAlgorithm.spectralFrobenius
+        (Dactual - SignedSeed.comparison
+          (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
+    ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
+  signed_seed_full_four_mode_rejected_cell_stage_a_excluded ⟨63, by decide⟩ (by decide)
+    A0 B0 G0 Dactual s theta hSeed hTheta hExactX hExactY hRem hZ
+
+example :
+    ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ),
+      (∀ i j, Complex.normSq (H i j) = 1) →
+      Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE H = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ ja : Fin 128, ∃ jt : Fin 64, ∃ jb jc : Fin 256,
+        24 ≤ jt.val ∧ jt.val ≤ 39 ∧
+        let U := unitaryRadianMatrix
+          (2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256))
+          (SignedSeed.mixAngle jt)
+          (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
+          (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
+        QuantumAlgorithm.spectralFrobenius
+          (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
+  @actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
+
+/-- Concrete consumer of `actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian`
+certifying that any actual source in the closed signed-seed ball (`Rs = 1/32`) lands in
+an unrejected mixing bin (`SignedSeed.rejectMixing jt = false`). -/
+example
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ jt : Fin 64, SignedSeed.rejectMixing jt = false ∧ 24 ≤ jt.val ∧ jt.val ≤ 39 := by
+  obtain ⟨_ja, jt, _jb, _jc, h24, h39, _hDist⟩ :=
+    actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
+      H s hFlat hColumn hRow hEnergy hE hB hC
+  refine ⟨jt, ?_, h24, h39⟩
+  exact decide_eq_false (by omega)
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+      (D : Fin 16 → ℂ) (i : Fin 16) (k : Fin 9),
+      (star (D i) * generalFourModeJSeed a b c w k i).re =
+        ∑ r : Fin 4, (w r * (D i).re) * stageASeedJacobianRow a b c r k :=
+  @generalFourModeJSeed_align
+
+example :
+    ∀ (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+      (D : Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+      (y : Fin 16 → ℝ) (k : Fin 9),
+      (Fin.append
+          (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y ᵥ*
+        stageAJacobian a b c D (generalFourModeJSeed a b c w) Jtheta)
+        (Fin.castAdd 4 k) = 0 :=
+  @generalFourModeStageAJacobian_vecMul_seed
+
 #print axioms stage_a_seed_equations_from_shared
 #print axioms stage_a_seed_remainder_bound
 #print axioms stageAJacobian_mulVec_seed
@@ -1175,5 +1340,12 @@ example
 #print axioms signed_seed_four_mode_rejected_cell_stage_a_excluded
 #print axioms normSq_sub_le_weighted_eight
 #print axioms actual_source_surviving_cells_via_four_mode_stage_a_jacobian
+#print axioms signedSeedFullFourModeRowWeights_l1_eq
+#print axioms signedSeedFullFourModeRowWeights_l2_eq
+#print axioms signedSeedFullFourModeStageAJacobian_vecMul_seed
+#print axioms signed_seed_full_four_mode_rejected_cell_stage_a_excluded
+#print axioms actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
+#print axioms generalFourModeJSeed_align
+#print axioms generalFourModeStageAJacobian_vecMul_seed
 
 end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests

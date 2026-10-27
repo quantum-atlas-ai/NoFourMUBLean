@@ -40,11 +40,15 @@ We prove:
    and `signed_seed_four_mode_rejected_cell_stage_a_excluded` with uniform margin
    `139 / 3072 > 0` for `∑ r, |w r| ≤ 6`), simultaneous 2-mode (`b` and `c`
    `--` modes) rejection `signed_seed_two_mode_rejected_cell_stage_a_excluded` with
-   exact rational margin `287 / 6144 > 0`, and the end-to-end source-to-48-bin
-   rejection theorems `actual_source_surviving_cells_via_stage_a_jacobian`,
+   exact rational margin `287 / 6144 > 0`, concrete full 4-mode (`w = ![3/2, 3/2, 3/2, 3/2]`)
+   rejection `signed_seed_full_four_mode_rejected_cell_stage_a_excluded`, general-center
+   4-mode seed column cancellation `generalFourModeStageAJacobian_vecMul_seed`, and the
+   end-to-end source-to-48-bin rejection theorems
+   `actual_source_surviving_cells_via_stage_a_jacobian`,
    `actual_source_surviving_cells_via_coupled_stage_a_jacobian`,
-   `actual_source_surviving_cells_via_two_mode_stage_a_jacobian`, and
-   `actual_source_surviving_cells_via_four_mode_stage_a_jacobian`.
+   `actual_source_surviving_cells_via_two_mode_stage_a_jacobian`,
+   `actual_source_surviving_cells_via_four_mode_stage_a_jacobian`, and
+   `actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian`.
 -/
 
 set_option autoImplicit false
@@ -3212,5 +3216,170 @@ theorem actual_source_surviving_cells_via_four_mode_stage_a_jacobian
   have hi : ¬ (jt.val ≤ 23 ∨ 40 ≤ jt.val) := of_decide_eq_false hn
   refine ⟨ja, jt, jb, jc, by omega, by omega, ?_⟩
   exact hd
+
+/-! ## Full 4-Mode Concrete Specialization and General-Center Seed Cancellation -/
+
+/-- Full 4-mode row weights `w = ![3/2, 3/2, 3/2, 3/2]` activating all four rows
+of `stageASeedJacobianRow (-1) SignedSeed.signs SignedSeed.signs` simultaneously. -/
+noncomputable def signedSeedFullFourModeRowWeights : Fin 4 → ℝ :=
+  ![3 / 2, 3 / 2, 3 / 2, 3 / 2]
+
+/-- Dual seed multiplier `x = ![-3/2, -3/2, -3/2, -3/2]` cancelling all four coupled
+seed rows simultaneously across all 9 seed columns. -/
+noncomputable def signedSeedFullFourModeSeedWeights : Fin 4 → ℝ :=
+  ![-3 / 2, -3 / 2, -3 / 2, -3 / 2]
+
+/-- Concrete full 4-mode seed perturbation `signedSeedFourModeJSeed signedSeedFullFourModeRowWeights`. -/
+noncomputable def signedSeedFullFourModeJSeed : Fin 9 → Fin 16 → ℂ :=
+  signedSeedFourModeJSeed signedSeedFullFourModeRowWeights
+
+/-- Concrete 20×13 Stage-A Jacobian matrix at the signed seed with full 4-mode
+(`![3/2, 3/2, 3/2, 3/2]`) seed-to-flat coupling. -/
+noncomputable def signedSeedFullFourModeStageAJacobian (A0 T0 B0 G0 : ℝ) :
+    Matrix (Fin 20) (Fin 13) ℝ :=
+  signedSeedFourModeStageAJacobian signedSeedFullFourModeRowWeights A0 T0 B0 G0
+
+lemma signedSeedFullFourModeSeedWeights_eq_neg :
+    signedSeedFullFourModeSeedWeights =
+      (fun r : Fin 4 => -signedSeedFullFourModeRowWeights r) := by
+  funext r
+  fin_cases r <;>
+    norm_num [signedSeedFullFourModeSeedWeights, signedSeedFullFourModeRowWeights]
+
+lemma signedSeedFullFourModeRowWeights_l1_eq :
+    (∑ r : Fin 4, |signedSeedFullFourModeRowWeights r|) = 6 := by
+  rw [Fin.sum_univ_four]
+  norm_num [signedSeedFullFourModeRowWeights]
+
+lemma signedSeedFullFourModeRowWeights_l2_eq :
+    (∑ r : Fin 4, signedSeedFullFourModeRowWeights r ^ 2) = 9 := by
+  rw [Fin.sum_univ_four]
+  norm_num [signedSeedFullFourModeRowWeights]
+
+/-- All 9 seed columns of `Fin.append signedSeedFullFourModeSeedWeights (signedSeedBinFlatWeights j) ᵥ* signedSeedFullFourModeStageAJacobian`
+vanish identically across all 64 bins. -/
+theorem signedSeedFullFourModeStageAJacobian_vecMul_seed
+    (j : Fin 64) (A0 T0 B0 G0 : ℝ) (k : Fin 9) :
+    (Fin.append signedSeedFullFourModeSeedWeights (signedSeedBinFlatWeights j) ᵥ*
+        signedSeedFullFourModeStageAJacobian A0 T0 B0 G0)
+      (Fin.castAdd 4 k) = 0 := by
+  rw [signedSeedFullFourModeSeedWeights_eq_neg]
+  exact signedSeedFourModeStageAJacobian_vecMul_seed
+    signedSeedFullFourModeRowWeights j A0 T0 B0 G0 k
+
+/-- Concrete full 4-mode (`w = ![3/2, 3/2, 3/2, 3/2]`) positive-width cell exclusion
+(`Rs = 1/32, h = π/256`) across all 48 rejected mixing bins (`SignedSeed.rejectMixing j = true`). -/
+theorem signed_seed_full_four_mode_rejected_cell_stage_a_excluded
+    (j : Fin 64) (hj : SignedSeed.rejectMixing j = true)
+    (A0 B0 G0 : ℝ) (Dactual : Matrix (Fin 4) (Fin 4) ℂ)
+    (s : Fin 9 → ℝ) (theta : Fin 4 → ℝ)
+    (hSeed : (∑ k : Fin 9, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hTheta : ∀ k : Fin 4, |theta k| ≤ Real.pi / 256)
+    (hExactX :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.castAdd 4 l).succ : ℂ))) = 0)
+    (hExactY :
+      1 + (-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ)) +
+        (∑ l, SignedSeed.signs l * Complex.exp
+          (Complex.I * (s (Fin.natAdd 4 l).succ : ℂ))) = 0)
+    (hRem :
+      (∑ i : Fin 16,
+        Complex.normSq
+          (flattenMatrix4 Dactual i -
+            signedSeedComparisonFlat A0 (SignedSeed.mixAngle j) B0 G0 i -
+            stageALinearPerturbation signedSeedFullFourModeJSeed
+              (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
+        (1 / 8 : ℝ) ^ 2)
+    (hZ :
+      QuantumAlgorithm.spectralFrobenius
+        (Dactual - SignedSeed.comparison
+          (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
+    ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
+  signed_seed_four_mode_rejected_cell_stage_a_excluded
+    signedSeedFullFourModeRowWeights
+    (by rw [signedSeedFullFourModeRowWeights_l1_eq])
+    j hj A0 B0 G0 Dactual s theta hSeed hTheta hExactX hExactY hRem hZ
+
+/-- Concrete full 4-mode (`w = ![3/2, 3/2, 3/2, 3/2]`) end-to-end Stage-A Jacobian
+source cover: every actual `6 × 6` complex Hadamard matrix `H` in the closed
+signed-seed ball (`Rs = 1/32`) is covered by a surviving angular cell
+(`24 ≤ jt.val ∧ jt.val ≤ 39`) with comparison distance `< 1/8`. -/
+theorem actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
+    (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
+    (hFlat : ∀ i j, Complex.normSq (H i j) = 1)
+    (hColumn : Hᴴ * H = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hRow : H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ))
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE H = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB H = seedBlockB (fun j : Fin 4 => SignedSeed.signs j *
+      Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC H = seedBlockC (fun i : Fin 4 => SignedSeed.signs i *
+      Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ ja : Fin 128, ∃ jt : Fin 64, ∃ jb jc : Fin 256,
+      24 ≤ jt.val ∧ jt.val ≤ 39 ∧
+      let U := unitaryRadianMatrix
+        (2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256))
+        (SignedSeed.mixAngle jt)
+        (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
+        (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
+      QuantumAlgorithm.spectralFrobenius
+        (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
+  actual_source_surviving_cells_via_four_mode_stage_a_jacobian
+    signedSeedFullFourModeRowWeights
+    (by rw [signedSeedFullFourModeRowWeights_l1_eq])
+    (by rw [signedSeedFullFourModeRowWeights_l2_eq])
+    H s hFlat hColumn hRow hEnergy hE hB hC
+
+/-- General 4-mode seed perturbation at an arbitrary seed center `(a, b, c)`,
+aligned with a linear combination `w : Fin 4 → ℝ` of all four rows of
+`stageASeedJacobianRow a b c`. -/
+noncomputable def generalFourModeJSeed
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ) (k : Fin 9) (_i : Fin 16) : ℂ :=
+  ((∑ r : Fin 4, w r * stageASeedJacobianRow a b c r k : ℝ) : ℂ)
+
+lemma generalFourModeJSeed_align
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ) (i : Fin 16) (k : Fin 9) :
+    (star (D i) * generalFourModeJSeed a b c w k i).re =
+      ∑ r : Fin 4, (w r * (D i).re) * stageASeedJacobianRow a b c r k := by
+  dsimp only [generalFourModeJSeed]
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.star_def, Complex.conj_re, Complex.conj_im, mul_zero, sub_zero,
+    Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  ring
+
+/-- At an arbitrary seed center `(a, b, c)` and comparison center `D : Fin 16 → ℂ`,
+for any 4-mode weight vector `w : Fin 4 → ℝ` and flat dual weights `y : Fin 16 → ℝ`,
+choosing `x r = -(∑ i : Fin 16, y i * (D i).re) * w r` cancels all 9 seed columns
+of `stageAJacobian a b c D (generalFourModeJSeed a b c w) Jtheta` identically to zero. -/
+theorem generalFourModeStageAJacobian_vecMul_seed
+    (a : ℂ) (b c : Fin 4 → ℂ) (w : Fin 4 → ℝ)
+    (D : Fin 16 → ℂ) (Jtheta : Fin 4 → Fin 16 → ℂ)
+    (y : Fin 16 → ℝ) (k : Fin 9) :
+    (Fin.append
+        (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) y ᵥ*
+      stageAJacobian a b c D (generalFourModeJSeed a b c w) Jtheta)
+      (Fin.castAdd 4 k) = 0 := by
+  have hWeights :
+      (fun r : Fin 4 => -(∑ i : Fin 16, y i * (D i).re) * w r) =
+        (fun r : Fin 4 => -∑ i : Fin 16, y i * (w r * (D i).re)) := by
+    funext r
+    have hFactor :
+        (∑ i : Fin 16, y i * (w r * (D i).re)) =
+          (∑ i : Fin 16, y i * (D i).re) * w r := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    linarith [hFactor]
+  rw [hWeights]
+  exact stageAJacobian_four_row_cancellation a b c D
+    (generalFourModeJSeed a b c w) Jtheta
+    (fun r i => w r * (D i).re) y
+    (generalFourModeJSeed_align a b c w D) k
 
 end QuantumAlgorithm.OpenQuestions.MUB6

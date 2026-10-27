@@ -17,7 +17,9 @@ This module formalizes the exact same-input bridge between:
    **exact same candidate vector**; and
 3. The Sun 48-domain polynomial phase-cover consumer (`MUB6Root.no_four_of_polynomial_cover`) and
    the OpenAI Stage C global two-clique ball-graph consumer (`MUB6Global.no_four_of_ball_graphs`)
-   in the `QState (Fin 6)` / `MUB.IsFamily` model.
+   in the `QState (Fin 6)` / `MUB.IsFamily` model, including the analytic Stage C `U`-graph
+   compatibility predicate (`canonicalColumnCandidateUCompatible`) and canonical-column candidate
+   disjointness (`four_basis_signed_seed_canonical_column_u_compatible`).
 
 No global four-basis exclusion or completed full-root / full-seed certificate is claimed here;
 all remaining coverage and graph-exclusion premises stay explicit in the theorem types.
@@ -1721,5 +1723,89 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
       (hColBall j) hψ hunb,
     centerPerturbedCandidate_inBall_center_overlap_bound (1 / 6) vc sc hsc
       (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p) hψ j⟩
+
+/-- Analytic Stage C `U`-graph compatibility predicate between the `j`-th canonical column ball
+`(canonicalColumnPhase j, 1 / 36)` and a candidate cycle ball `(vc, sc)`. -/
+def canonicalColumnCandidateUCompatible
+    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Inner
+      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
+    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc)
+
+/-- Monotonicity of `canonicalColumnCandidateUCompatible` in the candidate ball radius `sc`. -/
+theorem canonicalColumnCandidateUCompatible_mono
+    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ}
+    (hle : sc ≤ sc')
+    (h : canonicalColumnCandidateUCompatible j vc sc) :
+    canonicalColumnCandidateUCompatible j vc sc' := by
+  unfold canonicalColumnCandidateUCompatible at h ⊢
+  have hpos : 0 ≤ 2 * Real.pi / Real.sqrt 6 := by positivity
+  exact h.trans (mul_le_mul_of_nonneg_left (by linarith) hpos)
+
+/-- At `vc = canonicalColumnPhase k` and `sc = 1 / 36`, `canonicalColumnCandidateUCompatible`
+coincides with `ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k`. -/
+theorem canonicalColumnCandidateUCompatible_canonicalColumnPhase_iff
+    (j k : Fin 6) :
+    canonicalColumnCandidateUCompatible j (canonicalColumnPhase k) (1 / 36) ↔
+      ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k :=
+  Iff.rfl
+
+/-- No canonical column center `canonicalColumnPhase k` at radius `sc ≤ 1 / 36` is
+`U`-compatible with any canonical column ball `(canonicalColumnPhase j, 1 / 36)`. -/
+theorem not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le
+    (j k : Fin 6) {sc : ℝ} (hsc : sc ≤ 1 / 36) :
+    ¬ canonicalColumnCandidateUCompatible j (canonicalColumnPhase k) sc := by
+  intro h
+  exact not_ballPairUnbiasedGraph_canonicalColumnPhase j k
+    (canonicalColumnCandidateUCompatible_mono j (canonicalColumnPhase k) hsc h)
+
+/-- **Analytic `U`-Graph Edge Retention & Canonical-Column Disjointness for Signed-Seed 4-MUBs**:
+for any complete four-MUB family `b : Fin 4 → Basis6` whose deterministic dephased matrix
+`H := dephasedFourBasisHadamard b` lies in the closed nine-phase signed-seed ball
+`∑ k, s k^2 ≤ (1/32)^2`, the canonical-permuted four-MUB family `B_can` satisfies:
+1. every candidate cycle ball `(vc, sc)` (`0 ≤ sc`) containing `B_can (extraIndex p.1) p.2`
+   satisfies `canonicalColumnCandidateUCompatible j vc sc` simultaneously for all `j : Fin 6`, and
+2. consequently, for any `0 ≤ sc` with `sc ≤ 1 / 36` and any `k : Fin 6`, no third- or fourth-basis
+   candidate state `B_can (extraIndex p.1) p.2` can lie in `InBall (canonicalColumnPhase k) sc`. -/
+theorem four_basis_signed_seed_canonical_column_u_compatible
+    (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B_can ∧
+        (∀ j : Fin 6,
+          QuantumAlgorithm.MUB6Global.InBall
+            (canonicalColumnPhase j) (1 / 36)
+            (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+            0 ≤ sc →
+            QuantumAlgorithm.MUB6Global.InBall vc sc
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc sc) ∧
+          (∀ (k : Fin 6) (sc : ℝ),
+            0 ≤ sc → sc ≤ 1 / 36 →
+            ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) sc
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+  obtain ⟨b_sign, hgood, B_can, hFam, hColBall, hObs⟩ :=
+    four_basis_signed_seed_canonical_column_candidate_overlap_bound
+      b hb s hEnergy hE hB hC
+  refine ⟨b_sign, hgood, B_can, hFam, hColBall, fun p => ⟨?_, ?_⟩⟩
+  · intro vc sc hsc hψ j
+    exact ((hObs p).2 vc sc hsc hψ j).1
+  · intro k sc hsc0 hsc_le hψ
+    exact not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le k k hsc_le
+      (((hObs p).2 (canonicalColumnPhase k) sc hsc0 hψ k).1)
 
 end QuantumAlgorithm.OpenQuestions.MUB6

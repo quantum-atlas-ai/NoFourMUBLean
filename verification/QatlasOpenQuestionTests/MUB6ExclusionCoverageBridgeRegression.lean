@@ -766,6 +766,57 @@ example : ∀ (b : Fin 4 → Basis6),
                     (2 * Real.pi / Real.sqrt 6) * sc) :=
   four_basis_signed_seed_canonical_column_candidate_overlap_bound
 
+example : Fin 6 → QuantumAlgorithm.MUB6Global.Phase6 → ℝ → Prop :=
+  canonicalColumnCandidateUCompatible
+
+example : ∀ (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ},
+    sc ≤ sc' →
+    canonicalColumnCandidateUCompatible j vc sc →
+    canonicalColumnCandidateUCompatible j vc sc' :=
+  canonicalColumnCandidateUCompatible_mono
+
+example : ∀ (j k : Fin 6),
+    canonicalColumnCandidateUCompatible j (canonicalColumnPhase k) (1 / 36) ↔
+      ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius j k :=
+  canonicalColumnCandidateUCompatible_canonicalColumnPhase_iff
+
+example : ∀ (j k : Fin 6) {sc : ℝ},
+    sc ≤ 1 / 36 →
+    ¬ canonicalColumnCandidateUCompatible j (canonicalColumnPhase k) sc :=
+  not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le
+
+example : ∀ (b : Fin 4 → Basis6),
+    BasisMUBFamily b →
+    ∀ (s : Fin 9 → ℝ),
+      (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2 →
+      completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+        ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))) →
+      completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+        (fun j : Fin 4 => SignedSeed.signs j *
+          Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))) →
+      completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+        (fun i : Fin 4 => SignedSeed.signs i *
+          Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
+      ∃ b_sign : Fin 2 → Fin 2 → Bool,
+        SignedSeed.goodSigns b_sign = true ∧
+        ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+          QuantumAlgorithm.MUB.IsFamily B_can ∧
+          (∀ j : Fin 6,
+            QuantumAlgorithm.MUB6Global.InBall
+              (canonicalColumnPhase j) (1 / 36)
+              (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
+          (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+            (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+              0 ≤ sc →
+              QuantumAlgorithm.MUB6Global.InBall vc sc
+                (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+              ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc sc) ∧
+            (∀ (k : Fin 6) (sc : ℝ),
+              0 ≤ sc → sc ≤ 1 / 36 →
+              ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) sc
+                (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) :=
+  four_basis_signed_seed_canonical_column_u_compatible
+
 end LiteralTypeBindings
 
 section ConcreteRadiusSpecializations
@@ -1050,6 +1101,49 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
   exact ⟨b_sign, hgood, B_can, hFam, fun p vc hψ j =>
     (hCan p).2 vc (2 / 125 : ℝ) (by norm_num) hψ j⟩
 
+/-- Concrete non-vacuous specializations of
+`not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le` at `(0, 0)` (`sc = 1 / 36`),
+`(0, 1)` (`sc = 0`), and `(0, 1)` (`sc = 2 / 125 = 0.016`). -/
+example :
+    ¬ canonicalColumnCandidateUCompatible 0 (canonicalColumnPhase 0) (1 / 36 : ℝ) ∧
+    ¬ canonicalColumnCandidateUCompatible 0 (canonicalColumnPhase 1) (0 : ℝ) ∧
+    ¬ canonicalColumnCandidateUCompatible 0 (canonicalColumnPhase 1) (2 / 125 : ℝ) :=
+  ⟨not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le 0 0 (le_refl (1 / 36)),
+    not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le 0 1
+      (by norm_num : (0 : ℝ) ≤ 1 / 36),
+    not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le 0 1
+      (by norm_num : (2 / 125 : ℝ) ≤ 1 / 36)⟩
+
+/-- Concrete specialization of `four_basis_signed_seed_canonical_column_u_compatible` at
+Stage C fine cycle radius `sc = 2 / 125 = 0.016` and canonical column radius `1 / 36`. -/
+example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
+    ∃ b_sign : Fin 2 → Fin 2 → Bool,
+      SignedSeed.goodSigns b_sign = true ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
+        QuantumAlgorithm.MUB.IsFamily B_can ∧
+        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6),
+            QuantumAlgorithm.MUB6Global.InBall vc (2 / 125 : ℝ)
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc (2 / 125 : ℝ)) ∧
+          (∀ k : Fin 6,
+            ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) (1 / 36 : ℝ)
+              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+  obtain ⟨b_sign, hgood, B_can, hFam, _hColBall, hU⟩ :=
+    four_basis_signed_seed_canonical_column_u_compatible b hb s hEnergy hE hB hC
+  exact ⟨b_sign, hgood, B_can, hFam, fun p =>
+    ⟨fun vc hψ j => (hU p).1 vc (2 / 125 : ℝ) (by norm_num) hψ j,
+      fun k => (hU p).2 k (1 / 36 : ℝ) (by norm_num) (le_refl (1 / 36))⟩⟩
+
 end ConcreteRadiusSpecializations
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unnormalized_overlap_perturbation_bridge
@@ -1115,5 +1209,10 @@ end ConcreteRadiusSpecializations
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_perturbedCandidate_inBall_center_overlap_bound
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.fullCenter_column_ball_candidate_center_overlap_bound
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_canonical_column_candidate_overlap_bound
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnCandidateUCompatible
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnCandidateUCompatible_mono
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.canonicalColumnCandidateUCompatible_canonicalColumnPhase_iff
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le
+#print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_signed_seed_canonical_column_u_compatible
 
 end QuantumAlgorithm.Tests.MUB6ExclusionCoverageBridgeRegression
