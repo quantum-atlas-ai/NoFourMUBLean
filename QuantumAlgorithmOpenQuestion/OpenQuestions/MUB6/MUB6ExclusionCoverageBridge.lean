@@ -2672,4 +2672,277 @@ theorem no_complete_four_bases_of_signed_seed_fullCenter_frobenius_pruned_ball_g
     b b0 hb0 (v b0) (s_ball b0) hFull.le
     (hs0 b0 hb0) (hs b0 hb0) (hcover b0 hb0) (hno b0 hb0) hb
 
+/-- Pushforward of `TwoSixPattern` along any injective vertex map `f : α → β` that preserves
+retained `O`-edges and `U`-edges. -/
+theorem twoSixPattern_map_of_imp
+    {α β : Type*} (f : α → β) (hf : Function.Injective f)
+    (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop)
+    (hO : ∀ a c, Oα a c → Oβ (f a) (f c))
+    (hU : ∀ a c, Uα a c → Uβ (f a) (f c))
+    (h : QuantumAlgorithm.MUB6Global.TwoSixPattern Oα Uα) :
+    QuantumAlgorithm.MUB6Global.TwoSixPattern Oβ Uβ := by
+  rcases h with ⟨label, hO_pat, hU_pat⟩
+  exact ⟨⟨fun p => f (label p), hf.comp label.injective⟩,
+    fun r i j hij => hO (label (r, i)) (label (r, j)) (hO_pat r i j hij),
+    fun i j => hU (label (0, i)) (label (1, j)) (hU_pat i j)⟩
+
+/-- Invariance of `TwoSixPattern` under any vertex equivalence `e : α ≃ β` that preserves
+`O`-edges and `U`-edges in both directions. -/
+theorem twoSixPattern_equiv_iff
+    {α β : Type*} (e : α ≃ β)
+    (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop)
+    (hO : ∀ a c, Oβ (e a) (e c) ↔ Oα a c)
+    (hU : ∀ a c, Uβ (e a) (e c) ↔ Uα a c) :
+    QuantumAlgorithm.MUB6Global.TwoSixPattern Oβ Uβ ↔
+      QuantumAlgorithm.MUB6Global.TwoSixPattern Oα Uα := by
+  constructor
+  · apply twoSixPattern_map_of_imp e.symm e.symm.injective Oβ Uβ Oα Uα
+    · intro b₁ b₂ hb
+      exact (hO (e.symm b₁) (e.symm b₂)).mp
+        (by rw [e.apply_symm_apply, e.apply_symm_apply]; exact hb)
+    · intro b₁ b₂ hb
+      exact (hU (e.symm b₁) (e.symm b₂)).mp
+        (by rw [e.apply_symm_apply, e.apply_symm_apply]; exact hb)
+  · exact twoSixPattern_map_of_imp e e.injective Oα Uα Oβ Uβ
+      (fun a c ha => (hO a c).mpr ha)
+      (fun a c ha => (hU a c).mpr ha)
+
+/-- `TwoSixPattern` on `CanonicalUCompatibleIndex` holds if and only if `TwoSixPattern` holds
+on `FullCenterUCompatibleIndex b v s_ball`. -/
+theorem twoSixPattern_fullCenterUCompatibleIndex_iff_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : CanonicalUCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : CanonicalUCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+        (fun x => s_ball x.1)) ↔
+    QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
+        (fun x => s_ball x.1)) :=
+  twoSixPattern_equiv_iff
+    (fullCenterUCompatibleIndex_equiv_canonical b v s_ball)
+    (ballPairOrthogonalGraph
+      (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
+      (fun x => s_ball x.1))
+    (ballPairUnbiasedGraph
+      (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
+      (fun x => s_ball x.1))
+    (ballPairOrthogonalGraph
+      (fun x : CanonicalUCompatibleIndex
+          (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+        permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+      (fun x => s_ball x.1))
+    (ballPairUnbiasedGraph
+      (fun x : CanonicalUCompatibleIndex
+          (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+        permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+      (fun x => s_ball x.1))
+    (ballPairOrthogonalGraph_fullCenterUCompatibleIndex_to_canonical_iff b v s_ball)
+    (ballPairUnbiasedGraph_fullCenterUCompatibleIndex_to_canonical_iff b v s_ball)
+
+/-- `TwoSixPattern` on `CanonicalFrobeniusCompatibleIndex` holds if and only if `TwoSixPattern`
+holds on `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
+theorem twoSixPattern_fullCenterFrobeniusCompatibleIndex_iff_canonical
+    {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : CanonicalFrobeniusCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : CanonicalFrobeniusCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+        (fun x => s_ball x.1)) ↔
+    QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
+        (fun x => s_ball x.1)) :=
+  twoSixPattern_equiv_iff
+    (fullCenterFrobeniusCompatibleIndex_equiv_canonical b v s_ball)
+    (ballPairOrthogonalGraph
+      (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
+      (fun x => s_ball x.1))
+    (ballPairUnbiasedGraph
+      (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
+      (fun x => s_ball x.1))
+    (ballPairOrthogonalGraph
+      (fun x : CanonicalFrobeniusCompatibleIndex
+          (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+        permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+      (fun x => s_ball x.1))
+    (ballPairUnbiasedGraph
+      (fun x : CanonicalFrobeniusCompatibleIndex
+          (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
+        permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
+      (fun x => s_ball x.1))
+    (ballPairOrthogonalGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_iff b v s_ball)
+    (ballPairUnbiasedGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_iff b v s_ball)
+
+/-- **All-8-Center Pruned Stage C Exclusion Consumer via Canonical Pruned Subtype Graphs**:
+for any unitary signed center `b0` (`goodSigns b0 = true`) and any four-basis candidate `b`
+within Frobenius radius `1 / 6` of `SignedSeed.fullCenter b0`, excluding `TwoSixPattern` on the
+canonical `U`-pruned subtype
+`CanonicalUCompatibleIndex (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball`
+suffices to exclude `BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_fullCenter_pruned_via_canonical_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hs : ∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (hno_can : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : CanonicalUCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b0) (v x.1))
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : CanonicalUCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b0) (v x.1))
+        (fun x => s_ball x.1))) :
+    ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_fullCenter_pruned_ball_graphs
+    b b0 hb0 v s_ball hFrob hs0 hs hcover
+    (fun hpat => hno_can
+      ((twoSixPattern_fullCenterUCompatibleIndex_iff_canonical b0 v s_ball).mpr hpat))
+
+/-- **All-8-Center Frobenius-Pruned Stage C Exclusion Consumer via Canonical Pruned Subtype Graphs**:
+for any unitary signed center `b0` (`goodSigns b0 = true`) and any four-basis candidate `b`
+within Frobenius radius `1 / 6` of `SignedSeed.fullCenter b0`, excluding `TwoSixPattern` on the
+canonical Frobenius-pruned subtype
+`CanonicalFrobeniusCompatibleIndex (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball`
+suffices to exclude `BasisMUBFamily b`. -/
+theorem no_complete_four_bases_of_fullCenter_frobenius_pruned_via_canonical_graphs
+    {ι : Type*} (b : Fin 4 → Basis6)
+    (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
+    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.spectralFrobenius
+      (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
+    (hs0 : ∀ a, 0 ≤ s_ball a)
+    (hs : ∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
+    (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
+    (hno_can : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      (ballPairOrthogonalGraph
+        (fun x : CanonicalFrobeniusCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b0) (v x.1))
+        (fun x => s_ball x.1))
+      (ballPairUnbiasedGraph
+        (fun x : CanonicalFrobeniusCompatibleIndex
+            (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
+          permutePhase6 (SignedSeed.centerRowPerm b0) (v x.1))
+        (fun x => s_ball x.1))) :
+    ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_fullCenter_frobenius_pruned_ball_graphs
+    b b0 hb0 v s_ball hFrob hs0 hs hcover
+    (fun hpat => hno_can
+      ((twoSixPattern_fullCenterFrobeniusCompatibleIndex_iff_canonical b0 v s_ball).mpr hpat))
+
+/-- **Signed-Seed All-8-Center Pruned Stage C Exclusion Consumer via Canonical Pruned Subtype Graphs**:
+excludes `BasisMUBFamily b` across the closed nine-phase signed-seed ball `∑ k, s_seed k ^ 2 ≤ (1 / 32) ^ 2`
+whenever for every unitary signed center `b0`, the cycle-ball cover `(v b0, s_ball b0)` of
+`CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6)` has no `TwoSixPattern` on
+`CanonicalUCompatibleIndex (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0)`. -/
+theorem no_complete_four_bases_of_signed_seed_fullCenter_pruned_via_canonical_graphs
+    {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
+    (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
+    (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ∀ a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
+    (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+    (hno_can : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+        (ballPairOrthogonalGraph
+          (fun x : CanonicalUCompatibleIndex
+              (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
+            permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
+          (fun x => s_ball b0 x.1))
+        (ballPairUnbiasedGraph
+          (fun x : CanonicalUCompatibleIndex
+              (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
+            permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
+          (fun x => s_ball b0 x.1))) :
+    ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_signed_seed_fullCenter_pruned_ball_graphs
+    b s_seed hEnergy hE hB hC v s_ball hs0 hs hcover
+    (fun b0 hb0 hpat => hno_can b0 hb0
+      ((twoSixPattern_fullCenterUCompatibleIndex_iff_canonical b0 (v b0) (s_ball b0)).mpr hpat))
+
+/-- **Signed-Seed All-8-Center Frobenius-Pruned Stage C Exclusion Consumer via Canonical Pruned Subtype Graphs**:
+excludes `BasisMUBFamily b` across the closed nine-phase signed-seed ball `∑ k, s_seed k ^ 2 ≤ (1 / 32) ^ 2`
+whenever for every unitary signed center `b0`, the cycle-ball cover `(v b0, s_ball b0)` of
+`CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6)` has no `TwoSixPattern` on
+`CanonicalFrobeniusCompatibleIndex (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0)`. -/
+theorem no_complete_four_bases_of_signed_seed_fullCenter_frobenius_pruned_via_canonical_graphs
+    {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
+    (hEnergy : (∑ k, s_seed k ^ 2) ≤ (1 / 32 : ℝ) ^ 2)
+    (hE : completionBlockE (dephasedFourBasisHadamard b) = seedBlockE
+      ((-1 : ℂ) * Complex.exp (Complex.I * (s_seed 0 : ℂ))))
+    (hB : completionBlockB (dephasedFourBasisHadamard b) = seedBlockB
+      (fun j : Fin 4 => SignedSeed.signs j *
+        Complex.exp (Complex.I * (s_seed (Fin.castAdd 4 j).succ : ℂ))))
+    (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
+      (fun i : Fin 4 => SignedSeed.signs i *
+        Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
+    (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
+    (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ∀ a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
+    (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
+        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+    (hno_can : ∀ b0, SignedSeed.goodSigns b0 = true →
+      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+        (ballPairOrthogonalGraph
+          (fun x : CanonicalFrobeniusCompatibleIndex
+              (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
+            permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
+          (fun x => s_ball b0 x.1))
+        (ballPairUnbiasedGraph
+          (fun x : CanonicalFrobeniusCompatibleIndex
+              (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
+            permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
+          (fun x => s_ball b0 x.1))) :
+    ¬ BasisMUBFamily b :=
+  no_complete_four_bases_of_signed_seed_fullCenter_frobenius_pruned_ball_graphs
+    b s_seed hEnergy hE hB hC v s_ball hs0 hs hcover
+    (fun b0 hb0 hpat => hno_can b0 hb0
+      ((twoSixPattern_fullCenterFrobeniusCompatibleIndex_iff_canonical b0 (v b0) (s_ball b0)).mpr hpat))
+
 end QuantumAlgorithm.OpenQuestions.MUB6
