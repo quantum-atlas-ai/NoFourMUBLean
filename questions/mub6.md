@@ -92,4 +92,15 @@ $$
 
 问题、证据类别、约定终点或来源版本变化时，同 PR 同步卡片与 GOALS，保留既有冻结范围。核验完整后更新本入口与剩余规划，已知结果的普通后续形式化回到 GOALS/metadata。
 
+<a id="frame-20261029"></a>
+## 2026-10-29：沿原身份核清完整排除的证据义务
+
+本节仅补充来源核对与接续入口，不改变题卡原有身份。完整目标仍为：证明任意四组六维复完整正交归一基（ONB）之间的六对互无偏约束不可同时满足，并结合已知三基构造下界给出 `N(6)=3`。本轮再次核对了 OpenAI 固定提交 [`fd4aeeb2`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/docs/266.md) 的范围说明及 [`Main.lean`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Analysis/MutuallyUnbiased/Main.lean) 源码：该版本仅形式化到 Fourier 族结论与 `∀n,Attainable n→n≤5`，并未覆盖完整的四基排除。基础 ONB 与互无偏定义并非缺口所在，真正的差额在于最终定理强度以及全域计算排除链的形式化闭环。
+
+后续接续时，应先阅读唯一权威[数学快照](../pursuits/mub6/proof-plan.md)，再对照尚未合入的 [PR #106](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/106) 在提交 `9c8678c3cf09e9ebf8ae8838c5740414e451d74c` 处的[来源快照](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/9c8678c3cf09e9ebf8ae8838c5740414e451d74c/OPEN-QUESTIONS/mub6/proof-plan.md)。该候选分支已写出具体的 `20×13` Stage-A Jacobian、一般中心余项以及同输入排除桥接；因此，上文 `main` 分支快照中“仍缺真实 Jacobian”的表述仅反映主干状态，不能视为所有在途工作的现状。但未合入的候选材料仍不等于已合入主干或已完成全域证书验收；本次题卡增量亦不改写原研究工作区的当前路线。
+
+本次提出的恢复首检验为：从原始任意四组基出发，无损提取同一个 Hadamard 矩阵 `H` 与对应 seed，完整核验单个实际正宽区间单元（box）的来源、分支定界保覆盖性、可靠区间算术以及与 Stage C 的同源性；在此基础上，定量估算全域证书生成与形式化检查所需的时间、内存、存储规模与数值位长。完整终点必须检验覆盖所有 seed 的实际有限证书，不得将针对局部证书的量词直接外推为全域覆盖，亦不得将原论文依赖的机器或编译器假设转化为额外的 Lean 公理。
+
+若全域证书路线的计算或验证成本不可承受，则应保留既有的局部与条件性形式化成果，转而检验 132 维实坐标下的代数排除方法，或探索新的结构降维路线；但任何替代路线最终仍须无损归约回任意四组基的原始设定。此外，已知“仅跟踪逐元素模长的搜索树无法完成根排除”这一否定结论，应作为筛除无效路线的明确依据，不再重复加深同类搜索。本次更新不启动新研究、不运行证书检查，也不重新评定 A 级状态；当前推进路线与残余义务仍统一在原 pursuit 中单处维护。
+
 [返回问题目录](README.md)。
