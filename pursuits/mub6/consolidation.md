@@ -21,3 +21,7 @@
 已核固定源、变更清单与讨论快照；候选识别不等于逐行数学认证。当前没有把源作者完整门禁转授给本次 Dev 组合。最终实际 Dev 提交、完整门禁、下游适配和链接由后续接收回执补齐；不预填 acceptance、gset_review、评级或论文覆盖。
 
 本轮不关闭原研究 PR、不自动切换 Ready、不删除既有未完成材料。后续投入须依据 #118 评价、具体未闭桥与用户授权；仅存在 residual 不自动开启新 pursue。
+
+## 实际 Dev 接收入口
+
+[Dev #366（Draft）](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/pulls/366)，固定提交 `0cbb1ec6ace6744205a5dfde9e218de1f1e1bfa7`。本题已提交具体分层与依赖提案，本批尚未向 Dev 搬入该题源码；不得由共享接收链接推断已经移植。 原 FQN 与源工作树保留；没有上游合入或 OQ pin 适配声明。

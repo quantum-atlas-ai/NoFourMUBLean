@@ -26,3 +26,7 @@ signed-seed 局部区域、半径及给定覆盖前提不得删；不是全域 M
 ## 接收条件
 
 精确依赖闭包、原证明归属、严格字面消费者和最终干净提交的完整 check.sh 是代码接收依据。外部论文另核固定版本、许可证/来源、对象桥与 claim 映射。未完成部分在 Draft 中逐项保留，不因目录迁移认证整篇或整题完成。Dev 实际合入后 OQ 才更新 pin/薄适配，不抢改 source 或 Frozen。
+
+## 实际提案落点
+
+[Dev #366（Draft）](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/pulls/366) @ `0cbb1ec6ace6744205a5dfde9e218de1f1e1bfa7`。本题已提交具体分层与依赖提案，本批尚未向 Dev 搬入该题源码；不得由共享接收链接推断已经移植。 此记录不授权合并，也不将未迁移部分登记为 coverage。
