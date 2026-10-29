@@ -95,7 +95,7 @@ $$
 <a id="frame-20261029"></a>
 ## 2026-10-29：沿原身份核清完整排除的证据义务
 
-本节仅补充来源核对与接续入口，不改变题卡原有身份。完整目标仍为：证明任意四组六维复完整正交归一基（ONB）之间的六对互无偏约束不可同时满足，并结合已知三基构造下界给出 `N(6)=3`。本轮再次核对了 OpenAI 固定提交 [`fd4aeeb2`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/docs/266.md) 的范围说明及 [`Main.lean`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Analysis/MutuallyUnbiased/Main.lean) 源码：该版本仅形式化到 Fourier 族结论与 `∀n,Attainable n→n≤5`，并未覆盖完整的四基排除。基础 ONB 与互无偏定义并非缺口所在，真正的差额在于最终定理强度以及全域计算排除链的形式化闭环。
+本节仅补充来源核对与接续入口，不改变题卡原有身份。完整目标仍为：证明任意四组六维复完整正交归一基（ONB）之间的六对互无偏约束不可同时满足，并结合已知三基构造下界给出 `N(6)=3`。本轮再次核对了 OpenAI 固定提交 [`fd4aeeb2`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/docs/266.md) 的范围说明及 [`Main.lean`](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Analysis/MutuallyUnbiased/Main.lean) 源码：该版本仅形式化到 Fourier 系数消失结果与 `∀n,Attainable n→n≤5`，并未覆盖完整的四基排除。基础 ONB 与互无偏定义并非缺口所在，真正的差额在于最终定理强度以及全域计算排除链的形式化闭环。
 
 后续接续时，应先阅读唯一权威[数学快照](../pursuits/mub6/proof-plan.md)，再对照尚未合入的 [PR #106](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/106) 在提交 `9c8678c3cf09e9ebf8ae8838c5740414e451d74c` 处的[来源快照](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/9c8678c3cf09e9ebf8ae8838c5740414e451d74c/OPEN-QUESTIONS/mub6/proof-plan.md)。该候选分支已写出具体的 `20×13` Stage-A Jacobian、一般中心余项以及同输入排除桥接；因此，上文 `main` 分支快照中“仍缺真实 Jacobian”的表述仅反映主干状态，不能视为所有在途工作的现状。但未合入的候选材料仍不等于已合入主干或已完成全域证书验收；本次题卡增量亦不改写原研究工作区的当前路线。
 
