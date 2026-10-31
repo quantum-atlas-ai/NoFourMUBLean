@@ -16,7 +16,7 @@ example (a : Fin 48) : PairPass a a :=
 example (a : Fin 48) : InDomain a (fun j => (center a j : ℝ)) := by
   intro j
   simp only [sub_self,abs_zero]
-  norm_num [smallRadius,grid]
+  norm_num [smallRadius,QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters.grid]
 
 example (a : Fin 48) (α β : Fin 5 → ℝ)
     (hα : InLargeDomain a α) (hβ : InLargeDomain a β) :
@@ -48,7 +48,7 @@ example (a : Fin 48) :
     InLargeDomain a (fun j => (center a j : ℝ)+(largeRadius : ℝ)) := by
   intro j
   simp only [add_sub_cancel_left]
-  exact le_of_eq (abs_of_nonneg (by norm_num [largeRadius,grid]))
+  exact le_of_eq (abs_of_nonneg (by norm_num [largeRadius,QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters.grid]))
 
 #print axioms QuantumAlgorithm.MUB6Phase.Exact.all_rows
 #print axioms QuantumAlgorithm.MUB6Phase.Exact.checked_unit_gap

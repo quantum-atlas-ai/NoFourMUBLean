@@ -5,7 +5,6 @@ open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace Tests.MUB6PhysicalPhaseRegression
 open QuantumAlgorithm QuantumAlgorithm.MUB6Phase QuantumAlgorithm.MUB6Phase.Exact
-open QuantumAlgorithm.MUB
 
 example (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hψ : ∀ i, Complex.normSq (ψ i) = (1 : ℝ)/6) :
     ∃ θ : Fin 5 → ℝ, ∃ c : ℂ,
