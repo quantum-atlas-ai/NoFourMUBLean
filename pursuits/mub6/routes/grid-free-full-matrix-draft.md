@@ -1,20 +1,27 @@
-# 无网格八中心覆盖：完整矩阵半径的待验推导
+# 无网格八中心覆盖：完整矩阵半径与循环相位桥（603:G35）
 
-本页保全此前聊天附件 `mub6_no_grid_unpublished_draft.zip` 的数学内容，
-不是新增证明，也不是第二份运行记录。原附件 SHA-256 为
-`8808c2d876af4d9d4791412618f6aca10d669867581de51ea8588f5e856402ab`。
-原文读取基线为 `fd591e4ae714e9a8b6fb67872c770420afa496b8`。
-下面按吸收时的实际范围区分已经完成的 G34 核心和未完成后继；
-原附件中的“尚未提交”只描述其生成当时，不能覆盖后来提交事实。
+本页最初用于保全未发表草稿 `mub6_no_grid_unpublished_draft.zip` 的核心数学内容（原附件 SHA-256 为 `8808c2d876af4d9d4791412618f6aca10d669867581de51ea8588f5e856402ab`，原文读取基线提交为 `fd591e4ae714e9a8b6fb67872c770420afa496b8`）。在此基础上，本页记录本轮将草稿中的完整矩阵半径、弦长至循环相位桥以及六次单位根 Fourier 置换轨道形式化为 Lean 公共定理（编号 `603:G35`）的数学范围与适用边界。
 
-## 已证核心与本页的非验收范围
+## 已证核心与非验收范围
 
-[G34](signed-seed-grid-free.md) 已证明直接 polar 比较小于 1/16、
-小残差下的系数 1/5 舍入及真实下块距八中心之一小于 1/4。
-**完整 H 的 Frobenius 距离小于 1/6、cycles 相位距离小于 1/36、
-中心的 Fourier 识别与四基关系的运输尚未成为 Lean 公共定理。**
-有限整数/有理数验算仅检查下列常数及具体矩阵，不验证全部分析推导。
-本页不登记新的已证 G、论文覆盖、全域证书或 N(6)=3。
+前期工作 [G34](signed-seed-grid-free.md) 证明了直接 polar 比较误差小于 1/16、在小残差下系数可按 1/5 舍入，以及真实下块距 8 个酉中心之一的距离小于 1/4。在此基础上，本轮新增模块 [`SignedSeedGridFreeFullMatrix`](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SignedSeedGridFreeFullMatrix.lean) 与 [`SignedSeedCenterFourier`](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SignedSeedCenterFourier.lean) 已完成以下 Lean 公共定理的严格证明（对应回归测试见 [`MUB6SignedSeedFullMatrixRegression`](../../../verification/QatlasOpenQuestionTests/MUB6SignedSeedFullMatrixRegression.lean)）：
+
+1. **完整 6×6 矩阵分块 Frobenius 分解与紧化半径（`< 1/6`）**：
+   - `completion_block_frobenius_sq`：精确建立矩阵分块 Frobenius 范数分解恒等式 `‖M‖_F² = ‖E‖_F² + ‖B‖_F² + ‖C‖_F² + ‖D‖_F²`。
+   - `actual_source_grid_free_lower_block_sharp`：在顶点 `U = vertex b` 处直接实例化三块正交平方分解，省去先三角不等式再平方的放大，得到紧化下块界 `‖completionBlockD H - comparison (vertex b)‖_F² < 637569 / 26214400 < (161/1024)²`。
+   - `actual_source_grid_free_full_matrix`：结合 seed 块位移界 `seed_block_displacement_sq_bound`（`≤ (1/32)²`），严格证明对 signed seed 闭球 `Σ s_k² ≤ (1/32)²` 内的任意实际 Hadamard 源 `H`，均存在使 `goodSigns b = true` 的符号向量 `b`，满足 `‖H - fullCenter b‖_F² < 663169 / 26214400 < 1/36`，即全矩阵 Frobenius 距离 `‖H - fullCenter b‖_F < 1/6`。
+2. **弦距下界与逐元素主值循环相位桥（`< 1/36 < 3/100`）**：
+   - `cycle_chord_norm_lower` / `cycle_chord_normSq_lower`：在区间 `|φ| ≤ 1/6` 上证明圆弧弦长凹性不等式 `6|φ| ≤ ‖exp(2πiφ) - 1‖` 与模方界 `36 φ² ≤ normSq(h - c)`。
+   - `full_matrix_cycles_phase_bound` 与 `actual_source_grid_free_full_matrix_with_cycles_phase`：利用主值相位提取函数 `principalCyclePhase`，构造出逐项满足 `|φ i j| ≤ 1/6` 且 `H i j = fullCenter b i j * exp(2πi φ i j)` 的循环相位矩阵，并证明其满足平方和界 `∑ i, ∑ j, (φ i j)² < (1/36)²` 及 `ℓ₂` 范数界 `√(∑ i, ∑ j, (φ i j)²) < 1/36 < 3/100`。
+3. **八个酉中心的 Fourier 识别、单置换轨道与复 Hadamard 恒等式**：
+   - `canonicalCenter_eq_fourier` / `fullCenter_canonicalSigns_fourier`：证明标准符号中心 `H₀ = fullCenter canonicalSigns` 严格满足 `(H₀)_{ij} = ζ₆^(ρ_i κ_j)`，其中六次单位根为 `ζ₆ = (1 + i√3)/2`，置换向量分别为 `ρ = (0,3,4,2,1,5)` 与 `κ = (0,3,2,4,5,1)`。
+   - `fullCenter_eq_submatrix_canonical` / `fullCenter_fourier_orbit`：证明全部 8 个使 `goodSigns b = true` 的中心，均位于由交换行对 `(2,3)`、`(4,5)` 与列对 `(4,5)` 生成的标准 Fourier 中心的单一置换轨道中。
+   - `fullCenter_is_complex_hadamard`：证明全部 8 个中心 `fullCenter b` 均为真正的 6×6 复 Hadamard 矩阵，满足 `(fullCenter b)ᴴ * fullCenter b = 6I`、`fullCenter b * (fullCenter b)ᴴ = 6I` 且各项模方均为 1。
+4. **Fourier 周期相位表示与 Stage C 归一化列向量循环相位球（`MUB6Global.InBall`）**：
+   - `zeta6_eq_phase`、`canonicalCenter_eq_phase`、`fullCenter_eq_phase` 与 `normalizeHadamard_fullCenter_eq_cycleVector`：证明标准中心 `canonicalCenter` 与全部 8 个中心 `fullCenter b` 的矩阵元严格满足 `(fullCenter b i j) = MUB6Phase.phase (2 * π * fullCenterCyclePhase b i j)`，其归一化列向量严格等于 Stage C 规范基向量 `MUB6Global.cycleVector (fun i => fullCenterCyclePhase b i j)`。
+   - `normalizeHadamard_column_inBall` 与 `actual_source_columns_in_cycle_ball`：对每列主值相位偏移减去其列均值 $\mu_j = \frac{1}{6}\sum_i \varphi_{ij}$，利用方差非负约化不等式 $\sum_i (\varphi_{ij} - \mu_j)^2 \le \sum_i \varphi_{ij}^2$，严格证明在闭球 `Σ s_k² ≤ (1/32)²` 内任意实际源 $H$ 的全部 6 个归一化列向量，均直接落入 Stage C 零均值循环相位球 `MUB6Global.InBall (fun i => fullCenterCyclePhase b i j) (1 / 36)`（其有效半径满足 $< 1/36 < 3/100 < 1/10$）。
+
+**非验收范围**：上述成果严格限定在固定 signed seed 闭球 `Σ s_k² ≤ (1/32)²` 内的局部覆盖范围内。Stage C 的水平规范化、切向矩阵近似正交性、全体候选球覆盖、相容图排除以及其他 seed 中心的全局覆盖义务依然未闭合；绝不可凭此宣称六维任意四基不存在或已证明 $N(6)=3$。
 
 ## 1. 与 G33/G34 相同的实际输入
 
@@ -83,7 +90,5 @@ E/B/C 的 joint 平方预算仍为 R²；全部 H 的总误差应满足
 
 ## 6. 恢复入口
 
-有限验算脚本见 [历史复现材料：exact-checks](https://github.com/TMYTiMidlY/qatlas-lean-lib/blob/cc5e372a4b3a6ae2637143dd2990832b58fa1c2c/OPEN-QUESTIONS/mub6/experiments/no-grid-exact-checks.py)。
-它的旧字段 `user_host_execution=false` 描述最初隔离环境生成的证据；
-后续在主机运行的实际命令与退出码由 PR 单独记账，不改写历史输出。
-正式引用当前已证 <1/4 结果请使用 G34；本页更强范围不可作已证前提。
+有限验算脚本参见历史复现资料 [exact-checks](https://github.com/TMYTiMidlY/qatlas-lean-lib/blob/cc5e372a4b3a6ae2637143dd2990832b58fa1c2c/OPEN-QUESTIONS/mub6/experiments/no-grid-exact-checks.py) 与本仓脚本 [exclusion-coverage-bridge-checks.py](exclusion-coverage-bridge-checks.py)。
+若需正式引用完整 6×6 矩阵 `< 1/6` Frobenius 距离界、`< 1/36` 循环相位桥以及八中心复 Hadamard 置换轨道定理，请调用模块 `SignedSeedGridFreeFullMatrix`、`SignedSeedCenterFourier`，以及同输入桥定理 `MUB6ExclusionCoverageBridge.signed_seed_full_matrix_same_input_bridge`。
