@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFiniteSourceCover
 import QatlasOpenQuestionTests.MUB6SignedSeedNonzeroRegression
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -30,7 +31,7 @@ example : (11/32 : ℝ) ≤ Complex.normSq (realBalanced 0 0) ∧
 /-- The new actual energy rejects every flat matrix within the closed budget. -/
 example (A : Matrix (Fin 4) (Fin 4) ℂ)
     (hA : ∀ i j, Complex.normSq (A i j)=1) :
-    ¬ QuantumAlgorithm.spectralFrobenius (A-comparison realBalanced)≤1/8 := by
+    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-comparison realBalanced)≤1/8 := by
   intro hd
   have h := flatEnergy_bound A (comparison realBalanced) (1/8) hA hd
   rw [realBalanced_energy] at h
@@ -46,7 +47,7 @@ example (U : Matrix (Fin 2) (Fin 2) ℂ)
 example :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
       vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD (MUB6SignedSeedNonzero.H (radianPhase (1/64)))-comparison (vertex b))
         ≤ (8+17*Real.sqrt 6)/64 := by
   have hz := phase_normSq (1/64)

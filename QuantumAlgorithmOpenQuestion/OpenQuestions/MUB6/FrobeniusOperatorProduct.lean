@@ -1,4 +1,6 @@
-import QuantumAlgorithm.Papers.SamplingBasedSublinearLowRankMatrixArithmeticFrameworkForDequantizingQuantumMachineLearning2019.EvenSVTFrobeniusCore
+import QuantumAlgorithm.Concepts.SketchSpectral.EvenSvtCore.EvenSVTFrobeniusCoreSamp.EvenSVTFrobeniusCore
+open QuantumAlgorithm.Concepts.SketchSpectral.EvenSvtCore
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -10,10 +12,10 @@ namespace QuantumAlgorithm.OpenQuestions.MUB6
 rectangular matrices, including empty index sets. -/
 theorem frobenius_operator_mul_bounds {m n p : ℕ}
     (A : Matrix (Fin m) (Fin n) ℂ) (B : Matrix (Fin n) (Fin p) ℂ) :
-    QuantumAlgorithm.spectralFrobenius (A * B) ≤
-        ‖A‖ * QuantumAlgorithm.spectralFrobenius B ∧
-      QuantumAlgorithm.spectralFrobenius (A * B) ≤
-        QuantumAlgorithm.spectralFrobenius A * ‖B‖ :=
-  QuantumAlgorithm.Papers.SamplingBasedLowRank2019.frobenius_operator_product_bounds A B
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A * B) ≤
+        ‖A‖ * QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius B ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A * B) ≤
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A * ‖B‖ :=
+  QuantumAlgorithm.Concepts.SketchSpectral.EvenSvtCore.frobenius_operator_product_bounds A B
 
 end QuantumAlgorithm.OpenQuestions.MUB6

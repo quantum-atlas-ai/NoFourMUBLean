@@ -1,4 +1,5 @@
-import QuantumAlgorithm.Foundations.Polynomial.ComplexBoxExclusion
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Research-only 1/6 specializations of the generic complex rectangle bounds. -/
 namespace QuantumAlgorithm.ComplexBox

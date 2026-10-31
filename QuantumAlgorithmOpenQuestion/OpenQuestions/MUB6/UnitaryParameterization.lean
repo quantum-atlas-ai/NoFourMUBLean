@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryParameters
-import QuantumAlgorithm.Foundations.SignalProcessing.FinitePhaseGrid
+import QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.FinitePhaseGrid.FinitePhaseGrid
 import Mathlib.Analysis.CStarAlgebra.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.LinearAlgebra.UnitaryGroup
@@ -8,6 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+open QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ private theorem cyclePhase_norm_representation (z : ℂ) :
     ∃ beta : ℝ, 0 ≤ beta ∧ beta ≤ 1 ∧
       z = cyclePhase beta * (‖z‖ : ℂ) := by
   obtain ⟨theta, htheta0, hthetaMax, htheta⟩ :=
-    QuantumAlgorithm.SignalProcessing.FinitePhase.phase_angle_representative
+    QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative
       (Complex.exp ((Complex.arg z : ℂ) * Complex.I))
       (Complex.norm_exp_ofReal_mul_I (Complex.arg z))
   have htwo : 0 < 2 * Real.pi := by linarith [Real.pi_pos]
@@ -110,7 +111,7 @@ theorem unitary_closed_parameterization
   have hdetNorm : ‖V.det‖ = 1 :=
     CStarRing.norm_of_mem_unitary (Matrix.det_of_mem_unitary hV)
   obtain ⟨theta, htheta0, hthetaMax, htheta⟩ :=
-    QuantumAlgorithm.SignalProcessing.FinitePhase.phase_angle_representative V.det hdetNorm
+    QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative V.det hdetNorm
   have htwo : 0 < 2 * Real.pi := by linarith [Real.pi_pos]
   have hfour : 0 < 4 * Real.pi := by linarith [Real.pi_pos]
   let alpha : ℝ := theta / (4 * Real.pi)

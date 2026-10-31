@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.VanishingSeedZeroCell
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -41,7 +42,7 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
       let U := unitaryRadianMatrix alpha t beta gamma
       let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
         (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - Dcomparison) ≤
         Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) :=
   @vanishing_seed_zero_radius_cell
@@ -83,7 +84,7 @@ example :
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.spectralFrobenius
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) :=
   vanishing_seed_zero_radius_cell
@@ -129,7 +130,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ)
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.spectralFrobenius
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) := by
   have h := dephased_hadamard_seed_extraction H hColumn hRow hUnit

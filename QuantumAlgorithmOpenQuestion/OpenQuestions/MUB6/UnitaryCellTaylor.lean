@@ -6,6 +6,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitIntervalTaylor
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationContinuous
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -22,10 +23,10 @@ Taylor bounds in the precise entrywise Frobenius norm. -/
 theorem unitary_radian_cell_taylor (A T B G x y z w h : ℝ)
     (hh : 0 ≤ h) (hx : |x| ≤ h) (hy : |y| ≤ h)
     (hz : |z| ≤ h) (hw : |w| ≤ h) :
-    QuantumAlgorithm.spectralFrobenius
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G) ≤ Real.sqrt 6 * h ∧
-    QuantumAlgorithm.spectralFrobenius
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * h ^ 2 := by

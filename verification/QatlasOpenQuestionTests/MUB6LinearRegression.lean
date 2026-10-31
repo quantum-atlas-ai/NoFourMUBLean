@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Strict regression for lossless linear elimination in complex MUB6. -/
 namespace Tests.MUB6LinearRegression

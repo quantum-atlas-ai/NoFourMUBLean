@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSourceCover
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Regression-only genuine one-parameter Hadamard inputs, not a new MUB family. -/
 set_option autoImplicit false
@@ -97,7 +98,7 @@ theorem nonzero_source_kept :
         (2*Real.pi*(((ja.val : ℝ)+1/2)/256)) (mixAngle jt)
         (2*Real.pi*(((jb.val : ℝ)+1/2)/256))
         (2*Real.pi*(((jc.val : ℝ)+1/2)/256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD (H (radianPhase (1/64)))-comparison U) < 1/8 := by
   have hz := phase_normSq (1/64)
   exact actual_source_covered_by_surviving_cells (H (radianPhase (1/64)))

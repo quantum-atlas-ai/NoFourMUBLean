@@ -1,4 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedHBoundary
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Corner obstruction in the lossless 132-real-coordinate search
@@ -11,7 +13,7 @@ boundary-circle checks. No global box covering certificate is supplied.
 -/
 
 namespace QuantumAlgorithm.MUBReducedCover
-open RationalBoxCover
+
 
 /-- This reconstructed corner uses all 16 independent H entries. -/
 noncomputable def hCornerValue (t : Reduced) : ℂ :=
@@ -123,11 +125,11 @@ theorem rejectHCorner_sound (b : Box Coordinate) (t : Reduced)
   let z : ℂ := hCornerValue t
   have hunit : Complex.normSq z = 1 := hCorner_normSq t ht
   obtain ⟨hre, him⟩ := hCornerCenterRadius_sound b t hb
-  have hu := ComplexBox.normSq_le_of_translated_abs_le z
+  have hu := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le z
     (hCornerCenter b false) (hCornerCenter b true)
     (hCornerRadius b false) (hCornerRadius b true)
     (by simpa [z] using hre) (by simpa [z] using him)
-  have hl := ComplexBox.normSq_ge_of_translated_abs_le z
+  have hl := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le z
     (hCornerCenter b false) (hCornerCenter b true)
     (hCornerRadius b false) (hCornerRadius b true)
     (by simpa [z] using hre) (by simpa [z] using him)

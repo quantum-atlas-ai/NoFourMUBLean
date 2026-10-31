@@ -1,7 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootEnclosureBounds
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace QuantumAlgorithm.MUB6Root
-open RationalBoxCover
+
 open scoped BigOperators Matrix
 abbrev QVec (n : ℕ) := Fin n → ℚ
 abbrev QMat (n : ℕ) := Matrix (Fin n) (Fin n) ℚ

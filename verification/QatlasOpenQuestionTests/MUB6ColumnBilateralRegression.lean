@@ -1,9 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnBilateral
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict signed real and imaginary interval enclosure consumers. -/
 namespace Tests.MUB6ColumnBilateralRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBCover QuantumAlgorithm.RationalBoxCover
+open QuantumAlgorithm QuantumAlgorithm.MUBCover
 
 /-- Columns 0 and 1 have uniformly opposite real signs. -/
 private def oppositeReal : Box Coordinate :=

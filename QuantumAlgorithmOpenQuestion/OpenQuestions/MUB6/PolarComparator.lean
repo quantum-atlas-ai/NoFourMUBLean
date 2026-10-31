@@ -1,9 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.PolarScalar
-import QuantumAlgorithm.Foundations.Spectral.OrderedSpectralPerturbation
+import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -22,7 +23,7 @@ theorem polar_deficit_comparator
     (hqa : q < a) :
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius (Y - Real.sqrt a • V) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - Real.sqrt a • V) ≤
         q / (Real.sqrt a + Real.sqrt (a - q)) := by
   let Δ : Matrix (Fin 2) (Fin 2) ℂ := a • 1 - Yᴴ * Y
   have hΔ : Δ.PosSemidef := hPSD
@@ -157,15 +158,15 @@ theorem polar_deficit_comparator
     rw [← hE]
     simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
       Matrix.smul_mul, Matrix.mul_one]
-  have hF : QuantumAlgorithm.spectralFrobenius (Y - Real.sqrt a • V) =
-      QuantumAlgorithm.spectralFrobenius E := by
-    rw [herr, QuantumAlgorithm.spectralFrobenius_right _ _
+  have hF : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - Real.sqrt a • V) =
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius E := by
+    rw [herr, QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right _ _
       (by rw [Matrix.conjTranspose_conjTranspose]; exact hWW),
-      QuantumAlgorithm.spectralFrobenius_left _ _ hUU]
-  have hEsq : QuantumAlgorithm.spectralFrobenius E ^ 2 =
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left _ _ hUU]
+  have hEsq : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius E ^ 2 =
       (Real.sqrt a - Real.sqrt (a - ell 0)) ^ 2 +
       (Real.sqrt a - Real.sqrt (a - ell 1)) ^ 2 := by
-    rw [QuantumAlgorithm.spectralFrobenius_sq]
+    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
     simp [E, Fin.sum_univ_two, s]
     simp only [← Complex.ofReal_sub, Complex.normSq_ofReal]
     ring
@@ -173,7 +174,7 @@ theorem polar_deficit_comparator
     polar_two_deficit_square_bound ha (hell 0) (hell 1) hsum hqa
   refine ⟨V, hV, ?_⟩
   rw [hF]
-  exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg E)
+  exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg E)
     (div_nonneg hq hden.le)).mp (hEsq.trans_le hsq)
 
 end QuantumAlgorithm.OpenQuestions.MUB6

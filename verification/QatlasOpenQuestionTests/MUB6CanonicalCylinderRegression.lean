@@ -1,8 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Certificate
 
 namespace Tests.MUB6CanonicalCylinderRegression
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.MUBReducedCover.Canonical QuantumAlgorithm.RationalBoxCover
+open QuantumAlgorithm.MUBReducedCover.Canonical
 
 example : Fintype.card Coordinate = 132 := by simp [Coordinate, Slot]
 example : Fintype.card ActiveSlot * 2 = 82 := by simp [ActiveSlot]

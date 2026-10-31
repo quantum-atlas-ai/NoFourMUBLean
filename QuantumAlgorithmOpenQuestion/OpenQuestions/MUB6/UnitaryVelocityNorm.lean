@@ -1,7 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianData
-import QuantumAlgorithm.Foundations.Spectral.OrderedSpectralPerturbation
+import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ phases disappear from each modulus square; the two opposite phase speeds
 cancel their mixed terms. -/
 theorem unitary_radian_velocity_frobenius_sq
     (A T B G x y z w : ℝ) :
-    QuantumAlgorithm.spectralFrobenius
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (unitaryRadianVelocity A T B G x y z w) ^ 2 =
       2 * (x ^ 2 + y ^ 2 + z ^ 2 * Real.cos T ^ 2 +
         w ^ 2 * Real.sin T ^ 2) := by
@@ -31,7 +32,7 @@ theorem unitary_radian_velocity_frobenius_sq
         (e : ℂ) * (C : ℂ)) = d ^ 2 * S ^ 2 + e ^ 2 * C ^ 2 := by
     simp [Complex.normSq_apply]
     ring
-  rw [QuantumAlgorithm.spectralFrobenius_sq]
+  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
   simp only [Fin.sum_univ_two]
   change
     (Complex.normSq (radianPhase (A + B) *

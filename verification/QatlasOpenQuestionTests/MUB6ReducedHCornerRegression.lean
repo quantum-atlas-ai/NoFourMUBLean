@@ -1,4 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedHCorner
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 A checkerboard ±1 retained H corner has entry moduli exactly one and
@@ -10,7 +12,7 @@ rejects this box when all eight older H boundary rules are inconclusive.
 namespace Tests.MUB6ReducedHCornerRegression
 
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.RationalBoxCover
+
 
 def checkerboardP (i j : Fin 4) : ℂ :=
   if i.val % 2 = j.val % 2 then 1 else -1

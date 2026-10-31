@@ -1,11 +1,14 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Certificate
 
 /-! Regression for the lossless 132-dimensional closed-box kernel and the
     unit-modulus obstruction on eliminated K/L last-column entries. -/
 namespace Tests.MUB6ReducedCoverRegression
 
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.RationalBoxCover
+
 
 example : Fintype.card Coordinate = 132 := by
   norm_num [Coordinate, Slot]

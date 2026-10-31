@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSourceCover
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -19,7 +20,7 @@ example (x : ℝ) (hx : 0 ≤ x) (hx2 : x ≤ 2) : budget (1/32) x < 1/8 :=
 /-- Closed angular slab including its endpoint, with all other phases arbitrary. -/
 example (A : Matrix (Fin 4) (Fin 4) ℂ) (a b c : ℝ)
     (h : ∀ i j, Complex.normSq (A i j)=1) :
-    ¬ QuantumAlgorithm.spectralFrobenius
+    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a (7/12) b c)) ≤ 1/8 :=
   small_mixing_excluded A a (7/12) b c (by norm_num) h
 

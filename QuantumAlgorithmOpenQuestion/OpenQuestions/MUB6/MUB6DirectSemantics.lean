@@ -1,5 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectPair
-import QuantumAlgorithm.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalNormalization
+import QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization.MUBNormalization
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
 namespace QuantumAlgorithm.MUB6Phase.Exact
 
@@ -35,11 +39,11 @@ theorem polynomial_norm_gap (a b : Fin 48) (hp : PairPass a b) :
 /-- The finite check now controls actual continuous vectors in both closed domains. -/
 theorem checked_raw_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/20 < ‖Inner (phaseVector α) (phaseVector β)‖ := by
+    (1 : ℝ)/20 < ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β)‖ := by
   have h := pair_enclosure α β (fun j => (center a j : ℝ))
     (fun j => (center b j : ℝ)) (fun _ => (smallRadius : ℝ))
     (fun _ => (smallRadius : ℝ)) hα hβ (center_difference_bound a b)
-  have he : ‖Inner (phaseVector α) (phaseVector β) -
+  have he : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β) -
       polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ))‖ ≤
       (enclosureError : ℝ) := by
     convert h using 1
@@ -48,31 +52,31 @@ theorem checked_raw_gap (a b : Fin 48) (hp : PairPass a b)
   have hg := polynomial_norm_gap a b hp
   have ht := norm_sub_norm_le
     (polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ)))
-    (Inner (phaseVector α) (phaseVector β))
+    (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β))
   rw [norm_sub_rev] at ht
   linarith
 
-noncomputable def unitVector (θ : Fin 5 → ℝ) : QState (Fin 6) :=
-  fun i => (MUB.sixthAmplitude : ℂ) * phaseVector θ i
+noncomputable def unitVector (θ : Fin 5 → ℝ) : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+  fun i => (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector θ i
 
 theorem unitVector_inner (α β : Fin 5 → ℝ) :
-    Inner (unitVector α) (unitVector β) =
-      (1/6 : ℂ) * Inner (phaseVector α) (phaseVector β) := by
-  change Inner (fun i => (MUB.sixthAmplitude : ℂ) * phaseVector α i)
-    (fun i => (MUB.sixthAmplitude : ℂ) * phaseVector β i) = _
-  rw [MUB.inner_rephase]
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β) =
+      (1/6 : ℂ) * QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β) := by
+  change QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
+    (fun i => (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector β i) = _
+  rw [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase]
   simp only [Complex.conj_ofReal,← pow_two,
-    ← Complex.ofReal_pow,MUB.sixthAmplitude_sq]
+    ← Complex.ofReal_pow,QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
   norm_num
 
-theorem unitVector_normalized (θ : Fin 5 → ℝ) : Normalized (unitVector θ) := by
+theorem unitVector_normalized (θ : Fin 5 → ℝ) : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Normalized (unitVector θ) := by
   apply (normalized_iff_inner_self _).mpr
   rw [unitVector_inner,phase_inner]
   norm_num [phase]
 
 theorem checked_unit_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/120 < ‖Inner (unitVector α) (unitVector β)‖ := by
+    (1 : ℝ)/120 < ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ := by
   have h := checked_raw_gap a b hp α β hα hβ
   rw [unitVector_inner,norm_mul]
   norm_num

@@ -1,14 +1,16 @@
-import QuantumAlgorithm.Foundations.Polynomial.RationalBoxCover
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Root-preserving mean-value semantics; no inverse or contraction assumption. -/
 namespace QuantumAlgorithm.MUB6Root
 open scoped BigOperators Matrix
-open RationalBoxCover
+
 abbrev Vec (n : ℕ) := Fin n → ℝ
 abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 

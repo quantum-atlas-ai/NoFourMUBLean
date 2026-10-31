@@ -1,5 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
-import QuantumAlgorithm.Foundations.Polynomial.RationalBoxCover
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Exact closed-box certificates on the lossless 132-real MUB6 model
@@ -12,7 +14,7 @@ No accepting certificate for the full root is supplied here.
 
 namespace QuantumAlgorithm.MUBReducedCover
 
-open RationalBoxCover
+
 
 abbrev Slot :=
   (Fin 4 × Fin 4) ⊕ ((Fin 5 × Fin 5) ⊕ (Fin 5 × Fin 5))

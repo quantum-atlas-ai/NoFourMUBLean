@@ -1,5 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithm.Foundations.Polynomial.ComplexBoxExclusion
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Strict radial exclusion for affine reconstructed Hadamard entries
@@ -13,7 +15,7 @@ bounds in `rejectMissingLast`. It does not provide a global certificate.
 
 namespace QuantumAlgorithm.MUBReducedCover
 
-open RationalBoxCover
+
 
 def rowCenter (b : Box Coordinate) (w : RowWitness) (part : Bool) : ℚ :=
   (rowLower b w part + rowUpper b w part) / 2
@@ -65,11 +67,11 @@ theorem rejectMissingLastRadial_sound (b : Box Coordinate) (w : RowWitness)
   have hunit : Complex.normSq z = 1 := by
     simpa [z, Complex.normSq_apply] using missing_last_normSq t ht w
   obtain ⟨hre, him⟩ := rowCenterRadius_sound b t hb w
-  have hupper := ComplexBox.normSq_le_of_translated_abs_le z
+  have hupper := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le z
     (rowCenter b w false) (rowCenter b w true)
     (rowRadius b w false) (rowRadius b w true) (by simpa [z] using hre)
       (by simpa [z] using him)
-  have hlower := ComplexBox.normSq_ge_of_translated_abs_le z
+  have hlower := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le z
     (rowCenter b w false) (rowCenter b w true)
     (rowRadius b w false) (rowRadius b w true) (by simpa [z] using hre)
       (by simpa [z] using him)

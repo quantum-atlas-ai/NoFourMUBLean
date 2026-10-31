@@ -1,11 +1,13 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedRadialExclusion
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Strict regression: the two genuinely new unit-circle rejection regions
     are invisible to the old component-only missing-column checker. -/
 namespace Tests.MUB6ReducedRadialRegression
 
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.RationalBoxCover
+
 
 /-- Each retained K entry is very close to zero in both components.
     The reconstructed sixth entry has |z|² ≤ 1/8 < 1. -/

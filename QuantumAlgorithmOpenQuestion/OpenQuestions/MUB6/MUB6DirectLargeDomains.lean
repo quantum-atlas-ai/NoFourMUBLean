@@ -1,4 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectSemantics
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
 namespace QuantumAlgorithm.MUB6Phase.Exact
 
@@ -15,11 +18,11 @@ theorem large_budget :
 /-- The SAME exact center certificate also separates every pair in larger closed domains. -/
 theorem checked_large_raw_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InLargeDomain a α) (hβ : InLargeDomain b β) :
-    (1 : ℝ)/50 < ‖Inner (phaseVector α) (phaseVector β)‖ := by
+    (1 : ℝ)/50 < ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β)‖ := by
   have h := pair_enclosure α β (fun j => (center a j : ℝ))
     (fun j => (center b j : ℝ)) (fun _ => (largeRadius : ℝ))
     (fun _ => (largeRadius : ℝ)) hα hβ (center_difference_bound a b)
-  have he : ‖Inner (phaseVector α) (phaseVector β) -
+  have he : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β) -
       polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ))‖ ≤
       10*(largeRadius : ℝ)+5/100000000 := by
     convert h using 1
@@ -28,7 +31,7 @@ theorem checked_large_raw_gap (a b : Fin 48) (hp : PairPass a b)
   have hg := polynomial_norm_gap a b hp
   have ht := norm_sub_norm_le
     (polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ)))
-    (Inner (phaseVector α) (phaseVector β))
+    (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β))
   rw [norm_sub_rev] at ht
   have hbudget : 10*(largeRadius : ℝ)+5/100000000+1/50 ≤
       (enclosureError : ℝ)+1/20 := by
@@ -37,7 +40,7 @@ theorem checked_large_raw_gap (a b : Fin 48) (hp : PairPass a b)
 
 theorem checked_large_unit_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InLargeDomain a α) (hβ : InLargeDomain b β) :
-    (1 : ℝ)/300 < ‖Inner (unitVector α) (unitVector β)‖ := by
+    (1 : ℝ)/300 < ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ := by
   have h := checked_large_raw_gap a b hp α β hα hβ
   rw [unitVector_inner,norm_mul]
   norm_num

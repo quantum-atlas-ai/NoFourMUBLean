@@ -1,9 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Certificate
 
 /-! Strict consumers for closed-cover completeness and explicit rejection paths. -/
 namespace Tests.MUB6CoverCertificateRegression
 
-open QuantumAlgorithm QuantumAlgorithm.RationalBoxCover QuantumAlgorithm.MUBCover
+open QuantumAlgorithm QuantumAlgorithm.MUBCover
 
 private def e : Entry := (0, 0, 0)
 private def small : Box Coordinate := ⟨fun _ => -1 / 10, fun _ => 1 / 10⟩
@@ -11,7 +14,7 @@ private def smallTree : Certificate Coordinate Entry :=
   .split (e, false) 0 (.leaf e) (.leaf e)
 
 attribute [local simp] check smallTree small e root rejectEntry center radius
-  Box.left Box.right Function.update
+  QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right Function.update
   ComplexBox.rejectsUnbiased6TranslatedEither
   ComplexBox.rejectsUnbiased6Translated ComplexBox.rejectsUnbiased6TranslatedOutside
 
@@ -48,7 +51,7 @@ example (x : Coordinate → ℝ) (hx : small.Contains x) :
 example : (small.left (e, false) 0).Contains (fun _ => 0) ∧
     (small.right (e, false) 0).Contains (fun _ => 0) := by
   constructor <;> intro p <;> by_cases hp : p = (e, false)
-  all_goals norm_num [Box.left, Box.right, small, Function.update, hp]
+  all_goals norm_num [QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left, QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right, small, Function.update, hp]
   all_goals split_ifs <;> norm_num
 
 example (t : Triple) (ht : Feasible t) : root.Contains (coordinates t) :=
@@ -67,8 +70,8 @@ example {ω : Type*} (reject : Box Coordinate → ω → Bool)
     (c : Certificate Coordinate ω) (hc : check reject root c = true) :
     ¬ MUB.FourBasesExist := not_fourBasesExist_of_certificate reject hs c hc
 
-#print axioms QuantumAlgorithm.RationalBoxCover.contains_left_or_right
-#print axioms QuantumAlgorithm.RationalBoxCover.check_sound
+#print axioms QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.contains_left_or_right
+#print axioms QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.check_sound
 #print axioms QuantumAlgorithm.MUBCover.root_contains
 #print axioms QuantumAlgorithm.MUBCover.rejectEntry_sound
 #print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_certificate

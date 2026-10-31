@@ -1,8 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalReconstruction
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Exact rational centers; no floating-point approximation is trusted. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical
-open MUB MUBProduct
+open MUB
 open scoped Matrix
 
 abbrev ActiveSlot := (Fin 4 × Fin 4) ⊕ (Fin 5 × Fin 5)

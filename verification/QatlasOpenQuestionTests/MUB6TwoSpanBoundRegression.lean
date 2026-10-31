@@ -1,5 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionTwoSpanBound
 import QatlasOpenQuestionTests.MUB6ComparisonPiecesRegression
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -39,12 +41,12 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ)
   let Dcomparison := -(C0 * E0ᴴ * GBᴴ) +
     (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
   let Z := Dactual - Dcomparison
-  QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-    QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 ≤
+  QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 ≤
       ((Real.sqrt 6 + A) / m) ^ 2 *
-        (QuantumAlgorithm.spectralFrobenius dE ^ 2 +
-          QuantumAlgorithm.spectralFrobenius dB ^ 2 +
-          QuantumAlgorithm.spectralFrobenius dC ^ 2) := @completion_two_span_square_bound
+        (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius dE ^ 2 +
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius dB ^ 2 +
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius dC ^ 2) := @completion_two_span_square_bound
 
 private theorem actual_E_bound : ‖completionBlockE QuantumAlgorithm.Tests.MUB6CompletionFixture.H‖ ≤ 2 := by
   have h := seed_phase_operator_bound (-1) (fun _ => 0) 0
@@ -63,17 +65,17 @@ private theorem different_centers (U : Matrix (Fin 2) (Fin 2) ℂ) :
     let PC := (1 : Matrix (Fin 4) (Fin 4) ℂ) - J0 * J0ᴴ
     let Z := completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H -
       (-(C0 * E0ᴴ * J0ᴴ) + (Real.sqrt 6 : ℝ) • (J0 * U * J2ᴴ))
-    QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 ≤
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 ≤
         (Real.sqrt 6 + 2) ^ 2 *
-          (QuantumAlgorithm.spectralFrobenius (completionBlockE QuantumAlgorithm.Tests.MUB6CompletionFixture.H - E0) ^ 2 +
-            QuantumAlgorithm.spectralFrobenius (completionBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.H - B0) ^ 2 +
-            QuantumAlgorithm.spectralFrobenius (completionBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.H - C0) ^ 2) := by
-  have hg0 : ‖J0‖ ≤ 1 := QuantumAlgorithm.isometry_norm_le J0_gram
-  have hg2 : ‖J2‖ ≤ 1 := QuantumAlgorithm.isometry_norm_le J2_gram
+          (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockE QuantumAlgorithm.Tests.MUB6CompletionFixture.H - E0) ^ 2 +
+            QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.H - B0) ^ 2 +
+            QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.H - C0) ^ 2) := by
+  have hg0 : ‖J0‖ ≤ 1 := QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J0_gram
+  have hg2 : ‖J2‖ ≤ 1 := QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J2_gram
   have he0 : ‖(1 : Matrix (Fin 2) (Fin 2) ℂ)‖ ≤ (2 : ℝ) := by
     have hI : (1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * 1 = 1 := by simp
-    have hi := QuantumAlgorithm.isometry_norm_le hI
+    have hi := QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le hI
     exact hi.trans (by norm_num)
   simpa using completion_two_span_square_bound QuantumAlgorithm.Tests.MUB6CompletionFixture.H 1 J0ᴴ J2 J2 J0 J0 J2 U 1 2
     QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram J2_gram J0_gram J0_J2
@@ -96,8 +98,8 @@ private theorem zero_displacement_bound (U : Matrix (Fin 2) (Fin 2) ℂ) :
     let Z0 := completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H -
       (-(seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c * (seedBlockE (-1))ᴴ * QuantumAlgorithm.Tests.MUB6CompletionFixture.GCᴴ) +
         (Real.sqrt 6 : ℝ) • (K * U * Kᴴ))
-    QuantumAlgorithm.spectralFrobenius (Z0 * PB) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius (PC * Z0 * PK) ^ 2 ≤ 0 := by
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z0 * PB) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z0 * PK) ^ 2 ≤ 0 := by
   have hRange : QuantumAlgorithm.Tests.MUB6CompletionFixture.GC * seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.c =
       (1 : Matrix (Fin 4) (Fin 4) ℂ) - QuantumAlgorithm.Tests.MUB6CompletionFixture.KC * QuantumAlgorithm.Tests.MUB6CompletionFixture.KCᴴ := by
     rw [seed_B_adjoint_C]
@@ -112,11 +114,11 @@ private theorem zero_displacement_bound (U : Matrix (Fin 2) (Fin 2) ℂ) :
     he0 actual_E_bound QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_operator_bound QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_operator_bound
   dsimp only at h
   rw [QuantumAlgorithm.Tests.MUB6CompletionFixture.E_block, QuantumAlgorithm.Tests.MUB6CompletionFixture.B_block, QuantumAlgorithm.Tests.MUB6CompletionFixture.C_block] at h
-  have hz (n k : ℕ) : QuantumAlgorithm.spectralFrobenius
+  have hz (n k : ℕ) : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (0 : Matrix (Fin n) (Fin k) ℂ) = 0 := by
-    have hs := QuantumAlgorithm.spectralFrobenius_sq (0 : Matrix (Fin n) (Fin k) ℂ)
+    have hs := QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq (0 : Matrix (Fin n) (Fin k) ℂ)
     simp only [Matrix.zero_apply, Complex.normSq_zero, Finset.sum_const_zero] at hs
-    nlinarith [QuantumAlgorithm.spectralFrobenius_nonneg (0 : Matrix (Fin n) (Fin k) ℂ)]
+    nlinarith [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (0 : Matrix (Fin n) (Fin k) ℂ)]
   simpa only [sub_self, hz, zero_pow (by norm_num : 2 ≠ 0),
     add_zero, mul_zero] using h
 

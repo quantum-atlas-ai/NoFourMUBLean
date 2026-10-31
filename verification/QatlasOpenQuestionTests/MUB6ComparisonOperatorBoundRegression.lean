@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonOpera
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Data.Real.Sqrt
+open QuantumAlgorithm.Foundations.ReferenceError.RefTraceError
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -125,7 +126,7 @@ theorem tB0_norm_sq : ‖tB0‖ * ‖tB0‖ = 2 := by
   rw [Matrix.conjTranspose_conjTranspose] at h
   rw [Matrix.l2_opNorm_conjTranspose tB0] at h
   rw [tB0_row_gram] at h
-  rw [norm_smul, QuantumAlgorithm.l2_norm_one_eq, mul_one,
+  rw [norm_smul, QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq, mul_one,
     Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)] at h
   exact h.symm
 
@@ -281,7 +282,7 @@ theorem mixedDk_norm : ‖mixedDk‖ = Real.sqrt 6 := by
       rw [← Matrix.l2_opNorm_conjTranspose_mul_self (tKC * tU * tKBᴴ), hgram]
       have hKBnorm : ‖tKB‖ = 1 := by
         have h := Matrix.l2_opNorm_conjTranspose_mul_self tKB
-        rw [tKB_gram, QuantumAlgorithm.l2_norm_one_eq] at h
+        rw [tKB_gram, QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq] at h
         have hpow : ‖tKB‖ ^ 2 = 1 := by nlinarith
         rcases (sq_eq_one_iff (a := ‖tKB‖)).mp hpow with h | h
         · exact h

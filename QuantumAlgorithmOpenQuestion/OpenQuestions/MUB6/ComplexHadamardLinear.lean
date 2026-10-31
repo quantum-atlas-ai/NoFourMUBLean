@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardTriple
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!
 # Forced linear relations in dephased complex Hadamard triples

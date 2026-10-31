@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianMembership
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonOperatorBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ColumnFrameKernelComplement
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!
 # Generated-midpoint comparison source L consumer
@@ -119,7 +120,7 @@ theorem completion_comparison_operator_bound_at_generated_midpoint
   let Y := KCᴴ * completionBlockD H * KB
   change (∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
     ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N, _) at h53'
   obtain ⟨_, _, _, ja, jt, jb, jc, _⟩ := h53'
   -- The genuine generated midpoint.

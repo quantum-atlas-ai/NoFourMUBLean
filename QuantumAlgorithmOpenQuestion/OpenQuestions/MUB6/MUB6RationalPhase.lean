@@ -1,5 +1,6 @@
-import QuantumAlgorithm.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6PhaseEnclosure
+import QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6PhaseEnclosure.MUB6PhaseEnclosure
 import Mathlib.Data.Rat.Cast.Order
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
 
 namespace QuantumAlgorithm.MUB6Phase.Exact
 abbrev QComplex := ℚ × ℚ

@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Gauge
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!
 # Exact unnormalized Hadamard triples for four six-dimensional MUBs

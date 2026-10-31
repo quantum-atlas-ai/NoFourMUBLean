@@ -1,4 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnBilateral
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Checked cross-matrix overlap intervals
@@ -10,7 +14,7 @@ No complete root certificate is asserted.
 
 namespace QuantumAlgorithm.MUBCover
 
-open RationalBoxCover
+
 open scoped Matrix
 
 /-- The actual (m,n) relative matrix entry, with m,n among U,V,W. -/
@@ -25,7 +29,7 @@ theorem relativeOverlap_re (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).re +
          (entry t (m,r,i)).im * (entry t (n,r,j)).im) := by
   change (((selected t m)ᴴ * selected t n) i j).re = _
-  rw [← MUB.inner_matrixColumns]
+  rw [← QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_re, entry_selected]
 
 /-- Imaginary sign respects conjugate linearity of the first column. -/
@@ -35,7 +39,7 @@ theorem relativeOverlap_im (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).im -
          (entry t (m,r,i)).im * (entry t (n,r,j)).re) := by
   change (((selected t m)ᴴ * selected t n) i j).im = _
-  rw [← MUB.inner_matrixColumns]
+  rw [← QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_im, entry_selected, sub_eq_add_neg]
 
 /-- Exact real component lower endpoint for every cross-matrix entry. -/

@@ -1,6 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6BoxExclusion
-import QuantumAlgorithm.Foundations.Polynomial.RationalBoxCover
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Rational cover certificates for the unrestricted MUB6 matrix model
@@ -13,7 +15,7 @@ The entry-only leaf rule is a preliminary rule, not a complete MUB solver.
 
 namespace QuantumAlgorithm.MUBCover
 
-open RationalBoxCover
+
 
 abbrev Entry := Fin 3 × (Fin 6 × Fin 6)
 abbrev Coordinate := Entry × Bool

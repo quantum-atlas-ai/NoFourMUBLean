@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QatlasOpenQuestionTests.MUB6CompletionInverseFixture
 import QatlasOpenQuestionTests.MUB6ComparisonPiecesRegression
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -42,7 +43,7 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ)
   let Y := KCᴴ * completionBlockD H * KB
   ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
     ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N,
       let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (N : ℝ))
       let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (N : ℝ))
@@ -51,8 +52,8 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ)
       let U := unitaryRadianMatrix alpha t beta gamma
       let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
         (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-      QuantumAlgorithm.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-      QuantumAlgorithm.spectralFrobenius (completionBlockD H - Dcomparison) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - Dcomparison) ≤
         Real.sqrt ((Rs * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) := @completion_phase_cell_z_bound
 
 /-- Same positive-radius nonreal fixture yields the actual polar and all four
@@ -65,7 +66,7 @@ example : let Astar := min (2 : ℝ) (‖seedBlockE (-1 : ℂ)‖ + QuantumAlgor
   let Y := QuantumAlgorithm.Tests.MUB6CompletionFixture.KCᴴ * completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H * QuantumAlgorithm.Tests.MUB6CompletionFixture.KB
   ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
     ∃ ja : Fin (8 / 2), ∃ jt : Fin (8 / 4), ∃ jb jc : Fin 8,
       let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (8 : ℝ))
       let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (8 : ℝ))
@@ -74,8 +75,8 @@ example : let Astar := min (2 : ℝ) (‖seedBlockE (-1 : ℂ)‖ + QuantumAlgor
       let U := unitaryRadianMatrix alpha t beta gamma
       let Dcomparison := -((seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c) * (seedBlockE (-1 : ℂ))ᴴ * QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GBᴴ) +
         (Real.sqrt 6 : ℝ) • (QuantumAlgorithm.Tests.MUB6CompletionFixture.KC * U * QuantumAlgorithm.Tests.MUB6CompletionFixture.KBᴴ)
-      QuantumAlgorithm.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-      QuantumAlgorithm.spectralFrobenius (completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H - Dcomparison) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H - Dcomparison) ≤
         Real.sqrt ((QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) := by
   exact completion_phase_cell_z_bound
     QuantumAlgorithm.Tests.MUB6CompletionFixture.H (-1) QuantumAlgorithm.Tests.MUB6CompletionFixture.b QuantumAlgorithm.Tests.MUB6CompletionFixture.c QuantumAlgorithm.Tests.MUB6CompletionFixture.s QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs 1 2
@@ -100,7 +101,7 @@ example : let Astar := min (2 : ℝ) (‖seedBlockE (-1 : ℂ)‖ + (0 : ℝ))
   let Y := QuantumAlgorithm.Tests.MUB6CompletionFixture.KCᴴ * completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H * QuantumAlgorithm.Tests.MUB6CompletionFixture.KC
   ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
     ∃ ja : Fin (8 / 2), ∃ jt : Fin (8 / 4), ∃ jb jc : Fin 8,
       let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (8 : ℝ))
       let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (8 : ℝ))
@@ -109,8 +110,8 @@ example : let Astar := min (2 : ℝ) (‖seedBlockE (-1 : ℂ)‖ + (0 : ℝ))
       let U := unitaryRadianMatrix alpha t beta gamma
       let Dcomparison := -((seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c) * (seedBlockE (-1 : ℂ))ᴴ * QuantumAlgorithm.Tests.MUB6CompletionFixture.GCᴴ) +
         (Real.sqrt 6 : ℝ) • (QuantumAlgorithm.Tests.MUB6CompletionFixture.KC * U * QuantumAlgorithm.Tests.MUB6CompletionFixture.KCᴴ)
-      QuantumAlgorithm.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-      QuantumAlgorithm.spectralFrobenius (completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H - Dcomparison) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD QuantumAlgorithm.Tests.MUB6CompletionFixture.H - Dcomparison) ≤
         Real.sqrt (((0 : ℝ) * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) := by
   have hRange : QuantumAlgorithm.Tests.MUB6CompletionFixture.GC * seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.c =
       (1 : Matrix (Fin 4) (Fin 4) ℂ) - QuantumAlgorithm.Tests.MUB6CompletionFixture.KC * QuantumAlgorithm.Tests.MUB6CompletionFixture.KCᴴ := by

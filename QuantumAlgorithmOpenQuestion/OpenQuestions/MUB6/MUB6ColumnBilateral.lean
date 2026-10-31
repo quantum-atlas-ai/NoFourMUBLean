@@ -1,4 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 Exact bilateral interval checks for all six terms of a Hermitian column overlap.
@@ -8,7 +12,7 @@ This is a local leaf rule, not an accepted full-root MUB6 certificate.
 
 namespace QuantumAlgorithm.MUBCover
 
-open RationalBoxCover
+
 open scoped Matrix
 
 /-- Rational upper enclosure of the product of two boxed real coordinates. -/
@@ -137,11 +141,11 @@ theorem unitary_column_imag_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).im -
        (entry t (m,r,i)).im * (entry t (m,r,j)).re)) = 0 := by
-  have hor := MUB.orthonormalColumns_of_unitary (selected t m)
+  have hor := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
-  have hzero : Inner (fun r => selected t m r i)
+  have hzero : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [MUB.OrthonormalColumns, hij] using hor i j
+    simpa [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hi := congrArg Complex.im hzero
   simpa [entry_selected, Complex.mul_im, RCLike.star_def,

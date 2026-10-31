@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonPieces
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -43,10 +44,10 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ)
     KC * (Y - (Real.sqrt 6 : ℝ) • U) * KBᴴ ∧
   Z = Z * PB + PC * Z * PK +
     ((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK ∧
-  QuantumAlgorithm.spectralFrobenius Z ^ 2 =
-    QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-    QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 +
-    QuantumAlgorithm.spectralFrobenius
+  QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 +
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK) ^ 2 := @completion_comparison_piece_identities
 
 def J0 : Matrix (Fin 4) (Fin 2) ℂ :=
@@ -108,10 +109,10 @@ example :
     KC * (Y - (Real.sqrt 6 : ℝ) • U) * KBᴴ ∧
   Z = Z * PB + PC * Z * PK +
     ((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK ∧
-  QuantumAlgorithm.spectralFrobenius Z ^ 2 =
-    QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-    QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 +
-    QuantumAlgorithm.spectralFrobenius
+  QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 +
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK) ^ 2 := by
   exact completion_comparison_piece_identities QuantumAlgorithm.Tests.MUB6CompletionFixture.H 1 J0ᴴ J2 J2 J0 J0 J2 0
     QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram J2_gram J0_gram J0_J2

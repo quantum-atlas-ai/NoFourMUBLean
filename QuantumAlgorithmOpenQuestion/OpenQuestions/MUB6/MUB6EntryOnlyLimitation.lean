@@ -1,4 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Why entry-norm subdivision alone cannot prove the MUB6 exclusion
@@ -9,7 +13,7 @@ The result rules out this incomplete search strategy, not the MUB6 theorem.
 
 namespace QuantumAlgorithm.MUBCover
 
-open RationalBoxCover
+
 
 noncomputable def flatEntry : ℂ := ⟨Real.sqrt ((1 : ℝ) / 6), 0⟩
 
@@ -61,10 +65,10 @@ noncomputable def flatMatrix : Matrix (Fin 6) (Fin 6) ℂ := fun _ _ => flatEntr
 /-- The surviving relaxed point is NOT a unitary/MUB counterexample. -/
 theorem flatMatrix_not_unitary : flatMatrix ∉ Matrix.unitaryGroup (Fin 6) ℂ := by
   intro hu
-  have ho := MUB.orthonormalColumns_of_unitary flatMatrix hu
-  have hs : Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
+  have ho := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
+  have hs : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
     simpa [flatMatrix] using ho 0 0
-  have hd : Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
+  have hd : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
     simpa [flatMatrix] using ho 0 1
   have hbad : (1 : ℂ) = 0 := hs.symm.trans hd
   norm_num at hbad

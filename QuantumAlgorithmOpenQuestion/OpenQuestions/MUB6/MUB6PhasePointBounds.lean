@@ -1,4 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseVariation
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace QuantumAlgorithm.MUB6Root
 open MUB MUB6Phase

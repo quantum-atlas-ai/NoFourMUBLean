@@ -1,6 +1,7 @@
-import QuantumAlgorithm.Foundations.Spectral.OrderedSpectralPerturbation
+import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic.NoncommRing
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -23,16 +24,16 @@ theorem completion_deficit_gram
         (B * KB)ᴴ * (B * KB) + (P * D * KB)ᴴ * (P * D * KB) ∧
     ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).PosSemidef ∧
     ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).trace.re =
-      QuantumAlgorithm.spectralFrobenius (B * KB) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius (P * D * KB) ^ 2 := by
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (B * KB) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2 := by
   let Y : Matrix (Fin 2) (Fin 2) ℂ := KCᴴ * D * KB
   let P : Matrix (Fin 4) (Fin 4) ℂ := 1 - KC * KCᴴ
   change (6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y =
       (B * KB)ᴴ * (B * KB) + (P * D * KB)ᴴ * (P * D * KB) ∧
     ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).PosSemidef ∧
     ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).trace.re =
-      QuantumAlgorithm.spectralFrobenius (B * KB) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius (P * D * KB) ^ 2
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (B * KB) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2
   have hQsq : (KC * KCᴴ) * (KC * KCᴴ) = KC * KCᴴ := by
     calc
       _ = KC * (KCᴴ * KC) * KCᴴ := by simp only [Matrix.mul_assoc]
@@ -84,7 +85,7 @@ theorem completion_deficit_gram
           ((P * D * KB)ᴴ * (P * D * KB)).trace.re := by
         rw [hDeficit, Matrix.trace_add, Complex.add_re]
       _ = _ := congrArg₂ (fun x y : ℝ => x + y)
-        (QuantumAlgorithm.spectralFrobenius_sq_trace (B * KB)).symm
-        (QuantumAlgorithm.spectralFrobenius_sq_trace (P * D * KB)).symm
+        (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace (B * KB)).symm
+        (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace (P * D * KB)).symm
 
 end QuantumAlgorithm.OpenQuestions.MUB6

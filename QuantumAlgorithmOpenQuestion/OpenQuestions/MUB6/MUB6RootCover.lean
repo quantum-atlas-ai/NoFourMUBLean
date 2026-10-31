@@ -1,8 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalKrawczyk
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Finite closed-box coverage with zero-preserving contractions and no skipped branches. -/
 namespace QuantumAlgorithm.MUB6Root
-open RationalBoxCover
+
 
 def intersect {n : ℕ} (a b : Box (Fin n)) : Box (Fin n) :=
   ⟨fun i => max (a.lower i) (b.lower i),fun i => min (a.upper i) (b.upper i)⟩

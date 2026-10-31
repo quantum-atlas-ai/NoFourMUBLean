@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFlatEnergy
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.CStarAlgebra.Matrix
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Quantitative finite-center localization, exact comparisons, and limitations. No global MUB bound. -/
 set_option autoImplicit false
@@ -58,10 +59,10 @@ lemma scalar_rounding (u : ℂ) (hq : Complex.normSq u ≤ 1) :
 theorem near_sixteen_vertices (U : Matrix (Fin 2) (Fin 2) ℂ)
     (hU : ∀ i j, Complex.normSq (U i j) ≤ 1) :
     ∃ b : Fin 2 → Fin 2 → Bool,
-      QuantumAlgorithm.spectralFrobenius (U-vertex b)^2 ≤ flatEnergy (comparison U) := by
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤ flatEnergy (comparison U) := by
   choose b hb using fun i j => scalar_rounding (U i j) (hU i j)
   refine ⟨b, ?_⟩
-  rw [QuantumAlgorithm.spectralFrobenius_sq, comparison_energy_identity]
+  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, comparison_energy_identity]
   apply Finset.sum_le_sum
   intro i _
   apply Finset.sum_le_sum
@@ -99,7 +100,7 @@ lemma unitary_entry_bound (U : Matrix (Fin 2) (Fin 2) ℂ)
 
 lemma det_ne_zero_of_near_unitary (U S : Matrix (Fin 2) (Fin 2) ℂ)
     (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ)
-    (hDist : QuantumAlgorithm.spectralFrobenius (U-S)<1) : S.det ≠ 0 := by
+    (hDist : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-S)<1) : S.det ≠ 0 := by
   have hGram : Uᴴ*U=1 := hU.1
   have hn : ‖Uᴴ‖=1 := by
     change ‖star U‖=1
@@ -109,8 +110,8 @@ lemma det_ne_zero_of_near_unitary (U S : Matrix (Fin 2) (Fin 2) ℂ)
     calc
       ‖Uᴴ*(U-S)‖ ≤ ‖Uᴴ‖*‖U-S‖ := norm_mul_le _ _
       _ = ‖U-S‖ := by rw [hn, one_mul]
-      _ ≤ QuantumAlgorithm.spectralFrobenius (U-S) :=
-        QuantumAlgorithm.spectral_operator_norm_le_frobenius _
+      _ ≤ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-S) :=
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectral_operator_norm_le_frobenius _
       _ < 1 := hDist
   have hi : IsUnit (Uᴴ*S) := by
     simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one hsmall
@@ -123,16 +124,16 @@ theorem near_unitary_vertices (A : Matrix (Fin 4) (Fin 4) ℂ)
     (U : Matrix (Fin 2) (Fin 2) ℂ) (z : ℝ)
     (hU : U ∈ Matrix.unitaryGroup (Fin 2) ℂ)
     (hA : ∀ i j, Complex.normSq (A i j)=1)
-    (hD : QuantumAlgorithm.spectralFrobenius (A-comparison U)≤z)
+    (hD : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-comparison U)≤z)
     (hz : (2+z)*z<1) :
     ∃ b : Fin 2 → Fin 2 → Bool, vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius (U-vertex b) ≤ (2+z)*z := by
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b) ≤ (2+z)*z := by
   obtain ⟨b,hb⟩ := near_sixteen_vertices U (unitary_entry_bound U hU)
   have he := flatEnergy_bound A (comparison U) z hA hD
-  have hz0 : 0≤z := (QuantumAlgorithm.spectralFrobenius_nonneg _).trans hD
-  have hb' : QuantumAlgorithm.spectralFrobenius (U-vertex b) ≤ (2+z)*z := by
+  have hz0 : 0≤z := (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hD
+  have hb' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b) ≤ (2+z)*z := by
     have hs := hb.trans he
-    nlinarith [QuantumAlgorithm.spectralFrobenius_nonneg (U-vertex b)]
+    nlinarith [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (U-vertex b)]
   exact ⟨b,vertex_unitary_of_det_ne_zero b
     (det_ne_zero_of_near_unitary U (vertex b) hU (hb'.trans_lt hz)),hb'⟩
 
@@ -188,9 +189,9 @@ theorem exact_flat_comparison_iff (U : Matrix (Fin 2) (Fin 2) ℂ)
   constructor
   · intro h
     obtain ⟨b,hb,hd⟩ := near_unitary_vertices (comparison U) U 0 hU h
-      (by simp [QuantumAlgorithm.spectralFrobenius]) (by norm_num)
+      (by simp [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius]) (by norm_num)
     have hn : ‖U-vertex b‖ ≤ 0 := by
-      simpa using (QuantumAlgorithm.spectral_operator_norm_le_frobenius _).trans hd
+      simpa using (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectral_operator_norm_le_frobenius _).trans hd
     have he : U=vertex b := sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hn (norm_nonneg _)))
     exact ⟨b,goodSigns_of_unitary b hb,he⟩
   · rintro ⟨b,_,rfl⟩

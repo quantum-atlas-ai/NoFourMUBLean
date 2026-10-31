@@ -1,5 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseJacobian
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalKrawczyk
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace QuantumAlgorithm.MUB6Root
 open MUB MUB6Phase
@@ -76,7 +80,7 @@ theorem jacobian_variation (H : MatrixSix) (hH : ∀ i j, ‖H i j‖ ≤ 1)
 
 /-- Whole-box derivative Bounds reduce to a finite point approximation plus an explicit budget. -/
 theorem bounds_of_center (H : MatrixSix) (hH : ∀ i j, ‖H i j‖ ≤ 1)
-    (b : RationalBoxCover.Box (Fin 5)) (w : Witness 5) (dc : QMat 5)
+    (b : QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (w : Witness 5) (dc : QMat 5)
     (hf : ∀ i, |residual H (fun j => (midpoint b j : ℝ)) i-(w.f i : ℝ)| ≤ (w.fr i : ℝ))
     (hJ : ∀ i j, |jacobian H (fun k => (midpoint b k : ℝ)) i j-(w.C i j : ℝ)| ≤ (dc i j : ℝ))
     (hbudget : ∀ i j, dc i j+2*(∑ k, radius b k)+12*radius b j ≤ w.D i j) :
@@ -84,7 +88,7 @@ theorem bounds_of_center (H : MatrixSix) (hH : ∀ i j, ‖H i j‖ ≤ 1)
   refine ⟨hf,?_⟩
   intro θ hθ i j
   have hr (k : Fin 5) : |θ k-(midpoint b k : ℝ)| ≤ (radius b k : ℝ) :=
-    RationalBoxCover.midpoint_bound _ _ _ (hθ k).1 (hθ k).2
+    QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.midpoint_bound _ _ _ (hθ k).1 (hθ k).2
   have hv := jacobian_variation H hH θ (fun k => (midpoint b k : ℝ))
     (fun k => (radius b k : ℝ)) hr i j
   have ht := abs_sub_le (jacobian H θ i j)

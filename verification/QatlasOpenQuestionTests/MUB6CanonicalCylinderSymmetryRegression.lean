@@ -1,8 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinderSymmetry
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace Tests.MUB6CanonicalCylinderSymmetryRegression
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.MUBReducedCover.Canonical QuantumAlgorithm.RationalBoxCover
+open QuantumAlgorithm.MUBReducedCover.Canonical
 
 example (Z : Matrix (Fin 5) (Fin 5) ℂ)
     (hZ : ∀ i j, |(Z i j).re| ≤ 1 ∧ |(Z i j).im| ≤ 1) :

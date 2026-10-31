@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ActualSeedFrames
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -42,7 +43,7 @@ theorem vanishing_seed_zero_radius_cell
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.spectralFrobenius
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) := by
   -- G56: ten certificates from the vanishing sums (B-side via `conjb`).

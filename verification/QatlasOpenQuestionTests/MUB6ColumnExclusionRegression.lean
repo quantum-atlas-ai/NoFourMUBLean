@@ -1,10 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Strict consumers for exact six-row column orthogonality bounds. -/
 namespace Tests.MUB6ColumnExclusionRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBCover QuantumAlgorithm.RationalBoxCover
+open QuantumAlgorithm QuantumAlgorithm.MUBCover
 
 private def nearFlat : Box Coordinate :=
   ⟨fun p => if p.2 then -1 / 100 else 1 / 3,

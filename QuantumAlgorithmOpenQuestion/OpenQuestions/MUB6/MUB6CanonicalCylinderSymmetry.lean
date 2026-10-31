@@ -1,8 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Nonvacuous anchoring and certified interchange of the two remaining matrices. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical
-open MUB MUBProduct RationalBoxCover
+open MUB
 open scoped Matrix
 
 /-- The exact algebraic canonical point is inside the cell, not just its rational center. -/

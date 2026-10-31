@@ -1,10 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithm.Papers.OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012.CanonicalQuantitativeNeighborhood
+import QuantumAlgorithm.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood.CanonicalQuantitativeNeighborhood
+open QuantumAlgorithm.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Actual reconstruction bounds for the canonical exclusion cylinder. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical
-open MUB MUBProduct
-open Papers.McNultyWeigert2012.Quantitative
+open MUB
+
 open scoped Matrix
 
 noncomputable def reconstructFirst (P : Matrix (Fin 4) (Fin 4) ℂ) : MatrixSix :=

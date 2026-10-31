@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockGrams
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ProjectedCompletionIdentity
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Abel
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -66,10 +67,10 @@ theorem completion_comparison_piece_identities
         KC * (Y - (Real.sqrt 6 : ℝ) • U) * KBᴴ ∧
       Z = Z * PB + PC * Z * PK +
         ((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK ∧
-      QuantumAlgorithm.spectralFrobenius Z ^ 2 =
-        QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-        QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 +
-        QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 +
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (((1 : Matrix (Fin 4) (Fin 4) ℂ) - PC) * Z * PK) ^ 2 := by
   let E := completionBlockE H
   let B := completionBlockB H
@@ -91,10 +92,10 @@ theorem completion_comparison_piece_identities
     PC * Z * PK = GC * W * PK ∧
     (1 - PC) * Z * PK = KC * (Y - (Real.sqrt 6 : ℝ) • U) * KBᴴ ∧
     Z = Z * PB + PC * Z * PK + (1 - PC) * Z * PK ∧
-    QuantumAlgorithm.spectralFrobenius Z ^ 2 =
-      QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 +
-      QuantumAlgorithm.spectralFrobenius ((1 - PC) * Z * PK) ^ 2
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 +
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 - PC) * Z * PK) ^ 2
   have hPBProps : PBᴴ = PB ∧ PB * PB = PB :=
     completion_frame_complement_properties KB hKB
   have hPCProps : PCᴴ = PC ∧ PC * PC = PC :=
@@ -206,10 +207,10 @@ theorem completion_comparison_piece_identities
     hPBProps.1 hPBProps.2 hPCProps.1 hPCProps.2
   have hSumSq :
       Z = Z * PB + PC * Z * PK + (1 - PC) * Z * PK ∧
-        QuantumAlgorithm.spectralFrobenius Z ^ 2 =
-          QuantumAlgorithm.spectralFrobenius (Z * PB) ^ 2 +
-          QuantumAlgorithm.spectralFrobenius (PC * Z * PK) ^ 2 +
-          QuantumAlgorithm.spectralFrobenius ((1 - PC) * Z * PK) ^ 2 := by
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * PB) ^ 2 +
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (PC * Z * PK) ^ 2 +
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 - PC) * Z * PK) ^ 2 := by
     simpa only [hComplement] using hPyth
   exact ⟨hBPiece, hCPiece, hKPiece, hSumSq.1, hSumSq.2⟩
 

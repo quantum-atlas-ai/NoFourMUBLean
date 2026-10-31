@@ -4,13 +4,15 @@ This elementary Fourier-table fixture carries no registered-paper coverage claim
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionDeficit
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedBlockDisplacement
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockGrams
-import QuantumAlgorithm.Foundations.Encoding.AncillaErrorLaws
+import QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore.AncillaErrorLaws.AncillaErrorLaws
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -319,7 +321,7 @@ theorem J_gram : Jᴴ * J = 1 := by
   norm_num
 
 theorem GC_operator_bound : ‖GC‖ ≤ 1 / (2 : ℝ) := by
-  have hJ : ‖J‖ ≤ 1 := QuantumAlgorithm.isometry_norm_le J_gram
+  have hJ : ‖J‖ ≤ 1 := QuantumAlgorithm.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J_gram
   have hGC : GC = (1 / 2 : ℝ) • J := by
     simp only [GC, J, smul_smul]
     norm_num
@@ -439,7 +441,7 @@ theorem actual_B_frame :
     simp [normalizerB, Matrix.mul_diagonal]
 
 theorem actual_B_frame_frobenius_sq :
-    QuantumAlgorithm.spectralFrobenius (completionBlockB H * KB) ^ 2 =
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB H * KB) ^ 2 =
       (8 / 15 : ℝ) := by
   have hNormal : Complex.normSq (((Real.sqrt 30)⁻¹ : ℝ) : ℂ) = 1 / 30 := by
     rw [Complex.normSq_ofReal, ← pow_two, inv_sqrt30_sq]
@@ -447,7 +449,7 @@ theorem actual_B_frame_frobenius_sq :
       ((4 : ℂ) * (1 - phi) * (((Real.sqrt 30)⁻¹ : ℝ) : ℂ)) = 8 / 15 := by
     rw [Complex.normSq_mul, Complex.normSq_mul, one_minus_phi_normSq, hNormal]
     norm_num
-  rw [actual_B_frame, QuantumAlgorithm.spectralFrobenius_sq]
+  rw [actual_B_frame, QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
   simp only [Fin.sum_univ_two]
   change Complex.normSq (0 : ℂ) + Complex.normSq (0 : ℂ) +
     (Complex.normSq ((4 : ℂ) * (1 - phi) * (((Real.sqrt 30)⁻¹ : ℝ) : ℂ)) +
@@ -470,11 +472,11 @@ theorem actual_deficit_trace_positive :
     (completion_actual_block_grams H H_column_gram H_row_gram).2.1
   have hTrace :
       ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).trace.re =
-        QuantumAlgorithm.spectralFrobenius (completionBlockB H * KB) ^ 2 +
-          QuantumAlgorithm.spectralFrobenius (P * D * KB) ^ 2 :=
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB H * KB) ^ 2 +
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2 :=
     (completion_deficit_gram (completionBlockB H) D KB KC KB_gram KC_gram hBlocks).2.2
   rw [hTrace, actual_B_frame_frobenius_sq]
-  have hOther : 0 ≤ QuantumAlgorithm.spectralFrobenius (P * D * KB) ^ 2 :=
+  have hOther : 0 ≤ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2 :=
     sq_nonneg _
   linarith
 

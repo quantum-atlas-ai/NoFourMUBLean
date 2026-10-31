@@ -4,7 +4,11 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PolynomialBounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeCenters
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMatrix
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
-import QuantumAlgorithm.Papers.TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026.MUB6GlobalTwoCliques
+import QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques.MUB6GlobalTwoCliques
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!
 # Exclusion / Coverage Same-Input Bridge for Six-Dimensional MUBs
@@ -36,7 +40,7 @@ namespace QuantumAlgorithm.OpenQuestions.MUB6
 /-- Every entry of a `6 × 6` complex matrix is bounded in norm by its exact Frobenius norm. -/
 theorem entry_norm_le_frobenius_six
     (A : Matrix (Fin 6) (Fin 6) ℂ) (i j : Fin 6) :
-    ‖A i j‖ ≤ QuantumAlgorithm.spectralFrobenius A := by
+    ‖A i j‖ ≤ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A := by
   have hj : Complex.normSq (A i j) ≤ ∑ k : Fin 6, Complex.normSq (A i k) :=
     Finset.single_le_sum (fun k _ => Complex.normSq_nonneg (A i k)) (Finset.mem_univ j)
   have hi : (∑ k : Fin 6, Complex.normSq (A i k)) ≤
@@ -44,14 +48,14 @@ theorem entry_norm_le_frobenius_six
     Finset.single_le_sum (fun l _ => Finset.sum_nonneg
       (fun k _ => Complex.normSq_nonneg (A l k))) (Finset.mem_univ i)
   have h := hj.trans hi
-  rw [← QuantumAlgorithm.spectralFrobenius_sq, ← Complex.sq_norm] at h
-  nlinarith [norm_nonneg (A i j), QuantumAlgorithm.spectralFrobenius_nonneg A]
+  rw [← QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, ← Complex.sq_norm] at h
+  nlinarith [norm_nonneg (A i j), QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg A]
 
 /-- A Frobenius ball bound `spectralFrobenius (H - H0) ≤ r_H` implies the entrywise enclosure
 required by `MUB6Root.polynomialWitness_bounds` and `MUB6Root.no_four_of_polynomial_cover`. -/
 theorem entry_sub_norm_le_of_frobenius_le
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
     (i j : Fin 6) :
     ‖H i j - H0 i j‖ ≤ r_H :=
   (entry_norm_le_frobenius_six (H - H0) i j).trans hFrob
@@ -70,21 +74,21 @@ theorem flat_entry_norm_le_one
 theorem column_normSq_le_frobenius_sq
     (A : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6) :
     (∑ i : Fin 6, Complex.normSq (A i j)) ≤
-      QuantumAlgorithm.spectralFrobenius A ^ 2 := by
-  rw [QuantumAlgorithm.spectralFrobenius_sq, Finset.sum_comm]
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A ^ 2 := by
+  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, Finset.sum_comm]
   exact Finset.single_le_sum (fun k _ => Finset.sum_nonneg
     (fun i _ => Complex.normSq_nonneg (A i k))) (Finset.mem_univ j)
 
 /-! ## §2. Overlap Perturbation Bridge on the Same Candidate Vector -/
 
-/-- Cauchy–Schwarz inequality for `QuantumAlgorithm.Inner` on `QState (Fin 6)`. -/
+/-- Cauchy–Schwarz inequality for `QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner` on `QState (Fin 6)`. -/
 theorem normSq_inner_le
-    (x y : QuantumAlgorithm.QState (Fin 6)) :
-    Complex.normSq (QuantumAlgorithm.Inner x y) ≤
+    (x y : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
+    Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner x y) ≤
       (∑ i : Fin 6, Complex.normSq (x i)) *
         (∑ i : Fin 6, Complex.normSq (y i)) := by
-  have hsum : ‖QuantumAlgorithm.Inner x y‖ ≤ ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
-    rw [QuantumAlgorithm.inner_apply]
+  have hsum : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner x y‖ ≤ ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
+    rw [QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply]
     calc
       ‖∑ i : Fin 6, (starRingEnd ℂ) (x i) * y i‖ ≤
           ∑ i : Fin 6, ‖(starRingEnd ℂ) (x i) * y i‖ := norm_sum_le _ _
@@ -92,7 +96,7 @@ theorem normSq_inner_le
         apply Finset.sum_congr rfl
         intro i _
         rw [norm_mul, Complex.norm_conj]
-  have hsq : ‖QuantumAlgorithm.Inner x y‖ ^ 2 ≤ (∑ i : Fin 6, ‖x i‖ * ‖y i‖) ^ 2 :=
+  have hsq : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner x y‖ ^ 2 ≤ (∑ i : Fin 6, ‖x i‖ * ‖y i‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) hsum 2
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
     (fun i : Fin 6 => ‖x i‖) (fun i : Fin 6 => ‖y i‖)
@@ -103,12 +107,12 @@ theorem normSq_inner_le
 /-- Linearity of column inner products in the left matrix argument. -/
 theorem inner_column_sub
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
-    (v : QuantumAlgorithm.QState (Fin 6)) :
-    QuantumAlgorithm.Inner (fun i => H i j) v -
-      QuantumAlgorithm.Inner (fun i => H0 i j) v =
-      QuantumAlgorithm.Inner (fun i => (H - H0) i j) v := by
-  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply,
-    QuantumAlgorithm.inner_apply, ← Finset.sum_sub_distrib]
+    (v : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v =
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (H - H0) i j) v := by
+  rw [QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply,
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i _
   simp only [Matrix.sub_apply, map_sub, sub_mul]
@@ -116,10 +120,10 @@ theorem inner_column_sub
 /-- Squared overlap difference between corresponding columns of `H` and `H0` against the same `v`. -/
 theorem inner_column_diff_normSq_le
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
-    (v : QuantumAlgorithm.QState (Fin 6)) :
-    Complex.normSq (QuantumAlgorithm.Inner (fun i => H i j) v -
-      QuantumAlgorithm.Inner (fun i => H0 i j) v) ≤
-      QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 *
+    (v : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
+    Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 *
         (∑ i : Fin 6, Complex.normSq (v i)) := by
   rw [inner_column_sub]
   exact (normSq_inner_le (fun i => (H - H0) i j) v).trans
@@ -130,24 +134,24 @@ theorem inner_column_diff_normSq_le
 bounds the complex column overlap shift by `√6 * r_H`. -/
 theorem unnormalized_column_overlap_diff_bound
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
-    (v : QuantumAlgorithm.QState (Fin 6))
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
+    (v : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6) :
-    ‖QuantumAlgorithm.Inner (fun i => H i j) v -
-      QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ≤ Real.sqrt 6 * r_H := by
-  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.spectralFrobenius_nonneg _).trans hFrob
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ≤ Real.sqrt 6 * r_H := by
+  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hFrob
   have hsum : (∑ i : Fin 6, Complex.normSq (v i)) = 6 := by
     simp [hv]
   have hdiff := inner_column_diff_normSq_le H H0 j v
   rw [hsum, Complex.normSq_eq_norm_sq] at hdiff
-  have hf2 : QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
-    pow_le_pow_left₀ (QuantumAlgorithm.spectralFrobenius_nonneg _) hFrob 2
-  have hsq : ‖QuantumAlgorithm.Inner (fun i => H i j) v -
-      QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ^ 2 ≤ (Real.sqrt 6 * r_H) ^ 2 := by
+  have hf2 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
+    pow_le_pow_left₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hFrob 2
+  have hsq : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ^ 2 ≤ (Real.sqrt 6 * r_H) ^ 2 := by
     calc
-      ‖QuantumAlgorithm.Inner (fun i => H i j) v -
-          QuantumAlgorithm.Inner (fun i => H0 i j) v‖ ^ 2 ≤
-          QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 * 6 := hdiff
+      ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
+          QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ^ 2 ≤
+          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 * 6 := hdiff
       _ ≤ r_H ^ 2 * 6 := mul_le_mul_of_nonneg_right hf2 (by norm_num)
       _ = (Real.sqrt 6) ^ 2 * r_H ^ 2 := by
         rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]; ring
@@ -159,16 +163,16 @@ candidate vector `v`: if `spectralFrobenius (H - H0) ≤ r_H` and `|⟨col_j(H),
 then `|‖⟨col_j(H0), v⟩‖ - √6| ≤ √6 * r_H` and `||⟨col_j(H0), v⟩|^2 - 6| ≤ 6 * r_H * (2 + r_H)`. -/
 theorem unnormalized_overlap_perturbation_bridge
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
-    (v : QuantumAlgorithm.QState (Fin 6))
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
+    (v : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6)
-    (hunbiased : Complex.normSq (QuantumAlgorithm.Inner (fun i => H i j) v) = 6) :
-    |‖QuantumAlgorithm.Inner (fun i => H0 i j) v‖ - Real.sqrt 6| ≤
+    (hunbiased : Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v) = 6) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ - Real.sqrt 6| ≤
         Real.sqrt 6 * r_H ∧
-      |Complex.normSq (QuantumAlgorithm.Inner (fun i => H0 i j) v) - 6| ≤
+      |Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v) - 6| ≤
         6 * r_H * (2 + r_H) := by
-  let z := QuantumAlgorithm.Inner (fun i => H i j) v
-  let w := QuantumAlgorithm.Inner (fun i => H0 i j) v
+  let z := QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v
+  let w := QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v
   have hdiff : ‖z - w‖ ≤ Real.sqrt 6 * r_H :=
     unnormalized_column_overlap_diff_bound H H0 r_H hFrob v hv j
   have hz_norm : ‖z‖ = Real.sqrt 6 := by
@@ -202,103 +206,103 @@ theorem unnormalized_overlap_perturbation_bridge
 has its center phase residual `MUB6Root.residual H0 θ` bounded by `6 * r_H * (2 + r_H)`. -/
 theorem phaseSolution_center_residual_bound
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
     (θ : Fin 5 → ℝ)
     (hSol : QuantumAlgorithm.MUB6Phase.Exact.PhaseSolution H θ)
     (j : Fin 5) :
     |QuantumAlgorithm.MUB6Root.residual H0 θ j| ≤ 6 * r_H * (2 + r_H) := by
-  have hv (i : Fin 6) : Complex.normSq (QuantumAlgorithm.MUB6Phase.phaseVector θ i) = 1 := by
+  have hv (i : Fin 6) : Complex.normSq (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phaseVector θ i) = 1 := by
     rw [Complex.normSq_eq_norm_sq, QuantumAlgorithm.MUB6Root.phaseVector_norm, one_pow]
   exact (unnormalized_overlap_perturbation_bridge H H0 r_H hFrob
-    (QuantumAlgorithm.MUB6Phase.phaseVector θ) hv j.castSucc (hSol j.castSucc)).2
+    (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phaseVector θ) hv j.castSucc (hSol j.castSucc)).2
 
 /-- Perturbed candidate predicate on a coverage center `H0` with Frobenius radius `r_H`,
 retaining the exact normalized state `ψ` and its perturbed overlaps against `H0`. -/
 def CenterPerturbedCandidate
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (ψ : QuantumAlgorithm.QState (Fin 6)) : Prop :=
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : Prop :=
   (∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) ∧
-  ∀ j, |‖QuantumAlgorithm.Inner
-      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
-    QuantumAlgorithm.MUB.sixthAmplitude * r_H ∧
-    |Complex.normSq (QuantumAlgorithm.Inner
-      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ) -
+  ∀ j, |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H ∧
+    |Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ) -
       (1 : ℝ) / 6| ≤ (1 / 6 : ℝ) * r_H * (2 + r_H)
 
 /-- Any `CommonCandidate H ψ` for a source `H` with `spectralFrobenius (H - H0) ≤ r_H`
 satisfies `CenterPerturbedCandidate H0 r_H ψ` on the **exact same state `ψ`**. -/
 theorem commonCandidate_imp_centerPerturbedCandidate
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (H - H0) ≤ r_H)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H ψ) :
     CenterPerturbedCandidate H0 r_H ψ := by
-  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.spectralFrobenius_nonneg _).trans hFrob
-  have hq0 : 0 ≤ QuantumAlgorithm.MUB.sixthAmplitude :=
-    QuantumAlgorithm.MUB.sixthAmplitude_pos.le
+  have hr0 : 0 ≤ r_H := (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hFrob
+  have hq0 : 0 ≤ QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude :=
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos.le
   refine ⟨hCan.1, fun j => ?_⟩
   have hsum : (∑ i : Fin 6, Complex.normSq (ψ i)) = 1 := by
     simp [hCan.1]
   have hdiff_raw := inner_column_diff_normSq_le H H0 j ψ
   rw [hsum, mul_one, Complex.normSq_eq_norm_sq] at hdiff_raw
-  have hf2 : QuantumAlgorithm.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
-    pow_le_pow_left₀ (QuantumAlgorithm.spectralFrobenius_nonneg _) hFrob 2
-  have hraw_norm : ‖QuantumAlgorithm.Inner (fun i => H i j) ψ -
-      QuantumAlgorithm.Inner (fun i => H0 i j) ψ‖ ≤ r_H :=
+  have hf2 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
+    pow_le_pow_left₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hFrob 2
+  have hraw_norm : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) ψ -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) ψ‖ ≤ r_H :=
     (sq_le_sq₀ (norm_nonneg _) hr0).mp (hdiff_raw.trans hf2)
-  let z := QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ψ
-  let w := QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard H0 i j) ψ
+  let z := QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ψ
+  let w := QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ
   have hscale (A : Matrix (Fin 6) (Fin 6) ℂ) :
-      QuantumAlgorithm.Inner (fun i => QuantumAlgorithm.MUB.normalizeHadamard A i j) ψ =
-        (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) *
-          QuantumAlgorithm.Inner (fun i => A i j) ψ := by
-    rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply, Finset.mul_sum]
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard A i j) ψ =
+        (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) *
+          QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => A i j) ψ := by
+    rw [QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i _
-    dsimp only [QuantumAlgorithm.MUB.normalizeHadamard]
+    dsimp only [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard]
     rw [Matrix.smul_apply, smul_eq_mul, map_mul, Complex.conj_ofReal, mul_assoc]
-  have hzw : z - w = (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) *
-      (QuantumAlgorithm.Inner (fun i => H i j) ψ -
-        QuantumAlgorithm.Inner (fun i => H0 i j) ψ) := by
+  have hzw : z - w = (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) *
+      (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) ψ -
+        QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) ψ) := by
     dsimp only [z, w]
     rw [hscale H, hscale H0, ← mul_sub]
-  have hdiff : ‖z - w‖ ≤ QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+  have hdiff : ‖z - w‖ ≤ QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
     rw [hzw, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hq0]
     exact mul_le_mul_of_nonneg_left hraw_norm hq0
-  have hz_norm : ‖z‖ = QuantumAlgorithm.MUB.sixthAmplitude := by
+  have hz_norm : ‖z‖ = QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     apply (sq_eq_sq₀ (norm_nonneg z) hq0).mp
-    rw [← Complex.normSq_eq_norm_sq, hCan.2 j, QuantumAlgorithm.MUB.sixthAmplitude_sq]
-  have habs : |‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude| ≤
-      QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+    rw [← Complex.normSq_eq_norm_sq, hCan.2 j, QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
+  have habs : |‖w‖ - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
     have h1 := abs_norm_sub_norm_le w z
     rw [norm_sub_rev, hz_norm] at h1
     exact h1.trans hdiff
   refine ⟨habs, ?_⟩
-  have hw_le : ‖w‖ ≤ QuantumAlgorithm.MUB.sixthAmplitude * (1 + r_H) := by
+  have hw_le : ‖w‖ ≤ QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 + r_H) := by
     have hupper := (abs_le.mp habs).2
     linarith
-  have hsum_le : ‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude ≤
-      QuantumAlgorithm.MUB.sixthAmplitude * (2 + r_H) := by linarith
-  have hsum_nonneg : 0 ≤ ‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude :=
+  have hsum_le : ‖w‖ + QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude ≤
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (2 + r_H) := by linarith
+  have hsum_nonneg : 0 ≤ ‖w‖ + QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude :=
     add_nonneg (norm_nonneg w) hq0
   rw [Complex.normSq_eq_norm_sq]
   calc
     |‖w‖ ^ 2 - (1 : ℝ) / 6| =
-        |‖w‖ ^ 2 - QuantumAlgorithm.MUB.sixthAmplitude ^ 2| := by
-      rw [QuantumAlgorithm.MUB.sixthAmplitude_sq]
-    _ = |‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude| *
-          (‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude) := by
-      rw [show ‖w‖ ^ 2 - QuantumAlgorithm.MUB.sixthAmplitude ^ 2 =
-          (‖w‖ - QuantumAlgorithm.MUB.sixthAmplitude) *
-            (‖w‖ + QuantumAlgorithm.MUB.sixthAmplitude) by ring,
+        |‖w‖ ^ 2 - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude ^ 2| := by
+      rw [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
+    _ = |‖w‖ - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| *
+          (‖w‖ + QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude) := by
+      rw [show ‖w‖ ^ 2 - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude ^ 2 =
+          (‖w‖ - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude) *
+            (‖w‖ + QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude) by ring,
         abs_mul, abs_of_nonneg hsum_nonneg]
-    _ ≤ (QuantumAlgorithm.MUB.sixthAmplitude * r_H) *
-        (QuantumAlgorithm.MUB.sixthAmplitude * (2 + r_H)) :=
+    _ ≤ (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H) *
+        (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (2 + r_H)) :=
       mul_le_mul habs hsum_le hsum_nonneg ((abs_nonneg _).trans habs)
-    _ = QuantumAlgorithm.MUB.sixthAmplitude ^ 2 * r_H * (2 + r_H) := by ring
+    _ = QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude ^ 2 * r_H * (2 + r_H) := by ring
     _ = (1 / 6 : ℝ) * r_H * (2 + r_H) := by
-      rw [QuantumAlgorithm.MUB.sixthAmplitude_sq]
+      rw [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
 
 /-! ## §3. Unified Same-Input Bridge from `BasisMUBFamily` to Exclusion Consumers -/
 
@@ -314,10 +318,10 @@ noncomputable def dephasedFourBasisHadamard (b : Fin 4 → Basis6) :
   Matrix.diagonal rho * H0 * Matrix.diagonal kappa
 
 private theorem sixthAmplitude_mul_sqrt6 :
-    QuantumAlgorithm.MUB.sixthAmplitude * Real.sqrt 6 = 1 := by
-  apply (sq_eq_sq₀ (mul_nonneg QuantumAlgorithm.MUB.sixthAmplitude_pos.le (Real.sqrt_nonneg 6))
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * Real.sqrt 6 = 1 := by
+  apply (sq_eq_sq₀ (mul_nonneg QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos.le (Real.sqrt_nonneg 6))
     zero_le_one).mp
-  rw [mul_pow, QuantumAlgorithm.MUB.sixthAmplitude_sq,
+  rw [mul_pow, QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq,
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
   norm_num
 
@@ -334,54 +338,54 @@ theorem four_basis_dephased_same_input_bridge
     H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
     (∀ i j, Complex.normSq (H i j) = 1) ∧
     (∀ j, H 0 j = 1) ∧ (∀ i, H i 0 = 1) ∧
-    ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-      QuantumAlgorithm.MUB.IsFamily B ∧
-      (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
-      (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
-      (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+    ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+      (∀ j, B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+      (∀ j, B 1 j = fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
+      (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
         QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
-          (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+          (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) := by
   dsimp only
   rcases four_basis_dephased_hadamard_representation b hb with
     ⟨hCol, hRow, hFlat, hR0, hC0, hU0, hHU, _hUUnit, _hUPair, ⟨b', hb', _hb'0, hCoords⟩⟩
   let H := dephasedFourBasisHadamard b
-  let B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+  let B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
     fun r => columnsFromBasis (b' r)
-  have hFam : QuantumAlgorithm.MUB.IsFamily B :=
+  have hFam : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
     columns_from_family_isFamily b' hb'
-  have hB0 (j : Fin 6) : B 0 j = QuantumAlgorithm.Ket j := by
+  have hB0 (j : Fin 6) : B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j := by
     funext i
     change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 0) i j =
-      QuantumAlgorithm.Ket j i
-    rw [hCoords 0, hU0, Matrix.one_apply, QuantumAlgorithm.ket_apply]
-  have hB1 (j : Fin 6) : B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j := by
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j i
+    rw [hCoords 0, hU0, Matrix.one_apply, QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.ket_apply]
+  have hB1 (j : Fin 6) : B 1 j = fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j := by
     funext i
     change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 1) i j =
-      (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) * (dephasedFourBasisHadamard b) i j
+      (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * (dephasedFourBasisHadamard b) i j
     rw [hCoords 1]
     dsimp only [dephasedFourBasisHadamard]
     rw [hHU]
     simp only [Matrix.smul_apply, Complex.real_smul, ← mul_assoc]
-    have h1 : (QuantumAlgorithm.MUB.sixthAmplitude : ℂ) * (Real.sqrt 6 : ℂ) = 1 := by
+    have h1 : (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * (Real.sqrt 6 : ℂ) = 1 := by
       exact_mod_cast sixthAmplitude_mul_sqrt6
     rw [h1, one_mul]
-  have hCan (p : QuantumAlgorithm.MUB6Global.Slot) :
+  have hCan (p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot) :
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
-        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) := by
-    have hne0 : (0 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+        (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) := by
+    have hne0 : (0 : Fin 4) ≠ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1 := by
       intro he
       have hv := congrArg Fin.val he
-      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_zero] at hv
+      simp only [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex, Fin.val_zero] at hv
       omega
-    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1 := by
       intro he
       have hv := congrArg Fin.val he
-      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_one] at hv
+      simp only [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex, Fin.val_one] at hv
       omega
     refine ⟨fun i => ?_, fun k => ?_⟩
-    · exact QuantumAlgorithm.MUB.coordinate_normSq_of_ket_basis B hFam 0
-        (QuantumAlgorithm.MUB6Global.extraIndex p.1) hB0 hne0 i p.2
-    · have hk := hFam.2 1 (QuantumAlgorithm.MUB6Global.extraIndex p.1) hne1 k p.2
+    · exact QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.coordinate_normSq_of_ket_basis B hFam 0
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hB0 hne0 i p.2
+    · have hk := hFam.2 1 (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1 k p.2
       rw [hB1 k] at hk
       exact hk
   exact ⟨hCol, hRow, hFlat, hR0, hC0, ⟨B, hFam, hB0, hB1, hCan⟩⟩
@@ -392,7 +396,7 @@ polynomial `CoverTree` on `phaseRoot` directly excludes `BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_frobenius_polynomial_cover
     (b : Fin 4 → Basis6)
     (A : QuantumAlgorithm.MUB6Root.QSource) (eta : ℚ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - QuantumAlgorithm.MUB6Root.sourceCast A) ≤ (eta : ℝ))
     (c : QuantumAlgorithm.MUB6Root.CoverTree 5 48)
     (hc : QuantumAlgorithm.MUB6Root.coverCheck
@@ -415,30 +419,30 @@ if all `CommonCandidate (dephasedFourBasisHadamard b)` states are covered by Sta
 whose compatibility graphs `(O, U)` exclude `TwoSixPattern O U`, then `¬ BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_dephased_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
     (O U : ι → ι → Prop)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U)
     (hO : ∀ a c ψ φ,
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ,
       QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
   intro hb
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
-  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s hs O U
+  exact QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.no_four_of_ball_graphs v s hs O U
     (fun _ ψ => QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ)
     () hno (fun _ => hO) (fun _ => hU) B hCan (fun p => hcover _ (hCan p)) hFam
 
@@ -448,25 +452,25 @@ hold for `CenterPerturbedCandidate H0 r_H`, then `¬ BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_center_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
     (O U : ι → ι → Prop)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U)
     (hO : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
   apply no_complete_four_bases_of_dephased_ball_graphs b v s hs O U hno
   · intro a c ψ φ hψ hφ ha hc horth
@@ -502,15 +506,15 @@ theorem signed_seed_eight_center_same_input_bridge
     (∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       SignedSeed.vertex b_sign ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison (SignedSeed.vertex b_sign)) < 1 / 4) ∧
-    (∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-      QuantumAlgorithm.MUB.IsFamily B ∧
-      (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
-      (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
-      (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+    (∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+      (∀ j, B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+      (∀ j, B 1 j = fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
+      (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
         QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
-          (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+          (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) := by
   dsimp only
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨hCol, hRow, hFlat, _hR0, _hC0, hB_pack⟩
@@ -548,23 +552,23 @@ theorem signed_seed_full_matrix_same_input_bridge
         SignedSeed.fullCenter b_sign * (SignedSeed.fullCenter b_sign)ᴴ =
           (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
         ∀ i j, Complex.normSq (SignedSeed.fullCenter b_sign i j) = 1) ∧
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (H - SignedSeed.fullCenter b_sign) ^ 2 < 663169 / 26214400 ∧
-      QuantumAlgorithm.spectralFrobenius (H - SignedSeed.fullCenter b_sign) < 1 / 6 ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - SignedSeed.fullCenter b_sign) < 1 / 6 ∧
       (∀ i j, |φ i j| ≤ 1 / 6) ∧
       (∀ i j, H i j = SignedSeed.fullCenter b_sign i j *
         Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ))) ∧
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 ∧
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 3 / 100 ∧
-      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B ∧
-        (∀ j, B 0 j = QuantumAlgorithm.Ket j) ∧
-        (∀ j, B 1 j = fun i => QuantumAlgorithm.MUB.normalizeHadamard H i j) ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        (∀ j, B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+        (∀ j, B 1 j = fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate H
-            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) ∧
+            (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) ∧
           CenterPerturbedCandidate (SignedSeed.fullCenter b_sign) (1 / 6)
-            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+            (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) := by
   dsimp only
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, hB0, hB1, hCan⟩⟩
@@ -577,43 +581,43 @@ theorem signed_seed_full_matrix_same_input_bridge
     ⟨B, hFam, hB0, hB1, fun p => ⟨hCan p,
       commonCandidate_imp_centerPerturbedCandidate
         (dephasedFourBasisHadamard b) (SignedSeed.fullCenter b_sign) (1 / 6)
-        hFull.le (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p)⟩⟩⟩
+        hFull.le (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) (hCan p)⟩⟩⟩
 
 /-! ## §4. Permutation-Orbit Reduction to the Single Canonical Fourier Center -/
 
 /-- Coordinate permutation action on a six-dimensional quantum state `ψ : QState (Fin 6)`. -/
 def permuteState (σ : Equiv.Perm (Fin 6))
-    (ψ : QuantumAlgorithm.QState (Fin 6)) : QuantumAlgorithm.QState (Fin 6) :=
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
   fun i => ψ (σ.symm i)
 
 /-- Coordinate permutation action on a six-component cycles-phase vector `v : Phase6`. -/
 def permutePhase6 (σ : Equiv.Perm (Fin 6))
-    (v : QuantumAlgorithm.MUB6Global.Phase6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
   fun i => v (σ.symm i)
 
 /-- Permuting coordinates preserves the flat coordinate-modulus condition `|ψ_i|^2 = 1/6`. -/
 theorem permuteState_flat
     (σ : Equiv.Perm (Fin 6))
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hψ : ∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) (i : Fin 6) :
     Complex.normSq (permuteState σ ψ i) = (1 : ℝ) / 6 :=
   hψ (σ.symm i)
 
-/-- Permuting both state vectors by the same permutation `σ` preserves `QuantumAlgorithm.Inner`. -/
+/-- Permuting both state vectors by the same permutation `σ` preserves `QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner`. -/
 theorem inner_permuteState
     (σ : Equiv.Perm (Fin 6))
-    (ψ φ : QuantumAlgorithm.QState (Fin 6)) :
-    QuantumAlgorithm.Inner (permuteState σ ψ) (permuteState σ φ) =
-      QuantumAlgorithm.Inner ψ φ := by
-  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply]
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (permuteState σ ψ) (permuteState σ φ) =
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ := by
+  rw [QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply]
   exact Equiv.sum_comp σ.symm (fun i => (starRingEnd ℂ) (ψ i) * φ i)
 
 /-- Simultaneous coordinate permutation preserves `MUB.IsFamily`. -/
 theorem isFamily_permuteState {k : ℕ}
     (σ : Equiv.Perm (Fin 6))
-    (B : Fin k → Fin 6 → QuantumAlgorithm.QState (Fin 6))
-    (hB : QuantumAlgorithm.MUB.IsFamily B) :
-    QuantumAlgorithm.MUB.IsFamily (fun r j => permuteState σ (B r j)) := by
+    (B : Fin k → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hB : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) :
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) := by
   refine ⟨fun r i j => ?_, fun r s hrs i j => ?_⟩
   · rw [inner_permuteState]
     exact hB.1 r i j
@@ -623,18 +627,18 @@ theorem isFamily_permuteState {k : ℕ}
 /-- `cycleVector` is equivariant with respect to coordinate permutations. -/
 theorem permuteState_cycleVector
     (σ : Equiv.Perm (Fin 6))
-    (v : QuantumAlgorithm.MUB6Global.Phase6) :
-    permuteState σ (QuantumAlgorithm.MUB6Global.cycleVector v) =
-      QuantumAlgorithm.MUB6Global.cycleVector (permutePhase6 σ v) :=
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    permuteState σ (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) =
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ v) :=
   rfl
 
 /-- Stage C cycle-ball membership `MUB6Global.InBall` is equivariant under coordinate permutations. -/
 theorem inBall_permuteState
     (σ : Equiv.Perm (Fin 6))
-    (v : QuantumAlgorithm.MUB6Global.Phase6) (s : ℝ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
-    (h : QuantumAlgorithm.MUB6Global.InBall v s ψ) :
-    QuantumAlgorithm.MUB6Global.InBall (permutePhase6 σ v) s (permuteState σ ψ) := by
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ℝ)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (h : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v s ψ) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (permutePhase6 σ v) s (permuteState σ ψ) := by
   obtain ⟨x, c, hzero, hx, hc, rfl⟩ := h
   refine ⟨permutePhase6 σ x, c, ?_, ?_, hc, rfl⟩
   · rw [← hzero]
@@ -648,10 +652,10 @@ column overlap at `τ j` against `M` and the row-permuted state `permuteState σ
 theorem inner_submatrix_column_eq_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : QuantumAlgorithm.QState (Fin 6)) (j : Fin 6) :
-    QuantumAlgorithm.Inner (fun i => (M.submatrix σ τ) i j) ψ =
-      QuantumAlgorithm.Inner (fun i => M i (τ j)) (permuteState σ ψ) := by
-  rw [QuantumAlgorithm.inner_apply, QuantumAlgorithm.inner_apply,
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (j : Fin 6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (M.submatrix σ τ) i j) ψ =
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun i => M i (τ j)) (permuteState σ ψ) := by
+  rw [QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply, QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.inner_apply,
     ← Equiv.sum_comp σ (fun i => (starRingEnd ℂ) (M i (τ j)) * permuteState σ ψ i)]
   apply Finset.sum_congr rfl
   intro i _
@@ -662,24 +666,24 @@ Hadamard column overlap at `τ j` against `M` and `permuteState σ ψ`. -/
 theorem inner_normalizeHadamard_submatrix_eq_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : QuantumAlgorithm.QState (Fin 6)) (j : Fin 6) :
-    QuantumAlgorithm.Inner
-      (fun i => QuantumAlgorithm.MUB.normalizeHadamard (M.submatrix σ τ) i j) ψ =
-      QuantumAlgorithm.Inner
-        (fun i => QuantumAlgorithm.MUB.normalizeHadamard M i (τ j))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (j : Fin 6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (M.submatrix σ τ) i j) ψ =
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard M i (τ j))
         (permuteState σ ψ) :=
   inner_submatrix_column_eq_permuteState
-    (QuantumAlgorithm.MUB.normalizeHadamard M) σ τ ψ j
+    (QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard M) σ τ ψ j
 
 /-- The Frobenius norm `spectralFrobenius` is invariant under row and column permutations. -/
 theorem spectralFrobenius_submatrix_equiv {m n : ℕ}
     (M : Matrix (Fin m) (Fin n) ℂ)
     (σ : Equiv.Perm (Fin m)) (τ : Equiv.Perm (Fin n)) :
-    QuantumAlgorithm.spectralFrobenius (M.submatrix σ τ) =
-      QuantumAlgorithm.spectralFrobenius M := by
-  apply (sq_eq_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
-    (QuantumAlgorithm.spectralFrobenius_nonneg _)).mp
-  rw [QuantumAlgorithm.spectralFrobenius_sq, QuantumAlgorithm.spectralFrobenius_sq]
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (M.submatrix σ τ) =
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius M := by
+  apply (sq_eq_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
+    (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)).mp
+  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
   simp only [Matrix.submatrix_apply]
   refine (Equiv.sum_comp σ (fun i => ∑ j : Fin n, Complex.normSq (M i (τ j)))).trans ?_
   apply Finset.sum_congr rfl
@@ -692,7 +696,7 @@ six unbiasedness conditions). -/
 theorem commonCandidate_submatrix_imp_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate (M.submatrix σ τ) ψ) :
     QuantumAlgorithm.MUB6Phase.Exact.CommonCandidate M (permuteState σ ψ) := by
   refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
@@ -705,7 +709,7 @@ theorem commonCandidate_submatrix_imp_permuteState
 theorem centerPerturbedCandidate_submatrix_imp_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (M.submatrix σ τ) r_H ψ) :
     CenterPerturbedCandidate M r_H (permuteState σ ψ) := by
   refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
@@ -731,7 +735,7 @@ theorem fullCenter_eq_submatrix_canonicalCenter
 theorem centerPerturbedCandidate_fullCenter_imp_canonicalCenter
     (b : Fin 2 → Fin 2 → Bool)
     (hb : SignedSeed.goodSigns b = true) (r_H : ℝ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ) :
     CenterPerturbedCandidate SignedSeed.canonicalCenter r_H
       (permuteState (SignedSeed.centerRowPerm b) ψ) := by
@@ -748,43 +752,43 @@ theorem no_complete_four_bases_of_submatrix_center_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (H0 : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - H0.submatrix σ τ) ≤ r_H)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
     (O U : ι → ι → Prop)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U)
     (hO : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ →
-      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
   intro hb
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
-  let B_perm : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+  let B_perm : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
     fun r j => permuteState σ (B r j)
-  have hFam_perm : QuantumAlgorithm.MUB.IsFamily B_perm :=
+  have hFam_perm : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_perm :=
     isFamily_permuteState σ B hFam
-  have hCan_perm (p : QuantumAlgorithm.MUB6Global.Slot) :
+  have hCan_perm (p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot) :
       CenterPerturbedCandidate H0 r_H
-        (B_perm (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) :=
+        (B_perm (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) :=
     centerPerturbedCandidate_submatrix_imp_permuteState H0 σ τ r_H
-      (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)
       (commonCandidate_imp_centerPerturbedCandidate
         (dephasedFourBasisHadamard b) (H0.submatrix σ τ) r_H hFrob
-        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p))
-  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s hs O U
+        (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) (hCan p))
+  exact QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.no_four_of_ball_graphs v s hs O U
     (fun _ ψ => CenterPerturbedCandidate H0 r_H ψ)
     () hno (fun _ => hO) (fun _ => hU) B_perm hCan_perm
     (fun p => hcover _ (hCan_perm p)) hFam_perm
@@ -812,20 +816,20 @@ theorem signed_seed_canonical_center_same_input_bridge
       SignedSeed.fullCenter b_sign =
         SignedSeed.canonicalCenter.submatrix
           (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign) ∧
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (H - SignedSeed.canonicalCenter.submatrix
           (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
-      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B_can ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-            (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+            (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) := by
   dsimp only
   obtain ⟨b_sign, _φ, hgood, _hunit, _hHad, _hFullSq, hFull, _hφ, _hPhase,
       _hSqrt36, _hSqrt100, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩ :=
     signed_seed_full_matrix_same_input_bridge b hb s hEnergy hE hB hC
   have hSub := fullCenter_eq_submatrix_canonicalCenter b_sign hgood
-  have hFrob : QuantumAlgorithm.spectralFrobenius
+  have hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - SignedSeed.canonicalCenter.submatrix
         (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 := by
     rwa [← hSub]
@@ -833,7 +837,7 @@ theorem signed_seed_canonical_center_same_input_bridge
     ⟨fun r j => permuteState (SignedSeed.centerRowPerm b_sign) (B r j),
       isFamily_permuteState (SignedSeed.centerRowPerm b_sign) B hFam,
       fun p => centerPerturbedCandidate_fullCenter_imp_canonicalCenter
-        b_sign hgood (1 / 6) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+        b_sign hgood (1 / 6) (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)
         (hCan p).2⟩⟩
 
 /-- **Single-Center Signed-Seed Stage C Exclusion Theorem**: a Stage C ball-graph certificate
@@ -851,29 +855,29 @@ theorem no_complete_four_bases_of_signed_seed_canonical_ball_graphs
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
     (O U : ι → ι → Prop)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern O U)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U)
     (hO : ∀ a c ψ φ,
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s_ball c) φ →
-      QuantumAlgorithm.Inner ψ φ = 0 → O a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
-      QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ →
-      QuantumAlgorithm.MUB6Global.InBall (v c) (s_ball c) φ →
-      Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
+      Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) :
     ¬ BasisMUBFamily b := by
   intro hb
   obtain ⟨_b_sign, _hgood, _hSub, _hFrob, ⟨B_can, hFam_can, hCan_can⟩⟩ :=
     signed_seed_canonical_center_same_input_bridge b hb s_seed hEnergy hE hB hC
-  exact QuantumAlgorithm.MUB6Global.no_four_of_ball_graphs v s_ball hs O U
+  exact QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.no_four_of_ball_graphs v s_ball hs O U
     (fun _ ψ => CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ)
     () hno (fun _ => hO) (fun _ => hU) B_can hCan_can
     (fun p => hcover _ (hCan_can p)) hFam_can
@@ -894,17 +898,17 @@ transports `InBall (fullCenterCyclePhase b · ((centerColPerm b).symm j)) r_φ` 
 theorem inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
     (b : Fin 2 → Fin 2 → Bool) (r_φ : ℝ)
     (H : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
-    (h : QuantumAlgorithm.MUB6Global.InBall
+    (h : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
-      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :
-    QuantumAlgorithm.MUB6Global.InBall
+      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i j) r_φ
       (permuteState (SignedSeed.centerRowPerm b)
-        (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) := by
+        (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) := by
   simpa only [permutePhase6_fullCenterCyclePhase] using
     inBall_permuteState (SignedSeed.centerRowPerm b)
       (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
-      (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) h
+      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) h
 
 /-- Every actual complex Hadamard source `H` in the closed nine-phase signed-seed ball of radius
 `1/32` has all six row/column-permuted normalized columns inside `MUB6Global.InBall` of
@@ -923,10 +927,10 @@ theorem actual_source_permuted_columns_in_canonical_cycle_ball
       Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b : Fin 2 → Fin 2 → Bool, SignedSeed.goodSigns b = true ∧
       ∀ j : Fin 6,
-        QuantumAlgorithm.MUB6Global.InBall
+        QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
           (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
           (permuteState (SignedSeed.centerRowPerm b)
-            (fun i => QuantumAlgorithm.MUB.normalizeHadamard H i
+            (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i
               ((SignedSeed.centerColPerm b).symm j))) := by
   obtain ⟨b, hgood, hcols⟩ :=
     SignedSeed.actual_source_columns_in_cycle_ball H s
@@ -955,22 +959,22 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B_can ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
-          QuantumAlgorithm.MUB6Global.InBall
+          QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
             (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-            (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) := by
+            (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) := by
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, hB1, hCan⟩⟩
   obtain ⟨b_sign, φ, hgood, _hunit, _hDSq, _hFullSq, hFull, _hφ, hPhase,
       hSumSq, _hSqrt36, _hSqrt100⟩ :=
     SignedSeed.actual_source_grid_free_full_matrix_with_cycles_phase
       (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
-  let B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6) :=
+  let B_can : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
     fun r j => permuteState (SignedSeed.centerRowPerm b_sign) (B r j)
   refine ⟨b_sign, hgood, ⟨B_can,
     isFamily_permuteState (SignedSeed.centerRowPerm b_sign) B hFam,
@@ -983,28 +987,28 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
         (dephasedFourBasisHadamard b) φ (1 / 36) hPhase hSumSq.le
         ((SignedSeed.centerColPerm b_sign).symm j))
   · exact centerPerturbedCandidate_fullCenter_imp_canonicalCenter
-      b_sign hgood (1 / 6) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      b_sign hgood (1 / 6) (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)
       (commonCandidate_imp_centerPerturbedCandidate
         (dephasedFourBasisHadamard b) (SignedSeed.fullCenter b_sign) (1 / 6)
-        hFull.le (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p))
+        hFull.le (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) (hCan p))
 
 /-! ## §5. Stage C Pair-Ball Overlap Perturbation & Edge-Exclusion Soundness -/
 
 /-- Exact Hermitian inner product between two Stage C cycle vectors `cycleVector u`
 and `cycleVector w` at arbitrary cycle-phase centers `u, w : Phase6`. -/
 theorem cycle_inner_two_centers
-    (u w : QuantumAlgorithm.MUB6Global.Phase6) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector u)
-      (QuantumAlgorithm.MUB6Global.cycleVector w) =
+    (u w : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector u)
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector w) =
       (1 / 6 : ℂ) * ∑ j : Fin 6,
-        QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (w j - u j)) := by
-  simpa only [zero_add] using QuantumAlgorithm.MUB6Global.cycle_inner 0 u w
+        QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (w j - u j)) := by
+  simpa only [zero_add] using QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycle_inner 0 u w
 
 /-- Cauchy–Schwarz L1-to-L2 bound on `Phase6`: if `∑ j, x j^2 ≤ s^2` with `0 ≤ s`,
 then `∑ j, |x j| ≤ √6 * s`. -/
 theorem phase6_l1_le_sqrt6_mul
-    (x : QuantumAlgorithm.MUB6Global.Phase6) (s : ℝ)
+    (x : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ℝ)
     (hs : 0 ≤ s) (hx : (∑ j : Fin 6, x j ^ 2) ≤ s ^ 2) :
     (∑ j : Fin 6, |x j|) ≤ Real.sqrt 6 * s := by
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
@@ -1026,26 +1030,26 @@ theorem phase6_l1_le_sqrt6_mul
 if `∑ j, xa j^2 ≤ sa^2` and `∑ j, xc j^2 ≤ sc^2` with `0 ≤ sa`, `0 ≤ sc`, then
 `‖⟨cycleVector (va + xa), cycleVector (vc + xc)⟩ - ⟨cycleVector va, cycleVector vc⟩‖ ≤ (2π / √6) * (sa + sc)`. -/
 theorem cycleVector_inner_perturbation_le
-    (va vc xa xc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (va vc xa xc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hxa : (∑ j : Fin 6, xa j ^ 2) ≤ sa ^ 2)
     (hxc : (∑ j : Fin 6, xc j ^ 2) ≤ sc ^ 2) :
-    ‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector (va + xa))
-        (QuantumAlgorithm.MUB6Global.cycleVector (vc + xc)) -
-      QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector va)
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ ≤
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa))
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc)) -
+      QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ ≤
       (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
   rw [cycle_inner_two_centers (va + xa) (vc + xc), cycle_inner_two_centers va vc,
     ← mul_sub, ← Finset.sum_sub_distrib, norm_mul]
   have hnorm_six : ‖(1 / 6 : ℂ)‖ = (1 / 6 : ℝ) := by norm_num
   rw [hnorm_six]
   have heach (j : Fin 6) :
-      ‖QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
-        QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j))‖ ≤
+      ‖QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+        QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (vc j - va j))‖ ≤
         2 * Real.pi * (|xa j| + |xc j|) := by
-    have hdist := QuantumAlgorithm.MUB6Phase.phase_distance
+    have hdist := QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase_distance
       (2 * Real.pi * ((vc + xc) j - (va + xa) j))
       (2 * Real.pi * (vc j - va j))
     have harg :
@@ -1059,16 +1063,16 @@ theorem cycleVector_inner_perturbation_le
     exact hdist.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
   have hsum :
       ‖∑ j : Fin 6,
-        (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
-          QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+          QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (vc j - va j)))‖ ≤
         2 * Real.pi * ((∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|)) := by
     calc
       ‖∑ j : Fin 6,
-          (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
-            QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+            QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (vc j - va j)))‖ ≤
           ∑ j : Fin 6,
-            ‖QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
-              QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j))‖ :=
+            ‖QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+              QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (vc j - va j))‖ :=
         norm_sum_le _ _
       _ ≤ ∑ j : Fin 6, 2 * Real.pi * (|xa j| + |xc j|) :=
         Finset.sum_le_sum (fun j _ => heach j)
@@ -1089,8 +1093,8 @@ theorem cycleVector_inner_perturbation_le
   calc
     (1 / 6 : ℝ) *
         ‖∑ j : Fin 6,
-          (QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
-            QuantumAlgorithm.MUB6Phase.phase (2 * Real.pi * (vc j - va j)))‖ ≤
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((vc + xc) j - (va + xa) j)) -
+            QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (vc j - va j)))‖ ≤
         (1 / 6 : ℝ) * (2 * Real.pi * ((∑ j : Fin 6, |xa j|) + (∑ j : Fin 6, |xc j|))) :=
       mul_le_mul_of_nonneg_left hsum (by norm_num)
     _ ≤ (1 / 6 : ℝ) * (2 * Real.pi * (Real.sqrt 6 * (sa + sc))) :=
@@ -1106,28 +1110,28 @@ for any two states `ψ ∈ InBall va sa` and `φ ∈ InBall vc sc` with `0 ≤ s
 the overlap magnitude `‖Inner ψ φ‖` differs from the center overlap magnitude
 `‖Inner (cycleVector va) (cycleVector vc)‖` by at most `(2π / √6) * (sa + sc)`. -/
 theorem inBall_pair_inner_norm_diff_le
-    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (va vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
-    |‖QuantumAlgorithm.Inner ψ φ‖ -
-      ‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector va)
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖| ≤
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ‖ -
+      ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖| ≤
       (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
   obtain ⟨xa, ca, _hza, hxa, hca, rfl⟩ := hψ
   obtain ⟨xc, cc, _hzc, hxc, hcc, rfl⟩ := hφ
   have hnorm :
-      ‖QuantumAlgorithm.Inner
-          (fun i => ca * QuantumAlgorithm.MUB6Global.cycleVector (va + xa) i)
-          (fun i => cc * QuantumAlgorithm.MUB6Global.cycleVector (vc + xc) i)‖ =
-        ‖QuantumAlgorithm.Inner
-          (QuantumAlgorithm.MUB6Global.cycleVector (va + xa))
-          (QuantumAlgorithm.MUB6Global.cycleVector (vc + xc))‖ := by
+      ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (fun i => ca * QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa) i)
+          (fun i => cc * QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc) i)‖ =
+        ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa))
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc))‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
-      QuantumAlgorithm.MUB.inner_rephase, Complex.normSq_mul, Complex.normSq_mul,
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase, Complex.normSq_mul, Complex.normSq_mul,
       Complex.normSq_conj, hca, hcc, one_mul, one_mul]
   rw [hnorm]
   exact (abs_norm_sub_norm_le _ _).trans
@@ -1137,16 +1141,16 @@ theorem inBall_pair_inner_norm_diff_le
 if `(2π / √6) * (sa + sc) < ‖⟨cycleVector va, cycleVector vc⟩‖`, then no state `ψ ∈ InBall va sa`
 can be orthogonal to any state `φ ∈ InBall vc sc` (`Inner ψ φ ≠ 0`). -/
 theorem inBall_pair_inner_ne_zero
-    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (va vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
-      ‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector va)
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
-    QuantumAlgorithm.Inner ψ φ ≠ 0 := by
+      ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖)
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ ≠ 0 := by
   intro horth
   have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
   rw [horth, norm_zero] at hdiff
@@ -1158,47 +1162,47 @@ if `(2π / √6) * (sa + sc) < |‖⟨cycleVector va, cycleVector vc⟩‖ - six
 state `ψ ∈ InBall va sa` can be mutually unbiased to any state `φ ∈ InBall vc sc`
 (`Complex.normSq (Inner ψ φ) ≠ 1 / 6`). -/
 theorem inBall_pair_inner_normSq_ne_one_div_six
-    (va vc : QuantumAlgorithm.MUB6Global.Phase6) (sa sc : ℝ)
+    (va vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
-      |‖QuantumAlgorithm.Inner
-          (QuantumAlgorithm.MUB6Global.cycleVector va)
-          (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-        QuantumAlgorithm.MUB.sixthAmplitude|)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall va sa ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall vc sc φ) :
-    Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+      |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude|)
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
+    Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   intro hunb
-  have hnorm_eq : ‖QuantumAlgorithm.Inner ψ φ‖ = QuantumAlgorithm.MUB.sixthAmplitude := by
-    apply (sq_eq_sq₀ (norm_nonneg _) QuantumAlgorithm.MUB.sixthAmplitude_pos.le).mp
-    rw [← Complex.normSq_eq_norm_sq, hunb, QuantumAlgorithm.MUB.sixthAmplitude_sq]
+  have hnorm_eq : ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ‖ = QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
+    apply (sq_eq_sq₀ (norm_nonneg _) QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos.le).mp
+    rw [← Complex.normSq_eq_norm_sq, hunb, QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
   have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
   rw [hnorm_eq, abs_sub_comm] at hdiff
   linarith
 
 /-- Every Stage C cycle vector `cycleVector v` has unit self-inner product. -/
 theorem cycleVector_inner_self
-    (v : QuantumAlgorithm.MUB6Global.Phase6) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector v)
-      (QuantumAlgorithm.MUB6Global.cycleVector v) = 1 := by
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) = 1 := by
   rw [cycle_inner_two_centers]
-  simp [QuantumAlgorithm.MUB6Phase.phase]
+  simp [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase]
 
 /-- At the proved signed-seed column cycle radius `sa = sc = 1 / 36`, the pair-ball overlap
 perturbation `(2π / √6) * (1 / 36 + 1 / 36)` is strictly below `1 - sixthAmplitude`. -/
 theorem pair_ball_overlap_budget_at_one_div_36 :
     (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
-      1 - QuantumAlgorithm.MUB.sixthAmplitude := by
+      1 - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
   have hsqrt6_gt_two : (2 : ℝ) < Real.sqrt 6 := by
     apply (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg 6)).mp
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
     norm_num
-  have hsixth_lt_half : QuantumAlgorithm.MUB.sixthAmplitude < 1 / 2 := by
-    have hmul : QuantumAlgorithm.MUB.sixthAmplitude * 2 <
-        QuantumAlgorithm.MUB.sixthAmplitude * Real.sqrt 6 :=
-      mul_lt_mul_of_pos_left hsqrt6_gt_two QuantumAlgorithm.MUB.sixthAmplitude_pos
+  have hsixth_lt_half : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude < 1 / 2 := by
+    have hmul : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * 2 <
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * Real.sqrt 6 :=
+      mul_lt_mul_of_pos_left hsqrt6_gt_two QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos
     rw [sixthAmplitude_mul_sqrt6] at hmul
     linarith
   have hdiv_lt_four : 2 * Real.pi / Real.sqrt 6 < 4 := by
@@ -1210,19 +1214,19 @@ theorem pair_ball_overlap_budget_at_one_div_36 :
 `inBall_pair_inner_normSq_ne_one_div_six` at `sa = sc = 1 / 36`: any two states in the same
 `1 / 36` cycle ball satisfy both `Inner ψ φ ≠ 0` and `Complex.normSq (Inner ψ φ) ≠ 1 / 6`. -/
 theorem inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
-    (v : QuantumAlgorithm.MUB6Global.Phase6)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall v (1 / 36) ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall v (1 / 36) φ) :
-    QuantumAlgorithm.Inner ψ φ ≠ 0 ∧
-      Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) φ) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ ≠ 0 ∧
+      Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   have hnorm1 :
-      ‖QuantumAlgorithm.Inner
-          (QuantumAlgorithm.MUB6Global.cycleVector v)
-          (QuantumAlgorithm.MUB6Global.cycleVector v)‖ = 1 := by
+      ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)‖ = 1 := by
     rw [cycleVector_inner_self, norm_one]
   have hbudget := pair_ball_overlap_budget_at_one_div_36
-  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  have hsixth_pos := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos
   have hpos : 0 < (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) := by
     positivity
   refine ⟨inBall_pair_inner_ne_zero v v (1 / 36) (1 / 36)
@@ -1237,24 +1241,24 @@ theorem inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
 /-- Every normalized column of `SignedSeed.canonicalCenter` is the exact `cycleVector`
 of its column cycle-phase profile `fun i => SignedSeed.canonicalCyclePhase i j`. -/
 theorem normalizeHadamard_canonicalCenter_eq_cycleVector (j : Fin 6) :
-    (fun i => QuantumAlgorithm.MUB.normalizeHadamard SignedSeed.canonicalCenter i j) =
-      QuantumAlgorithm.MUB6Global.cycleVector
+    (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard SignedSeed.canonicalCenter i j) =
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (fun i => SignedSeed.canonicalCyclePhase i j) := by
   funext i
-  simp only [QuantumAlgorithm.MUB.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
-    QuantumAlgorithm.MUB6Global.cycleVector, SignedSeed.canonicalCenter_eq_phase i j]
+  simp only [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector, SignedSeed.canonicalCenter_eq_phase i j]
 
 /-- Distinct columns `j ≠ k` of `SignedSeed.canonicalCenter` have orthogonal cycle vectors. -/
 theorem canonicalCyclePhase_column_inner_eq_zero
     (j k : Fin 6) (hjk : j ≠ k) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
-      (QuantumAlgorithm.MUB6Global.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
       0 := by
   rw [← normalizeHadamard_canonicalCenter_eq_cycleVector j,
     ← normalizeHadamard_canonicalCenter_eq_cycleVector k,
-    QuantumAlgorithm.MUB.inner_matrixColumns,
-    QuantumAlgorithm.MUB.normalizeHadamard_relative_apply,
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns,
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard_relative_apply,
     SignedSeed.canonicalCenter_column_gram]
   simp [Matrix.one_apply_ne hjk]
 
@@ -1262,20 +1266,20 @@ theorem canonicalCyclePhase_column_inner_eq_zero
 is strictly below `sixthAmplitude = 1 / √6`. -/
 theorem pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36 :
     (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
-      QuantumAlgorithm.MUB.sixthAmplitude := by
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
   have hsqrt6_pos : (0 : ℝ) < Real.sqrt 6 := Real.sqrt_pos.mpr (by norm_num)
-  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.MUB.sixthAmplitude := by
+  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     rw [div_eq_iff (ne_of_gt hsqrt6_pos)]
     exact sixthAmplitude_mul_sqrt6.symm
   have hrewrite :
       (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) =
-        (Real.pi / 9) * QuantumAlgorithm.MUB.sixthAmplitude := by
+        (Real.pi / 9) * QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     calc
       (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) =
           (Real.pi / 9) * (1 / Real.sqrt 6) := by ring
-      _ = (Real.pi / 9) * QuantumAlgorithm.MUB.sixthAmplitude := by rw [hsixth_eq]
+      _ = (Real.pi / 9) * QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by rw [hsixth_eq]
   rw [hrewrite]
-  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  have hsixth_pos := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos
   nlinarith [Real.pi_lt_four]
 
 /-- Non-vacuous distinct-center specialization of `inBall_pair_inner_normSq_ne_one_div_six`:
@@ -1284,18 +1288,18 @@ cycle ball around column `j` can be mutually unbiased to any state in the `1 / 3
 around column `k`. -/
 theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
     (j k : Fin 6) (hjk : j ≠ k)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36) ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i k) (1 / 36) φ) :
-    Complex.normSq (QuantumAlgorithm.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+    Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   apply inBall_pair_inner_normSq_ne_one_div_six
     (fun i => SignedSeed.canonicalCyclePhase i j)
     (fun i => SignedSeed.canonicalCyclePhase i k)
     (1 / 36) (1 / 36) (by norm_num) (by norm_num) ?_ ψ φ hψ hφ
   rw [canonicalCyclePhase_column_inner_eq_zero j k hjk, norm_zero, zero_sub, abs_neg,
-    abs_of_pos QuantumAlgorithm.MUB.sixthAmplitude_pos]
+    abs_of_pos QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos]
   exact pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
 
 /-! ## §6. Analytic Stage C Center-Ball Compatibility Graphs & Canonical Column Classification -/
@@ -1304,32 +1308,32 @@ theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
 `v` and radii `s`: an edge `(a, c)` is retained iff the center overlap magnitude is at most the
 worst-case pair-ball perturbation `(2π / √6) * (s a + s c)`. -/
 def ballPairOrthogonalGraph {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
-  ‖QuantumAlgorithm.Inner
-    (QuantumAlgorithm.MUB6Global.cycleVector (v a))
-    (QuantumAlgorithm.MUB6Global.cycleVector (v c))‖ ≤
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
+  ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+    (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v a))
+    (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v c))‖ ≤
     (2 * Real.pi / Real.sqrt 6) * (s a + s c)
 
 /-- Analytic Stage C unbiasedness compatibility graph (`U`-graph) induced by center cycle vectors
 `v` and radii `s`: an edge `(a, c)` is retained iff the center overlap magnitude lies within
 `(2π / √6) * (s a + s c)` of `sixthAmplitude = 1 / √6`. -/
 def ballPairUnbiasedGraph {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
-  |‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (v a))
-      (QuantumAlgorithm.MUB6Global.cycleVector (v c))‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
+  |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v a))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v c))‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
     (2 * Real.pi / Real.sqrt 6) * (s a + s c)
 
 /-- Soundness of `ballPairOrthogonalGraph`: any orthogonal pair `ψ ∈ InBall (v a) (s a)` and
 `φ ∈ InBall (v c) (s c)` with `0 ≤ s a`, `0 ≤ s c` forces `ballPairOrthogonalGraph v s a c`. -/
 theorem ballPairOrthogonalGraph_sound {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ)
-    (horth : QuantumAlgorithm.Inner ψ φ = 0) :
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ)
+    (horth : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0) :
     ballPairOrthogonalGraph v s a c := by
   by_contra hnot
   rw [ballPairOrthogonalGraph, not_le] at hnot
@@ -1338,12 +1342,12 @@ theorem ballPairOrthogonalGraph_sound {ι : Type*}
 /-- Soundness of `ballPairUnbiasedGraph`: any mutually unbiased pair `ψ ∈ InBall (v a) (s a)` and
 `φ ∈ InBall (v c) (s c)` with `0 ≤ s a`, `0 ≤ s c` forces `ballPairUnbiasedGraph v s a c`. -/
 theorem ballPairUnbiasedGraph_sound {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
-    (ψ φ : QuantumAlgorithm.QState (Fin 6))
-    (hψ : QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ)
-    (hφ : QuantumAlgorithm.MUB6Global.InBall (v c) (s c) φ)
-    (hunb : Complex.normSq (QuantumAlgorithm.Inner ψ φ) = (1 : ℝ) / 6) :
+    (ψ φ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ)
+    (hφ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6) :
     ballPairUnbiasedGraph v s a c := by
   by_contra hnot
   rw [ballPairUnbiasedGraph, not_le] at hnot
@@ -1356,13 +1360,13 @@ graphs `O`, `U` and edge-retention hypotheses `hO`, `hU` from
 theorem no_complete_four_bases_of_analytic_center_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (hs : ∀ a, 0 ≤ s a ∧ s a < 1 / 10)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s))
     (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
   exact no_complete_four_bases_of_center_ball_graphs b H0 r_H hFrob v s hs
     (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s) hno
@@ -1386,12 +1390,12 @@ theorem no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph v s_ball) (ballPairUnbiasedGraph v s_ball))
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) :
     ¬ BasisMUBFamily b := by
   exact no_complete_four_bases_of_signed_seed_canonical_ball_graphs
     b s_seed hEnergy hE hB hC v s_ball hs
@@ -1403,7 +1407,7 @@ theorem no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
     hcover
 
 /-- The `j`-th column cycle-phase profile of `SignedSeed.canonicalCenter` as a `Phase6` vector. -/
-noncomputable def canonicalColumnPhase (j : Fin 6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+noncomputable def canonicalColumnPhase (j : Fin 6) : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
   fun i => SignedSeed.canonicalCyclePhase i j
 
 /-- Uniform Stage C cycle-ball radius `1 / 36` on the six canonical columns. -/
@@ -1421,7 +1425,7 @@ theorem ballPairOrthogonalGraph_canonicalColumnPhase_iff (j k : Fin 6) :
     unfold ballPairOrthogonalGraph canonicalColumnRadius at h
     rw [cycleVector_inner_self, norm_one] at h
     have hbudget := pair_ball_overlap_budget_at_one_div_36
-    have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+    have hsixth_pos := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos
     linarith
   · intro hjk
     unfold ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius
@@ -1438,16 +1442,16 @@ theorem not_ballPairUnbiasedGraph_canonicalColumnPhase (j k : Fin 6) :
   by_cases hjk : j = k
   · subst hjk
     rw [cycleVector_inner_self, norm_one] at h
-    linarith [le_abs_self (1 - QuantumAlgorithm.MUB.sixthAmplitude),
+    linarith [le_abs_self (1 - QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude),
       pair_ball_overlap_budget_at_one_div_36]
   · rw [canonicalCyclePhase_column_inner_eq_zero j k hjk, norm_zero, zero_sub, abs_neg] at h
-    linarith [le_abs_self QuantumAlgorithm.MUB.sixthAmplitude,
+    linarith [le_abs_self QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude,
       pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36]
 
 /-- The six canonical column balls at radius `1 / 36` do not admit a `TwoSixPattern` under
 their analytic compatibility graphs. -/
 theorem not_twoSixPattern_canonicalColumnPhase :
-    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
       (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) := by
   rintro ⟨label, _hO, hU⟩
@@ -1455,7 +1459,7 @@ theorem not_twoSixPattern_canonicalColumnPhase :
 
 /-- The `j`-th column cycle-phase profile of `SignedSeed.fullCenter b` as a `Phase6` vector. -/
 noncomputable def fullCenterColumnPhase
-    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) : QuantumAlgorithm.MUB6Global.Phase6 :=
+    (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
   fun i => SignedSeed.fullCenterCyclePhase b i j
 
 /-- Permuting the `j`-th column cycle-phase profile of `SignedSeed.fullCenter b` by
@@ -1474,13 +1478,13 @@ theorem permutePhase6_fullCenterColumnPhase
 of `SignedSeed.canonicalCenter`. -/
 theorem cycleVector_fullCenterColumnPhase_inner_eq
     (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b k)) =
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b k)) =
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
-      (QuantumAlgorithm.MUB6Global.cycleVector
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b k))) := by
   rw [← inner_permuteState (SignedSeed.centerRowPerm b),
     permuteState_cycleVector, permuteState_cycleVector,
@@ -1517,7 +1521,7 @@ theorem not_ballPairUnbiasedGraph_fullCenterColumnPhase
 `1 / 36` exclude `TwoSixPattern` under their analytic compatibility graphs. -/
 theorem not_twoSixPattern_fullCenterColumnPhase
     (b : Fin 2 → Fin 2 → Bool) :
-    ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius)
       (ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius) := by
   rintro ⟨label, _hO, hU⟩
@@ -1527,9 +1531,9 @@ theorem not_twoSixPattern_fullCenterColumnPhase
 
 /-- Every Stage C center vector `cycleVector v` lies in its own cycle ball of radius `0`. -/
 theorem cycleVector_mem_inBall_zero
-    (v : QuantumAlgorithm.MUB6Global.Phase6) :
-    QuantumAlgorithm.MUB6Global.InBall v 0
-      (QuantumAlgorithm.MUB6Global.cycleVector v) := by
+    (v : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v 0
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) := by
   refine ⟨0, 1, by simp, by simp, Complex.normSq_one, ?_⟩
   funext i
   simp
@@ -1540,36 +1544,36 @@ then for every canonical column `j : Fin 6`, the center overlap magnitude
 `‖⟨cycleVector (canonicalColumnPhase j), cycleVector vc⟩‖` lies within
 `sixthAmplitude * r_H + (2π / √6) * sc` of `sixthAmplitude`. -/
 theorem centerPerturbedCandidate_inBall_center_overlap_bound
-    (r_H : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
-    (hsc : 0 ≤ sc) (ψ : QuantumAlgorithm.QState (Fin 6))
+    (r_H : ℝ) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
+    (hsc : 0 ≤ sc) (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
-    |‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-      QuantumAlgorithm.MUB.sixthAmplitude| ≤
-      QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
         (2 * Real.pi / Real.sqrt 6) * sc := by
   have h1 :
-      |‖QuantumAlgorithm.Inner
-          (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ‖ -
-        QuantumAlgorithm.MUB.sixthAmplitude| ≤
-        QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+      |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j)) ψ‖ -
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
     unfold canonicalColumnPhase
     rw [← normalizeHadamard_canonicalCenter_eq_cycleVector j]
     exact (hCan.2 j).1
   have h2 := inBall_pair_inner_norm_diff_le (canonicalColumnPhase j) vc 0 sc
     le_rfl hsc
-    (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ
+    (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j)) ψ
     (cycleVector_mem_inBall_zero (canonicalColumnPhase j)) hψ
   rw [zero_add, abs_sub_comm] at h2
   have htri := abs_sub_le
-    ‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖
-    ‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j)) ψ‖
-    QuantumAlgorithm.MUB.sixthAmplitude
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j)) ψ‖
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude
   linarith
 
 /-- **Column-Cycle-Ball-to-Candidate Center Overlap Transport**: if a second-basis column state
@@ -1578,16 +1582,16 @@ state `ψ ∈ InBall vc sc` (`0 ≤ sc`), then the center overlap magnitude
 `‖⟨cycleVector (canonicalColumnPhase j), cycleVector vc⟩‖` lies within
 `(2π / √6) * (s_col + sc)` of `sixthAmplitude`. -/
 theorem canonical_column_ball_candidate_center_overlap_bound
-    (j : Fin 6) (s_col : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (j : Fin 6) (s_col : ℝ) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (hs_col : 0 ≤ s_col) (hsc : 0 ≤ sc)
-    (col_j ψ : QuantumAlgorithm.QState (Fin 6))
-    (hcol : QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase j) s_col col_j)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ)
-    (hunb : Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6) :
-    |‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (col_j ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hcol : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase j) s_col col_j)
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
       (2 * Real.pi / Real.sqrt 6) * (s_col + sc) := by
   by_contra hnot
   exact inBall_pair_inner_normSq_ne_one_div_six
@@ -1601,36 +1605,36 @@ then for every column `j : Fin 6`, the center overlap magnitude
 `sixthAmplitude * r_H + (2π / √6) * sc` of `sixthAmplitude`. -/
 theorem fullCenter_perturbedCandidate_inBall_center_overlap_bound
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
-    (r_H : ℝ) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
-    (hsc : 0 ≤ sc) (ψ : QuantumAlgorithm.QState (Fin 6))
+    (r_H : ℝ) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
+    (hsc : 0 ≤ sc) (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
-    |‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-      QuantumAlgorithm.MUB.sixthAmplitude| ≤
-      QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
         (2 * Real.pi / Real.sqrt 6) * sc := by
   have h1 :
-      |‖QuantumAlgorithm.Inner
-          (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j)) ψ‖ -
-        QuantumAlgorithm.MUB.sixthAmplitude| ≤
-        QuantumAlgorithm.MUB.sixthAmplitude * r_H := by
+      |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+          (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j)) ψ‖ -
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
     unfold fullCenterColumnPhase
     rw [← SignedSeed.normalizeHadamard_fullCenter_eq_cycleVector b hb j]
     exact (hCan.2 j).1
   have h2 := inBall_pair_inner_norm_diff_le (fullCenterColumnPhase b j) vc 0 sc
     le_rfl hsc
-    (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j)) ψ
+    (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j)) ψ
     (cycleVector_mem_inBall_zero (fullCenterColumnPhase b j)) hψ
   rw [zero_add, abs_sub_comm] at h2
   have htri := abs_sub_le
-    ‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖
-    ‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j)) ψ‖
-    QuantumAlgorithm.MUB.sixthAmplitude
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖
+    ‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j)) ψ‖
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude
   linarith
 
 /-- **All-8-Center Column-Cycle-Ball-to-Candidate Center Overlap Transport**: for any signed
@@ -1640,16 +1644,16 @@ the center overlap magnitude `‖⟨cycleVector (fullCenterColumnPhase b j), cyc
 lies within `(2π / √6) * (s_col + sc)` of `sixthAmplitude`. -/
 theorem fullCenter_column_ball_candidate_center_overlap_bound
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) (s_col : ℝ)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (hs_col : 0 ≤ s_col) (hsc : 0 ≤ sc)
-    (col_j ψ : QuantumAlgorithm.QState (Fin 6))
-    (hcol : QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b j) s_col col_j)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ)
-    (hunb : Complex.normSq (QuantumAlgorithm.Inner col_j ψ) = (1 : ℝ) / 6) :
-    |‖QuantumAlgorithm.Inner
-        (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-        (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-      QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (col_j ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hcol : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b j) s_col col_j)
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ)
+    (hunb : Complex.normSq (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+        (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+      QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
       (2 * Real.pi / Real.sqrt 6) * (s_col + sc) := by
   by_contra hnot
   exact inBall_pair_inner_normSq_ne_one_div_six
@@ -1676,67 +1680,67 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B_can ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
-          QuantumAlgorithm.MUB6Global.InBall
+          QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (canonicalColumnPhase j) (1 / 36)
             (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-            (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) ∧
-          ∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+            (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) ∧
+          ∀ (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
             0 ≤ sc →
-            QuantumAlgorithm.MUB6Global.InBall vc sc
-              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
+              (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6,
-              |‖QuantumAlgorithm.Inner
-                  (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-                  (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-                QuantumAlgorithm.MUB.sixthAmplitude| ≤
+              |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+                  (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                  (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+                QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
                 (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc) ∧
-              |‖QuantumAlgorithm.Inner
-                  (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-                  (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-                QuantumAlgorithm.MUB.sixthAmplitude| ≤
-                QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6) +
+              |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+                  (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                  (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+                QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+                QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6) +
                   (2 * Real.pi / Real.sqrt 6) * sc) := by
   obtain ⟨b_sign, hgood, B_can, hFam, hColBall, hCan⟩ :=
     four_basis_signed_seed_canonical_cycle_ball_bridge b hb s hEnergy hE hB hC
   refine ⟨b_sign, hgood, B_can, hFam, hColBall, fun p => ⟨hCan p, fun vc sc hsc hψ j => ?_⟩⟩
-  have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+  have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1 := by
     intro he
     have hv := congrArg Fin.val he
-    simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_one] at hv
+    simp only [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex, Fin.val_one] at hv
     omega
   have hunb :
       Complex.normSq
-        (QuantumAlgorithm.Inner
+        (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
           (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))
-          (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
-    hFam.2 1 (QuantumAlgorithm.MUB6Global.extraIndex p.1) hne1
+          (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
+    hFam.2 1 (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1
       ((SignedSeed.centerColPerm b_sign).symm j) p.2
   exact ⟨canonical_column_ball_candidate_center_overlap_bound j (1 / 36) vc sc
       (by norm_num) hsc
       (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))
-      (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)
       (hColBall j) hψ hunb,
     centerPerturbedCandidate_inBall_center_overlap_bound (1 / 6) vc sc hsc
-      (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) (hCan p) hψ j⟩
+      (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) (hCan p) hψ j⟩
 
 /-- Analytic Stage C `U`-graph compatibility predicate between the `j`-th canonical column ball
 `(canonicalColumnPhase j, 1 / 36)` and a candidate cycle ball `(vc, sc)`. -/
 def canonicalColumnCandidateUCompatible
-    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
-  |‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (j : Fin 6) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
     (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc)
 
 /-- Monotonicity of `canonicalColumnCandidateUCompatible` in the candidate ball radius `sc`. -/
 theorem canonicalColumnCandidateUCompatible_mono
-    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ}
+    (j : Fin 6) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) {sc sc' : ℝ}
     (hle : sc ≤ sc')
     (h : canonicalColumnCandidateUCompatible j vc sc) :
     canonicalColumnCandidateUCompatible j vc sc' := by
@@ -1782,22 +1786,22 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B_can ∧
+      ∃ B_can : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
-          QuantumAlgorithm.MUB6Global.InBall
+          QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (canonicalColumnPhase j) (1 / 36)
             (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
-          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
             0 ≤ sc →
-            QuantumAlgorithm.MUB6Global.InBall vc sc
-              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
+              (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc sc) ∧
           (∀ (k : Fin 6) (sc : ℝ),
             0 ≤ sc → sc ≤ 1 / 36 →
-            ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) sc
-              (B_can (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+            ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) sc
+              (B_can (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) := by
   obtain ⟨b_sign, hgood, B_can, hFam, hColBall, hObs⟩ :=
     four_basis_signed_seed_canonical_column_candidate_overlap_bound
       b hb s hEnergy hE hB hC
@@ -1813,17 +1817,17 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
 `(vc, sc)`. -/
 def fullCenterColumnCandidateUCompatible
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
-  |‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
     (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc)
 
 /-- Monotonicity of `fullCenterColumnCandidateUCompatible` in the candidate ball radius `sc`. -/
 theorem fullCenterColumnCandidateUCompatible_mono
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) {sc sc' : ℝ}
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) {sc sc' : ℝ}
     (hle : sc ≤ sc')
     (h : fullCenterColumnCandidateUCompatible b j vc sc) :
     fullCenterColumnCandidateUCompatible b j vc sc' := by
@@ -1835,14 +1839,14 @@ theorem fullCenterColumnCandidateUCompatible_mono
 and an arbitrary candidate phase `vc`. -/
 theorem cycleVector_fullCenterColumnPhase_candidate_inner_eq
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc) =
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) =
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
-      (QuantumAlgorithm.MUB6Global.cycleVector
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (permutePhase6 (SignedSeed.centerRowPerm b) vc)) := by
   rw [← inner_permuteState (SignedSeed.centerRowPerm b),
     permuteState_cycleVector, permuteState_cycleVector,
@@ -1853,7 +1857,7 @@ row/column permutation to `canonicalColumnCandidateUCompatible` for column `cent
 and permuted candidate phase `permutePhase6 (centerRowPerm b) vc`. -/
 theorem fullCenterColumnCandidateUCompatible_permutePhase6_iff
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) :
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) :
     fullCenterColumnCandidateUCompatible b j vc sc ↔
       canonicalColumnCandidateUCompatible
         (SignedSeed.centerColPerm b j)
@@ -1898,51 +1902,51 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.QState (Fin 6),
-        QuantumAlgorithm.MUB.IsFamily B ∧
-        (∀ j : Fin 6, B 0 j = QuantumAlgorithm.Ket j) ∧
+      ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+        QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        (∀ j : Fin 6, B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
         (∀ j : Fin 6,
-          QuantumAlgorithm.MUB6Global.InBall
+          QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j)) ∧
-        (∀ p : QuantumAlgorithm.MUB6Global.Slot,
-          (∀ (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ),
+        (∀ p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
             0 ≤ sc →
-            QuantumAlgorithm.MUB6Global.InBall vc sc
-              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2) →
+            QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
+              (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc sc) ∧
           (∀ (k : Fin 6) (sc : ℝ),
             0 ≤ sc → sc ≤ 1 / 36 →
-            ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b_sign k) sc
-              (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))) := by
+            ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b_sign k) sc
+              (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) := by
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨hCol, hRow, hFlat, _hR0, _hC0, ⟨B, hFam, hB0, hB1, _hCan⟩⟩
   obtain ⟨b_sign, hgood, hcols⟩ :=
     SignedSeed.actual_source_columns_in_cycle_ball
       (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
   have hColBall (j : Fin 6) :
-      QuantumAlgorithm.MUB6Global.InBall
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
         (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j) := by
     rw [hB1 j]
     exact hcols j
-  have hU (p : QuantumAlgorithm.MUB6Global.Slot)
-      (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
-      (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc
-        (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2))
+  have hU (p : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot)
+      (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
+      (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
+        (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))
       (j : Fin 6) :
       fullCenterColumnCandidateUCompatible b_sign j vc sc := by
-    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.MUB6Global.extraIndex p.1 := by
+    have hne1 : (1 : Fin 4) ≠ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1 := by
       intro he
       have hv := congrArg Fin.val he
-      simp only [QuantumAlgorithm.MUB6Global.extraIndex, Fin.val_one] at hv
+      simp only [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex, Fin.val_one] at hv
       omega
     have hunb :
         Complex.normSq
-          (QuantumAlgorithm.Inner (B 1 j)
-            (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
-      hFam.2 1 (QuantumAlgorithm.MUB6Global.extraIndex p.1) hne1 j p.2
+          (QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (B 1 j)
+            (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
+      hFam.2 1 (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1 j p.2
     exact fullCenter_column_ball_candidate_center_overlap_bound
       b_sign j (1 / 36) vc sc (by norm_num) hsc
-      (B 1 j) (B (QuantumAlgorithm.MUB6Global.extraIndex p.1) p.2)
+      (B 1 j) (B (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)
       (hColBall j) hψ hunb
   refine ⟨b_sign, hgood, B, hFam, hB0, hColBall, fun p => ⟨hU p, ?_⟩⟩
   intro k sc hsc0 hsc_le hψ
@@ -1955,38 +1959,38 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
 canonical column `canonicalColumnPhase j` and a candidate cycle ball `(vc, sc)` at Frobenius
 radius `r_H`. -/
 def canonicalFrobeniusCandidateCompatible
-    (r_H : ℝ) (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
-  |‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (canonicalColumnPhase j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
-    QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+    (r_H : ℝ) (j : Fin 6) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
       (2 * Real.pi / Real.sqrt 6) * sc
 
 /-- At Frobenius radius `r_H = 1 / 6`, the center overlap perturbation budget
 `sixthAmplitude * (1 / 6)` is strictly tighter than the `1 / 36` column cycle-ball budget
 `(2π / √6) * (1 / 36)` because `3 < π`. -/
 theorem frobenius_one_div_six_lt_column_ball_one_div_36 :
-    QuantumAlgorithm.MUB.sixthAmplitude * (1 / 6 : ℝ) <
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) <
       (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) := by
   have hsqrt6_pos : (0 : ℝ) < Real.sqrt 6 := Real.sqrt_pos.mpr (by norm_num)
-  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.MUB.sixthAmplitude := by
+  have hsixth_eq : 1 / Real.sqrt 6 = QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     rw [div_eq_iff (ne_of_gt hsqrt6_pos)]
     exact sixthAmplitude_mul_sqrt6.symm
   have hrewrite :
       (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) =
-        (Real.pi / 18) * QuantumAlgorithm.MUB.sixthAmplitude := by
+        (Real.pi / 18) * QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     calc
       (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) =
           (Real.pi / 18) * (1 / Real.sqrt 6) := by ring
-      _ = (Real.pi / 18) * QuantumAlgorithm.MUB.sixthAmplitude := by rw [hsixth_eq]
+      _ = (Real.pi / 18) * QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by rw [hsixth_eq]
   rw [hrewrite]
-  have hsixth_pos := QuantumAlgorithm.MUB.sixthAmplitude_pos
+  have hsixth_pos := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos
   nlinarith [Real.pi_gt_three]
 
 /-- Frobenius candidate compatibility at `r_H = 1 / 6` implies `canonicalColumnCandidateUCompatible`. -/
 theorem canonicalFrobeniusCandidateCompatible_imp_uCompatible
-    (j : Fin 6) (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (j : Fin 6) (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (h : canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc) :
     canonicalColumnCandidateUCompatible j vc sc := by
   unfold canonicalFrobeniusCandidateCompatible at h
@@ -1999,10 +2003,10 @@ lying in `InBall vc sc ψ` (`0 ≤ sc`) forces `(vc, sc)` to satisfy both
 `canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc` and
 `canonicalColumnCandidateUCompatible j vc sc` for all six canonical columns `j : Fin 6`. -/
 theorem centerPerturbedCandidate_inBall_imp_uCompatible
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
     canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc ∧
       canonicalColumnCandidateUCompatible j vc sc := by
   have hFrob : canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc :=
@@ -2013,9 +2017,9 @@ theorem centerPerturbedCandidate_inBall_imp_uCompatible
 can lie in any canonical column ball `InBall (canonicalColumnPhase k) sc` of radius `0 ≤ sc ≤ 1 / 36`. -/
 theorem centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le
     (k : Fin 6) {sc : ℝ} (hsc0 : 0 ≤ sc) (hsc_le : sc ≤ 1 / 36)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
-    ¬ QuantumAlgorithm.MUB6Global.InBall (canonicalColumnPhase k) sc ψ := by
+    ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) sc ψ := by
   intro hψ
   exact not_canonicalColumnCandidateUCompatible_canonicalColumnPhase_of_le k k hsc_le
     (centerPerturbedCandidate_inBall_imp_uCompatible
@@ -2024,21 +2028,21 @@ theorem centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le
 /-- Subtype of candidate ball indices `a : ι` whose cycle balls `(v a, s_ball a)` are
 simultaneously `U`-compatible with all six canonical columns `j : Fin 6`. -/
 abbrev CanonicalUCompatibleIndex {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) : Type _ :=
   {a : ι // ∀ j : Fin 6, canonicalColumnCandidateUCompatible j (v a) (s_ball a)}
 
 /-- **Stage C Automatic Candidate-Cover Pruning**: any cycle-ball cover `(v, s_ball)` of
 `CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)` with `0 ≤ s_ball a` automatically
 restricts to a cover indexed by the pruned subtype `CanonicalUCompatibleIndex v s_ball`. -/
 theorem centerPerturbedCandidate_cover_pruned_uCompatible
-    {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    {ι : Type*} (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
     ∃ a' : CanonicalUCompatibleIndex v s_ball,
-      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
   obtain ⟨a, ha⟩ := hcover ψ hCan
   exact ⟨⟨a, fun j =>
     (centerPerturbedCandidate_inBall_imp_uCompatible
@@ -2060,9 +2064,9 @@ theorem no_complete_four_bases_of_signed_seed_pruned_ball_graphs
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
-    (hno_pruned : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (hno_pruned : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
         (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1))
@@ -2070,7 +2074,7 @@ theorem no_complete_four_bases_of_signed_seed_pruned_ball_graphs
         (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
         (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1)))
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) :
     ¬ BasisMUBFamily b := by
   exact no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
     b s_seed hEnergy hE hB hC
@@ -2083,19 +2087,19 @@ theorem no_complete_four_bases_of_signed_seed_pruned_ball_graphs
 the tighter Frobenius overlap-compatibility condition `canonicalFrobeniusCandidateCompatible (1 / 6)`
 with every column `j : Fin 6` of `SignedSeed.canonicalCenter`. -/
 abbrev CanonicalFrobeniusCompatibleIndex {ι : Type*}
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) : Type _ :=
   {a : ι // ∀ j : Fin 6, canonicalFrobeniusCandidateCompatible (1 / 6) j (v a) (s_ball a)}
 
 /-- Canonical embedding from the Frobenius-compatible subtype into the `U`-compatible subtype. -/
 def canonicalFrobeniusCompatibleIndex_to_uCompatible
-    {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    {ι : Type*} (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalFrobeniusCompatibleIndex v s_ball) :
     CanonicalUCompatibleIndex v s_ball :=
   ⟨a'.1, fun j => canonicalFrobeniusCandidateCompatible_imp_uCompatible j (v a'.1) (s_ball a'.1) (a'.2 j)⟩
 
 /-- The canonical embedding `canonicalFrobeniusCompatibleIndex_to_uCompatible` is injective. -/
 theorem canonicalFrobeniusCompatibleIndex_to_uCompatible_injective
-    {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    {ι : Type*} (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
     Function.Injective (canonicalFrobeniusCompatibleIndex_to_uCompatible v s_ball) := by
   intro a₁ a₂ h
   exact Subtype.ext (congrArg (fun x : CanonicalUCompatibleIndex v s_ball => x.1) h)
@@ -2104,14 +2108,14 @@ theorem canonicalFrobeniusCompatibleIndex_to_uCompatible_injective
 with nonnegative radii automatically prunes to the tighter Frobenius-compatible subtype
 `CanonicalFrobeniusCompatibleIndex v s_ball`. -/
 theorem centerPerturbedCandidate_cover_pruned_frobeniusCompatible
-    {ι : Type*} (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    {ι : Type*} (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
     ∃ a' : CanonicalFrobeniusCompatibleIndex v s_ball,
-      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
   obtain ⟨a, ha⟩ := hcover ψ hCan
   exact ⟨⟨a, fun j =>
     (centerPerturbedCandidate_inBall_imp_uCompatible
@@ -2130,9 +2134,9 @@ theorem no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs : ∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10)
-    (hno_frob : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (hno_frob : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
         (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1))
@@ -2140,7 +2144,7 @@ theorem no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
         (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
         (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1)))
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ) :
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) :
     ¬ BasisMUBFamily b := by
   exact no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
     b s_seed hEnergy hE hB hC
@@ -2153,19 +2157,19 @@ theorem no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
 at Frobenius radius `r_H` and a Stage C candidate ball `(vc, sc)`. -/
 def fullCenterFrobeniusCandidateCompatible
     (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) : Prop :=
-  |‖QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (fullCenterColumnPhase b j))
-      (QuantumAlgorithm.MUB6Global.cycleVector vc)‖ -
-    QuantumAlgorithm.MUB.sixthAmplitude| ≤
-    QuantumAlgorithm.MUB.sixthAmplitude * r_H +
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
+  |‖QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+    QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
       (2 * Real.pi / Real.sqrt 6) * sc
 
 /-- Permutation equivariance of `fullCenterFrobeniusCandidateCompatible` with
 `canonicalFrobeniusCandidateCompatible`. -/
 theorem fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
     (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) :
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) :
     fullCenterFrobeniusCandidateCompatible b r_H j vc sc ↔
       canonicalFrobeniusCandidateCompatible r_H
         (SignedSeed.centerColPerm b j)
@@ -2177,7 +2181,7 @@ theorem fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
 `fullCenterColumnCandidateUCompatible`. -/
 theorem fullCenterFrobeniusCandidateCompatible_imp_uCompatible
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ)
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (h : fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc) :
     fullCenterColumnCandidateUCompatible b j vc sc := by
   unfold fullCenterFrobeniusCandidateCompatible at h
@@ -2190,10 +2194,10 @@ and `InBall vc sc ψ` (`0 ≤ sc`) forces both `fullCenterFrobeniusCandidateComp
 and `fullCenterColumnCandidateUCompatible b j vc sc` for every column `j : Fin 6`. -/
 theorem fullCenter_perturbedCandidate_inBall_imp_uCompatible
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
-    (vc : QuantumAlgorithm.MUB6Global.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ)
-    (hψ : QuantumAlgorithm.MUB6Global.InBall vc sc ψ) (j : Fin 6) :
+    (hψ : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
     fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc ∧
       fullCenterColumnCandidateUCompatible b j vc sc := by
   have hFrob : fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc :=
@@ -2206,9 +2210,9 @@ when `0 ≤ sc ≤ 1 / 36`. -/
 theorem fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
     (k : Fin 6) {sc : ℝ} (hsc0 : 0 ≤ sc) (hsc_le : sc ≤ 1 / 36)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
-    ¬ QuantumAlgorithm.MUB6Global.InBall (fullCenterColumnPhase b k) sc ψ := by
+    ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b k) sc ψ := by
   intro hψ
   exact not_fullCenterColumnCandidateUCompatible_fullCenterColumnPhase_of_le b k k hsc_le
     (fullCenter_perturbedCandidate_inBall_imp_uCompatible
@@ -2219,7 +2223,7 @@ simultaneously `U`-compatible with all six columns `j : Fin 6` of `SignedSeed.fu
 at column cycle radius `1 / 36`. -/
 abbrev FullCenterUCompatibleIndex {ι : Type*}
     (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) : Type _ :=
   {a : ι // ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b j (v a) (s_ball a)}
 
 /-- Subtype of candidate ball indices `a : ι` whose cycle balls `(v a, s_ball a)` satisfy
@@ -2227,14 +2231,14 @@ the tighter Frobenius overlap-compatibility predicate `fullCenterFrobeniusCandid
 with all six columns `j : Fin 6` of `SignedSeed.fullCenter b`. -/
 abbrev FullCenterFrobeniusCompatibleIndex {ι : Type*}
     (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) : Type _ :=
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) : Type _ :=
   {a : ι // ∀ j : Fin 6, fullCenterFrobeniusCandidateCompatible b (1 / 6) j (v a) (s_ball a)}
 
 /-- Canonical embedding from the 8-center Frobenius-compatible subtype into the 8-center
 `U`-compatible subtype. -/
 def fullCenterFrobeniusCompatibleIndex_to_uCompatible
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
     FullCenterUCompatibleIndex b v s_ball :=
   ⟨a'.1, fun j =>
@@ -2243,7 +2247,7 @@ def fullCenterFrobeniusCompatibleIndex_to_uCompatible
 /-- The canonical embedding `fullCenterFrobeniusCompatibleIndex_to_uCompatible` is injective. -/
 theorem fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
     Function.Injective (fullCenterFrobeniusCompatibleIndex_to_uCompatible b v s_ball) := by
   intro a₁ a₂ h
   exact Subtype.ext (congrArg (fun x : FullCenterUCompatibleIndex b v s_ball => x.1) h)
@@ -2252,7 +2256,7 @@ theorem fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
 `CanonicalUCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
 def fullCenterUCompatibleIndex_to_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterUCompatibleIndex b v s_ball) :
     CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
@@ -2267,7 +2271,7 @@ def fullCenterUCompatibleIndex_to_canonical
 back to `FullCenterUCompatibleIndex b v s_ball`. -/
 def canonicalUCompatibleIndex_to_fullCenter
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
     FullCenterUCompatibleIndex b v s_ball :=
@@ -2280,7 +2284,7 @@ def canonicalUCompatibleIndex_to_fullCenter
 `fullCenterUCompatibleIndex_to_canonical`. -/
 theorem fullCenterUCompatibleIndex_to_canonical_left_inv
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterUCompatibleIndex b v s_ball) :
     canonicalUCompatibleIndex_to_fullCenter b v s_ball
       (fullCenterUCompatibleIndex_to_canonical b v s_ball a') = a' :=
@@ -2290,7 +2294,7 @@ theorem fullCenterUCompatibleIndex_to_canonical_left_inv
 `CanonicalFrobeniusCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
 def fullCenterFrobeniusCompatibleIndex_to_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
     CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
@@ -2305,7 +2309,7 @@ def fullCenterFrobeniusCompatibleIndex_to_canonical
 back to `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
 def canonicalFrobeniusCompatibleIndex_to_fullCenter
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
     FullCenterFrobeniusCompatibleIndex b v s_ball :=
@@ -2318,7 +2322,7 @@ def canonicalFrobeniusCompatibleIndex_to_fullCenter
 `fullCenterFrobeniusCompatibleIndex_to_canonical`. -/
 theorem fullCenterFrobeniusCompatibleIndex_to_canonical_left_inv
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterFrobeniusCompatibleIndex b v s_ball) :
     canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball
       (fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball a') = a' :=
@@ -2330,14 +2334,14 @@ signed center `b` (`goodSigns b = true`), any cycle-ball cover `(v, s_ball)` of
 restricts to a cover indexed by `FullCenterUCompatibleIndex b v s_ball`. -/
 theorem fullCenter_perturbedCandidate_cover_pruned_uCompatible
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
     ∃ a' : FullCenterUCompatibleIndex b v s_ball,
-      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
   obtain ⟨a, ha⟩ := hcover ψ hCan
   exact ⟨⟨a, fun j =>
     (fullCenter_perturbedCandidate_inBall_imp_uCompatible
@@ -2349,14 +2353,14 @@ unitary signed center `b` (`goodSigns b = true`), any cycle-ball cover `(v, s_ba
 restricts to a cover indexed by the tighter `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
 theorem fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (ψ : QuantumAlgorithm.QState (Fin 6))
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (ψ : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
     ∃ a' : FullCenterFrobeniusCompatibleIndex b v s_ball,
-      QuantumAlgorithm.MUB6Global.InBall (v a'.1) (s_ball a'.1) ψ := by
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
   obtain ⟨a, ha⟩ := hcover ψ hCan
   exact ⟨⟨a, fun j =>
     (fullCenter_perturbedCandidate_inBall_imp_uCompatible
@@ -2366,7 +2370,7 @@ theorem fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
 `fullCenterUCompatibleIndex_to_canonical`. -/
 theorem fullCenterUCompatibleIndex_to_canonical_right_inv
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
     fullCenterUCompatibleIndex_to_canonical b v s_ball
@@ -2377,7 +2381,7 @@ theorem fullCenterUCompatibleIndex_to_canonical_right_inv
 `fullCenterFrobeniusCompatibleIndex_to_canonical`. -/
 theorem fullCenterFrobeniusCompatibleIndex_to_canonical_right_inv
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball) :
     fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball
@@ -2388,7 +2392,7 @@ theorem fullCenterFrobeniusCompatibleIndex_to_canonical_right_inv
 `CanonicalUCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
 def fullCenterUCompatibleIndex_equiv_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
     FullCenterUCompatibleIndex b v s_ball ≃
       CanonicalUCompatibleIndex
         (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball where
@@ -2401,7 +2405,7 @@ def fullCenterUCompatibleIndex_equiv_canonical
 `CanonicalFrobeniusCompatibleIndex (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball`. -/
 def fullCenterFrobeniusCompatibleIndex_equiv_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
     FullCenterFrobeniusCompatibleIndex b v s_ball ≃
       CanonicalFrobeniusCompatibleIndex
         (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball where
@@ -2417,14 +2421,14 @@ suffices to exclude `BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_fullCenter_pruned_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hs : ∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : FullCenterUCompatibleIndex b0 v s_ball => v a'.1)
         (fun a' : FullCenterUCompatibleIndex b0 v s_ball => s_ball a'.1))
@@ -2447,14 +2451,14 @@ of `SignedSeed.fullCenter b0`, excluding `TwoSixPattern` on the tighter subtype
 theorem no_complete_four_bases_of_fullCenter_frobenius_pruned_ball_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hs : ∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (hno : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (hno : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => v a'.1)
         (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => s_ball a'.1))
@@ -2474,13 +2478,13 @@ theorem no_complete_four_bases_of_fullCenter_frobenius_pruned_ball_graphs
 inner product of their `cycleVector` states. -/
 theorem cycleVector_permutePhase6_inner_eq
     (σ : Equiv.Perm (Fin 6))
-    (va vc : QuantumAlgorithm.MUB6Global.Phase6) :
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector (permutePhase6 σ va))
-      (QuantumAlgorithm.MUB6Global.cycleVector (permutePhase6 σ vc)) =
-    QuantumAlgorithm.Inner
-      (QuantumAlgorithm.MUB6Global.cycleVector va)
-      (QuantumAlgorithm.MUB6Global.cycleVector vc) := by
+    (va vc : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ va))
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ vc)) =
+    QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
+      (QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) := by
   rw [← permuteState_cycleVector σ va, ← permuteState_cycleVector σ vc,
     inner_permuteState σ]
 
@@ -2488,7 +2492,7 @@ theorem cycleVector_permutePhase6_inner_eq
 invariant under simultaneous coordinate permutation `permutePhase6 σ`. -/
 theorem ballPairOrthogonalGraph_permutePhase6_iff
     {ι : Type*} (σ : Equiv.Perm (Fin 6))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) :
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) :
     ballPairOrthogonalGraph (fun i => permutePhase6 σ (v i)) s a c ↔
       ballPairOrthogonalGraph v s a c := by
   unfold ballPairOrthogonalGraph
@@ -2498,7 +2502,7 @@ theorem ballPairOrthogonalGraph_permutePhase6_iff
 invariant under simultaneous coordinate permutation `permutePhase6 σ`. -/
 theorem ballPairUnbiasedGraph_permutePhase6_iff
     {ι : Type*} (σ : Equiv.Perm (Fin 6))
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s : ι → ℝ) (a c : ι) :
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) :
     ballPairUnbiasedGraph (fun i => permutePhase6 σ (v i)) s a c ↔
       ballPairUnbiasedGraph v s a c := by
   unfold ballPairUnbiasedGraph
@@ -2509,7 +2513,7 @@ theorem ballPairUnbiasedGraph_permutePhase6_iff
 `FullCenterUCompatibleIndex b v s_ball`. -/
 theorem ballPairOrthogonalGraph_fullCenterUCompatibleIndex_to_canonical_iff
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterUCompatibleIndex b v s_ball) :
     ballPairOrthogonalGraph
       (fun x : CanonicalUCompatibleIndex
@@ -2530,7 +2534,7 @@ theorem ballPairOrthogonalGraph_fullCenterUCompatibleIndex_to_canonical_iff
 `FullCenterUCompatibleIndex b v s_ball`. -/
 theorem ballPairUnbiasedGraph_fullCenterUCompatibleIndex_to_canonical_iff
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterUCompatibleIndex b v s_ball) :
     ballPairUnbiasedGraph
       (fun x : CanonicalUCompatibleIndex
@@ -2551,7 +2555,7 @@ theorem ballPairUnbiasedGraph_fullCenterUCompatibleIndex_to_canonical_iff
 `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
 theorem ballPairOrthogonalGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_iff
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterFrobeniusCompatibleIndex b v s_ball) :
     ballPairOrthogonalGraph
       (fun x : CanonicalFrobeniusCompatibleIndex
@@ -2572,7 +2576,7 @@ theorem ballPairOrthogonalGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_
 `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
 theorem ballPairUnbiasedGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_iff
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterFrobeniusCompatibleIndex b v s_ball) :
     ballPairUnbiasedGraph
       (fun x : CanonicalFrobeniusCompatibleIndex
@@ -2605,16 +2609,16 @@ theorem no_complete_four_bases_of_signed_seed_fullCenter_pruned_ball_graphs
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
     (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
     (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
     (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+        ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ)
     (hno : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0) => v b0 a'.1)
           (fun a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0) => s_ball b0 a'.1))
@@ -2647,16 +2651,16 @@ theorem no_complete_four_bases_of_signed_seed_fullCenter_frobenius_pruned_ball_g
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
     (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
     (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
     (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+        ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ)
     (hno : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0) => v b0 a'.1)
           (fun a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0) => s_ball b0 a'.1))
@@ -2679,8 +2683,8 @@ theorem twoSixPattern_map_of_imp
     (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop)
     (hO : ∀ a c, Oα a c → Oβ (f a) (f c))
     (hU : ∀ a c, Uα a c → Uβ (f a) (f c))
-    (h : QuantumAlgorithm.MUB6Global.TwoSixPattern Oα Uα) :
-    QuantumAlgorithm.MUB6Global.TwoSixPattern Oβ Uβ := by
+    (h : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oα Uα) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oβ Uβ := by
   rcases h with ⟨label, hO_pat, hU_pat⟩
   exact ⟨⟨fun p => f (label p), hf.comp label.injective⟩,
     fun r i j hij => hO (label (r, i)) (label (r, j)) (hO_pat r i j hij),
@@ -2693,8 +2697,8 @@ theorem twoSixPattern_equiv_iff
     (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop)
     (hO : ∀ a c, Oβ (e a) (e c) ↔ Oα a c)
     (hU : ∀ a c, Uβ (e a) (e c) ↔ Uα a c) :
-    QuantumAlgorithm.MUB6Global.TwoSixPattern Oβ Uβ ↔
-      QuantumAlgorithm.MUB6Global.TwoSixPattern Oα Uα := by
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oβ Uβ ↔
+      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oα Uα := by
   constructor
   · apply twoSixPattern_map_of_imp e.symm e.symm.injective Oβ Uβ Oα Uα
     · intro b₁ b₂ hb
@@ -2711,8 +2715,8 @@ theorem twoSixPattern_equiv_iff
 on `FullCenterUCompatibleIndex b v s_ball`. -/
 theorem twoSixPattern_fullCenterUCompatibleIndex_iff_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
-    QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalUCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
@@ -2723,7 +2727,7 @@ theorem twoSixPattern_fullCenterUCompatibleIndex_iff_canonical
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
           permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
         (fun x => s_ball x.1)) ↔
-    QuantumAlgorithm.MUB6Global.TwoSixPattern
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
         (fun x => s_ball x.1))
@@ -2755,8 +2759,8 @@ theorem twoSixPattern_fullCenterUCompatibleIndex_iff_canonical
 holds on `FullCenterFrobeniusCompatibleIndex b v s_ball`. -/
 theorem twoSixPattern_fullCenterFrobeniusCompatibleIndex_iff_canonical
     {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ) :
-    QuantumAlgorithm.MUB6Global.TwoSixPattern
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ) :
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalFrobeniusCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
@@ -2767,7 +2771,7 @@ theorem twoSixPattern_fullCenterFrobeniusCompatibleIndex_iff_canonical
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
           permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
         (fun x => s_ball x.1)) ↔
-    QuantumAlgorithm.MUB6Global.TwoSixPattern
+    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
         (fun x => s_ball x.1))
@@ -2804,14 +2808,14 @@ suffices to exclude `BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_fullCenter_pruned_via_canonical_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hs : ∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (hno_can : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (hno_can : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalUCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
@@ -2837,14 +2841,14 @@ suffices to exclude `BasisMUBFamily b`. -/
 theorem no_complete_four_bases_of_fullCenter_frobenius_pruned_via_canonical_graphs
     {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool) (hb0 : SignedSeed.goodSigns b0 = true)
-    (v : ι → QuantumAlgorithm.MUB6Global.Phase6) (s_ball : ι → ℝ)
-    (hFrob : QuantumAlgorithm.spectralFrobenius
+    (v : ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (hFrob : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6)
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hs : ∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-      ∃ a, QuantumAlgorithm.MUB6Global.InBall (v a) (s_ball a) ψ)
-    (hno_can : ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
+    (hno_can : ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalFrobeniusCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
@@ -2877,16 +2881,16 @@ theorem no_complete_four_bases_of_signed_seed_fullCenter_pruned_via_canonical_gr
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
     (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
     (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
     (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+        ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ)
     (hno_can : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalUCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
@@ -2919,16 +2923,16 @@ theorem no_complete_four_bases_of_signed_seed_fullCenter_frobenius_pruned_via_ca
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.MUB6Global.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
     (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ)
     (hs0 : ∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a)
     (hs : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QuantumAlgorithm.MUB6Global.InBall (v b0 a) (s_ball b0 a) ψ)
+        ∃ a, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ)
     (hno_can : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QuantumAlgorithm.MUB6Global.TwoSixPattern
+      ¬ QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalFrobeniusCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>

@@ -4,7 +4,8 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import QuantumAlgorithm.Foundations.Channels.TensorOperatorNorm
+import QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.TensorOperatorNorm.TensorOperatorNorm
+open QuantumAlgorithm.Foundations.ReferenceError.RefTraceError
 
 /-!
 # Completion comparison operator bounds
@@ -50,7 +51,7 @@ private theorem norm_isometry_fin2 {K : Matrix (Fin 4) (Fin 2) ℂ}
     (hK : Kᴴ * K = (1 : Matrix (Fin 2) (Fin 2) ℂ)) : ‖K‖ = 1 := by
   have hsq : ‖K‖ * ‖K‖ = 1 := by
     rw [← Matrix.l2_opNorm_conjTranspose_mul_self K, hK]
-    exact QuantumAlgorithm.l2_norm_one_eq
+    exact QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq
   have hpow : ‖K‖ ^ 2 = 1 := by nlinarith
   rcases (sq_eq_one_iff (a := ‖K‖)).mp hpow with h | h
   · exact h
@@ -60,7 +61,7 @@ private theorem norm_isometry_fin2' {K : Matrix (Fin 2) (Fin 2) ℂ}
     (hK : Kᴴ * K = (1 : Matrix (Fin 2) (Fin 2) ℂ)) : ‖K‖ = 1 := by
   have hsq : ‖K‖ * ‖K‖ = 1 := by
     rw [← Matrix.l2_opNorm_conjTranspose_mul_self K, hK]
-    exact QuantumAlgorithm.l2_norm_one_eq
+    exact QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq
   have hpow : ‖K‖ ^ 2 = 1 := by nlinarith
   rcases (sq_eq_one_iff (a := ‖K‖)).mp hpow with h | h
   · exact h

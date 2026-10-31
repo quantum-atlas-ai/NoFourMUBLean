@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFiniteSourceCover
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Absorption binds both existing source-cover endpoints at their complete
 input types. This adds no exclusion claim and preserves nonzero fixtures. -/
@@ -27,12 +28,12 @@ example : ∃ ja : Fin 128, ∃ jt : Fin 64, ∃ jb jc : Fin 256,
       (2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 256)) (mixAngle jt)
       (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
       (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-    QuantumAlgorithm.spectralFrobenius (completionBlockD H - comparison U) < 1 / 8 :=
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - comparison U) < 1 / 8 :=
   actual_source_covered_by_surviving_cells H s hFlat hColumn hRow hEnergy hE hB hC
 
 example : ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
     vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.spectralFrobenius (completionBlockD H - comparison (vertex b))
+    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - comparison (vertex b))
       ≤ (8 + 17 * Real.sqrt 6) / 64 :=
   actual_source_covered_by_eight_centers H s hFlat hColumn hRow hEnergy hE hB hC
 

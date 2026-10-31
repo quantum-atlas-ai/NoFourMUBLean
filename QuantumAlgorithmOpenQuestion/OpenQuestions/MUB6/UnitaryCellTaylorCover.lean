@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCellCover
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCycleRadianBridge
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCellTaylor
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
@@ -21,9 +22,9 @@ theorem unitary_uniform_cell_taylor_cover
       let B := 2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / (N : ℝ))
       let G := 2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / (N : ℝ))
       V = unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) ∧
-      QuantumAlgorithm.spectralFrobenius (V - unitaryRadianMatrix A T B G) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - unitaryRadianMatrix A T B G) ≤
         Real.sqrt 6 * (Real.pi / (N : ℝ)) ∧
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (V - unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
         Real.sqrt 42 / 2 * (Real.pi / (N : ℝ)) ^ 2 := by
   obtain ⟨alpha, t, beta, gamma, ja, jt, jb, jc, hRepresentation,

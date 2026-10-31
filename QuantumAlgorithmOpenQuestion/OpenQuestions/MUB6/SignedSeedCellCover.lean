@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSlabs
 import Mathlib.Analysis.Real.Pi.Bounds
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
@@ -75,7 +76,7 @@ lemma mixing_right (j : Fin 64) (hj : 40 ≤ j.val) :
 theorem rejected_cell_has_no_flat_completion (j : Fin 64) (hj : rejectMixing j = true)
     (a b c : ℝ) (A : Matrix (Fin 4) (Fin 4) ℂ)
     (hFlat : ∀ i k, Complex.normSq (A i k) = 1) :
-    ¬ QuantumAlgorithm.spectralFrobenius
+    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a (mixAngle j) b c)) ≤ 1/8 := by
   have h : j.val ≤ 23 ∨ 40 ≤ j.val := of_decide_eq_true hj
   rcases h with hl | hr

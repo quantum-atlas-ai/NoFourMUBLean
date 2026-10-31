@@ -1,10 +1,14 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
+open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Exact rational joint-coordinate exclusion for column orthogonality. -/
 
 namespace QuantumAlgorithm.MUBCover
 
-open RationalBoxCover
+
 open scoped Matrix
 
 /-- Real product enclosure from two closed translated intervals. -/
@@ -107,11 +111,11 @@ theorem unitary_column_real_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).re +
        (entry t (m,r,i)).im * (entry t (m,r,j)).im)) = 0 := by
-  have hor := MUB.orthonormalColumns_of_unitary (selected t m)
+  have hor := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
-  have hzero : Inner (fun r => selected t m r i)
+  have hzero : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [MUB.OrthonormalColumns, hij] using hor i j
+    simpa [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hr := congrArg Complex.re hzero
   simpa [entry_selected, Complex.mul_re, RCLike.star_def] using hr

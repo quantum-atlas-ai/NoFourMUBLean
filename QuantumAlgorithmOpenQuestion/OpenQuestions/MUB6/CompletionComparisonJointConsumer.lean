@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonMidpointConsumer
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! A single generated cell retains both the G53 distance evidence and G57
 operator bounds. This is a conditional geometric composition, not an accepted
@@ -48,7 +49,7 @@ theorem completion_phase_cell_z_and_operator_bounds
     let Y := KCᴴ * completionBlockD H * KB
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
       ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N,
         let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (N : ℝ))
         let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (N : ℝ))
@@ -63,8 +64,8 @@ theorem completion_phase_cell_z_and_operator_bounds
           (Matrix.fromCols C0 D).submatrix id
             (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6).symm
         U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-        QuantumAlgorithm.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-        QuantumAlgorithm.spectralFrobenius (completionBlockD H - D) ≤
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
           Real.sqrt ((Rs * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) ∧
         ‖R‖ ≤ max (Real.sqrt 6)
           (‖C0‖ * Real.sqrt (1 + (‖E0‖ / mB) ^ 2)) ∧

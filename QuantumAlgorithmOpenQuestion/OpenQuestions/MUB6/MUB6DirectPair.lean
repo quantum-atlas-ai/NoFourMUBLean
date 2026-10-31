@@ -1,6 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalPhase
-import QuantumAlgorithm.Papers.MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026.MUB6DirectCenters
-import QuantumAlgorithm.Papers.MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026.MUB6A119Certificate
+import QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters.MUB6DirectCenters
+import QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.MUB6A119Certificate
+open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate
+open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
 namespace QuantumAlgorithm.MUB6Phase.Exact
 
@@ -24,7 +27,7 @@ def PairPass (a b : Fin 48) : Prop :=
 instance (a b : Fin 48) : Decidable (PairPass a b) := inferInstanceAs (Decidable (_ ∨ _))
 
 def RowPass (a : Fin 48) : Prop :=
-  ∀ b : Fin 48, a ≤ b → MUB6A119.Edge a b ∨ PairPass a b
+  ∀ b : Fin 48, a ≤ b → QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b
 instance (a : Fin 48) : Decidable (RowPass a) :=
-  inferInstanceAs (Decidable (∀ b : Fin 48, a ≤ b → MUB6A119.Edge a b ∨ PairPass a b))
+  inferInstanceAs (Decidable (∀ b : Fin 48, a ≤ b → QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b))
 end QuantumAlgorithm.MUB6Phase.Exact

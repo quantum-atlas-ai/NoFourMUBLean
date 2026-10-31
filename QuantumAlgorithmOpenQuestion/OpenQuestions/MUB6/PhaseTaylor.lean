@@ -1,11 +1,12 @@
-import QuantumAlgorithm.Papers.QuantumLinearDifferentialEquations2017.Theorem5V2Aux2
+import QuantumAlgorithm.Papers.QLinearODE17.TaylorAnalysis.Theorem5V2Aux2.Theorem5V2Aux2
 import Mathlib.Tactic.NormNum
+open QuantumAlgorithm.Papers.QLinearODE17.TaylorAnalysis
 
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6
 
-open QuantumAlgorithm.Papers.QuantumLinearDifferentialEquations2017
+
 
 /-- The sharp global phase remainder is a specialization of the existing
 stable half-plane integral Taylor remainder. There is no small-angle premise. -/

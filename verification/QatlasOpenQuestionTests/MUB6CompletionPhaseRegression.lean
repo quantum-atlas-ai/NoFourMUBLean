@@ -4,6 +4,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.PolarComparator
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -124,7 +125,7 @@ example :
     let q := (Real.pi / 3) ^ 2 * (1 + (Astar ^ 2 + 6) / 2 ^ 2)
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤
         q / (Real.sqrt 6 + Real.sqrt (6 - q)) := by
   exact polar_deficit_comparator _ (by norm_num)
     actual_phased_deficit.1 actual_phased_deficit.2 pi_third_q_lt_six
@@ -173,7 +174,7 @@ example :
       QuantumAlgorithm.Tests.MUB6CompletionFixture.KC
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ 0 := by
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ 0 := by
   have h := polar_deficit_comparator _ (by norm_num : (0 : ℝ) < 6)
     actual_zero_deficit.1 actual_zero_deficit.2 (by norm_num : (0 : ℝ) < 6)
   simpa only [zero_div] using h

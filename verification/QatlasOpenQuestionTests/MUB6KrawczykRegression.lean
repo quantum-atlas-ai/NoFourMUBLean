@@ -1,8 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalKrawczyk
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseJacobian
+open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace Tests.MUB6KrawczykRegression
-open QuantumAlgorithm QuantumAlgorithm.MUB6Root QuantumAlgorithm.RationalBoxCover
+open QuantumAlgorithm QuantumAlgorithm.MUB6Root
 open scoped Matrix
 
 def parent : Box (Fin 1) := ⟨fun _ => 1,fun _ => 2⟩
@@ -40,14 +43,14 @@ example (x : Vec 1) (hx : parent.Contains x) (hz : quadratic x=0) :
 
 /-- A singular M=0 is sound and deliberately cannot discard any part of the input interval. -/
 example : imageBox parent {qWitness with M := 0} = parent := by
-  apply congrArg₂ Box.mk
+  apply congrArg₂ QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.mk
   · funext i; fin_cases i; decide +kernel
   · funext i; fin_cases i; decide +kernel
 
 example : ¬ valid parent {qWitness with D := fun _ _ => -1} := by decide +kernel
 
 /-- Actual MUB equations instantiate the derivative hypothesis; numerical bounds remain explicit. -/
-example (H : MUB.MatrixSix) (b : Box (Fin 5)) (w : Witness 5)
+example (H : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (b : Box (Fin 5)) (w : Witness 5)
     (hv : valid b w) (hb : Bounds (residual H) (jacobian H) b w)
     (θ : Vec 5) (hθ : b.Contains θ) (hsol : MUB6Phase.Exact.PhaseSolution H θ) :
     (imageBox b w).Contains θ :=

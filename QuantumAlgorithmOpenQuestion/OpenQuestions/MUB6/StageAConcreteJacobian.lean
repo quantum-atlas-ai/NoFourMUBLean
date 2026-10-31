@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SharedSeedPhaseEquations
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedFlatDirection
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedRemainderSupport
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCellCover
+open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!
 # Concrete 20×13 Stage-A Jacobian and Positive-Width Cell Exclusion
@@ -601,8 +602,8 @@ lemma sum_flattenMatrix4 {α : Type*} (M : Matrix (Fin 4) (Fin 4) α) (f : α �
 
 lemma sum_normSq_flattenMatrix4 (A : Matrix (Fin 4) (Fin 4) ℂ) :
     (∑ i : Fin 16, Complex.normSq (flattenMatrix4 A i)) =
-      QuantumAlgorithm.spectralFrobenius A ^ 2 := by
-  rw [sum_flattenMatrix4 A Complex.normSq, ← QuantumAlgorithm.spectralFrobenius_sq]
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A ^ 2 := by
+  rw [sum_flattenMatrix4 A Complex.normSq, ← QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
 
 lemma sum_row0FlatVector_mul (y0 : Fin 4 → ℝ) (g : Fin 16 → ℝ) :
     (∑ i : Fin 16, row0FlatVector y0 i * g i) =
@@ -1128,7 +1129,7 @@ theorem signed_seed_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1151,7 +1152,7 @@ theorem signed_seed_cell_stage_a_excluded
         (SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hZ
   have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
     div_nonneg Real.pi_pos.le (by norm_num)
@@ -1408,7 +1409,7 @@ theorem signed_seed_large_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1431,7 +1432,7 @@ theorem signed_seed_large_cell_stage_a_excluded
         (SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hZ
   have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
     div_nonneg Real.pi_pos.le (by norm_num)
@@ -1513,7 +1514,7 @@ theorem signed_seed_rejected_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1761,7 +1762,7 @@ theorem signed_seed_coupled_rejected_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1784,7 +1785,7 @@ theorem signed_seed_coupled_rejected_cell_stage_a_excluded
         (SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hZ
   have ha : Complex.normSq (-1 : ℂ) = 1 := by norm_num
   have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
@@ -2073,7 +2074,7 @@ theorem signed_seed_two_mode_rejected_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -2096,7 +2097,7 @@ theorem signed_seed_two_mode_rejected_cell_stage_a_excluded
         (SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hZ
   have ha : Complex.normSq (-1 : ℂ) = 1 := by norm_num
   have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
@@ -2210,7 +2211,7 @@ theorem actual_source_surviving_cells_via_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
@@ -2235,7 +2236,7 @@ theorem actual_source_surviving_cells_via_stage_a_jacobian
   let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
   have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
     dsimp [SignedSeed.mixAngle]; ring
-  have hz' : QuantumAlgorithm.spectralFrobenius
+  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
@@ -2266,7 +2267,7 @@ theorem actual_source_surviving_cells_via_stage_a_jacobian
       rw [stageALinearPerturbation_zero_zero, sub_zero]
       exact flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hd.le
   have hn : SignedSeed.rejectMixing jt = false := by
     cases he : SignedSeed.rejectMixing jt with
@@ -2438,7 +2439,7 @@ theorem actual_source_surviving_cells_via_coupled_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
@@ -2465,13 +2466,13 @@ theorem actual_source_surviving_cells_via_coupled_stage_a_jacobian
   let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
   have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
     dsimp [SignedSeed.mixAngle]; ring
-  have hz' : QuantumAlgorithm.spectralFrobenius
+  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
       min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
   have hd := hz'.trans_lt hb.2
-  have hd61 : QuantumAlgorithm.spectralFrobenius
+  have hd61 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 61 / 512 :=
     hz'.trans hb61
   have hf : ∀ i j, Complex.normSq (completionBlockD H i j) = 1 :=
@@ -2494,7 +2495,7 @@ theorem actual_source_surviving_cells_via_coupled_stage_a_jacobian
         flattenMatrix4 (completionBlockD H - SignedSeed.comparison U) i :=
       flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hd61
   have hVSq := sum_normSq_stageALinearPerturbation_coupled_le
     (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s hEnergy hExactX hExactY
@@ -2755,7 +2756,7 @@ theorem actual_source_surviving_cells_via_two_mode_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
@@ -2782,13 +2783,13 @@ theorem actual_source_surviving_cells_via_two_mode_stage_a_jacobian
   let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
   have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
     dsimp [SignedSeed.mixAngle]; ring
-  have hz' : QuantumAlgorithm.spectralFrobenius
+  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
       min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
   have hd := hz'.trans_lt hb.2
-  have hd27 : QuantumAlgorithm.spectralFrobenius
+  have hd27 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
     hz'.trans hb27
   have hf : ∀ i j, Complex.normSq (completionBlockD H i j) = 1 :=
@@ -2811,7 +2812,7 @@ theorem actual_source_surviving_cells_via_two_mode_stage_a_jacobian
         flattenMatrix4 (completionBlockD H - SignedSeed.comparison U) i :=
       flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hd27
   have hVSq := sum_normSq_stageALinearPerturbation_twoMode_le
     (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s hEnergy hExactX hExactY
@@ -3023,7 +3024,7 @@ theorem signed_seed_four_mode_rejected_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -3046,7 +3047,7 @@ theorem signed_seed_four_mode_rejected_cell_stage_a_excluded
         (SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hZ
   have ha : Complex.normSq (-1 : ℂ) = 1 := by norm_num
   have hh0 : (0 : ℝ) ≤ Real.pi / 256 :=
@@ -3113,7 +3114,7 @@ theorem actual_source_surviving_cells_via_four_mode_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
@@ -3140,13 +3141,13 @@ theorem actual_source_surviving_cells_via_four_mode_stage_a_jacobian
   let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
   have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
     dsimp [SignedSeed.mixAngle]; ring
-  have hz' : QuantumAlgorithm.spectralFrobenius
+  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
       min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
   have hd := hz'.trans_lt hb.2
-  have hd27 : QuantumAlgorithm.spectralFrobenius
+  have hd27 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
     hz'.trans hb27
   have hf : ∀ i j, Complex.normSq (completionBlockD H i j) = 1 :=
@@ -3169,7 +3170,7 @@ theorem actual_source_surviving_cells_via_four_mode_stage_a_jacobian
         flattenMatrix4 (completionBlockD H - SignedSeed.comparison U) i :=
       flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hd27
   have hVSq0 := sum_normSq_stageALinearPerturbation_fourMode_le
     w (signedSeedJTheta a (SignedSeed.mixAngle jt) b c) s hEnergy hExactX hExactY
@@ -3296,7 +3297,7 @@ theorem signed_seed_full_four_mode_rejected_cell_stage_a_excluded
               (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -3328,7 +3329,7 @@ theorem actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   actual_source_surviving_cells_via_four_mode_stage_a_jacobian
     signedSeedFullFourModeRowWeights
@@ -4702,7 +4703,7 @@ theorem actual_source_surviving_cells_via_general_box_stage_a_jacobian
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖ + 1 / 32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
@@ -4729,13 +4730,13 @@ theorem actual_source_surviving_cells_via_general_box_stage_a_jacobian
   let U := unitaryRadianMatrix a (SignedSeed.mixAngle jt) b c
   have heq : SignedSeed.mixAngle jt = 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 256) := by
     dsimp [SignedSeed.mixAngle]; ring
-  have hz' : QuantumAlgorithm.spectralFrobenius
+  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
       min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
   have hd := hz'.trans_lt hb.2
-  have hd27 : QuantumAlgorithm.spectralFrobenius
+  have hd27 : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
     hz'.trans hb27
   have hTheta : ∀ k : Fin 4, |(0 : ℝ)| ≤ Real.pi / 256 := by
@@ -4754,7 +4755,7 @@ theorem actual_source_surviving_cells_via_general_box_stage_a_jacobian
         flattenMatrix4 (completionBlockD H - SignedSeed.comparison U) i :=
       flattenMatrix4_sub (completionBlockD H) (SignedSeed.comparison U) i
     simp_rw [hSub, sum_normSq_flattenMatrix4]
-    exact (sq_le_sq₀ (QuantumAlgorithm.spectralFrobenius_nonneg _)
+    exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
       (by norm_num)).mpr hd27
   have hn : SignedSeed.rejectMixing jt = false := by
     cases he : SignedSeed.rejectMixing jt with
@@ -4789,7 +4790,7 @@ theorem actual_source_surviving_cells_via_general_box_full_four_mode_stage_a_jac
         (SignedSeed.mixAngle jt)
         (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
         (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-      QuantumAlgorithm.spectralFrobenius
+      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   actual_source_surviving_cells_via_general_box_stage_a_jacobian
     signedSeedFullFourModeRowWeights

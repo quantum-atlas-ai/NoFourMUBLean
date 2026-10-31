@@ -1,5 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithm.Foundations.Polynomial.ComplexBoxExclusion
+import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Coupled unit-circle exclusions at the dephased H boundary
@@ -12,7 +14,7 @@ supply a globally accepting certificate.
 -/
 
 namespace QuantumAlgorithm.MUBReducedCover
-open RationalBoxCover
+
 
 /-- false: row, true: column; only the independent H 4×4 corner occurs. -/
 abbrev HBoundaryWitness := Bool × Fin 4
@@ -148,11 +150,11 @@ theorem rejectHBoundaryRadial_sound (b : Box Coordinate)
   let z : ℂ := 1 + ∑ j : Fin 4, hValue t w j
   have hunit : Complex.normSq z = 1 := hBoundary_normSq t ht w
   obtain ⟨hre, him⟩ := hCenterRadius_sound b t hb w
-  have hu := ComplexBox.normSq_le_of_translated_abs_le z
+  have hu := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le z
     (hCenter b w false) (hCenter b w true)
     (hRadius b w false) (hRadius b w true)
     (by simpa [z] using hre) (by simpa [z] using him)
-  have hl := ComplexBox.normSq_ge_of_translated_abs_le z
+  have hl := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le z
     (hCenter b w false) (hCenter b w true)
     (hRadius b w false) (hRadius b w true)
     (by simpa [z] using hre) (by simpa [z] using him)
