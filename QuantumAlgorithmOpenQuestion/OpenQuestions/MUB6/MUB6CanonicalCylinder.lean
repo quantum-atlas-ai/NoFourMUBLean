@@ -1,7 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCenters
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Certificate
 
 /-! A concrete rational cylindrical exclusion rule on the lossless 132-real domain. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical

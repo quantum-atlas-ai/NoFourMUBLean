@@ -4,7 +4,6 @@ import QatlasOpenQuestionTests.MUB6KrawczykRegression
 open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
 open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace Tests.MUB6RootCoverRegression
 open QuantumAlgorithm QuantumAlgorithm.MUB6Root

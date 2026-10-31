@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
 import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Coupled unit-circle exclusions at the dephased H boundary

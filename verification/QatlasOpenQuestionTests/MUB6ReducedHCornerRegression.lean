@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedHCorner
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 A checkerboard ±1 retained H corner has entry moduli exactly one and

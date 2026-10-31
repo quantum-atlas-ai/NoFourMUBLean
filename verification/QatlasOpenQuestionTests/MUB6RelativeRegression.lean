@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RelativeExclusion
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Strict consumers for actual cross-matrix interval and Boolean certificate rules. -/
 namespace Tests.MUB6RelativeRegression

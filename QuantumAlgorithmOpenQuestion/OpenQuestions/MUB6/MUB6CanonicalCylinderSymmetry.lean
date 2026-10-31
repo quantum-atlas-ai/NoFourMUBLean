@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
 open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Nonvacuous anchoring and certified interchange of the two remaining matrices. -/
 namespace QuantumAlgorithm.MUBReducedCover.Canonical

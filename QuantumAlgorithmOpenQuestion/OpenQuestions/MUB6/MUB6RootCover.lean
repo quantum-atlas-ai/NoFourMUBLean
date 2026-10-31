@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalKrawczyk
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Finite closed-box coverage with zero-preserving contractions and no skipped branches. -/
 namespace QuantumAlgorithm.MUB6Root

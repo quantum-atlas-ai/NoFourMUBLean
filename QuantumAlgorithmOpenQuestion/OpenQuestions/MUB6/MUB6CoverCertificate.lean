@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6BoxExclusion
 import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 # Rational cover certificates for the unrestricted MUB6 matrix model

@@ -5,7 +5,6 @@ import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-! Root-preserving mean-value semantics; no inverse or contraction assumption. -/
 namespace QuantumAlgorithm.MUB6Root

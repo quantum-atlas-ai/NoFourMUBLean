@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PolynomialBounds
 open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
 open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace Tests.MUB6PolynomialBoundsRegression
 open QuantumAlgorithm QuantumAlgorithm.MUB6Root

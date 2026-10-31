@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinderSymmetry
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 namespace Tests.MUB6CanonicalCylinderSymmetryRegression
 open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover

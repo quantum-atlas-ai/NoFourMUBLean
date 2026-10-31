@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
 open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 
 /-!
 Exact bilateral interval checks for all six terms of a Hermitian column overlap.

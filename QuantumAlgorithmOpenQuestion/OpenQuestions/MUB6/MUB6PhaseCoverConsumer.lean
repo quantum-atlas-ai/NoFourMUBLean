@@ -4,7 +4,6 @@ import Mathlib.Analysis.Real.Pi.Bounds
 open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
 open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box
 open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
 namespace QuantumAlgorithm.MUB6Root
