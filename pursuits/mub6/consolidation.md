@@ -1,5 +1,13 @@
 # mub6：全 PR consolidate 接收记录
 
+
+## 2026-11-01 实际接收更新
+
+Dev #366 已于 2026-10-31 22:37:14（北京时间）由维护者合并，源提交 `8be0a75580af803fc60916af1875142254ba9cb9`，merge SHA `5c4348733178b51d7cbeae5c897150a9023bc688`。本题已接收的准确范围与未完成义务见[当前五列表](../../docs/consolidations/2026-10-29-all-pr/pr124-question-tables.md)，实际合并后核查见[新回执](../../docs/consolidations/2026-10-29-all-pr/validation-postmerge-20261101.json)。下方早期批次的 Draft、待合并、旧路径与局部验证说明仅保留历史身份，不覆盖本段新事实。
+
+OQ #122 当前仍为 Draft/working；它没有将来源研究分支的完整新提交自动合入，也不改变原评级、验收或研究残余。OQ 原锁组合与合并后的 Dev 分开验证，不宣称已完成 OQ 全仓 v2 迁移，不自动关闭来源 PR 或启动后续研究。
+
+
 ## 固定来源与当前判断
 
 来源：[# 106](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/106)。本轮主源 `9c8678c3cf09e9ebf8ae8838c5740414e451d74c`，OQ 基线 `9d2569c4df7258d05c6b4a385d2cbe6ba5088b72`，Dev 基线 `7e9451bd2468fb83ea1d015ccb4602ac542a0663`。来源作者、原合同、历史验证和有效失败路线继续保留；本记录只覆盖所列版本。新增源提交另列，不自动吸入。
