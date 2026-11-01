@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FlatnessExpansion
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.NegativeWeights
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
-
 set_option autoImplicit false
 
 open scoped BigOperators

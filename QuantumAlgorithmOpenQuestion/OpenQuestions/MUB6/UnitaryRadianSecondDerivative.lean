@@ -6,7 +6,6 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

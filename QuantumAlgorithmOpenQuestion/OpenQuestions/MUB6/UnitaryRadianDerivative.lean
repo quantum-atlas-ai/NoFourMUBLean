@@ -8,7 +8,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

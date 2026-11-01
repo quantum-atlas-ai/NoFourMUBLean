@@ -1,5 +1,4 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedCenterOperatorNorm
-
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix Matrix.Norms.L2Operator

@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Data.Complex.Basic
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

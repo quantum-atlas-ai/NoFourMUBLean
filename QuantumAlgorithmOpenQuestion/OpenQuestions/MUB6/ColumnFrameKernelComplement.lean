@@ -6,7 +6,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Logic.Equiv.Fin.Basic
 import Lean.Elab.Tactic.Omega
-
 set_option autoImplicit false
 
 open scoped Matrix

@@ -3,7 +3,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedBlockData
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
-
 set_option autoImplicit false
 
 open scoped BigOperators Matrix

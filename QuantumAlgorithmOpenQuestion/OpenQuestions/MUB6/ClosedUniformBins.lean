@@ -6,7 +6,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

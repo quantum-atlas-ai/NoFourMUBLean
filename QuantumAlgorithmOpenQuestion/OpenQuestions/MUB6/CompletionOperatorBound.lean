@@ -3,7 +3,6 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Data.Real.Sqrt
-
 set_option autoImplicit false
 
 open scoped Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator

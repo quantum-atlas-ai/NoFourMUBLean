@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryParameters
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianData
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

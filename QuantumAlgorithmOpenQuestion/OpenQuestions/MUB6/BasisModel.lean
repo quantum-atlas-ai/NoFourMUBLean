@@ -1,5 +1,4 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

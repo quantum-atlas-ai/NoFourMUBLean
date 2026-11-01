@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockData
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Data.Matrix.ColumnRowPartitioned
-
 set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator

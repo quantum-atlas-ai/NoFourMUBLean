@@ -5,7 +5,6 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator

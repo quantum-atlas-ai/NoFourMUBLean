@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockGrams
 import Mathlib.Tactic.Abel
-
 set_option autoImplicit false
 
 open scoped Matrix

@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootMeanValue
 import Mathlib.Tactic.GCongr
-
 namespace QuantumAlgorithm.MUB6Root
 open scoped BigOperators Matrix
 

@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryParameterization
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ClosedUniformBins
 import Lean.Elab.Tactic.Omega
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

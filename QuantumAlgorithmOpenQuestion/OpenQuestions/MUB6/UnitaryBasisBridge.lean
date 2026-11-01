@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryBasisData
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisMatrixBridge
-
 set_option autoImplicit false
 
 open scoped Matrix

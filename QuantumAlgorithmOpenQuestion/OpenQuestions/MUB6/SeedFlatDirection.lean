@@ -1,5 +1,4 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FlatDirectionCertificate
-
 set_option autoImplicit false
 
 open scoped BigOperators

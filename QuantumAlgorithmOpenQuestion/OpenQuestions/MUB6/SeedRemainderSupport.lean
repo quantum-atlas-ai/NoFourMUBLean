@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.DirectionSupport
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
-
 set_option autoImplicit false
 
 open scoped BigOperators

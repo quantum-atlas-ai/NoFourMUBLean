@@ -13,7 +13,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCoordinateNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCycleRadianBridge
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianDerivative
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitIntervalTaylor
+import QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers.UnitIntervalTaylor
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationContinuous
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationNorm
@@ -790,7 +790,7 @@ example : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   ContinuousOn a (Set.Icc (0 : ℝ) 1) →
   (∀ t ∈ Set.Icc (0 : ℝ) 1, ‖a t‖ ≤ M) →
   ‖f 1 - f 0 - v 0‖ ≤ M / 2 :=
-  @unit_interval_taylor_bound
+  @QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
 
 /-- The mixed-velocity first derivative is the actual nonzero complex matrix. -/
 example : HasDerivAt
@@ -846,7 +846,7 @@ example : let u := unitaryCoordinates (!![1, Complex.I; 0, 0] : Matrix (Fin 2) (
   have hBound (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       ‖(2 : ℝ) • u‖ ≤ 2 * ‖u‖ := by
     norm_num [norm_smul, Real.norm_eq_abs]
-  have h := unit_interval_taylor_bound (fun s : ℝ => s ^ 2 • u)
+  have h := QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s ^ 2 • u)
     (fun s : ℝ => (2 * s) • u) (fun _ : ℝ => (2 : ℝ) • u) (2 * ‖u‖)
     hf hv continuous_const.continuousOn hBound
   simpa only [hNorm, mul_div_cancel_left₀ _ (by norm_num : (2 : ℝ) ≠ 0)] using h
@@ -859,14 +859,14 @@ example (u : EuclideanSpace ℂ (Fin 2 × Fin 2)) :
     simpa using (hasDerivAt_id t).smul_const u
   have hv (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       HasDerivAt (fun _s : ℝ => u) 0 t := hasDerivAt_const t u
-  have h := unit_interval_taylor_bound (fun s : ℝ => s • u)
+  have h := QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s • u)
     (fun _ : ℝ => u) (fun _ : ℝ => 0) 0 hf hv
     continuous_const.continuousOn (fun _t _ht => by simp)
   simpa only [zero_div] using h
 
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_path_hasDerivAt
 #print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_velocity_hasDerivAt
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unit_interval_taylor_bound
+#print axioms QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
 
 /-- The actual acceleration path is continuous in the Euclidean target. -/
 example : ∀ (A T B G x y z w : ℝ),

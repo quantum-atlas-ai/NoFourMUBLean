@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedCenterOperatorNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedOperatorBound
 import Mathlib.Tactic.NormNum
-
 set_option autoImplicit false
 set_option warningAsError true
 

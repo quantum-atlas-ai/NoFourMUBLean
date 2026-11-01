@@ -4,7 +4,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks2
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks3
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks4
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks5
-
 namespace QuantumAlgorithm.MUB6Phase.Exact
 
 /-- Every ordered representative a<=b, INCLUDING repeated labels, was actually checked. -/

@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonMidpointConsumer
 import QatlasOpenQuestionTests.MUB6CompletionInverseFixture
-
 set_option autoImplicit false
 set_option warningAsError true
 

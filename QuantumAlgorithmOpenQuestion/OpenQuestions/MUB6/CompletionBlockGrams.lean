@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockData
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Lean.Elab.Tactic.Omega
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

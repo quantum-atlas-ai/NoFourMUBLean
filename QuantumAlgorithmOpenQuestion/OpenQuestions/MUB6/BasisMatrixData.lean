@@ -1,5 +1,4 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisModel
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

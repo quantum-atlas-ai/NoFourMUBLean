@@ -4,7 +4,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator

@@ -1,7 +1,6 @@
 import QatlasOpenQuestionTests.MUB6CompletionFixture
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.HadamardSeedExtraction
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FourBasisDephasing
-
 set_option autoImplicit false
 set_option warningAsError true
 

@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FourBasisDephasing
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
-
 set_option autoImplicit false
 set_option warningAsError true
 

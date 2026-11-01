@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-
 set_option autoImplicit false
 set_option warningAsError true
 

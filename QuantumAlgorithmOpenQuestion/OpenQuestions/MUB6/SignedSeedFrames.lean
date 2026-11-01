@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianMembership
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
-
 /-! Explicit center/frame data for a real dephased, realizable seed.
 No conclusion about the existence of four mutually unbiased bases is asserted. -/
 set_option autoImplicit false

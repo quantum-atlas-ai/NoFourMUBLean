@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianMembership
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCellTaylorCover
 import Mathlib.Analysis.Real.Pi.Bounds
-
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix

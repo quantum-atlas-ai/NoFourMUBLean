@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionLowerRowsOperatorNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FourBasisDephasing
 import QatlasOpenQuestionTests.MUB6CompletionFixture
-
 set_option autoImplicit false
 set_option warningAsError true
 

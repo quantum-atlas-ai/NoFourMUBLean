@@ -1,6 +1,5 @@
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Linarith
-
 set_option autoImplicit false
 
 namespace QuantumAlgorithm.OpenQuestions.MUB6

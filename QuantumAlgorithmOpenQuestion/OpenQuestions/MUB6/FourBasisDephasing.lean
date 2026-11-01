@@ -2,7 +2,6 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryBasisBridge
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-
 set_option autoImplicit false
 
 open scoped Matrix

@@ -1,5 +1,4 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectPair
-
 namespace QuantumAlgorithm.MUB6Phase.Exact
 
 set_option maxRecDepth 65536

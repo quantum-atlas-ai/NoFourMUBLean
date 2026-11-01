@@ -1,6 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
 import QatlasOpenQuestionTests.MUB6SeedInverseRegression
-
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators Matrix.Norms.L2Operator

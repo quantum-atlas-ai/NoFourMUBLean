@@ -3,7 +3,6 @@ import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-
 set_option autoImplicit false
 
 open scoped BigOperators

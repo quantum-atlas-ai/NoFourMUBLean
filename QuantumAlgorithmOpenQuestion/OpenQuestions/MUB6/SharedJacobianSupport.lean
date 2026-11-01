@@ -1,7 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.DirectionSupport
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Fin
-
 set_option autoImplicit false
 
 open scoped BigOperators Matrix
