@@ -10,7 +10,7 @@ open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace Qatlib.MUB6Root
-open MUB MUB6Phase MUB6Phase.Exact
+open MUB6Phase MUB6Phase.Exact
 open scoped BigOperators
 
 noncomputable def wave (H : MatrixSix) (θ : Vec 5) (j : Fin 6) : ℂ :=
@@ -27,9 +27,7 @@ theorem phase_affine_deriv (a b t : ℝ) :
     HasDerivAt (fun s => phase (a+s*b))
       (Complex.I * (b : ℂ) * phase (a+t*b)) t := by
   have h := ((((hasDerivAt_id t).mul_const b).const_add a).ofReal_comp.const_mul Complex.I).cexp
-  convert h using 1
-  simp only [phase,one_mul,id_eq]
-  ring
+  simpa only [phase, id_eq, one_mul, mul_one, mul_assoc, mul_comm, mul_left_comm] using h
 
 theorem wave_sum (H : MatrixSix) (θ : Vec 5) (j : Fin 6) :
     wave H θ j = (starRingEnd ℂ) (H 0 j) +
@@ -47,7 +45,7 @@ theorem wave_along_deriv (H : MatrixSix) (m x : Vec 5) (t : ℝ) (j : Fin 6) :
     dsimp [waveColumn,line]
     ring
   have h := (HasDerivAt.sum (fun k (_ : k ∈ Finset.univ) => hd k)).const_add ((starRingEnd ℂ) (H 0 j))
-  simpa only [wave_sum,line] using h
+  simpa only [wave_sum, line, Finset.sum_apply] using h
 
 theorem residual_along_derivative (H : MatrixSix) : AlongDerivative (residual H) (jacobian H) := by
   intro m x t j

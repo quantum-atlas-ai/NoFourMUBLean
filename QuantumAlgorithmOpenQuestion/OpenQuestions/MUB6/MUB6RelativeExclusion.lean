@@ -79,7 +79,7 @@ theorem relativeRealLower_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((n,r,j),false)
   have hi := mulLower_sound b (coordinates t) hb
     ((m,r,i),true) ((n,r,j),true)
-  simpa only [Rat.cast_add, coordinates, ite_false, ite_true]
+  simpa only [Rat.cast_add, coordinates, Bool.false_eq_true, ite_false, ite_true]
     using add_le_add hr hi
 
 theorem relativeRealUpper_sound (b : Box Coordinate) (t : Triple)
@@ -92,7 +92,7 @@ theorem relativeRealUpper_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((n,r,j),false)
   have hi := mulUpper_sound b (coordinates t) hb
     ((m,r,i),true) ((n,r,j),true)
-  simpa only [Rat.cast_add, coordinates, ite_false, ite_true]
+  simpa only [Rat.cast_add, coordinates, Bool.false_eq_true, ite_false, ite_true]
     using add_le_add hr hi
 
 /-- Exact closed-box interval bounds on the imaginary part of A_mᴴ A_n. -/
@@ -106,7 +106,7 @@ theorem relativeImagLower_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((n,r,j),true)
   have h2 := mulUpper_sound b (coordinates t) hb
     ((m,r,i),true) ((n,r,j),false)
-  simpa only [Rat.cast_sub, coordinates, ite_false, ite_true]
+  simpa only [Rat.cast_sub, coordinates, Bool.false_eq_true, ite_false, ite_true]
     using sub_le_sub h1 h2
 
 theorem relativeImagUpper_sound (b : Box Coordinate) (t : Triple)
@@ -119,7 +119,7 @@ theorem relativeImagUpper_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((n,r,j),true)
   have h2 := mulLower_sound b (coordinates t) hb
     ((m,r,i),true) ((n,r,j),false)
-  simpa only [Rat.cast_sub, coordinates, ite_false, ite_true]
+  simpa only [Rat.cast_sub, coordinates, Bool.false_eq_true, ite_false, ite_true]
     using sub_le_sub h1 h2
 
 /-- The actual MUB triple requires 1/6 normSq in every strictly ordered pair. -/

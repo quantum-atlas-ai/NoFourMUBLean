@@ -51,7 +51,7 @@ theorem actual_source_covered_by_surviving_cells
   have hz' : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison U)
       ≤ budget (1/32) Astar := by
     simpa only [U, a, b, c, heq, comparison, budget, Astar,
-      min_self, show (2 : ℝ)^2=4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ)^2=4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hf : ∀ i j, Complex.normSq (completionBlockD H i j)=1 :=
     fun i j => hFlat (Fin.natAdd 2 i) (Fin.natAdd 2 j)

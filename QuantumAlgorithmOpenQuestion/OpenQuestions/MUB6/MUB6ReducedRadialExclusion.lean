@@ -49,13 +49,13 @@ private theorem rowCenterRadius_sound (b : Box Coordinate) (t : Reduced)
       (∑ j : Fin 5, (rowValue t w j).re)
       (by simpa using rowLower_sound b t hb w false)
       (by simpa using rowUpper_sound b t hb w false)
-    simpa only [rowCenter, rowRadius, map_sum] using h
+    simpa only [rowCenter, rowRadius, Complex.re_sum] using h
   · have h := midpoint_bound
       (rowLower b w true) (rowUpper b w true)
       (∑ j : Fin 5, (rowValue t w j).im)
       (by simpa using rowLower_sound b t hb w true)
       (by simpa using rowUpper_sound b t hb w true)
-    simpa only [rowCenter, rowRadius, map_sum] using h
+    simpa only [rowCenter, rowRadius, Complex.im_sum] using h
 
 /-- One accepted radial leaf rules out every feasible 132-coordinate point
     in the closed box, without assuming an unproved reconstruction equality. -/

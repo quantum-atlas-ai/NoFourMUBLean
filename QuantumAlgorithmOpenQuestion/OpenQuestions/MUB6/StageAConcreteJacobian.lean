@@ -2170,7 +2170,6 @@ theorem shared_seed_equations_of_signed_seed_blocks
   have hGrams := completion_actual_block_grams H hColumn hRow
   have hEB := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 0) hGrams.2.2.1
   have hEC := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) hGrams.1
-  dsimp only at hEB hEC
   rw [hE, hB, Matrix.add_apply, seedBlockE_row_gram_10, seedBlockB_row_gram_10] at hEB
   rw [hE, hC, Matrix.add_apply, seedBlockE_col_gram_01, seedBlockC_col_gram_01] at hEC
   have hRhs10 : ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 0 = 0 := by
@@ -2241,7 +2240,7 @@ theorem actual_source_surviving_cells_via_stage_a_jacobian
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
-      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hf : ∀ i j, Complex.normSq (completionBlockD H i j) = 1 :=
     fun i j => hFlat (Fin.natAdd 2 i) (Fin.natAdd 2 j)
@@ -2471,7 +2470,7 @@ theorem actual_source_surviving_cells_via_coupled_stage_a_jacobian
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
-      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hd61 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 61 / 512 :=
@@ -2788,7 +2787,7 @@ theorem actual_source_surviving_cells_via_two_mode_stage_a_jacobian
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
-      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hd27 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
@@ -3146,7 +3145,7 @@ theorem actual_source_surviving_cells_via_four_mode_stage_a_jacobian
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
-      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hd27 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
@@ -4007,7 +4006,6 @@ theorem shared_seed_equations_of_general_seed_blocks
   have hGrams := completion_actual_block_grams H hColumn hRow
   have hEB := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 1 0) hGrams.2.2.1
   have hEC := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) hGrams.1
-  dsimp only at hEB hEC
   rw [hE, hB, Matrix.add_apply, seedBlockE_row_gram_10, seedBlockB_row_gram_10] at hEB
   rw [hE, hC, Matrix.add_apply, seedBlockE_col_gram_01, seedBlockC_col_gram_01] at hEC
   have hRhs10 : ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1 0 = 0 := by
@@ -4735,7 +4733,7 @@ theorem actual_source_surviving_cells_via_general_box_stage_a_jacobian
       (completionBlockD H - SignedSeed.comparison U) ≤
         SignedSeed.budget (1 / 32) Astar := by
     simpa only [U, a, b, c, heq, SignedSeed.comparison, SignedSeed.budget, Astar,
-      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc] using hz
+      min_self, show (2 : ℝ) ^ 2 = 4 by norm_num, mul_div_assoc, Nat.cast_ofNat] using hz
   have hd := hz'.trans_lt hb.2
   have hd27 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H - SignedSeed.comparison U) ≤ 27 / 256 :=
