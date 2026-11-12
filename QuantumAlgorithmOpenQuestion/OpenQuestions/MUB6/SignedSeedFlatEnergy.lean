@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSlabs
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Actual signed-seed flatness energy and its perturbation budget. Local only. -/
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 
 /-- Actual squared flatness residual, not a surrogate matrix constraint. -/
@@ -83,9 +83,9 @@ lemma scalar_defect (a d : ℂ) (z : ℝ)
 /-- One Frobenius budget controls the entire actual flatness residual. -/
 theorem flatEnergy_bound (A D : Matrix (Fin 4) (Fin 4) ℂ) (z : ℝ)
     (hA : ∀ i j, Complex.normSq (A i j)=1)
-    (hD : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D)≤z) :
+    (hD : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D)≤z) :
     flatEnergy D ≤ (2+z)^2*z^2 := by
-  have hz : 0 ≤ z := (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hD
+  have hz : 0 ≤ z := (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hD
   have he (i j : Fin 4) :
       (Complex.normSq (D i j)-1)^2 ≤
         (2+z)^2*Complex.normSq ((A-D) i j) := by
@@ -96,11 +96,11 @@ theorem flatEnergy_bound (A D : Matrix (Fin 4) (Fin 4) ℂ) (z : ℝ)
   calc
     flatEnergy D ≤ ∑ i, ∑ j, (2+z)^2*Complex.normSq ((A-D) i j) :=
       Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => he i j
-    _ = (2+z)^2*QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D)^2 := by
-      rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
+    _ = (2+z)^2*Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D)^2 := by
+      rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
       simp only [Finset.mul_sum]
     _ ≤ (2+z)^2*z^2 := mul_le_mul_of_nonneg_left
-      ((sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hz).mpr hD) (sq_nonneg _)
+      ((sq_le_sq₀ (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hz).mpr hD) (sq_nonneg _)
 
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

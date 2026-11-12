@@ -2,7 +2,7 @@
 
 The endpoint is still arbitrary four MUBs in C^6. This route supplies the
 missing semantic contraction step, not a completed full-source cover.
-Problem-specific algorithms and conditional interfaces belong to QuantumAlgorithm/OpenQuestions/MUB6.
+Problem-specific algorithms and conditional interfaces belong to Qatlib/OpenQuestions/MUB6.
 
 ## Mean-value and exact rational enclosure
 

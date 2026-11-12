@@ -1,12 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMatrix
-import QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques.MUB6GlobalTwoCliques
+import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Sixth-root-of-unity Fourier table, permutation orbit under swapping row pairs
 `(2,3)`, `(4,5)` and column pair `(4,5)`, and full 6×6 complex Hadamard Gram
@@ -15,9 +15,9 @@ identities for all eight unitary signed centers (`goodSigns b = true`). -/
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
 private theorem cons_val_five {α : Type} {n : ℕ} (x : α) (u : Fin (n + 5) → α) :
     Matrix.vecCons x u (5 : Fin (n + 6)) = u (4 : Fin (n + 5)) := rfl
@@ -606,8 +606,8 @@ noncomputable def fullCenterCyclePhase (b : Fin 2 → Fin 2 → Bool) (i j : Fin
 
 /-- The primitive sixth root of unity `ζ₆` equals `phase (2π · (1/6))`. -/
 theorem zeta6_eq_phase :
-    zeta6 = QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (1 / 6)) := by
-  unfold zeta6 QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
+    zeta6 = QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (1 / 6)) := by
+  unfold zeta6 QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
   have harg : Complex.I * ((2 * Real.pi * (1 / 6) : ℝ) : ℂ) =
       ((Real.pi / 3 : ℝ) : ℂ) * Complex.I := by
     push_cast
@@ -619,9 +619,9 @@ theorem zeta6_eq_phase :
 
 /-- Every natural power `ζ₆^n` equals `phase (2π · (n/6))`. -/
 theorem zeta6_pow_eq_phase (n : ℕ) :
-    zeta6 ^ n = QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((n : ℝ) / 6)) := by
+    zeta6 ^ n = QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * ((n : ℝ) / 6)) := by
   rw [zeta6_eq_phase]
-  unfold QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
+  unfold QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
   rw [← Complex.exp_nat_mul]
   congr 1
   push_cast
@@ -630,7 +630,7 @@ theorem zeta6_pow_eq_phase (n : ℕ) :
 /-- Every entry of `canonicalCenter` is `phase (2π · canonicalCyclePhase i j)`. -/
 theorem canonicalCenter_eq_phase (i j : Fin 6) :
     canonicalCenter i j =
-      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * canonicalCyclePhase i j) := by
+      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * canonicalCyclePhase i j) := by
   rw [canonicalCenter_eq_fourier, zeta6_pow_eq_phase]
   rfl
 
@@ -639,7 +639,7 @@ theorem canonicalCenter_eq_phase (i j : Fin 6) :
 theorem fullCenter_eq_phase (b : Fin 2 → Fin 2 → Bool)
     (hb : goodSigns b = true) (i j : Fin 6) :
     fullCenter b i j =
-      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j) := by
+      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j) := by
   rw [fullCenter_fourier_orbit b hb, zeta6_pow_eq_phase]
   rfl
 
@@ -647,11 +647,11 @@ theorem fullCenter_eq_phase (b : Fin 2 → Fin 2 → Bool)
 `MUB6Global.cycleVector` of its column cycle-phase profile `fun i => fullCenterCyclePhase b i j`. -/
 theorem normalizeHadamard_fullCenter_eq_cycleVector (b : Fin 2 → Fin 2 → Bool)
     (hb : goodSigns b = true) (j : Fin 6) :
-    (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (fullCenter b) i j) =
-      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => fullCenterCyclePhase b i j) := by
+    (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (fullCenter b) i j) =
+      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => fullCenterCyclePhase b i j) := by
   funext i
-  simp only [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
-    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector, fullCenter_eq_phase b hb i j]
+  simp only [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector, fullCenter_eq_phase b hb i j]
 
 /-- Every normalized column of a cycle-phase perturbation `H` of `fullCenter b`
 equals `MUB6Global.cycleVector (fun i => fullCenterCyclePhase b i j + φ i j)`. -/
@@ -661,14 +661,14 @@ theorem normalizeHadamard_eq_perturbed_cycleVector
     (hPhase : ∀ i j, H i j = fullCenter b i j *
       Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
     (j : Fin 6) :
-    (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) =
-      QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+    (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) =
+      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (fun i => fullCenterCyclePhase b i j + φ i j) := by
   funext i
-  simp only [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
-    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector, hPhase i j, fullCenter_eq_phase b hb i j]
+  simp only [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard, Matrix.smul_apply, smul_eq_mul,
+    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector, hPhase i j, fullCenter_eq_phase b hb i j]
   congr 1
-  unfold QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
+  unfold QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
   rw [← Complex.exp_add]
   congr 1
   push_cast
@@ -684,12 +684,12 @@ theorem normalizeHadamard_column_inBall
       Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
     (hSumSq : (∑ i, ∑ j, (φ i j) ^ 2) ≤ r_φ ^ 2)
     (j : Fin 6) :
-    QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => fullCenterCyclePhase b i j) r_φ
-      (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) := by
+      (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) := by
   let μ : ℝ := (∑ k : Fin 6, φ k j) / 6
-  let x : QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 := fun i => φ i j - μ
-  let c : ℂ := QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * μ)
+  let x : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 := fun i => φ i j - μ
+  let c : ℂ := QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * μ)
   have hsum_φ : ∑ k : Fin 6, φ k j =
       φ 0 j + φ 1 j + φ 2 j + φ 3 j + φ 4 j + φ 5 j :=
     Fin.sum_univ_six (fun k => φ k j)
@@ -714,17 +714,17 @@ theorem normalizeHadamard_column_inBall
     (hx_col.trans hcol_mat).trans hSumSq
   have hc_normSq : Complex.normSq c = 1 := by
     dsimp [c]
-    rw [Complex.normSq_eq_norm_sq, QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase_norm, one_pow]
-  have hvec : (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) =
-      fun i => c * QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+    rw [Complex.normSq_eq_norm_sq, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase_norm, one_pow]
+  have hvec : (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) =
+      fun i => c * QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         ((fun k => fullCenterCyclePhase b k j) + x) i := by
     rw [normalizeHadamard_eq_perturbed_cycleVector b hb H φ hPhase j]
     funext i
-    dsimp only [QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector]
+    dsimp only [QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector]
     rw [mul_left_comm]
     congr 1
     dsimp [c, x]
-    unfold QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
+    unfold QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase
     rw [← Complex.exp_add]
     congr 1
     push_cast
@@ -748,13 +748,13 @@ theorem actual_source_columns_in_cycle_ball
       Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
       ∀ j : Fin 6,
-        QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
           (fun i => fullCenterCyclePhase b i j) (1 / 36)
-          (fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) := by
+          (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) := by
   obtain ⟨b, φ, hgood, _hunit, _hDSq, _hFullSq, _hFull, _hφ, hPhase, hSumSq, _hSqrt36, _hSqrt100⟩ :=
     actual_source_grid_free_full_matrix_with_cycles_phase H s
       hFlat hColumn hRow hEnergy hE hB hC
   exact ⟨b, hgood, fun j =>
     normalizeHadamard_column_inBall b hgood H φ (1 / 36) hPhase hSumSq.le j⟩
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

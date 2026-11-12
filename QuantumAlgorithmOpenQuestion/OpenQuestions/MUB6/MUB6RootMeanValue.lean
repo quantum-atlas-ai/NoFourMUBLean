@@ -1,13 +1,13 @@
-import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
+import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Root-preserving mean-value semantics; no inverse or contraction assumption. -/
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 open scoped BigOperators Matrix
 
 abbrev Vec (n : ℕ) := Fin n → ℝ
@@ -63,4 +63,4 @@ theorem zero_identity {n : ℕ} (F : Vec n → Vec n) (m x : Vec n) (M A : Mat n
   simp only [zero_sub,Matrix.mulVec_neg]
   abel
 
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

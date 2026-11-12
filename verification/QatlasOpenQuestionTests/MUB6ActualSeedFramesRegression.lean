@@ -5,9 +5,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6ActualSeedFramesRegression
+namespace Qatlib.Tests.MUB6ActualSeedFramesRegression
 
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
@@ -339,7 +339,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ)
 /-- A certified finite complex Hadamard fixture supplies every G56 premise;
 all ten certificates come from the actual vanishing sums. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let b := fun j : Fin 4 => H 1 (Fin.natAdd 2 j)
     let c := fun i : Fin 4 => H (Fin.natAdd 2 i) 1
     let B0 := seedBlockB b
@@ -356,21 +356,21 @@ example :
       GC * C0ᴴ = (1 : Matrix (Fin 4) (Fin 4) ℂ) - KC * KCᴴ ∧
       ‖GB‖ ≤ 1 / Real.sqrt 2 ∧ ‖GC‖ ≤ 1 / Real.sqrt 2 := by
   have h := dephased_hadamard_seed_extraction
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_entry_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_first_row
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_first_column
+    Qatlib.Tests.MUB6CompletionFixture.H
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_entry_normSq
+    Qatlib.Tests.MUB6CompletionFixture.H_first_row
+    Qatlib.Tests.MUB6CompletionFixture.H_first_column
   exact vanishing_seed_frame_certificates
-    (QuantumAlgorithm.Tests.MUB6CompletionFixture.H 1 1)
+    (Qatlib.Tests.MUB6CompletionFixture.H 1 1)
     (fun j : Fin 4 =>
-      QuantumAlgorithm.Tests.MUB6CompletionFixture.H 1 (Fin.natAdd 2 j))
+      Qatlib.Tests.MUB6CompletionFixture.H 1 (Fin.natAdd 2 j))
     (fun i : Fin 4 =>
-      QuantumAlgorithm.Tests.MUB6CompletionFixture.H (Fin.natAdd 2 i) 1)
+      Qatlib.Tests.MUB6CompletionFixture.H (Fin.natAdd 2 i) 1)
     h.1 h.2.1 h.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.vanishing_seed_frame_certificates
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.vanishing_seed_tail_sum_norm_le_two
+#print axioms QatlibDev.OpenQuestions.MUB6.vanishing_seed_frame_certificates
+#print axioms QatlibDev.OpenQuestions.MUB6.vanishing_seed_tail_sum_norm_le_two
 
-end QuantumAlgorithm.Tests.MUB6ActualSeedFramesRegression
+end Qatlib.Tests.MUB6ActualSeedFramesRegression

@@ -1,8 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseVariation
-open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 open MUB MUB6Phase
 open scoped BigOperators
 
@@ -114,4 +114,4 @@ theorem jacobian_point_error (H A : MatrixSix) (eta : ℝ) (he : 0 ≤ eta)
   dsimp [polynomialJacobian,jacobianPointError]
   nlinarith
 
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

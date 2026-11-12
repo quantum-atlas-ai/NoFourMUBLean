@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Under one unit shared entry and a vanishing seed sum, the four-phase tail
 has norm at most two. -/
@@ -224,4 +224,4 @@ theorem vanishing_seed_frame_certificates
   refine ⟨KB, KC, hKBKB, hKCKC, hB0KB, hCtKC, hBGB, hCtGC, hGBB0, hGCC0,
     hGBN', hGCN'⟩
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

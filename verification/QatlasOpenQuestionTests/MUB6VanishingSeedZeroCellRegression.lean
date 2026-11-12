@@ -1,15 +1,15 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.VanishingSeedZeroCell
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlasOpenQuestionTests.MUB6CompletionFixture
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6VanishingSeedZeroCellRegression
+namespace Qatlib.Tests.MUB6VanishingSeedZeroCellRegression
 
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
@@ -42,7 +42,7 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
       let U := unitaryRadianMatrix alpha t beta gamma
       let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
         (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - Dcomparison) ≤
         Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) :=
   @vanishing_seed_zero_radius_cell
@@ -52,10 +52,10 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ),
 /-- The fixture's natural extracted seed `a = -1`, `b = c = (1,1,-1,-1)`
 is a zeroSum endpoint: `1 + (-1) + 0 = 0`. -/
 theorem fixture_zeroSum :
-    (1 : ℂ) + (-1) + ∑ i : Fin 4, QuantumAlgorithm.Tests.MUB6CompletionFixture.c i = 0 := by
-  have h : (∑ i : Fin 4, QuantumAlgorithm.Tests.MUB6CompletionFixture.c i) = (0 : ℂ) := by
+    (1 : ℂ) + (-1) + ∑ i : Fin 4, Qatlib.Tests.MUB6CompletionFixture.c i = 0 := by
+  have h : (∑ i : Fin 4, Qatlib.Tests.MUB6CompletionFixture.c i) = (0 : ℂ) := by
     rw [Fin.sum_univ_four]
-    simp [QuantumAlgorithm.Tests.MUB6CompletionFixture.c]
+    simp [Qatlib.Tests.MUB6CompletionFixture.c]
   rw [h]
   norm_num
 
@@ -63,10 +63,10 @@ theorem fixture_zeroSum :
 zeroSum endpoint seed; the ten certificates and a real zero-`Rs` generated
 cell with `N = 4` are obtained without any seed equality or projector input. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let a := (-1 : ℂ)
-    let b := QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    let c := QuantumAlgorithm.Tests.MUB6CompletionFixture.c
+    let b := Qatlib.Tests.MUB6CompletionFixture.c
+    let c := Qatlib.Tests.MUB6CompletionFixture.c
     ∃ KB KC GB GC : Matrix (Fin 4) (Fin 2) ℂ,
       KBᴴ * KB = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
       KCᴴ * KC = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
@@ -84,22 +84,22 @@ example :
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) :=
   vanishing_seed_zero_radius_cell
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H (-1)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_a_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6CompletionFixture.H (-1)
+    Qatlib.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.center_a_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
     fixture_zeroSum fixture_zeroSum
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.E_block
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.B_block
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.C_block
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.E_block
+    Qatlib.Tests.MUB6CompletionFixture.B_block
+    Qatlib.Tests.MUB6CompletionFixture.C_block
 
 /-! ## G45/G46 dephased Hadamard extraction feeds G59 -/
 
@@ -130,7 +130,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ)
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) := by
   have h := dephased_hadamard_seed_extraction H hColumn hRow hUnit
@@ -141,6 +141,6 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ)
     h.1 h.2.1 h.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2
     hColumn hRow h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.vanishing_seed_zero_radius_cell
+#print axioms QatlibDev.OpenQuestions.MUB6.vanishing_seed_zero_radius_cell
 
-end QuantumAlgorithm.Tests.MUB6VanishingSeedZeroCellRegression
+end Qatlib.Tests.MUB6VanishingSeedZeroCellRegression

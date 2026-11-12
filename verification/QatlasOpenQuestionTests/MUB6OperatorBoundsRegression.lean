@@ -8,9 +8,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix BigOperators Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6OperatorBoundsRegression
+namespace Qatlib.Tests.MUB6OperatorBoundsRegression
 
 example : ∀ (a : ℂ) (s : Fin 9 → ℝ) (Rs : ℝ),
     Complex.normSq a = 1 → 0 ≤ Rs → (∑ k, s k ^ 2) ≤ Rs ^ 2 →
@@ -142,7 +142,7 @@ example : ‖completionBlockD phaseSwapH‖ ≤ Real.sqrt 6 ∧
   norm_num [phaseSwapH, phaseSwapU, Equiv.Perm.permMatrix,
     PEquiv.toMatrix, Equiv.toPEquiv, hSwap]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_phase_operator_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_block_operator_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_phase_operator_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_block_operator_bound
 
-end QuantumAlgorithm.Tests.MUB6OperatorBoundsRegression
+end Qatlib.Tests.MUB6OperatorBoundsRegression

@@ -1,12 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ActualSeedFrames
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Zero phase radius on a genuine vanishing seed joins the full G56
 certificate package to a real zero-`Rs` generated cell with `N = 4`. The
@@ -43,7 +43,7 @@ theorem vanishing_seed_zero_radius_cell
         let U := unitaryRadianMatrix alpha t beta gamma
         let Dcomparison := -((seedBlockC c) * (seedBlockE a)ᴴ * GBᴴ) +
           (Real.sqrt 6 : ℝ) • (KC * U * KBᴴ)
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - Dcomparison) ≤
           Real.sqrt ((0 : ℝ) ^ 2 + (6 * (Real.pi / 4)) ^ 2) := by
   -- G56: ten certificates from the vanishing sums (B-side via `conjb`).
@@ -100,4 +100,4 @@ theorem vanishing_seed_zero_radius_cell
   -- After `Rs = 0` the first square vanishes and `p = 0`, so only `6·h` survives.
   simp [zero_mul, zero_div, zero_pow two_ne_zero, add_zero, Nat.cast_ofNat]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

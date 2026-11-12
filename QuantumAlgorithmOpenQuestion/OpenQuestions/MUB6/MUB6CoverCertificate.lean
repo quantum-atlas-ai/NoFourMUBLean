@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6BoxExclusion
-import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 # Rational cover certificates for the unrestricted MUB6 matrix model
@@ -12,7 +12,7 @@ no such global certificate is constructed or assumed to exist here.
 The entry-only leaf rule is a preliminary rule, not a complete MUB solver.
 -/
 
-namespace QuantumAlgorithm.MUBCover
+namespace Qatlib.MUBCover
 
 
 
@@ -108,4 +108,4 @@ theorem not_fourBasesExist_of_entry_certificate
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_certificate rejectEntry rejectEntry_sound c hc
 
-end QuantumAlgorithm.MUBCover
+end Qatlib.MUBCover

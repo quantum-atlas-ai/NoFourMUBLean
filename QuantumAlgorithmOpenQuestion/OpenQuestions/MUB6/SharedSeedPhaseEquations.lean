@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Two exact seed phase equations use the same shared phase at coordinate
 zero. Their separate remainder bounds follow from one nine-dimensional ball. -/
@@ -94,4 +94,4 @@ theorem seed_shared_phase_equations
   · simpa only [pX, tX, Fin.cons_zero, Fin.cons_succ, add_assoc] using hEqX
   · simpa only [pY, tY, Fin.cons_zero, Fin.cons_succ, add_assoc] using hEqY
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

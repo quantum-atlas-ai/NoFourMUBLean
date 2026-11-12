@@ -1,8 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalReconstruction
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Exact rational centers; no floating-point approximation is trusted. -/
-namespace QuantumAlgorithm.MUBReducedCover.Canonical
+namespace Qatlib.MUBReducedCover.Canonical
 open MUB
 open scoped Matrix
 
@@ -67,4 +67,4 @@ theorem center_in_unit_interval (a : ActiveSlot) (part : Bool) :
   all_goals simp
   all_goals norm_num
 
-end QuantumAlgorithm.MUBReducedCover.Canonical
+end Qatlib.MUBReducedCover.Canonical

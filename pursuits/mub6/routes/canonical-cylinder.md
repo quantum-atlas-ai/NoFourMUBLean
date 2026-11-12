@@ -6,7 +6,7 @@ The parent endpoint is unchanged: exclude arbitrary four complex MUBs in C^6.
 This route produces an actual accepted local rational box, not the full root.
 It depends only on the committed G18/G19 reconstruction and G23 paper theorem.
 Source-bound numerical certificate: McNultyWeigert2012.Quantitative in Papers.
-All new domain/cell machinery belongs to QuantumAlgorithm/OpenQuestions/MUB6, not Foundations.
+All new domain/cell machinery belongs to Qatlib/OpenQuestions/MUB6, not Foundations.
 
 ## Reconstruction and error transport
 
@@ -40,7 +40,7 @@ must not be accepted. Full closed faces are included throughout.
 
 ## Bindings and acceptance
 
-Namespace QuantumAlgorithm.MUBReducedCover.Canonical: reconstructFirst_bound,
+Namespace Qatlib.MUBReducedCover.Canonical: reconstructFirst_bound,
 reconstructOther_bound, reconstruct_targetP/Y, no_feasible_near_targets,
 center_accurate, rejectCanonical_sound, cylinder_accepts, centerPoint_mem,
 cylinder_positive_width, cylinder_excludes and root_not_accepted.

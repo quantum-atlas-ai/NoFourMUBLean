@@ -7,7 +7,7 @@ construction for the maximum-number statement. Nonexistence is not proved here;
 the exact three-basis construction is available in the 2012 Paper.
 The reductions below are kernel-checked prerequisites, not an infeasibility result.
 All definitions and proofs are in Foundations/Core/MutuallyUnbiasedGauge.lean
-and QuantumAlgorithm/OpenQuestions/MUB6/ComplexHadamardTriple.lean; no Lean file imports TASK.
+and Qatlib/OpenQuestions/MUB6/ComplexHadamardTriple.lean; no Lean file imports TASK.
 
 ## Why change the route
 
@@ -60,7 +60,7 @@ independently sampled. The final complete Gram/unit-circle/cross-matrix
 constraints are tested on the RECONSTRUCTED 6×6 matrices.
 
 The unconditional theorem `fourBasesExist_iff_linear132` in
-QuantumAlgorithm/OpenQuestions/MUB6/ComplexHadamardLinear.lean is a lossless equivalence,
+Qatlib/OpenQuestions/MUB6/ComplexHadamardLinear.lean is a lossless equivalence,
 verified with strict Tests. It does not show feasibility or infeasibility,
 and 132 counts ambient real variables, not the solution manifold's
 intrinsic dimension. No floating tolerances or division by candidate

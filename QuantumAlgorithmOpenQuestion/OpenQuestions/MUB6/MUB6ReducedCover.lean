@@ -1,6 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
-import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover.RationalBoxCover
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 # Exact closed-box certificates on the lossless 132-real MUB6 model
@@ -11,7 +11,7 @@ entries remain explicit affine functions in the complete feasible predicate.
 No accepting certificate for the full root is supplied here.
 -/
 
-namespace QuantumAlgorithm.MUBReducedCover
+namespace Qatlib.MUBReducedCover
 
 
 
@@ -192,4 +192,4 @@ theorem not_fourBasesExist_of_missing_last_certificate
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_certificate rejectMissingLast rejectMissingLast_sound c hc
 
-end QuantumAlgorithm.MUBReducedCover
+end Qatlib.MUBReducedCover

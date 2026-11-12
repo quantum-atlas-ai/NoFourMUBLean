@@ -1,15 +1,15 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionVanishingSeedJoint
 import QatlasOpenQuestionTests.MUB6VanishingSeedZeroCellRegression
 import QatlasOpenQuestionTests.MUB6CompletionFixture
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6VanishingSeedJointRegression
+namespace Qatlib.Tests.MUB6VanishingSeedJointRegression
 
 /-! ## Full-binder binding of the derived joint cell -/
 
@@ -54,7 +54,7 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ)
       let Y := KCᴴ * completionBlockD H * KB
       ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
         V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
         ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N,
           let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (N : ℝ))
           let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (N : ℝ))
@@ -70,8 +70,8 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (a : ℂ) (b c : Fin 4 → ℂ)
             (Matrix.fromCols C0 D).submatrix id
               (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6).symm
           U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
             Real.sqrt ((Rs * (Real.sqrt 6 + Astar) / m) ^ 2 +
               (6 * h + p) ^ 2) ∧
           ‖R‖ ≤ max (Real.sqrt 6)
@@ -101,10 +101,10 @@ obtains the full joint package -- canonical Gram inverses, kernel frames,
 range projections, polar comparator, generated cell and all three operator
 bounds -- with no certificate supplied by hand. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let a := (-1 : ℂ)
-    let b := QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    let c := QuantumAlgorithm.Tests.MUB6CompletionFixture.c
+    let b := Qatlib.Tests.MUB6CompletionFixture.c
+    let c := Qatlib.Tests.MUB6CompletionFixture.c
     ∃ KB KC : Matrix (Fin 4) (Fin 2) ℂ,
       KBᴴ * KB = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
       KCᴴ * KC = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
@@ -126,7 +126,7 @@ example :
       let Y := KCᴴ * completionBlockD H * KB
       ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
         V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
         ∃ ja : Fin 4, ∃ jt : Fin 2, ∃ jb jc : Fin 8,
           let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / 8)
           let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / 8)
@@ -142,56 +142,56 @@ example :
             (Matrix.fromCols C0 D).submatrix id
               (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6).symm
           U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
             Real.sqrt (((1 / 2) * (Real.sqrt 6 + Astar) / m) ^ 2 +
               (6 * h + p) ^ 2) ∧
           ‖R‖ ≤ max (Real.sqrt 6)
             (‖C0‖ * Real.sqrt (1 + (‖E0‖ / Real.sqrt 2) ^ 2)) ∧
           ‖D‖ ≤ max (Real.sqrt 6) (‖C0‖ * ‖E0‖ / Real.sqrt 2) ∧
           ‖D * PK‖ = Real.sqrt 6 := by
-  have hE : completionBlockE QuantumAlgorithm.Tests.MUB6CompletionFixture.H =
+  have hE : completionBlockE Qatlib.Tests.MUB6CompletionFixture.H =
       seedBlockE ((-1 : ℂ) * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) 0 : ℂ))) := by
     have hzero : (-1 : ℂ) * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) 0 : ℂ)) = -1 := by
       simp
     rw [hzero]
-    exact QuantumAlgorithm.Tests.MUB6CompletionFixture.E_block
-  have hB : completionBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.H =
+    exact Qatlib.Tests.MUB6CompletionFixture.E_block
+  have hB : completionBlockB Qatlib.Tests.MUB6CompletionFixture.H =
       seedBlockB (fun j : Fin 4 =>
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c j * Complex.exp
+        Qatlib.Tests.MUB6CompletionFixture.c j * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) (Fin.castAdd 4 j).succ : ℂ))) := by
     have hzero : (fun j : Fin 4 =>
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c j * Complex.exp
+        Qatlib.Tests.MUB6CompletionFixture.c j * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) (Fin.castAdd 4 j).succ : ℂ))) =
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c := by
+        Qatlib.Tests.MUB6CompletionFixture.c := by
       funext j; simp
     rw [hzero]
-    exact QuantumAlgorithm.Tests.MUB6CompletionFixture.B_block
-  have hC : completionBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.H =
+    exact Qatlib.Tests.MUB6CompletionFixture.B_block
+  have hC : completionBlockC Qatlib.Tests.MUB6CompletionFixture.H =
       seedBlockC (fun i : Fin 4 =>
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c i * Complex.exp
+        Qatlib.Tests.MUB6CompletionFixture.c i * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) (Fin.natAdd 4 i).succ : ℂ))) := by
     have hzero : (fun i : Fin 4 =>
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c i * Complex.exp
+        Qatlib.Tests.MUB6CompletionFixture.c i * Complex.exp
         (Complex.I * ((fun _ : Fin 9 => (0 : ℝ)) (Fin.natAdd 4 i).succ : ℂ))) =
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.c := by
+        Qatlib.Tests.MUB6CompletionFixture.c := by
       funext i; simp
     rw [hzero]
-    exact QuantumAlgorithm.Tests.MUB6CompletionFixture.C_block
+    exact Qatlib.Tests.MUB6CompletionFixture.C_block
   exact completion_joint_cell_of_vanishing_seed
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H (-1)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.H (-1)
+    Qatlib.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.c
     (fun _ : Fin 9 => (0 : ℝ)) (1 / 2) 8
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_a_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
-    QuantumAlgorithm.Tests.MUB6VanishingSeedZeroCellRegression.fixture_zeroSum
-    QuantumAlgorithm.Tests.MUB6VanishingSeedZeroCellRegression.fixture_zeroSum
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.center_a_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6VanishingSeedZeroCellRegression.fixture_zeroSum
+    Qatlib.Tests.MUB6VanishingSeedZeroCellRegression.fixture_zeroSum
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
     (by norm_num)
     (by simp)
     (by norm_num) (by decide)
@@ -199,7 +199,7 @@ example :
       (by norm_num) (by norm_num))
     hE hB hC
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.vanishing_seed_joint_q_lt_of_lt_one
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_joint_cell_of_vanishing_seed
+#print axioms QatlibDev.OpenQuestions.MUB6.vanishing_seed_joint_q_lt_of_lt_one
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_joint_cell_of_vanishing_seed
 
-end QuantumAlgorithm.Tests.MUB6VanishingSeedJointRegression
+end Qatlib.Tests.MUB6VanishingSeedJointRegression

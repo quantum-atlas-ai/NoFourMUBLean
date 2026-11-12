@@ -20,8 +20,8 @@
 | G58修订与精确中心证书 | `CompletionComparisonMidpointConsumer`、`CompletionVanishingSeedJoint` | 仅验当前v2强化前提与后继推导；历史v1缺口保持，不写成原样完成 |
 | G32–G34 signed正宽区域 | `SignedSeedSourceCover`、`SignedSeedFiniteSourceCover`、`SignedSeedGridFreeCenters` | 实际非零位移、保真mixing筛查、八中心局部覆盖；G34只给真实下块<1/4，不给完整H相位Record或排除 |
 
-上述问题专用接口保留在 `QuantumAlgorithm/OpenQuestions/MUB6/`；
-论文专用结论保留 `QuantumAlgorithm/Papers/` 的原归属；
+上述问题专用接口保留在 `Qatlib/OpenQuestions/MUB6/`；
+论文专用结论保留 `Qatlib/Papers/` 的原归属；
 真正公共的 Foundational 接口不迁移。来源明确的成熟结果不得移走以绕过 metadata。
 严格 Tests 在 `verification/Tests/`，保留既有正例、负例、边界和全binder消费者；
 `MUB6AbsorptionRegression` 补足 G32/G33 通用完整输入输出绑定，不添加新数学终点。

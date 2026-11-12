@@ -1,10 +1,10 @@
-import QuantumAlgorithm.Papers.QLinearODE17.TaylorAnalysis.Theorem5V2Aux2.Theorem5V2Aux2
+import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem5Aux2
 import Mathlib.Tactic.NormNum
-open QuantumAlgorithm.Papers.QLinearODE17.TaylorAnalysis
+open Qatlib.Papers.QLinearODE17.TaylorAnalysis
 
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 
 
@@ -20,4 +20,4 @@ theorem phase_taylor_remainder (t : ℝ) :
   simpa [hpoly, sub_add_eq_sub_sub, norm_mul, Complex.norm_real,
     Real.norm_eq_abs, sq_abs, Nat.factorial] using hbound
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

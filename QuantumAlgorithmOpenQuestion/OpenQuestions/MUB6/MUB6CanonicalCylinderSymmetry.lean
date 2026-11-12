@@ -1,9 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Nonvacuous anchoring and certified interchange of the two remaining matrices. -/
-namespace QuantumAlgorithm.MUBReducedCover.Canonical
+namespace Qatlib.MUBReducedCover.Canonical
 open MUB
 open scoped Matrix
 
@@ -138,4 +138,4 @@ theorem not_fourBasesExist_of_either_order_certificate
     ¬ FourBasesExist :=
   not_fourBasesExist_of_certificate rejectEitherOrder rejectEitherOrder_sound c hc
 
-end QuantumAlgorithm.MUBReducedCover.Canonical
+end Qatlib.MUBReducedCover.Canonical

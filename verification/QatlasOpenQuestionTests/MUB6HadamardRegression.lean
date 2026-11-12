@@ -1,8 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardTriple
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace Tests.MUB6HadamardRegression
-open QuantumAlgorithm QuantumAlgorithm.MUB
+open QuantumAlgorithm Qatlib.MUB
 open scoped Matrix
 
 example : FourBasesExist ↔ ∃ H K L : MatrixSix,
@@ -52,12 +52,12 @@ example (X : Matrix (Fin 5) (Fin 5) ℂ) (Y Z : Matrix (Fin 5) (Fin 6) ℂ)
     |(X i j).re| ≤ 1 ∧ |(X i j).im| ≤ 1 :=
   component_bounds_of_normSq_one _ ((reducedHadamardSystem_normSq h).1 i j)
 
-#print axioms QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard_unitary_iff
-#print axioms QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_normalizeHadamard_relative
-#print axioms QuantumAlgorithm.MUB.isUnbiasedTriple_normalizeHadamard_iff
-#print axioms QuantumAlgorithm.MUB.fourBasesExist_iff_dephasedHadamardTriple
-#print axioms QuantumAlgorithm.MUB.fourBasesExist_iff_reducedHadamardSystem
-#print axioms QuantumAlgorithm.MUB.reducedHadamardSystem_normSq
-#print axioms QuantumAlgorithm.MUB.component_bounds_of_normSq_one
+#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard_unitary_iff
+#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_normalizeHadamard_relative
+#print axioms Qatlib.MUB.isUnbiasedTriple_normalizeHadamard_iff
+#print axioms Qatlib.MUB.fourBasesExist_iff_dephasedHadamardTriple
+#print axioms Qatlib.MUB.fourBasesExist_iff_reducedHadamardSystem
+#print axioms Qatlib.MUB.reducedHadamardSystem_normSq
+#print axioms Qatlib.MUB.component_bounds_of_normSq_one
 
 end Tests.MUB6HadamardRegression

@@ -2,7 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianMembership
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonOperatorBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ColumnFrameKernelComplement
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!
 # Generated-midpoint comparison source L consumer
@@ -25,7 +25,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The actual generated-midpoint consumer for the comparison source L bound.
 Premises beyond the historical v1 card, retained explicitly in v2, supply the G53 `GC` certificates and the G57
@@ -120,7 +120,7 @@ theorem completion_comparison_operator_bound_at_generated_midpoint
   let Y := KCᴴ * completionBlockD H * KB
   change (∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
     ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N, _) at h53'
   obtain ⟨_, _, _, ja, jt, jb, jc, _⟩ := h53'
   -- The genuine generated midpoint.
@@ -154,4 +154,4 @@ theorem completion_comparison_operator_bound_at_generated_midpoint
      ‖D * PK‖ = Real.sqrt 6)
   exact ⟨hU, h57⟩
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

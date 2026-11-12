@@ -2,8 +2,8 @@
 
 本页延续 [G32](signed-seed-cells.md) 的同一真实 signed seed，不把它推广为全部 seed。
 公开源码为 `SignedSeedFlatEnergy`、`SignedSeedFiniteCenters`、`SignedSeedFiniteSourceCover`，
-位于 `QuantumAlgorithm/OpenQuestions/MUB6/`；严格消费者为 `Tests.MUB6SignedSeedFiniteRegression`。
-命名空间为 `QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed`。
+位于 `Qatlib/OpenQuestions/MUB6/`；严格消费者为 `Tests.MUB6SignedSeedFiniteRegression`。
+命名空间为 `Qatlib.OpenQuestions.MUB6.SignedSeed`。
 
 ## 1. 不是继续加密四角度网格
 

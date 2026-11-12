@@ -2,7 +2,7 @@
 
 ## 1. 原始命题与成果类型
 
-对任意 `B : Fin 4 → Fin 6 → QState (Fin 6)`，原模型 `QuantumAlgorithm.MUB.IsFamily B` 要求每组是完整正交归一基，且每对不同基的全部 36 个平方重叠都恰为 `1/6`。终点是 `¬ QuantumAlgorithm.MUB.FourBasesExist`，再结合精确三基存在性给出 `N(6)=3`。不限制第二基为 Fourier/Karlsson 族、候选为乘积态、相位为离散集合，也不容许浮点容差。
+对任意 `B : Fin 4 → Fin 6 → QState (Fin 6)`，原模型 `Qatlib.MUB.IsFamily B` 要求每组是完整正交归一基，且每对不同基的全部 36 个平方重叠都恰为 `1/6`。终点是 `¬ Qatlib.MUB.FourBasesExist`，再结合精确三基存在性给出 `N(6)=3`。不限制第二基为 Fourier/Karlsson 族、候选为乘积态、相位为离散集合，也不容许浮点容差。
 
 本研究是已发表完整证明主张的独立核验与形式化，不是已认证的首次数学解决。OpenAI 固定预印本声称在指定机器算术、编译器及完整计算条件下完成全局排除；公开 Lean 的 Fourier/五基端点范围更弱。两者不矛盾，较弱 Lean 也不推翻原论文。**本包尚未闭合任意四基上界，缺 Lean 或缺公开执行包也不认证该数学问题仍无人解决。**
 
@@ -16,7 +16,7 @@
 
 进一步以正数 `q=√(1/6)` 去归一化、去相位，得到三任意复矩阵 `H,K,L`：每个 `AᴴA=6I`，所有元素模方为 1，三个相对矩阵元素模方为 6，三首行及 H 首列为 1。相对重叠缩放因子是 `q⁴=1/36`，不是 `1/6`。
 
-`QuantumAlgorithm.MUB.fourBasesExist_iff_linear132` 给出真正双向、无额外族限制的转换：
+`Qatlib.MUB.fourBasesExist_iff_linear132` 给出真正双向、无额外族限制的转换：
 
 ```lean
 FourBasesExist ↔
@@ -39,10 +39,10 @@ Gram 正交导出精确行列和，19 个被省略复坐标由有限仿射和重
 
 ### 精确下界与固定 T0 排除（G20–G23）
 
-[2012 Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/QuantumAlgorithm/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md) 保存明确 2×3 乘积构造以及：
+[2012 Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md) 保存明确 2×3 乘积构造以及：
 
-- `QuantumAlgorithm.MUBProduct.bases_isFamily` / `threeBasesExist`：原模型中的三基存在；已知下界，不是新上界。
-- `QuantumAlgorithm.Papers.McNultyWeigert2012.canonicalUnextendibilityRestricted`：对**任意复向量**，不可能同时无偏于这个固定 T0 的 18 个基向量。`QuantumAlgorithm.MUBCanonicalCertificate.no_solution` 是实际有限代数反证，物理内积到标量条件的桥已经给出，没有未知证书前提。
+- `Qatlib.MUBProduct.bases_isFamily` / `threeBasesExist`：原模型中的三基存在；已知下界，不是新上界。
+- `Qatlib.Papers.McNultyWeigert2012.canonicalUnextendibilityRestricted`：对**任意复向量**，不可能同时无偏于这个固定 T0 的 18 个基向量。`Qatlib.MUBCanonicalCertificate.no_solution` 是实际有限代数反证，物理内积到标量条件的桥已经给出，没有未知证书前提。
 - `canonical_no_four_nearby`：固定实例的紧致性推论，存在一个开放排除邻域；定性半径本身不可计算。
 - `Quantitative.canonical_no_four_within_explicit_radius`：前三基逐复系数距离≤`τ=1/423795496418784` 时，不满足四基原模型。有限反证的系数 `C=93429342244` 给未归一化半径 `δ=1/20180737924704`，误差≤`108δ`，且 `C·108δ=1/2`；实际第一基规范化及去归一化的总放大≤21，`21τ=δ`。
 

@@ -8,7 +8,7 @@ import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Closed uniform scalar bins cover both endpoints. At the rightmost
 endpoint the last bin is selected instead of the out-of-range floor index. -/
@@ -70,4 +70,4 @@ theorem closed_uniform_bin_cover (N k : ℕ) (x : ℝ)
         mul_le_mul_of_nonneg_left hCentered hScalePositive.le
       _ = Real.pi / (N : ℝ) := by ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

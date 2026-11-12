@@ -2,7 +2,7 @@
 
 本路线接续 [G32](signed-seed-cells.md) 和 [G33](signed-seed-finite-centers.md)，
 完整源量词与现有 signed 中心保持不变。新接口仅用于该具体中心，
-位于 `QuantumAlgorithm/OpenQuestions/MUB6/SignedSeedGridFree*.lean` 和
+位于 `Qatlib/OpenQuestions/MUB6/SignedSeedGridFree*.lean` 和
 `SignedSeedSharpRounding.lean`，没有改动 Foundations 或论文原件。
 
 ## 直接比较真实 polar，不先量化 U(2) 四角

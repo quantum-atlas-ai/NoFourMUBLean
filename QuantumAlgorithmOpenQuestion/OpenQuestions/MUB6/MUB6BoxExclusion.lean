@@ -1,8 +1,8 @@
-import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Research-only 1/6 specializations of the generic complex rectangle bounds. -/
-namespace QuantumAlgorithm.ComplexBox
+namespace Qatlib.ComplexBox
 
 /-- A decidable rational test; equality at the threshold never accepts. -/
 def rejectsUnbiased6 (a b : ℚ) : Bool := decide (a ^ 2 + b ^ 2 < (1 : ℚ) / 6)
@@ -102,4 +102,4 @@ theorem rejectsUnbiased6TranslatedEither_sound {cx cy a b : ℚ}
   | true =>
     exact rejectsUnbiased6Translated_sound hi z hre him
 
-end QuantumAlgorithm.ComplexBox
+end Qatlib.ComplexBox

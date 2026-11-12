@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Every entry of a feasible flat completion must obey the reverse-triangle
 norm test, with the same total squared displacement bound. -/
@@ -27,4 +27,4 @@ theorem flat_norm_test {ι : Type} [Fintype ι] (D Z : ι → ℂ) (z2 : ℝ)
   have hSquare := pow_le_pow_left₀ (abs_nonneg (‖D i‖ - 1)) hReverse 2
   simpa only [sq_abs, Complex.sq_norm] using hSquare
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

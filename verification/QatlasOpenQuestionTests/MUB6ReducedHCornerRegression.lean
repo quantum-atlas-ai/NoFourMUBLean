@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedHCorner
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 A checkerboard ±1 retained H corner has entry moduli exactly one and
@@ -10,7 +10,7 @@ rejects this box when all eight older H boundary rules are inconclusive.
 -/
 namespace Tests.MUB6ReducedHCornerRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
+open QuantumAlgorithm Qatlib.MUBReducedCover
 
 
 def checkerboardP (i j : Fin 4) : ℂ :=
@@ -74,9 +74,9 @@ example (c : Certificate Coordinate HCompleteWitness)
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_hComplete_certificate c hc
 
-#print axioms QuantumAlgorithm.MUBReducedCover.hCorner_normSq
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectHCorner_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectHComplete_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.not_fourBasesExist_of_hComplete_certificate
+#print axioms Qatlib.MUBReducedCover.hCorner_normSq
+#print axioms Qatlib.MUBReducedCover.rejectHCorner_sound
+#print axioms Qatlib.MUBReducedCover.rejectHComplete_sound
+#print axioms Qatlib.MUBReducedCover.not_fourBasesExist_of_hComplete_certificate
 
 end Tests.MUB6ReducedHCornerRegression

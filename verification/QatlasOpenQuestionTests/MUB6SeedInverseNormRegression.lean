@@ -3,9 +3,9 @@ import QatlasOpenQuestionTests.MUB6SeedInverseRegression
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.Tests.MUB6SeedInverseRegression
-namespace QuantumAlgorithm.Tests.MUB6SeedInverseNormRegression
+open QatlibDev.OpenQuestions.MUB6
+open Qatlib.Tests.MUB6SeedInverseRegression
+namespace Qatlib.Tests.MUB6SeedInverseNormRegression
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three
 
 example : ∀ (p : Fin 4 → ℂ),
@@ -44,5 +44,5 @@ example :
   rw [← hg]
   simpa only [hs] using hn
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_column_frame_inverse_operator_norm
-end QuantumAlgorithm.Tests.MUB6SeedInverseNormRegression
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_column_frame_inverse_operator_norm
+end Qatlib.Tests.MUB6SeedInverseNormRegression

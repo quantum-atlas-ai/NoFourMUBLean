@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhasePointBounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalPhase
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 open MUB MUB6Phase.Exact
 open scoped BigOperators
 abbrev QSource := Matrix (Fin 6) (Fin 6) QComplex
@@ -49,7 +49,7 @@ def phaseErrorQ (eta : ℚ) : ℚ := eta+(1+eta)/100000000
 def residualErrorQ (eta : ℚ) : ℚ := waveErrorQ eta*(12+waveErrorQ eta)
 def jacobianErrorQ (eta : ℚ) : ℚ := 2*(waveErrorQ eta+(6+waveErrorQ eta)*phaseErrorQ eta)
 
-def polynomialWitness (A : QSource) (eta : ℚ) (M : QMat 5) (b : QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) : Witness 5 where
+def polynomialWitness (A : QSource) (eta : ℚ) (M : QMat 5) (b : QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) : Witness 5 where
   M := M
   f := residualQ A (midpoint b)
   fr := fun _ => residualErrorQ eta
@@ -59,7 +59,7 @@ def polynomialWitness (A : QSource) (eta : ℚ) (M : QMat 5) (b : QuantumAlgorit
 theorem polynomialWitness_bounds (H : MatrixSix) (A : QSource) (eta : ℚ)
     (he : 0 ≤ eta) (hH : ∀ i j, ‖H i j‖ ≤ 1)
     (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
-    (b : QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (hm : ∀ k, |midpoint b k| ≤ 7) (M : QMat 5) :
+    (b : QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (hm : ∀ k, |midpoint b k| ≤ 7) (M : QMat 5) :
     Bounds (residual H) (jacobian H) b (polynomialWitness A eta M b) := by
   have her : (residualErrorQ eta : ℝ)=residualError (eta : ℝ) := by
     simp [residualErrorQ,waveErrorQ,residualError,scalarWaveError]
@@ -80,14 +80,14 @@ theorem polynomialWitness_bounds (H : MatrixSix) (A : QSource) (eta : ℚ)
   · intro i j
     exact le_rfl
 
-def polynomialBoundsCheck (A : QSource) (eta : ℚ) (b : QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (w : Witness 5) : Bool :=
+def polynomialBoundsCheck (A : QSource) (eta : ℚ) (b : QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (w : Witness 5) : Bool :=
   decide (0 ≤ eta ∧ (∀ k, |midpoint b k| ≤ 7) ∧
     w.f=(polynomialWitness A eta w.M b).f ∧ w.fr=(polynomialWitness A eta w.M b).fr ∧
     w.C=(polynomialWitness A eta w.M b).C ∧ w.D=(polynomialWitness A eta w.M b).D)
 
 theorem polynomialBoundsCheck_sound (H : MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
-    (b : QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (w : Witness 5) (hc : polynomialBoundsCheck A eta b w=true) :
+    (b : QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box (Fin 5)) (w : Witness 5) (hc : polynomialBoundsCheck A eta b w=true) :
     Bounds (residual H) (jacobian H) b w := by
   obtain ⟨he,hm,hf,hfr,hC,hD⟩ := of_decide_eq_true hc
   have hw : w=polynomialWitness A eta w.M b := by
@@ -100,8 +100,8 @@ theorem polynomialBoundsCheck_sound (H : MatrixSix) (A : QSource) (eta : ℚ)
 theorem no_four_of_polynomial_cover (H : MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
     (c : CoverTree 5 48) (hc : coverCheck phaseTarget (polynomialBoundsCheck A eta) phaseRoot c=true)
-    (B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j)
+    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j)
     (h1 : ∀ j, B 1 j=fun i => normalizeHadamard H i j) : ¬ IsFamily B :=
   no_four_of_checked_phase_cover H (polynomialBoundsCheck A eta)
     (polynomialBoundsCheck_sound H A eta hH hA) c hc B h0 h1
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

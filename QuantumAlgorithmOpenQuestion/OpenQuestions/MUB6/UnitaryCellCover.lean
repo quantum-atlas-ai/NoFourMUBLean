@@ -3,7 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ClosedUniformBins
 import Lean.Elab.Tactic.Omega
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Every U(2) matrix lies in an actual indexed closed uniform parameter cell.
 All four indices have the prescribed finite bin counts, including the last bins. -/
@@ -72,4 +72,4 @@ theorem unitary_uniform_cell_cover
     haLower, haUpper, htLower, htUpper, hbLower, hbUpper, hcLower, hcUpper,
     haRadius, htRadius, hbRadius, hcRadius⟩
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -5,9 +5,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix BigOperators Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6SeedCenterNormRegression
+namespace Qatlib.Tests.MUB6SeedCenterNormRegression
 
 example : ∀ (a : ℂ), Complex.normSq a = 1 →
     ‖seedBlockE a‖ = Real.sqrt (2 + ‖(1 : ℂ) + a‖) := @seed_center_operator_norm
@@ -40,6 +40,6 @@ example (a : ℂ) (s : Fin 9 → ℝ) (Rs : ℝ)
   rw [← seed_center_operator_norm a ha]
   exact seed_phase_operator_bound a s Rs ha hRs hEnergy
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_center_operator_norm
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_center_operator_norm
 
-end QuantumAlgorithm.Tests.MUB6SeedCenterNormRegression
+end Qatlib.Tests.MUB6SeedCenterNormRegression

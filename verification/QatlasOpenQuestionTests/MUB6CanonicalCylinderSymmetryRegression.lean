@@ -1,9 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinderSymmetry
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6CanonicalCylinderSymmetryRegression
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.MUBReducedCover.Canonical
+open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover.Canonical
 
 example (Z : Matrix (Fin 5) (Fin 5) ℂ)
     (hZ : ∀ i j, |(Z i j).re| ≤ 1 ∧ |(Z i j).im| ≤ 1) :
@@ -36,8 +36,8 @@ example : ¬ cylinder.Contains (coordinates ⟨targetP,0,targetY⟩) := swapped_
 #eval rejectEitherOrder (swapBox cylinder) true
 #eval rejectEitherOrder root false
 #eval rejectEitherOrder root true
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.canonical_fiber_mem
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.feasible_swapOthers
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.rejectEitherOrder_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.swapped_cylinder_excludes
+#print axioms Qatlib.MUBReducedCover.Canonical.canonical_fiber_mem
+#print axioms Qatlib.MUBReducedCover.Canonical.feasible_swapOthers
+#print axioms Qatlib.MUBReducedCover.Canonical.rejectEitherOrder_sound
+#print axioms Qatlib.MUBReducedCover.Canonical.swapped_cylinder_excludes
 end Tests.MUB6CanonicalCylinderSymmetryRegression

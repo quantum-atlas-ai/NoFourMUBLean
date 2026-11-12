@@ -32,13 +32,13 @@ import sys
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CENTERS_LEAN = (
     REPO_ROOT
-    / ".lake/packages/qatlas_frozen/QuantumAlgorithm/Papers"
+    / ".lake/packages/qatlas_frozen/Qatlib/Papers"
     / "MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026"
     / "MUB6DirectCenters.lean"
 )
 A119_DATA_LEAN = (
     REPO_ROOT
-    / ".lake/packages/qatlas_frozen/QuantumAlgorithm/Papers"
+    / ".lake/packages/qatlas_frozen/Qatlib/Papers"
     / "MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026"
     / "MUB6A119Data.lean"
 )

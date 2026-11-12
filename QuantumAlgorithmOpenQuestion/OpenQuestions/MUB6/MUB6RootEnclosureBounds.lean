@@ -1,6 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootMeanValue
 import Mathlib.Tactic.GCongr
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 open scoped BigOperators Matrix
 
 def errorMatrix {n : ℕ} (M C D : Mat n) : Mat n :=
@@ -53,4 +53,4 @@ theorem zero_image_bound {n : ℕ} (F : Vec n → Vec n) (m x f fr r : Vec n)
       (mulVec_abs_bound M (fun k j => |M k j|) (F m-f) fr (fun _ _ => le_rfl) (fun _ _ => abs_nonneg _) hf i)
       (mulVec_abs_bound (1-M*A) (errorMatrix M C D) (x-m) r (errorMatrix_bound M A C D hA) (errorMatrix_nonneg M C D hD) hx i)
 
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

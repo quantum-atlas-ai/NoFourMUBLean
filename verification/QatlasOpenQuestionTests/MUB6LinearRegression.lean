@@ -1,9 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Strict regression for lossless linear elimination in complex MUB6. -/
 namespace Tests.MUB6LinearRegression
-open QuantumAlgorithm QuantumAlgorithm.MUB
+open QuantumAlgorithm Qatlib.MUB
 open scoped Matrix
 
 -- The original unrestricted four-base proposition is preserved, both ways.
@@ -45,16 +45,16 @@ example (P : Matrix (Fin 4) (Fin 4) ℂ)
       (extendDephasedOther (fillOtherRows Y))
       (extendDephasedOther (fillOtherRows Z)) := h
 
-#print axioms QuantumAlgorithm.MUB.hadamard_reverse_gram
-#print axioms QuantumAlgorithm.MUB.hadamard_row_sum_zero
-#print axioms QuantumAlgorithm.MUB.hadamard_column_sum_zero
-#print axioms QuantumAlgorithm.MUB.fillFirstRows_restrict
-#print axioms QuantumAlgorithm.MUB.fillFirstColumns_restrict
-#print axioms QuantumAlgorithm.MUB.linear140_first_column_sums
-#print axioms QuantumAlgorithm.MUB.fourBasesExist_iff_linear140
-#print axioms QuantumAlgorithm.MUB.fourBasesExist_iff_linear132
-#print axioms QuantumAlgorithm.MUB.reduced132_normSq
-#print axioms QuantumAlgorithm.MUB.reduced132_component_bounds
+#print axioms Qatlib.MUB.hadamard_reverse_gram
+#print axioms Qatlib.MUB.hadamard_row_sum_zero
+#print axioms Qatlib.MUB.hadamard_column_sum_zero
+#print axioms Qatlib.MUB.fillFirstRows_restrict
+#print axioms Qatlib.MUB.fillFirstColumns_restrict
+#print axioms Qatlib.MUB.linear140_first_column_sums
+#print axioms Qatlib.MUB.fourBasesExist_iff_linear140
+#print axioms Qatlib.MUB.fourBasesExist_iff_linear132
+#print axioms Qatlib.MUB.reduced132_normSq
+#print axioms Qatlib.MUB.reduced132_component_bounds
 
 example (P : Matrix (Fin 4) (Fin 4) ℂ)
     (Y Z : Matrix (Fin 5) (Fin 5) ℂ)

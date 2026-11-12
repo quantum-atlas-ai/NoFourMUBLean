@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict consumers for exact six-row column orthogonality bounds. -/
 namespace Tests.MUB6ColumnExclusionRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBCover
+open QuantumAlgorithm Qatlib.MUBCover
 
 private def nearFlat : Box Coordinate :=
   ⟨fun p => if p.2 then -1 / 100 else 1 / 3,
@@ -36,7 +36,7 @@ example (t : Triple) (hb : nearFlat.Contains (coordinates t)) : ¬ Feasible t :=
 
 example (c : Certificate Coordinate CoupledWitness)
     (hc : check rejectCoupled root c = true) :
-    ¬ QuantumAlgorithm.MUB.FourBasesExist :=
+    ¬ Qatlib.MUB.FourBasesExist :=
   not_fourBasesExist_of_coupled_certificate c hc
 
 -- The old relaxed flat point is present here, even though its columns are
@@ -55,12 +55,12 @@ private theorem nearFlat_contains_flat : nearFlat.Contains flatCoordinates := by
 example (e : Entry) : rejectEntry nearFlat e ≠ true :=
   rejectEntry_ne_true_of_contains_flat nearFlat e nearFlat_contains_flat
 
-#print axioms QuantumAlgorithm.MUBCover.real_mul_deviation
-#print axioms QuantumAlgorithm.MUBCover.mulLower_sound
-#print axioms QuantumAlgorithm.MUBCover.columnRealLower_sound
-#print axioms QuantumAlgorithm.MUBCover.unitary_column_real_zero
-#print axioms QuantumAlgorithm.MUBCover.rejectColumn_sound
-#print axioms QuantumAlgorithm.MUBCover.rejectCoupled_sound
-#print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_coupled_certificate
+#print axioms Qatlib.MUBCover.real_mul_deviation
+#print axioms Qatlib.MUBCover.mulLower_sound
+#print axioms Qatlib.MUBCover.columnRealLower_sound
+#print axioms Qatlib.MUBCover.unitary_column_real_zero
+#print axioms Qatlib.MUBCover.rejectColumn_sound
+#print axioms Qatlib.MUBCover.rejectCoupled_sound
+#print axioms Qatlib.MUBCover.not_fourBasesExist_of_coupled_certificate
 
 end Tests.MUB6ColumnExclusionRegression

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The two complex seed remainder equations contribute their two real
 Euclidean support bounds. The radius enters only through its square. -/
@@ -42,4 +42,4 @@ theorem seed_pair_remainder_support (u v rho tau : ℂ) (Rs : ℝ)
         (Rs ^ 2 / 2) * Real.sqrt (Complex.normSq v) := add_le_add hU hV
     _ = _ := by ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

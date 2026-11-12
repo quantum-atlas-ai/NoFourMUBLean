@@ -6,7 +6,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 open scoped Matrix
 
@@ -172,4 +172,4 @@ theorem unitary_radian_matrix_mem_unitary :
   · exact unitaryRadianMatrix_gram_one_zero A T B G
   · exact unitaryRadianMatrix_gram_one_one A T B G
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -6,9 +6,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6DephasingRegression
+namespace Qatlib.Tests.MUB6DephasingRegression
 
 /-- Complete deterministic four-basis contract, in the pinned conjugation notation. -/
 example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
@@ -120,7 +120,7 @@ example :
     (fun _ => (1 : ℂ)) (fun _ _ => (1 : ℂ)) (by intro i; norm_num)
     (by intro r j; norm_num)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.common_phase_gauge_normSq
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.four_basis_dephased_hadamard_representation
+#print axioms QatlibDev.OpenQuestions.MUB6.common_phase_gauge_normSq
+#print axioms QatlibDev.OpenQuestions.MUB6.four_basis_dephased_hadamard_representation
 
-end QuantumAlgorithm.Tests.MUB6DephasingRegression
+end Qatlib.Tests.MUB6DephasingRegression

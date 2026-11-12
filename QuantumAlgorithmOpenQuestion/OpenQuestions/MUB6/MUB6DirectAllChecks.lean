@@ -4,7 +4,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks2
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks3
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks4
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectChecks5
-namespace QuantumAlgorithm.MUB6Phase.Exact
+namespace Qatlib.MUB6Phase.Exact
 
 /-- Every ordered representative a<=b, INCLUDING repeated labels, was actually checked. -/
 theorem all_rows (a : Fin 48) : RowPass a := by
@@ -58,4 +58,4 @@ theorem all_rows (a : Fin 48) : RowPass a := by
   · exact checked_row_46
   · exact checked_row_47
 
-end QuantumAlgorithm.MUB6Phase.Exact
+end Qatlib.MUB6Phase.Exact

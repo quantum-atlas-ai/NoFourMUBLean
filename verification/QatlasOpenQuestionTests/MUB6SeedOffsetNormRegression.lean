@@ -2,8 +2,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedCenterOperatorNorm
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
-namespace QuantumAlgorithm.Tests.MUB6SeedOffsetNormRegression
+open QatlibDev.OpenQuestions.MUB6
+namespace Qatlib.Tests.MUB6SeedOffsetNormRegression
 
 example : ∀ z : ℂ,
     ‖(2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) +
@@ -29,5 +29,5 @@ example : ‖(2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) +
   simpa only [hn, show (2 : ℝ) + 5 = 7 by norm_num] using
     seed_shifted_offdiagonal_operator_norm (3 + 4 * Complex.I)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_shifted_offdiagonal_operator_norm
-end QuantumAlgorithm.Tests.MUB6SeedOffsetNormRegression
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_shifted_offdiagonal_operator_norm
+end Qatlib.Tests.MUB6SeedOffsetNormRegression

@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open scoped Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem completion_gram_order_bound
     (B : Matrix (Fin 2) (Fin 4) ℂ) (D : Matrix (Fin 4) (Fin 4) ℂ)
@@ -59,4 +59,4 @@ theorem completion_block_operator_bound (H : Matrix (Fin 6) (Fin 6) ℂ)
     completion_gram_order_bound (completionBlockB H) (completionBlockD H) hGram
   exact completion_norm_from_order (completionBlockD H) hOrder.1 hOrder.2
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

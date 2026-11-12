@@ -3,7 +3,7 @@
 Unit: `S4-MUB6-STAGE-A`; local contract `603:G32`. This is a faithful
 consumer of the existing OpenAI-style completion comparison, not a new
 four-basis theorem or a claim of mathematical priority. It is problem-specific
-and belongs in `QuantumAlgorithm/OpenQuestions/MUB6/`.
+and belongs in `Qatlib/OpenQuestions/MUB6/`.
 
 ## Exact center and correlated entry test
 

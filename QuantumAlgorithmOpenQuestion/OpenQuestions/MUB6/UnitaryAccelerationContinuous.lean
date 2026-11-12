@@ -5,7 +5,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The explicit acceleration is continuous along the complete real radian
 path, so its weighted integral is legitimate at both closed endpoints. -/
@@ -24,4 +24,4 @@ theorem unitary_radian_acceleration_continuous (A T B G x y z w : ℝ) :
   fin_cases i <;> fin_cases j <;>
     dsimp [unitaryRadianAcceleration, radianPhase] <;> fun_prop
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

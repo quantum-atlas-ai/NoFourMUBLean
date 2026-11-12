@@ -5,9 +5,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6LowerRowsRegression
+namespace Qatlib.Tests.MUB6LowerRowsRegression
 
 example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ),
   H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) →
@@ -40,13 +40,13 @@ example :
 /-- Both C and D blocks of the certified nonreal Hadamard are retained
 by the exact partition interface; the joint norm comes from its actual row Gram. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let R : Matrix (Fin 4) (Fin 6) ℂ := H.submatrix (Fin.natAdd 2) id
     (R * Rᴴ = (6 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) ∧ ‖R‖ = Real.sqrt 6) ∧
     R.submatrix id (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6) =
       Matrix.fromCols (completionBlockC H) (completionBlockD H) :=
   ⟨completion_lower_rows_operator_norm _
-      QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram,
+      Qatlib.Tests.MUB6CompletionFixture.H_row_gram,
     completion_lower_rows_block_partition _⟩
 
 /-- Start with the original four complete bases and consume G45's actual
@@ -73,7 +73,7 @@ example (bs : Fin 4 → Basis6) (hbs : BasisMUBFamily bs) :
   · exact ⟨completion_lower_rows_operator_norm H hRow,
       completion_lower_rows_block_partition H⟩
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_lower_rows_operator_norm
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_lower_rows_block_partition
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_lower_rows_operator_norm
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_lower_rows_block_partition
 
-end QuantumAlgorithm.Tests.MUB6LowerRowsRegression
+end Qatlib.Tests.MUB6LowerRowsRegression

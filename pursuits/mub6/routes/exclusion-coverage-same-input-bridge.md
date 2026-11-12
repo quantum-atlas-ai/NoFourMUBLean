@@ -1,6 +1,6 @@
 # Exclusion / Coverage Same-Input Bridge and Replay Audit
 
-Parent endpoint: exclude arbitrary four complete complex MUBs in $\mathbb{C}^6$ (`¬ ∃ b : Fin 4 → Basis6, BasisMUBFamily b` / `¬ QuantumAlgorithm.MUB.FourBasesExist`), and combine with the proved three-basis construction (`three_complete_bases_exist`) to obtain $N(6) = 3$.
+Parent endpoint: exclude arbitrary four complete complex MUBs in $\mathbb{C}^6$ (`¬ ∃ b : Fin 4 → Basis6, BasisMUBFamily b` / `¬ Qatlib.MUB.FourBasesExist`), and combine with the proved three-basis construction (`three_complete_bases_exist`) to obtain $N(6) = 3$.
 
 This route addresses the verification objective highlighted in PR #53 (**核 exclusion／coverage 的同输入桥并全域重放**):
 1. **Representation Alignment**: It audits and bridges the exact representation gap between the `631` complete-ONB dephasing / Stage A / G32–G34 Frobenius coverage chain (`Basis6`, `dephasedFourBasisHadamard b`, `spectralFrobenius`) and the `603` exclusion endpoints (`QState (Fin 6)`, `MUB.IsFamily`, `MUB6Root.no_four_of_polynomial_cover`, `MUB6Global.no_four_of_ball_graphs`) on the **exact same dephased Hadamard matrix $H$ and candidate vectors**.

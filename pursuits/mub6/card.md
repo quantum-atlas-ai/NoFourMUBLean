@@ -9,7 +9,7 @@
 The original universal endpoint and the mathematical G contracts below remain unchanged.
 Public theorem namespaces/FQNs are preserved. File relocations do not weaken their types.
 The six-dimensional model, reductions and independent certificate bridges live under
-`QuantumAlgorithm/OpenQuestions/MUB6/`; generic interfaces remain in Foundations and
+`Qatlib/OpenQuestions/MUB6/`; generic interfaces remain in Foundations and
 source-bound canonical results remain in the 2012 Paper. Strict consumers live in
 `verification/Tests/`. Scientific source identities and registration gaps are in
 [sources](sources/README.md), not duplicated metadata.
@@ -68,7 +68,7 @@ consumers remain mandatory; current validation evidence belongs to PR603.
 
 G1: For all d,k, all families of d columns in C^d, and every unitary U, applying U
 to every column preserves and reflects all orthonormality and pairwise squared-overlap
-constraints. Reuse QuantumAlgorithm.Inner and ApplyGate; no new inner-product model.
+constraints. Reuse Qatlib.Inner and ApplyGate; no new inner-product model.
 G2: For z:C, a,b:R, |Re z|<=a and |Im z|<=b imply normSq(z)<=a^2+b^2.
 G3: An exact rational checker accepting a^2+b^2<1/6 excludes normSq(z)=1/6 for
 all z in the corresponding closed centered box. No float or native_decide.
@@ -77,14 +77,14 @@ Residual: global coverage, actual certificates, arithmetic and final-basis bridg
 
 ## Lean bindings and reproducible helper validation
 
-G1: QuantumAlgorithm.MUB.isFamily_applyCommonUnitary_iff in
-QuantumAlgorithm/Foundations/Core/MutuallyUnbiased.lean.
+G1: Qatlib.MUB.isFamily_applyCommonUnitary_iff in
+Qatlib/Foundations/Core/MutuallyUnbiased.lean.
 The signature quantifies over arbitrary d,k,U,B and requires U in Matrix.unitaryGroup.
 The IsFamily predicate includes orthonormal columns and every distinct pair, not one pair.
-G2: QuantumAlgorithm.ComplexBox.normSq_le_of_abs_le in
-QuantumAlgorithm/Foundations/Polynomial/ComplexBoxExclusion.lean.
-G3: QuantumAlgorithm.ComplexBox.rejectsUnbiased6_sound in
-QuantumAlgorithm/OpenQuestions/MUB6/MUB6BoxExclusion.lean.
+G2: Qatlib.ComplexBox.normSq_le_of_abs_le in
+Qatlib/Foundations/Polynomial/ComplexBoxExclusion.lean.
+G3: Qatlib.ComplexBox.rejectsUnbiased6_sound in
+Qatlib/OpenQuestions/MUB6/MUB6BoxExclusion.lean.
 Its only geometric premises are the two actual component bounds; checker acceptance
 is a rational inequality, not an assumption of the desired MUB nonexistence result.
 Consumer: verification/Tests/MUB6PursueRegression.lean; Tests warnings are errors.
@@ -93,13 +93,13 @@ Consumer: verification/Tests/MUB6PursueRegression.lean; Tests warnings are error
 ## Additional helper contracts
 
 G4: The matrix whose columns are an arbitrary d-column orthonormal family is
-unitary. QuantumAlgorithm.MUB.columnMatrix_mem_unitary; its action on each Ket
+unitary. Qatlib.MUB.columnMatrix_mem_unitary; its action on each Ket
 recovers that column (applyGate_columnMatrix_ket).
 
 G5: For arbitrary k,d and any r : Fin k, a common unitary sends B r to Ket and
-preserves IsFamily. QuantumAlgorithm.MUB.normalize_selected_basis. In C^6, this
+preserves IsFamily. Qatlib.MUB.normalize_selected_basis. In C^6, this
 gives an exact equivalence between FourBasesExist and existence of a family with
-B 0 = Ket: QuantumAlgorithm.MUB.fourBasesExist_iff_firstKet.
+B 0 = Ket: Qatlib.MUB.fourBasesExist_iff_firstKet.
 No inverse implication requires an external existence assumption beyond its own
 right-hand witness. These are reduction lemmas, not the no-four-MUB theorem.
 Strict consumer examples and axiom reports: verification/Tests/MUB6PursueRegression.lean.
@@ -211,7 +211,7 @@ entry equal to sqrt(1/6), which lies in the root and satisfies every entry-norm
 constraint; it is not a unitary/MUB witness. Tree coverage forces some leaf to
 retain this point, so the entry-only checker cannot reject every leaf.
 This is an algorithmic limitation, NOT a counterexample to the MUB endpoint.
-Path: QuantumAlgorithm/OpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean. Strict tests must
+Path: Qatlib/OpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean. Strict tests must
 consume the quantified no-acceptance theorem, not only a few shallow trees.
 
 ## G13: joint-box real column-orthogonality exclusion
@@ -238,14 +238,14 @@ parts of the six-row Hermitian overlap of any distinct columns in any of
 U,V,W. Treat every closed face inclusively; only strict separation from
 zero may allow rejection. Verify both lower-positive and upper-negative
 branches for each component; the rejected diagonal i=j must remain false.
-Use the actual conjugate-linear QuantumAlgorithm.Inner convention, not a
+Use the actual conjugate-linear Qatlib.Inner convention, not a
 floating-point surrogate. Extend the G13 leaf vocabulary while retaining
 its entry-norm checks, with a sound conditional G11 full-root certificate
 consumer. Include strict regression consumers for a box of uniformly
 negative real column overlaps, a positive imaginary overlap, and a
 conservative root rejection case. These are LOCAL certificates, not a
 complete global exclusion. The source under development is
-QuantumAlgorithm/OpenQuestions/MUB6/MUB6ColumnBilateral.lean, with consumer
+Qatlib/OpenQuestions/MUB6/MUB6ColumnBilateral.lean, with consumer
 verification/Tests/MUB6ColumnBilateralRegression.lean. G11-G13 remain unchanged.
 
 ## G15: exact relative-unitary overlap intervals
@@ -293,7 +293,7 @@ first column of H are exactly 1. The resulting constraints contain integer
 coefficients only; the square root is confined to the proved equivalence map.
 Do not assert feasibility or infeasibility. Test the normalization constants
 (especially relative-overlap squared factor 1/36) and both directions.
-Reusable module: QuantumAlgorithm/OpenQuestions/MUB6/ComplexHadamardTriple.lean.
+Reusable module: Qatlib/OpenQuestions/MUB6/ComplexHadamardTriple.lean.
 This connects G16 to an exact polynomial-search domain rather than counting
 more leaf checks as evidence of global progress. Source: seed:extendibility,
 with the three-matrix normalized contract already established in this branch.
@@ -316,7 +316,7 @@ It may not assert that the 132-dimensional feasible set is nonempty or
 empty. Fixed row/column equalities and the dimension count are structural
 normalizations, not a false reduction of the original endpoint.
 
-Code: QuantumAlgorithm/OpenQuestions/MUB6/ComplexHadamardLinear.lean, with strict consumer
+Code: Qatlib/OpenQuestions/MUB6/ComplexHadamardLinear.lean, with strict consumer
 verification/Tests/MUB6LinearRegression.lean. Require direct Lean build, local
 unified audit, axiom whitelist and provenance logging. Full-project
 integration and an accepting global certificate remain separate goals.
@@ -340,7 +340,7 @@ at ±1 must not reject. Formally prove soundness for all feasible models
 and all box boundary points, then bridge accepted WHOLE-ROOT trees
 back to the original arbitrary-four-basis proposition.
 
-Code: QuantumAlgorithm/OpenQuestions/MUB6/MUB6ReducedCover.lean.
+Code: Qatlib/OpenQuestions/MUB6/MUB6ReducedCover.lean.
 Strict consumer: verification/Tests/MUB6ReducedCoverRegression.lean.
 Regression covers all 132 coordinates, accepted real positive/negative
 and imaginary boxes, the other-matrix witness, conservative root,
@@ -359,7 +359,7 @@ The actual normalized columns, together with Ket, must satisfy existing
 MUB.IsFamily with k=3,d=6. This is the known lower-bound construction,
 not novel mathematics, and not a proof of arbitrary-four-basis nonexistence.
 Source: tensor-product construction in McNulty–Weigert review 2410.23997v2,
-Section 6.2. Code: QuantumAlgorithm/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/CanonicalProductBases.lean; strict consumer required.
+Section 6.2. Code: Qatlib/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/CanonicalProductBases.lean; strict consumer required.
 
 ## G21: one canonical product triple has no unbiased extension vector
 
@@ -376,8 +376,8 @@ A finite exact refutation should serve as a nonvacuous certificate benchmark.
 
 ### G21 public binding and original-vector bridge
 
-Paired statement: `QuantumAlgorithm.Papers.McNultyWeigert2012.CanonicalUnextendibilityRestricted`.
-Answer: `QuantumAlgorithm.Papers.McNultyWeigert2012.canonicalUnextendibilityRestricted`.
+Paired statement: `Qatlib.Papers.McNultyWeigert2012.CanonicalUnextendibilityRestricted`.
+Answer: `Qatlib.Papers.McNultyWeigert2012.canonicalUnextendibilityRestricted`.
 Both live under `Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/`.
 The final statement quantifies over every `ψ : QState (Fin 6)` and rejects all
 18 simultaneous exact overlap equations with `MUBProduct.bases`.
@@ -507,9 +507,9 @@ The specific signed seed is `a=-1,b=c=(1,1,-1,-1)`; this is not a restriction
 silently imposed on the parent. All other seeds and the surviving bins remain.
 
 Canonical frozen public types and proofs are in
-`QuantumAlgorithm/OpenQuestions/MUB6/SignedSeedFrames.lean`,
+`Qatlib/OpenQuestions/MUB6/SignedSeedFrames.lean`,
 `SignedSeedSlabs.lean`, `SignedSeedCellCover.lean`, and `SignedSeedSourceCover.lean`.
-Namespace: `QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed`.
+Namespace: `Qatlib.OpenQuestions.MUB6.SignedSeed`.
 `actual_source_covered_by_surviving_cells` takes actual six-by-six complex H,
 all entry norm squares 1, both Gram equations, one real nine-phase displacement
 of squared norm at most `(1/32)^2`, and the exact E/B/C phase-match equations.
@@ -533,11 +533,11 @@ whole-domain certificate, a measured runtime improvement or established novelty.
 `S4-MUB6-STAGE-A` 的实际局部补全/覆盖，不改变任意四基排除的父合同。
 源码归属 OpenQuestions；没有新增 Foundations/Papers/metadata coverage。
 
-写入范围：`QuantumAlgorithm/OpenQuestions/MUB6/{SignedSeedFlatEnergy,SignedSeedFiniteCenters,SignedSeedFiniteSourceCover}.lean`、
+写入范围：`Qatlib/OpenQuestions/MUB6/{SignedSeedFlatEnergy,SignedSeedFiniteCenters,SignedSeedFiniteSourceCover}.lean`、
 MUB6聚合、`verification/Tests/MUB6SignedSeedFiniteRegression.lean`、本合同、proof-plan、
 `routes/signed-seed-finite-centers.md`。不得改既有G32证明、依赖pins或严格Tests设置。
 
-命名空间统一为 `QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed`；完整binder以公开
+命名空间统一为 `Qatlib.OpenQuestions.MUB6.SignedSeed`；完整binder以公开
 定理类型及严格消费者为冻结对象，不复制另一个可漂移的Statement。
 
 - `comparison_energy_identity`：任意复U，实际D(U)平坦残差=四entry模方偏差/实部的非负平方和。
@@ -562,7 +562,7 @@ Jacobian/中心算术、B细化/C同源联合排除与全域证书。新颖性�
 Unit: `S4-MUB6-STAGE-A`; the parent arbitrary-four-basis endpoint is unchanged.
 The certified source is the same genuine signed center and closed nine-phase
 ball of G32/G33. Public source FQNs in namespace
-`QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed`:
+`Qatlib.OpenQuestions.MUB6.SignedSeed`:
 `grid_free_polar_square` and `grid_free_polar_close` derive a real polar V
 and strict lower-block Frobenius comparison <1/16 without an angle midpoint;
 `sharp_scalar_rounding` derives a factor-five per-entry rounding inequality

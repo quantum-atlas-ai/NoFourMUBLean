@@ -4,9 +4,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6ComparisonMidpointConsumerRegression
+namespace Qatlib.Tests.MUB6ComparisonMidpointConsumerRegression
 
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
@@ -69,28 +69,28 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ)
 
 /-- The fixture `c` is real-valued, so `(seedBlockC c)ᴴ` reduces to `seedBlockB c`. -/
 private theorem fixture_seedBlockC_adjoint :
-    (seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c)ᴴ =
-      seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.c := by
+    (seedBlockC Qatlib.Tests.MUB6CompletionFixture.c)ᴴ =
+      seedBlockB Qatlib.Tests.MUB6CompletionFixture.c := by
   ext i j
   simp only [Matrix.conjTranspose_apply, seedBlockC, seedBlockB]
   fin_cases i <;> fin_cases j <;>
-    simp [QuantumAlgorithm.Tests.MUB6CompletionFixture.c]
+    simp [Qatlib.Tests.MUB6CompletionFixture.c]
 
 /-- The fixture C0†KC = 0 range condition, from the real-c kernel. -/
 theorem fixture_C0_adjoint_KC :
-    (seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c)ᴴ *
-      QuantumAlgorithm.Tests.MUB6CompletionFixture.KC = 0 := by
+    (seedBlockC Qatlib.Tests.MUB6CompletionFixture.c)ᴴ *
+      Qatlib.Tests.MUB6CompletionFixture.KC = 0 := by
   rw [fixture_seedBlockC_adjoint]
-  exact QuantumAlgorithm.Tests.MUB6CompletionFixture.KC_kernel
+  exact Qatlib.Tests.MUB6CompletionFixture.KC_kernel
 
 /-- The fixture GB formula required by G57. -/
 theorem fixture_GB_formula :
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB =
-      (seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.b)ᴴ *
-        (seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.b *
-          (seedBlockB QuantumAlgorithm.Tests.MUB6CompletionFixture.b)ᴴ)⁻¹ := by
-  rw [QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB_inverse,
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.MB_eq_adjoint,
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB =
+      (seedBlockB Qatlib.Tests.MUB6CompletionFixture.b)ᴴ *
+        (seedBlockB Qatlib.Tests.MUB6CompletionFixture.b *
+          (seedBlockB Qatlib.Tests.MUB6CompletionFixture.b)ᴴ)⁻¹ := by
+  rw [Qatlib.Tests.MUB6CompletionInverseFixture.GB_inverse,
+    Qatlib.Tests.MUB6CompletionInverseFixture.MB_eq_adjoint,
     Matrix.conjTranspose_conjTranspose]
 
 /-! ## π/3 actual fixture consumes the generated midpoint and the three bounds -/
@@ -106,14 +106,14 @@ example :
       let U := unitaryRadianMatrix alpha t beta gamma
       U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
       let E0 := seedBlockE (-1 : ℂ)
-      let C0 := seedBlockC QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-      let PK := QuantumAlgorithm.Tests.MUB6CompletionFixture.KB *
-        QuantumAlgorithm.Tests.MUB6CompletionFixture.KBᴴ
+      let C0 := seedBlockC Qatlib.Tests.MUB6CompletionFixture.c
+      let PK := Qatlib.Tests.MUB6CompletionFixture.KB *
+        Qatlib.Tests.MUB6CompletionFixture.KBᴴ
       let Ds := -(C0 * E0ᴴ *
-        QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GBᴴ)
+        Qatlib.Tests.MUB6CompletionInverseFixture.GBᴴ)
       let Dk := (Real.sqrt 6 : ℝ) •
-        (QuantumAlgorithm.Tests.MUB6CompletionFixture.KC * U *
-          QuantumAlgorithm.Tests.MUB6CompletionFixture.KBᴴ)
+        (Qatlib.Tests.MUB6CompletionFixture.KC * U *
+          Qatlib.Tests.MUB6CompletionFixture.KBᴴ)
       let D := Ds + Dk
       let R : Matrix (Fin 4) (Fin 6) ℂ :=
         (Matrix.fromCols C0 D).submatrix id
@@ -123,38 +123,38 @@ example :
       ‖D‖ ≤ max (Real.sqrt 6) (‖C0‖ * ‖E0‖ / (1 : ℝ)) ∧
       ‖D * PK‖ = Real.sqrt 6 :=
   completion_comparison_operator_bound_at_generated_midpoint
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H (-1)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.b
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.s
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs 1 2
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KC
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC 8
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_a_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_b_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.radius_nonneg
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.energy_bound
+    Qatlib.Tests.MUB6CompletionFixture.H (-1)
+    Qatlib.Tests.MUB6CompletionFixture.b
+    Qatlib.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.s
+    Qatlib.Tests.MUB6CompletionFixture.Rs 1 2
+    Qatlib.Tests.MUB6CompletionFixture.KB
+    Qatlib.Tests.MUB6CompletionFixture.KC
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB
+    Qatlib.Tests.MUB6CompletionFixture.GC 8
+    Qatlib.Tests.MUB6CompletionFixture.center_a_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_b_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6CompletionFixture.radius_nonneg
+    Qatlib.Tests.MUB6CompletionFixture.energy_bound
     (by norm_num) (by norm_num) (by norm_num) (by decide)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KC_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.KB_gram
+    Qatlib.Tests.MUB6CompletionFixture.KC_gram
     fixture_C0_adjoint_KC
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_projection
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB_kernel
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB_right_inverse
+    Qatlib.Tests.MUB6CompletionFixture.GC_projection
+    Qatlib.Tests.MUB6CompletionFixture.KB_kernel
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB_right_inverse
     fixture_GB_formula
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB_operator_bound
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_operator_bound
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.E_phase_match
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.B_phase_match
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.C_phase_match
-    (by simpa only [QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs] using
-      QuantumAlgorithm.Tests.MUB6CompletionPhaseRegression.pi_third_q_lt_six)
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB_operator_bound
+    Qatlib.Tests.MUB6CompletionFixture.GC_operator_bound
+    Qatlib.Tests.MUB6CompletionFixture.E_phase_match
+    Qatlib.Tests.MUB6CompletionFixture.B_phase_match
+    Qatlib.Tests.MUB6CompletionFixture.C_phase_match
+    (by simpa only [Qatlib.Tests.MUB6CompletionFixture.Rs] using
+      Qatlib.Tests.MUB6CompletionPhaseRegression.pi_third_q_lt_six)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_comparison_operator_bound_at_generated_midpoint
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_comparison_operator_bound_at_generated_midpoint
 
-end QuantumAlgorithm.Tests.MUB6ComparisonMidpointConsumerRegression
+end Qatlib.Tests.MUB6ComparisonMidpointConsumerRegression

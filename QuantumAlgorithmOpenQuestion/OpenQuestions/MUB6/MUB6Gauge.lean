@@ -1,22 +1,22 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
-import QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization.MUBNormalization
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.MUB
+import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 
 /-- A gauge, not a restriction on the allowed Hadamard family. -/
-def HasStandardGauge (B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : Prop :=
-  (∀ j, B 0 j = QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+def HasStandardGauge (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : Prop :=
+  (∀ j, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
   (∀ r, r ≠ 0 → ∀ j, B r j 0 = (sixthAmplitude : ℂ)) ∧
   ∀ i, B 1 0 i = (sixthAmplitude : ℂ)
 
 /-- Unrestricted four-MUB existence is equivalent to this exact phase gauge. -/
 theorem fourBasesExist_iff_phaseGauge :
-    FourBasesExist ↔ ∃ B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+    FourBasesExist ↔ ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
       IsFamily B ∧ HasStandardGauge B := by
   constructor
   · intro h
@@ -46,4 +46,4 @@ theorem fourBasesExist_iff_dephasedTriple :
   · rintro ⟨U, V, W, h, _⟩
     exact fourBasesExist_iff_unbiasedTriple.mpr ⟨U, V, W, h⟩
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB

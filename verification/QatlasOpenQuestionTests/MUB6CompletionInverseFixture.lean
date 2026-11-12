@@ -4,9 +4,9 @@ import QatlasOpenQuestionTests.MUB6CompletionPhaseRegression
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.Tests.MUB6CompletionFixture
-namespace QuantumAlgorithm.Tests.MUB6CompletionInverseFixture
+open QatlibDev.OpenQuestions.MUB6
+open Qatlib.Tests.MUB6CompletionFixture
+namespace Qatlib.Tests.MUB6CompletionInverseFixture
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
 noncomputable def pB (i : Fin 4) : ℂ := (starRingEnd ℂ) (b i)
@@ -74,4 +74,4 @@ theorem GB_operator_bound : ‖GB‖ ≤ 1 / (1 : ℝ) := by
   rw [GB_exact_norm]
   exact one_div_le_one_div_of_le zero_lt_one hs
 
-end QuantumAlgorithm.Tests.MUB6CompletionInverseFixture
+end Qatlib.Tests.MUB6CompletionInverseFixture

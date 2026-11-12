@@ -1,12 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RelativeExclusion
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict consumers for actual cross-matrix interval and Boolean certificate rules. -/
 namespace Tests.MUB6RelativeRegression
 
-open QuantumAlgorithm
 
-open QuantumAlgorithm.MUBCover
+open Qatlib.MUBCover
 
 private def tiny : Box Coordinate :=
   ⟨fun _ => -1 / 100, fun _ => 1 / 100⟩
@@ -59,15 +58,15 @@ example (c : Certificate Coordinate ExtendedWitness)
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_extended_certificate c hc
 
-#print axioms QuantumAlgorithm.MUBCover.relativeOverlap_re
-#print axioms QuantumAlgorithm.MUBCover.relativeOverlap_im
-#print axioms QuantumAlgorithm.MUBCover.relativeRealLower_sound
-#print axioms QuantumAlgorithm.MUBCover.relativeRealUpper_sound
-#print axioms QuantumAlgorithm.MUBCover.relativeImagLower_sound
-#print axioms QuantumAlgorithm.MUBCover.relativeImagUpper_sound
-#print axioms QuantumAlgorithm.MUBCover.relativeOverlap_normSq
-#print axioms QuantumAlgorithm.MUBCover.rejectRelative_sound
-#print axioms QuantumAlgorithm.MUBCover.rejectExtended_sound
-#print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_extended_certificate
+#print axioms Qatlib.MUBCover.relativeOverlap_re
+#print axioms Qatlib.MUBCover.relativeOverlap_im
+#print axioms Qatlib.MUBCover.relativeRealLower_sound
+#print axioms Qatlib.MUBCover.relativeRealUpper_sound
+#print axioms Qatlib.MUBCover.relativeImagLower_sound
+#print axioms Qatlib.MUBCover.relativeImagUpper_sound
+#print axioms Qatlib.MUBCover.relativeOverlap_normSq
+#print axioms Qatlib.MUBCover.rejectRelative_sound
+#print axioms Qatlib.MUBCover.rejectExtended_sound
+#print axioms Qatlib.MUBCover.not_fourBasesExist_of_extended_certificate
 
 end Tests.MUB6RelativeRegression

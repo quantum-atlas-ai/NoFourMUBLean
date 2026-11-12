@@ -1,14 +1,14 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSourceCover
 import QatlasOpenQuestionTests.MUB6CompletionFixture
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Regression-only genuine one-parameter Hadamard inputs, not a new MUB family. -/
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
-namespace QuantumAlgorithm.Tests.MUB6SignedSeedNonzero
+open QatlibDev.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6.SignedSeed
+namespace Qatlib.Tests.MUB6SignedSeedNonzero
 
 private theorem cons_five {α : Type*} {n : ℕ} (x : α) (u : Fin (n+5) → α) :
     Matrix.vecCons x u (5 : Fin (n+6)) = u (4 : Fin (n+5)) := rfl
@@ -98,7 +98,7 @@ theorem nonzero_source_kept :
         (2*Real.pi*(((ja.val : ℝ)+1/2)/256)) (mixAngle jt)
         (2*Real.pi*(((jb.val : ℝ)+1/2)/256))
         (2*Real.pi*(((jc.val : ℝ)+1/2)/256))
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD (H (radianPhase (1/64)))-comparison U) < 1/8 := by
   have hz := phase_normSq (1/64)
   exact actual_source_covered_by_surviving_cells (H (radianPhase (1/64)))
@@ -120,5 +120,5 @@ lemma moved_source_ne_center : H (radianPhase (1/64)) ≠ MUB6CompletionFixture.
     Real.sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [Real.pi_gt_three])
   linarith
 
-end QuantumAlgorithm.Tests.MUB6SignedSeedNonzero
-#print axioms QuantumAlgorithm.Tests.MUB6SignedSeedNonzero.nonzero_source_kept
+end Qatlib.Tests.MUB6SignedSeedNonzero
+#print axioms Qatlib.Tests.MUB6SignedSeedNonzero.nonzero_source_kept

@@ -2,12 +2,12 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreePolar
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSharpRounding
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-open QuantumAlgorithm.Concepts.SketchSpectral.EvenSvtCore
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SketchSpectral.EvenSvtCore
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 private theorem small_energy_near_signs
     (U : Matrix (Fin 2) (Fin 2) ℂ)
@@ -15,7 +15,7 @@ private theorem small_energy_near_signs
     (hE : flatEnergy (comparison U) ≤ 1/8) :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
       vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
         flatEnergy (comparison U)/5 := by
   let e : Fin 2 → Fin 2 → ℝ := fun i j =>
     9*(Complex.normSq (U i j)-1/2)^2+6*(U i j).re^2
@@ -40,14 +40,14 @@ private theorem small_energy_near_signs
     apply Finset.sum_le_sum
     intro j _
     exact hb i j
-  have hsum5 : 5*QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
+  have hsum5 : 5*Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
       flatEnergy (comparison U) := by
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq,comparison_energy_identity]
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq,comparison_energy_identity]
     simpa only [Finset.mul_sum, vertex, e] using hsum
-  have hdistSq : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
+  have hdistSq : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)^2 ≤
       flatEnergy (comparison U)/5 := by linarith
-  have hdist : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)<1 := by
-    nlinarith [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (U-vertex b)]
+  have hdist : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U-vertex b)<1 := by
+    nlinarith [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (U-vertex b)]
   have hbunit : vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
     vertex_unitary_of_det_ne_zero b
       (det_ne_zero_of_near_unitary U (vertex b) hU hdist)
@@ -71,7 +71,7 @@ theorem actual_source_grid_free_eight_centers
       Complex.exp (Complex.I*(s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
       vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H-comparison (vertex b)) < 1/4 := by
   obtain ⟨V,hV,hDist⟩ :=
     grid_free_polar_close H s hColumn hRow hEnergy hE hB hC
@@ -86,15 +86,15 @@ theorem actual_source_grid_free_eight_centers
     hEbound.trans (by norm_num)
   obtain ⟨b,hgood,hunit,hcloseSq⟩ :=
     small_energy_near_signs V hV hSmall
-  have hclose : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b)<1/17 := by
-    have hn := QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (V-vertex b)
+  have hclose : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b)<1/17 := by
+    have hn := Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg (V-vertex b)
     have hnum : (33/16 : ℝ)^2*(1/16 : ℝ)^2/5 <(1/17 : ℝ)^2 := by
       norm_num
     nlinarith [hcloseSq,hEbound,hnum]
   have hroot : Real.sqrt 6 ≤5/2 := by
     nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 6 by norm_num),
       Real.sqrt_nonneg 6]
-  have hcomp : Real.sqrt 6*QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b) ≤
+  have hcomp : Real.sqrt 6*Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b) ≤
       (5/34 : ℝ) := by
     calc
       _ ≤ Real.sqrt 6*(1/17) :=
@@ -105,17 +105,17 @@ theorem actual_source_grid_free_eight_centers
   have heq : completionBlockD H-comparison (vertex b) =
       (completionBlockD H-comparison V)+
         (comparison V-comparison (vertex b)) := by abel
-  have htri : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+  have htri : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD H-comparison (vertex b)) ≤
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)+
-        Real.sqrt 6*QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b) := by
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)+
+        Real.sqrt 6*Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V-vertex b) := by
     rw [heq]
     calc
-      _ ≤ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)+
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (comparison V-comparison (vertex b)) :=
-        QuantumAlgorithm.Concepts.SketchSpectral.EvenSvtCore.frobenius_add_bound _ _
+      _ ≤ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)+
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (comparison V-comparison (vertex b)) :=
+        Qatlib.Concepts.SketchSpectral.EvenSvtCore.frobenius_add_bound _ _
       _ = _ := by rw [comparison_distance]
   refine ⟨b,hgood,hunit,?_⟩
   linarith [htri,hDist,hcomp]
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

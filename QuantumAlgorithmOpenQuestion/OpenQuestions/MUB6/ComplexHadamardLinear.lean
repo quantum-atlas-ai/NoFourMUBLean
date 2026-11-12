@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardTriple
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!
 # Forced linear relations in dephased complex Hadamard triples
@@ -9,7 +9,7 @@ with dephased constant rows/columns, this forces exact zero-sum relations.
 No row/column equations are omitted from the original MUB6 system.
 -/
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 /-- An unnormalized square Hadamard Gram equation also holds in reverse. -/
@@ -169,9 +169,9 @@ theorem fourBasesExist_iff_linear140 :
     apply fourBasesExist_iff_reducedHadamardSystem.mpr
     exact ⟨fillFirstRows X, fillOtherRows Y, fillOtherRows Z, h⟩
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 /-- Eliminate the fifth internal row in the first four internal columns.
@@ -235,9 +235,9 @@ theorem fourBasesExist_iff_linear132 :
     exact fourBasesExist_iff_linear140.mpr
       ⟨fillFirstColumns P, Y, Z, h⟩
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 
 /-- Every retained complex coordinate of the lossless 132-real-variable
     system remains on the exact unit circle. -/
@@ -270,4 +270,4 @@ theorem reduced132_component_bounds
     (fun i j => component_bounds_of_normSq_one _ (hy i j)),
     (fun i j => component_bounds_of_normSq_one _ (hz i j))⟩
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB

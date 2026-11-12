@@ -10,7 +10,7 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The displayed angular velocity is the actual real derivative of the
 straight radian path in the four complex Euclidean coordinates. -/
@@ -112,4 +112,4 @@ theorem unitary_radian_path_hasDerivAt
     (fun _ : Fin 2 × Fin 2 => ℂ)).symm
   exact e.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt tau hRaw
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

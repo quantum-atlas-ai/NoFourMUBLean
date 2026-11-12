@@ -1,8 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCenters
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! A concrete rational cylindrical exclusion rule on the lossless 132-real domain. -/
-namespace QuantumAlgorithm.MUBReducedCover.Canonical
+namespace Qatlib.MUBReducedCover.Canonical
 open MUB
 
 def halfWidth : ℚ := 1 / 1000000000000000
@@ -153,4 +153,4 @@ theorem not_fourBasesExist_of_canonical_certificate
     ¬ FourBasesExist :=
   not_fourBasesExist_of_certificate rejectCanonical rejectCanonical_sound c hc
 
-end QuantumAlgorithm.MUBReducedCover.Canonical
+end Qatlib.MUBReducedCover.Canonical

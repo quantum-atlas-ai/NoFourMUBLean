@@ -1,12 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.StageAConcreteJacobian
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests
+namespace QatlibDev.OpenQuestions.MUB6.StageAConcreteJacobianTests
 
 example :
     ∀ (a : ℂ) (b c : Fin 4 → ℂ) (s : Fin 9 → ℝ) (Rs : ℝ),
@@ -200,7 +200,7 @@ example :
               stageALinearPerturbation (fun _ _ => 0)
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -230,7 +230,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle 0) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle 0) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -275,7 +275,7 @@ example :
               stageALinearPerturbation (fun _ _ => 0)
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -322,7 +322,7 @@ example :
               stageALinearPerturbation (fun _ _ => 0)
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -352,7 +352,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -429,7 +429,7 @@ example :
               stageALinearPerturbation signedSeedCoupledJSeed
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -459,7 +459,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -490,7 +490,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -534,7 +534,7 @@ example :
           (SignedSeed.mixAngle jt)
           (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
           (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_stage_a_jacobian
 
@@ -637,7 +637,7 @@ example :
               stageALinearPerturbation signedSeedTwoModeJSeed
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -667,7 +667,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -698,7 +698,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -774,7 +774,7 @@ example :
           (SignedSeed.mixAngle jt)
           (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
           (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_coupled_stage_a_jacobian
 
@@ -879,7 +879,7 @@ example :
           (SignedSeed.mixAngle jt)
           (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
           (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_two_mode_stage_a_jacobian
 
@@ -983,7 +983,7 @@ example :
                 stageALinearPerturbation (signedSeedFourModeJSeed w)
                   (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
             (1 / 8 : ℝ) ^ 2 →
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (Dactual - SignedSeed.comparison
               (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
           ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -1014,7 +1014,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1051,7 +1051,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) := by
@@ -1091,7 +1091,7 @@ example :
             (SignedSeed.mixAngle jt)
             (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
             (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_four_mode_stage_a_jacobian
 
@@ -1161,7 +1161,7 @@ example :
               stageALinearPerturbation signedSeedFullFourModeJSeed
                 (signedSeedJTheta A0 (SignedSeed.mixAngle j) B0 G0) s theta i)) ≤
           (1 / 8 : ℝ) ^ 2 →
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (Dactual - SignedSeed.comparison
             (unitaryRadianMatrix A0 (SignedSeed.mixAngle j) B0 G0)) ≤ 1 / 8 →
         ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -1191,7 +1191,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨0, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -1222,7 +1222,7 @@ example
               (signedSeedJTheta A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0) s theta i)) ≤
         (1 / 8 : ℝ) ^ 2)
     (hZ :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (Dactual - SignedSeed.comparison
           (unitaryRadianMatrix A0 (SignedSeed.mixAngle ⟨63, by decide⟩) B0 G0)) ≤ 1 / 8) :
     ¬ (∀ r col : Fin 4, Complex.normSq (Dactual r col) = 1) :=
@@ -1248,7 +1248,7 @@ example :
           (SignedSeed.mixAngle jt)
           (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
           (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_full_four_mode_stage_a_jacobian
 
@@ -2064,7 +2064,7 @@ example :
             (SignedSeed.mixAngle jt)
             (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
             (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
             (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_general_box_stage_a_jacobian
 
@@ -2087,7 +2087,7 @@ example :
           (SignedSeed.mixAngle jt)
           (2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 256))
           (2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 256))
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison U) < 1 / 8 :=
   @actual_source_surviving_cells_via_general_box_full_four_mode_stage_a_jacobian
 
@@ -2192,4 +2192,4 @@ example :
 #print axioms actual_source_surviving_cells_via_general_box_stage_a_jacobian
 #print axioms actual_source_surviving_cells_via_general_box_full_four_mode_stage_a_jacobian
 
-end QuantumAlgorithm.OpenQuestions.MUB6.StageAConcreteJacobianTests
+end QatlibDev.OpenQuestions.MUB6.StageAConcreteJacobianTests

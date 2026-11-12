@@ -1,15 +1,15 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedBlockData
-import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
+import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The three actual seed block displacements spend the nine phase energies
 once each. The bound uses the global phase chord inequality. -/
@@ -23,9 +23,9 @@ theorem seed_block_displacement_sq_bound
       (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))
     let c' := fun j => c j * Complex.exp
       (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a' - seedBlockE a) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b' - seedBlockB b) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c' - seedBlockC c) ^ 2 ≤
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a' - seedBlockE a) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b' - seedBlockB b) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c' - seedBlockC c) ^ 2 ≤
         ∑ k, s k ^ 2 := by
   have hPhase (p : ℂ) (hp : Complex.normSq p = 1) (t : ℝ) :
       Complex.normSq (p * Complex.exp (Complex.I * (t : ℂ)) - p) ≤ t ^ 2 := by
@@ -38,19 +38,19 @@ theorem seed_block_displacement_sq_bound
         (norm_nonneg t)).mpr hChord
     simpa only [Real.norm_eq_abs, sq_abs] using hSquared
   have hE (u : ℂ) :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE u - seedBlockE a) ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE u - seedBlockE a) ^ 2 =
         Complex.normSq (u - a) := by
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
     simp [seedBlockE, Matrix.sub_apply, Fin.sum_univ_two]
   have hB (v : Fin 4 → ℂ) :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB v - seedBlockB b) ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB v - seedBlockB b) ^ 2 =
         ∑ j, Complex.normSq (v j - b j) := by
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, Fin.sum_univ_two]
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, Fin.sum_univ_two]
     simp [seedBlockB, Matrix.sub_apply]
   have hC (v : Fin 4 → ℂ) :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC v - seedBlockC c) ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC v - seedBlockC c) ^ 2 =
         ∑ j, Complex.normSq (v j - c j) := by
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
     simp [seedBlockC, Matrix.sub_apply, Fin.sum_univ_two]
   have hBPhase :
       (∑ j : Fin 4, Complex.normSq
@@ -73,4 +73,4 @@ theorem seed_block_displacement_sq_bound
   rw [hE, hB, hC, hDecomp]
   exact add_le_add (add_le_add (hPhase a ha (s 0)) hBPhase) hCPhase
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem phase_conj_mul (z : ℂ) (hz : Complex.normSq z = 1) :
     (starRingEnd ℂ) z * z = 1 := by
@@ -236,4 +236,4 @@ theorem four_basis_dephased_hadamard_representation
       congrArg (fun M : Matrix (Fin 6) (Fin 6) ℂ => M i j)
         ((hCoords 0).trans (hU0.trans hSelf.symm))
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

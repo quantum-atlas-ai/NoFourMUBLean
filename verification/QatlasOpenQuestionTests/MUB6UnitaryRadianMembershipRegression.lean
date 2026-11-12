@@ -4,8 +4,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix
-open QuantumAlgorithm.OpenQuestions.MUB6
-namespace QuantumAlgorithm.Tests.MUB6UnitaryRadianMembershipRegression
+open QatlibDev.OpenQuestions.MUB6
+namespace Qatlib.Tests.MUB6UnitaryRadianMembershipRegression
 
 /-- 1. Full frozen main type, bound to the actual theorem. -/
 example : ∀ A T B G : ℝ,
@@ -152,4 +152,4 @@ example : ∀ A T B G : ℝ,
 -- through the `@`-binding above; `#print axioms` records it explicitly.
 #print axioms unitary_radian_matrix_mem_unitary
 
-end QuantumAlgorithm.Tests.MUB6UnitaryRadianMembershipRegression
+end Qatlib.Tests.MUB6UnitaryRadianMembershipRegression

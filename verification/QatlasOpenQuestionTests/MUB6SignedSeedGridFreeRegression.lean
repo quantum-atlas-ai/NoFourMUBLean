@@ -1,14 +1,14 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeCenters
 import QatlasOpenQuestionTests.MUB6SignedSeedNonzeroRegression
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.Tests.MUB6SignedSeedGridFree
+namespace Qatlib.Tests.MUB6SignedSeedGridFree
 
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+open QatlibDev.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 /-- Full binders: a genuine six-dimensional Hadamard source in the closed
 nonzero-width ball admits the stricter direct-polar eight-center cover. -/
@@ -25,7 +25,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
       Complex.exp (Complex.I*(s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
       vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H-comparison (vertex b))<1/4 :=
   actual_source_grid_free_eight_centers H s hFlat hColumn hRow
     hEnergy hE hB hC
@@ -33,7 +33,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
 /-- A real nonzero phase displacement survives the new cover. -/
 example : ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
     vertex b ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (completionBlockD (MUB6SignedSeedNonzero.H (radianPhase (1/64))) -
         comparison (vertex b)) < 1/4 := by
   have hz := phase_normSq (1/64)
@@ -47,8 +47,8 @@ example : ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b=true ∧
     (MUB6SignedSeedNonzero.E_match _) (MUB6SignedSeedNonzero.B_match _)
     (MUB6SignedSeedNonzero.C_match _)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.grid_free_polar_close
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.sharp_scalar_rounding
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_grid_free_eight_centers
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.grid_free_polar_close
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.sharp_scalar_rounding
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.actual_source_grid_free_eight_centers
 
-end QuantumAlgorithm.Tests.MUB6SignedSeedGridFree
+end Qatlib.Tests.MUB6SignedSeedGridFree

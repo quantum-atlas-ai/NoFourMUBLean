@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The actual mapped standard basis has exactly the columns of its unitary matrix. -/
 theorem basis_from_unitary_coordinates {d : ℕ}
@@ -56,4 +56,4 @@ theorem unitary_three_mub_basis_realization
   · intro r
     exact basis_from_unitary_coordinates (U r) (hU r)
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

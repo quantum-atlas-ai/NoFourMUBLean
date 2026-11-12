@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Gauge
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!
 # Exact unnormalized Hadamard triples for four six-dimensional MUBs
@@ -7,7 +7,7 @@ open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
 The final predicates use only integer constants. Square roots occur solely
 in the proved normalization equivalence, not in the polynomial constraints.
 -/
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 /-- All three Gram equations and all six families of squared-modulus equations. -/
@@ -52,9 +52,9 @@ theorem normalizeHadamard_entry_eq_iff (A : MatrixSix) (i j : Fin 6) :
   · intro h
     simp [h]
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 /-- Integer-coefficient constraints with fixed first rows and one first column. -/
@@ -105,9 +105,9 @@ def extendDephasedFirst (X : Matrix (Fin 5) (Fin 5) ℂ) : MatrixSix :=
 def extendDephasedOther (Y : Matrix (Fin 5) (Fin 6) ℂ) : MatrixSix :=
   fun i j => Fin.cases 1 (fun a => Y a j) i
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 open scoped Matrix
 
 /-- Exact extraction/reconstruction; no choices of sample points are involved. -/
@@ -158,9 +158,9 @@ theorem fourBasesExist_iff_reducedHadamardSystem :
         normalizeHadamard (extendDephasedOther Z),
         (isUnbiasedTriple_normalizeHadamard_iff _ _ _).mpr h⟩
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB
 
-namespace QuantumAlgorithm.MUB
+namespace Qatlib.MUB
 
 /-- All retained unknowns still lie on the unit circle, not in a relaxed disk. -/
 theorem reducedHadamardSystem_normSq
@@ -180,4 +180,4 @@ theorem component_bounds_of_normSq_one (z : ℂ) (h : Complex.normSq z = 1) :
   constructor <;> rw [abs_le] <;> constructor <;>
     nlinarith [sq_nonneg z.re, sq_nonneg z.im]
 
-end QuantumAlgorithm.MUB
+end Qatlib.MUB

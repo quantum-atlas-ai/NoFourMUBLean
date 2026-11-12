@@ -13,7 +13,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCoordinateNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCycleRadianBridge
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianDerivative
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers.UnitIntervalTaylor
+import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationContinuous
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationNorm
@@ -29,20 +29,20 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionDeficit
 import Mathlib.LinearAlgebra.Matrix.Notation
-import QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.FinitePhaseGrid.FinitePhaseGrid
+import Qatlib.Concepts.NativeNumerics.PhaseSynthesis.FinitePhaseGrid
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedRemainderSupport
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SharedJacobianSupport
-import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
-open QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+open Qatlib.Concepts.NativeNumerics.PhaseSynthesis
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open scoped BigOperators Matrix ComplexOrder
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6DirectionCertificateRegression
+namespace Qatlib.Tests.MUB6DirectionCertificateRegression
 
 /-- Bind the expansion to its full frozen type. -/
 example : ∀ (D J R : ℂ), Complex.normSq (D + J + R) = 1 →
@@ -103,28 +103,28 @@ example : ¬ (∀ _i : Fin 1, Complex.normSq ((2 : ℂ) + 0 + 0) = 1) := by
     (fun _ => 0) (fun _ => 0) (fun _ => (1 : ℝ)) 0 0 0 0
   all_goals norm_num
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.flatness_expansion
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.negative_weight_quadratic_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.flat_direction_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.not_flat_of_direction_violation
+#print axioms QatlibDev.OpenQuestions.MUB6.flatness_expansion
+#print axioms QatlibDev.OpenQuestions.MUB6.negative_weight_quadratic_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.flat_direction_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.not_flat_of_direction_violation
 
 /-- The reusable Frobenius interface is exactly the entrywise squared energy. -/
 example (A : Matrix (Fin 2) (Fin 2) ℂ) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A ^ 2 =
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A ^ 2 =
       ∑ i, ∑ j, Complex.normSq (A i j) :=
-  QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq A
+  Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq A
 
 /-- Actual left and right Gram identities suffice; no default matrix norm is used. -/
 example (U A V : Matrix (Fin 2) (Fin 2) ℂ)
     (hU : Uᴴ * U = 1) (hV : V * Vᴴ = 1) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U * A * V) =
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A := by
-  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right _ _ hV,
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left _ _ hU]
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U * A * V) =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A := by
+  rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right _ _ hV,
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left _ _ hU]
 
-#print axioms QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace
-#print axioms QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left
-#print axioms QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right
+#print axioms Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace
+#print axioms Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left
+#print axioms Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right
 
 /-- Full frozen type of G5. -/
 example : ∀ {σ ι : Type} [Fintype σ] [Fintype ι]
@@ -221,11 +221,11 @@ example : 0 < Real.sqrt 6 + Real.sqrt (6 - (3 : ℝ)) ∧
   exact polar_two_deficit_square_bound (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_flat_direction_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.shared_linear_support_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.flat_remainder_support_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.polar_sqrt_gap
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.polar_two_deficit_square_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_flat_direction_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.shared_linear_support_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.flat_remainder_support_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.polar_sqrt_gap
+#print axioms QatlibDev.OpenQuestions.MUB6.polar_two_deficit_square_bound
 
 /-- Full frozen type of G11. -/
 example : ∀ (u v rho tau : ℂ) (Rs : ℝ),
@@ -272,8 +272,8 @@ example : -((fun _ : Fin 20 => (1 : ℝ)) ⬝ᵥ
   apply shared_jacobian_support_bound
   all_goals norm_num
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_pair_remainder_support
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.shared_jacobian_support_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_pair_remainder_support
+#print axioms QatlibDev.OpenQuestions.MUB6.shared_jacobian_support_bound
 
 /-- Full frozen type of G10. -/
 example : ∀ (Y : Matrix (Fin 2) (Fin 2) ℂ) {a q : ℝ},
@@ -282,7 +282,7 @@ example : ∀ (Y : Matrix (Fin 2) (Fin 2) ℂ) {a q : ℝ},
   (a • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).trace.re ≤ q → q < a →
   ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - Real.sqrt a • V) ≤
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - Real.sqrt a • V) ≤
       q / (Real.sqrt a + Real.sqrt (a - q)) :=
   @polar_deficit_comparator
 
@@ -294,7 +294,7 @@ example : ∀ (t : ℝ),
 /-- An actual zero-deficit matrix at a = 6 receives an exact unitary comparator. -/
 example : ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (Real.sqrt 6 • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Real.sqrt 6 • V) ≤
       0 / (Real.sqrt 6 + Real.sqrt (6 - (0 : ℝ))) := by
   have hDef : (6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
@@ -311,7 +311,7 @@ example : ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
 /-- A genuinely positive deficit at a = 6 also yields a unitary comparator. -/
 example : ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       ((2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Real.sqrt 6 • V) ≤
       4 / (Real.sqrt 6 + Real.sqrt (6 - (4 : ℝ))) := by
   have hDef : (6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
@@ -337,8 +337,8 @@ example : ‖Complex.exp (-Complex.I) - 1 + Complex.I‖ ≤ (1 : ℝ) / 2 := by
 example : ‖Complex.exp (Complex.I * (0 : ℂ)) - 1 - Complex.I * (0 : ℂ)‖ ≤
     (0 : ℝ) ^ 2 / 2 := phase_taylor_remainder 0
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.polar_deficit_comparator
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.phase_taylor_remainder
+#print axioms QatlibDev.OpenQuestions.MUB6.polar_deficit_comparator
+#print axioms QatlibDev.OpenQuestions.MUB6.phase_taylor_remainder
 
 /-- Full frozen type of G15. -/
 example : ∀ (B : Matrix (Fin 2) (Fin 4) ℂ) (D : Matrix (Fin 4) (Fin 4) ℂ)
@@ -351,8 +351,8 @@ example : ∀ (B : Matrix (Fin 2) (Fin 4) ℂ) (D : Matrix (Fin 4) (Fin 4) ℂ)
       (B * KB)ᴴ * (B * KB) + (P * D * KB)ᴴ * (P * D * KB) ∧
   ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).PosSemidef ∧
   ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - Yᴴ * Y).trace.re =
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (B * KB) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2 :=
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (B * KB) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (P * D * KB) ^ 2 :=
   @completion_deficit_gram
 
 /-- Arbitrarily large nonzero negative phases remain in the sharp family. -/
@@ -366,12 +366,12 @@ example : let K : Matrix (Fin 4) (Fin 2) ℂ := !![1, 0; 0, 1; 0, 0; 0, 0]
     let D := Real.sqrt 6 • (1 : Matrix (Fin 4) (Fin 4) ℂ)
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Kᴴ * D * K - Real.sqrt 6 • V) ≤ 0 := by
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Kᴴ * D * K - Real.sqrt 6 • V) ≤ 0 := by
   let K : Matrix (Fin 4) (Fin 2) ℂ := !![1, 0; 0, 1; 0, 0; 0, 0]
   let D := Real.sqrt 6 • (1 : Matrix (Fin 4) (Fin 4) ℂ)
   change ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
     V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Kᴴ * D * K - Real.sqrt 6 • V) ≤ 0
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Kᴴ * D * K - Real.sqrt 6 • V) ≤ 0
   have hK : Kᴴ * K = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
@@ -390,18 +390,18 @@ example : let K : Matrix (Fin 4) (Fin 2) ℂ := !![1, 0; 0, 1; 0, 0; 0, 0]
   have hTraceZero : ((6 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
       (Kᴴ * D * K)ᴴ * (Kᴴ * D * K)).trace.re ≤ 0 := by
     rw [hTrace, hPDK]
-    simp [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius]
+    simp [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius]
   simpa only [zero_div] using polar_deficit_comparator (Kᴴ * D * K)
     (a := 6) (q := 0) (by norm_num) hPSD hTraceZero (by norm_num)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_deficit_gram
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_deficit_gram
 
 /-- Reuse the actual full-circle representative, including the positive real endpoint. -/
 example (v : ℂ) (hv : ‖v‖ = 1) :
     ∃ t : ℝ, 0 ≤ t ∧ t < 2 * Real.pi ∧ Complex.exp ((t : ℂ) * Complex.I) = v :=
-  QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative v hv
+  Qatlib.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative v hv
 
-#print axioms QuantumAlgorithm.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative
+#print axioms Qatlib.Concepts.NativeNumerics.PhaseSynthesis.phase_angle_representative
 
 /-- Full frozen type of the actual seed phase equation. -/
 example : ∀ (p : Fin 5 → ℂ) (t : Fin 5 → ℝ) (Rs : ℝ),
@@ -450,7 +450,7 @@ example : ∃ rho : ℂ,
   · simp
   · norm_num [Fin.sum_univ_succ]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_phase_sum_equation
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_phase_sum_equation
 
 /-- Full frozen closed-bin type includes the genuine finite index. -/
 example : ∀ (N k : ℕ) (x : ℝ), 0 < N → 0 < k → 0 ≤ x → x ≤ (k : ℝ) / (N : ℝ) →
@@ -485,7 +485,7 @@ example : ∃ j : Fin 1,
   exact closed_uniform_bin_cover 4 1 (1 / 8) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.closed_uniform_bin_cover
+#print axioms QatlibDev.OpenQuestions.MUB6.closed_uniform_bin_cover
 
 /-- Full frozen parameterization retains every unitary, including zero entries. -/
 example : ∀ (V : Matrix (Fin 2) (Fin 2) ℂ), V ∈ Matrix.unitaryGroup (Fin 2) ℂ →
@@ -514,7 +514,7 @@ example : ∃ alpha t beta gamma : ℝ,
   fin_cases i <;> fin_cases j <;>
     norm_num [Matrix.mul_apply, Fin.sum_univ_two]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_closed_parameterization
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_closed_parameterization
 
 /-- Full frozen type of G18. -/
 example : ∀ (N : ℕ) (V : Matrix (Fin 2) (Fin 2) ℂ),
@@ -661,9 +661,9 @@ example (Z : Fin 1 → ℂ) (hZ : (∑ i, Complex.normSq (Z i)) ≤ (1 : ℝ) / 
   have hBound := flat_norm_test (fun _ : Fin 1 => (2 : ℂ)) Z (1 / 2) hFlat hZ
   norm_num [Fin.sum_univ_one] at hBound
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_uniform_cell_cover
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_shared_phase_equations
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.flat_norm_test
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_uniform_cell_cover
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_shared_phase_equations
+#print axioms QatlibDev.OpenQuestions.MUB6.flat_norm_test
 
 /-- Full frozen type of G21. -/
 example : ∀ (x y z w T h : ℝ), 0 ≤ h →
@@ -686,7 +686,7 @@ example : ∀ (x y z w T h : ℝ), 0 ≤ h →
 
 /-- Full frozen Euclidean/Frobenius bridge. -/
 example : ∀ (A : Matrix (Fin 2) (Fin 2) ℂ),
-    ‖unitaryCoordinates A‖ = QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A :=
+    ‖unitaryCoordinates A‖ = Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A :=
   @unitary_coordinates_norm
 
 /-- Nonzero velocities realize the sharp first-derivative squared constant. -/
@@ -722,19 +722,19 @@ example (T : ℝ) :
 example : ‖unitaryCoordinates (!![1, Complex.I; 2 * Complex.I, -1] :
     Matrix (Fin 2) (Fin 2) ℂ)‖ = Real.sqrt 7 := by
   rw [unitary_coordinates_norm]
-  norm_num [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two, Complex.normSq_apply]
+  norm_num [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two, Complex.normSq_apply]
 
 /-- Real scaling of that same nonzero matrix uses the actual Euclidean target. -/
 example : ‖unitaryCoordinates ((2 : ℝ) •
     (!![1, Complex.I; 2 * Complex.I, -1] : Matrix (Fin 2) (Fin 2) ℂ))‖ =
       Real.sqrt 28 := by
   rw [unitary_coordinates_norm]
-  norm_num [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two,
+  norm_num [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two,
     Matrix.smul_apply, Complex.normSq_apply]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_first_velocity_square_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_second_velocity_square_bound
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_coordinates_norm
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_first_velocity_square_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_second_velocity_square_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_coordinates_norm
 
 /-- Zero first velocity has zero budget at every angle. -/
 example (T : ℝ) : 2 * ((0 : ℝ) ^ 2 + 0 ^ 2 + 0 ^ 2 * Real.cos T ^ 2 +
@@ -759,7 +759,7 @@ example : unitaryCycles (1 / 4) (1 / 8) (1 / 2) (3 / 4) =
   have hg : 2 * Real.pi * (3 / 4) = 3 * Real.pi / 2 := by ring
   simpa only [ha, ht, hb, hg] using unitary_cycles_radian (1 / 4) (1 / 8) (1 / 2) (3 / 4)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_cycles_radian
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_cycles_radian
 
 /-- Full frozen actual derivative type of G24. -/
 example : ∀ (A T B G x y z w tau : ℝ),
@@ -790,7 +790,7 @@ example : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   ContinuousOn a (Set.Icc (0 : ℝ) 1) →
   (∀ t ∈ Set.Icc (0 : ℝ) 1, ‖a t‖ ≤ M) →
   ‖f 1 - f 0 - v 0‖ ≤ M / 2 :=
-  @QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
+  @QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
 
 /-- The mixed-velocity first derivative is the actual nonzero complex matrix. -/
 example : HasDerivAt
@@ -835,7 +835,7 @@ example : let u := unitaryCoordinates (!![1, Complex.I; 0, 0] : Matrix (Fin 2) (
   let u := unitaryCoordinates (!![1, Complex.I; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ)
   have hNorm : ‖u‖ = Real.sqrt 2 := by
     rw [unitary_coordinates_norm]
-    norm_num [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two, Complex.normSq_apply]
+    norm_num [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius, Fin.sum_univ_two, Complex.normSq_apply]
   have hf (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       HasDerivAt (fun s : ℝ => s ^ 2 • u) ((2 * t) • u) t := by
     convert ((hasDerivAt_id t).pow 2).smul_const u using 1
@@ -846,7 +846,7 @@ example : let u := unitaryCoordinates (!![1, Complex.I; 0, 0] : Matrix (Fin 2) (
   have hBound (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       ‖(2 : ℝ) • u‖ ≤ 2 * ‖u‖ := by
     norm_num [norm_smul, Real.norm_eq_abs]
-  have h := QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s ^ 2 • u)
+  have h := QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s ^ 2 • u)
     (fun s : ℝ => (2 * s) • u) (fun _ : ℝ => (2 : ℝ) • u) (2 * ‖u‖)
     hf hv continuous_const.continuousOn hBound
   simpa only [hNorm, mul_div_cancel_left₀ _ (by norm_num : (2 : ℝ) ≠ 0)] using h
@@ -859,14 +859,14 @@ example (u : EuclideanSpace ℂ (Fin 2 × Fin 2)) :
     simpa using (hasDerivAt_id t).smul_const u
   have hv (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       HasDerivAt (fun _s : ℝ => u) 0 t := hasDerivAt_const t u
-  have h := QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s • u)
+  have h := QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound (fun s : ℝ => s • u)
     (fun _ : ℝ => u) (fun _ : ℝ => 0) 0 hf hv
     continuous_const.continuousOn (fun _t _ht => by simp)
   simpa only [zero_div] using h
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_path_hasDerivAt
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_velocity_hasDerivAt
-#print axioms QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_path_hasDerivAt
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_velocity_hasDerivAt
+#print axioms QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound
 
 /-- The actual acceleration path is continuous in the Euclidean target. -/
 example : ∀ (A T B G x y z w : ℝ),
@@ -881,17 +881,17 @@ example : Continuous (fun s : ℝ => unitaryCoordinates
   simpa only [zero_add, mul_one] using
     unitary_radian_acceleration_continuous 0 0 0 0 1 1 1 1
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_acceleration_continuous
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_acceleration_continuous
 
 /-- The exact velocity norm formula binds all unrestricted base angles and speeds. -/
 example : ∀ (A T B G x y z w : ℝ),
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianVelocity A T B G x y z w) ^ 2 =
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianVelocity A T B G x y z w) ^ 2 =
       2 * (x ^ 2 + y ^ 2 + z ^ 2 * Real.cos T ^ 2 + w ^ 2 * Real.sin T ^ 2) :=
   @unitary_radian_velocity_frobenius_sq
 
 /-- The exact acceleration norm formula retains every mixed phase/trigonometric term. -/
 example : ∀ (A T B G x y z w : ℝ),
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianAcceleration A T B G x y z w) ^ 2 =
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianAcceleration A T B G x y z w) ^ 2 =
       (((x + z) ^ 2 + y ^ 2) ^ 2 + ((x - z) ^ 2 + y ^ 2) ^ 2) * Real.cos T ^ 2 +
         4 * y ^ 2 * ((x + z) ^ 2 + (x - z) ^ 2) * Real.sin T ^ 2 +
         (((x + w) ^ 2 + y ^ 2) ^ 2 + ((x - w) ^ 2 + y ^ 2) ^ 2) * Real.sin T ^ 2 +
@@ -899,36 +899,36 @@ example : ∀ (A T B G x y z w : ℝ),
   @unitary_radian_acceleration_frobenius_sq
 
 /-- The actual nonzero mixed first derivative has Frobenius square six. -/
-example : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianVelocity 0 0 0 0 1 1 1 1) ^ 2 = 6 := by
+example : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianVelocity 0 0 0 0 1 1 1 1) ^ 2 = 6 := by
   have h := unitary_radian_velocity_frobenius_sq 0 0 0 0 1 1 1 1
   norm_num at h
   exact h
 
 /-- The actual nonzero mixed second derivative attains Frobenius square forty-two. -/
-example : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianAcceleration 0 0 0 0 1 1 1 1) ^ 2 = 42 := by
+example : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (unitaryRadianAcceleration 0 0 0 0 1 1 1 1) ^ 2 = 42 := by
   have h := unitary_radian_acceleration_frobenius_sq 0 0 0 0 1 1 1 1
   norm_num at h
   exact h
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_velocity_frobenius_sq
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_acceleration_frobenius_sq
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_velocity_frobenius_sq
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_acceleration_frobenius_sq
 
 /-- Bind the complete two-bound actual matrix Taylor contract. -/
 example : ∀ (A T B G x y z w h : ℝ), 0 ≤ h →
     |x| ≤ h → |y| ≤ h → |z| ≤ h → |w| ≤ h →
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G) ≤ Real.sqrt 6 * h ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * h ^ 2 :=
   @unitary_radian_cell_taylor
 
 /-- Actual nonzero mixed-angle displacement consumes both matrix bounds. -/
-example : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+example : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix 1 1 1 1 - unitaryRadianMatrix 0 0 0 0) ≤ Real.sqrt 6 ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix 1 1 1 1 - unitaryRadianMatrix 0 0 0 0 -
         unitaryRadianVelocity 0 0 0 0 1 1 1 1) ≤ Real.sqrt 42 / 2 := by
   simpa only [zero_add, mul_one, one_pow] using
@@ -937,18 +937,18 @@ example : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobe
 
 /-- Zero-width cells remain valid at unrestricted angles with exactly zero remainder. -/
 example (A T B G : ℝ) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix A T B G - unitaryRadianMatrix A T B G) = 0 ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix A T B G - unitaryRadianMatrix A T B G -
         unitaryRadianVelocity A T B G 0 0 0 0) = 0 := by
   have h := unitary_radian_cell_taylor A T B G 0 0 0 0 0
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   constructor
   · exact le_antisymm (by simpa only [add_zero, mul_zero] using h.1)
-      (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
+      (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
   · exact le_antisymm (by simpa only [add_zero, zero_pow (by decide : 2 ≠ 0), mul_zero] using h.2)
-      (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
+      (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
 
 /-- Completion blocks select the actual first two and last four indices. -/
 example (H : Matrix (Fin 6) (Fin 6) ℂ) :
@@ -956,7 +956,7 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ) :
     completionBlockC H 3 1 = H 5 1 ∧ completionBlockD H 3 3 = H 5 5 := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_radian_cell_taylor
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_radian_cell_taylor
 
 /-- Full frozen finite-cell and actual Taylor-cover type. -/
 example : ∀ (N : ℕ) (V : Matrix (Fin 2) (Fin 2) ℂ),
@@ -970,9 +970,9 @@ example : ∀ (N : ℕ) (V : Matrix (Fin 2) (Fin 2) ℂ),
     let B := 2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / (N : ℝ))
     let G := 2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / (N : ℝ))
     V = unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - unitaryRadianMatrix A T B G) ≤
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - unitaryRadianMatrix A T B G) ≤
       Real.sqrt 6 * (Real.pi / (N : ℝ)) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (V - unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * (Real.pi / (N : ℝ)) ^ 2 :=
   @unitary_uniform_cell_taylor_cover
@@ -987,9 +987,9 @@ example : ∃ ja : Fin 2, ∃ jt : Fin 1, ∃ jb jc : Fin 4,
     let B := 2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 4)
     let G := 2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 4)
     (1 : Matrix (Fin 2) (Fin 2) ℂ) = unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G) ≤
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G) ≤
       Real.sqrt 6 * (Real.pi / 4) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       ((1 : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * (Real.pi / 4) ^ 2 := by
   exact unitary_uniform_cell_taylor_cover 4 _ (by norm_num) (by norm_num) (one_mem _)
@@ -1004,9 +1004,9 @@ example : ∃ ja : Fin 2, ∃ jt : Fin 1, ∃ jb jc : Fin 4,
     let B := 2 * Real.pi * (((jb.val : ℝ) + 1 / 2) / 4)
     let G := 2 * Real.pi * (((jc.val : ℝ) + 1 / 2) / 4)
     (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℂ) = unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G) ≤
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G) ≤
       Real.sqrt 6 * (Real.pi / 4) ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       ((!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℂ) - unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * (Real.pi / 4) ^ 2 := by
   have hUnit : (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
@@ -1022,10 +1022,10 @@ example : ∀ (Z P Q : Matrix (Fin 4) (Fin 4) ℂ),
     let ZC := Q * Z * (1 - P)
     let ZK := (1 - Q) * Z * (1 - P)
     Z = ZB + ZC + ZK ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZB ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZC ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZK ^ 2 :=
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZB ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZC ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZK ^ 2 :=
   @comparison_projection_pythagoras
 
 private def projectionRegressionP : Matrix (Fin 4) (Fin 4) ℂ :=
@@ -1040,16 +1040,16 @@ private def projectionRegressionZ : Matrix (Fin 4) (Fin 4) ℂ :=
 /-- Noncommuting projections and nonzero complex entries exercise all three pieces. -/
 example : projectionRegressionP * projectionRegressionQ ≠
       projectionRegressionQ * projectionRegressionP ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius projectionRegressionZ ^ 2 =
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (projectionRegressionZ * projectionRegressionP) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius projectionRegressionZ ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (projectionRegressionZ * projectionRegressionP) ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (projectionRegressionQ * projectionRegressionZ * (1 - projectionRegressionP)) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           ((1 - projectionRegressionQ) * projectionRegressionZ * (1 - projectionRegressionP)) ^ 2 ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (projectionRegressionZ * projectionRegressionP) ^ 2 = 2 ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (projectionRegressionZ * projectionRegressionP) ^ 2 = 2 ∧
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (projectionRegressionQ * projectionRegressionZ * (1 - projectionRegressionP)) ^ 2 = 1 ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       ((1 - projectionRegressionQ) * projectionRegressionZ * (1 - projectionRegressionP)) ^ 2 = 5 := by
   have hP : projectionRegressionPᴴ = projectionRegressionP := by
     ext i j
@@ -1075,7 +1075,7 @@ example : projectionRegressionP * projectionRegressionQ ≠
       Fin.sum_univ_four, Fin.coe_ofNat_eq_mod] at hEntry
     simp [-Fin.val_eq_zero_iff] at hEntry
   all_goals
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
     simp [projectionRegressionZ, projectionRegressionP, projectionRegressionQ,
       Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply,
       Fin.sum_univ_four, Fin.ext_iff, Fin.coe_ofNat_eq_mod, -Fin.val_eq_zero_iff]
@@ -1083,15 +1083,15 @@ example : projectionRegressionP * projectionRegressionQ ≠
 
 /-- Degenerate projections retain the exact decomposition for an arbitrary matrix. -/
 example (Z : Matrix (Fin 4) (Fin 4) ℂ) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (0 : Matrix (Fin 4) (Fin 4) ℂ) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (0 : Matrix (Fin 4) (Fin 4) ℂ) ^ 2 := by
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (0 : Matrix (Fin 4) (Fin 4) ℂ) ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (0 : Matrix (Fin 4) (Fin 4) ℂ) ^ 2 := by
   have h := comparison_projection_pythagoras Z 1 0 (by simp) (by simp) (by simp) (by simp)
   simpa only [sub_self, zero_mul, mul_zero, mul_one, sub_zero, one_mul] using h.2
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_uniform_cell_taylor_cover
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.comparison_projection_pythagoras
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_uniform_cell_taylor_cover
+#print axioms QatlibDev.OpenQuestions.MUB6.comparison_projection_pythagoras
 
 /-- The full-domain chord API used by the upcoming seed displacement bridge. -/
 example : ∀ (t : ℝ), ‖Complex.exp (Complex.I * (t : ℂ)) - 1‖ ≤ |t| := by
@@ -1129,9 +1129,9 @@ example : ∀ (a : ℂ) (b c : Fin 4 → ℂ) (s : Fin 9 → ℝ),
   let a' := a * Complex.exp (Complex.I * (s 0 : ℂ))
   let b' := fun j => b j * Complex.exp (Complex.I * (s (Fin.castAdd 4 j).succ : ℂ))
   let c' := fun j => c j * Complex.exp (Complex.I * (s (Fin.natAdd 4 j).succ : ℂ))
-  QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a' - seedBlockE a) ^ 2 +
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b' - seedBlockB b) ^ 2 +
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c' - seedBlockC c) ^ 2 ≤
+  Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a' - seedBlockE a) ^ 2 +
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b' - seedBlockB b) ^ 2 +
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c' - seedBlockC c) ^ 2 ≤
       ∑ k, s k ^ 2 :=
   @seed_block_displacement_sq_bound
 
@@ -1150,10 +1150,10 @@ example (a : Basis6) : ¬ BasisMUBFamily (fun _ : Fin 2 => a) := by
 
 /-- Nine half-turn phase inputs produce nonzero displacement in all three actual blocks. -/
 example :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (seedBlockB (fun _ => -1) - seedBlockB (fun _ => 1)) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (seedBlockC (fun _ => -1) - seedBlockC (fun _ => 1)) ^ 2 = 36 ∧
     (36 : ℝ) ≤ 9 * Real.pi ^ 2 := by
   have hPi : Complex.exp (Complex.I * (Real.pi : ℂ)) = -1 := by
@@ -1161,29 +1161,29 @@ example :
   have h := seed_block_displacement_sq_bound 1 (fun _ => 1) (fun _ => 1)
     (fun _ => Real.pi) (by norm_num) (fun _ => by norm_num) (fun _ => by norm_num)
   have hActual :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (seedBlockB (fun _ => -1) - seedBlockB (fun _ => 1)) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (seedBlockC (fun _ => -1) - seedBlockC (fun _ => 1)) ^ 2 ≤ 9 * Real.pi ^ 2 := by
     simpa only [hPi, one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, Nat.cast_ofNat] using h
   have hSquare :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE (-1) - seedBlockE 1) ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (seedBlockB (fun _ => -1) - seedBlockB (fun _ => 1)) ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (seedBlockC (fun _ => -1) - seedBlockC (fun _ => 1)) ^ 2 = 36 := by
-    norm_num [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, seedBlockE, seedBlockB, seedBlockC,
+    norm_num [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, seedBlockE, seedBlockB, seedBlockC,
       Matrix.sub_apply, Fin.sum_univ_two, Fin.sum_univ_four]
   exact ⟨hSquare, by rwa [hSquare] at hActual⟩
 
 /-- Full-turn phases spend all nine input energies while the actual blocks return to the center. -/
 example :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE 1 - seedBlockE 1) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE 1 - seedBlockE 1) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (seedBlockB (fun _ => 1) - seedBlockB (fun _ => 1)) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (seedBlockC (fun _ => 1) - seedBlockC (fun _ => 1)) ^ 2 ≤ 9 * (2 * Real.pi) ^ 2 := by
   have hTurn : Complex.exp (Complex.I * ((2 * Real.pi : ℝ) : ℂ)) = 1 := by
     rw [show Complex.I * ((2 * Real.pi : ℝ) : ℂ) =
@@ -1196,9 +1196,9 @@ example :
 /-- Zero phase displacement is allowed at every unit-modulus seed center. -/
 example (a : ℂ) (b c : Fin 4 → ℂ) (ha : Complex.normSq a = 1)
     (hb : ∀ j, Complex.normSq (b j) = 1) (hc : ∀ j, Complex.normSq (c j) = 1) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a - seedBlockE a) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b - seedBlockB b) ^ 2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c - seedBlockC c) ^ 2 ≤ 0 := by
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockE a - seedBlockE a) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockB b - seedBlockB b) ^ 2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (seedBlockC c - seedBlockC c) ^ 2 ≤ 0 := by
   simpa only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one,
     zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero] using
     seed_block_displacement_sq_bound a b c (fun _ => 0) ha hb hc
@@ -1260,7 +1260,7 @@ example :
     Matrix.sub_apply, Fin.sum_univ_two, Complex.mul_re, Complex.mul_im,
     ← Complex.ofReal_mul, hSqrt]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_actual_block_grams
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_block_displacement_sq_bound
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_actual_block_grams
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_block_displacement_sq_bound
 
-end QuantumAlgorithm.Tests.MUB6DirectionCertificateRegression
+end Qatlib.Tests.MUB6DirectionCertificateRegression

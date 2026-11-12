@@ -8,15 +8,15 @@
 
 ### 只用逐元素模长，不管耦合 Gram 约束
 
-[entry-only 限制定理](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean)的 `QuantumAlgorithm.MUBCover.entry_only_root_never_accepts` 对所有有限分裂树成立。一个所有 entry 均为 `√(1/6)` 的松弛点始终满足逐元素条件、处于根域，树覆盖必须留住它；它另证非酉，绝不是四基反例。
+[entry-only 限制定理](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean)的 `Qatlib.MUBCover.entry_only_root_never_accepts` 对所有有限分裂树成立。一个所有 entry 均为 `√(1/6)` 的松弛点始终满足逐元素条件、处于根域，树覆盖必须留住它；它另证非酉，绝不是四基反例。
 
 **结论：这一版叶规则增加分裂深度也不能完成全根。** 重启必须增加真实列 Gram/相对矩阵等耦合叶规则，不能仅增搜索预算。132坐标路线本身未被否定。
 
 ### 将 Sun 的指定源 no-third 结论推广到任意第二基
 
-[精确三基构造](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/QuantumAlgorithm/Foundations/Core/MUBProductBases.lean)已经给出支持第三基的第二基实例。Sun 的48域几何连三个两两正交向量也排除，因此这些源的全部候选不可能都落入该指定48域。
+[精确三基构造](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Foundations/Core/MUBProductBases.lean)已经给出支持第三基的第二基实例。Sun 的48域几何连三个两两正交向量也排除，因此这些源的全部候选不可能都落入该指定48域。
 
-**结论：Sun 全候选→48域覆盖只能在满足其条件的指定源证明，不能全称推广。** 全球四基排除应排除两个额外基的兼容组合；[同源两六团接口](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/QuantumAlgorithm/Papers/TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026/MUB6GlobalTwoCliques.lean)与 Sun no-third 是不同量词。
+**结论：Sun 全候选→48域覆盖只能在满足其条件的指定源证明，不能全称推广。** 全球四基排除应排除两个额外基的兼容组合；[同源两六团接口](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026/MUB6GlobalTwoCliques.lean)与 Sun no-third 是不同量词。
 
 ## B. 不能采用的代数或接口推理
 

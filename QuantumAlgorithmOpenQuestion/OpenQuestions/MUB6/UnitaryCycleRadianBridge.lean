@@ -4,7 +4,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem cycle_phase_radian (r : ℝ) :
     cyclePhase r = radianPhase (2 * Real.pi * r) := by
@@ -32,4 +32,4 @@ theorem unitary_cycles_radian (alpha t beta gamma : ℝ) :
       cycle_phase_radian, ← mul_assoc, ← radian_phase_add, ← sub_eq_add_neg,
       ← mul_add, ← mul_sub]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -4,8 +4,8 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.TensorOperatorNorm.TensorOperatorNorm
-open QuantumAlgorithm.Foundations.ReferenceError.RefTraceError
+import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+open Qatlib.Concepts.ReferenceError.RefTraceError
 
 /-!
 # Completion comparison operator bounds
@@ -28,7 +28,7 @@ set_option maxHeartbeats 800000
 
 open scoped Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem gb_adjoint_mul_kernel
     (B0 : Matrix (Fin 2) (Fin 4) ℂ) (KB GB : Matrix (Fin 4) (Fin 2) ℂ)
@@ -51,7 +51,7 @@ private theorem norm_isometry_fin2 {K : Matrix (Fin 4) (Fin 2) ℂ}
     (hK : Kᴴ * K = (1 : Matrix (Fin 2) (Fin 2) ℂ)) : ‖K‖ = 1 := by
   have hsq : ‖K‖ * ‖K‖ = 1 := by
     rw [← Matrix.l2_opNorm_conjTranspose_mul_self K, hK]
-    exact QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq
+    exact Qatlib.Concepts.ReferenceError.RefTraceError.l2_norm_one_eq
   have hpow : ‖K‖ ^ 2 = 1 := by nlinarith
   rcases (sq_eq_one_iff (a := ‖K‖)).mp hpow with h | h
   · exact h
@@ -61,7 +61,7 @@ private theorem norm_isometry_fin2' {K : Matrix (Fin 2) (Fin 2) ℂ}
     (hK : Kᴴ * K = (1 : Matrix (Fin 2) (Fin 2) ℂ)) : ‖K‖ = 1 := by
   have hsq : ‖K‖ * ‖K‖ = 1 := by
     rw [← Matrix.l2_opNorm_conjTranspose_mul_self K, hK]
-    exact QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq
+    exact Qatlib.Concepts.ReferenceError.RefTraceError.l2_norm_one_eq
   have hpow : ‖K‖ ^ 2 = 1 := by nlinarith
   rcases (sq_eq_one_iff (a := ‖K‖)).mp hpow with h | h
   · exact h
@@ -404,4 +404,4 @@ theorem completion_comparison_operator_bounds
   refine ⟨hR, hD, ?_⟩
   rw [hDPK, hDkNorm]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

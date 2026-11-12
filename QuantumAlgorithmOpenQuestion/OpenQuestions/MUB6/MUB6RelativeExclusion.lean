@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnBilateral
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 # Checked cross-matrix overlap intervals
@@ -11,7 +11,7 @@ products UᴴV, UᴴW, VᴴW are derived expressions, not independent inputs.
 No complete root certificate is asserted.
 -/
 
-namespace QuantumAlgorithm.MUBCover
+namespace Qatlib.MUBCover
 
 
 open scoped Matrix
@@ -28,7 +28,7 @@ theorem relativeOverlap_re (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).re +
          (entry t (m,r,i)).im * (entry t (n,r,j)).im) := by
   change (((selected t m)ᴴ * selected t n) i j).re = _
-  rw [← QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
+  rw [← QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_re, entry_selected]
 
 /-- Imaginary sign respects conjugate linearity of the first column. -/
@@ -38,7 +38,7 @@ theorem relativeOverlap_im (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).im -
          (entry t (m,r,i)).im * (entry t (n,r,j)).re) := by
   change (((selected t m)ᴴ * selected t n) i j).im = _
-  rw [← QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
+  rw [← QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_im, entry_selected, sub_eq_add_neg]
 
 /-- Exact real component lower endpoint for every cross-matrix entry. -/
@@ -194,4 +194,4 @@ theorem not_fourBasesExist_of_extended_certificate
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_certificate rejectExtended rejectExtended_sound c hc
 
-end QuantumAlgorithm.MUBCover
+end Qatlib.MUBCover

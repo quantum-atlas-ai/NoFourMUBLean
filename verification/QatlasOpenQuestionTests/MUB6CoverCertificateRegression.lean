@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict consumers for closed-cover completeness and explicit rejection paths. -/
 namespace Tests.MUB6CoverCertificateRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBCover
+open QuantumAlgorithm Qatlib.MUBCover
 
 private def e : Entry := (0, 0, 0)
 private def small : Box Coordinate := ⟨fun _ => -1 / 10, fun _ => 1 / 10⟩
@@ -12,7 +12,7 @@ private def smallTree : Certificate Coordinate Entry :=
   .split (e, false) 0 (.leaf e) (.leaf e)
 
 attribute [local simp] check smallTree small e root rejectEntry center radius
-  QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right Function.update
+  QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right Function.update
   ComplexBox.rejectsUnbiased6TranslatedEither
   ComplexBox.rejectsUnbiased6Translated ComplexBox.rejectsUnbiased6TranslatedOutside
 
@@ -49,7 +49,7 @@ example (x : Coordinate → ℝ) (hx : small.Contains x) :
 example : (small.left (e, false) 0).Contains (fun _ => 0) ∧
     (small.right (e, false) 0).Contains (fun _ => 0) := by
   constructor <;> intro p <;> by_cases hp : p = (e, false)
-  all_goals norm_num [QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left, QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right, small, Function.update, hp]
+  all_goals norm_num [QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box.left, QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.Box.right, small, Function.update, hp]
   all_goals split_ifs <;> norm_num
 
 example (t : Triple) (ht : Feasible t) : root.Contains (coordinates t) :=
@@ -68,12 +68,12 @@ example {ω : Type*} (reject : Box Coordinate → ω → Bool)
     (c : Certificate Coordinate ω) (hc : check reject root c = true) :
     ¬ MUB.FourBasesExist := not_fourBasesExist_of_certificate reject hs c hc
 
-#print axioms QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.contains_left_or_right
-#print axioms QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.check_sound
-#print axioms QuantumAlgorithm.MUBCover.root_contains
-#print axioms QuantumAlgorithm.MUBCover.rejectEntry_sound
-#print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_certificate
-#print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_entry_certificate
+#print axioms QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.contains_left_or_right
+#print axioms QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.check_sound
+#print axioms Qatlib.MUBCover.root_contains
+#print axioms Qatlib.MUBCover.rejectEntry_sound
+#print axioms Qatlib.MUBCover.not_fourBasesExist_of_certificate
+#print axioms Qatlib.MUBCover.not_fourBasesExist_of_entry_certificate
 
 -- A proved limitation for every finite tree, not a timeout or finite experiment.
 example (c : Certificate Coordinate Entry) : check rejectEntry root c = false :=
@@ -81,7 +81,7 @@ example (c : Certificate Coordinate Entry) : check rejectEntry root c = false :=
 
 example : flatMatrix ∉ Matrix.unitaryGroup (Fin 6) ℂ := flatMatrix_not_unitary
 
-#print axioms QuantumAlgorithm.MUBCover.entry_only_root_never_accepts
-#print axioms QuantumAlgorithm.MUBCover.flatMatrix_not_unitary
+#print axioms Qatlib.MUBCover.entry_only_root_never_accepts
+#print axioms Qatlib.MUBCover.flatMatrix_not_unitary
 
 end Tests.MUB6CoverCertificateRegression

@@ -3,7 +3,7 @@
 The parent remains arbitrary four complex MUBs in dimension six. This route
 removes the old assumed overlap-enclosure premise for the specified 48 small
 angle domains, not the separate source-candidate coverage obligation.
-All finite evaluation and search-domain machinery belongs to QuantumAlgorithm/OpenQuestions/MUB6.
+All finite evaluation and search-domain machinery belongs to Qatlib/OpenQuestions/MUB6.
 
 ## Exact arithmetic and continuous semantics
 

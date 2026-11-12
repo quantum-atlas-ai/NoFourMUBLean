@@ -1,25 +1,25 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFrames
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 lemma entry_norm_le_frobenius (A : Matrix (Fin 4) (Fin 4) ℂ)
-    (i j : Fin 4) : ‖A i j‖ ≤ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A := by
+    (i j : Fin 4) : ‖A i j‖ ≤ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius A := by
   have hj : Complex.normSq (A i j) ≤ ∑ k, Complex.normSq (A i k) :=
     Finset.single_le_sum (fun k _ => Complex.normSq_nonneg (A i k)) (Finset.mem_univ j)
   have hi : (∑ k, Complex.normSq (A i k)) ≤ ∑ l, ∑ k, Complex.normSq (A l k) :=
     Finset.single_le_sum (fun l _ => Finset.sum_nonneg
       (fun k _ => Complex.normSq_nonneg (A l k))) (Finset.mem_univ i)
   have h := hj.trans hi
-  rw [← QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, ← Complex.sq_norm] at h
-  nlinarith [norm_nonneg (A i j), QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg A]
+  rw [← Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, ← Complex.sq_norm] at h
+  nlinarith [norm_nonneg (A i j), Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg A]
 
 lemma flat_entry_lower (A D : Matrix (Fin 4) (Fin 4) ℂ) (z : ℝ)
     (hFlat : ∀ i j, Complex.normSq (A i j) = 1)
-    (hDist : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D) ≤ z) (i j : Fin 4) :
+    (hDist : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-D) ≤ z) (i j : Fin 4) :
     1-z ≤ ‖D i j‖ := by
   have hn : ‖A i j‖ = 1 := by
     have h := hFlat i j
@@ -54,7 +54,7 @@ lemma paired_lower (u : ℂ)
 theorem flat_near_comparison (A : Matrix (Fin 4) (Fin 4) ℂ)
     (U : Matrix (Fin 2) (Fin 2) ℂ)
     (hFlat : ∀ i j, Complex.normSq (A i j) = 1)
-    (hDist : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-comparison U) ≤ 1/8) :
+    (hDist : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (A-comparison U) ≤ 1/8) :
     (11/32 : ℝ) ≤ Complex.normSq (U 0 0) ∧
     (11/32 : ℝ) ≤ Complex.normSq (U 0 1) := by
   have h (j : Fin 4) : (7/8 : ℝ) ≤ ‖comparison U 0 j‖ := by
@@ -84,7 +84,7 @@ lemma unitary_01_normSq (a t b c : ℝ) :
 theorem small_mixing_excluded (A : Matrix (Fin 4) (Fin 4) ℂ)
     (a t b c : ℝ) (ht : |t| ≤ 7/12)
     (hFlat : ∀ i j, Complex.normSq (A i j) = 1) :
-    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    ¬ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a t b c)) ≤ 1/8 := by
   intro hDist
   have h := (flat_near_comparison A _ hFlat hDist).2
@@ -96,7 +96,7 @@ theorem small_mixing_excluded (A : Matrix (Fin 4) (Fin 4) ℂ)
 theorem large_mixing_excluded (A : Matrix (Fin 4) (Fin 4) ℂ)
     (a t b c : ℝ) (ht : |Real.pi/2-t| ≤ 7/12)
     (hFlat : ∀ i j, Complex.normSq (A i j) = 1) :
-    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    ¬ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a t b c)) ≤ 1/8 := by
   intro hDist
   have h := (flat_near_comparison A _ hFlat hDist).1
@@ -105,4 +105,4 @@ theorem large_mixing_excluded (A : Matrix (Fin 4) (Fin 4) ℂ)
   rw [Real.sin_pi_div_two_sub] at hs
   nlinarith [sq_abs (Real.cos t), abs_nonneg (Real.cos t)]
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

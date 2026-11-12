@@ -3,11 +3,11 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonPiece
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator ComplexOrder
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 private lemma E0_gram :
     (seedBlockE (-1))ᴴ * seedBlockE (-1) =
@@ -42,7 +42,7 @@ theorem grid_free_polar_square
       let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖+1/32)
       let q := (1/32 : ℝ)^2*(1+(Astar^2+6)/4)
       let p := q/(Real.sqrt 6+Real.sqrt (6-q))
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)^2 ≤
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)^2 ≤
         (((Real.sqrt 6+Astar)/64)^2+p^2) := by
   let E0 := seedBlockE (-1)
   let B0 := seedBlockB signs
@@ -73,7 +73,7 @@ theorem grid_free_polar_square
     polar_deficit_comparator Y (a := 6) (q := q) (by norm_num)
       hDeficit.1 hDeficit.2 hq
   have hp : 0 ≤ p :=
-    (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg
+    (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg
       (Y - Real.sqrt 6 • V)).trans (by simpa only [p] using hPolar)
   have hE0le : ‖E0‖ ≤ Astar := by
     dsimp [E0,Astar]
@@ -96,17 +96,17 @@ theorem grid_free_polar_square
     hE0le hActualE (by rw [G_norm])
     (by rw [G_norm])
   have hSeedError :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockE H-E0)^2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB H-B0)^2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockC H-C0)^2 ≤
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockE H-E0)^2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB H-B0)^2 +
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockC H-C0)^2 ≤
         (1/32 : ℝ)^2 := by
     rw [hE,hB,hC]
     exact (seed_block_displacement_sq_bound (-1) signs signs s
       (by norm_num) signs_unit signs_unit).trans hEnergy
   have hSpan :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         ((completionBlockD H-comparison V)*(1-K*Kᴴ))^2 +
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         ((1-K*Kᴴ)*(completionBlockD H-comparison V)*(K*Kᴴ))^2 ≤
         ((Real.sqrt 6+Astar)/64)^2 := by
     have hh := hTwo
@@ -116,21 +116,21 @@ theorem grid_free_polar_square
       (sq_nonneg ((Real.sqrt 6+Astar)/2))
     nlinarith [hh,hs]
   have hKNorm :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (K * (Y-Real.sqrt 6 • V) * Kᴴ) =
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y-Real.sqrt 6 • V) := by
-    rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right _ _
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y-Real.sqrt 6 • V) := by
+    rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_right _ _
       (by rw [Matrix.conjTranspose_conjTranspose]; exact K_gram),
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left _ _ K_gram]
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_left _ _ K_gram]
   have hTotal :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)^2 ≤
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)^2 ≤
       ((Real.sqrt 6+Astar)/64)^2+p^2 := by
     have hPyth := hPieces.2.2.2.2
     have hK := hPieces.2.2.1
-    have hKsq : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    have hKsq : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (K * (Y-Real.sqrt 6 • V) * Kᴴ)^2 ≤ p^2 := by
       rw [hKNorm]
-      exact (sq_le_sq₀ (QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
+      exact (sq_le_sq₀ (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _)
         hp).mpr (by simpa only [p] using hPolar)
     simp only [hK] at hPyth
     simp only [comparison, E0, C0, Y] at hSpan hPyth hKsq ⊢
@@ -204,14 +204,14 @@ theorem grid_free_polar_close
       Complex.exp (Complex.I*(s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)<1/16 := by
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison V)<1/16 := by
   obtain ⟨V,hV,hSq⟩ :=
     grid_free_polar_square H s hColumn hRow hEnergy hE hB hC
   have hSmall := grid_free_budget
-  have hNonneg := QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg
+  have hNonneg := Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg
     (completionBlockD H-comparison V)
   refine ⟨V,hV,?_⟩
   dsimp only at hSq hSmall
   nlinarith [hSq,hSmall,hNonneg]
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

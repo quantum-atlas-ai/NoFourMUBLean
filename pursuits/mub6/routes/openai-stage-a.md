@@ -18,7 +18,7 @@
 
 负权二次项为 `−Σ y·normSq(J+R)/2`，必须用 `−y≤m`、`m≥0` 才能界为 `m z²/2`。共同线性支持来自所有二十行：seed 与 flat 的线性项可以抵消，不能把合并支持界无条件套给 flat-only 部分。严格违反才排除，等号仍可能可行。对应核心为 [SeedFlatDirection](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SeedFlatDirection.lean)、[DirectionSupport](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/DirectionSupport.lean)和[SharedJacobianSupport](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SharedJacobianSupport.lean)。
 
-共享九相位用 `s0` 表示 a、四坐标表示 b、另四坐标表示 c；a 的能量只计一次。相位余项复用已登记的 [2017 half-plane Taylor 辅助](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/QuantumAlgorithm/Papers/QuantumLinearDifferentialEquations2017/Theorem5V2Aux2.lean)的实际导入接口，给全实角的 `t²/2`；具体导入模块以 [PhaseTaylor](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/PhaseTaylor.lean)为准。两个 seed 余项的支持界与共享索引已形式化，但真实二十行 Jacobian 仍须从实际 comparison 方程构造，不能把一个任意 `20×13` 矩阵当完成。
+共享九相位用 `s0` 表示 a、四坐标表示 b、另四坐标表示 c；a 的能量只计一次。相位余项复用已登记的 [2017 half-plane Taylor 辅助](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/QuantumLinearDifferentialEquations2017/Theorem5V2Aux2.lean)的实际导入接口，给全实角的 `t²/2`；具体导入模块以 [PhaseTaylor](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/PhaseTaylor.lean)为准。两个 seed 余项的支持界与共享索引已形式化，但真实二十行 Jacobian 仍须从实际 comparison 方程构造，不能把一个任意 `20×13` 矩阵当完成。
 
 ## 3. 全 U(2) 闭参数、四索引与真实 Taylor
 

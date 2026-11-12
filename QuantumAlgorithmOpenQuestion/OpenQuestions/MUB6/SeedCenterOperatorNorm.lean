@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private noncomputable def seedGramOffset (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![0, z; star z, 0]
@@ -112,4 +112,4 @@ theorem seed_center_operator_norm (a : ℂ) (ha : Complex.normSq a = 1) :
       _ = 2 + ‖(1 : ℂ) + a‖ := seed_shifted_offset_norm (1 + a)
   rw [← Real.sqrt_sq (norm_nonneg (seedBlockE a)), hSquare]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -2,8 +2,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedColumnFrameInverse
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix
-open QuantumAlgorithm.OpenQuestions.MUB6
-namespace QuantumAlgorithm.Tests.MUB6SeedInverseRegression
+open QatlibDev.OpenQuestions.MUB6
+namespace Qatlib.Tests.MUB6SeedInverseRegression
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three
 
 example : ∀ (p : Fin 4 → ℂ),
@@ -115,6 +115,6 @@ example : ‖∑ _i : Fin 4, (1 : ℂ)‖ = (4 : ℝ) ∧
   intro i
   norm_num
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_column_frame_explicit_inverse
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.seed_unit_phase_sum_norm_le_four
-end QuantumAlgorithm.Tests.MUB6SeedInverseRegression
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_column_frame_explicit_inverse
+#print axioms QatlibDev.OpenQuestions.MUB6.seed_unit_phase_sum_norm_le_four
+end Qatlib.Tests.MUB6SeedInverseRegression

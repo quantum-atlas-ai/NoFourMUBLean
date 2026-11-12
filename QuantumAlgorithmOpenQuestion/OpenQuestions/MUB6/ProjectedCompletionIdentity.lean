@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Actual whole-matrix Gram identities give the projected cross-block
 displacement identity. The centers are arbitrary rectangular matrices;
@@ -55,4 +55,4 @@ theorem completion_center_projected_identity
     _ = GC * (-(Eᴴ * (B - B0)) - (C - C0)ᴴ * D) * KB := by
       simp only [Matrix.mul_assoc]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

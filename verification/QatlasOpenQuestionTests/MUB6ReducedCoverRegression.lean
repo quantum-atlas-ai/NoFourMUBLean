@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Regression for the lossless 132-dimensional closed-box kernel and the
     unit-modulus obstruction on eliminated K/L last-column entries. -/
 namespace Tests.MUB6ReducedCoverRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
+open QuantumAlgorithm Qatlib.MUBReducedCover
 
 
 example : Fintype.card Coordinate = 132 := by
@@ -67,12 +67,12 @@ example (t : Reduced) (ht : positiveK.Contains (coordinates t)) :
     (by norm_num [rejectMissingLast, rowLower, rowUpper, rowSlot,
       positiveK, Fin.sum_univ_succ]) ht
 
-#print axioms QuantumAlgorithm.MUBReducedCover.root_contains
-#print axioms QuantumAlgorithm.MUBReducedCover.missing_last_normSq
-#print axioms QuantumAlgorithm.MUBReducedCover.missing_last_component_bounds
-#print axioms QuantumAlgorithm.MUBReducedCover.rowLower_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.rowUpper_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectMissingLast_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.not_fourBasesExist_of_missing_last_certificate
+#print axioms Qatlib.MUBReducedCover.root_contains
+#print axioms Qatlib.MUBReducedCover.missing_last_normSq
+#print axioms Qatlib.MUBReducedCover.missing_last_component_bounds
+#print axioms Qatlib.MUBReducedCover.rowLower_sound
+#print axioms Qatlib.MUBReducedCover.rowUpper_sound
+#print axioms Qatlib.MUBReducedCover.rejectMissingLast_sound
+#print axioms Qatlib.MUBReducedCover.not_fourBasesExist_of_missing_last_certificate
 
 end Tests.MUB6ReducedCoverRegression

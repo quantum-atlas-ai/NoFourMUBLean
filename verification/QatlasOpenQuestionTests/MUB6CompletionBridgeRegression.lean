@@ -7,9 +7,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix BigOperators
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6CompletionBridgeRegression
+namespace Qatlib.Tests.MUB6CompletionBridgeRegression
 
 /-- The complete frozen reverse coordinate type, including dimension zero. -/
 example : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ)
@@ -192,9 +192,9 @@ example :
     Matrix.zero_mul, sub_self, Matrix.mul_zero, Matrix.zero_mul] at h
   exact h
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.basis_from_unitary_coordinates
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.basis_from_unitary_inner
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.unitary_three_mub_basis_realization
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_center_projected_identity
+#print axioms QatlibDev.OpenQuestions.MUB6.basis_from_unitary_coordinates
+#print axioms QatlibDev.OpenQuestions.MUB6.basis_from_unitary_inner
+#print axioms QatlibDev.OpenQuestions.MUB6.unitary_three_mub_basis_realization
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_center_projected_identity
 
-end QuantumAlgorithm.Tests.MUB6CompletionBridgeRegression
+end Qatlib.Tests.MUB6CompletionBridgeRegression

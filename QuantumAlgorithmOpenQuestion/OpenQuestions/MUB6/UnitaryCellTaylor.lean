@@ -2,17 +2,17 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCellVelocityBounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCoordinateNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianDerivative
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers.UnitIntervalTaylor
+import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryAccelerationContinuous
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
 open MeasureTheory Set
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem unitaryCoordinates_sub (M N : Matrix (Fin 2) (Fin 2) ℂ) :
     unitaryCoordinates (M - N) = unitaryCoordinates M - unitaryCoordinates N := by
@@ -23,10 +23,10 @@ Taylor bounds in the precise entrywise Frobenius norm. -/
 theorem unitary_radian_cell_taylor (A T B G x y z w h : ℝ)
     (hh : 0 ≤ h) (hx : |x| ≤ h) (hy : |y| ≤ h)
     (hz : |z| ≤ h) (hw : |w| ≤ h) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G) ≤ Real.sqrt 6 * h ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (unitaryRadianMatrix (A + x) (T + y) (B + z) (G + w) -
         unitaryRadianMatrix A T B G - unitaryRadianVelocity A T B G x y z w) ≤
       Real.sqrt 42 / 2 * h ^ 2 := by
@@ -76,7 +76,7 @@ theorem unitary_radian_cell_taylor (A T B G x y z w h : ℝ)
   have haContinuous : Continuous a :=
     unitary_radian_acceleration_continuous A T B G x y z w
   have hSecond : ‖f 1 - f 0 - v 0‖ ≤ (Real.sqrt 42 * h ^ 2) / 2 :=
-    QuantumAlgorithmDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound f v a (Real.sqrt 42 * h ^ 2)
+    QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound f v a (Real.sqrt 42 * h ^ 2)
       (fun s _ => hf s) (fun s _ => hv s) haContinuous.continuousOn
       (fun s _ => haBound s)
   constructor
@@ -87,4 +87,4 @@ theorem unitary_radian_cell_taylor (A T B G x y z w h : ℝ)
     rw [hBudget] at hSecond
     simpa only [f, v, one_mul, zero_mul, add_zero] using hSecond
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

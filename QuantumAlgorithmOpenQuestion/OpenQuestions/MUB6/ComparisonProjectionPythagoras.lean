@@ -1,12 +1,12 @@
-import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
+import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 import Mathlib.Tactic.NoncommRing
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The right projection split is orthogonal in Frobenius trace; the
 remaining block then splits by the complementary left projections.
@@ -19,10 +19,10 @@ theorem comparison_projection_pythagoras
     let ZC := Q * Z * (1 - P)
     let ZK := (1 - Q) * Z * (1 - P)
     Z = ZB + ZC + ZK ∧
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZB ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZC ^ 2 +
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZK ^ 2 := by
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZB ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZC ^ 2 +
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ZK ^ 2 := by
   have hPc : (1 - P)ᴴ = 1 - P := by
     simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hP]
   have hPc2 : (1 - P) * (1 - P) = 1 - P := by
@@ -55,10 +55,10 @@ theorem comparison_projection_pythagoras
     rw [hRightTrace P hP hPP, hRightTrace (1 - P) hPc hPc2,
       ← Matrix.trace_add, ← Matrix.mul_add, hPSum, Matrix.mul_one]
   have hRightSplit :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * P) ^ 2 +
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * (1 - P)) ^ 2 := by
-    simp only [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace]
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius Z ^ 2 =
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * P) ^ 2 +
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Z * (1 - P)) ^ 2 := by
+    simp only [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace]
     simpa only [Complex.add_re] using congrArg Complex.re hRightTraceSum
   let W := Z * (1 - P)
   have hLeftGram :
@@ -70,10 +70,10 @@ theorem comparison_projection_pythagoras
       _ = _ := by
         rw [hQQ, hQc2, hQSum, Matrix.mul_one]
   have hLeftSplit :
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius W ^ 2 =
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Q * W) ^ 2 +
-          QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 - Q) * W) ^ 2 := by
-    simp only [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace]
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius W ^ 2 =
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Q * W) ^ 2 +
+          Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius ((1 - Q) * W) ^ 2 := by
+    simp only [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq_trace]
     rw [← Complex.add_re, ← Matrix.trace_add, hLeftGram]
   constructor
   · noncomm_ring
@@ -81,4 +81,4 @@ theorem comparison_projection_pythagoras
     rw [hLeftSplit] at hCombined
     simpa only [W, Matrix.mul_assoc, add_assoc] using hCombined
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

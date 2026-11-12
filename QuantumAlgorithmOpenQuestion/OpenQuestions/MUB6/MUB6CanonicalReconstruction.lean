@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithm.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood.CanonicalQuantitativeNeighborhood
-open QuantumAlgorithm.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
+import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
+open QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Actual reconstruction bounds for the canonical exclusion cylinder. -/
-namespace QuantumAlgorithm.MUBReducedCover.Canonical
+namespace Qatlib.MUBReducedCover.Canonical
 open MUB
 
 open scoped Matrix
@@ -135,4 +135,4 @@ theorem no_feasible_near_targets (t : Reduced)
     exact h.trans (by norm_num [retainedTolerance, certifiedRadius])
   · intro j; rw [inner_matrixColumns]; exact hPZ j 0
   · intro j; rw [inner_matrixColumns]; exact hYZ j 0
-end QuantumAlgorithm.MUBReducedCover.Canonical
+end Qatlib.MUBReducedCover.Canonical

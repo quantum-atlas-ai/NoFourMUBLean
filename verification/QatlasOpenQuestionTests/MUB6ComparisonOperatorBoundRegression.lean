@@ -2,16 +2,16 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonOpera
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Data.Real.Sqrt
-open QuantumAlgorithm.Foundations.ReferenceError.RefTraceError
+open Qatlib.Concepts.ReferenceError.RefTraceError
 
 set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.Tests.MUB6ComparisonOperatorBoundRegression
+namespace Qatlib.Tests.MUB6ComparisonOperatorBoundRegression
 
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
@@ -126,7 +126,7 @@ theorem tB0_norm_sq : ‖tB0‖ * ‖tB0‖ = 2 := by
   rw [Matrix.conjTranspose_conjTranspose] at h
   rw [Matrix.l2_opNorm_conjTranspose tB0] at h
   rw [tB0_row_gram] at h
-  rw [norm_smul, QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq, mul_one,
+  rw [norm_smul, Qatlib.Concepts.ReferenceError.RefTraceError.l2_norm_one_eq, mul_one,
     Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2)] at h
   exact h.symm
 
@@ -282,7 +282,7 @@ theorem mixedDk_norm : ‖mixedDk‖ = Real.sqrt 6 := by
       rw [← Matrix.l2_opNorm_conjTranspose_mul_self (tKC * tU * tKBᴴ), hgram]
       have hKBnorm : ‖tKB‖ = 1 := by
         have h := Matrix.l2_opNorm_conjTranspose_mul_self tKB
-        rw [tKB_gram, QuantumAlgorithm.Foundations.ReferenceError.RefTraceError.l2_norm_one_eq] at h
+        rw [tKB_gram, Qatlib.Concepts.ReferenceError.RefTraceError.l2_norm_one_eq] at h
         have hpow : ‖tKB‖ ^ 2 = 1 := by nlinarith
         rcases (sq_eq_one_iff (a := ‖tKB‖)).mp hpow with h | h
         · exact h
@@ -397,6 +397,6 @@ example :
       tKB_gram tKC_gram tB0KB tC0KC tGB_eq tU_mem tmB_pos tGB_norm_le).2.2,
     trivial⟩
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_comparison_operator_bounds
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_comparison_operator_bounds
 
-end QuantumAlgorithm.Tests.MUB6ComparisonOperatorBoundRegression
+end Qatlib.Tests.MUB6ComparisonOperatorBoundRegression

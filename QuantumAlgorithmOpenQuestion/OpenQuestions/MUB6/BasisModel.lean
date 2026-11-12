@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- An actual complete complex orthonormal basis of the six-dimensional space. -/
 abbrev Basis6 := OrthonormalBasis (Fin 6) ℂ (EuclideanSpace ℂ (Fin 6))
@@ -21,4 +21,4 @@ def MUB6CompleteClaim : Prop :=
   (∃ b : Fin 3 → Basis6, BasisMUBFamily b) ∧
     ¬ ∃ b : Fin 4 → Basis6, BasisMUBFamily b
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

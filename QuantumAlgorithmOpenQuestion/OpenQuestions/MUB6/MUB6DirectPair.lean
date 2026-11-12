@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalPhase
-import QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters.MUB6DirectCenters
-import QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.MUB6A119Certificate
-open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate
-open QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6DirectCenters
+import Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
+import Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
+open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
+open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
+open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
-namespace QuantumAlgorithm.MUB6Phase.Exact
+namespace Qatlib.MUB6Phase.Exact
 
 def overlapQ (a b : Fin 48) : QComplex :=
   (1 + ∑ j : Fin 5, (qPolynomial (center b j - center a j)).1,
@@ -27,7 +27,7 @@ def PairPass (a b : Fin 48) : Prop :=
 instance (a b : Fin 48) : Decidable (PairPass a b) := inferInstanceAs (Decidable (_ ∨ _))
 
 def RowPass (a : Fin 48) : Prop :=
-  ∀ b : Fin 48, a ≤ b → QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b
+  ∀ b : Fin 48, a ≤ b → Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b
 instance (a : Fin 48) : Decidable (RowPass a) :=
-  inferInstanceAs (Decidable (∀ b : Fin 48, a ≤ b → QuantumAlgorithm.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b))
-end QuantumAlgorithm.MUB6Phase.Exact
+  inferInstanceAs (Decidable (∀ b : Fin 48, a ≤ b → Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b))
+end Qatlib.MUB6Phase.Exact

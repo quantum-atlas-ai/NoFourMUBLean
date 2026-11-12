@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Support of the seed ball and angular box for one shared direction.
 The coefficients must come from the entire weighted linear system. -/
@@ -127,4 +127,4 @@ theorem flat_remainder_support_bound
       mul_le_mul_of_nonneg_left hSqrtR (Real.sqrt_nonneg _)
     _ = _ := mul_comm _ _
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

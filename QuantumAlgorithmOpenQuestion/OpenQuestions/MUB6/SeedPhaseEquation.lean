@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- An exact five-term phase sum gives its seed linear equation and an
 explicit Taylor remainder. The phase radius enters only through its square. -/
@@ -72,4 +72,4 @@ theorem seed_phase_sum_equation
     rw [← Complex.sq_norm]
     exact pow_le_pow_left₀ (norm_nonneg _) hRhoNorm 2
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

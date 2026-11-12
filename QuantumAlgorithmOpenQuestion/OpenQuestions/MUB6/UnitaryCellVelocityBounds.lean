@@ -4,7 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem velocity_square_bound (x h : ℝ) (hh : 0 ≤ h) (hx : |x| ≤ h) :
     x ^ 2 ≤ h ^ 2 := by
@@ -97,4 +97,4 @@ theorem unitary_second_velocity_square_bound (x y z w T h : ℝ)
     _ = 42 * h ^ 4 * (Real.cos T ^ 2 + Real.sin T ^ 2) := by ring
     _ = 42 * h ^ 4 := by rw [htrig]; ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

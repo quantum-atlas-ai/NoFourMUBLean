@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootEnclosureBounds
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 
 open scoped BigOperators Matrix
 abbrev QVec (n : ℕ) := Fin n → ℚ
@@ -70,4 +70,4 @@ theorem image_contains_zero {n : ℕ} (F : Vec n → Vec n) (J : Vec n → Mat n
     x i ≤ ((imageCenter b w i+imageRadius b w i : ℚ) : ℝ)
   push_cast
   constructor <;> linarith [h.1,h.2]
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

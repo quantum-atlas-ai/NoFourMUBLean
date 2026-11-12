@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 # Why entry-norm subdivision alone cannot prove the MUB6 exclusion
@@ -10,7 +10,7 @@ An exact point survives every entry-only leaf rule. It is not a unitary triple.
 The result rules out this incomplete search strategy, not the MUB6 theorem.
 -/
 
-namespace QuantumAlgorithm.MUBCover
+namespace Qatlib.MUBCover
 
 
 
@@ -64,12 +64,12 @@ noncomputable def flatMatrix : Matrix (Fin 6) (Fin 6) ℂ := fun _ _ => flatEntr
 /-- The surviving relaxed point is NOT a unitary/MUB counterexample. -/
 theorem flatMatrix_not_unitary : flatMatrix ∉ Matrix.unitaryGroup (Fin 6) ℂ := by
   intro hu
-  have ho := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
-  have hs : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
+  have ho := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
+  have hs : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
     simpa [flatMatrix] using ho 0 0
-  have hd : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
+  have hd : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
     simpa [flatMatrix] using ho 0 1
   have hbad : (1 : ℂ) = 0 := hs.symm.trans hd
   norm_num at hbad
 
-end QuantumAlgorithm.MUBCover
+end Qatlib.MUBCover

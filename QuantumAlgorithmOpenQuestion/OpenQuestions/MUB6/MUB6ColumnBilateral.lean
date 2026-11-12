@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 Exact bilateral interval checks for all six terms of a Hermitian column overlap.
@@ -9,7 +9,7 @@ The matrix model, 216-dimensional domain and closed-box semantics are unchanged.
 This is a local leaf rule, not an accepted full-root MUB6 certificate.
 -/
 
-namespace QuantumAlgorithm.MUBCover
+namespace Qatlib.MUBCover
 
 
 open scoped Matrix
@@ -140,11 +140,11 @@ theorem unitary_column_imag_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).im -
        (entry t (m,r,i)).im * (entry t (m,r,j)).re)) = 0 := by
-  have hor := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
+  have hor := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
-  have hzero : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
+  have hzero : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
+    simpa [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hi := congrArg Complex.im hzero
   simpa [entry_selected, Complex.mul_im, RCLike.star_def,
@@ -212,4 +212,4 @@ theorem not_fourBasesExist_of_bilateral_certificate
   not_fourBasesExist_of_certificate
     rejectCoupledBilateral rejectCoupledBilateral_sound c hc
 
-end QuantumAlgorithm.MUBCover
+end Qatlib.MUBCover

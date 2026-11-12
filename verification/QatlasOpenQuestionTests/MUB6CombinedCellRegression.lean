@@ -1,13 +1,13 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonJointConsumer
 import QatlasOpenQuestionTests.MUB6ComparisonMidpointConsumerRegression
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6CombinedCellRegression
+namespace Qatlib.Tests.MUB6CombinedCellRegression
 
 /-- Full-binder regression: all bounds share the exact same four finite indices. -/
 example
@@ -47,7 +47,7 @@ example
     let Y := KCᴴ * completionBlockD H * KB
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
       ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N,
         let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (N : ℝ))
         let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (N : ℝ))
@@ -62,8 +62,8 @@ example
           (Matrix.fromCols C0 D).submatrix id
             (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6).symm
         U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
           Real.sqrt ((Rs * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) ∧
         ‖R‖ ≤ max (Real.sqrt 6)
           (‖C0‖ * Real.sqrt (1 + (‖E0‖ / mB) ^ 2)) ∧
@@ -75,16 +75,16 @@ example
 
 /-- A real π/3, N=8 fixture obtains distance and operator bounds at one cell. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let a := (-1 : ℂ)
-    let c := QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    let Rs := QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs
+    let c := Qatlib.Tests.MUB6CompletionFixture.c
+    let Rs := Qatlib.Tests.MUB6CompletionFixture.Rs
     let mB := (1 : ℝ)
     let mC := (2 : ℝ)
     let N := (8 : ℕ)
-    let KB := QuantumAlgorithm.Tests.MUB6CompletionFixture.KB
-    let KC := QuantumAlgorithm.Tests.MUB6CompletionFixture.KC
-    let GB := QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB
+    let KB := Qatlib.Tests.MUB6CompletionFixture.KB
+    let KC := Qatlib.Tests.MUB6CompletionFixture.KC
+    let GB := Qatlib.Tests.MUB6CompletionInverseFixture.GB
     let Astar := min (2 : ℝ) (‖seedBlockE a‖ + Rs)
     let q := Rs ^ 2 * (1 + (Astar ^ 2 + 6) / mC ^ 2)
     let m := min mB mC
@@ -93,7 +93,7 @@ example :
     let Y := KCᴴ * completionBlockD H * KB
     ∃ V : Matrix (Fin 2) (Fin 2) ℂ,
       V ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (Y - (Real.sqrt 6 : ℝ) • V) ≤ p ∧
       ∃ ja : Fin (N / 2), ∃ jt : Fin (N / 4), ∃ jb jc : Fin N,
         let alpha := 2 * Real.pi * (((ja.val : ℝ) + 1 / 2) / (N : ℝ))
         let t := 2 * Real.pi * (((jt.val : ℝ) + 1 / 2) / (N : ℝ))
@@ -108,46 +108,46 @@ example :
           (Matrix.fromCols C0 D).submatrix id
             (finSumFinEquiv : Fin 2 ⊕ Fin 4 ≃ Fin 6).symm
         U ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
-        QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (V - U) ≤ Real.sqrt 6 * h ∧
+        Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H - D) ≤
           Real.sqrt ((Rs * (Real.sqrt 6 + Astar) / m) ^ 2 + (6 * h + p) ^ 2) ∧
         ‖R‖ ≤ max (Real.sqrt 6)
           (‖C0‖ * Real.sqrt (1 + (‖E0‖ / mB) ^ 2)) ∧
         ‖D‖ ≤ max (Real.sqrt 6) (‖C0‖ * ‖E0‖ / mB) ∧
         ‖D * PK‖ = Real.sqrt 6 :=
   completion_phase_cell_z_and_operator_bounds
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H (-1)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.b
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.c
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.s
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs 1 2
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KC
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC 8
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_a_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_b_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.center_c_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.radius_nonneg
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.energy_bound
+    Qatlib.Tests.MUB6CompletionFixture.H (-1)
+    Qatlib.Tests.MUB6CompletionFixture.b
+    Qatlib.Tests.MUB6CompletionFixture.c
+    Qatlib.Tests.MUB6CompletionFixture.s
+    Qatlib.Tests.MUB6CompletionFixture.Rs 1 2
+    Qatlib.Tests.MUB6CompletionFixture.KB
+    Qatlib.Tests.MUB6CompletionFixture.KC
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB
+    Qatlib.Tests.MUB6CompletionFixture.GC 8
+    Qatlib.Tests.MUB6CompletionFixture.center_a_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_b_normSq
+    Qatlib.Tests.MUB6CompletionFixture.center_c_normSq
+    Qatlib.Tests.MUB6CompletionFixture.radius_nonneg
+    Qatlib.Tests.MUB6CompletionFixture.energy_bound
     (by norm_num) (by norm_num) (by norm_num) (by decide)
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KC_gram
-    QuantumAlgorithm.Tests.MUB6ComparisonMidpointConsumerRegression.fixture_C0_adjoint_KC
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_projection
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.KB_kernel
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB_right_inverse
-    QuantumAlgorithm.Tests.MUB6ComparisonMidpointConsumerRegression.fixture_GB_formula
-    QuantumAlgorithm.Tests.MUB6CompletionInverseFixture.GB_operator_bound
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.GC_operator_bound
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.E_phase_match
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.B_phase_match
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.C_phase_match
-    (by simpa only [QuantumAlgorithm.Tests.MUB6CompletionFixture.Rs] using
-      QuantumAlgorithm.Tests.MUB6CompletionPhaseRegression.pi_third_q_lt_six)
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.KB_gram
+    Qatlib.Tests.MUB6CompletionFixture.KC_gram
+    Qatlib.Tests.MUB6ComparisonMidpointConsumerRegression.fixture_C0_adjoint_KC
+    Qatlib.Tests.MUB6CompletionFixture.GC_projection
+    Qatlib.Tests.MUB6CompletionFixture.KB_kernel
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB_right_inverse
+    Qatlib.Tests.MUB6ComparisonMidpointConsumerRegression.fixture_GB_formula
+    Qatlib.Tests.MUB6CompletionInverseFixture.GB_operator_bound
+    Qatlib.Tests.MUB6CompletionFixture.GC_operator_bound
+    Qatlib.Tests.MUB6CompletionFixture.E_phase_match
+    Qatlib.Tests.MUB6CompletionFixture.B_phase_match
+    Qatlib.Tests.MUB6CompletionFixture.C_phase_match
+    (by simpa only [Qatlib.Tests.MUB6CompletionFixture.Rs] using
+      Qatlib.Tests.MUB6CompletionPhaseRegression.pi_third_q_lt_six)
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.completion_phase_cell_z_and_operator_bounds
+#print axioms QatlibDev.OpenQuestions.MUB6.completion_phase_cell_z_and_operator_bounds
 
-end QuantumAlgorithm.Tests.MUB6CombinedCellRegression
+end Qatlib.Tests.MUB6CombinedCellRegression

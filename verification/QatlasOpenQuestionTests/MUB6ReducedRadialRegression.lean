@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedRadialExclusion
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict regression: the two genuinely new unit-circle rejection regions
     are invisible to the old component-only missing-column checker. -/
 namespace Tests.MUB6ReducedRadialRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
+open QuantumAlgorithm Qatlib.MUBReducedCover
 
 
 /-- Each retained K entry is very close to zero in both components.
@@ -82,8 +82,8 @@ example (c : Certificate Coordinate RowWitness)
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_radial_certificate c hc
 
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectMissingLastRadial_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectMissingLastStrong_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.not_fourBasesExist_of_radial_certificate
+#print axioms Qatlib.MUBReducedCover.rejectMissingLastRadial_sound
+#print axioms Qatlib.MUBReducedCover.rejectMissingLastStrong_sound
+#print axioms Qatlib.MUBReducedCover.not_fourBasesExist_of_radial_certificate
 
 end Tests.MUB6ReducedRadialRegression

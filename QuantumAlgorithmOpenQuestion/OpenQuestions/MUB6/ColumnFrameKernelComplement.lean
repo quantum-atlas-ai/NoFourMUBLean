@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- An actual inverse frame and orthonormal kernel frame give the
 complementary projector by a square block inverse identity. -/
@@ -102,4 +102,4 @@ theorem column_frame_kernel_complement_exists
   refine ⟨K, hKK, hMK, ?_⟩
   exact column_frame_kernel_complement_of_certificates M G K rfl hMG hKK hMK
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

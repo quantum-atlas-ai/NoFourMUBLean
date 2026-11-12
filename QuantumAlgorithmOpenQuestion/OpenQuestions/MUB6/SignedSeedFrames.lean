@@ -6,7 +6,7 @@ import Mathlib.Tactic.LinearCombination
 No conclusion about the existence of four mutually unbiased bases is asserted. -/
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three
 
@@ -102,4 +102,4 @@ lemma comparison_01 (U : Matrix (Fin 2) (Fin 2) ℂ) :
       Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im] <;>
     ring_nf <;> rw [r_sq] <;> ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The actual explicit inverse frame has the exact reciprocal gap norm.
 The proof also covers a zero phase sum without dividing by that sum. -/
@@ -103,4 +103,4 @@ theorem seed_column_frame_inverse_operator_norm
     _ = (Real.sqrt (4 - ‖S‖))⁻¹ := Real.sqrt_inv _
     _ = 1 / Real.sqrt (4 - ‖S‖) := (one_div _).symm
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

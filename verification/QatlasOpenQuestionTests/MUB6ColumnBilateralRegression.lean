@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnBilateral
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict signed real and imaginary interval enclosure consumers. -/
 namespace Tests.MUB6ColumnBilateralRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBCover
+open QuantumAlgorithm Qatlib.MUBCover
 
 /-- Columns 0 and 1 have uniformly opposite real signs. -/
 private def oppositeReal : Box Coordinate :=
@@ -65,15 +65,15 @@ example : rejectColumnBilateral oppositeReal 0 0 0 = false := by
 
 example (c : Certificate Coordinate CoupledWitness)
     (hc : check rejectCoupledBilateral root c = true) :
-    ¬ QuantumAlgorithm.MUB.FourBasesExist :=
+    ¬ Qatlib.MUB.FourBasesExist :=
   not_fourBasesExist_of_bilateral_certificate c hc
 
-#print axioms QuantumAlgorithm.MUBCover.mulUpper_sound
-#print axioms QuantumAlgorithm.MUBCover.columnRealUpper_sound
-#print axioms QuantumAlgorithm.MUBCover.columnImagLower_sound
-#print axioms QuantumAlgorithm.MUBCover.columnImagUpper_sound
-#print axioms QuantumAlgorithm.MUBCover.unitary_column_imag_zero
-#print axioms QuantumAlgorithm.MUBCover.rejectColumnBilateral_sound
-#print axioms QuantumAlgorithm.MUBCover.not_fourBasesExist_of_bilateral_certificate
+#print axioms Qatlib.MUBCover.mulUpper_sound
+#print axioms Qatlib.MUBCover.columnRealUpper_sound
+#print axioms Qatlib.MUBCover.columnImagLower_sound
+#print axioms Qatlib.MUBCover.columnImagUpper_sound
+#print axioms Qatlib.MUBCover.unitary_column_imag_zero
+#print axioms Qatlib.MUBCover.rejectColumnBilateral_sound
+#print axioms Qatlib.MUBCover.not_fourBasesExist_of_bilateral_certificate
 
 end Tests.MUB6ColumnBilateralRegression

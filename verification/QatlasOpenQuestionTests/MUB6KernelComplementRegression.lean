@@ -6,9 +6,9 @@ import Mathlib.Tactic.LinearCombination
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.Tests.MUB6ComparisonPiecesRegression
-namespace QuantumAlgorithm.Tests.MUB6KernelComplementRegression
+open QatlibDev.OpenQuestions.MUB6
+open Qatlib.Tests.MUB6ComparisonPiecesRegression
+namespace Qatlib.Tests.MUB6KernelComplementRegression
 attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
 
 example : ∀ (M : Matrix (Fin 4) (Fin 2) ℂ),
@@ -51,16 +51,16 @@ example : ∃ K : Matrix (Fin 4) (Fin 2) ℂ,
 
 /-- A genuine G49 nonreal seed supplies the actual determinant prerequisite. -/
 example :
-    let M := QuantumAlgorithm.Tests.MUB6SeedInverseRegression.M
-      QuantumAlgorithm.Tests.MUB6SeedInverseRegression.pi
+    let M := Qatlib.Tests.MUB6SeedInverseRegression.M
+      Qatlib.Tests.MUB6SeedInverseRegression.pi
     ∃ K : Matrix (Fin 4) (Fin 2) ℂ,
       Kᴴ * K = (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧ Mᴴ * K = 0 ∧
       (M * (Mᴴ * M)⁻¹) * Mᴴ = (1 : Matrix (Fin 4) (Fin 4) ℂ) - K * Kᴴ := by
   apply column_frame_kernel_complement_exists
   exact (seed_column_frame_explicit_inverse
-    QuantumAlgorithm.Tests.MUB6SeedInverseRegression.pi
-    QuantumAlgorithm.Tests.MUB6SeedInverseRegression.pi_unit
-    QuantumAlgorithm.Tests.MUB6SeedInverseRegression.pi_gap).2.2.2.1
+    Qatlib.Tests.MUB6SeedInverseRegression.pi
+    Qatlib.Tests.MUB6SeedInverseRegression.pi_unit
+    Qatlib.Tests.MUB6SeedInverseRegression.pi_gap).2.2.2.1
 
 /-- The zero frame fails the prerequisite; no kernel constructor is invoked. -/
 example : ¬ IsUnit (((0 : Matrix (Fin 4) (Fin 2) ℂ)ᴴ * (0 : Matrix (Fin 4) (Fin 2) ℂ)).det) := by
@@ -100,6 +100,6 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ)
   apply column_frame_kernel_complement_exists
   exact (seed_column_frame_explicit_inverse _ h.2.2.1 hg).2.2.2.1
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.column_frame_kernel_complement_exists
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.column_frame_kernel_complement_of_certificates
-end QuantumAlgorithm.Tests.MUB6KernelComplementRegression
+#print axioms QatlibDev.OpenQuestions.MUB6.column_frame_kernel_complement_exists
+#print axioms QatlibDev.OpenQuestions.MUB6.column_frame_kernel_complement_of_certificates
+end Qatlib.Tests.MUB6KernelComplementRegression

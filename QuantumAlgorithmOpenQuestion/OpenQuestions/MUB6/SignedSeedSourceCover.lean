@@ -1,12 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCellCover
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! The accepted mixing filter is fed by the actual shared-phase generator.
 Every exact completion in the closed seed ball is retained by a surviving cell.
 This does not exclude the entire seed or any arbitrary four-basis family. -/
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 /-- No guessed inverse, polar, comparison distance or angular cell is an input. -/
 theorem actual_source_covered_by_surviving_cells
@@ -27,7 +27,7 @@ theorem actual_source_covered_by_surviving_cells
         (2*Real.pi*(((ja.val : ℝ)+1/2)/256)) (mixAngle jt)
         (2*Real.pi*(((jb.val : ℝ)+1/2)/256))
         (2*Real.pi*(((jc.val : ℝ)+1/2)/256))
-      QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison U) < 1/8 := by
+      Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison U) < 1/8 := by
   let Astar := min (2 : ℝ) (‖seedBlockE (-1)‖+1/32)
   have hA0 : 0 ≤ Astar := le_min (by norm_num) (by positivity)
   have hA2 : Astar ≤ 2 := min_le_left _ _
@@ -47,7 +47,7 @@ theorem actual_source_covered_by_surviving_cells
   let U := unitaryRadianMatrix a (mixAngle jt) b c
   have heq : mixAngle jt = 2*Real.pi*(((jt.val : ℝ)+1/2)/256) := by
     dsimp [mixAngle]; ring
-  have hz' : QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison U)
+  have hz' : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockD H-comparison U)
       ≤ budget (1/32) Astar := by
     simpa only [U, a, b, c, heq, comparison, budget, Astar,
       min_self, show (2 : ℝ)^2=4 by norm_num, mul_div_assoc] using hz
@@ -64,5 +64,5 @@ theorem actual_source_covered_by_surviving_cells
   refine ⟨ja, jt, jb, jc, by omega, by omega, ?_⟩
   exact hd
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_covered_by_surviving_cells
+end QatlibDev.OpenQuestions.MUB6.SignedSeed
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.actual_source_covered_by_surviving_cells

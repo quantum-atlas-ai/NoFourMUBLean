@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Relative Gram entries in a common complete basis are the original inner products. -/
 theorem basis_coordinate_overlap {d : ℕ}
@@ -40,4 +40,4 @@ theorem basis_mub_common_matrix_representation
     rw [basis_coordinate_overlap]
     exact hb r s hrs i j
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

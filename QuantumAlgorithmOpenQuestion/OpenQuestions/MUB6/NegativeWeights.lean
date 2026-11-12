@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The quadratic contribution to a flatness separator only requires an
 upper bound on the negative part of each real weight. -/
@@ -28,4 +28,4 @@ theorem negative_weight_quadratic_bound {ι : Type} [Fintype ι]
       _ ≤ m * z2 := mul_le_mul_of_nonneg_left hZ hm
   exact div_le_div_of_nonneg_right hWeighted (by norm_num)
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

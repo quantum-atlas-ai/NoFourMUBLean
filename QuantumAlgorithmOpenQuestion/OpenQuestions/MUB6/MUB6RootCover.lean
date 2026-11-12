@@ -1,8 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalKrawczyk
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Finite closed-box coverage with zero-preserving contractions and no skipped branches. -/
-namespace QuantumAlgorithm.MUB6Root
+namespace Qatlib.MUB6Root
 
 
 def intersect {n : ℕ} (a b : Box (Fin n)) : Box (Fin n) :=
@@ -63,4 +63,4 @@ theorem coverCheck_sound {n k : ℕ} (F : Vec n → Vec n) (J : Vec n → Mat n)
     have hi := image_contains_zero F J hd b w (of_decide_eq_true hc.1.1)
       (hsound b w hc.1.2) x hx hz
     exact ih (intersect b (imageBox b w)) hc.2 (mem_intersect b (imageBox b w) x hx hi)
-end QuantumAlgorithm.MUB6Root
+end Qatlib.MUB6Root

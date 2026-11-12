@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedHBoundary
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict research regression: H-boundary radial leaves use exact reconstructed
     row and column entries, unlike the older K/L missing-column leaves. -/
 namespace Tests.MUB6ReducedHBoundaryRegression
 
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
+open QuantumAlgorithm Qatlib.MUBReducedCover
 
 
 /-- Four independent H entries around -1/4 make 1+their sum nearly zero.
@@ -97,9 +97,9 @@ example (c : Certificate Coordinate HPlusMissingWitness)
     ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_hBoundary_certificate c hc
 
-#print axioms QuantumAlgorithm.MUBReducedCover.hBoundary_normSq
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectHBoundaryRadial_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.rejectHPlusMissing_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.not_fourBasesExist_of_hBoundary_certificate
+#print axioms Qatlib.MUBReducedCover.hBoundary_normSq
+#print axioms Qatlib.MUBReducedCover.rejectHBoundaryRadial_sound
+#print axioms Qatlib.MUBReducedCover.rejectHPlusMissing_sound
+#print axioms Qatlib.MUBReducedCover.not_fourBasesExist_of_hBoundary_certificate
 
 end Tests.MUB6ReducedHBoundaryRegression

@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Unit phase with its argument measured in radians. -/
 noncomputable def radianPhase (r : ℝ) : ℂ :=
@@ -51,4 +51,4 @@ noncomputable def unitaryRadianAcceleration (A T B G x y z w : ℝ) :
        (-(((x - z) ^ 2 + y ^ 2 : ℝ) : ℂ) * (Real.cos T : ℂ) -
          2 * Complex.I * ((x - z : ℝ) : ℂ) * (y : ℂ) * (Real.sin T : ℂ))]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

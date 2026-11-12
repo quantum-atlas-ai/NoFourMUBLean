@@ -36,8 +36,8 @@
 - **唯一详细当前数学快照**：[proof-plan](proof-plan.md)，按 [GOALS unit 图](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/GOALS/GOALS.yaml) 组织已证转换、条件性接口和残余。
 - 冻结合同：[603 合同与编号说明](card.md)、[631 seed/Stage A 合同](contracts/pr631.md)。`603:Gn` 与 `631:Gn` 是不同编号域，不改公开 FQN 或原终点。
 - 主路线：[OpenAI seed/Stage A 几何](routes/openai-stage-a.md)；路线限制及有据停止条件：[limitations](routes/limitations.md)。
-- 问题专属 Lean：[MUB6](../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/README.md)，公共入口为 `QuantumAlgorithm.OpenQuestions.MUB6`。
-- 已有下界与固定 T0 排除：[McNulty–Weigert 2012](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/QuantumAlgorithm/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md)。
+- 问题专属 Lean：[MUB6](../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/README.md)，公共入口为 `Qatlib.OpenQuestions.MUB6`。
+- 已有下界与固定 T0 排除：[McNulty–Weigert 2012](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md)。
 - 来源：[sources](sources/README.md)；历史科学材料：[attachments](attachments/README.md)；原全局执行格式检查：[audit](audit/README.md)。
 - 与 MUB 无关的 C02 草稿：[QSP Newton 初步材料](../qsp-newton/README.md)，不计入 MUB 成果。
 

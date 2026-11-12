@@ -2,7 +2,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Rationalization and a uniform upper bound for the singular-value gap
 in the Stage A polar comparison. Both denominators remain strictly positive. -/
@@ -81,4 +81,4 @@ theorem polar_two_deficit_square_bound {a ell0 ell1 q : ℝ}
       div_le_div_of_nonneg_right hdeficit (sq_nonneg _)
     _ = _ := (div_pow _ _ _).symm
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

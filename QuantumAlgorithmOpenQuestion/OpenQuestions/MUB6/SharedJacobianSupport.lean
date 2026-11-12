@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Transpose the entire twenty-equation direction before splitting the seed
 ball and angle box coordinates, so cancellation between equations is retained. -/
@@ -30,4 +30,4 @@ theorem shared_jacobian_support_bound
     (fun k => (y ᵥ* A) (Fin.castAdd 4 k)) s
     (fun k => (y ᵥ* A) (Fin.natAdd 9 k)) theta Rs h hRs hSeed hTheta
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

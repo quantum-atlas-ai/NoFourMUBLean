@@ -2,7 +2,7 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The exact entrywise flatness equation used by the Stage A directional
 certificate: expanding `D + J + R` separates the linear terms from the
@@ -22,4 +22,4 @@ theorem flatness_expansion (D J R : ℂ)
       rw [hFlat]
       ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

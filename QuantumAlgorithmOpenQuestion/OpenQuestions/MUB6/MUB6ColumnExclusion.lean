@@ -1,11 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Exact rational joint-coordinate exclusion for column orthogonality. -/
 
-namespace QuantumAlgorithm.MUBCover
+namespace Qatlib.MUBCover
 
 
 open scoped Matrix
@@ -110,11 +110,11 @@ theorem unitary_column_real_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).re +
        (entry t (m,r,i)).im * (entry t (m,r,j)).im)) = 0 := by
-  have hor := QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
+  have hor := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
-  have hzero : QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
+  have hzero : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
+    simpa [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hr := congrArg Complex.re hzero
   simpa [entry_selected, Complex.mul_re, RCLike.star_def] using hr
@@ -161,4 +161,4 @@ theorem not_fourBasesExist_of_coupled_certificate
     (hc : check rejectCoupled root c = true) : ¬ MUB.FourBasesExist :=
   not_fourBasesExist_of_certificate rejectCoupled rejectCoupled_sound c hc
 
-end QuantumAlgorithm.MUBCover
+end Qatlib.MUBCover

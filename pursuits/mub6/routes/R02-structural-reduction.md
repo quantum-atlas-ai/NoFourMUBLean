@@ -126,7 +126,7 @@ P_1={1\over s_2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
 P_2={1\over s_2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}.
 \]
 
-即 `P₂ = diag(1,i) P₁`。`P₁` 可复用本库 `QuantumAlgorithm.Hadamard : Matrix Bool Bool ℂ`，`QuantumAlgorithm.hadamard_unitary`。若统一选 `Fin 2` 则用索引等价重标，而不是擅自把 `Bool` 改成 `Fin 2`。也可只在 2 × 3 构造中暂用 `Bool × Fin 3`，最后统一重标到 `Fin 6`。
+即 `P₂ = diag(1,i) P₁`。`P₁` 可复用本库 `Qatlib.Hadamard : Matrix Bool Bool ℂ`，`Qatlib.hadamard_unitary`。若统一选 `Fin 2` 则用索引等价重标，而不是擅自把 `Bool` 改成 `Fin 2`。也可只在 2 × 3 构造中暂用 `Bool × Fin 3`，最后统一重标到 `Fin 6`。
 
 两个非标准基的相对 Gram 矩阵为
 
@@ -163,7 +163,7 @@ Q_2=\operatorname{diag}(1,\omega,\omega)Q_1.
 T_r=P_r\otimes Q_r\quad(r=0,1,2).
 \]
 
-全部酉性可复用 `QuantumAlgorithm.tensorGate_unitary` 或锁定 Mathlib 的 `Matrix.kronecker_mem_unitary`。相对 Gram 的因子分解
+全部酉性可复用 `Qatlib.tensorGate_unitary` 或锁定 Mathlib 的 `Matrix.kronecker_mem_unitary`。相对 Gram 的因子分解
 
 \[
 T_r^*T_s=(P_r^*P_s)\otimes(Q_r^*Q_s)
@@ -198,7 +198,7 @@ T_r^*T_s=(P_r^*P_s)\otimes(Q_r^*Q_s)
 - Mathlib `LinearAlgebra/UnitaryGroup.lean`：`Matrix.mem_unitaryGroup_iff`、`Matrix.mem_unitaryGroup_iff'`、`Matrix.kronecker_mem_unitary`。
 - Mathlib `LinearAlgebra/Matrix/Kronecker.lean`：乘积和共轭转置公式。
 - Mathlib `Data/Complex/Basic.lean` 与 `Analysis/Complex/Norm.lean`：精确模方和范数平方桥。
-- 本库 `Foundations/Core/Qubit.lean`：`QuantumAlgorithm.Hadamard`、`hadamard_unitary`、`Inner`、`inner_applyGate`。
+- 本库 `Foundations/Core/Qubit.lean`：`Qatlib.Hadamard`、`hadamard_unitary`、`Inner`、`inner_applyGate`。
 - 本库 `Foundations/Core/Tensor.lean`：`TensorGate`、`tensorGate_mul`、`tensorGate_conjTranspose`、`tensorGate_unitary`。
 
 ## 原全局 A：极分解到全 U(2) 的必要桥

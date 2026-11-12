@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The last four actual rows inherit the whole row Gram, and their joint
 L2 operator norm is exactly `sqrt 6`. Only the actual row Gram is needed. -/
@@ -54,4 +54,4 @@ theorem completion_lower_rows_block_partition
   | inl j => rfl
   | inr j => rfl
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

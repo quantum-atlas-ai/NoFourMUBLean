@@ -1,5 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectPair
-namespace QuantumAlgorithm.MUB6Phase.Exact
+namespace Qatlib.MUB6Phase.Exact
 
 set_option maxRecDepth 65536
 set_option maxHeartbeats 10000000
@@ -20,4 +20,4 @@ theorem checked_row_38 : RowPass 38 := by decide +kernel
 
 theorem checked_row_39 : RowPass 39 := by decide +kernel
 
-end QuantumAlgorithm.MUB6Phase.Exact
+end Qatlib.MUB6Phase.Exact

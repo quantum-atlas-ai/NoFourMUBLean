@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Exact flatness forces the one-sided directional bound. The linear and
 remainder support bounds are separate inputs; no direction-selection
@@ -58,4 +58,4 @@ theorem not_flat_of_direction_violation {ι : Type} [Fintype ι]
   exact (not_lt_of_ge (flat_direction_bound D J R y L E m z2 hFlat
     hLinear hRemainder hm hy hZ)) hViolation
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

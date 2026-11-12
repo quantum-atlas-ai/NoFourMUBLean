@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PolynomialBounds
-open QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision
-open QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open Qatlib.Concepts.MbqcFlow.FlowDecision
+open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6PolynomialBoundsRegression
-open QuantumAlgorithm QuantumAlgorithm.MUB6Root
+open QuantumAlgorithm Qatlib.MUB6Root
 open scoped Matrix
 
 def ones : QSource := fun _ _ => (1,0)
@@ -36,13 +36,13 @@ theorem no_ones_phase_solution (θ : Vec 5) (hθ : small.Contains θ)
     certificate small (by decide +kernel) θ hθ (phaseSolution_zero _ _ hs)
   exact Fin.elim0 a
 
-example (H : QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (A : QSource) (eta : ℚ)
+example (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
     (c : CoverTree 5 48) (hc : coverCheck phaseTarget (polynomialBoundsCheck A eta) phaseRoot c=true)
-    (B : Fin 4 → Fin 6 → QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=QuantumAlgorithm.Concepts.MbqcFlow.FlowDecision.Ket j)
-    (h1 : ∀ j, B 1 j=fun i => QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ QuantumAlgorithm.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
+    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j)
+    (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
   no_four_of_polynomial_cover H A eta hH hA c hc B h0 h1
-#print axioms QuantumAlgorithm.MUB6Root.polynomialBoundsCheck_sound
-#print axioms QuantumAlgorithm.MUB6Root.no_four_of_polynomial_cover
+#print axioms Qatlib.MUB6Root.polynomialBoundsCheck_sound
+#print axioms Qatlib.MUB6Root.no_four_of_polynomial_cover
 #print axioms Tests.MUB6PolynomialBoundsRegression.no_ones_phase_solution
 end Tests.MUB6PolynomialBoundsRegression

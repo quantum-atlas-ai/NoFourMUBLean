@@ -1,9 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6CanonicalCylinderRegression
-open QuantumAlgorithm QuantumAlgorithm.MUBReducedCover
-open QuantumAlgorithm.MUBReducedCover.Canonical
+open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover.Canonical
 
 example : Fintype.card Coordinate = 132 := by simp [Coordinate, Slot]
 example : Fintype.card ActiveSlot * 2 = 82 := by simp [ActiveSlot]
@@ -28,9 +28,9 @@ example (p : Coordinate) :
 -- Evaluations exercise the executable predicate; the theorems above are the proofs.
 #eval rejectCanonical cylinder ()
 #eval rejectCanonical root ()
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.reconstructFirst_bound
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.no_feasible_near_targets
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.center_accurate
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.rejectCanonical_sound
-#print axioms QuantumAlgorithm.MUBReducedCover.Canonical.cylinder_excludes
+#print axioms Qatlib.MUBReducedCover.Canonical.reconstructFirst_bound
+#print axioms Qatlib.MUBReducedCover.Canonical.no_feasible_near_targets
+#print axioms Qatlib.MUBReducedCover.Canonical.center_accurate
+#print axioms Qatlib.MUBReducedCover.Canonical.rejectCanonical_sound
+#print axioms Qatlib.MUBReducedCover.Canonical.cylinder_excludes
 end Tests.MUB6CanonicalCylinderRegression

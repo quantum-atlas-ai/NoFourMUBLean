@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- A phase in cycles, interpreted in exact real and complex arithmetic. -/
 noncomputable def cyclePhase (r : ℝ) : ℂ :=
@@ -18,4 +18,4 @@ noncomputable def unitaryCycles (alpha t beta gamma : ℝ) :
     -cyclePhase (-gamma) * (Real.sin (2 * Real.pi * t) : ℂ),
     cyclePhase (-beta) * (Real.cos (2 * Real.pi * t) : ℂ)]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

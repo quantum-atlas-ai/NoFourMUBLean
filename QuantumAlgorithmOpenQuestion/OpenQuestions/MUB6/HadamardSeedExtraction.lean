@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The actual dephased Hadamard matrix determines one shared seed entry,
 its two four-entry tails, and both vanishing seed sums. -/
@@ -69,4 +69,4 @@ theorem dephased_hadamard_seed_extraction
       exact hFirstColumn (Fin.natAdd 2 i)
     · rfl
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

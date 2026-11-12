@@ -1,6 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
-import QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion.ComplexBoxExclusion
-open QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge
+import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.ComplexBoxExclusion
+open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
 # Coupled unit-circle exclusions at the dephased H boundary
@@ -12,7 +12,7 @@ to a checker looking only at K/L missing columns. This module does not
 supply a globally accepting certificate.
 -/
 
-namespace QuantumAlgorithm.MUBReducedCover
+namespace Qatlib.MUBReducedCover
 
 
 /-- false: row, true: column; only the independent H 4×4 corner occurs. -/
@@ -149,11 +149,11 @@ theorem rejectHBoundaryRadial_sound (b : Box Coordinate)
   let z : ℂ := 1 + ∑ j : Fin 4, hValue t w j
   have hunit : Complex.normSq z = 1 := hBoundary_normSq t ht w
   obtain ⟨hre, him⟩ := hCenterRadius_sound b t hb w
-  have hu := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le z
+  have hu := QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le z
     (hCenter b w false) (hCenter b w true)
     (hRadius b w false) (hRadius b w true)
     (by simpa [z] using hre) (by simpa [z] using him)
-  have hl := QuantumAlgorithm.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le z
+  have hl := QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le z
     (hCenter b w false) (hCenter b w true)
     (hRadius b w false) (hRadius b w true)
     (by simpa [z] using hre) (by simpa [z] using him)
@@ -192,4 +192,4 @@ theorem not_fourBasesExist_of_hBoundary_certificate
   not_fourBasesExist_of_certificate rejectHPlusMissing
     rejectHPlusMissing_sound c hc
 
-end QuantumAlgorithm.MUBReducedCover
+end Qatlib.MUBReducedCover

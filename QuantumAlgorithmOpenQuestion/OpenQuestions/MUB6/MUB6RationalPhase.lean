@@ -1,8 +1,8 @@
-import QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6PhaseEnclosure.MUB6PhaseEnclosure
+import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6PhaseEnclosure
 import Mathlib.Data.Rat.Cast.Order
-open QuantumAlgorithm.OpenQuestions.Mub6BallCover.ExclusionCheck
+open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 
-namespace QuantumAlgorithm.MUB6Phase.Exact
+namespace Qatlib.MUB6Phase.Exact
 abbrev QComplex := ℚ × ℚ
 
 def qadd (a b : QComplex) : QComplex := (a.1+b.1,a.2+b.2)
@@ -48,4 +48,4 @@ def qPolynomial (x : ℚ) : QComplex := qseries x 33
 theorem cast_polynomial (x : ℚ) : cast (qPolynomial x) = polynomial32 (x : ℝ) :=
   cast_series x 33
 
-end QuantumAlgorithm.MUB6Phase.Exact
+end Qatlib.MUB6Phase.Exact

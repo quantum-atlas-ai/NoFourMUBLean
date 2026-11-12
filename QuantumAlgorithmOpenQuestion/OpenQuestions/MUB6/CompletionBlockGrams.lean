@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Lean.Elab.Tactic.Omega
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 open scoped Matrix BigOperators
 
@@ -102,4 +102,4 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
     apply eq_neg_iff_add_eq_zero.mpr
     simpa only [add_comm] using hCross
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

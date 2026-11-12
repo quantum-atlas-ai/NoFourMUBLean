@@ -1,21 +1,21 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianData
-import QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation.OrderedSpectralPerturbation
+import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The exact entrywise Frobenius square of the angular velocity. Unit
 phases disappear from each modulus square; the two opposite phase speeds
 cancel their mixed terms. -/
 theorem unitary_radian_velocity_frobenius_sq
     (A T B G x y z w : ℝ) :
-    QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (unitaryRadianVelocity A T B G x y z w) ^ 2 =
       2 * (x ^ 2 + y ^ 2 + z ^ 2 * Real.cos T ^ 2 +
         w ^ 2 * Real.sin T ^ 2) := by
@@ -32,7 +32,7 @@ theorem unitary_radian_velocity_frobenius_sq
         (e : ℂ) * (C : ℂ)) = d ^ 2 * S ^ 2 + e ^ 2 * C ^ 2 := by
     simp [Complex.normSq_apply]
     ring
-  rw [QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
+  rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
   simp only [Fin.sum_univ_two]
   change
     (Complex.normSq (radianPhase (A + B) *
@@ -58,4 +58,4 @@ theorem unitary_radian_velocity_frobenius_sq
       rw [Real.sin_sq_add_cos_sq]
       ring
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Data.Complex.Basic
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- The first two rows and columns of an actual six-dimensional matrix. -/
 def completionBlockE (H : Matrix (Fin 6) (Fin 6) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -20,4 +20,4 @@ def completionBlockC (H : Matrix (Fin 6) (Fin 6) ℂ) : Matrix (Fin 4) (Fin 2) �
 def completionBlockD (H : Matrix (Fin 6) (Fin 6) ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   H.submatrix (Fin.natAdd 2) (Fin.natAdd 2)
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

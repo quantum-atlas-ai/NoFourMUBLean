@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Real seed equations and complex flatness share one separating direction.
 The joint support bounds retain cancellation between the two blocks. -/
@@ -51,4 +51,4 @@ theorem seed_flat_direction_bound
     m z2 hFlat hLinearFlat hRemainderFlat hm hy hZ
   linarith [hSeedSum, hFlatBound]
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

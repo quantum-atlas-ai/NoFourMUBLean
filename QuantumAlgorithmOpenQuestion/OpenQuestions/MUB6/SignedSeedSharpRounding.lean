@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 open scoped Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 private theorem sharp_real_rounding (a t y : ℝ)
     (ha : 0 ≤ a) (haBound : a ≤ 1/48)
@@ -72,4 +72,4 @@ theorem sharp_scalar_rounding (u : ℂ)
     dsimp [t,a] at hround ⊢
     linarith
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

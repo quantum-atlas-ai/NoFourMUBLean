@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Every four unit phases have sum of norm at most four, including the
 constant-phase equality boundary. -/
@@ -122,4 +122,4 @@ theorem seed_column_frame_explicit_inverse
       Matrix.conjTranspose_one] using he
   exact ⟨hGram, hd, hDet, hUnit, hGInverse, hMG, hGM⟩
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6

@@ -1,12 +1,12 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSourceCover
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-open QuantumAlgorithm.OpenQuestions.MUB6
-open QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
-namespace QuantumAlgorithm.Tests.MUB6SignedSeedCellRegression
+open QatlibDev.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6.SignedSeed
+namespace Qatlib.Tests.MUB6SignedSeedCellRegression
 
 /-- Kernel computation of the actual rejected mixing indices, not sampled angles. -/
 example : ((List.finRange 64).filter rejectMixing).length = 48 := by decide
@@ -20,11 +20,11 @@ example (x : ℝ) (hx : 0 ≤ x) (hx2 : x ≤ 2) : budget (1/32) x < 1/8 :=
 /-- Closed angular slab including its endpoint, with all other phases arbitrary. -/
 example (A : Matrix (Fin 4) (Fin 4) ℂ) (a b c : ℝ)
     (h : ∀ i j, Complex.normSq (A i j)=1) :
-    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    ¬ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a (7/12) b c)) ≤ 1/8 :=
   small_mixing_excluded A a (7/12) b c (by norm_num) h
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.actual_source_covered_by_surviving_cells
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.rejected_cell_has_no_flat_completion
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed.budget_small
-end QuantumAlgorithm.Tests.MUB6SignedSeedCellRegression
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.actual_source_covered_by_surviving_cells
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.rejected_cell_has_no_flat_completion
+#print axioms QatlibDev.OpenQuestions.MUB6.SignedSeed.budget_small
+end Qatlib.Tests.MUB6SignedSeedCellRegression

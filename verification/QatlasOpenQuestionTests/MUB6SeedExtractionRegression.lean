@@ -5,9 +5,9 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open scoped Matrix BigOperators
-open QuantumAlgorithm.OpenQuestions.MUB6
+open QatlibDev.OpenQuestions.MUB6
 
-namespace QuantumAlgorithm.Tests.MUB6SeedExtractionRegression
+namespace Qatlib.Tests.MUB6SeedExtractionRegression
 
 /-- The complete actual-H extraction type has no assumed seed equalities or sums. -/
 example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ),
@@ -59,7 +59,7 @@ example (bs : Fin 4 → Basis6) (hbs : BasisMUBFamily bs) :
 /-- A certified finite complex Hadamard supplies every extraction premise;
 none of its seed equalities or vanishing sums is supplied as an input. -/
 example :
-    let H := QuantumAlgorithm.Tests.MUB6CompletionFixture.H
+    let H := Qatlib.Tests.MUB6CompletionFixture.H
     let a := H 1 1
     let b := fun j : Fin 4 => H 1 (Fin.natAdd 2 j)
     let c := fun i : Fin 4 => H (Fin.natAdd 2 i) 1
@@ -71,18 +71,18 @@ example :
     completionBlockC H = seedBlockC c ∧
     (1 + a + ∑ j, b j = 0) ∧ (1 + a + ∑ i, c i = 0) :=
   dephased_hadamard_seed_extraction _
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_column_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_row_gram
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_entry_normSq
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_first_row
-    QuantumAlgorithm.Tests.MUB6CompletionFixture.H_first_column
+    Qatlib.Tests.MUB6CompletionFixture.H_column_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_row_gram
+    Qatlib.Tests.MUB6CompletionFixture.H_entry_normSq
+    Qatlib.Tests.MUB6CompletionFixture.H_first_row
+    Qatlib.Tests.MUB6CompletionFixture.H_first_column
 
 /-- This actual fixture has a nonreal entry, not merely a real sign table. -/
-example : 0 < (QuantumAlgorithm.Tests.MUB6CompletionFixture.H 2 2).im := by
-  change 0 < QuantumAlgorithm.Tests.MUB6CompletionFixture.omega.im
-  norm_num [QuantumAlgorithm.Tests.MUB6CompletionFixture.omega,
+example : 0 < (Qatlib.Tests.MUB6CompletionFixture.H 2 2).im := by
+  change 0 < Qatlib.Tests.MUB6CompletionFixture.omega.im
+  norm_num [Qatlib.Tests.MUB6CompletionFixture.omega,
     Complex.div_im, Complex.mul_im, Complex.I_re, Complex.I_im]
 
-#print axioms QuantumAlgorithm.OpenQuestions.MUB6.dephased_hadamard_seed_extraction
+#print axioms QatlibDev.OpenQuestions.MUB6.dephased_hadamard_seed_extraction
 
-end QuantumAlgorithm.Tests.MUB6SeedExtractionRegression
+end Qatlib.Tests.MUB6SeedExtractionRegression

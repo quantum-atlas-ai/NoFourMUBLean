@@ -1,10 +1,10 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSlabs
 import Mathlib.Analysis.Real.Pi.Bounds
-open QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
-namespace QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+namespace QatlibDev.OpenQuestions.MUB6.SignedSeed
 
 noncomputable def budget (Rs A : ℝ) : ℝ :=
   let q := Rs^2 * (1 + (A^2+6)/4)
@@ -76,11 +76,11 @@ lemma mixing_right (j : Fin 64) (hj : 40 ≤ j.val) :
 theorem rejected_cell_has_no_flat_completion (j : Fin 64) (hj : rejectMixing j = true)
     (a b c : ℝ) (A : Matrix (Fin 4) (Fin 4) ℂ)
     (hFlat : ∀ i k, Complex.normSq (A i k) = 1) :
-    ¬ QuantumAlgorithm.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
+    ¬ Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (A-comparison (unitaryRadianMatrix a (mixAngle j) b c)) ≤ 1/8 := by
   have h : j.val ≤ 23 ∨ 40 ≤ j.val := of_decide_eq_true hj
   rcases h with hl | hr
   · exact small_mixing_excluded A a _ b c (mixing_left j hl) hFlat
   · exact large_mixing_excluded A a _ b c (mixing_right j hr) hFlat
 
-end QuantumAlgorithm.OpenQuestions.MUB6.SignedSeed
+end QatlibDev.OpenQuestions.MUB6.SignedSeed

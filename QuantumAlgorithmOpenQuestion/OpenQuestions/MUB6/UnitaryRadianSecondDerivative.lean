@@ -8,7 +8,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
-namespace QuantumAlgorithm.OpenQuestions.MUB6
+namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem affine_radian_hasDerivAt (a v tau : ℝ) :
     HasDerivAt (fun s : ℝ => a + s * v) v tau := by
@@ -109,4 +109,4 @@ theorem unitary_radian_velocity_hasDerivAt (A T B G x y z w tau : ℝ) :
         (B + tau * z) (G + tau * w) x y z w ij.1 ij.2)) tau
   exact pack.hasFDerivAt.comp_hasDerivAt tau hraw
 
-end QuantumAlgorithm.OpenQuestions.MUB6
+end QatlibDev.OpenQuestions.MUB6
