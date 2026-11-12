@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
@@ -65,9 +66,9 @@ noncomputable def flatMatrix : Matrix (Fin 6) (Fin 6) ℂ := fun _ _ => flatEntr
 theorem flatMatrix_not_unitary : flatMatrix ∉ Matrix.unitaryGroup (Fin 6) ℂ := by
   intro hu
   have ho := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
-  have hs : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
+  have hs : Qatlib.Foundations.PureStateMath.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
     simpa [flatMatrix] using ho 0 0
-  have hd : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
+  have hd : Qatlib.Foundations.PureStateMath.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by
     simpa [flatMatrix] using ho 0 1
   have hbad : (1 : ℂ) = 0 := hs.symm.trans hd
   norm_num at hbad

@@ -5,7 +5,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
     row and column entries, unlike the older K/L missing-column leaves. -/
 namespace Tests.MUB6ReducedHBoundaryRegression
 
-open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover
 
 
 /-- Four independent H entries around -1/4 make 1+their sum nearly zero.

@@ -1,10 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectSemantics
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
 
 namespace Tests.MUB6DirectEvaluationRegression
-open QuantumAlgorithm Qatlib.MUB6Phase Qatlib.MUB6Phase.Exact
+open Qatlib.MUB6Phase Qatlib.MUB6Phase.Exact
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 10000000 in
@@ -15,9 +16,9 @@ example : ¬ PairPass 0 23 := by decide +kernel
 example (x : ℚ) : cast (qPolynomial x) = polynomial32 (x : ℝ) := cast_polynomial x
 example (a b : Fin 48) (hp : PairPass a b) (α β : Fin 5 → ℝ)
     (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/120 < ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ :=
+    (1 : ℝ)/120 < ‖Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β)‖ :=
   checked_unit_gap a b hp α β hα hβ
-example (θ : Fin 5 → ℝ) : Qatlib.Concepts.MbqcFlow.FlowDecision.Normalized (unitVector θ) := unitVector_normalized θ
+example (θ : Fin 5 → ℝ) : Qatlib.Foundations.PureStateMath.Normalized (unitVector θ) := unitVector_normalized θ
 
 #print axioms Qatlib.MUB6Phase.Exact.cast_polynomial
 #print axioms Qatlib.MUB6Phase.Exact.checked_raw_gap

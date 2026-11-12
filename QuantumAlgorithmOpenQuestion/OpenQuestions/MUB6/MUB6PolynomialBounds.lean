@@ -1,7 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhasePointBounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalPhase
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
@@ -100,7 +101,7 @@ theorem polynomialBoundsCheck_sound (H : MatrixSix) (A : QSource) (eta : ℚ)
 theorem no_four_of_polynomial_cover (H : MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
     (c : CoverTree 5 48) (hc : coverCheck phaseTarget (polynomialBoundsCheck A eta) phaseRoot c=true)
-    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j)
+    (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Foundations.PureStateMath.Ket j)
     (h1 : ∀ j, B 1 j=fun i => normalizeHadamard H i j) : ¬ IsFamily B :=
   no_four_of_checked_phase_cover H (polynomialBoundsCheck A eta)
     (polynomialBoundsCheck_sound H A eta hH hA) c hc B h0 h1

@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectPair
 import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
@@ -39,11 +40,11 @@ theorem polynomial_norm_gap (a b : Fin 48) (hp : PairPass a b) :
 /-- The finite check now controls actual continuous vectors in both closed domains. -/
 theorem checked_raw_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/20 < ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β)‖ := by
+    (1 : ℝ)/20 < ‖Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β)‖ := by
   have h := pair_enclosure α β (fun j => (center a j : ℝ))
     (fun j => (center b j : ℝ)) (fun _ => (smallRadius : ℝ))
     (fun _ => (smallRadius : ℝ)) hα hβ (center_difference_bound a b)
-  have he : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β) -
+  have he : ‖Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β) -
       polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ))‖ ≤
       (enclosureError : ℝ) := by
     convert h using 1
@@ -52,31 +53,31 @@ theorem checked_raw_gap (a b : Fin 48) (hp : PairPass a b)
   have hg := polynomial_norm_gap a b hp
   have ht := norm_sub_norm_le
     (polynomialOverlap (fun j => (center a j : ℝ)) (fun j => (center b j : ℝ)))
-    (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β))
+    (Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β))
   rw [norm_sub_rev] at ht
   linarith
 
-noncomputable def unitVector (θ : Fin 5 → ℝ) : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+noncomputable def unitVector (θ : Fin 5 → ℝ) : Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
   fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector θ i
 
 theorem unitVector_inner (α β : Fin 5 → ℝ) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β) =
-      (1/6 : ℂ) * Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (phaseVector α) (phaseVector β) := by
-  change Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
+    Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β) =
+      (1/6 : ℂ) * Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β) := by
+  change Qatlib.Foundations.PureStateMath.Inner (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
     (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector β i) = _
   rw [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase]
   simp only [Complex.conj_ofReal,← pow_two,
     ← Complex.ofReal_pow,QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
   norm_num
 
-theorem unitVector_normalized (θ : Fin 5 → ℝ) : Qatlib.Concepts.MbqcFlow.FlowDecision.Normalized (unitVector θ) := by
+theorem unitVector_normalized (θ : Fin 5 → ℝ) : Qatlib.Foundations.PureStateMath.Normalized (unitVector θ) := by
   apply (normalized_iff_inner_self _).mpr
   rw [unitVector_inner,phase_inner]
   norm_num [phase]
 
 theorem checked_unit_gap (a b : Fin 48) (hp : PairPass a b)
     (α β : Fin 5 → ℝ) (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/120 < ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ := by
+    (1 : ℝ)/120 < ‖Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β)‖ := by
   have h := checked_raw_gap a b hp α β hα hβ
   rw [unitVector_inner,norm_mul]
   norm_num

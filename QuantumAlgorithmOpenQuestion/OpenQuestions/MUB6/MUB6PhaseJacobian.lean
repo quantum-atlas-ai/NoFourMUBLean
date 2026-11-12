@@ -2,7 +2,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootMeanValue
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhysicalPhaseCover
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
@@ -11,7 +12,7 @@ open MUB MUB6Phase MUB6Phase.Exact
 open scoped BigOperators
 
 noncomputable def wave (H : MatrixSix) (θ : Vec 5) (j : Fin 6) : ℂ :=
-  Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) (phaseVector θ)
+  Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) (phaseVector θ)
 noncomputable def waveColumn (H : MatrixSix) (θ : Vec 5) (j : Fin 6) (k : Fin 5) : ℂ :=
   (starRingEnd ℂ) (H k.succ j) * Complex.I * phase (θ k)
 noncomputable def residual (H : MatrixSix) (θ : Vec 5) : Vec 5 :=

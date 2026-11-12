@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
@@ -112,7 +113,7 @@ theorem unitary_column_real_zero (t : Triple) (ht : Feasible t)
        (entry t (m,r,i)).im * (entry t (m,r,j)).im)) = 0 := by
   have hor := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
-  have hzero : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun r => selected t m r i)
+  have hzero : Qatlib.Foundations.PureStateMath.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
     simpa [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero

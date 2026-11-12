@@ -5,7 +5,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeCenters
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMatrix
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
 import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -81,14 +82,14 @@ theorem column_normSq_le_frobenius_sq
 
 /-! ## §2. Overlap Perturbation Bridge on the Same Candidate Vector -/
 
-/-- Cauchy–Schwarz inequality for `Qatlib.Concepts.MbqcFlow.FlowDecision.Inner` on `QState (Fin 6)`. -/
+/-- Cauchy–Schwarz inequality for `Qatlib.Foundations.PureStateMath.Inner` on `QState (Fin 6)`. -/
 theorem normSq_inner_le
-    (x y : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
-    Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner x y) ≤
+    (x y : Qatlib.Foundations.PureStateMath.QState (Fin 6)) :
+    Complex.normSq (Qatlib.Foundations.PureStateMath.Inner x y) ≤
       (∑ i : Fin 6, Complex.normSq (x i)) *
         (∑ i : Fin 6, Complex.normSq (y i)) := by
-  have hsum : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner x y‖ ≤ ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
-    rw [Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply]
+  have hsum : ‖Qatlib.Foundations.PureStateMath.Inner x y‖ ≤ ∑ i : Fin 6, ‖x i‖ * ‖y i‖ := by
+    rw [Qatlib.Foundations.PureStateMath.inner_apply]
     calc
       ‖∑ i : Fin 6, (starRingEnd ℂ) (x i) * y i‖ ≤
           ∑ i : Fin 6, ‖(starRingEnd ℂ) (x i) * y i‖ := norm_sum_le _ _
@@ -96,7 +97,7 @@ theorem normSq_inner_le
         apply Finset.sum_congr rfl
         intro i _
         rw [norm_mul, Complex.norm_conj]
-  have hsq : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner x y‖ ^ 2 ≤ (∑ i : Fin 6, ‖x i‖ * ‖y i‖) ^ 2 :=
+  have hsq : ‖Qatlib.Foundations.PureStateMath.Inner x y‖ ^ 2 ≤ (∑ i : Fin 6, ‖x i‖ * ‖y i‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) hsum 2
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
     (fun i : Fin 6 => ‖x i‖) (fun i : Fin 6 => ‖y i‖)
@@ -107,12 +108,12 @@ theorem normSq_inner_le
 /-- Linearity of column inner products in the left matrix argument. -/
 theorem inner_column_sub
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
-    (v : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (H - H0) i j) v := by
-  rw [Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply,
-    Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, ← Finset.sum_sub_distrib]
+    (v : Qatlib.Foundations.PureStateMath.QState (Fin 6)) :
+    Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v -
+      Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v =
+      Qatlib.Foundations.PureStateMath.Inner (fun i => (H - H0) i j) v := by
+  rw [Qatlib.Foundations.PureStateMath.inner_apply, Qatlib.Foundations.PureStateMath.inner_apply,
+    Qatlib.Foundations.PureStateMath.inner_apply, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i _
   simp only [Matrix.sub_apply, map_sub, sub_mul]
@@ -120,9 +121,9 @@ theorem inner_column_sub
 /-- Squared overlap difference between corresponding columns of `H` and `H0` against the same `v`. -/
 theorem inner_column_diff_normSq_le
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6)
-    (v : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
-    Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v) ≤
+    (v : Qatlib.Foundations.PureStateMath.QState (Fin 6)) :
+    Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v -
+      Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v) ≤
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 *
         (∑ i : Fin 6, Complex.normSq (v i)) := by
   rw [inner_column_sub]
@@ -135,10 +136,10 @@ bounds the complex column overlap shift by `√6 * r_H`. -/
 theorem unnormalized_column_overlap_diff_bound
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
     (hFrob : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
-    (v : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (v : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6) :
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ≤ Real.sqrt 6 * r_H := by
+    ‖Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v -
+      Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v‖ ≤ Real.sqrt 6 * r_H := by
   have hr0 : 0 ≤ r_H := (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hFrob
   have hsum : (∑ i : Fin 6, Complex.normSq (v i)) = 6 := by
     simp [hv]
@@ -146,11 +147,11 @@ theorem unnormalized_column_overlap_diff_bound
   rw [hsum, Complex.normSq_eq_norm_sq] at hdiff
   have hf2 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
     pow_le_pow_left₀ (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hFrob 2
-  have hsq : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ^ 2 ≤ (Real.sqrt 6 * r_H) ^ 2 := by
+  have hsq : ‖Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v -
+      Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v‖ ^ 2 ≤ (Real.sqrt 6 * r_H) ^ 2 := by
     calc
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v -
-          Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ ^ 2 ≤
+      ‖Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v -
+          Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v‖ ^ 2 ≤
           Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 * 6 := hdiff
       _ ≤ r_H ^ 2 * 6 := mul_le_mul_of_nonneg_right hf2 (by norm_num)
       _ = (Real.sqrt 6) ^ 2 * r_H ^ 2 := by
@@ -164,15 +165,15 @@ then `|‖⟨col_j(H0), v⟩‖ - √6| ≤ √6 * r_H` and `||⟨col_j(H0), v�
 theorem unnormalized_overlap_perturbation_bridge
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
     (hFrob : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
-    (v : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (v : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hv : ∀ i, Complex.normSq (v i) = 1) (j : Fin 6)
-    (hunbiased : Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v) = 6) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v‖ - Real.sqrt 6| ≤
+    (hunbiased : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v) = 6) :
+    |‖Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v‖ - Real.sqrt 6| ≤
         Real.sqrt 6 * r_H ∧
-      |Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v) - 6| ≤
+      |Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v) - 6| ≤
         6 * r_H * (2 + r_H) := by
-  let z := Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) v
-  let w := Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) v
+  let z := Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) v
+  let w := Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) v
   have hdiff : ‖z - w‖ ≤ Real.sqrt 6 * r_H :=
     unnormalized_column_overlap_diff_bound H H0 r_H hFrob v hv j
   have hz_norm : ‖z‖ = Real.sqrt 6 := by
@@ -220,13 +221,13 @@ theorem phaseSolution_center_residual_bound
 retaining the exact normalized state `ψ` and its perturbed overlaps against `H0`. -/
 def CenterPerturbedCandidate
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : Prop :=
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) : Prop :=
   (∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) ∧
-  ∀ j, |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  ∀ j, |‖Qatlib.Foundations.PureStateMath.Inner
       (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H ∧
-    |Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    |Complex.normSq (Qatlib.Foundations.PureStateMath.Inner
       (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ) -
       (1 : ℝ) / 6| ≤ (1 / 6 : ℝ) * r_H * (2 + r_H)
 
@@ -235,7 +236,7 @@ satisfies `CenterPerturbedCandidate H0 r_H ψ` on the **exact same state `ψ`**.
 theorem commonCandidate_imp_centerPerturbedCandidate
     (H H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ)
     (hFrob : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ≤ r_H)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : Qatlib.MUB6Phase.Exact.CommonCandidate H ψ) :
     CenterPerturbedCandidate H0 r_H ψ := by
   have hr0 : 0 ≤ r_H := (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _).trans hFrob
@@ -248,23 +249,23 @@ theorem commonCandidate_imp_centerPerturbedCandidate
   rw [hsum, mul_one, Complex.normSq_eq_norm_sq] at hdiff_raw
   have hf2 : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (H - H0) ^ 2 ≤ r_H ^ 2 :=
     pow_le_pow_left₀ (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_nonneg _) hFrob 2
-  have hraw_norm : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) ψ -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) ψ‖ ≤ r_H :=
+  have hraw_norm : ‖Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) ψ -
+      Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) ψ‖ ≤ r_H :=
     (sq_le_sq₀ (norm_nonneg _) hr0).mp (hdiff_raw.trans hf2)
-  let z := Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ψ
-  let w := Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ
+  let z := Qatlib.Foundations.PureStateMath.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ψ
+  let w := Qatlib.Foundations.PureStateMath.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ
   have hscale (A : Matrix (Fin 6) (Fin 6) ℂ) :
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard A i j) ψ =
+      Qatlib.Foundations.PureStateMath.Inner (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard A i j) ψ =
         (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) *
-          Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => A i j) ψ := by
-    rw [Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, Finset.mul_sum]
+          Qatlib.Foundations.PureStateMath.Inner (fun i => A i j) ψ := by
+    rw [Qatlib.Foundations.PureStateMath.inner_apply, Qatlib.Foundations.PureStateMath.inner_apply, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i _
     dsimp only [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard]
     rw [Matrix.smul_apply, smul_eq_mul, map_mul, Complex.conj_ofReal, mul_assoc]
   have hzw : z - w = (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) *
-      (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H i j) ψ -
-        Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => H0 i j) ψ) := by
+      (Qatlib.Foundations.PureStateMath.Inner (fun i => H i j) ψ -
+        Qatlib.Foundations.PureStateMath.Inner (fun i => H0 i j) ψ) := by
     dsimp only [z, w]
     rw [hscale H, hscale H0, ← mul_sub]
   have hdiff : ‖z - w‖ ≤ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
@@ -338,9 +339,9 @@ theorem four_basis_dephased_same_input_bridge
     H * Hᴴ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ) ∧
     (∀ i j, Complex.normSq (H i j) = 1) ∧
     (∀ j, H 0 j = 1) ∧ (∀ i, H i 0 = 1) ∧
-    ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+    ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
-      (∀ j, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+      (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
       (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
       (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
         Qatlib.MUB6Phase.Exact.CommonCandidate H
@@ -349,15 +350,15 @@ theorem four_basis_dephased_same_input_bridge
   rcases four_basis_dephased_hadamard_representation b hb with
     ⟨hCol, hRow, hFlat, hR0, hC0, hU0, hHU, _hUUnit, _hUPair, ⟨b', hb', _hb'0, hCoords⟩⟩
   let H := dephasedFourBasisHadamard b
-  let B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+  let B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
     fun r => columnsFromBasis (b' r)
   have hFam : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
     columns_from_family_isFamily b' hb'
-  have hB0 (j : Fin 6) : B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j := by
+  have hB0 (j : Fin 6) : B 0 j = Qatlib.Foundations.PureStateMath.Ket j := by
     funext i
     change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 0) i j =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j i
-    rw [hCoords 0, hU0, Matrix.one_apply, Qatlib.Concepts.MbqcFlow.FlowDecision.ket_apply]
+      Qatlib.Foundations.PureStateMath.Ket j i
+    rw [hCoords 0, hU0, Matrix.one_apply, Qatlib.Foundations.PureStateMath.ket_apply]
   have hB1 (j : Fin 6) : B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j := by
     funext i
     change basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) (b' 1) i j =
@@ -428,13 +429,13 @@ theorem no_complete_four_bases_of_dephased_ball_graphs
       Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
+      Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
       Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ,
       Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
@@ -462,13 +463,13 @@ theorem no_complete_four_bases_of_center_ball_graphs
       CenterPerturbedCandidate H0 r_H φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
+      Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
@@ -508,9 +509,9 @@ theorem signed_seed_eight_center_same_input_bridge
       SignedSeed.vertex b_sign ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison (SignedSeed.vertex b_sign)) < 1 / 4) ∧
-    (∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+    (∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
-      (∀ j, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+      (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
       (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
       (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
         Qatlib.MUB6Phase.Exact.CommonCandidate H
@@ -560,9 +561,9 @@ theorem signed_seed_full_matrix_same_input_bridge
         Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ))) ∧
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 ∧
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 3 / 100 ∧
-      ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
-        (∀ j, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+        (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
         (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           Qatlib.MUB6Phase.Exact.CommonCandidate H
@@ -587,7 +588,7 @@ theorem signed_seed_full_matrix_same_input_bridge
 
 /-- Coordinate permutation action on a six-dimensional quantum state `ψ : QState (Fin 6)`. -/
 def permuteState (σ : Equiv.Perm (Fin 6))
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) : Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
   fun i => ψ (σ.symm i)
 
 /-- Coordinate permutation action on a six-component cycles-phase vector `v : Phase6`. -/
@@ -598,24 +599,24 @@ def permutePhase6 (σ : Equiv.Perm (Fin 6))
 /-- Permuting coordinates preserves the flat coordinate-modulus condition `|ψ_i|^2 = 1/6`. -/
 theorem permuteState_flat
     (σ : Equiv.Perm (Fin 6))
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : ∀ i, Complex.normSq (ψ i) = (1 : ℝ) / 6) (i : Fin 6) :
     Complex.normSq (permuteState σ ψ i) = (1 : ℝ) / 6 :=
   hψ (σ.symm i)
 
-/-- Permuting both state vectors by the same permutation `σ` preserves `Qatlib.Concepts.MbqcFlow.FlowDecision.Inner`. -/
+/-- Permuting both state vectors by the same permutation `σ` preserves `Qatlib.Foundations.PureStateMath.Inner`. -/
 theorem inner_permuteState
     (σ : Equiv.Perm (Fin 6))
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (permuteState σ ψ) (permuteState σ φ) =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ := by
-  rw [Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply]
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) :
+    Qatlib.Foundations.PureStateMath.Inner (permuteState σ ψ) (permuteState σ φ) =
+      Qatlib.Foundations.PureStateMath.Inner ψ φ := by
+  rw [Qatlib.Foundations.PureStateMath.inner_apply, Qatlib.Foundations.PureStateMath.inner_apply]
   exact Equiv.sum_comp σ.symm (fun i => (starRingEnd ℂ) (ψ i) * φ i)
 
 /-- Simultaneous coordinate permutation preserves `MUB.IsFamily`. -/
 theorem isFamily_permuteState {k : ℕ}
     (σ : Equiv.Perm (Fin 6))
-    (B : Fin k → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (B : Fin k → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) :
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) := by
   refine ⟨fun r i j => ?_, fun r s hrs i j => ?_⟩
@@ -636,7 +637,7 @@ theorem permuteState_cycleVector
 theorem inBall_permuteState
     (σ : Equiv.Perm (Fin 6))
     (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ℝ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (h : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v s ψ) :
     QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (permutePhase6 σ v) s (permuteState σ ψ) := by
   obtain ⟨x, c, hzero, hx, hc, rfl⟩ := h
@@ -652,10 +653,10 @@ column overlap at `τ j` against `M` and the row-permuted state `permuteState σ
 theorem inner_submatrix_column_eq_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (j : Fin 6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => (M.submatrix σ τ) i j) ψ =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun i => M i (τ j)) (permuteState σ ψ) := by
-  rw [Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply, Qatlib.Concepts.MbqcFlow.FlowDecision.inner_apply,
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) (j : Fin 6) :
+    Qatlib.Foundations.PureStateMath.Inner (fun i => (M.submatrix σ τ) i j) ψ =
+      Qatlib.Foundations.PureStateMath.Inner (fun i => M i (τ j)) (permuteState σ ψ) := by
+  rw [Qatlib.Foundations.PureStateMath.inner_apply, Qatlib.Foundations.PureStateMath.inner_apply,
     ← Equiv.sum_comp σ (fun i => (starRingEnd ℂ) (M i (τ j)) * permuteState σ ψ i)]
   apply Finset.sum_congr rfl
   intro i _
@@ -666,10 +667,10 @@ Hadamard column overlap at `τ j` against `M` and `permuteState σ ψ`. -/
 theorem inner_normalizeHadamard_submatrix_eq_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (j : Fin 6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) (j : Fin 6) :
+    Qatlib.Foundations.PureStateMath.Inner
       (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (M.submatrix σ τ) i j) ψ =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      Qatlib.Foundations.PureStateMath.Inner
         (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard M i (τ j))
         (permuteState σ ψ) :=
   inner_submatrix_column_eq_permuteState
@@ -696,7 +697,7 @@ six unbiasedness conditions). -/
 theorem commonCandidate_submatrix_imp_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : Qatlib.MUB6Phase.Exact.CommonCandidate (M.submatrix σ τ) ψ) :
     Qatlib.MUB6Phase.Exact.CommonCandidate M (permuteState σ ψ) := by
   refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
@@ -709,7 +710,7 @@ theorem commonCandidate_submatrix_imp_permuteState
 theorem centerPerturbedCandidate_submatrix_imp_permuteState
     (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (M.submatrix σ τ) r_H ψ) :
     CenterPerturbedCandidate M r_H (permuteState σ ψ) := by
   refine ⟨permuteState_flat σ ψ hCan.1, fun j => ?_⟩
@@ -735,7 +736,7 @@ theorem fullCenter_eq_submatrix_canonicalCenter
 theorem centerPerturbedCandidate_fullCenter_imp_canonicalCenter
     (b : Fin 2 → Fin 2 → Bool)
     (hb : SignedSeed.goodSigns b = true) (r_H : ℝ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ) :
     CenterPerturbedCandidate SignedSeed.canonicalCenter r_H
       (permuteState (SignedSeed.centerRowPerm b) ψ) := by
@@ -763,20 +764,20 @@ theorem no_complete_four_bases_of_submatrix_center_ball_graphs
       CenterPerturbedCandidate H0 r_H φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
+      Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate H0 r_H ψ →
       CenterPerturbedCandidate H0 r_H φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
-      Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) :
     ¬ BasisMUBFamily b := by
   intro hb
   rcases four_basis_dephased_same_input_bridge b hb with
     ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
-  let B_perm : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+  let B_perm : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
     fun r j => permuteState σ (B r j)
   have hFam_perm : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_perm :=
     isFamily_permuteState σ B hFam
@@ -819,7 +820,7 @@ theorem signed_seed_canonical_center_same_input_bridge
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (H - SignedSeed.canonicalCenter.submatrix
           (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
-      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
@@ -864,13 +865,13 @@ theorem no_complete_four_bases_of_signed_seed_canonical_ball_graphs
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0 → O a c)
+      Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c)
     (hU : ∀ a c ψ φ,
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
-      Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
+      Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) :
     ¬ BasisMUBFamily b := by
@@ -959,7 +960,7 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
@@ -974,7 +975,7 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
       hSumSq, _hSqrt36, _hSqrt100⟩ :=
     SignedSeed.actual_source_grid_free_full_matrix_with_cycles_phase
       (dephasedFourBasisHadamard b) s hFlat hCol hRow hEnergy hE hB hC
-  let B_can : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+  let B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
     fun r j => permuteState (SignedSeed.centerRowPerm b_sign) (B r j)
   refine ⟨b_sign, hgood, ⟨B_can,
     isFamily_permuteState (SignedSeed.centerRowPerm b_sign) B hFam,
@@ -998,7 +999,7 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
 and `cycleVector w` at arbitrary cycle-phase centers `u, w : Phase6`. -/
 theorem cycle_inner_two_centers
     (u w : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector u)
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector w) =
       (1 / 6 : ℂ) * ∑ j : Fin 6,
@@ -1034,10 +1035,10 @@ theorem cycleVector_inner_perturbation_le
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hxa : (∑ j : Fin 6, xa j ^ 2) ≤ sa ^ 2)
     (hxc : (∑ j : Fin 6, xc j ^ 2) ≤ sc ^ 2) :
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    ‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa))
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc)) -
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ ≤
       (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
@@ -1112,21 +1113,21 @@ the overlap magnitude `‖Inner ψ φ‖` differs from the center overlap magnit
 theorem inBall_pair_inner_norm_diff_le
     (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ‖ -
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    |‖Qatlib.Foundations.PureStateMath.Inner ψ φ‖ -
+      ‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖| ≤
       (2 * Real.pi / Real.sqrt 6) * (sa + sc) := by
   obtain ⟨xa, ca, _hza, hxa, hca, rfl⟩ := hψ
   obtain ⟨xc, cc, _hzc, hxc, hcc, rfl⟩ := hφ
   have hnorm :
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      ‖Qatlib.Foundations.PureStateMath.Inner
           (fun i => ca * QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa) i)
           (fun i => cc * QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc) i)‖ =
-        ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+        ‖Qatlib.Foundations.PureStateMath.Inner
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa))
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc))‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
@@ -1144,13 +1145,13 @@ theorem inBall_pair_inner_ne_zero
     (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      ‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ ≠ 0 := by
+    Qatlib.Foundations.PureStateMath.Inner ψ φ ≠ 0 := by
   intro horth
   have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
   rw [horth, norm_zero] at hdiff
@@ -1165,16 +1166,16 @@ theorem inBall_pair_inner_normSq_ne_one_div_six
     (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ)
     (hsa : 0 ≤ sa) (hsc : 0 ≤ sc)
     (hgap : (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
-      |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      |‖Qatlib.Foundations.PureStateMath.Inner
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude|)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ) :
-    Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+    Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   intro hunb
-  have hnorm_eq : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ‖ = QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
+  have hnorm_eq : ‖Qatlib.Foundations.PureStateMath.Inner ψ φ‖ = QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude := by
     apply (sq_eq_sq₀ (norm_nonneg _) QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_pos.le).mp
     rw [← Complex.normSq_eq_norm_sq, hunb, QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
   have hdiff := inBall_pair_inner_norm_diff_le va vc sa sc hsa hsc ψ φ hψ hφ
@@ -1184,7 +1185,7 @@ theorem inBall_pair_inner_normSq_ne_one_div_six
 /-- Every Stage C cycle vector `cycleVector v` has unit self-inner product. -/
 theorem cycleVector_inner_self
     (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) = 1 := by
   rw [cycle_inner_two_centers]
@@ -1215,13 +1216,13 @@ theorem pair_ball_overlap_budget_at_one_div_36 :
 `1 / 36` cycle ball satisfy both `Inner ψ φ ≠ 0` and `Complex.normSq (Inner ψ φ) ≠ 1 / 6`. -/
 theorem inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
     (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) φ) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ ≠ 0 ∧
-      Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+    Qatlib.Foundations.PureStateMath.Inner ψ φ ≠ 0 ∧
+      Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   have hnorm1 :
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      ‖Qatlib.Foundations.PureStateMath.Inner
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)‖ = 1 := by
     rw [cycleVector_inner_self, norm_one]
@@ -1251,7 +1252,7 @@ theorem normalizeHadamard_canonicalCenter_eq_cycleVector (j : Fin 6) :
 /-- Distinct columns `j ≠ k` of `SignedSeed.canonicalCenter` have orthogonal cycle vectors. -/
 theorem canonicalCyclePhase_column_inner_eq_zero
     (j k : Fin 6) (hjk : j ≠ k) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
       0 := by
@@ -1288,12 +1289,12 @@ cycle ball around column `j` can be mutually unbiased to any state in the `1 / 3
 around column `k`. -/
 theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
     (j k : Fin 6) (hjk : j ≠ k)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36) ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i k) (1 / 36) φ) :
-    Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
+    Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 := by
   apply inBall_pair_inner_normSq_ne_one_div_six
     (fun i => SignedSeed.canonicalCyclePhase i j)
     (fun i => SignedSeed.canonicalCyclePhase i k)
@@ -1309,7 +1310,7 @@ theorem inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
 worst-case pair-ball perturbation `(2π / √6) * (s a + s c)`. -/
 def ballPairOrthogonalGraph {ι : Type*}
     (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
-  ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  ‖Qatlib.Foundations.PureStateMath.Inner
     (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v a))
     (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v c))‖ ≤
     (2 * Real.pi / Real.sqrt 6) * (s a + s c)
@@ -1319,7 +1320,7 @@ def ballPairOrthogonalGraph {ι : Type*}
 `(2π / √6) * (s a + s c)` of `sixthAmplitude = 1 / √6`. -/
 def ballPairUnbiasedGraph {ι : Type*}
     (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι) : Prop :=
-  |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  |‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v a))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (v c))‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1330,10 +1331,10 @@ def ballPairUnbiasedGraph {ι : Type*}
 theorem ballPairOrthogonalGraph_sound {ι : Type*}
     (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ)
-    (horth : Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ = 0) :
+    (horth : Qatlib.Foundations.PureStateMath.Inner ψ φ = 0) :
     ballPairOrthogonalGraph v s a c := by
   by_contra hnot
   rw [ballPairOrthogonalGraph, not_le] at hnot
@@ -1344,10 +1345,10 @@ theorem ballPairOrthogonalGraph_sound {ι : Type*}
 theorem ballPairUnbiasedGraph_sound {ι : Type*}
     (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι) (hsa : 0 ≤ s a) (hsc : 0 ≤ s c)
-    (ψ φ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ)
     (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ)
-    (hunb : Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner ψ φ) = (1 : ℝ) / 6) :
+    (hunb : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6) :
     ballPairUnbiasedGraph v s a c := by
   by_contra hnot
   rw [ballPairUnbiasedGraph, not_le] at hnot
@@ -1478,10 +1479,10 @@ theorem permutePhase6_fullCenterColumnPhase
 of `SignedSeed.canonicalCenter`. -/
 theorem cycleVector_fullCenterColumnPhase_inner_eq
     (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b k)) =
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
@@ -1545,17 +1546,17 @@ then for every canonical column `j : Fin 6`, the center overlap magnitude
 `sixthAmplitude * r_H + (2π / √6) * sc` of `sixthAmplitude`. -/
 theorem centerPerturbedCandidate_inBall_center_overlap_bound
     (r_H : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
-    (hsc : 0 ≤ sc) (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hsc : 0 ≤ sc) (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    |‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
         (2 * Real.pi / Real.sqrt 6) * sc := by
   have h1 :
-      |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      |‖Qatlib.Foundations.PureStateMath.Inner
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j)) ψ‖ -
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
@@ -1568,10 +1569,10 @@ theorem centerPerturbedCandidate_inBall_center_overlap_bound
     (cycleVector_mem_inBall_zero (canonicalColumnPhase j)) hψ
   rw [zero_add, abs_sub_comm] at h2
   have htri := abs_sub_le
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    ‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    ‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j)) ψ‖
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude
   linarith
@@ -1584,11 +1585,11 @@ state `ψ ∈ InBall vc sc` (`0 ≤ sc`), then the center overlap magnitude
 theorem canonical_column_ball_candidate_center_overlap_bound
     (j : Fin 6) (s_col : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (hs_col : 0 ≤ s_col) (hsc : 0 ≤ sc)
-    (col_j ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hcol : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase j) s_col col_j)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ)
-    (hunb : Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner col_j ψ) = (1 : ℝ) / 6) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    (hunb : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1606,17 +1607,17 @@ then for every column `j : Fin 6`, the center overlap magnitude
 theorem fullCenter_perturbedCandidate_inBall_center_overlap_bound
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
     (r_H : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
-    (hsc : 0 ≤ sc) (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (hsc : 0 ≤ sc) (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    |‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
         (2 * Real.pi / Real.sqrt 6) * sc := by
   have h1 :
-      |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+      |‖Qatlib.Foundations.PureStateMath.Inner
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j)) ψ‖ -
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H := by
@@ -1629,10 +1630,10 @@ theorem fullCenter_perturbedCandidate_inBall_center_overlap_bound
     (cycleVector_mem_inBall_zero (fullCenterColumnPhase b j)) hψ
   rw [zero_add, abs_sub_comm] at h2
   have htri := abs_sub_le
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    ‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    ‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j)) ψ‖
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude
   linarith
@@ -1646,11 +1647,11 @@ theorem fullCenter_column_ball_candidate_center_overlap_bound
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) (s_col : ℝ)
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ)
     (hs_col : 0 ≤ s_col) (hsc : 0 ≤ sc)
-    (col_j ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hcol : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b j) s_col col_j)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ)
-    (hunb : Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner col_j ψ) = (1 : ℝ) / 6) :
-    |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    (hunb : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6) :
+    |‖Qatlib.Foundations.PureStateMath.Inner
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1680,7 +1681,7 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
@@ -1694,12 +1695,12 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
               (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6,
-              |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+              |‖Qatlib.Foundations.PureStateMath.Inner
                   (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
                   (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
                 QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
                 (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc) ∧
-              |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+              |‖Qatlib.Foundations.PureStateMath.Inner
                   (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
                   (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
                 QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1715,7 +1716,7 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
     omega
   have hunb :
       Complex.normSq
-        (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+        (Qatlib.Foundations.PureStateMath.Inner
           (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))
           (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
     hFam.2 1 (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1
@@ -1732,7 +1733,7 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
 `(canonicalColumnPhase j, 1 / 36)` and a candidate cycle ball `(vc, sc)`. -/
 def canonicalColumnCandidateUCompatible
     (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
-  |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  |‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1786,7 +1787,7 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
@@ -1818,7 +1819,7 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
 def fullCenterColumnCandidateUCompatible
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
-  |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  |‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -1840,10 +1841,10 @@ and an arbitrary candidate phase `vc`. -/
 theorem cycleVector_fullCenterColumnPhase_candidate_inner_eq
     (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) =
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
@@ -1902,9 +1903,9 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
         Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
-      ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+      ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
-        (∀ j : Fin 6, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j) ∧
+        (∀ j : Fin 6, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j)) ∧
@@ -1941,7 +1942,7 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
       omega
     have hunb :
         Complex.normSq
-          (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (B 1 j)
+          (Qatlib.Foundations.PureStateMath.Inner (B 1 j)
             (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) = (1 : ℝ) / 6 :=
       hFam.2 1 (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1 j p.2
     exact fullCenter_column_ball_candidate_center_overlap_bound
@@ -1960,7 +1961,7 @@ canonical column `canonicalColumnPhase j` and a candidate cycle ball `(vc, sc)` 
 radius `r_H`. -/
 def canonicalFrobeniusCandidateCompatible
     (r_H : ℝ) (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
-  |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  |‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -2004,7 +2005,7 @@ lying in `InBall vc sc ψ` (`0 ≤ sc`) forces `(vc, sc)` to satisfy both
 `canonicalColumnCandidateUCompatible j vc sc` for all six canonical columns `j : Fin 6`. -/
 theorem centerPerturbedCandidate_inBall_imp_uCompatible
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
     canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc ∧
@@ -2017,7 +2018,7 @@ theorem centerPerturbedCandidate_inBall_imp_uCompatible
 can lie in any canonical column ball `InBall (canonicalColumnPhase k) sc` of radius `0 ≤ sc ≤ 1 / 36`. -/
 theorem centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le
     (k : Fin 6) {sc : ℝ} (hsc0 : 0 ≤ sc) (hsc_le : sc ≤ 1 / 36)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
     ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) sc ψ := by
   intro hψ
@@ -2039,7 +2040,7 @@ theorem centerPerturbedCandidate_cover_pruned_uCompatible
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
     ∃ a' : CanonicalUCompatibleIndex v s_ball,
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
@@ -2112,7 +2113,7 @@ theorem centerPerturbedCandidate_cover_pruned_frobeniusCompatible
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ) :
     ∃ a' : CanonicalFrobeniusCompatibleIndex v s_ball,
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
@@ -2158,7 +2159,7 @@ at Frobenius radius `r_H` and a Stage C candidate ball `(vc, sc)`. -/
 def fullCenterFrobeniusCandidateCompatible
     (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) : Prop :=
-  |‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+  |‖Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
@@ -2195,7 +2196,7 @@ and `fullCenterColumnCandidateUCompatible b j vc sc` for every column `j : Fin 6
 theorem fullCenter_perturbedCandidate_inBall_imp_uCompatible
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
     (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ) (hsc : 0 ≤ sc)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ)
     (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ) (j : Fin 6) :
     fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc ∧
@@ -2210,7 +2211,7 @@ when `0 ≤ sc ≤ 1 / 36`. -/
 theorem fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
     (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
     (k : Fin 6) {sc : ℝ} (hsc0 : 0 ≤ sc) (hsc_le : sc ≤ 1 / 36)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
     ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b k) sc ψ := by
   intro hψ
@@ -2338,7 +2339,7 @@ theorem fullCenter_perturbedCandidate_cover_pruned_uCompatible
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
     ∃ a' : FullCenterUCompatibleIndex b v s_ball,
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
@@ -2357,7 +2358,7 @@ theorem fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
     (hs0 : ∀ a, 0 ≤ s_ball a)
     (hcover : ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
       ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ)
-    (ψ : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ) :
     ∃ a' : FullCenterFrobeniusCompatibleIndex b v s_ball,
       QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ := by
@@ -2479,10 +2480,10 @@ inner product of their `cycleVector` states. -/
 theorem cycleVector_permutePhase6_inner_eq
     (σ : Equiv.Perm (Fin 6))
     (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ va))
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ vc)) =
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner
+    Qatlib.Foundations.PureStateMath.Inner
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
       (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) := by
   rw [← permuteState_cycleVector σ va, ← permuteState_cycleVector σ vc,

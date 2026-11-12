@@ -87,7 +87,7 @@ private theorem k_phase (r j : Fin 2) : Complex.normSq (k r j) = 1 := by
 private theorem A_unitary (r : Fin 2) : A r ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
   by_cases hr : r = 0
   · simp [A, hr]
-  · simp only [A, hr, if_false]
+  · simp only [A, hr, ite_false]
     rw [Matrix.mem_unitaryGroup_iff', Matrix.star_eq_conjTranspose,
       Matrix.conjTranspose_permMatrix, ← Matrix.permMatrix_mul]
     simp

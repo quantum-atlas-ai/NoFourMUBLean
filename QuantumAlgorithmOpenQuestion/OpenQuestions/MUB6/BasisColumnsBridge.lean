@@ -2,7 +2,8 @@ import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryBasisBridge
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBProductBases
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Lossless bridge between the two existing complete-basis models.
@@ -15,24 +16,24 @@ namespace QatlibDev.OpenQuestions.MUB6
 
 /-- Six orthonormal coordinate columns realize an actual complete ONB. -/
 noncomputable def basisFromColumns
-    (B : Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (B : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B) : Basis6 :=
   basisFromUnitary (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.columnMatrix B)
     (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.columnMatrix_mem_unitary B hB)
 
 /-- This realization preserves the exact complex inner product, not just its norm. -/
 theorem basis_from_columns_inner
-    (B C : Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (B C : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B)
     (hC : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns C) (i j : Fin 6) :
     inner ℂ (basisFromColumns B hB i) (basisFromColumns C hC j) =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (B i) (C j) := by
+      Qatlib.Foundations.PureStateMath.Inner (B i) (C j) := by
   unfold basisFromColumns
   rw [basis_from_unitary_inner, QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.columnMatrix_conjTranspose_mul_apply]
 
 /-- Every ordered unbiased pair is retained when columns are realized as ONBs. -/
 theorem family_from_columns_mub {n : ℕ}
-    (B : Fin n → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+    (B : Fin n → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) :
     BasisMUBFamily (fun r => basisFromColumns (B r) (hB.1 r)) := by
   intro r s hrs i j
@@ -41,7 +42,7 @@ theorem family_from_columns_mub {n : ℕ}
 
 /-- Coordinates of an actual ONB in the fixed standard complete basis. -/
 noncomputable def columnsFromBasis (b : Basis6) :
-    Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+    Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
   fun j i => basisCoordinateMatrix (EuclideanSpace.basisFun (Fin 6) ℂ) b i j
 
 /-- Completeness is not an extra hypothesis: the coordinate matrix is unitary. -/
@@ -53,7 +54,7 @@ theorem columns_from_basis_orthonormal (b : Basis6) :
 
 /-- Reverse transport also preserves the full complex inner product. -/
 theorem columns_from_basis_inner (b c : Basis6) (i j : Fin 6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (columnsFromBasis b i) (columnsFromBasis c j) =
+    Qatlib.Foundations.PureStateMath.Inner (columnsFromBasis b i) (columnsFromBasis c j) =
       inner ℂ (b i) (c j) := by
   unfold columnsFromBasis
   rw [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns, basis_coordinate_overlap]
@@ -69,7 +70,7 @@ theorem columns_from_family_isFamily {n : ℕ}
 
 /-- The two models express the same existence problem for every family size. -/
 theorem mub_family_exists_iff_complete_bases (n : ℕ) :
-    (∃ B : Fin n → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+    (∃ B : Fin n → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) ↔
     ∃ b : Fin n → Basis6, BasisMUBFamily b := by
   constructor

@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectAllChecks
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectLargeDomains
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
@@ -8,14 +9,14 @@ open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
 namespace Qatlib.MUB6Phase.Exact
 
 
-private theorem inner_norm_comm (x y : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) : ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner x y‖ = ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner y x‖ := by
+private theorem inner_norm_comm (x y : Qatlib.Foundations.PureStateMath.QState (Fin 6)) : ‖Qatlib.Foundations.PureStateMath.Inner x y‖ = ‖Qatlib.Foundations.PureStateMath.Inner y x‖ := by
   have h := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_inner_comm x y
   rw [Complex.normSq_eq_norm_sq,Complex.normSq_eq_norm_sq] at h
-  nlinarith [norm_nonneg (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner x y),norm_nonneg (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner y x)]
+  nlinarith [norm_nonneg (Qatlib.Foundations.PureStateMath.Inner x y),norm_nonneg (Qatlib.Foundations.PureStateMath.Inner y x)]
 
 theorem domain_unit_gap (a b : Fin 48) (hno : ¬ Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b)
     (α β : Fin 5 → ℝ) (hα : InDomain a α) (hβ : InDomain b β) :
-    (1 : ℝ)/120 < ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ := by
+    (1 : ℝ)/120 < ‖Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β)‖ := by
   rcases le_total a b with hab | hba
   · exact checked_unit_gap a b (((all_rows a) b hab).resolve_left hno) α β hα hβ
   · rw [inner_norm_comm]
@@ -24,7 +25,7 @@ theorem domain_unit_gap (a b : Fin 48) (hno : ¬ Qatlib.Papers.MUBCompletion26.C
 
 theorem large_domain_unit_gap (a b : Fin 48) (hno : ¬ Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b)
     (α β : Fin 5 → ℝ) (hα : InLargeDomain a α) (hβ : InLargeDomain b β) :
-    (1 : ℝ)/300 < ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector α) (unitVector β)‖ := by
+    (1 : ℝ)/300 < ‖Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β)‖ := by
   rcases le_total a b with hab | hba
   · exact checked_large_unit_gap a b (((all_rows a) b hab).resolve_left hno) α β hα hβ
   · rw [inner_norm_comm]
@@ -32,17 +33,17 @@ theorem large_domain_unit_gap (a b : Fin 48) (hno : ¬ Qatlib.Papers.MUBCompleti
       β α hβ hα
 
 noncomputable def domainColumns {n : ℕ} (θ : Fin n → Fin 5 → ℝ) (c : Fin n → ℂ) :
-    Fin n → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) := fun j i => c j * unitVector (θ j) i
+    Fin n → Qatlib.Foundations.PureStateMath.QState (Fin 6) := fun j i => c j * unitVector (θ j) i
 
 theorem column_overlap_norm {n : ℕ} (θ : Fin n → Fin 5 → ℝ) (c : Fin n → ℂ)
     (hc : ∀ j, Complex.normSq (c j) = 1) (i j : Fin n) :
-    ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (domainColumns θ c i) (domainColumns θ c j)‖ =
-      ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector (θ i)) (unitVector (θ j))‖ := by
+    ‖Qatlib.Foundations.PureStateMath.Inner (domainColumns θ c i) (domainColumns θ c j)‖ =
+      ‖Qatlib.Foundations.PureStateMath.Inner (unitVector (θ i)) (unitVector (θ j))‖ := by
   have hn (k : Fin n) : ‖c k‖ = 1 := by
     have h := hc k
     rw [Complex.normSq_eq_norm_sq] at h
     nlinarith [norm_nonneg (c k)]
-  change ‖Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun t => c i * unitVector (θ i) t)
+  change ‖Qatlib.Foundations.PureStateMath.Inner (fun t => c i * unitVector (θ i) t)
     (fun t => c j * unitVector (θ j) t)‖ = _
   rw [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase]
   simp only [norm_mul,Complex.norm_conj,hn,one_mul]
@@ -67,10 +68,10 @@ theorem large_domains_gram_gap (label : Fin 6 → Fin 48)
   classical
   have hs (i j : Fin 6) (_hij : i ≠ j)
       (hno : ¬ (positionGraph Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.graph label).Adj i j) :
-      (1 : ℝ)/90000 < Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (domainColumns θ c i) (domainColumns θ c j)) := by
+      (1 : ℝ)/90000 < Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (domainColumns θ c i) (domainColumns θ c j)) := by
     have h := large_domain_unit_gap (label i) (label j) hno (θ i) (θ j) (hθ i) (hθ j)
     rw [Complex.normSq_eq_norm_sq,column_overlap_norm θ c hc]
-    nlinarith [norm_nonneg (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (unitVector (θ i)) (unitVector (θ j)))]
+    nlinarith [norm_nonneg (Qatlib.Foundations.PureStateMath.Inner (unitVector (θ i)) (unitVector (θ j)))]
   have h := gram_gap_of_triangleFree (domainColumns θ c)
     (positionGraph Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.graph label)
     (positionGraph_triangleFree Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.graph Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.graph_triangleFree label)
@@ -91,7 +92,7 @@ theorem no_basis_in_large_domains (label : Fin 6 → Fin 48)
 theorem no_three_in_large_domains (label : Fin 3 → Fin 48)
     (θ : Fin 3 → Fin 5 → ℝ) (c : Fin 3 → ℂ)
     (hθ : ∀ j, InLargeDomain (label j) (θ j)) (hc : ∀ j, Complex.normSq (c j) = 1)
-    (ho : ∀ i j : Fin 3, i ≠ j → Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (domainColumns θ c i) (domainColumns θ c j) = 0) :
+    (ho : ∀ i j : Fin 3, i ≠ j → Qatlib.Foundations.PureStateMath.Inner (domainColumns θ c i) (domainColumns θ c j) = 0) :
     False := by
   have hadj (i j : Fin 3) (hij : i ≠ j) : Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge (label i) (label j) := by
     by_contra hno
@@ -102,10 +103,10 @@ theorem no_three_in_large_domains (label : Fin 3 → Fin 48)
     ⟨hadj 0 1 (by decide),hadj 0 2 (by decide),hadj 1 2 (by decide)⟩)
 
 /-- The only missing input here is candidate COVERAGE by the actual angle domains. -/
-theorem no_basis_of_large_domain_cover (candidate : Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) → Prop)
+theorem no_basis_of_large_domain_cover (candidate : Qatlib.Foundations.PureStateMath.QState (Fin 6) → Prop)
     (cover : ∀ ψ, candidate ψ → ∃ a : Fin 48, ∃ θ : Fin 5 → ℝ, ∃ c : ℂ,
       InLargeDomain a θ ∧ Complex.normSq c = 1 ∧ ψ = fun i => c * unitVector θ i)
-    (B : Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : ∀ j, candidate (B j)) :
+    (B : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : ∀ j, candidate (B j)) :
     ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B := by
   classical
   choose label θ c hθ hc he using fun j => cover (B j) (hB j)

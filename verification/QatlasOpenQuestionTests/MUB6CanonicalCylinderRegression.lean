@@ -2,7 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6CanonicalCylinderRegression
-open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover
 open Qatlib.MUBReducedCover.Canonical
 
 example : Fintype.card Coordinate = 132 := by simp [Coordinate, Slot]

@@ -1,12 +1,13 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootCover
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
 import QatlasOpenQuestionTests.MUB6KrawczykRegression
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6RootCoverRegression
-open QuantumAlgorithm Qatlib.MUB6Root
+open Qatlib.MUB6Root
 open MUB6KrawczykRegression
 
 def boundCheck (b : Box (Fin 1)) (w : Witness 1) : Bool := decide
@@ -58,8 +59,8 @@ example (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix)
     (hsound : ∀ b w, boundsCheck b w = true → Bounds (residual H) (jacobian H) b w)
     (c : CoverTree 5 48)
     (hcheck : coverCheck phaseTarget boundsCheck phaseRoot c = true)
-    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
-    (h0 : ∀ j, B 0 j = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j)
+    (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
+    (h0 : ∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j)
     (h1 : ∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
   no_four_of_checked_phase_cover H boundsCheck hsound c hcheck B h0 h1
 

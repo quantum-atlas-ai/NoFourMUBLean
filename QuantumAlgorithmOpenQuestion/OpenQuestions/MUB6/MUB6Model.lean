@@ -1,6 +1,7 @@
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
-open Qatlib.Concepts.MbqcFlow.FlowDecision
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
+open Qatlib.Foundations.PureStateMath
 
 /-! Research-specific six-dimensional four-basis reductions; not a public foundation. -/
 namespace Qatlib.MUB
@@ -8,14 +9,14 @@ open scoped Matrix
 
 /-- The parent four-basis existence proposition, not asserted or negated here. -/
 def FourBasesExist : Prop :=
-  ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6), IsFamily B
+  ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6), IsFamily B
 
 /-- An exact, bidirectional reduction of the arbitrary-four-basis proposition.
     No Fourier-family or restricted-phase assumption is introduced. -/
 theorem fourBasesExist_iff_firstKet :
     FourBasesExist ↔
-      ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
-        IsFamily B ∧ ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i := by
+      ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
+        IsFamily B ∧ ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i := by
   constructor
   · rintro ⟨B, hB⟩
     obtain ⟨U, _, hUB, h0⟩ := normalize_selected_basis B hB 0
@@ -40,8 +41,8 @@ def IsUnbiasedTriple (U V W : Matrix (Fin 6) (Fin 6) ℂ) : Prop :=
 /-- A first-Ket four-MUB family yields three unitary matrices satisfying
     all six unbiasedness constraints, including the three relative products. -/
 theorem unbiasedTriple_of_firstKet
-    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : IsFamily B)
-    (hzero : ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) :
+    (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : IsFamily B)
+    (hzero : ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i) :
     IsUnbiasedTriple (columnMatrix (B 1)) (columnMatrix (B 2))
       (columnMatrix (B 3)) := by
   refine ⟨columnMatrix_mem_unitary _ (hB.1 1),
@@ -78,9 +79,9 @@ theorem fourBasesExist_imp_unbiasedTriple :
 /-- The four bases reconstructed from three arbitrary unitary matrices. -/
 noncomputable def familyOfUnbiasedTriple
     (U V W : Matrix (Fin 6) (Fin 6) ℂ) :
-    Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6) :=
+    Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
   fun r j i =>
-    if r = 0 then Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j i
+    if r = 0 then Qatlib.Foundations.PureStateMath.Ket j i
     else if r = 1 then U i j
     else if r = 2 then V i j
     else W i j
@@ -104,23 +105,23 @@ theorem familyOfUnbiasedTriple_ordered
     (h : IsUnbiasedTriple U V W)
     (r s : Fin 4) (hrs : r.val < s.val) (i j : Fin 6) :
     Complex.normSq
-      (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (familyOfUnbiasedTriple U V W r i)
+      (Qatlib.Foundations.PureStateMath.Inner (familyOfUnbiasedTriple U V W r i)
         (familyOfUnbiasedTriple U V W s j)) = (1 : ℝ) / 6 := by
   rcases h with ⟨_, _, _, hu, hv, hw, huv, huw, hvw⟩
   fin_cases r <;> fin_cases s
   all_goals norm_num at hrs
   all_goals first
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) (fun t => U t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (Qatlib.Foundations.PureStateMath.Ket i) (fun t => U t j)) = _
        rw [inner_ket_eq_coordinate]; exact hu i j)
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) (fun t => V t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (Qatlib.Foundations.PureStateMath.Ket i) (fun t => V t j)) = _
        rw [inner_ket_eq_coordinate]; exact hv i j)
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) (fun t => W t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (Qatlib.Foundations.PureStateMath.Ket i) (fun t => W t j)) = _
        rw [inner_ket_eq_coordinate]; exact hw i j)
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun t => U t i) (fun t => V t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun t => U t i) (fun t => V t j)) = _
        rw [inner_matrixColumns]; exact huv i j)
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun t => U t i) (fun t => W t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun t => U t i) (fun t => W t j)) = _
        rw [inner_matrixColumns]; exact huw i j)
-    | (change Complex.normSq (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (fun t => V t i) (fun t => W t j)) = _
+    | (change Complex.normSq (Qatlib.Foundations.PureStateMath.Inner (fun t => V t i) (fun t => W t j)) = _
        rw [inner_matrixColumns]; exact hvw i j)
 
 /-- A triple meeting all six unitary overlap constraints reconstructs an

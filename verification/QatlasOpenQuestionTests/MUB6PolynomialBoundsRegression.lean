@@ -1,10 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PolynomialBounds
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6PolynomialBoundsRegression
-open QuantumAlgorithm Qatlib.MUB6Root
+open Qatlib.MUB6Root
 open scoped Matrix
 
 def ones : QSource := fun _ _ => (1,0)
@@ -39,7 +40,7 @@ theorem no_ones_phase_solution (θ : Vec 5) (hθ : small.Contains θ)
 example (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
     (c : CoverTree 5 48) (hc : coverCheck phaseTarget (polynomialBoundsCheck A eta) phaseRoot c=true)
-    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Concepts.MbqcFlow.FlowDecision.Ket j)
+    (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Foundations.PureStateMath.Ket j)
     (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
   no_four_of_polynomial_cover H A eta hH hA c hc B h0 h1
 #print axioms Qatlib.MUB6Root.polynomialBoundsCheck_sound

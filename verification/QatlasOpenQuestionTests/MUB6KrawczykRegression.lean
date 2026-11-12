@@ -4,7 +4,7 @@ open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6KrawczykRegression
-open QuantumAlgorithm Qatlib.MUB6Root
+open Qatlib.MUB6Root
 open scoped Matrix
 
 def parent : Box (Fin 1) := ⟨fun _ => 1,fun _ => 2⟩

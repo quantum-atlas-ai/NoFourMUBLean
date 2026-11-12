@@ -4,7 +4,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 /-! Strict signed real and imaginary interval enclosure consumers. -/
 namespace Tests.MUB6ColumnBilateralRegression
 
-open QuantumAlgorithm Qatlib.MUBCover
+open Qatlib.MUBCover
 
 /-- Columns 0 and 1 have uniformly opposite real signs. -/
 private def oppositeReal : Box Coordinate :=

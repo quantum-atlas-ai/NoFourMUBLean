@@ -2,7 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardTriple
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace Tests.MUB6HadamardRegression
-open QuantumAlgorithm Qatlib.MUB
+open Qatlib.MUB
 open scoped Matrix
 
 example : FourBasesExist ↔ ∃ H K L : MatrixSix,

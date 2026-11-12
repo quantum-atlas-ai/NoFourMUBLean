@@ -5,7 +5,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
     unit-modulus obstruction on eliminated K/L last-column entries. -/
 namespace Tests.MUB6ReducedCoverRegression
 
-open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover
 
 
 example : Fintype.card Coordinate = 132 := by

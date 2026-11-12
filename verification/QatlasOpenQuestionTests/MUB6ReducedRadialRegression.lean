@@ -5,7 +5,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
     are invisible to the old component-only missing-column checker. -/
 namespace Tests.MUB6ReducedRadialRegression
 
-open QuantumAlgorithm Qatlib.MUBReducedCover
+open Qatlib.MUBReducedCover
 
 
 /-- Each retained K entry is very close to zero in both components.

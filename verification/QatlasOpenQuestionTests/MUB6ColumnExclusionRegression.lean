@@ -5,7 +5,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 /-! Strict consumers for exact six-row column orthogonality bounds. -/
 namespace Tests.MUB6ColumnExclusionRegression
 
-open QuantumAlgorithm Qatlib.MUBCover
+open Qatlib.MUBCover
 
 private def nearFlat : Box Coordinate :=
   ⟨fun p => if p.2 then -1 / 100 else 1 / 3,

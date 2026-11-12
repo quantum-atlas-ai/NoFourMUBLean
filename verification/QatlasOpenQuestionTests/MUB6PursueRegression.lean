@@ -1,10 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6BoxExclusion
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
-open QuantumAlgorithm Qatlib.MUB Qatlib.ComplexBox
+open Qatlib.MUB Qatlib.ComplexBox
 open scoped Matrix
 
 example : rejectsUnbiased6 (1 / 4) (1 / 4) = true := by norm_num [rejectsUnbiased6]
@@ -19,31 +20,31 @@ example (z : ℂ) (hre : |z.re| ≤ (1 : ℝ) / 4) (him : |z.im| ≤ (1 : ℝ) /
   · simpa using him
 
 example {U : Matrix (Fin 6) (Fin 6) ℂ} (hU : U ∈ Matrix.unitaryGroup (Fin 6) ℂ)
-    (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) :
+    (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) :
     IsFamily (applyCommonUnitary U B) ↔ IsFamily B :=
   isFamily_applyCommonUnitary_iff hU B
 
-example (i : Fin 6) : Qatlib.Concepts.MbqcFlow.FlowDecision.Normalized (Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) := normalized_column orthonormalColumns_ket i
+example (i : Fin 6) : Qatlib.Foundations.PureStateMath.Normalized (Qatlib.Foundations.PureStateMath.Ket i) := normalized_column orthonormalColumns_ket i
 
-example (B : Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : OrthonormalColumns B) :
+example (B : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : OrthonormalColumns B) :
     columnMatrix B ∈ Matrix.unitaryGroup (Fin 6) ℂ :=
   columnMatrix_mem_unitary B hB
 
-example (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : IsFamily B) :
+example (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : IsFamily B) :
     ∃ U : Matrix (Fin 6) (Fin 6) ℂ,
       U ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
       IsFamily (applyCommonUnitary U B) ∧
-      ∀ i, applyCommonUnitary U B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i :=
+      ∀ i, applyCommonUnitary U B 0 i = Qatlib.Foundations.PureStateMath.Ket i :=
   normalize_selected_basis B hB 0
 
 example : FourBasesExist ↔
-    ∃ B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
-      IsFamily B ∧ ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i :=
+    ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
+      IsFamily B ∧ ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i :=
   fourBasesExist_iff_firstKet
 
 -- The unrestricted MUB predicate plus a Ket basis forces all other coordinates.
-example (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : IsFamily B)
-    (hzero : ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) (s : Fin 4)
+example (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : IsFamily B)
+    (hzero : ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i) (s : Fin 4)
     (hs : (0 : Fin 4) ≠ s) (i j : Fin 6) :
     Complex.normSq (B s j i) = (1 : ℝ) / 6 :=
   coordinate_normSq_of_ket_basis B hB 0 s hzero hs i j
@@ -111,8 +112,8 @@ example (z : ℂ)
       rejectsUnbiased6Translated, rejectsUnbiased6TranslatedOutside]) z hre him
 
 -- Binding: a certified box cannot contain any coordinate of a nonfirst MUB base.
-example (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : IsFamily B)
-    (hzero : ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) (s : Fin 4)
+example (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : IsFamily B)
+    (hzero : ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i) (s : Fin 4)
     (hs : (0 : Fin 4) ≠ s) (i j : Fin 6)
     (cx cy a b : ℚ)
     (hcheck : rejectsUnbiased6TranslatedEither cx cy a b = true)
@@ -122,8 +123,8 @@ example (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (F
   exact (rejectsUnbiased6TranslatedEither_sound hcheck (B s j i) hre him) hnorm
 
 -- The matrix translation preserves all six unordered pairs of MUB constraints.
-example (B : Fin 4 → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6)) (hB : IsFamily B)
-    (hzero : ∀ i, B 0 i = Qatlib.Concepts.MbqcFlow.FlowDecision.Ket i) :
+example (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : IsFamily B)
+    (hzero : ∀ i, B 0 i = Qatlib.Foundations.PureStateMath.Ket i) :
     IsUnbiasedTriple (columnMatrix (B 1)) (columnMatrix (B 2))
       (columnMatrix (B 3)) :=
   unbiasedTriple_of_firstKet B hB hzero
@@ -151,7 +152,7 @@ example : FourBasesExist ↔
 example (U V W : Matrix (Fin 6) (Fin 6) ℂ)
     (h : IsUnbiasedTriple U V W) (i j : Fin 6) :
     Complex.normSq
-      (Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (familyOfUnbiasedTriple U V W 3 i)
+      (Qatlib.Foundations.PureStateMath.Inner (familyOfUnbiasedTriple U V W 3 i)
         (familyOfUnbiasedTriple U V W 1 j)) = (1 : ℝ) / 6 :=
   (isFamily_of_unbiasedTriple U V W h).2 3 1 (by decide) i j
 

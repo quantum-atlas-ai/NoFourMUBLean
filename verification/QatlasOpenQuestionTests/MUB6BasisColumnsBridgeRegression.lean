@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisColumnsBridge
-open Qatlib.Concepts.MbqcFlow.FlowDecision
+import Qatlib.Foundations.PureStateMath.Qubit
+open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 set_option autoImplicit false
@@ -10,7 +11,7 @@ open QatlibDev.OpenQuestions.MUB6
 namespace Qatlib.Tests.MUB6BasisColumnsBridgeRegression
 
 example : ∀ (n : ℕ),
-    (∃ B : Fin n → Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6),
+    (∃ B : Fin n → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
       QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) ↔
     ∃ b : Fin n → Basis6, BasisMUBFamily b :=
   mub_family_exists_iff_complete_bases
@@ -19,15 +20,15 @@ example : Qatlib.MUB.FourBasesExist ↔
     ∃ b : Fin 4 → Basis6, BasisMUBFamily b :=
   four_bases_exist_iff_complete_bases
 
-example (B C : Fin 6 → Qatlib.Concepts.MbqcFlow.FlowDecision.QState (Fin 6))
+example (B C : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B)
     (hC : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns C) (i j : Fin 6) :
     inner ℂ (basisFromColumns B hB i) (basisFromColumns C hC j) =
-      Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (B i) (C j) :=
+      Qatlib.Foundations.PureStateMath.Inner (B i) (C j) :=
   basis_from_columns_inner B C hB hC i j
 
 example (b c : Basis6) (i j : Fin 6) :
-    Qatlib.Concepts.MbqcFlow.FlowDecision.Inner (columnsFromBasis b i) (columnsFromBasis c j) =
+    Qatlib.Foundations.PureStateMath.Inner (columnsFromBasis b i) (columnsFromBasis c j) =
       inner ℂ (b i) (c j) :=
   columns_from_basis_inner b c i j
 

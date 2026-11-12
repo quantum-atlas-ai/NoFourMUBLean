@@ -3,7 +3,7 @@ open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Strict regression for lossless linear elimination in complex MUB6. -/
 namespace Tests.MUB6LinearRegression
-open QuantumAlgorithm Qatlib.MUB
+open Qatlib.MUB
 open scoped Matrix
 
 -- The original unrestricted four-base proposition is preserved, both ways.
