@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ExclusionCoverageBridge
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
@@ -102,7 +103,7 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
     (∀ i j, Complex.normSq (H i j) = 1) ∧
     (∀ j, H 0 j = 1) ∧ (∀ i, H i 0 = 1) ∧
     ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
       (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
       (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
       (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -187,7 +188,7 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
         Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
           (completionBlockD H - SignedSeed.comparison (SignedSeed.vertex b_sign)) < 1 / 4) ∧
       (∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
         (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
         (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -224,7 +225,7 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
         Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 ∧
         Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 3 / 100 ∧
         ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
           (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
           (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
           (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -248,8 +249,8 @@ example : ∀ (σ : Equiv.Perm (Fin 6))
 
 example : ∀ {k : ℕ} (σ : Equiv.Perm (Fin 6))
     (B : Fin k → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B →
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) :=
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B →
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) :=
   isFamily_permuteState
 
 example : ∀ (σ : Equiv.Perm (Fin 6))
@@ -364,7 +365,7 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
           (H - SignedSeed.canonicalCenter.submatrix
             (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
             CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
               (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) :=
@@ -452,7 +453,7 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
       ∃ b_sign : Fin 2 → Fin 2 → Bool,
         SignedSeed.goodSigns b_sign = true ∧
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
               (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
@@ -746,7 +747,7 @@ example : ∀ (b : Fin 4 → Basis6),
       ∃ b_sign : Fin 2 → Fin 2 → Bool,
         SignedSeed.goodSigns b_sign = true ∧
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
               (canonicalColumnPhase j) (1 / 36)
@@ -806,7 +807,7 @@ example : ∀ (b : Fin 4 → Basis6),
       ∃ b_sign : Fin 2 → Fin 2 → Bool,
         SignedSeed.goodSigns b_sign = true ∧
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
               (canonicalColumnPhase j) (1 / 36)
@@ -878,7 +879,7 @@ example : ∀ (b : Fin 4 → Basis6),
       ∃ b_sign : Fin 2 → Fin 2 → Bool,
         SignedSeed.goodSigns b_sign = true ∧
         ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
           (∀ j : Fin 6, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
           (∀ j : Fin 6,
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
@@ -1788,7 +1789,7 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           ∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)
@@ -1838,7 +1839,7 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)
@@ -1911,7 +1912,7 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
             QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)

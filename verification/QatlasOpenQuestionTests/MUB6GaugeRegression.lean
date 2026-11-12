@@ -45,9 +45,9 @@ example {d k : ℕ} (B : Fin k → Fin d → Qatlib.Foundations.PureStateMath.QS
       ∀ i, C r₁ a i = (q : ℂ) :=
   normalize_phase_gauge B hB r₀ r₁ hne a hzero q hq hq2
 
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.isFamily_rephaseColumns
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.isFamily_rephaseCoordinates
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.alignPhase_normSq
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.isFamily_rephaseColumns
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.isFamily_rephaseCoordinates
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.alignPhase_normSq
 #print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB.normalize_first_row
 #print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB.normalize_phase_gauge
 #print axioms Qatlib.MUB.fourBasesExist_iff_phaseGauge

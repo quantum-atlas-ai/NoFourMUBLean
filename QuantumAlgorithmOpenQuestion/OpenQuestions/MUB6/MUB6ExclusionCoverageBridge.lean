@@ -6,6 +6,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMat
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
 import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
@@ -341,7 +343,7 @@ theorem four_basis_dephased_same_input_bridge
     (∀ i j, Complex.normSq (H i j) = 1) ∧
     (∀ j, H 0 j = 1) ∧ (∀ i, H i 0 = 1) ∧
     ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
       (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
       (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
       (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -353,7 +355,7 @@ theorem four_basis_dephased_same_input_bridge
   let H := dephasedFourBasisHadamard b
   let B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
     fun r => columnsFromBasis (b' r)
-  have hFam : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B :=
+  have hFam : Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B :=
     columns_from_family_isFamily b' hb'
   have hB0 (j : Fin 6) : B 0 j = Qatlib.Foundations.PureStateMath.Ket j := by
     funext i
@@ -385,7 +387,7 @@ theorem four_basis_dephased_same_input_bridge
       simp only [QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex, Fin.val_one] at hv
       omega
     refine ⟨fun i => ?_, fun k => ?_⟩
-    · exact QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.coordinate_normSq_of_ket_basis B hFam 0
+    · exact Qatlib.Concepts.UnbiasedBases.ThreeBasis.coordinate_normSq_of_ket_basis B hFam 0
         (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hB0 hne0 i p.2
     · have hk := hFam.2 1 (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) hne1 k p.2
       rw [hB1 k] at hk
@@ -511,7 +513,7 @@ theorem signed_seed_eight_center_same_input_bridge
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (completionBlockD H - SignedSeed.comparison (SignedSeed.vertex b_sign)) < 1 / 4) ∧
     (∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
       (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
       (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
       (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -563,7 +565,7 @@ theorem signed_seed_full_matrix_same_input_bridge
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 1 / 36 ∧
       Real.sqrt (∑ i, ∑ j, (φ i j) ^ 2) < 3 / 100 ∧
       ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
         (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
         (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
@@ -618,8 +620,8 @@ theorem inner_permuteState
 theorem isFamily_permuteState {k : ℕ}
     (σ : Equiv.Perm (Fin 6))
     (B : Fin k → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
-    (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) :
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) := by
+    (hB : Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B) :
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily (fun r j => permuteState σ (B r j)) := by
   refine ⟨fun r i j => ?_, fun r s hrs i j => ?_⟩
   · rw [inner_permuteState]
     exact hB.1 r i j
@@ -780,7 +782,7 @@ theorem no_complete_four_bases_of_submatrix_center_ball_graphs
     ⟨_hCol, _hRow, _hFlat, _hR0, _hC0, ⟨B, hFam, _hB0, _hB1, hCan⟩⟩
   let B_perm : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
     fun r j => permuteState σ (B r j)
-  have hFam_perm : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_perm :=
+  have hFam_perm : Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_perm :=
     isFamily_permuteState σ B hFam
   have hCan_perm (p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot) :
       CenterPerturbedCandidate H0 r_H
@@ -822,7 +824,7 @@ theorem signed_seed_canonical_center_same_input_bridge
         (H - SignedSeed.canonicalCenter.submatrix
           (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
             (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) := by
@@ -962,7 +964,7 @@ theorem four_basis_signed_seed_canonical_cycle_ball_bridge
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
@@ -1133,7 +1135,7 @@ theorem inBall_pair_inner_norm_diff_le
           (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc))‖ := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase, Complex.normSq_mul, Complex.normSq_mul,
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_rephase, Complex.normSq_mul, Complex.normSq_mul,
       Complex.normSq_conj, hca, hcc, one_mul, one_mul]
   rw [hnorm]
   exact (abs_norm_sub_norm_le _ _).trans
@@ -1259,7 +1261,7 @@ theorem canonicalCyclePhase_column_inner_eq_zero
       0 := by
   rw [← normalizeHadamard_canonicalCenter_eq_cycleVector j,
     ← normalizeHadamard_canonicalCenter_eq_cycleVector k,
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns,
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_matrixColumns,
     QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard_relative_apply,
     SignedSeed.canonicalCenter_column_gram]
   simp [Matrix.one_apply_ne hjk]
@@ -1683,7 +1685,7 @@ theorem four_basis_signed_seed_canonical_column_candidate_overlap_bound
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (canonicalColumnPhase j) (1 / 36)
@@ -1789,7 +1791,7 @@ theorem four_basis_signed_seed_canonical_column_u_compatible
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B_can ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
             (canonicalColumnPhase j) (1 / 36)
@@ -1905,7 +1907,7 @@ theorem four_basis_signed_seed_fullCenter_column_u_compatible
     ∃ b_sign : Fin 2 → Fin 2 → Bool,
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B ∧
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
         (∀ j : Fin 6, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
         (∀ j : Fin 6,
           QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall

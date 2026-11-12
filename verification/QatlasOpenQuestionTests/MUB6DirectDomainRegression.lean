@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectDomainEndpoint
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -44,7 +45,7 @@ example (candidate : Qatlib.Foundations.PureStateMath.QState (Fin 6) → Prop)
     (cover : ∀ ψ, candidate ψ → ∃ a : Fin 48, ∃ θ : Fin 5 → ℝ, ∃ c : ℂ,
       InLargeDomain a θ ∧ Complex.normSq c = 1 ∧ ψ = fun i => c * unitVector θ i)
     (B : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : ∀ j, candidate (B j)) :
-    ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B := no_basis_of_large_domain_cover candidate cover B hB
+    ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns B := no_basis_of_large_domain_cover candidate cover B hB
 
 example (a : Fin 48) :
     InLargeDomain a (fun j => (center a j : ℝ)+(largeRadius : ℝ)) := by

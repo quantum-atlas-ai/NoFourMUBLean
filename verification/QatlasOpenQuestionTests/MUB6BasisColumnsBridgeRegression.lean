@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisColumnsBridge
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -13,7 +14,7 @@ namespace Qatlib.Tests.MUB6BasisColumnsBridgeRegression
 
 example : ∀ (n : ℕ),
     (∃ B : Fin n → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B) ↔
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B) ↔
     ∃ b : Fin n → Basis6, BasisMUBFamily b :=
   mub_family_exists_iff_complete_bases
 
@@ -22,8 +23,8 @@ example : Qatlib.MUB.FourBasesExist ↔
   four_bases_exist_iff_complete_bases
 
 example (B C : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
-    (hB : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B)
-    (hC : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns C) (i j : Fin 6) :
+    (hB : Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns B)
+    (hC : Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns C) (i j : Fin 6) :
     inner ℂ (basisFromColumns B hB i) (basisFromColumns C hC j) =
       Qatlib.Foundations.PureStateMath.Inner (B i) (C j) :=
   basis_from_columns_inner B C hB hC i j

@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootCover
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseJacobian
 import Mathlib.Analysis.Real.Pi.Bounds
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -42,7 +43,7 @@ theorem no_four_of_checked_phase_cover (H : QatlibDev.OpenQuestions.Mub6Maximum.
     (c : CoverTree 5 48) (hcheck : coverCheck phaseTarget boundsCheck phaseRoot c=true)
     (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (h0 : ∀ j, B 0 j=Qatlib.Foundations.PureStateMath.Ket j)
-    (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.IsFamily B := by
+    (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B := by
   apply no_four_with_source_of_phase_cover H ?_ B h0 h1
   intro θ hθ hs
   obtain ⟨a,ha⟩ := coverCheck_sound (residual H) (jacobian H)

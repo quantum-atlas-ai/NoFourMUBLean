@@ -1,6 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectAllChecks
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectLargeDomains
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -11,7 +13,7 @@ namespace Qatlib.MUB6Phase.Exact
 
 
 private theorem inner_norm_comm (x y : Qatlib.Foundations.PureStateMath.QState (Fin 6)) : ‖Qatlib.Foundations.PureStateMath.Inner x y‖ = ‖Qatlib.Foundations.PureStateMath.Inner y x‖ := by
-  have h := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_inner_comm x y
+  have h := Qatlib.Concepts.UnbiasedBases.ThreeBasis.normSq_inner_comm x y
   rw [Complex.normSq_eq_norm_sq,Complex.normSq_eq_norm_sq] at h
   nlinarith [norm_nonneg (Qatlib.Foundations.PureStateMath.Inner x y),norm_nonneg (Qatlib.Foundations.PureStateMath.Inner y x)]
 
@@ -46,7 +48,7 @@ theorem column_overlap_norm {n : ℕ} (θ : Fin n → Fin 5 → ℝ) (c : Fin n 
     nlinarith [norm_nonneg (c k)]
   change ‖Qatlib.Foundations.PureStateMath.Inner (fun t => c i * unitVector (θ i) t)
     (fun t => c j * unitVector (θ j) t)‖ = _
-  rw [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase]
+  rw [Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_rephase]
   simp only [norm_mul,Complex.norm_conj,hn,one_mul]
 
 /-- All six angles may vary independently, including different points with the same label. -/
@@ -83,7 +85,7 @@ theorem large_domains_gram_gap (label : Fin 6 → Fin 48)
 theorem no_basis_in_large_domains (label : Fin 6 → Fin 48)
     (θ : Fin 6 → Fin 5 → ℝ) (c : Fin 6 → ℂ)
     (hθ : ∀ j, InLargeDomain (label j) (θ j)) (hc : ∀ j, Complex.normSq (c j) = 1) :
-    ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns (domainColumns θ c) := by
+    ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns (domainColumns θ c) := by
   intro h
   have hg := large_domains_gram_gap label θ c hθ hc
   rw [gramDefectSquared_eq_zero _ h] at hg
@@ -108,7 +110,7 @@ theorem no_basis_of_large_domain_cover (candidate : Qatlib.Foundations.PureState
     (cover : ∀ ψ, candidate ψ → ∃ a : Fin 48, ∃ θ : Fin 5 → ℝ, ∃ c : ℂ,
       InLargeDomain a θ ∧ Complex.normSq c = 1 ∧ ψ = fun i => c * unitVector θ i)
     (B : Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (hB : ∀ j, candidate (B j)) :
-    ¬ QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns B := by
+    ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns B := by
   classical
   choose label θ c hθ hc he using fun j => cover (B j) (hB j)
   have hEq : B = domainColumns θ c := by funext j; exact he j
