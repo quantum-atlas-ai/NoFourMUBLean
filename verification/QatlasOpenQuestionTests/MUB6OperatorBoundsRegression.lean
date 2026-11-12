@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true
 
@@ -65,7 +66,7 @@ example :
   have h := seed_phase_operator_bound (-1) s (1 / 4)
     (by norm_num) (by norm_num) hEnergy
   refine ⟨?_, ?_⟩
-  · simpa only [s, if_pos rfl, minus_one_seed_norm] using h.trans (min_le_right _ _)
+  · simpa only [s, ite_eq_left rfl, minus_one_seed_norm] using h.trans (min_le_right _ _)
   · nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg 2]
 
 /-- Large full turns preserve the center while spending all nine energies. -/

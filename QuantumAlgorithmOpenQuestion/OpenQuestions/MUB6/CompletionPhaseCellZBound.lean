@@ -4,6 +4,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryCellTaylorCover
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

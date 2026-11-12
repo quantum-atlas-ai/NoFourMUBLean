@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSlabs
 import Mathlib.Analysis.Real.Pi.Bounds
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

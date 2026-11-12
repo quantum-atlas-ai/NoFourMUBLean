@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Regression for the lossless 132-dimensional closed-box kernel and the

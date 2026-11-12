@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Strict consumers for exact six-row column orthogonality bounds. -/

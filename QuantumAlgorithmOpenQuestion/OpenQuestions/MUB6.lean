@@ -118,3 +118,4 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMat
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.StageAConcreteJacobian
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ExclusionCoverageBridge
+set_option backward.isDefEq.respectTransparency false

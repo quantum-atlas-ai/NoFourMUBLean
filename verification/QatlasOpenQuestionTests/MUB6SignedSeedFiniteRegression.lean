@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFiniteSourceCover
 import QatlasOpenQuestionTests.MUB6SignedSeedNonzeroRegression
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

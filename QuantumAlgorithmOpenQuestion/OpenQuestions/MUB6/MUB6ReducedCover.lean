@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
 import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!

@@ -6,6 +6,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreeFullMat
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCenterFourier
 import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck

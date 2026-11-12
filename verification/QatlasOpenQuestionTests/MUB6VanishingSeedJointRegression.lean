@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionVanishingSeedJoint
 import QatlasOpenQuestionTests.MUB6VanishingSeedZeroCellRegression
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

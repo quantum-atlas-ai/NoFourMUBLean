@@ -5,6 +5,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

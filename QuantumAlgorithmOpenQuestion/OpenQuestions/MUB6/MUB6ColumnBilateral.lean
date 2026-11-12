@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 

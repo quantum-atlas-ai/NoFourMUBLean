@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedGridFreePolar
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSharpRounding
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

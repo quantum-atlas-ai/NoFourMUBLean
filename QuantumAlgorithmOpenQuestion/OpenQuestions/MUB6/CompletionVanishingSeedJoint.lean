@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ActualSeedFrames
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonJointConsumer
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!

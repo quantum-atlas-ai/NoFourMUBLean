@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFiniteSourceCover
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Absorption binds both existing source-cover endpoints at their complete

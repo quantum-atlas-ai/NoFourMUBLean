@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFiniteCenters
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 open scoped Matrix Matrix.Norms.L2Operator
 namespace QatlibDev.OpenQuestions.MUB6.SignedSeed

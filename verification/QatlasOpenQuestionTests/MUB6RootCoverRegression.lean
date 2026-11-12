@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RootCover
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
 import QatlasOpenQuestionTests.MUB6KrawczykRegression
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge

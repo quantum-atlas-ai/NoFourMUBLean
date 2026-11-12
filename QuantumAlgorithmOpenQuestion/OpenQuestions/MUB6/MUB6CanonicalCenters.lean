@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalReconstruction
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Exact rational centers; no floating-point approximation is trusted. -/

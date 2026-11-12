@@ -5,6 +5,7 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 

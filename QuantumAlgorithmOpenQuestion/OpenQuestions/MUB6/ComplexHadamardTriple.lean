@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Gauge
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-!

@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlasOpenQuestionTests.MUB6SeedInverseRegression
 import QatlasOpenQuestionTests.MUB6ComparisonPiecesRegression
 import Mathlib.Tactic.LinearCombination
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators

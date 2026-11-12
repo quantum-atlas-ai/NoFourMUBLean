@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ColumnFrameKernelComplement
 import QatlasOpenQuestionTests.MUB6CompletionPhaseRegression
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix BigOperators Matrix.Norms.L2Operator

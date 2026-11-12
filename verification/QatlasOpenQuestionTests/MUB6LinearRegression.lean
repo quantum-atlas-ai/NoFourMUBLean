@@ -1,4 +1,5 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ComplexHadamardLinear
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 /-! Strict regression for lossless linear elimination in complex MUB6. -/

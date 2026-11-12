@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ReducedCover
 import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
+set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 

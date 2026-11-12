@@ -4,6 +4,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.PolarComparator
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

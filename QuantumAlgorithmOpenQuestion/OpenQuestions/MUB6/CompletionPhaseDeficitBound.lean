@@ -7,6 +7,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.FrobeniusOperatorProduct
 import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

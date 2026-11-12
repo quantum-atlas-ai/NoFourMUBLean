@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhysicalPhaseCover
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis

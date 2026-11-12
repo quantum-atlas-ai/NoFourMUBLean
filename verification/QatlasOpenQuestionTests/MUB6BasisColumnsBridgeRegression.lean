@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.BasisColumnsBridge
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 

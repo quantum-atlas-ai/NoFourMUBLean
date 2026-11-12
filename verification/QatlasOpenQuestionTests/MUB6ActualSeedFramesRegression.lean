@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ActualSeedFrames
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true
 

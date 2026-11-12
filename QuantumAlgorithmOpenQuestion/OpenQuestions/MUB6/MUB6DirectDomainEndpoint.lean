@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectAllChecks
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectLargeDomains
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion

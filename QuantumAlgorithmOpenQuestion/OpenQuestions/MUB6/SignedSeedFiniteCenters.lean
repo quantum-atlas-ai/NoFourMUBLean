@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedFlatEnergy
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.CStarAlgebra.Matrix
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Quantitative finite-center localization, exact comparisons, and limitations. No global MUB bound. -/

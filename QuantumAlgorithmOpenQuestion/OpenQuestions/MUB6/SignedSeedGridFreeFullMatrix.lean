@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

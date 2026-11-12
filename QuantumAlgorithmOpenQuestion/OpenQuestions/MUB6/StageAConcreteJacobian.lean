@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SharedSeedPhaseEquations
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedFlatDirection
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedRemainderSupport
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedCellCover
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!

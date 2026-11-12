@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonMidpointConsumer
 import QatlasOpenQuestionTests.MUB6CompletionInverseFixture
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true
 

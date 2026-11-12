@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ExclusionCoverageBridge
 import Qatlib.Foundations.PureStateMath.Qubit
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck

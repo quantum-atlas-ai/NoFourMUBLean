@@ -1,5 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SignedSeedSourceCover
 import QatlasOpenQuestionTests.MUB6CompletionFixture
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-! Regression-only genuine one-parameter Hadamard inputs, not a new MUB family. -/

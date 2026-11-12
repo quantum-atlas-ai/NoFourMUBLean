@@ -3,6 +3,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonPiece
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

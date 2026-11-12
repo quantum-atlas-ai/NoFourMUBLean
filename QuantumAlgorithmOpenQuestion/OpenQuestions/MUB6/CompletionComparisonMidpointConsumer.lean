@@ -2,6 +2,7 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.UnitaryRadianMembership
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionComparisonOperatorBound
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.ColumnFrameKernelComplement
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 /-!
