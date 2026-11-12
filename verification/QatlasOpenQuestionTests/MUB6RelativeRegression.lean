@@ -6,7 +6,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 namespace Tests.MUB6RelativeRegression
 
 
-open Qatlib.MUBCover
+open Qatlib Qatlib.MUBCover
 
 private def tiny : Box Coordinate :=
   ⟨fun _ => -1 / 100, fun _ => 1 / 100⟩
