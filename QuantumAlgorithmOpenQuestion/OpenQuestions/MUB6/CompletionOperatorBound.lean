@@ -34,9 +34,9 @@ private theorem completion_norm_from_order
   letI : NonUnitalCStarAlgebra (Matrix (Fin 4) (Fin 4) ℂ) :=
     CStarAlgebra.toNonUnitalCStarAlgebra (Matrix (Fin 4) (Fin 4) ℂ)
   have hNorm : ‖Dᴴ * D‖ ≤ ‖(6 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)‖ :=
-    CStarAlgebra.norm_le_norm_of_nonneg_of_le
+    CStarAlgebra.norm_le_norm_of_le_of_nonneg
       (A := Matrix (Fin 4) (Fin 4) ℂ)
-      (a := Dᴴ * D) (b := (6 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) hNonneg hLe
+      (a := Dᴴ * D) (b := (6 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) hLe hNonneg
   have hSquare : ‖D‖ ^ 2 ≤ (6 : ℝ) := by
     calc
       ‖D‖ ^ 2 = ‖Dᴴ * D‖ := by

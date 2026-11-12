@@ -92,7 +92,7 @@ theorem rowRealLower_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((m,r,j),false)
   have hi := mulLower_sound b (coordinates t) hb
     ((m,r,i),true) ((m,r,j),true)
-  simpa only [rowRealLower, Rat.cast_add, coordinates, ite_false, ite_true]
+  simpa [rowRealLower, coordinates]
     using add_le_add hr hi
 /-- A lower bound for the real part of the entire six-term inner product. -/
 theorem columnRealLower_sound (b : Box Coordinate) (t : Triple)
