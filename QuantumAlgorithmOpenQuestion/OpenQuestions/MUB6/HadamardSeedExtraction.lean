@@ -29,11 +29,9 @@ theorem dephased_hadamard_seed_extraction
       (1 + a + ∑ j, b j = 0) ∧ (1 + a + ∑ i, c i = 0) := by
   have hRowSum : (∑ j : Fin 6, H 1 j) = 0 := by
     have he := congrArg (fun M : Matrix (Fin 6) (Fin 6) ℂ => M 1 0) hRow
-    dsimp only at he
     simpa [Matrix.mul_apply, hFirstRow] using he
   have hColumnSum : (∑ i : Fin 6, H i 1) = 0 := by
     have he := congrArg (fun M : Matrix (Fin 6) (Fin 6) ℂ => M 0 1) hColumn
-    dsimp only at he
     simpa [Matrix.mul_apply, hFirstColumn] using he
   have hRowSplit : (∑ j : Fin 6, H 1 j) =
       1 + H 1 1 + ∑ j : Fin 4, H 1 (Fin.natAdd 2 j) := by

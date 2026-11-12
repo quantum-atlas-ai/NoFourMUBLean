@@ -22,7 +22,7 @@ theorem shared_jacobian_support_bound
       (∑ k : Fin 9, (y ᵥ* A) (Fin.castAdd 4 k) * s k) +
         (∑ k : Fin 4, (y ᵥ* A) (Fin.natAdd 9 k) * theta k) := by
     exact (by
-      simpa only [Fin.append_left, Fin.append_right] using
+      simpa only [Fin.append_left, Fin.append_right] using!
         Fin.sum_univ_add (a := 9) (b := 4)
           (fun k => (y ᵥ* A) k * Fin.append s theta k))
   rw [hSplit]

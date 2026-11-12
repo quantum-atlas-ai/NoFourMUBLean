@@ -50,7 +50,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
   · ext i j
     have he := congrArg
       (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.castAdd 4 i) (Fin.castAdd 4 j)) hColumn
-    dsimp only at he
     rw [completion_column_gram_split] at he
     simpa only [completionBlockE, completionBlockC, Matrix.submatrix_apply,
       Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
@@ -58,7 +57,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
   · ext i j
     have he := congrArg
       (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.natAdd 2 i) (Fin.natAdd 2 j)) hColumn
-    dsimp only at he
     rw [completion_column_gram_split] at he
     simpa only [completionBlockB, completionBlockD, Matrix.submatrix_apply,
       Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
@@ -66,7 +64,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
   · ext i j
     have he := congrArg
       (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.castAdd 4 i) (Fin.castAdd 4 j)) hRow
-    dsimp only at he
     rw [completion_row_gram_split] at he
     simpa only [completionBlockE, completionBlockB, Matrix.submatrix_apply,
       Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
@@ -74,7 +71,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
   · ext i j
     have he := congrArg
       (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.natAdd 2 i) (Fin.natAdd 2 j)) hRow
-    dsimp only at he
     rw [completion_row_gram_split] at he
     simpa only [completionBlockC, completionBlockD, Matrix.submatrix_apply,
       Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
@@ -84,7 +80,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
       ext i j
       have he := congrArg
         (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.natAdd 2 i) (Fin.castAdd 4 j)) hRow
-      dsimp only at he
       rw [completion_row_gram_split] at he
       simpa [completionBlockC, completionBlockE, completionBlockD, completionBlockB,
         Matrix.mul_apply, completion_bottom_ne_top i j] using he
@@ -95,7 +90,6 @@ theorem completion_actual_block_grams (H : Matrix (Fin 6) (Fin 6) ℂ)
       ext i j
       have he := congrArg
         (fun M : Matrix (Fin 6) (Fin 6) ℂ => M (Fin.castAdd 4 i) (Fin.natAdd 2 j)) hColumn
-      dsimp only at he
       rw [completion_column_gram_split] at he
       simpa [completionBlockE, completionBlockB, completionBlockC, completionBlockD,
         Matrix.mul_apply, (completion_bottom_ne_top j i).symm] using he

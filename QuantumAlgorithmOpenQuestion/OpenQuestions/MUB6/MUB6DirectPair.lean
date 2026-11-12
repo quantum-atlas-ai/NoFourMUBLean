@@ -29,5 +29,7 @@ instance (a b : Fin 48) : Decidable (PairPass a b) := inferInstanceAs (Decidable
 def RowPass (a : Fin 48) : Prop :=
   ∀ b : Fin 48, a ≤ b → Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b
 instance (a : Fin 48) : Decidable (RowPass a) :=
-  inferInstanceAs (Decidable (∀ b : Fin 48, a ≤ b → Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate.Edge a b ∨ PairPass a b))
+  @Fintype.decidableForallFintype (Fin 48)
+    (fun b => a ≤ b → Edge a b ∨ PairPass a b)
+    (fun _ => inferInstance) inferInstance
 end Qatlib.MUB6Phase.Exact

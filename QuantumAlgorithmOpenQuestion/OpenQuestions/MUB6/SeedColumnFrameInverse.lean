@@ -66,9 +66,10 @@ theorem seed_column_frame_explicit_inverse
       (Complex.normSq_eq_conj_mul_self (z := p i)).symm
   have hGram : Mᴴ * M = !![4, S; (starRingEnd ℂ) S, 4] := by
     ext i j
+    rw [Matrix.mul_apply]
+    simp_rw [Matrix.conjTranspose_apply]
     fin_cases i <;> fin_cases j <;>
-      simp [M, Matrix.mul_apply, Matrix.conjTranspose_apply, S,
-        hPhase, map_sum]
+      simp [M, S, hPhase, map_sum]
   have hGap : ‖S‖ < 4 := hgap
   have hd : 0 < d := by
     dsimp only [d]
@@ -108,8 +109,9 @@ theorem seed_column_frame_explicit_inverse
   have hInverse : (Mᴴ * M)⁻¹ = T := Matrix.inv_eq_right_inv hRight
   have hG : G = M * T := by
     ext i j
+    rw [Matrix.mul_apply]
     fin_cases j <;>
-      simp [G, M, T, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      simp [G, M, T, Fin.sum_univ_two] <;> ring
   have hGInverse : G = M * (Mᴴ * M)⁻¹ := by
     simpa only [hInverse] using hG
   have hMG : Mᴴ * G = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by

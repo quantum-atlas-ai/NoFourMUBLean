@@ -23,36 +23,36 @@ theorem unitary_radian_path_hasDerivAt
         (unitaryRadianVelocity (A + tau * x) (T + tau * y)
           (B + tau * z) (G + tau * w) x y z w)) tau := by
   have hA : HasDerivAt (fun s : ℝ => A + s * x) x tau := by
-    simpa only [one_mul] using ((hasDerivAt_id tau).mul_const x).const_add A
+    simpa only [one_mul] using! ((hasDerivAt_id tau).mul_const x).const_add A
   have hT : HasDerivAt (fun s : ℝ => T + s * y) y tau := by
-    simpa only [one_mul] using ((hasDerivAt_id tau).mul_const y).const_add T
+    simpa only [one_mul] using! ((hasDerivAt_id tau).mul_const y).const_add T
   have hB : HasDerivAt (fun s : ℝ => B + s * z) z tau := by
-    simpa only [one_mul] using ((hasDerivAt_id tau).mul_const z).const_add B
+    simpa only [one_mul] using! ((hasDerivAt_id tau).mul_const z).const_add B
   have hG : HasDerivAt (fun s : ℝ => G + s * w) w tau := by
-    simpa only [one_mul] using ((hasDerivAt_id tau).mul_const w).const_add G
+    simpa only [one_mul] using! ((hasDerivAt_id tau).mul_const w).const_add G
   have hAB : HasDerivAt
       (fun s : ℝ => radianPhase ((A + s * x) + (B + s * z)))
       (radianPhase ((A + tau * x) + (B + tau * z)) *
         (Complex.I * ((x + z : ℝ) : ℂ))) tau := by
-    simpa only [radianPhase] using
+    simpa only [radianPhase] using!
       (((hA.add hB).ofReal_comp).const_mul Complex.I).cexp
   have hAG : HasDerivAt
       (fun s : ℝ => radianPhase ((A + s * x) + (G + s * w)))
       (radianPhase ((A + tau * x) + (G + tau * w)) *
         (Complex.I * ((x + w : ℝ) : ℂ))) tau := by
-    simpa only [radianPhase] using
+    simpa only [radianPhase] using!
       (((hA.add hG).ofReal_comp).const_mul Complex.I).cexp
   have hAmG : HasDerivAt
       (fun s : ℝ => radianPhase ((A + s * x) - (G + s * w)))
       (radianPhase ((A + tau * x) - (G + tau * w)) *
         (Complex.I * ((x - w : ℝ) : ℂ))) tau := by
-    simpa only [radianPhase] using
+    simpa only [radianPhase] using!
       (((hA.sub hG).ofReal_comp).const_mul Complex.I).cexp
   have hAmB : HasDerivAt
       (fun s : ℝ => radianPhase ((A + s * x) - (B + s * z)))
       (radianPhase ((A + tau * x) - (B + tau * z)) *
         (Complex.I * ((x - z : ℝ) : ℂ))) tau := by
-    simpa only [radianPhase] using
+    simpa only [radianPhase] using!
       (((hA.sub hB).ofReal_comp).const_mul Complex.I).cexp
   have hCos := hT.cos.ofReal_comp
   have hSin := hT.sin.ofReal_comp

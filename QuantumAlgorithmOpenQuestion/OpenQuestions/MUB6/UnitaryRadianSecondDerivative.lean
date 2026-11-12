@@ -12,7 +12,7 @@ namespace QatlibDev.OpenQuestions.MUB6
 
 private theorem affine_radian_hasDerivAt (a v tau : ℝ) :
     HasDerivAt (fun s : ℝ => a + s * v) v tau := by
-  simpa only [one_mul] using ((hasDerivAt_id tau).mul_const v).const_add a
+  simpa only [one_mul] using! ((hasDerivAt_id tau).mul_const v).const_add a
 
 private theorem cosine_velocity_hasDerivAt
     {f g : ℝ → ℝ} {k j tau : ℝ}
@@ -94,7 +94,7 @@ theorem unitary_radian_velocity_hasDerivAt (A T B G x y z w tau : ℝ) :
         cosine_velocity_hasDerivAt (hA.add hB) hT
     · simpa [unitaryRadianVelocity, unitaryRadianAcceleration] using
         sine_velocity_hasDerivAt (hA.add hG) hT
-    · simpa [unitaryRadianVelocity, unitaryRadianAcceleration, neg_mul] using
+    · simpa [unitaryRadianVelocity, unitaryRadianAcceleration, neg_mul] using!
         (sine_velocity_hasDerivAt (hA.sub hG) hT).neg
     · simpa [unitaryRadianVelocity, unitaryRadianAcceleration] using
         cosine_velocity_hasDerivAt (hA.sub hB) hT

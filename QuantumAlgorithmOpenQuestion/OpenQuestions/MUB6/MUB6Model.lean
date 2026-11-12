@@ -94,10 +94,10 @@ theorem familyOfUnbiasedTriple_orthonormal
   rcases h with ⟨hU, hV, hW, _, _, _, _, _, _⟩
   intro r
   fin_cases r
-  · simpa [familyOfUnbiasedTriple] using (orthonormalColumns_ket (d := 6))
-  · simpa [familyOfUnbiasedTriple] using orthonormalColumns_of_unitary U hU
-  · simpa [familyOfUnbiasedTriple] using orthonormalColumns_of_unitary V hV
-  · simpa [familyOfUnbiasedTriple] using orthonormalColumns_of_unitary W hW
+  · simpa [familyOfUnbiasedTriple] using! (orthonormalColumns_ket (d := 6))
+  · simpa [familyOfUnbiasedTriple] using! orthonormalColumns_of_unitary U hU
+  · simpa [familyOfUnbiasedTriple] using! orthonormalColumns_of_unitary V hV
+  · simpa [familyOfUnbiasedTriple] using! orthonormalColumns_of_unitary W hW
 
 /-- Every ordered pair of different reconstructed bases has exact overlap 1/6. -/
 theorem familyOfUnbiasedTriple_ordered

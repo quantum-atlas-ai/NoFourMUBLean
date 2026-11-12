@@ -19,6 +19,9 @@ def valid {n : ℕ} (b : Box (Fin n)) (w : Witness n) : Prop :=
   (∀ i, b.lower i ≤ b.upper i) ∧ (∀ i, 0 ≤ w.fr i) ∧ ∀ i j, 0 ≤ w.D i j
 instance {n : ℕ} (b : Box (Fin n)) (w : Witness n) : Decidable (valid b w) := by
   unfold valid
+  letI (i : Fin n) : Decidable (∀ j : Fin n, 0 ≤ w.D i j) :=
+    @Fintype.decidableForallFintype (Fin n) (fun j => 0 ≤ w.D i j)
+      (fun _ => inferInstance) inferInstance
   infer_instance
 
 def imageCenter {n : ℕ} (b : Box (Fin n)) (w : Witness n) : QVec n := midpoint b-w.M *ᵥ w.f
@@ -64,7 +67,9 @@ theorem image_contains_zero {n : ℕ} (F : Vec n → Vec n) (J : Vec n → Mat n
     simp [imageCenter,Matrix.mulVec,dotProduct,m,M]
   have he : (imageRadius b w i : ℝ)=
       (∑ k, |M i k| * (w.fr k : ℝ)) + ∑ j, errorMatrix M C D i j*(radius b j : ℝ) := by
-    simp [imageRadius,errorMatrix,Matrix.mul_apply,Matrix.one_apply,M,C,D,apply_ite]
+    dsimp only [imageRadius, errorMatrix, M, C, D]
+    simp [Matrix.mul_apply, Matrix.one_apply, apply_ite]
+    rfl
   rw [← hc,← he,abs_le] at h
   change ((imageCenter b w i-imageRadius b w i : ℚ) : ℝ) ≤ x i ∧
     x i ≤ ((imageCenter b w i+imageRadius b w i : ℚ) : ℝ)

@@ -38,7 +38,7 @@ theorem polar_deficit_comparator
   have hell (i : Fin 2) : 0 ≤ ell i := hΔ.eigenvalues_nonneg i
   have htr : Δ.trace.re = ell 0 + ell 1 := by
     have ht := congrArg Complex.re hΔ.1.trace_eq_sum_eigenvalues
-    simpa only [Fin.sum_univ_two, Complex.add_re, Complex.ofReal_re] using ht
+    simpa only [Fin.sum_univ_two, Complex.add_re, Complex.ofReal_re] using! ht
   have hsum : ell 0 + ell 1 ≤ q := by
     rw [← htr]
     exact htrace
@@ -53,7 +53,7 @@ theorem polar_deficit_comparator
   have hdiag : Wᴴ * Δ * W =
       Matrix.diagonal (fun i => (ell i : ℂ)) := by
     simpa only [Unitary.conjStarAlgAut_star_apply,
-      Matrix.star_eq_conjTranspose, Function.comp_apply] using
+      Matrix.star_eq_conjTranspose, Function.comp_apply] using!
       hΔ.1.conjStarAlgAut_star_eigenvectorUnitary
   have hcompress : a • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
       Wᴴ * (Yᴴ * Y) * W = Matrix.diagonal (fun i => (ell i : ℂ)) := by

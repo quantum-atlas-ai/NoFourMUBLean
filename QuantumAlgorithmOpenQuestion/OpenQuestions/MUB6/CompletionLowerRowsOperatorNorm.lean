@@ -1,6 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionBlockData
 import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 set_option autoImplicit false
 
@@ -24,7 +24,6 @@ theorem completion_lower_rows_operator_norm
     have he := congrArg
       (fun M : Matrix (Fin 6) (Fin 6) ℂ =>
         M (Fin.natAdd 2 i) (Fin.natAdd 2 j)) hRow
-    dsimp only at he
     simpa only [R, Matrix.mul_apply, Matrix.conjTranspose_apply,
       Matrix.submatrix_apply, id_eq, Matrix.smul_apply,
       Matrix.one_apply, Fin.natAdd_inj] using he
