@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
@@ -65,7 +65,7 @@ noncomputable def flatMatrix : Matrix (Fin 6) (Fin 6) ℂ := fun _ _ => flatEntr
 /-- The surviving relaxed point is NOT a unitary/MUB counterexample. -/
 theorem flatMatrix_not_unitary : flatMatrix ∉ Matrix.unitaryGroup (Fin 6) ℂ := by
   intro hu
-  have ho := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
+  have ho := Qatlib.Concepts.UnbiasedBases.ThreeBasis.orthonormalColumns_of_unitary flatMatrix hu
   have hs : Qatlib.Foundations.PureStateMath.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 1 := by
     simpa [flatMatrix] using ho 0 0
   have hd : Qatlib.Foundations.PureStateMath.Inner (fun _ : Fin 6 => flatEntry) (fun _ : Fin 6 => flatEntry) = 0 := by

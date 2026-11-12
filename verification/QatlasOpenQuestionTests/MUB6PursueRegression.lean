@@ -1,8 +1,9 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Model
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6BoxExclusion
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 open Qatlib.MUB Qatlib.ComplexBox
@@ -156,23 +157,23 @@ example (U V W : Matrix (Fin 6) (Fin 6) ℂ)
         (familyOfUnbiasedTriple U V W 1 j)) = (1 : ℝ) / 6 :=
   (isFamily_of_unbiasedTriple U V W h).2 3 1 (by decide) i j
 
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_inner_comm
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.orthonormalColumns_of_unitary
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.normSq_inner_comm
 #print axioms Qatlib.MUB.isFamily_of_unbiasedTriple
 #print axioms Qatlib.MUB.fourBasesExist_iff_unbiasedTriple
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.columnMatrix_conjTranspose_mul_apply
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.columnMatrix_conjTranspose_mul_apply
 #print axioms Qatlib.MUB.unbiasedTriple_of_firstKet
 #print axioms Qatlib.MUB.fourBasesExist_imp_unbiasedTriple
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_ket_eq_coordinate
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.coordinate_normSq_of_ket_basis
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_ket_eq_coordinate
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.coordinate_normSq_of_ket_basis
 #print axioms QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_ge_of_translated_abs_le
 #print axioms Qatlib.ComplexBox.rejectsUnbiased6TranslatedOutside_sound
 #print axioms Qatlib.ComplexBox.rejectsUnbiased6TranslatedEither_sound
 #print axioms QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_translated_abs_le
 #print axioms Qatlib.ComplexBox.rejectsUnbiased6Translated_sound
 #print axioms Qatlib.MUB.fourBasesExist_iff_firstKet
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.columnMatrix_mem_unitary
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalize_selected_basis
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.isFamily_applyCommonUnitary_iff
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.columnMatrix_mem_unitary
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalize_selected_basis
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.isFamily_applyCommonUnitary_iff
 #print axioms QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.normSq_le_of_abs_le
 #print axioms Qatlib.ComplexBox.rejectsUnbiased6_sound

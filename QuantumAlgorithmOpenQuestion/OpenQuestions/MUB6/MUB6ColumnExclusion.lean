@@ -1,7 +1,8 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CoverCertificate
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Exact rational joint-coordinate exclusion for column orthogonality. -/
@@ -111,11 +112,11 @@ theorem unitary_column_real_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).re +
        (entry t (m,r,i)).im * (entry t (m,r,j)).im)) = 0 := by
-  have hor := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
+  have hor := Qatlib.Concepts.UnbiasedBases.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
   have hzero : Qatlib.Foundations.PureStateMath.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
+    simpa [Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hr := congrArg Complex.re hzero
   simpa [entry_selected, Complex.mul_re, RCLike.star_def] using hr

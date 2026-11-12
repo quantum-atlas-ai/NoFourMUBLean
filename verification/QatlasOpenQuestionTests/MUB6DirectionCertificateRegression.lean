@@ -33,6 +33,7 @@ import Qatlib.Concepts.NativeNumerics.PhaseSynthesis.FinitePhaseGrid
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SeedRemainderSupport
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.SharedJacobianSupport
 import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.NativeNumerics.PhaseSynthesis
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

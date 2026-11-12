@@ -11,8 +11,8 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -321,7 +321,7 @@ theorem J_gram : Jᴴ * J = 1 := by
   norm_num
 
 theorem GC_operator_bound : ‖GC‖ ≤ 1 / (2 : ℝ) := by
-  have hJ : ‖J‖ ≤ 1 := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J_gram
+  have hJ : ‖J‖ ≤ 1 := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le J_gram
   have hGC : GC = (1 / 2 : ℝ) • J := by
     simp only [GC, J, smul_smul]
     norm_num

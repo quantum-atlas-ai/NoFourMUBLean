@@ -1,6 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6DirectPair
 import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
@@ -65,7 +66,7 @@ theorem unitVector_inner (α β : Fin 5 → ℝ) :
       (1/6 : ℂ) * Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β) := by
   change Qatlib.Foundations.PureStateMath.Inner (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
     (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector β i) = _
-  rw [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_rephase]
+  rw [Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_rephase]
   simp only [Complex.conj_ofReal,← pow_two,
     ← Complex.ofReal_pow,QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
   norm_num
