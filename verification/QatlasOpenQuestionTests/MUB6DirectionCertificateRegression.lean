@@ -840,7 +840,8 @@ example : let u := unitaryCoordinates (!![1, Complex.I; 0, 0] : Matrix (Fin 2) (
   have hf (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       HasDerivAt (fun s : ℝ => s ^ 2 • u) ((2 * t) • u) t := by
     convert ((hasDerivAt_id t).pow 2).smul_const u using 1
-    simp
+    congr 1
+    norm_num
   have hv (t : ℝ) (_ht : t ∈ Set.Icc (0 : ℝ) 1) :
       HasDerivAt (fun s : ℝ => (2 * s) • u) ((2 : ℝ) • u) t := by
     simpa using ((hasDerivAt_id t).const_mul 2).smul_const u
@@ -1066,7 +1067,6 @@ example : projectionRegressionP * projectionRegressionQ ≠
     ext i j
     fin_cases i <;> fin_cases j <;>
       norm_num [projectionRegressionQ, Matrix.mul_apply, Fin.sum_univ_four, Fin.coe_ofNat_eq_mod]
-    all_goals decide
   have h := comparison_projection_pythagoras projectionRegressionZ
     projectionRegressionP projectionRegressionQ hP hPP hQ hQQ
   refine ⟨?_, h.2, ?_, ?_, ?_⟩
@@ -1074,7 +1074,6 @@ example : projectionRegressionP * projectionRegressionQ ≠
     have hEntry := congrArg (fun M : Matrix (Fin 4) (Fin 4) ℂ => M 0 2) hCommute
     norm_num [projectionRegressionP, projectionRegressionQ, Matrix.mul_apply,
       Fin.sum_univ_four, Fin.coe_ofNat_eq_mod] at hEntry
-    simp [-Fin.val_eq_zero_iff] at hEntry
   all_goals
     rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq]
     simp [projectionRegressionZ, projectionRegressionP, projectionRegressionQ,

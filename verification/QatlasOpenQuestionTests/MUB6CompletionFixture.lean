@@ -262,15 +262,12 @@ theorem KB_gram : KBᴴ * KB = 1 := by
   congr 1
   funext i
   fin_cases i
-  · simpa only [Pi.star_apply, Complex.star_def, Matrix.cons_val_zero] using
-      real_diagonal_normalization 30 ((Real.sqrt 30)⁻¹) (by
-        rw [inv_sqrt30_sq]
-        norm_num)
-  · simpa only [Pi.star_apply, Complex.star_def, Matrix.cons_val_one,
-      Matrix.cons_val_zero] using
-      real_diagonal_normalization 2 ((Real.sqrt 2)⁻¹) (by
-        rw [inv_sqrt2_sq]
-        norm_num)
+  · exact real_diagonal_normalization 30 ((Real.sqrt 30)⁻¹) (by
+      rw [inv_sqrt30_sq]
+      norm_num)
+  · exact real_diagonal_normalization 2 ((Real.sqrt 2)⁻¹) (by
+      rw [inv_sqrt2_sq]
+      norm_num)
 
 private theorem real_diagonal_const (w : ℝ) :
     Matrix.diagonal (fun _ : Fin 2 => (w : ℂ)) =

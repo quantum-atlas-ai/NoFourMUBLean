@@ -109,7 +109,6 @@ private theorem doubleSwap_grams :
   have hSqrt : Real.sqrt 6 * Real.sqrt 6 = 6 := Real.mul_self_sqrt (by norm_num)
   constructor
   all_goals
-    change _ = (6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℂ)
     simp only [doubleSwapH, Matrix.conjTranspose_smul, star_trivial,
       Matrix.smul_mul, Matrix.mul_smul, smul_smul, hSqrt]
   · exact congrArg (fun M : Matrix (Fin 6) (Fin 6) ℂ => (6 : ℝ) • M) hColumn
