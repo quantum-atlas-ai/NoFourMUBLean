@@ -1,8 +1,11 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6Gauge
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUB
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB
 
 namespace Tests.MUB6GaugeRegression
 open Qatlib.MUB
@@ -44,8 +47,8 @@ example {d k : ℕ} (B : Fin k → Fin d → Qatlib.Foundations.PureStateMath.QS
 #print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.isFamily_rephaseColumns
 #print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.isFamily_rephaseCoordinates
 #print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.alignPhase_normSq
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUB.normalize_first_row
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUB.normalize_phase_gauge
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB.normalize_first_row
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB.normalize_phase_gauge
 #print axioms Qatlib.MUB.fourBasesExist_iff_phaseGauge
 #print axioms Qatlib.MUB.fourBasesExist_iff_dephasedTriple
 

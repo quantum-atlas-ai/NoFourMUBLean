@@ -1,5 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhysicalPhaseCover
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis

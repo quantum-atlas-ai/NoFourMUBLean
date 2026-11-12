@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnExclusion
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
@@ -141,11 +141,11 @@ theorem unitary_column_imag_zero (t : Triple) (ht : Feasible t)
     (∑ r : Fin 6,
       ((entry t (m,r,i)).re * (entry t (m,r,j)).im -
        (entry t (m,r,i)).im * (entry t (m,r,j)).re)) = 0 := by
-  have hor := QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
+  have hor := Qatlib.Concepts.UnbiasedBases.ThreeBasis.orthonormalColumns_of_unitary (selected t m)
     (selected_unitary t ht m)
   have hzero : Qatlib.Foundations.PureStateMath.Inner (fun r => selected t m r i)
       (fun r => selected t m r j) = 0 := by
-    simpa [QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.OrthonormalColumns, hij] using hor i j
+    simpa [Qatlib.Concepts.UnbiasedBases.ThreeBasis.OrthonormalColumns, hij] using hor i j
   rw [inner_apply] at hzero
   have hi := congrArg Complex.im hzero
   simpa [entry_selected, Complex.mul_im, RCLike.star_def,

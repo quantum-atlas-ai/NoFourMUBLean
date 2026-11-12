@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionTwoSpanBound
 import QatlasOpenQuestionTests.MUB6ComparisonPiecesRegression
+import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -71,11 +71,11 @@ private theorem different_centers (U : Matrix (Fin 2) (Fin 2) ℂ) :
           (Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockE Qatlib.Tests.MUB6CompletionFixture.H - E0) ^ 2 +
             Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockB Qatlib.Tests.MUB6CompletionFixture.H - B0) ^ 2 +
             Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (completionBlockC Qatlib.Tests.MUB6CompletionFixture.H - C0) ^ 2) := by
-  have hg0 : ‖J0‖ ≤ 1 := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J0_gram
-  have hg2 : ‖J2‖ ≤ 1 := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le J2_gram
+  have hg0 : ‖J0‖ ≤ 1 := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le J0_gram
+  have hg2 : ‖J2‖ ≤ 1 := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le J2_gram
   have he0 : ‖(1 : Matrix (Fin 2) (Fin 2) ℂ)‖ ≤ (2 : ℝ) := by
     have hI : (1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * 1 = 1 := by simp
-    have hi := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le hI
+    have hi := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le hI
     exact hi.trans (by norm_num)
   simpa using completion_two_span_square_bound Qatlib.Tests.MUB6CompletionFixture.H 1 J0ᴴ J2 J2 J0 J0 J2 U 1 2
     Qatlib.Tests.MUB6CompletionFixture.H_column_gram Qatlib.Tests.MUB6CompletionFixture.H_row_gram J2_gram J0_gram J0_J2

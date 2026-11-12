@@ -1,7 +1,7 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6ColumnBilateral
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!
@@ -29,7 +29,7 @@ theorem relativeOverlap_re (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).re +
          (entry t (m,r,i)).im * (entry t (n,r,j)).im) := by
   change (((selected t m)ᴴ * selected t n) i j).re = _
-  rw [← QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
+  rw [← Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_re, entry_selected]
 
 /-- Imaginary sign respects conjugate linearity of the first column. -/
@@ -39,7 +39,7 @@ theorem relativeOverlap_im (t : Triple) (m n : Fin 3) (i j : Fin 6) :
         ((entry t (m,r,i)).re * (entry t (n,r,j)).im -
          (entry t (m,r,i)).im * (entry t (n,r,j)).re) := by
   change (((selected t m)ᴴ * selected t n) i j).im = _
-  rw [← QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.inner_matrixColumns]
+  rw [← Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_matrixColumns]
   simp [inner_apply, Complex.mul_im, entry_selected, sub_eq_add_neg]
 
 /-- Exact real component lower endpoint for every cross-matrix entry. -/

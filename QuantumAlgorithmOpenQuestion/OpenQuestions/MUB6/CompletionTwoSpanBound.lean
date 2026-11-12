@@ -4,9 +4,9 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.CompletionPhaseDeficitBou
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 
@@ -87,7 +87,7 @@ theorem completion_two_span_square_bound
     Real.sq_sqrt (add_nonneg (sq_nonneg e) (sq_nonneg beta))
   have hbR : beta ≤ r :=
     Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg e])
-  have hKBNorm : ‖KB‖ ≤ 1 := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le hKB
+  have hKBNorm : ‖KB‖ ≤ 1 := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le hKB
   have hKBAdjNorm : ‖KBᴴ‖ ≤ 1 := by
     simpa only [Matrix.l2_opNorm_conjTranspose] using hKBNorm
   have hPK : ‖PK‖ ≤ 1 := by

@@ -2,6 +2,8 @@ import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhasePointBounds
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6RationalPhase
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
 import Qatlib.Foundations.PureStateMath.Qubit
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge

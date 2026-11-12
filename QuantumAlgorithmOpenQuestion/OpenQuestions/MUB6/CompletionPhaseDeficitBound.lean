@@ -9,7 +9,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.MultivarQsp.EncodingCore
 
 set_option autoImplicit false
 
@@ -234,7 +233,7 @@ theorem completion_phase_deficit_trace_bound
         Rs ^ 2
     rw [hB, hC]
     exact hPhaseEnergy
-  have hKBNorm : ‖KB‖ ≤ 1 := QatlibDev.OpenQuestions.MultivarQsp.EncodingCore.isometry_norm_le hKB
+  have hKBNorm : ‖KB‖ ≤ 1 := Qatlib.Concepts.BlockEncoding.EncodingCore.isometry_norm_le hKB
   have hBKernel : B * KB = dB * KB := by
     dsimp only [dB]
     rw [Matrix.sub_mul, hKernel, sub_zero]
