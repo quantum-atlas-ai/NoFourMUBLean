@@ -66,7 +66,7 @@ example :
 /-- The zero frame fails the prerequisite; no kernel constructor is invoked. -/
 example : ¬ IsUnit (((0 : Matrix (Fin 4) (Fin 2) ℂ)ᴴ * (0 : Matrix (Fin 4) (Fin 2) ℂ)).det) := by
   simp only [Matrix.conjTranspose_zero, Matrix.zero_mul]
-  rw [Matrix.det_zero (inferInstance : Nonempty (Fin 2))]
+  rw [Matrix.det_zero]
   simp
 
 private theorem actual_sum_gap (a : ℂ) (p : Fin 4 → ℂ)

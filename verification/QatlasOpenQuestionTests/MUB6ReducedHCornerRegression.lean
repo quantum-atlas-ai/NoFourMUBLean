@@ -11,7 +11,7 @@ rejects this box when all eight older H boundary rules are inconclusive.
 -/
 namespace Tests.MUB6ReducedHCornerRegression
 
-open Qatlib.MUBReducedCover
+open Qatlib Qatlib.MUBReducedCover
 
 
 def checkerboardP (i j : Fin 4) : ℂ :=
