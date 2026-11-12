@@ -8,7 +8,7 @@ open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Qatlib.MUB6Root
-open MUB MUB6Phase
+open MUB6Phase
 open scoped BigOperators
 
 theorem phaseVector_norm (θ : Vec 5) (i : Fin 6) : ‖phaseVector θ i‖=1 := by
