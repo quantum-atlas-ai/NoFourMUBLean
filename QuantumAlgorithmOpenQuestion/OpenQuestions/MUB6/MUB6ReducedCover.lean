@@ -115,7 +115,8 @@ theorem missing_last_component_bounds (t : Reduced) (h : Feasible t)
     |∑ j : Fin 5, (rowValue t w j).im| ≤ 1 := by
   have hs := MUB.component_bounds_of_normSq_one
     (-(∑ j : Fin 5, rowValue t w j)) (missing_last_normSq t h w)
-  simpa only [Complex.neg_re, Complex.neg_im, map_sum, abs_neg] using hs
+  simpa only [Complex.neg_re, Complex.neg_im, Complex.re_sum, Complex.im_sum, abs_neg]
+    using hs
 
 def rowLower (b : Box Coordinate) (w : RowWitness) (part : Bool) : ℚ :=
   ∑ j : Fin 5, b.lower (rowSlot w j, part)

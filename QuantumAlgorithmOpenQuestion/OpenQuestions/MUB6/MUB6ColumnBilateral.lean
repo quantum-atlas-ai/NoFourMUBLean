@@ -57,7 +57,7 @@ theorem rowRealUpper_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((m,r,j),false)
   have hi := mulUpper_sound b (coordinates t) hb
     ((m,r,i),true) ((m,r,j),true)
-  simpa only [rowRealUpper, Rat.cast_add, coordinates, ite_false, ite_true]
+  simpa [rowRealUpper, coordinates]
     using add_le_add hr hi
 
 theorem columnRealUpper_sound (b : Box Coordinate) (t : Triple)
@@ -99,7 +99,7 @@ theorem rowImagLower_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((m,r,j),true)
   have h2 := mulUpper_sound b (coordinates t) hb
     ((m,r,i),true) ((m,r,j),false)
-  simpa only [rowImagLower, Rat.cast_sub, coordinates, ite_false, ite_true]
+  simpa [rowImagLower, coordinates]
     using sub_le_sub h1 h2
 
 theorem rowImagUpper_sound (b : Box Coordinate) (t : Triple)
@@ -111,7 +111,7 @@ theorem rowImagUpper_sound (b : Box Coordinate) (t : Triple)
     ((m,r,i),false) ((m,r,j),true)
   have h2 := mulLower_sound b (coordinates t) hb
     ((m,r,i),true) ((m,r,j),false)
-  simpa only [rowImagUpper, Rat.cast_sub, coordinates, ite_false, ite_true]
+  simpa [rowImagUpper, coordinates]
     using sub_le_sub h1 h2
 
 theorem columnImagLower_sound (b : Box Coordinate) (t : Triple)
@@ -150,7 +150,7 @@ theorem unitary_column_imag_zero (t : Triple) (ht : Feasible t)
   rw [inner_apply] at hzero
   have hi := congrArg Complex.im hzero
   simpa [entry_selected, Complex.mul_im, RCLike.star_def,
-    ← Finset.sum_sub_distrib] using hi
+    ← Finset.sum_sub_distrib, sub_eq_add_neg] using hi
 
 /-- Strict separation of either overlap component from zero rejects the
     entire joint box. Diagonal pairs cannot be rejected. -/
