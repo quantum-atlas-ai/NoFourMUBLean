@@ -1,4 +1,6 @@
 import QuantumAlgorithmOpenQuestion.OpenQuestions.MUB6.MUB6CanonicalCylinder
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
