@@ -135,7 +135,6 @@ theorem three_piece_entries : (Z * PB) 0 0 = Qatlib.Tests.MUB6CompletionFixture.
     Matrix.add_apply, Fin.sum_univ_four, Fin.sum_univ_two]
   norm_num [J0, J2, completionBlockD, Qatlib.Tests.MUB6CompletionFixture.H,
     Matrix.one_apply, Fin.ext_iff]
-  exact ⟨rfl, rfl, rfl⟩
 
 
 example : Z * PB ≠ 0 ∧ PC * Z * PK ≠ 0 ∧

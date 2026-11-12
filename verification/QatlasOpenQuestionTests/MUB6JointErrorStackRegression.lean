@@ -80,10 +80,6 @@ example :
   simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
     Fin.sum_univ_two, Fin.sum_univ_four]
   norm_num [dE, dB, completionBlockC, completionBlockD, Qatlib.Tests.MUB6CompletionFixture.H]
-  change (-((1 : ℂ) * Complex.I) + (Qatlib.Tests.MUB6CompletionFixture.omega +
-      -(Qatlib.Tests.MUB6CompletionFixture.omegaBar * Complex.I)) = _) ∧
-    (1 + (Qatlib.Tests.MUB6CompletionFixture.omega * Complex.I +
-      Qatlib.Tests.MUB6CompletionFixture.omegaBar) = _)
   constructor <;> ring
 
 private theorem zero_frobenius {m n : ℕ} :

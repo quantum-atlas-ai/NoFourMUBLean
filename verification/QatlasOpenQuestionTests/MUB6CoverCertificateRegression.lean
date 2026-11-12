@@ -5,7 +5,7 @@ open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 /-! Strict consumers for closed-cover completeness and explicit rejection paths. -/
 namespace Tests.MUB6CoverCertificateRegression
 
-open Qatlib.MUBCover
+open Qatlib Qatlib.MUBCover
 
 private def e : Entry := (0, 0, 0)
 private def small : Box Coordinate := ⟨fun _ => -1 / 10, fun _ => 1 / 10⟩
