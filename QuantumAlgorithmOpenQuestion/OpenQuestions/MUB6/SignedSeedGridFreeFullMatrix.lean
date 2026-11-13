@@ -167,7 +167,7 @@ private theorem small_energy_near_signs
   have hsum5 : 5 * Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U - vertex b) ^ 2 ≤
       flatEnergy (comparison U) := by
     rw [Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius_sq, comparison_energy_identity]
-    simpa only [Finset.mul_sum, vertex, e] using hsum
+    simpa only [Finset.mul_sum, vertex, e, Matrix.sub_apply] using hsum
   have hdistSq : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U - vertex b) ^ 2 ≤
       flatEnergy (comparison U) / 5 := by linarith
   have hdist : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (U - vertex b) < 1 := by

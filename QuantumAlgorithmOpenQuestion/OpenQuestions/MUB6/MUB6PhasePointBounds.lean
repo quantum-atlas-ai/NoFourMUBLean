@@ -4,7 +4,7 @@ open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 
 namespace Qatlib.MUB6Root
-open MUB MUB6Phase
+open MUB6Phase
 open scoped BigOperators
 
 noncomputable def polynomialWave (A : MatrixSix) (m : Vec 5) (j : Fin 6) : ℂ :=
