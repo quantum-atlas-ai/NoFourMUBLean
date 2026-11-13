@@ -4,7 +4,7 @@
 
 ## 已证核心与非验收范围
 
-前期工作 [G34](signed-seed-grid-free.md) 证明了直接 polar 比较误差小于 1/16、在小残差下系数可按 1/5 舍入，以及真实下块距 8 个酉中心之一的距离小于 1/4。在此基础上，本轮新增模块 [`SignedSeedGridFreeFullMatrix`](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SignedSeedGridFreeFullMatrix.lean) 与 [`SignedSeedCenterFourier`](../../../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/SignedSeedCenterFourier.lean) 已完成以下 Lean 公共定理的严格证明（对应回归测试见 [`MUB6SignedSeedFullMatrixRegression`](../../../verification/QatlasOpenQuestionTests/MUB6SignedSeedFullMatrixRegression.lean)）：
+前期工作 [G34](signed-seed-grid-free.md) 证明了直接 polar 比较误差小于 1/16、在小残差下系数可按 1/5 舍入，以及真实下块距 8 个酉中心之一的距离小于 1/4。在此基础上，本轮新增模块 [`SignedSeedGridFreeFullMatrix`](../../../QatlibOpenQuestions/MUB6/SignedSeedGridFreeFullMatrix.lean) 与 [`SignedSeedCenterFourier`](../../../QatlibOpenQuestions/MUB6/SignedSeedCenterFourier.lean) 已完成以下 Lean 公共定理的严格证明（对应回归测试见 [`MUB6SignedSeedFullMatrixRegression`](../../../verification/QatlibOpenQuestionsTests/MUB6SignedSeedFullMatrixRegression.lean)）：
 
 1. **完整 6×6 矩阵分块 Frobenius 分解与紧化半径（`< 1/6`）**：
    - `completion_block_frobenius_sq`：精确建立矩阵分块 Frobenius 范数分解恒等式 `‖M‖_F² = ‖E‖_F² + ‖B‖_F² + ‖C‖_F² + ‖D‖_F²`。

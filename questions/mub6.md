@@ -76,7 +76,7 @@ $$
 
 已经有精确三基构造、固定2012 T0对任意扩展向量的排除、显式局部半径 `1/423795496418784`、两个非空132维柱形排除区、48连续角度域的几何障碍以及条件性可靠覆盖检查器。这些不是任意四基不存在性。
 
-原题已通过 `QuantumAlgorithm.MUB.fourBasesExist_iff_linear132` **无损等价**于保留全部Gram/单位模/交叉重叠方程的132实坐标可行性；环境坐标减少不表示已证明可行域为空。[完整模型桥](../QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6/BasisColumnsBridge.lean)保持正交列与实际ONB的精确内积及四基存在性，并复用已有构造给完整ONB三基下界，不重复构造。
+原题已通过 `QuantumAlgorithm.MUB.fourBasesExist_iff_linear132` **无损等价**于保留全部Gram/单位模/交叉重叠方程的132实坐标可行性；环境坐标减少不表示已证明可行域为空。[完整模型桥](../QatlibOpenQuestions/MUB6/BasisColumnsBridge.lean)保持正交列与实际ONB的精确内积及四基存在性，并复用已有构造给完整ONB三基下界，不重复构造。
 
 全局路线已有任意四完整基去相位/真实seed提取、U(2)闭参数/Taylor、精确seed框架、极分解与条件comparison z/L。G58加强前提的合同修订及同见证组合保持证据边界；zeroRs/N4并非零误差。仍缺真实20×13 Jacobian、近似中心与seed全覆盖、B保覆盖/C同源图可靠性、可靠算术及实际全域接受证书。132全根代数排除和Sun固定源候选→48域覆盖亦未闭合，不能把后者改称覆盖任意第二基。原始终点与成果类型保持，不认证首次解决或完整上界。
 
