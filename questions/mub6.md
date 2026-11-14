@@ -2,7 +2,7 @@
 slug: mub6
 title: "Existence and Complete Exclusion Certificates for Four MUBs in Six-Dimensional Complex Space"
 title_zh: "六维复空间中四组 MUB 的存在性与完整排除证书"
-dev_unit: S4-OPEN-MUB6
+kind: open
 status: pursuing
 primary_topic: mathematics/structures
 ---
