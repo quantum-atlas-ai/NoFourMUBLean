@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.MUB6ReducedCover
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6ReducedCover
 set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 

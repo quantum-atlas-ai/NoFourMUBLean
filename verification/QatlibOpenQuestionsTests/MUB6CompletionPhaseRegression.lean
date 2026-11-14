@@ -1,6 +1,6 @@
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
-import QatlibOpenQuestions.MUB6.CompletionPhaseDeficitBound
-import QatlibOpenQuestions.MUB6.PolarComparator
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionPhaseDeficitBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.PolarComparator
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionComparisonJointConsumer
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionComparisonJointConsumer
 import QatlibOpenQuestionsTests.MUB6ComparisonMidpointConsumerRegression
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

@@ -1,6 +1,6 @@
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
-import QatlibOpenQuestions.MUB6.HadamardSeedExtraction
-import QatlibOpenQuestions.MUB6.FourBasisDephasing
+import QatlibOpenQuestions.OpenQuestions.MUB6.HadamardSeedExtraction
+import QatlibOpenQuestions.OpenQuestions.MUB6.FourBasisDephasing
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.ColumnFrameKernelComplement
-import QatlibOpenQuestions.MUB6.HadamardSeedExtraction
+import QatlibOpenQuestions.OpenQuestions.MUB6.ColumnFrameKernelComplement
+import QatlibOpenQuestions.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlibOpenQuestionsTests.MUB6SeedInverseRegression
 import QatlibOpenQuestionsTests.MUB6ComparisonPiecesRegression
 import Mathlib.Tactic.LinearCombination

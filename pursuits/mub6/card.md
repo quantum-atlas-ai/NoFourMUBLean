@@ -4,7 +4,7 @@
 - Parent card: [S4-OPEN-MUB6](../../questions/mub6.md).
 - Output class: independent verification and formalization, not a first-solution claim.
 - Current mathematical snapshot: [proof-plan](proof-plan.md).
-- Source ownership and persistent consumers: [MUB6 Lean](../../QatlibOpenQuestions/MUB6/README.md).
+- Source ownership and persistent consumers: [MUB6 Lean](../../QatlibOpenQuestions/OpenQuestions/MUB6/README.md).
 
 The original universal endpoint and the mathematical G contracts below remain unchanged.
 Public theorem namespaces/FQNs are preserved. File relocations do not weaken their types.
@@ -48,7 +48,7 @@ consumer maps to `S4-MUB6-STAGE-C`, with real full execution obligations in
 
 The integrated model contract uses existing column-unitary and ONB-coordinate
 interfaces, without reconstructing the source's three bases. Its authoritative
-complete types are in [BasisColumnsBridge](../../QatlibOpenQuestions/MUB6/BasisColumnsBridge.lean),
+complete types are in [BasisColumnsBridge](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean),
 with explicit strict bindings and the actual three-basis consumer in
 [MUB6BasisColumnsBridgeRegression](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/docs/dev-doc/lean-validation.md):
 

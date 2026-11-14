@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.SeedCenterOperatorNorm
-import QatlibOpenQuestions.MUB6.SeedOperatorBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedCenterOperatorNorm
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedOperatorBound
 import Mathlib.Tactic.NormNum
 set_option autoImplicit false
 set_option warningAsError true

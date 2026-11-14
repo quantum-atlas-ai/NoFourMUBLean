@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionComparisonMidpointConsumer
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionComparisonMidpointConsumer
 import QatlibOpenQuestionsTests.MUB6CompletionInverseFixture
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false

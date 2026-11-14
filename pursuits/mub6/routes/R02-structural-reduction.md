@@ -1,8 +1,8 @@
 # R02：共同酉归约、原始基桥和精确三基
 
-本页保留原结构推导及候选类型，不是当前进度快照。原始完整基语义见 [BasisModel](../../../QatlibOpenQuestions/MUB6/BasisModel.lean)，共同坐标/原内积桥见 [BasisMatrixBridge](../../../QatlibOpenQuestions/MUB6/BasisMatrixBridge.lean)，正式合同为 [631:G36](../contracts/pr631.md)。下文G01/G02等只是路线内部编号，与603/631冻结G都不同；候选名称不自动成为已证FQN。当前已落地接口及残余统一见 [proof-plan](../proof-plan.md)，此路线只处理结构前置与下界，不提供四基全域证书。
+本页保留原结构推导及候选类型，不是当前进度快照。原始完整基语义见 [BasisModel](../../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisModel.lean)，共同坐标/原内积桥见 [BasisMatrixBridge](../../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisMatrixBridge.lean)，正式合同为 [631:G36](../contracts/pr631.md)。下文G01/G02等只是路线内部编号，与603/631冻结G都不同；候选名称不自动成为已证FQN。当前已落地接口及残余统一见 [proof-plan](../proof-plan.md)，此路线只处理结构前置与下界，不提供四基全域证书。
 
-603已有精确三基、无损归约及Stage C two-six接口；它们现在与631完整基/Stage A成果处于同一研究组合，不再作为外部分支的预期依赖。该组合仍未合main，不继承旧PR的验证记录。[BasisColumnsBridge](../../../QatlibOpenQuestions/MUB6/BasisColumnsBridge.lean)直接复用既有三基，不重做下面的张量表；[OpenAI Stage A](openai-stage-a.md)整理实际polar、全U(2)单元、框架与同见证comparison链。近似中心认证、真实Jacobian、seed/B全覆盖、同源C以及全域执行仍为残余。下面推导可供数学复用，但不按旧候选清单重复派发已落地目标。
+603已有精确三基、无损归约及Stage C two-six接口；它们现在与631完整基/Stage A成果处于同一研究组合，不再作为外部分支的预期依赖。该组合仍未合main，不继承旧PR的验证记录。[BasisColumnsBridge](../../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean)直接复用既有三基，不重做下面的张量表；[OpenAI Stage A](openai-stage-a.md)整理实际polar、全U(2)单元、框架与同见证comparison链。近似中心认证、真实Jacobian、seed/B全覆盖、同源C以及全域执行仍为残余。下面推导可供数学复用，但不按旧候选清单重复派发已落地目标。
 
 ## 原始量词和可执行表示
 

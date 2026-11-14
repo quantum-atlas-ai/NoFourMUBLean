@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.BasisColumnsBridge
+import QatlibOpenQuestions.OpenQuestions.MUB6.BasisColumnsBridge
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false

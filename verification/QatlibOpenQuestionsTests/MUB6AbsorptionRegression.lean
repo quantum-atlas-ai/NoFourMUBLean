@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.SignedSeedFiniteSourceCover
+import QatlibOpenQuestions.OpenQuestions.MUB6.SignedSeedFiniteSourceCover
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

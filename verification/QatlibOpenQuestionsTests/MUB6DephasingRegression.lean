@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.FourBasisDephasing
+import QatlibOpenQuestions.OpenQuestions.MUB6.FourBasisDephasing
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

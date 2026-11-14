@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.SeedColumnFrameInverse
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverse
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix

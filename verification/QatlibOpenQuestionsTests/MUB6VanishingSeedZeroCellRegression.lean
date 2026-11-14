@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.VanishingSeedZeroCell
-import QatlibOpenQuestions.MUB6.HadamardSeedExtraction
+import QatlibOpenQuestions.OpenQuestions.MUB6.VanishingSeedZeroCell
+import QatlibOpenQuestions.OpenQuestions.MUB6.HadamardSeedExtraction
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.MUB6DirectSemantics
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectSemantics
 import Qatlib.Foundations.PureStateMath.Qubit
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath

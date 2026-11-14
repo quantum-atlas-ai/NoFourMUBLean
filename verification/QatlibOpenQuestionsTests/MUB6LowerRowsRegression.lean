@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.CompletionLowerRowsOperatorNorm
-import QatlibOpenQuestions.MUB6.FourBasisDephasing
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionLowerRowsOperatorNorm
+import QatlibOpenQuestions.OpenQuestions.MUB6.FourBasisDephasing
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false

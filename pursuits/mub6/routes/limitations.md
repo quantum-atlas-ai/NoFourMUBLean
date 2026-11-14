@@ -8,7 +8,7 @@
 
 ### 只用逐元素模长，不管耦合 Gram 约束
 
-[entry-only 限制定理](../../../QatlibOpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean)的 `Qatlib.MUBCover.entry_only_root_never_accepts` 对所有有限分裂树成立。一个所有 entry 均为 `√(1/6)` 的松弛点始终满足逐元素条件、处于根域，树覆盖必须留住它；它另证非酉，绝不是四基反例。
+[entry-only 限制定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/MUB6EntryOnlyLimitation.lean)的 `Qatlib.MUBCover.entry_only_root_never_accepts` 对所有有限分裂树成立。一个所有 entry 均为 `√(1/6)` 的松弛点始终满足逐元素条件、处于根域，树覆盖必须留住它；它另证非酉，绝不是四基反例。
 
 **结论：这一版叶规则增加分裂深度也不能完成全根。** 重启必须增加真实列 Gram/相对矩阵等耦合叶规则，不能仅增搜索预算。132坐标路线本身未被否定。
 
@@ -22,15 +22,15 @@
 
 ### 负权二次项符号
 
-实际项是 `−Σ y |Z|²/2`，正确控制为 `−y≤m`。取 `y=−1,Z=1` 时该项为 `1/2`；若误用 `max(y,0)=0` 就得到错误上界。正确接口见 [NegativeWeights](../../../QatlibOpenQuestions/MUB6/NegativeWeights.lean)。这是错误不等式的反例，不是源论文反例。
+实际项是 `−Σ y |Z|²/2`，正确控制为 `−y≤m`。取 `y=−1,Z=1` 时该项为 `1/2`；若误用 `max(y,0)=0` 就得到错误上界。正确接口见 [NegativeWeights](../../../QatlibOpenQuestions/OpenQuestions/MUB6/NegativeWeights.lean)。这是错误不等式的反例，不是源论文反例。
 
 ### 将合并支持界当 flat-only 支持界
 
-seed 与 flat 线性项可取 `−1`、`+1`，合并为0，而 flat 本身不是≤0。原二十行转置支持必须保共同抵消；只有 seed 权重为0或另有独立 flat 界才可套 flat-only 接口。[共同方向](../../../QatlibOpenQuestions/MUB6/SeedFlatDirection.lean)与[转置支持](../../../QatlibOpenQuestions/MUB6/SharedJacobianSupport.lean)保留这一差别。
+seed 与 flat 线性项可取 `−1`、`+1`，合并为0，而 flat 本身不是≤0。原二十行转置支持必须保共同抵消；只有 seed 权重为0或另有独立 flat 界才可套 flat-only 接口。[共同方向](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedFlatDirection.lean)与[转置支持](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SharedJacobianSupport.lean)保留这一差别。
 
 ### 两个存在性结果不是同一见证
 
-G53 返回存在某 midpoint 及距离界，旧 G58 返回存在某 midpoint 及算子界；分别调用不允许直接合成一个具有两种性质的 midpoint。正确做法是在一次 G53 `obtain` 后保留 V、四索引、cell/z，再对该同一 U 调 G55/G57。对应[联合消费者](../../../QatlibOpenQuestions/MUB6/CompletionComparisonJointConsumer.lean)与[严格类型绑定](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/docs/dev-doc/lean-validation.md)明确保同一见证。本轮实际验证证据仅记 PR。
+G53 返回存在某 midpoint 及距离界，旧 G58 返回存在某 midpoint 及算子界；分别调用不允许直接合成一个具有两种性质的 midpoint。正确做法是在一次 G53 `obtain` 后保留 V、四索引、cell/z，再对该同一 U 调 G55/G57。对应[联合消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/CompletionComparisonJointConsumer.lean)与[严格类型绑定](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib/src/branch/main/docs/dev-doc/lean-validation.md)明确保同一见证。本轮实际验证证据仅记 PR。
 
 ### 旧 G58 的 C 侧核条件缺失
 
@@ -51,7 +51,7 @@ G53 返回存在某 midpoint 及距离界，旧 G58 返回存在某 midpoint 及
 | OpenAI 原样复跑 | 未取得固定七 C++、runner、extraction、完整执行档案及指令级算术/编译证据 | 新的一手固定材料与完整 provenance；不能反复把相同404当新进展 |
 | 独立 seed/Stage A | 真实20×13 Jacobian、近似中心认证与实际接受单元仍须接通 | 从实际方程给导数/余项，检查真实非零宽单元及排除余量 |
 | 精确消失 seed 框架→近似中心 | 前者的`1/√2` margin未自动覆盖离开消失方程的存储中心 | 定量稳定性或逐中心可靠Gram/inverse证书 |
-| G59→G57 | ~~G59内部用canonical GB，公共存在输出未显式保留公式~~ 已在联合链路闭合：[消失seed联合推导桥](../../../QatlibOpenQuestions/MUB6/CompletionVanishingSeedJoint.lean)从G56构造路径推导全部中心证书，GB/GC规范公式字面进入公共输出 | G59自身存在输出保持原样；近似中心仍不在推导范围内 |
+| G59→G57 | ~~G59内部用canonical GB，公共存在输出未显式保留公式~~ 已在联合链路闭合：[消失seed联合推导桥](../../../QatlibOpenQuestions/OpenQuestions/MUB6/CompletionVanishingSeedJoint.lean)从G56构造路径推导全部中心证书，GB/GC规范公式字面进入公共输出 | G59自身存在输出保持原样；近似中心仍不在推导范围内 |
 | 132坐标代数/闭盒 | 尚无完整多项式排除或全根接受树 | 新耦合叶、完整精确代数恒等式或实际接受证书；未证不是不可行 |
 | Sun固定源全相位覆盖 | 几何48域可靠性已在，但全部实际候选→48域未闭合 | 对该真实源给静态包围、完整闭phaseRoot保根树和接受数据 |
 | 全局B/C及执行 | 保覆盖细化、同源保边、所有未决与fallback终结、实际所有分片缺口 | 保守检查器与全域真实数据；cap/超时/未决永不作为排除 |

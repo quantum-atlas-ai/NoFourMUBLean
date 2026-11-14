@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.SeedCenterOperatorNorm
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedCenterOperatorNorm
 set_option autoImplicit false
 set_option warningAsError true
 open scoped Matrix Matrix.Norms.L2Operator

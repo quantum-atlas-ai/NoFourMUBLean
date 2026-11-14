@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.MUB6RootCover
-import QatlibOpenQuestions.MUB6.MUB6PhaseCoverConsumer
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6RootCover
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
 import QatlibOpenQuestionsTests.MUB6KrawczykRegression
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased

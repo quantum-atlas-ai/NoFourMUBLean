@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionTwoSpanBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionTwoSpanBound
 import QatlibOpenQuestionsTests.MUB6ComparisonPiecesRegression
 import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
 set_option backward.isDefEq.respectTransparency false

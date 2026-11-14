@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionPhaseDeficitBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionPhaseDeficitBound
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.SeedColumnFrameInverseNorm
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
 import QatlibOpenQuestionsTests.MUB6SeedInverseRegression
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.SeedOperatorBound
-import QatlibOpenQuestions.MUB6.CompletionOperatorBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedOperatorBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionOperatorBound
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

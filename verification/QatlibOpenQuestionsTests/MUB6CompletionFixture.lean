@@ -1,9 +1,9 @@
 /- Exact finite Hadamard and seed/frame inputs used only by regression consumers.
 This elementary Fourier-table fixture carries no registered-paper coverage claim. -/
 
-import QatlibOpenQuestions.MUB6.CompletionDeficit
-import QatlibOpenQuestions.MUB6.SeedBlockDisplacement
-import QatlibOpenQuestions.MUB6.CompletionBlockGrams
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionDeficit
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockDisplacement
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
 import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Real.Pi.Bounds

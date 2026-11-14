@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.SignedSeedGridFreeCenters
+import QatlibOpenQuestions.OpenQuestions.MUB6.SignedSeedGridFreeCenters
 import QatlibOpenQuestionsTests.MUB6SignedSeedNonzeroRegression
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.MUB6PhysicalPhaseCover
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhysicalPhaseCover
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.ComplexHadamardTriple
+import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardTriple
 set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
 

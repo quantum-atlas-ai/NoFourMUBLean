@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionComparisonOperatorBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionComparisonOperatorBound
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Data.Real.Sqrt

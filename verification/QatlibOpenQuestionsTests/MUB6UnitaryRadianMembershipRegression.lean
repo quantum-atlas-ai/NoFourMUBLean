@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.UnitaryRadianMembership
-import QatlibOpenQuestions.MUB6.UnitaryCellTaylorCover
+import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianMembership
+import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCellTaylorCover
 import Mathlib.Analysis.Real.Pi.Bounds
 set_option autoImplicit false
 set_option warningAsError true

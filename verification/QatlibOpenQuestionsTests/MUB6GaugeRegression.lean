@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.MUB6Gauge
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Gauge
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge

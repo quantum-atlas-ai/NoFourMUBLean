@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionPhaseCellZBound
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionPhaseCellZBound
 import QatlibOpenQuestionsTests.MUB6CompletionInverseFixture
 import QatlibOpenQuestionsTests.MUB6ComparisonPiecesRegression
 set_option backward.isDefEq.respectTransparency false

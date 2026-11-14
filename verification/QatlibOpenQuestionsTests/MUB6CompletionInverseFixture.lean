@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.SeedColumnFrameInverseNorm
-import QatlibOpenQuestions.MUB6.ColumnFrameKernelComplement
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
+import QatlibOpenQuestions.OpenQuestions.MUB6.ColumnFrameKernelComplement
 import QatlibOpenQuestionsTests.MUB6CompletionPhaseRegression
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false

@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.UnitaryBasisBridge
-import QatlibOpenQuestions.MUB6.ProjectedCompletionIdentity
+import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
+import QatlibOpenQuestions.OpenQuestions.MUB6.ProjectedCompletionIdentity
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

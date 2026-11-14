@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.BasisMatrixBridge
-import QatlibOpenQuestions.MUB6.FrobeniusOperatorProduct
+import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixBridge
+import QatlibOpenQuestions.OpenQuestions.MUB6.FrobeniusOperatorProduct
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith

@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.MUB6.CompletionVanishingSeedJoint
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionVanishingSeedJoint
 import QatlibOpenQuestionsTests.MUB6VanishingSeedZeroCellRegression
 import QatlibOpenQuestionsTests.MUB6CompletionFixture
 set_option backward.isDefEq.respectTransparency false

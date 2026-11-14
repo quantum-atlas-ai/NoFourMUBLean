@@ -1,5 +1,5 @@
-import QatlibOpenQuestions.MUB6.MUB6Model
-import QatlibOpenQuestions.MUB6.MUB6BoxExclusion
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
+import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6BoxExclusion
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
