@@ -4,7 +4,7 @@ import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6PolynomialBoundsRegression
@@ -40,11 +40,11 @@ theorem no_ones_phase_solution (θ : Vec 5) (hθ : small.Contains θ)
     certificate small (by decide +kernel) θ hθ (phaseSolution_zero _ _ hs)
   exact Fin.elim0 a
 
-example (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (A : QSource) (eta : ℚ)
+example (H : Qatlib.Concepts.UnbiasedBases.ThreeBasis.MatrixSix) (A : QSource) (eta : ℚ)
     (hH : ∀ i j, ‖H i j‖ ≤ 1) (hA : ∀ i j, ‖H i j-sourceCast A i j‖ ≤ (eta : ℝ))
     (c : CoverTree 5 48) (hc : coverCheck phaseTarget (polynomialBoundsCheck A eta) phaseRoot c=true)
     (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6)) (h0 : ∀ j, B 0 j=Qatlib.Foundations.PureStateMath.Ket j)
-    (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B :=
+    (h1 : ∀ j, B 1 j=fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) : ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B :=
   no_four_of_polynomial_cover H A eta hH hA c hc B h0 h1
 #print axioms Qatlib.MUB6Root.polynomialBoundsCheck_sound
 #print axioms Qatlib.MUB6Root.no_four_of_polynomial_cover

@@ -1,6 +1,6 @@
-import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6PhaseEnclosure
+import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6PhaseEnclosure
 import Mathlib.Data.Rat.Cast.Order
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
 
 namespace Qatlib.MUB6Phase.Exact
 abbrev QComplex := ℚ × ℚ

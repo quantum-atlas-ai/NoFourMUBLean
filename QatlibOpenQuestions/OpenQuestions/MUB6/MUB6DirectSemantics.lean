@@ -1,10 +1,10 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectPair
-import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBNormalization
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
 namespace Qatlib.MUB6Phase.Exact
@@ -59,16 +59,16 @@ theorem checked_raw_gap (a b : Fin 48) (hp : PairPass a b)
   linarith
 
 noncomputable def unitVector (θ : Fin 5 → ℝ) : Qatlib.Foundations.PureStateMath.QState (Fin 6) :=
-  fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector θ i
+  fun i => (Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude : ℂ) * phaseVector θ i
 
 theorem unitVector_inner (α β : Fin 5 → ℝ) :
     Qatlib.Foundations.PureStateMath.Inner (unitVector α) (unitVector β) =
       (1/6 : ℂ) * Qatlib.Foundations.PureStateMath.Inner (phaseVector α) (phaseVector β) := by
-  change Qatlib.Foundations.PureStateMath.Inner (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
-    (fun i => (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude : ℂ) * phaseVector β i) = _
+  change Qatlib.Foundations.PureStateMath.Inner (fun i => (Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude : ℂ) * phaseVector α i)
+    (fun i => (Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude : ℂ) * phaseVector β i) = _
   rw [Qatlib.Concepts.UnbiasedBases.ThreeBasis.inner_rephase]
   simp only [Complex.conj_ofReal,← pow_two,
-    ← Complex.ofReal_pow,QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude_sq]
+    ← Complex.ofReal_pow,Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude_sq]
   norm_num
 
 theorem unitVector_normalized (θ : Fin 5 → ℝ) : Qatlib.Foundations.PureStateMath.Normalized (unitVector θ) := by

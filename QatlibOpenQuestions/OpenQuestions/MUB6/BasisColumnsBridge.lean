@@ -1,10 +1,10 @@
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
-import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBProductBases
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
 import Qatlib.Foundations.PureStateMath.Qubit
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-! Lossless bridge between the two existing complete-basis models.
 The known three-basis construction is reused, not reconstructed. -/
@@ -87,6 +87,6 @@ theorem four_bases_exist_iff_complete_bases :
 
 /-- The existing exact three-basis witness now supplies the complete-ONB lower bound. -/
 theorem three_complete_bases_exist : ∃ b : Fin 3 → Basis6, BasisMUBFamily b :=
-  (mub_family_exists_iff_complete_bases 3).mp QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.threeBasesExist
+  (mub_family_exists_iff_complete_bases 3).mp Qatlib.Concepts.UnbiasedBases.ThreeBasis.threeBasesExist
 
 end QatlibDev.OpenQuestions.MUB6

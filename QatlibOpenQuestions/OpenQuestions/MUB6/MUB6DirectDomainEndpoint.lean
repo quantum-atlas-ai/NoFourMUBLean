@@ -5,7 +5,7 @@ import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
 

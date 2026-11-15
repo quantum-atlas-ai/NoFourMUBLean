@@ -1,6 +1,6 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6CanonicalReconstruction
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-! Exact rational centers; no floating-point approximation is trusted. -/
 namespace Qatlib.MUBReducedCover.Canonical

@@ -1,7 +1,7 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6RationalKrawczyk
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseJacobian
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Tests.MUB6KrawczykRegression
@@ -50,7 +50,7 @@ example : imageBox parent {qWitness with M := 0} = parent := by
 example : ¬ valid parent {qWitness with D := fun _ _ => -1} := by decide +kernel
 
 /-- Actual MUB equations instantiate the derivative hypothesis; numerical bounds remain explicit. -/
-example (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix) (b : Box (Fin 5)) (w : Witness 5)
+example (H : Qatlib.Concepts.UnbiasedBases.ThreeBasis.MatrixSix) (b : Box (Fin 5)) (w : Witness 5)
     (hv : valid b w) (hb : Bounds (residual H) (jacobian H) b w)
     (θ : Vec 5) (hθ : b.Contains θ) (hsol : MUB6Phase.Exact.PhaseSolution H θ) :
     (imageBox b w).Contains θ :=

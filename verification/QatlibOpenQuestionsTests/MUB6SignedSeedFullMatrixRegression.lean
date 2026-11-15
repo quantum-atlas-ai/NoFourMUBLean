@@ -3,8 +3,8 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.SignedSeedCenterFourier
 import QatlibOpenQuestionsTests.MUB6SignedSeedNonzeroRegression
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -140,13 +140,13 @@ example : ∃ b : Fin 2 → Fin 2 → Bool, ∃ φ : Fin 6 → Fin 6 → ℝ,
 /-- Full binders: sixth-root-of-unity Fourier entries as `MUB6Phase.phase` and
 normalized columns as `MUB6Global.cycleVector`. -/
 example (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true) (i j : Fin 6) :
-    zeta6 = QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (1 / 6)) ∧
+    zeta6 = Qatlib.Concepts.UnbiasedBases.ExclusionCheck.phase (2 * Real.pi * (1 / 6)) ∧
     canonicalCenter i j =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * canonicalCyclePhase i j) ∧
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.phase (2 * Real.pi * canonicalCyclePhase i j) ∧
     fullCenter b i j =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j) ∧
-    (fun k => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (fullCenter b) k j) =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun k => fullCenterCyclePhase b k j) :=
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j) ∧
+    (fun k => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard (fullCenter b) k j) =
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fun k => fullCenterCyclePhase b k j) :=
   ⟨zeta6_eq_phase,
     canonicalCenter_eq_phase i j,
     fullCenter_eq_phase b hb i j,
@@ -158,12 +158,12 @@ example (b : Fin 2 → Fin 2 → Bool) (hb : goodSigns b = true)
     (hPhase : ∀ i j, H i j = fullCenter b i j *
       Complex.exp (2 * Real.pi * Complex.I * (φ i j : ℂ)))
     (hSumSq : (∑ i, ∑ j, (φ i j) ^ 2) ≤ r_φ ^ 2) (j : Fin 6) :
-    (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+    (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) =
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (fun i => fullCenterCyclePhase b i j + φ i j) ∧
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fun i => fullCenterCyclePhase b i j) r_φ
-      (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) :=
+      (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) :=
   ⟨normalizeHadamard_eq_perturbed_cycleVector b hb H φ hPhase j,
     normalizeHadamard_column_inBall b hb H φ r_φ hPhase hSumSq j⟩
 
@@ -182,22 +182,22 @@ example (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ)
       Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ)))) :
     ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
       ∀ j : Fin 6,
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
           (fun i => fullCenterCyclePhase b i j) (1 / 36)
-          (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) :=
+          (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) :=
   actual_source_columns_in_cycle_ball H s hFlat hColumn hRow hEnergy hE hB hC
 
 /-- Concrete nonzero-displaced Hadamard fixture consumed end-to-end by
 `actual_source_columns_in_cycle_ball`. -/
 example : ∃ b : Fin 2 → Fin 2 → Bool, goodSigns b = true ∧
     (∀ i j, fullCenter b i j =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j)) ∧
-    (∀ j, (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (fullCenter b) i j) =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => fullCenterCyclePhase b i j)) ∧
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.phase (2 * Real.pi * fullCenterCyclePhase b i j)) ∧
+    (∀ j, (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard (fullCenter b) i j) =
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fun i => fullCenterCyclePhase b i j)) ∧
     (∀ j : Fin 6,
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
         (fun i => fullCenterCyclePhase b i j) (1 / 36)
-        (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard
+        (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard
           (MUB6SignedSeedNonzero.H (radianPhase (1 / 64))) i j)) := by
   have hz := phase_normSq (1 / 64)
   obtain ⟨b, hgood, hCols⟩ :=

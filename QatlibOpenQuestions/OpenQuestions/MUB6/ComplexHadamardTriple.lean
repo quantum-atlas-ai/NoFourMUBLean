@@ -1,6 +1,6 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Gauge
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-!
 # Exact unnormalized Hadamard triples for four six-dimensional MUBs

@@ -1,6 +1,6 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardTriple
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-!
 # Forced linear relations in dephased complex Hadamard triples

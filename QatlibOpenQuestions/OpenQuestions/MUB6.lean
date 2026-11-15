@@ -25,13 +25,13 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectPair
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectSemantics
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6EntryOnlyLimitation
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Gauge
-import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalTwoCliques
-import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6GlobalVectorBalls
+import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6GlobalTwoCliques
+import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6GlobalVectorBalls
 import Qatlib.Papers.MUBCompletion26.Completion.MUB6GraphGramGap
 import Qatlib.Papers.MUBCompletion26.Completion.MUB6GraphLabelGap
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseCoverConsumer
-import QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.MUB6PhaseEnclosure
+import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6PhaseEnclosure
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseJacobian
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhasePointBounds
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseVariation
@@ -65,7 +65,7 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinateNorm
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCycleRadianBridge
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianDerivative
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers
+import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.TaylorHelpers
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationContinuous
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationNorm

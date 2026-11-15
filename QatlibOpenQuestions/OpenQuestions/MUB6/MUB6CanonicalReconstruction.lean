@@ -1,10 +1,10 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6ReducedCover
-import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
+import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.CanonicalQuantitativeNeighborhood
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.CanonicalQuantitativeNeighborhood
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.T0Neighborhood.CanonicalQuantitativeNeighborhood
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-! Actual reconstruction bounds for the canonical exclusion cylinder. -/
 namespace Qatlib.MUBReducedCover.Canonical

@@ -3,7 +3,7 @@ import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 set_option autoImplicit false
 set_option warningAsError true
@@ -39,10 +39,10 @@ example : ∃ b : Fin 3 → Basis6, BasisMUBFamily b := three_complete_bases_exi
 
 /-- The concrete published construction consumes the same bridge with every pair. -/
 example : BasisMUBFamily
-    (fun r => basisFromColumns (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.bases r)
-      (QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.bases_isFamily.1 r)) :=
-  family_from_columns_mub QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.bases
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.bases_isFamily
+    (fun r => basisFromColumns (Qatlib.Concepts.UnbiasedBases.ThreeBasis.bases r)
+      (Qatlib.Concepts.UnbiasedBases.ThreeBasis.bases_isFamily.1 r)) :=
+  family_from_columns_mub Qatlib.Concepts.UnbiasedBases.ThreeBasis.bases
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.bases_isFamily
 
 example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) :
     Qatlib.MUB.FourBasesExist :=

@@ -4,8 +4,8 @@ import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 /-! Strict literal-type regression and nonvacuous specialization consumers for
 `MUB6ExclusionCoverageBridge`. -/
@@ -105,10 +105,10 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
     ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
       Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
       (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
-      (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
-      (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+      (∀ j, B 1 j = fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) ∧
+      (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
         Qatlib.MUB6Phase.Exact.CommonCandidate H
-          (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) :=
+          (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2)) :=
   four_basis_dephased_same_input_bridge
 
 example : ∀ (b : Fin 4 → Basis6)
@@ -124,49 +124,49 @@ example : ∀ (b : Fin 4 → Basis6)
   no_complete_four_bases_of_frobenius_polynomial_cover
 
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ),
     (∀ a, 0 ≤ s a ∧ s a < 1 / 10) →
     ∀ (O U : ι → ι → Prop),
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U →
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern O U →
       (∀ a c ψ φ,
         Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
         Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
         Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c) →
       (∀ a c ψ φ,
         Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
         Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) φ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
         Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c) →
       (∀ ψ,
         Qatlib.MUB6Phase.Exact.CommonCandidate (dephasedFourBasisHadamard b) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ) →
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_dephased_ball_graphs
 
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ),
     Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ),
       (∀ a, 0 ≤ s a ∧ s a < 1 / 10) →
       ∀ (O U : ι → ι → Prop),
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U →
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern O U →
         (∀ a c ψ φ,
           CenterPerturbedCandidate H0 r_H ψ →
           CenterPerturbedCandidate H0 r_H φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
           Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c) →
         (∀ a c ψ φ,
           CenterPerturbedCandidate H0 r_H ψ →
           CenterPerturbedCandidate H0 r_H φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
           Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c) →
         (∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ) →
         ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_center_ball_graphs
 
@@ -190,10 +190,10 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
       (∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
         (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
-        (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
-        (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+        (∀ j, B 1 j = fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) ∧
+        (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
           Qatlib.MUB6Phase.Exact.CommonCandidate H
-            (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) :=
+            (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2))) :=
   signed_seed_eight_center_same_input_bridge
 
 example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
@@ -227,12 +227,12 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
         ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
           (∀ j, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
-          (∀ j, B 1 j = fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ j, B 1 j = fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) ∧
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
             Qatlib.MUB6Phase.Exact.CommonCandidate H
-              (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) ∧
+              (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) ∧
             CenterPerturbedCandidate (SignedSeed.fullCenter b_sign) (1 / 6)
-              (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) :=
+              (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2)) :=
   signed_seed_full_matrix_same_input_bridge
 
 example : ∀ (σ : Equiv.Perm (Fin 6))
@@ -254,16 +254,16 @@ example : ∀ {k : ℕ} (σ : Equiv.Perm (Fin 6))
   isFamily_permuteState
 
 example : ∀ (σ : Equiv.Perm (Fin 6))
-    (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
-    permuteState σ (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ v) :=
+    (v : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
+    permuteState σ (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v) =
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (permutePhase6 σ v) :=
   permuteState_cycleVector
 
 example : ∀ (σ : Equiv.Perm (Fin 6))
-    (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ℝ)
+    (v : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ℝ)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v s ψ →
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (permutePhase6 σ v) s (permuteState σ ψ) :=
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v s ψ →
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (permutePhase6 σ v) s (permuteState σ ψ) :=
   inBall_permuteState
 
 example : ∀ (M : Matrix (Fin 6) (Fin 6) ℂ)
@@ -277,9 +277,9 @@ example : ∀ (M : Matrix (Fin 6) (Fin 6) ℂ)
     (σ τ : Equiv.Perm (Fin 6))
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)) (j : Fin 6),
     Qatlib.Foundations.PureStateMath.Inner
-      (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard (M.submatrix σ τ) i j) ψ =
+      (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard (M.submatrix σ τ) i j) ψ =
       Qatlib.Foundations.PureStateMath.Inner
-        (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard M i (τ j))
+        (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard M i (τ j))
         (permuteState σ ψ) :=
   inner_normalizeHadamard_submatrix_eq_permuteState
 
@@ -323,24 +323,24 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (σ τ : Equiv.Perm (Fin 6)) (r_H : ℝ),
     Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b - H0.submatrix σ τ) ≤ r_H →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ),
       (∀ a, 0 ≤ s a ∧ s a < 1 / 10) →
       ∀ (O U : ι → ι → Prop),
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U →
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern O U →
         (∀ a c ψ φ,
           CenterPerturbedCandidate H0 r_H ψ →
           CenterPerturbedCandidate H0 r_H φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
           Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c) →
         (∀ a c ψ φ,
           CenterPerturbedCandidate H0 r_H ψ →
           CenterPerturbedCandidate H0 r_H φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
           Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c) →
         (∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ) →
         ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_submatrix_center_ball_graphs
 
@@ -366,9 +366,9 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
             (SignedSeed.centerRowPerm b_sign) (SignedSeed.centerColPerm b_sign)) < 1 / 6 ∧
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
             CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) :=
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2)) :=
   signed_seed_canonical_center_same_input_bridge
 
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
@@ -381,24 +381,24 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
       ∀ (O U : ι → ι → Prop),
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern O U →
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern O U →
         (∀ a c ψ φ,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s_ball c) φ →
           Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 → O a c) →
         (∀ a c ψ φ,
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
           CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) φ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ →
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s_ball c) φ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ →
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s_ball c) φ →
           Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 → U a c) →
         (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
         ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_canonical_ball_graphs
 
@@ -410,13 +410,13 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6),
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (r_φ : ℝ)
     (H : Matrix (Fin 6) (Fin 6) ℂ) (j : Fin 6),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fun i => SignedSeed.fullCenterCyclePhase b i ((SignedSeed.centerColPerm b).symm j)) r_φ
-      (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) →
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+      (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j)) →
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fun i => SignedSeed.canonicalCyclePhase i j) r_φ
       (permuteState (SignedSeed.centerRowPerm b)
-        (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :=
+        (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i ((SignedSeed.centerColPerm b).symm j))) :=
   inBall_fullCenterCyclePhase_imp_canonicalCyclePhase
 
 example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ),
@@ -432,10 +432,10 @@ example : ∀ (H : Matrix (Fin 6) (Fin 6) ℂ) (s : Fin 9 → ℝ),
       Complex.exp (Complex.I * (s (Fin.natAdd 4 i).succ : ℂ))) →
     ∃ b : Fin 2 → Fin 2 → Bool, SignedSeed.goodSigns b = true ∧
       ∀ j : Fin 6,
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
           (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
           (permuteState (SignedSeed.centerRowPerm b)
-            (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i
+            (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i
               ((SignedSeed.centerColPerm b).symm j))) :=
   actual_source_permuted_columns_in_canonical_cycle_ball
 
@@ -455,139 +455,139 @@ example : ∀ (b : Fin 4 → Basis6), BasisMUBFamily b →
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
               (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36)
               (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
             CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2)) :=
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2)) :=
   four_basis_signed_seed_canonical_cycle_ball_bridge
 
-example : ∀ (u w : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
+example : ∀ (u w : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector u)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector w) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector u)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector w) =
       (1 / 6 : ℂ) * ∑ j : Fin 6,
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.phase (2 * Real.pi * (w j - u j)) :=
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.phase (2 * Real.pi * (w j - u j)) :=
   cycle_inner_two_centers
 
-example : ∀ (x : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ℝ),
+example : ∀ (x : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ℝ),
     0 ≤ s → (∑ j : Fin 6, x j ^ 2) ≤ s ^ 2 →
     (∑ j : Fin 6, |x j|) ≤ Real.sqrt 6 * s :=
   phase6_l1_le_sqrt6_mul
 
-example : ∀ (va vc xa xc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ),
+example : ∀ (va vc xa xc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sa sc : ℝ),
     0 ≤ sa → 0 ≤ sc →
     (∑ j : Fin 6, xa j ^ 2) ≤ sa ^ 2 →
     (∑ j : Fin 6, xc j ^ 2) ≤ sc ^ 2 →
     ‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (va + xa))
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (vc + xc)) -
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (va + xa))
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (vc + xc)) -
       Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ ≤
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector va)
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ ≤
       (2 * Real.pi / Real.sqrt 6) * (sa + sc) :=
   cycleVector_inner_perturbation_le
 
-example : ∀ (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ),
+example : ∀ (va vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sa sc : ℝ),
     0 ≤ sa → 0 ≤ sc →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall va sa ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc φ →
       |‖Qatlib.Foundations.PureStateMath.Inner ψ φ‖ -
         ‖Qatlib.Foundations.PureStateMath.Inner
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖| ≤
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector va)
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖| ≤
         (2 * Real.pi / Real.sqrt 6) * (sa + sc) :=
   inBall_pair_inner_norm_diff_le
 
-example : ∀ (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ),
+example : ∀ (va vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sa sc : ℝ),
     0 ≤ sa → 0 ≤ sc →
     (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
       ‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ →
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector va)
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall va sa ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc φ →
       Qatlib.Foundations.PureStateMath.Inner ψ φ ≠ 0 :=
   inBall_pair_inner_ne_zero
 
-example : ∀ (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sa sc : ℝ),
+example : ∀ (va vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sa sc : ℝ),
     0 ≤ sa → 0 ≤ sc →
     (2 * Real.pi / Real.sqrt 6) * (sa + sc) <
       |‖Qatlib.Foundations.PureStateMath.Inner
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| →
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector va)
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall va sa ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc φ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall va sa ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc φ →
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
   inBall_pair_inner_normSq_ne_one_div_six
 
-example : ∀ (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
+example : ∀ (v : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) = 1 :=
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v) = 1 :=
   cycleVector_inner_self
 
 example : (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
-    1 - QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude :=
+    1 - Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude :=
   pair_ball_overlap_budget_at_one_div_36
 
-example : ∀ (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example : ∀ (v : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) ψ →
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v (1 / 36) φ →
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v (1 / 36) ψ →
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v (1 / 36) φ →
     Qatlib.Foundations.PureStateMath.Inner ψ φ ≠ 0 ∧
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
   inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six
 
 example : ∀ (j : Fin 6),
-    (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard SignedSeed.canonicalCenter i j) =
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+    (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard SignedSeed.canonicalCenter i j) =
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (fun i => SignedSeed.canonicalCyclePhase i j) :=
   normalizeHadamard_canonicalCenter_eq_cycleVector
 
 example : ∀ (j k : Fin 6), j ≠ k →
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i j))
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fun i => SignedSeed.canonicalCyclePhase i k)) =
       0 :=
   canonicalCyclePhase_column_inner_eq_zero
 
 example : (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (1 / 36 : ℝ)) <
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude :=
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude :=
   pair_ball_overlap_budget_lt_sixthAmplitude_at_one_div_36
 
 example : ∀ (j k : Fin 6), j ≠ k →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
         (fun i => SignedSeed.canonicalCyclePhase i j) (1 / 36) ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
         (fun i => SignedSeed.canonicalCyclePhase i k) (1 / 36) φ →
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) ≠ (1 : ℝ) / 6 :=
   inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
 
 example : ∀ {ι : Type*}
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι),
     0 ≤ s a → 0 ≤ s c →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
       Qatlib.Foundations.PureStateMath.Inner ψ φ = 0 →
       ballPairOrthogonalGraph v s a c :=
   ballPairOrthogonalGraph_sound
 
 example : ∀ {ι : Type*}
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ)
     (a c : ι),
     0 ≤ s a → 0 ≤ s c →
     ∀ (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v c) (s c) φ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v c) (s c) φ →
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner ψ φ) = (1 : ℝ) / 6 →
       ballPairUnbiasedGraph v s a c :=
   ballPairUnbiasedGraph_sound
@@ -595,12 +595,12 @@ example : ∀ {ι : Type*}
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (H0 : Matrix (Fin 6) (Fin 6) ℂ) (r_H : ℝ),
     Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius (dephasedFourBasisHadamard b - H0) ≤ r_H →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ),
       (∀ a, 0 ≤ s a ∧ s a < 1 / 10) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph v s) (ballPairUnbiasedGraph v s) →
       (∀ ψ, CenterPerturbedCandidate H0 r_H ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s a) ψ) →
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_analytic_center_ball_graphs
 
@@ -614,12 +614,12 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph v s_ball) (ballPairUnbiasedGraph v s_ball) →
       (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_canonical_analytic_ball_graphs
 
@@ -632,12 +632,12 @@ example : ∀ (j k : Fin 6),
   not_ballPairUnbiasedGraph_canonicalColumnPhase
 
 example :
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
       (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) :=
   not_twoSixPattern_canonicalColumnPhase
 
-noncomputable example : (Fin 2 → Fin 2 → Bool) → Fin 6 → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
+noncomputable example : (Fin 2 → Fin 2 → Bool) → Fin 6 → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 :=
   fullCenterColumnPhase
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6),
@@ -647,12 +647,12 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6),
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b k)) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b k)) =
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b k))) :=
   cycleVector_fullCenterColumnPhase_inner_eq
 
@@ -665,70 +665,70 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool) (j k : Fin 6),
   not_ballPairUnbiasedGraph_fullCenterColumnPhase
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool),
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph (fullCenterColumnPhase b) canonicalColumnRadius)
       (ballPairUnbiasedGraph (fullCenterColumnPhase b) canonicalColumnRadius) :=
   not_twoSixPattern_fullCenterColumnPhase
 
-example : ∀ (v : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v 0
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v) :=
+example : ∀ (v : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v 0
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v) :=
   cycleVector_mem_inBall_zero
 
-example : ∀ (r_H : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+example : ∀ (r_H : ℝ) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     0 ≤ sc →
     ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
       CenterPerturbedCandidate SignedSeed.canonicalCenter r_H ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
       ∀ (j : Fin 6),
         |‖Qatlib.Foundations.PureStateMath.Inner
-            (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-            (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-          QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
+            (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+            (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+          Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * r_H +
             (2 * Real.pi / Real.sqrt 6) * sc :=
   centerPerturbedCandidate_inBall_center_overlap_bound
 
-example : ∀ (j : Fin 6) (s_col : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+example : ∀ (j : Fin 6) (s_col : ℝ) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     0 ≤ s_col → 0 ≤ sc →
     ∀ (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase j) s_col col_j →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase j) s_col col_j →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6 →
       |‖Qatlib.Foundations.PureStateMath.Inner
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
         (2 * Real.pi / Real.sqrt 6) * (s_col + sc) :=
   canonical_column_ball_candidate_center_overlap_bound
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b = true →
-    ∀ (r_H : ℝ) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    ∀ (r_H : ℝ) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
       0 ≤ sc →
       ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
         CenterPerturbedCandidate (SignedSeed.fullCenter b) r_H ψ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
         ∀ (j : Fin 6),
           |‖Qatlib.Foundations.PureStateMath.Inner
-              (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
-              (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-            QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-            QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * r_H +
+              (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+              (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+            Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+            Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * r_H +
               (2 * Real.pi / Real.sqrt 6) * sc :=
   fullCenter_perturbedCandidate_inBall_center_overlap_bound
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6) (s_col : ℝ)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     0 ≤ s_col → 0 ≤ sc →
     ∀ (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b j) s_col col_j →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (fullCenterColumnPhase b j) s_col col_j →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
       Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6 →
       |‖Qatlib.Foundations.PureStateMath.Inner
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
-          (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-        QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+          (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+        Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
         (2 * Real.pi / Real.sqrt 6) * (s_col + sc) :=
   fullCenter_column_ball_candidate_center_overlap_bound
 
@@ -749,34 +749,34 @@ example : ∀ (b : Fin 4 → Basis6),
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
               (canonicalColumnPhase j) (1 / 36)
               (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
             CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) ∧
-            ∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) ∧
+            ∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
               0 ≤ sc →
-              QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
-                (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+              Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc
+                (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
               ∀ j : Fin 6,
                 |‖Qatlib.Foundations.PureStateMath.Inner
-                    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-                    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-                  QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+                    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+                  Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
                   (2 * Real.pi / Real.sqrt 6) * (1 / 36 + sc) ∧
                 |‖Qatlib.Foundations.PureStateMath.Inner
-                    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-                    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-                  QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-                  QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6) +
+                    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+                  Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+                  Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * (1 / 6) +
                     (2 * Real.pi / Real.sqrt 6) * sc) :=
   four_basis_signed_seed_canonical_column_candidate_overlap_bound
 
-example : Fin 6 → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 → ℝ → Prop :=
+example : Fin 6 → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 → ℝ → Prop :=
   canonicalColumnCandidateUCompatible
 
-example : ∀ (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) {sc sc' : ℝ},
+example : ∀ (j : Fin 6) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) {sc sc' : ℝ},
     sc ≤ sc' →
     canonicalColumnCandidateUCompatible j vc sc →
     canonicalColumnCandidateUCompatible j vc sc' :=
@@ -809,45 +809,45 @@ example : ∀ (b : Fin 4 → Basis6),
         ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
           (∀ j : Fin 6,
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
               (canonicalColumnPhase j) (1 / 36)
               (B_can 1 ((SignedSeed.centerColPerm b_sign).symm j))) ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
-            (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
+            (∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
               0 ≤ sc →
-              QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
-                (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+              Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc
+                (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
               ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc sc) ∧
             (∀ (k : Fin 6) (sc : ℝ),
               0 ≤ sc → sc ≤ 1 / 36 →
-              ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) sc
-                (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) :=
+              ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase k) sc
+                (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2))) :=
   four_basis_signed_seed_canonical_column_u_compatible
 
-example : (Fin 2 → Fin 2 → Bool) → Fin 6 → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 → ℝ → Prop :=
+example : (Fin 2 → Fin 2 → Bool) → Fin 6 → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 → ℝ → Prop :=
   fullCenterColumnCandidateUCompatible
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) {sc sc' : ℝ},
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) {sc sc' : ℝ},
     sc ≤ sc' →
     fullCenterColumnCandidateUCompatible b j vc sc →
     fullCenterColumnCandidateUCompatible b j vc sc' :=
   fullCenterColumnCandidateUCompatible_mono
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b j))
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc) =
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b j)))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (permutePhase6 (SignedSeed.centerRowPerm b) vc)) :=
   cycleVector_fullCenterColumnPhase_candidate_inner_eq
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     fullCenterColumnCandidateUCompatible b j vc sc ↔
       canonicalColumnCandidateUCompatible
         (SignedSeed.centerColPerm b j)
@@ -882,38 +882,38 @@ example : ∀ (b : Fin 4 → Basis6),
           Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
           (∀ j : Fin 6, B 0 j = Qatlib.Foundations.PureStateMath.Ket j) ∧
           (∀ j : Fin 6,
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
               (fullCenterColumnPhase b_sign j) (1 / 36) (B 1 j)) ∧
-          (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
-            (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+          (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
+            (∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
               0 ≤ sc →
-              QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc
-                (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+              Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc
+                (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
               ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc sc) ∧
             (∀ (k : Fin 6) (sc : ℝ),
               0 ≤ sc → sc ≤ 1 / 36 →
-              ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b_sign k) sc
-                (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) :=
+              ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (fullCenterColumnPhase b_sign k) sc
+                (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2))) :=
   four_basis_signed_seed_fullCenter_column_u_compatible
 
-example : ℝ → Fin 6 → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 → ℝ → Prop :=
+example : ℝ → Fin 6 → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 → ℝ → Prop :=
   canonicalFrobeniusCandidateCompatible
 
 example :
-    QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) <
+    Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) <
       (2 * Real.pi / Real.sqrt 6) * (1 / 36 : ℝ) :=
   frobenius_one_div_six_lt_column_ball_one_div_36
 
-example : ∀ (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+example : ∀ (j : Fin 6) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc →
     canonicalColumnCandidateUCompatible j vc sc :=
   canonicalFrobeniusCandidateCompatible_imp_uCompatible
 
-example : ∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+example : ∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     0 ≤ sc →
     ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
       ∀ (j : Fin 6),
         canonicalFrobeniusCandidateCompatible (1 / 6) j vc sc ∧
           canonicalColumnCandidateUCompatible j vc sc :=
@@ -923,23 +923,23 @@ example : ∀ (k : Fin 6) {sc : ℝ},
     0 ≤ sc → sc ≤ 1 / 36 →
     ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) sc ψ :=
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase k) sc ψ :=
   centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le
 
 example : ∀ {ι : Type*}
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     CanonicalUCompatibleIndex v s_ball =
       {a : ι // ∀ j : Fin 6, canonicalColumnCandidateUCompatible j (v a) (s_ball a)} :=
   fun _ _ => rfl
 
-example : ∀ {ι : Type*} (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+example : ∀ {ι : Type*} (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     (∀ a, 0 ≤ s_ball a) →
     (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
     ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       ∃ a' : CanonicalUCompatibleIndex v s_ball,
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
   centerPerturbedCandidate_cover_pruned_uCompatible
 
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
@@ -952,9 +952,9 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
           (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1))
@@ -962,33 +962,33 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
           (fun a' : CanonicalUCompatibleIndex v s_ball => v a'.1)
           (fun a' : CanonicalUCompatibleIndex v s_ball => s_ball a'.1)) →
       (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_pruned_ball_graphs
 
 example : ∀ {ι : Type*}
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     CanonicalFrobeniusCompatibleIndex v s_ball =
       {a : ι // ∀ j : Fin 6, canonicalFrobeniusCandidateCompatible (1 / 6) j (v a) (s_ball a)} :=
   fun _ _ => rfl
 
-example : ∀ {ι : Type*} (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+example : ∀ {ι : Type*} (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     CanonicalFrobeniusCompatibleIndex v s_ball →
     CanonicalUCompatibleIndex v s_ball :=
   canonicalFrobeniusCompatibleIndex_to_uCompatible
 
-example : ∀ {ι : Type*} (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+example : ∀ {ι : Type*} (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     Function.Injective (canonicalFrobeniusCompatibleIndex_to_uCompatible v s_ball) :=
   canonicalFrobeniusCompatibleIndex_to_uCompatible_injective
 
-example : ∀ {ι : Type*} (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+example : ∀ {ι : Type*} (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     (∀ a, 0 ≤ s_ball a) →
     (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
     ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
       CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
       ∃ a' : CanonicalFrobeniusCompatibleIndex v s_ball,
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
   centerPerturbedCandidate_cover_pruned_frobeniusCompatible
 
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
@@ -1001,9 +1001,9 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a ∧ s_ball a < 1 / 10) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
           (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1))
@@ -1011,15 +1011,15 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
           (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => v a'.1)
           (fun a' : CanonicalFrobeniusCompatibleIndex v s_ball => s_ball a'.1)) →
       (∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
       ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs
 
-example : (Fin 2 → Fin 2 → Bool) → ℝ → Fin 6 → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 → ℝ → Prop :=
+example : (Fin 2 → Fin 2 → Bool) → ℝ → Fin 6 → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 → ℝ → Prop :=
   fullCenterFrobeniusCandidateCompatible
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     fullCenterFrobeniusCandidateCompatible b r_H j vc sc ↔
       canonicalFrobeniusCandidateCompatible r_H
         (SignedSeed.centerColPerm b j)
@@ -1027,18 +1027,18 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool) (r_H : ℝ) (j : Fin 6)
   fullCenterFrobeniusCandidateCompatible_permutePhase6_iff
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool) (j : Fin 6)
-    (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
     fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc →
     fullCenterColumnCandidateUCompatible b j vc sc :=
   fullCenterFrobeniusCandidateCompatible_imp_uCompatible
 
 example : ∀ (b : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b = true →
-    ∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (sc : ℝ),
+    ∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (sc : ℝ),
       0 ≤ sc →
       ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
         CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-        QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc sc ψ →
+        Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc sc ψ →
         ∀ (j : Fin 6),
           fullCenterFrobeniusCandidateCompatible b (1 / 6) j vc sc ∧
             fullCenterColumnCandidateUCompatible b j vc sc :=
@@ -1050,69 +1050,69 @@ example : ∀ (b : Fin 2 → Fin 2 → Bool),
       0 ≤ sc → sc ≤ 1 / 36 →
       ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
         CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b k) sc ψ :=
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (fullCenterColumnPhase b k) sc ψ :=
   fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterUCompatibleIndex b v s_ball =
       {a : ι // ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b j (v a) (s_ball a)} :=
   fun _ _ _ => rfl
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterFrobeniusCompatibleIndex b v s_ball =
       {a : ι // ∀ j : Fin 6, fullCenterFrobeniusCandidateCompatible b (1 / 6) j (v a) (s_ball a)} :=
   fun _ _ _ => rfl
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterFrobeniusCompatibleIndex b v s_ball →
     FullCenterUCompatibleIndex b v s_ball :=
   fullCenterFrobeniusCompatibleIndex_to_uCompatible
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     Function.Injective (fullCenterFrobeniusCompatibleIndex_to_uCompatible b v s_ball) :=
   fullCenterFrobeniusCompatibleIndex_to_uCompatible_injective
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterUCompatibleIndex b v s_ball →
     CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
   fullCenterUCompatibleIndex_to_canonical
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball →
     FullCenterUCompatibleIndex b v s_ball :=
   canonicalUCompatibleIndex_to_fullCenter
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterUCompatibleIndex b v s_ball),
     canonicalUCompatibleIndex_to_fullCenter b v s_ball
       (fullCenterUCompatibleIndex_to_canonical b v s_ball a') = a' :=
   fullCenterUCompatibleIndex_to_canonical_left_inv
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterFrobeniusCompatibleIndex b v s_ball →
     CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
   fullCenterFrobeniusCompatibleIndex_to_canonical
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball →
     FullCenterFrobeniusCompatibleIndex b v s_ball :=
   canonicalFrobeniusCompatibleIndex_to_fullCenter
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : FullCenterFrobeniusCompatibleIndex b v s_ball),
     canonicalFrobeniusCompatibleIndex_to_fullCenter b v s_ball
       (fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball a') = a' :=
@@ -1120,30 +1120,30 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
       ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
         CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
         ∃ a' : FullCenterUCompatibleIndex b v s_ball,
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
   fullCenter_perturbedCandidate_cover_pruned_uCompatible
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       (∀ a, 0 ≤ s_ball a) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
       ∀ (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6)),
         CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6) ψ →
         ∃ a' : FullCenterFrobeniusCompatibleIndex b v s_ball,
-          QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
+          Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (s_ball a'.1) ψ :=
   fullCenter_perturbedCandidate_cover_pruned_frobeniusCompatible
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalUCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball),
     fullCenterUCompatibleIndex_to_canonical b v s_ball
@@ -1151,7 +1151,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   fullCenterUCompatibleIndex_to_canonical_right_inv
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a' : CanonicalFrobeniusCompatibleIndex
       (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball),
     fullCenterFrobeniusCompatibleIndex_to_canonical b v s_ball
@@ -1159,14 +1159,14 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   fullCenterFrobeniusCompatibleIndex_to_canonical_right_inv
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterUCompatibleIndex b v s_ball ≃
       CanonicalUCompatibleIndex
         (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
   fullCenterUCompatibleIndex_equiv_canonical
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
     FullCenterFrobeniusCompatibleIndex b v s_ball ≃
       CanonicalFrobeniusCompatibleIndex
         (fun a => permutePhase6 (SignedSeed.centerRowPerm b) (v a)) s_ball :=
@@ -1175,14 +1175,14 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b0 = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6 →
       (∀ a, 0 ≤ s_ball a) →
       (∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterUCompatibleIndex b0 v s_ball => v a'.1)
           (fun a' : FullCenterUCompatibleIndex b0 v s_ball => s_ball a'.1))
@@ -1195,14 +1195,14 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b0 = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6 →
       (∀ a, 0 ≤ s_ball a) →
       (∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => v a'.1)
           (fun a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball => s_ball a'.1))
@@ -1213,29 +1213,29 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
   no_complete_four_bases_of_fullCenter_frobenius_pruned_ball_graphs
 
 example : ∀ (σ : Equiv.Perm (Fin 6))
-    (va vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
+    (va vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ va))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (permutePhase6 σ vc)) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (permutePhase6 σ va))
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (permutePhase6 σ vc)) =
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector va)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) :=
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector va)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc) :=
   cycleVector_permutePhase6_inner_eq
 
 example : ∀ {ι : Type*} (σ : Equiv.Perm (Fin 6))
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι),
     ballPairOrthogonalGraph (fun i => permutePhase6 σ (v i)) s a c ↔
       ballPairOrthogonalGraph v s a c :=
   ballPairOrthogonalGraph_permutePhase6_iff
 
 example : ∀ {ι : Type*} (σ : Equiv.Perm (Fin 6))
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι),
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s : ι → ℝ) (a c : ι),
     ballPairUnbiasedGraph (fun i => permutePhase6 σ (v i)) s a c ↔
       ballPairUnbiasedGraph v s a c :=
   ballPairUnbiasedGraph_permutePhase6_iff
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterUCompatibleIndex b v s_ball),
     ballPairOrthogonalGraph
       (fun x : CanonicalUCompatibleIndex
@@ -1250,7 +1250,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   ballPairOrthogonalGraph_fullCenterUCompatibleIndex_to_canonical_iff
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterUCompatibleIndex b v s_ball),
     ballPairUnbiasedGraph
       (fun x : CanonicalUCompatibleIndex
@@ -1265,7 +1265,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   ballPairUnbiasedGraph_fullCenterUCompatibleIndex_to_canonical_iff
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterFrobeniusCompatibleIndex b v s_ball),
     ballPairOrthogonalGraph
       (fun x : CanonicalFrobeniusCompatibleIndex
@@ -1280,7 +1280,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   ballPairOrthogonalGraph_fullCenterFrobeniusCompatibleIndex_to_canonical_iff
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ)
     (a c : FullCenterFrobeniusCompatibleIndex b v s_ball),
     ballPairUnbiasedGraph
       (fun x : CanonicalFrobeniusCompatibleIndex
@@ -1304,16 +1304,16 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
       (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ),
       (∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
           (ballPairOrthogonalGraph
             (fun a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0) => v b0 a'.1)
             (fun a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0) => s_ball b0 a'.1))
@@ -1333,16 +1333,16 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
       (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ),
       (∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
           (ballPairOrthogonalGraph
             (fun a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0) => v b0 a'.1)
             (fun a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0) => s_ball b0 a'.1))
@@ -1357,21 +1357,21 @@ example : ∀ {α β : Type*} (f : α → β),
     ∀ (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop),
       (∀ a c, Oα a c → Oβ (f a) (f c)) →
       (∀ a c, Uα a c → Uβ (f a) (f c)) →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oα Uα →
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oβ Uβ :=
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern Oα Uα →
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern Oβ Uβ :=
   twoSixPattern_map_of_imp
 
 example : ∀ {α β : Type*} (e : α ≃ β)
     (Oα Uα : α → α → Prop) (Oβ Uβ : β → β → Prop),
     (∀ a c, Oβ (e a) (e c) ↔ Oα a c) →
     (∀ a c, Uβ (e a) (e c) ↔ Uα a c) →
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oβ Uβ ↔
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern Oα Uα) :=
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern Oβ Uβ ↔
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern Oα Uα) :=
   twoSixPattern_equiv_iff
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalUCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
@@ -1382,7 +1382,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
           permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
         (fun x => s_ball x.1)) ↔
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterUCompatibleIndex b v s_ball => v x.1)
         (fun x => s_ball x.1))
@@ -1392,8 +1392,8 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
   twoSixPattern_fullCenterUCompatibleIndex_iff_canonical
 
 example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalFrobeniusCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
@@ -1404,7 +1404,7 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b) (v i)) s_ball =>
           permutePhase6 (SignedSeed.centerRowPerm b) (v x.1))
         (fun x => s_ball x.1)) ↔
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterFrobeniusCompatibleIndex b v s_ball => v x.1)
         (fun x => s_ball x.1))
@@ -1416,14 +1416,14 @@ example : ∀ {ι : Type*} (b : Fin 2 → Fin 2 → Bool)
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b0 = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6 →
       (∀ a, 0 ≤ s_ball a) →
       (∀ a' : FullCenterUCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalUCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
@@ -1440,14 +1440,14 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
 example : ∀ {ι : Type*} (b : Fin 4 → Basis6)
     (b0 : Fin 2 → Fin 2 → Bool),
     SignedSeed.goodSigns b0 = true →
-    ∀ (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
+    ∀ (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) (s_ball : ι → ℝ),
       Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
         (dephasedFourBasisHadamard b - SignedSeed.fullCenter b0) ≤ 1 / 6 →
       (∀ a, 0 ≤ s_ball a) →
       (∀ a' : FullCenterFrobeniusCompatibleIndex b0 v s_ball, s_ball a'.1 < 1 / 10) →
       (∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (s_ball a) ψ) →
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalFrobeniusCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v i)) s_ball =>
@@ -1471,16 +1471,16 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
       (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ),
       (∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ a' : FullCenterUCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
           (ballPairOrthogonalGraph
             (fun x : CanonicalUCompatibleIndex
                 (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
@@ -1504,16 +1504,16 @@ example : ∀ {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ),
     completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))) →
-    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    ∀ (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
       (s_ball : (Fin 2 → Fin 2 → Bool) → ι → ℝ),
       (∀ b0, SignedSeed.goodSigns b0 = true → ∀ a, 0 ≤ s_ball b0 a) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (s_ball b0), s_ball b0 a'.1 < 1 / 10) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
         ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-          ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
+          ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (s_ball b0 a) ψ) →
       (∀ b0, SignedSeed.goodSigns b0 = true →
-        ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+        ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
           (ballPairOrthogonalGraph
             (fun x : CanonicalFrobeniusCompatibleIndex
                 (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) (s_ball b0) =>
@@ -1554,7 +1554,7 @@ example (H H0 : Matrix (Fin 6) (Fin 6) ℂ)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : Qatlib.MUB6Phase.Exact.CommonCandidate H ψ) (j : Fin 6) :
     |Complex.normSq (Qatlib.Foundations.PureStateMath.Inner
-        (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H0 i j) ψ) - (1 : ℝ) / 6| ≤
+        (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H0 i j) ψ) - (1 : ℝ) / 6| ≤
       (13 / 216 : ℝ) := by
   have h := ((commonCandidate_imp_centerPerturbedCandidate H H0 (1 / 6 : ℝ) hFrob ψ hCan).2 j).2
   norm_num at h ⊢
@@ -1587,7 +1587,7 @@ example (b : Fin 2 → Fin 2 → Bool) (hb : SignedSeed.goodSigns b = true)
     (hCan : CenterPerturbedCandidate (SignedSeed.fullCenter b) (1 / 6 : ℝ) ψ)
     (j : Fin 6) :
     |Complex.normSq (Qatlib.Foundations.PureStateMath.Inner
-        (fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard SignedSeed.canonicalCenter i j)
+        (fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard SignedSeed.canonicalCenter i j)
         (permuteState (SignedSeed.centerRowPerm b) ψ)) - (1 : ℝ) / 6| ≤
       (13 / 216 : ℝ) := by
   have h := ((centerPerturbedCandidate_fullCenter_imp_canonicalCenter
@@ -1612,41 +1612,41 @@ rules out both orthogonality (`O`-edge) and mutual unbiasedness (`U`-edge) on co
 `inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six` rules out mutual
 unbiasedness (`U`-edge) between columns `0` and `1`. -/
 example :
-    let v0 : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
+    let v0 : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 :=
       fun i => SignedSeed.canonicalCyclePhase i 0
-    let v1 : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6 :=
+    let v1 : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6 :=
       fun i => SignedSeed.canonicalCyclePhase i 1
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v0 (1 / 36)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0) ∧
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v1 (1 / 36)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v1) ∧
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v0 (1 / 36)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0) ∧
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v1 (1 / 36)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v1) ∧
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0) ≠ 0 ∧
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0) ≠ 0 ∧
     Complex.normSq (Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)) ≠ (1 : ℝ) / 6 ∧
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)) ≠ (1 : ℝ) / 6 ∧
     Complex.normSq (Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v1)) ≠ (1 : ℝ) / 6 := by
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v1)) ≠ (1 : ℝ) / 6 := by
   intro v0 v1
-  have hin0 : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v0 (1 / 36)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0) := by
+  have hin0 : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v0 (1 / 36)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0) := by
     refine ⟨0, 1, by simp, by norm_num, Complex.normSq_one, ?_⟩
     funext i
     simp
-  have hin1 : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall v1 (1 / 36)
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v1) := by
+  have hin1 : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall v1 (1 / 36)
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v1) := by
     refine ⟨0, 1, by simp, by norm_num, Complex.normSq_one, ?_⟩
     funext i
     simp
   have hsame := inBall_one_div_36_same_center_ne_zero_and_ne_one_div_six v0
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0) hin0 hin0
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0) hin0 hin0
   have hdist := inBall_one_div_36_distinct_canonical_columns_normSq_ne_one_div_six
     0 1 (by decide)
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v0)
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector v1) hin0 hin1
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v0)
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector v1) hin0 hin1
   exact ⟨hin0, hin1, hsame.1, hsame.2, hdist⟩
 
 /-- Concrete classification of the canonical column compatibility graphs at `0` and `1`:
@@ -1657,7 +1657,7 @@ example :
     ¬ ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius 0 0 ∧
     ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius 0 0 ∧
     ¬ ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius 0 1 ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph canonicalColumnPhase canonicalColumnRadius)
       (ballPairUnbiasedGraph canonicalColumnPhase canonicalColumnRadius) :=
   ⟨(ballPairOrthogonalGraph_canonicalColumnPhase_iff 0 1).mpr (by decide),
@@ -1682,7 +1682,7 @@ example :
     ¬ ballPairUnbiasedGraph
       (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
       canonicalColumnRadius 4 5 ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns))
         canonicalColumnRadius)
@@ -1702,36 +1702,36 @@ example :
 
 /-- Concrete radius-`0` cycle-ball membership for the `0`-th canonical column cycle vector. -/
 example :
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase 0) 0
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase 0)) :=
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase 0) 0
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase 0)) :=
   cycleVector_mem_inBall_zero (canonicalColumnPhase 0)
 
 /-- Concrete specialization of `centerPerturbedCandidate_inBall_center_overlap_bound` at
 Frobenius radius `r_H = 1 / 6` and Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
-example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6 : ℝ) ψ)
-    (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
+    (hψ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
     |‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) +
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) +
         (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ) :=
   centerPerturbedCandidate_inBall_center_overlap_bound
     (1 / 6 : ℝ) vc (2 / 125 : ℝ) (by norm_num) ψ hCan hψ j
 
 /-- Concrete specialization of `canonical_column_ball_candidate_center_overlap_bound` at
 column cycle radius `s_col = 1 / 36` and Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
-example (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (j : Fin 6) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
-    (hcol : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase j) (1 / 36 : ℝ) col_j)
-    (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ)
+    (hcol : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase j) (1 / 36 : ℝ) col_j)
+    (hψ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ)
     (hunb : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6) :
     |‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
       (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (2 / 125 : ℝ)) :=
   canonical_column_ball_candidate_center_overlap_bound
     j (1 / 36 : ℝ) vc (2 / 125 : ℝ) (by norm_num) (by norm_num) col_j ψ hcol hψ hunb
@@ -1739,17 +1739,17 @@ example (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.P
 /-- Concrete specialization of `fullCenter_perturbedCandidate_inBall_center_overlap_bound` at
 `SignedSeed.flipCol1 SignedSeed.canonicalSigns`, Frobenius radius `r_H = 1 / 6`, and Stage C
 fine cycle radius `sc = 2 / 125 = 0.016`. -/
-example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate
       (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6 : ℝ) ψ)
-    (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
+    (hψ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
     |‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
           (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j))
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) +
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * (1 / 6 : ℝ) +
         (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ) :=
   fullCenter_perturbedCandidate_inBall_center_overlap_bound
     (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl
@@ -1758,17 +1758,17 @@ example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
 /-- Concrete specialization of `fullCenter_column_ball_candidate_center_overlap_bound` at
 `SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column cycle radius `s_col = 1 / 36`, and
 Stage C fine cycle radius `sc = 2 / 125 = 0.016`. -/
-example (j : Fin 6) (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (j : Fin 6) (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (col_j ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
-    (hcol : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    (hcol : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j) (1 / 36 : ℝ) col_j)
-    (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ)
+    (hψ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ)
     (hunb : Complex.normSq (Qatlib.Foundations.PureStateMath.Inner col_j ψ) = (1 : ℝ) / 6) :
     |‖Qatlib.Foundations.PureStateMath.Inner
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
           (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j))
-        (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-      QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+        (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+      Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
       (2 * Real.pi / Real.sqrt 6) * ((1 / 36 : ℝ) + (2 / 125 : ℝ)) :=
   fullCenter_column_ball_candidate_center_overlap_bound
     (SignedSeed.flipCol1 SignedSeed.canonicalSigns) j (1 / 36 : ℝ) vc (2 / 125 : ℝ)
@@ -1790,21 +1790,21 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
-        (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
-          ∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+        (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
+          ∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ)
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6,
               |‖Qatlib.Foundations.PureStateMath.Inner
-                  (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-                  (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-                QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
+                  (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                  (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+                Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
                 (2 * Real.pi / Real.sqrt 6) * (1 / 36 + (2 / 125 : ℝ)) ∧
               |‖Qatlib.Foundations.PureStateMath.Inner
-                  (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (canonicalColumnPhase j))
-                  (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc)‖ -
-                QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude| ≤
-                QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.sixthAmplitude * (1 / 6) +
+                  (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (canonicalColumnPhase j))
+                  (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc)‖ -
+                Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude| ≤
+                Qatlib.Concepts.UnbiasedBases.ThreeBasis.sixthAmplitude * (1 / 6) +
                   (2 * Real.pi / Real.sqrt 6) * (2 / 125 : ℝ)) := by
   obtain ⟨b_sign, hgood, B_can, hFam, _hColBall, hCan⟩ :=
     four_basis_signed_seed_canonical_column_candidate_overlap_bound b hb s hEnergy hE hB hC
@@ -1840,14 +1840,14 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B_can : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B_can ∧
-        (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
-          (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+        (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
+          (∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ)
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6, canonicalColumnCandidateUCompatible j vc (2 / 125 : ℝ)) ∧
           (∀ k : Fin 6,
-            ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase k) (1 / 36 : ℝ)
-              (B_can (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) := by
+            ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase k) (1 / 36 : ℝ)
+              (B_can (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2))) := by
   obtain ⟨b_sign, hgood, B_can, hFam, _hColBall, hU⟩ :=
     four_basis_signed_seed_canonical_column_u_compatible b hb s hEnergy hE hB hC
   exact ⟨b_sign, hgood, B_can, hFam, fun p =>
@@ -1858,15 +1858,15 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
 `fullCenterColumnCandidateUCompatible_permutePhase6_iff` at
 `SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column `4`, and Stage C fine cycle radius
 `sc = 2 / 125 = 0.016`. -/
-example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6) :
+example (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6) :
     let b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector (fullCenterColumnPhase b0 4))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector vc) =
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector (fullCenterColumnPhase b0 4))
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector vc) =
     Qatlib.Foundations.PureStateMath.Inner
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (canonicalColumnPhase (SignedSeed.centerColPerm b0 4)))
-      (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.cycleVector
+      (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.cycleVector
         (permutePhase6 (SignedSeed.centerRowPerm b0) vc)) ∧
     (fullCenterColumnCandidateUCompatible b0 4 vc (2 / 125 : ℝ) ↔
       canonicalColumnCandidateUCompatible
@@ -1913,14 +1913,14 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
       SignedSeed.goodSigns b_sign = true ∧
       ∃ B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6),
         Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B ∧
-        (∀ p : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Slot,
-          (∀ (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6),
-            QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ)
-              (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2) →
+        (∀ p : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Slot,
+          (∀ (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6),
+            Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ)
+              (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2) →
             ∀ j : Fin 6, fullCenterColumnCandidateUCompatible b_sign j vc (2 / 125 : ℝ)) ∧
           (∀ k : Fin 6,
-            ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (fullCenterColumnPhase b_sign k) (1 / 36 : ℝ)
-              (B (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.extraIndex p.1) p.2))) := by
+            ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (fullCenterColumnPhase b_sign k) (1 / 36 : ℝ)
+              (B (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.extraIndex p.1) p.2))) := by
   obtain ⟨b_sign, hgood, B, hFam, _hB0, _hColBall, hU⟩ :=
     four_basis_signed_seed_fullCenter_column_u_compatible b hb s hEnergy hE hB hC
   exact ⟨b_sign, hgood, B, hFam, fun p =>
@@ -1930,10 +1930,10 @@ example (b : Fin 4 → Basis6) (hb : BasisMUBFamily b) (s : Fin 9 → ℝ)
 /-- Concrete specialization of `canonicalFrobeniusCandidateCompatible_imp_uCompatible` and
 `centerPerturbedCandidate_inBall_imp_uCompatible` at Stage C fine cycle radius
 `sc = 2 / 125 = 0.016`. -/
-example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6 : ℝ) ψ)
-    (hψ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
+    (hψ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) ψ) (j : Fin 6) :
     canonicalFrobeniusCandidateCompatible (1 / 6 : ℝ) j vc (2 / 125 : ℝ) ∧
       canonicalColumnCandidateUCompatible j vc (2 / 125 : ℝ) :=
   centerPerturbedCandidate_inBall_imp_uCompatible vc (2 / 125 : ℝ) (by norm_num) ψ hCan hψ j
@@ -1942,9 +1942,9 @@ example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
 canonical column `0` for `sc = 0`, `sc = 2 / 125 = 0.016`, and `sc = 1 / 36`. -/
 example (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6 : ℝ) ψ) :
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase 0) (0 : ℝ) ψ ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase 0) (2 / 125 : ℝ) ψ ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (canonicalColumnPhase 0) (1 / 36 : ℝ) ψ :=
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase 0) (0 : ℝ) ψ ∧
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase 0) (2 / 125 : ℝ) ψ ∧
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (canonicalColumnPhase 0) (1 / 36 : ℝ) ψ :=
   ⟨centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le 0
       le_rfl (by norm_num : (0 : ℝ) ≤ 1 / 36) ψ hCan,
     centerPerturbedCandidate_not_inBall_canonicalColumnPhase_of_le 0
@@ -1964,8 +1964,8 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
-    (hno_pruned : ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
+    (hno_pruned : ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : CanonicalUCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
         (fun _ : CanonicalUCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ)))
@@ -1973,7 +1973,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
         (fun a' : CanonicalUCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
         (fun _ : CanonicalUCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ))))
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ) :
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ) :
     ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_pruned_ball_graphs b s_seed hEnergy hE hB hC
     v (fun _ => (2 / 125 : ℝ)) (fun _ => ⟨by norm_num, by norm_num⟩) hno_pruned hcover
@@ -1990,8 +1990,8 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
-    (hno_frob : ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
+    (hno_frob : ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
         (fun _ : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ)))
@@ -1999,7 +1999,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
         (fun a' : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => v a'.1)
         (fun _ : CanonicalFrobeniusCompatibleIndex v (fun _ : ι => (2 / 125 : ℝ)) => (2 / 125 : ℝ))))
     (hcover : ∀ ψ, CenterPerturbedCandidate SignedSeed.canonicalCenter (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ) :
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ) :
     ¬ BasisMUBFamily b :=
   no_complete_four_bases_of_signed_seed_frobenius_pruned_ball_graphs b s_seed hEnergy hE hB hC
     v (fun _ => (2 / 125 : ℝ)) (fun _ => ⟨by norm_num, by norm_num⟩) hno_frob hcover
@@ -2008,19 +2008,19 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
 `fullCenter_perturbedCandidate_not_inBall_fullCenterColumnPhase_of_le` at unitary sign centers
 `SignedSeed.canonicalSigns` and `SignedSeed.flipCol1 SignedSeed.canonicalSigns`, column `0`,
 and radii `sc = 2 / 125 = 0.016` and `sc = 1 / 36`. -/
-example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+example (vc : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (ψ φ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan0 : CenterPerturbedCandidate (SignedSeed.fullCenter SignedSeed.canonicalSigns) (1 / 6 : ℝ) ψ)
     (hCan1 : CenterPerturbedCandidate
       (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6 : ℝ) φ)
-    (hφ : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall vc (2 / 125 : ℝ) φ) :
+    (hφ : Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall vc (2 / 125 : ℝ) φ) :
     fullCenterFrobeniusCandidateCompatible
       (SignedSeed.flipCol1 SignedSeed.canonicalSigns) (1 / 6 : ℝ) 0 vc (2 / 125 : ℝ) ∧
     fullCenterColumnCandidateUCompatible
       (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 0 vc (2 / 125 : ℝ) ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fullCenterColumnPhase SignedSeed.canonicalSigns 0) (1 / 36 : ℝ) ψ ∧
-    ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall
+    ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall
       (fullCenterColumnPhase (SignedSeed.flipCol1 SignedSeed.canonicalSigns) 0) (1 / 36 : ℝ) φ :=
   ⟨(fullCenter_perturbedCandidate_inBall_imp_uCompatible
       (SignedSeed.flipCol1 SignedSeed.canonicalSigns) rfl vc (2 / 125 : ℝ)
@@ -2041,22 +2041,22 @@ example (vc : QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
 `SignedSeed.flipCol1 SignedSeed.canonicalSigns` and uniform Stage C fine radius
 `s_ball = fun _ => 2 / 125 = 0.016`. -/
 example {ι : Type*}
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (hcover : ∀ ψ,
       CenterPerturbedCandidate
         (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ)
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ)
     (ψ : Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (hCan : CenterPerturbedCandidate
       (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6) ψ) :
     let b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns
     let s0 : ι → ℝ := fun _ => (2 / 125 : ℝ)
     (∃ a' : FullCenterUCompatibleIndex b0 v s0,
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
       canonicalUCompatibleIndex_to_fullCenter b0 v s0
         (fullCenterUCompatibleIndex_to_canonical b0 v s0 a') = a') ∧
     (∃ a' : FullCenterFrobeniusCompatibleIndex b0 v s0,
-      QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
+      Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a'.1) (2 / 125 : ℝ) ψ ∧
       canonicalFrobeniusCompatibleIndex_to_fullCenter b0 v s0
         (fullCenterFrobeniusCompatibleIndex_to_canonical b0 v s0 a') = a') := by
   intro b0 s0
@@ -2074,15 +2074,15 @@ example {ι : Type*}
 `b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns` and uniform Stage C fine radius
 `s0 := fun _ => 2 / 125 = 0.016`. -/
 example {ι : Type*} (b : Fin 4 → Basis6)
-    (v : ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    (v : ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (hFrob : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b -
         SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) ≤ 1 / 6)
     (hcover : ∀ ψ,
       CenterPerturbedCandidate
         (SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) (1 / 6) ψ →
-      ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ)
-    (hnoU : ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v a) (2 / 125 : ℝ) ψ)
+    (hnoU : ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : FullCenterUCompatibleIndex
           (SignedSeed.flipCol1 SignedSeed.canonicalSigns) v (fun _ => (2 / 125 : ℝ)) => v a'.1)
@@ -2091,7 +2091,7 @@ example {ι : Type*} (b : Fin 4 → Basis6)
         (fun a' : FullCenterUCompatibleIndex
           (SignedSeed.flipCol1 SignedSeed.canonicalSigns) v (fun _ => (2 / 125 : ℝ)) => v a'.1)
         (fun _ => (2 / 125 : ℝ))))
-    (hnoF : ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (hnoF : ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun a' : FullCenterFrobeniusCompatibleIndex
           (SignedSeed.flipCol1 SignedSeed.canonicalSigns) v (fun _ => (2 / 125 : ℝ)) => v a'.1)
@@ -2137,12 +2137,12 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (2 / 125 : ℝ) ψ)
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (2 / 125 : ℝ) ψ)
     (hnoU : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterUCompatibleIndex b0 (v b0) (fun _ => (2 / 125 : ℝ)) => v b0 a'.1)
           (fun _ => (2 / 125 : ℝ)))
@@ -2150,7 +2150,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
           (fun a' : FullCenterUCompatibleIndex b0 (v b0) (fun _ => (2 / 125 : ℝ)) => v b0 a'.1)
           (fun _ => (2 / 125 : ℝ))))
     (hnoF : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun a' : FullCenterFrobeniusCompatibleIndex b0 (v b0) (fun _ => (2 / 125 : ℝ)) => v b0 a'.1)
           (fun _ => (2 / 125 : ℝ)))
@@ -2234,15 +2234,15 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
     (hC : completionBlockC (dephasedFourBasisHadamard b) = seedBlockC
       (fun i : Fin 4 => SignedSeed.signs i *
         Complex.exp (Complex.I * (s_seed (Fin.natAdd 4 i).succ : ℂ))))
-    (v : (Fin 2 → Fin 2 → Bool) → ι → QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.Phase6)
+    (v : (Fin 2 → Fin 2 → Bool) → ι → Qatlib.Concepts.UnbiasedBases.ExclusionCheck.Phase6)
     (hFrob : Qatlib.Concepts.SpectralSketch.SpectrumPerturb.spectralFrobenius
       (dephasedFourBasisHadamard b -
         SignedSeed.fullCenter (SignedSeed.flipCol1 SignedSeed.canonicalSigns)) ≤ 1 / 6)
     (hcover : ∀ b0, SignedSeed.goodSigns b0 = true →
       ∀ ψ, CenterPerturbedCandidate (SignedSeed.fullCenter b0) (1 / 6) ψ →
-        ∃ a, QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.InBall (v b0 a) (2 / 125 : ℝ) ψ)
+        ∃ a, Qatlib.Concepts.UnbiasedBases.ExclusionCheck.InBall (v b0 a) (2 / 125 : ℝ) ψ)
     (hno_canU : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalUCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i))
@@ -2256,7 +2256,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
             permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
           (fun _ => (2 / 125 : ℝ))))
     (hno_canF : ∀ b0, SignedSeed.goodSigns b0 = true →
-      ¬ QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+      ¬ Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
         (ballPairOrthogonalGraph
           (fun x : CanonicalFrobeniusCompatibleIndex
               (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i))
@@ -2271,7 +2271,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
           (fun _ => (2 / 125 : ℝ)))) :
     let b0 := SignedSeed.flipCol1 SignedSeed.canonicalSigns
     let s0 : ι → ℝ := fun _ => (2 / 125 : ℝ)
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalUCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) s0 =>
@@ -2282,14 +2282,14 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) s0 =>
           permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
         (fun x => s0 x.1)) ↔
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterUCompatibleIndex b0 (v b0) s0 => v b0 x.1)
         (fun x => s0 x.1))
       (ballPairUnbiasedGraph
         (fun x : FullCenterUCompatibleIndex b0 (v b0) s0 => v b0 x.1)
         (fun x => s0 x.1))) ∧
-    (QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    (Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : CanonicalFrobeniusCompatibleIndex
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) s0 =>
@@ -2300,7 +2300,7 @@ example {ι : Type*} (b : Fin 4 → Basis6) (s_seed : Fin 9 → ℝ)
             (fun i => permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 i)) s0 =>
           permutePhase6 (SignedSeed.centerRowPerm b0) (v b0 x.1))
         (fun x => s0 x.1)) ↔
-    QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck.TwoSixPattern
+    Qatlib.Concepts.UnbiasedBases.ExclusionCheck.TwoSixPattern
       (ballPairOrthogonalGraph
         (fun x : FullCenterFrobeniusCompatibleIndex b0 (v b0) s0 => v b0 x.1)
         (fun x => s0 x.1))
