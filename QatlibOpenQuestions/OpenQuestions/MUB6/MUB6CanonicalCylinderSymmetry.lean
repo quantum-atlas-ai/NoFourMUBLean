@@ -2,7 +2,7 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6CanonicalCylinder
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-! Nonvacuous anchoring and certified interchange of the two remaining matrices. -/

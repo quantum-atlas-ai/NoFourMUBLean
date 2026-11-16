@@ -1,7 +1,7 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6PhaseVariation
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 namespace Qatlib.MUB6Root
 open MUB6Phase

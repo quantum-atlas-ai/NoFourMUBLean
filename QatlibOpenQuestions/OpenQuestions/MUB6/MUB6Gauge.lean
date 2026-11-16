@@ -1,11 +1,11 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
-import QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MUBNormalization
+import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBNormalization
 import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUB
 
 namespace Qatlib.MUB

@@ -3,8 +3,8 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6RationalKrawczyk
 import Qatlib.Foundations.PureStateMath.Qubit
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 namespace Qatlib.MUB6Root

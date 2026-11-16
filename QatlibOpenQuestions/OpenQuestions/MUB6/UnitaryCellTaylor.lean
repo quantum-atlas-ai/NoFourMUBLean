@@ -2,7 +2,7 @@ import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCellVelocityBounds
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinateNorm
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianDerivative
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.TaylorHelpers
+import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.TaylorHelpers
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryVelocityNorm
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationNorm
 import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationContinuous
@@ -76,7 +76,7 @@ theorem unitary_radian_cell_taylor (A T B G x y z w h : ℝ)
   have haContinuous : Continuous a :=
     unitary_radian_acceleration_continuous A T B G x y z w
   have hSecond : ‖f 1 - f 0 - v 0‖ ≤ (Real.sqrt 42 * h ^ 2) / 2 :=
-    QatlibDev.OpenQuestions.Mub6LocalT0.T0Neighborhood.Calculus.unit_interval_taylor_bound f v a (Real.sqrt 42 * h ^ 2)
+    Qatlib.Concepts.UnbiasedBases.T0Neighborhood.Calculus.unit_interval_taylor_bound f v a (Real.sqrt 42 * h ^ 2)
       (fun s _ => hf s) (fun s _ => hv s) haContinuous.continuousOn
       (fun s _ => haBound s)
   constructor

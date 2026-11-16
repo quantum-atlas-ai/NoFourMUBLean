@@ -1,6 +1,6 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardTriple
 set_option backward.isDefEq.respectTransparency false
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 namespace Tests.MUB6HadamardRegression
 open Qatlib.MUB
@@ -53,8 +53,8 @@ example (X : Matrix (Fin 5) (Fin 5) ℂ) (Y Z : Matrix (Fin 5) (Fin 6) ℂ)
     |(X i j).re| ≤ 1 ∧ |(X i j).im| ≤ 1 :=
   component_bounds_of_normSq_one _ ((reducedHadamardSystem_normSq h).1 i j)
 
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard_unitary_iff
-#print axioms QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normSq_normalizeHadamard_relative
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard_unitary_iff
+#print axioms Qatlib.Concepts.UnbiasedBases.ThreeBasis.normSq_normalizeHadamard_relative
 #print axioms Qatlib.MUB.isUnbiasedTriple_normalizeHadamard_iff
 #print axioms Qatlib.MUB.fourBasesExist_iff_dephasedHadamardTriple
 #print axioms Qatlib.MUB.fourBasesExist_iff_reducedHadamardSystem

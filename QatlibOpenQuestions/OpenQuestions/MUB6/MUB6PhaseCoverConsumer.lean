@@ -5,7 +5,7 @@ import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
 
@@ -37,13 +37,13 @@ theorem phaseTarget_domain (a : Fin 48) (θ : Vec 5) (h : (phaseTarget a).Contai
   constructor <;> linarith [hh.1,hh.2]
 
 /-- Full acceptance, not an assertion of coverage, now supplies the physical premise. -/
-theorem no_four_of_checked_phase_cover (H : QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.MatrixSix)
+theorem no_four_of_checked_phase_cover (H : Qatlib.Concepts.UnbiasedBases.ThreeBasis.MatrixSix)
     (boundsCheck : Box (Fin 5) → Witness 5 → Bool)
     (hsound : ∀ b w, boundsCheck b w=true → Bounds (residual H) (jacobian H) b w)
     (c : CoverTree 5 48) (hcheck : coverCheck phaseTarget boundsCheck phaseRoot c=true)
     (B : Fin 4 → Fin 6 → Qatlib.Foundations.PureStateMath.QState (Fin 6))
     (h0 : ∀ j, B 0 j=Qatlib.Foundations.PureStateMath.Ket j)
-    (h1 : ∀ j, B 1 j=fun i => QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis.normalizeHadamard H i j) : ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B := by
+    (h1 : ∀ j, B 1 j=fun i => Qatlib.Concepts.UnbiasedBases.ThreeBasis.normalizeHadamard H i j) : ¬ Qatlib.Concepts.UnbiasedBases.ThreeBasis.IsFamily B := by
   apply no_four_with_source_of_phase_cover H ?_ B h0 h1
   intro θ hθ hs
   obtain ⟨a,ha⟩ := coverCheck_sound (residual H) (jacobian H)

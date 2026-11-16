@@ -5,8 +5,8 @@ import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6BallCover.ExclusionCheck
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 
 namespace Qatlib.MUB6Phase.Exact
 open MUB

@@ -3,7 +3,7 @@ import Qatlib.Foundations.PureStateMath.Qubit
 import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
-open QatlibDev.OpenQuestions.Mub6Maximum.ThreeBasis
+open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Papers.MUBCompletion26.Completion
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
