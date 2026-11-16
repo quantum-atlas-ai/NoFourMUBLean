@@ -1,6 +1,6 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
 import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6BoxExclusion
-import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
+import QatlibOpenQuestions.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
 /-!

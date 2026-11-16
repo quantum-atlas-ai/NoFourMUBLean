@@ -1,5 +1,5 @@
 import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardLinear
-import QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
+import QatlibOpenQuestions.OpenQuestions.OrderedSearch.TiSdpBridge.RationalBoxCover
 set_option backward.isDefEq.respectTransparency false
 open QatlibDev.OpenQuestions.OrderedSearch.TiSdpBridge
 
