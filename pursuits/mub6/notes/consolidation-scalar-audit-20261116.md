@@ -4,13 +4,13 @@
 
 ## 固定来源与模型
 
-- 审计基线：`63e5b7ba3505a7c0ee032e3421782a1e167db0e7`；随后无冲突同步 `16b4d63cf711eea5bd4261d543cb2fae3f526b7d`。这次主线推进没有修改任何 Lean、工具链或依赖锁。
+- 审计基线：`63e5b7ba3505a7c0ee032e3421782a1e167db0e7`；随后无冲突同步 `16b4d63cf711eea5bd4261d543cb2fae3f526b7d`，完整门禁后再同步 `fd1c2a5bcde07640ca4511087c6fbb7f651296b2`。这些主线推进没有修改任何 Lean、工具链、依赖锁或门禁实现；最后的文档更新另做当前静态及 Python 检查。
 - 旧仓：`git@github.com:TMYTiMidlY/qatlas-lean-lib.git`；固定提交 `9aac7158eccfefde9b502de8b49d95f4b019579d`，实际远端保存引用为 `refs/heads/harvest/20261116/shared-wsl/backup-pr603-fusion-before-main-refresh-20261011`。
 - 原包：`OPEN-QUESTIONS/mub6/attachments/PR603-preserved-research-materials.tar.gz`，Git blob `ad0b43e3dd96e93a29fa214d348036ccc12f0bba`。
 - 两个完全相同的包内来源是 `archived/research-scratch/OriginalScalarAuditProbe.lean` 与 `legacy-task/lean/MUB6Research/Tests/MUB6OriginalScalarAudit.lean`；均为 2294 字节，SHA256 `f3cbac2c7e6abef2d1d7d9d55ad01afd41023e3cc8ac0c05e4aa348fd3676263`。
 - 被审原稿是 `openai/math@fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb` 的 `rounding.tex`，归档原文 SHA256 `54b87719eaae698f2652dbdb118a3ebb2a0bc98f8648826347ed4f7aa49042a8`。`round:pi-error` 与 `round:ell-upper-code` 对应下述具体标量义务。
 
-来源没有被整个 merge 进 OQ，也没有复制通用上游 Lean 源树。历史原稿、失败/成功日志和其他探索由配套文档/实验收编 PR 的逐成员账保留；该账中的未完成 `CanonicalPolynomial` 不是本 PR 的输入。
+本轮没有以旧 Lib tip 作 merge 源，也没有复制通用上游 Lean 源树。同步 main 时继承了上游 #449 已带入的五个旧 tip 祖先关系；这与本轮直接合并旧仓不同，完整来源图由配套文档 PR 的 S17 总账登记。历史原稿、失败/成功日志和其他探索由配套文档/实验收编 PR 的逐成员账保留；该账中的未完成 `CanonicalPolynomial` 不是本 PR 的输入。
 
 ## 正式采用与严格消费者
 
@@ -31,7 +31,9 @@
 
 实际基线仍直依 `QatlibDev@75531e7f30d91c2d2e061759cf837a4cc20d8429`，并锁定 `Qatlib@54be86d5c90743cd9902e9e8dd2f88b04bbcfd11`、Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`。本轮没有升锁或完成 Public-only 解耦；新增模块直接使用锁定 Mathlib。
 
-两模块的当前组合编译已经通过：2291 build jobs，exit0。完整 build/lint、sorry 与 axiom 审计尚待本轮最终组合门禁完成；当前操作状态为 `working`，平台保持 WIP Draft 直到适用验证与远端状态允许交审。实际 PR/head、全部受测输入哈希和最终门禁由集成 PR 及任务回执绑定，不继承历史 `22053c34` 的构建结论。
+受测数学 head 为 `d5d1c0bb86988a98252c268d0c840d7d7fd94d0b`：两模块组合编译通过 2291 build jobs；完整门禁通过 12958 build jobs、6653 文件 lint，以及 200778 声明的 sorry-free / axiom audit。另对新增两个模块定向执行审计，两条具名定理通过；十个原匿名算术例子和两个完整类型消费者已经由严格 verification 编译检查。全部命令 exit0，均为本轮实际执行，不继承历史 `22053c34` 的结论。
+
+门禁后的同步与修订只涉及文档及其他题历史实验；全部 Lean、锁及门禁实现与受测 head 相同，两个新增 Lean 文件另有逐字节哈希证明。当前操作状态为 `consolidate-ready`；平台保持 WIP Draft，待最终 head 的适用远端 CI 成功才交审。实际 PR/head、最终静态与 Python 结论、受测输入哈希和完整命令由集成 PR 及任务回执绑定，尚未记作 integrated。
 
 全部本地 Lean 操作通过 `qatlib-env` / `qatlib-oq` 串行执行，参数为 `--jobs 3 --lean-threads 2 --memory-budget 20GiB --heavy-jobs 1`；共享构建池及实际 Lean cgroup 另有 20 GiB、禁 swap、CPU 300% 硬限制。共享池排队不绕过配额。
 

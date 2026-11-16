@@ -495,7 +495,11 @@ Its preflight keeps all11 original required paths including proof_run.py.
 MUB6OriginalScalarAudit binds actual Real.pi and the fixed source's rational literal,
 the signed resolvent-addition surplus and explicit scalar comparisons. It is not an
 implementation of binary64 instructions, compiler lowering or the full source theorem.
-Persistent consumer: verification/Tests/MUB6OriginalScalarAudit.lean.
+Historical consumer: `verification/Tests/MUB6OriginalScalarAudit.lean`.
+The restored current consumer is
+[MUB6OriginalScalarAuditRegression](../../verification/QatlibOpenQuestionsTests/MUB6OriginalScalarAuditRegression.lean);
+its source and validation are recorded in the
+[scalar-audit consolidation note](notes/consolidation-scalar-audit-20261116.md).
 
 G31 C02 materials are a separate preliminary topic, not a new MUB contract or an
 accepted reduction of this parent endpoint; see [QSP Newton](../qsp-newton/README.md).
