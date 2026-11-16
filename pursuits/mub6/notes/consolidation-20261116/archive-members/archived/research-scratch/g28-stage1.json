@@ -1,0 +1,22 @@
+{
+  "label": "g28-stage1-publication",
+  "head": "d6e2ba58067c9ae80d094836b5a45a49d284abff",
+  "message": "MUB6: prove root-preserving rational enclosures for actual phase equations",
+  "files": [
+    ["RootSecantProbe.lean", "MUB6Research/MUB6RootMeanValue.lean"],
+    ["RootBoundProbe.lean", "MUB6Research/MUB6RootEnclosureBounds.lean"],
+    ["RationalKrawczykProbe.lean", "MUB6Research/MUB6RationalKrawczyk.lean"],
+    ["PhaseJacobianProbe.lean", "MUB6Research/MUB6PhaseJacobian.lean"],
+    ["KrawczykRegressionProbe.lean", "MUB6Research/Tests/MUB6KrawczykRegression.lean"]
+  ],
+  "imports": {
+    "RootSecantProbe": "MUB6RootMeanValue",
+    "RootBoundProbe": "MUB6RootEnclosureBounds",
+    "RationalKrawczykProbe": "MUB6RationalKrawczyk",
+    "PhaseJacobianProbe": "MUB6PhaseJacobian"
+  },
+  "docs": [
+    ["g28-root-preserving-route.md", "TASK/task-pursue-mub6-581/routes/root-preserving-cover.md", "create"],
+    ["g28-card-append.md", "TASK/task-pursue-mub6-581/card.md", "append"]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "label": "g28-stage2-publication",
+  "head": "88203546d6e652e08fc7dd420b85e7d89f88d69f",
+  "message": "MUB6: certify closed root coverage with verified contractions and both split branches",
+  "files": [
+    ["RootCoverProbe.lean", "MUB6Research/MUB6RootCover.lean"],
+    ["PhaseCoverConsumerProbe.lean", "MUB6Research/MUB6PhaseCoverConsumer.lean"],
+    ["RootCoverRegressionProbe.lean", "MUB6Research/Tests/MUB6RootCoverRegression.lean"]
+  ],
+  "imports": {
+    "RootCoverProbe": "MUB6RootCover",
+    "PhaseCoverConsumerProbe": "MUB6PhaseCoverConsumer"
+  },
+  "docs": [
+    ["g28-cover-route-append.md", "TASK/task-pursue-mub6-581/routes/root-preserving-cover.md", "append"]
+  ]
+}

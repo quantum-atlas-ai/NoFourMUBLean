@@ -1,0 +1,15 @@
+import DirectPairProbe
+
+namespace QuantumAlgorithm.MUB6Phase.Exact
+
+def RowPass (a : Fin 48) : Prop :=
+  ∀ b : Fin 48, a < b → MUB6A119.Edge a b ∨ PairPass a b
+instance (a : Fin 48) : Decidable (RowPass a) :=
+  inferInstanceAs (Decidable (∀ b : Fin 48, a < b → MUB6A119.Edge a b ∨ PairPass a b))
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 10000000 in
+theorem first_row : RowPass 0 := by decide +kernel
+
+end QuantumAlgorithm.MUB6Phase.Exact
+#print axioms QuantumAlgorithm.MUB6Phase.Exact.first_row
