@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_repository": "git@github.com:TMYTiMidlY/qatlas-lean-lib.git",
+  "source_ref": "refs/heads/harvest/20261116/shared-wsl/backup-pr603-fusion-before-main-refresh-20261011",
+  "source_commit": "9aac7158eccfefde9b502de8b49d95f4b019579d",
+  "source_archive": "OPEN-QUESTIONS/mub6/attachments/PR603-preserved-research-materials.tar.gz",
+  "source_archive_blob": "ad0b43e3dd96e93a29fa214d348036ccc12f0bba",
+  "source_members": [
+    "archived/research-scratch/OriginalScalarAuditProbe.lean",
+    "legacy-task/lean/MUB6Research/Tests/MUB6OriginalScalarAudit.lean"
+  ],
+  "source_bytes": 2294,
+  "source_sha256": "f3cbac2c7e6abef2d1d7d9d55ad01afd41023e3cc8ac0c05e4aa348fd3676263",
+  "manuscript_repository": "https://github.com/openai/math",
+  "manuscript_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "rounding_tex_sha256": "54b87719eaae698f2652dbdb118a3ebb2a0bc98f8648826347ed4f7aa49042a8",
+  "targets": [
+    "QatlibOpenQuestions/OpenQuestions/MUB6/OriginalScalarAudit.lean",
+    "verification/QatlibOpenQuestionsTests/MUB6OriginalScalarAuditRegression.lean"
+  ],
+  "named_theorems": ["pi_literal_error", "signed_addition_surplus"],
+  "original_finite_examples": 10,
+  "additional_complete_type_consumers": 2,
+  "scope": "Fixed manuscript scalar obligations, not IEEE-754 semantics, original execution or a global four-basis exclusion.",
+  "cross_repository_history_merged": false
+}
