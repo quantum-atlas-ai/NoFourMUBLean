@@ -203,3 +203,14 @@ Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转�
 对原索引 0 的 $\theta_0$、$M_{\rm th}$ 和完整公布半径，闭球校准图在中心回到真实配对根。两侧的中心矩阵正是原 $B,C$，对实角的整数绕数没有附加限制。判别式连续性使同一校准图上的 $\operatorname{Im}\Psi(B)>2$ 且 $\operatorname{Im}\Psi(C)<-2$。定理同时保留整球 Gram、四个种子相位和相对原 $P,U$ 的 Frobenius 误差，并给出原型整数矩阵 $N=0$。它仍以实际投影的整管雅可比界、半径上残差界、局部物理解芽以及输入帧界为前提。[中心锚定](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAnchoredSignatures.lean) · [原参数闭球和符号](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SignedEnclosureRegression.lean)
 
 2026-12-02 上海时间，科学提交 `4eb49de6d5` 和主线 `9ee9a61587` 的 57 个源文件在 OQ 4.35.0 内核按各自作用域联编，严格消费者退出 0，只使用三项标准公理。联编输入 SHA256 为 `731341cb042d46d8e635efe1bffca3beb94c905ac6c9889ce57096a1d71109c9`，耗时 651.70 秒，峰值 RSS 3,412,776 KiB。
+
+### 发布数值所用的行差
+
+发布程序在行对 $(i,l)$ 上取 $d(A)_{ilk}=A_{ik}-A_{lk}$，据此计算 $J,U_e,H_2$ 及混合导数。原固定中心 $P$ 的系数为 $z_{ilk}=\exp(i(P_{ik}-P_{i0}-P_{lk}+P_{l0}))$。因此发布的扰动行与六阶物理 Gram 有精确关系
+
+$$
+\sum_k z_{ilk}\exp(i d(A)_{ilk})=
+\exp(i(P_{l0}-P_{i0}))\,\mathrm{Gram}(P+A)_{il}.
+$$
+
+OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相较上式多一个随 $A$ 改变的单位复因子。两种行函数在完整 Gram 为零时同时消失。给定 21×30 固定投影矩阵 $W$ 后，还需把发布的全管雅可比及中心残差接到使用 $d(A)$ 的实际投影。已验的 `ObservedSides.signed_enclosure` 保留其声明中的归一化投影假设。[固定上游的行差与雅可比](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L185-L195) · [OQ 既有相位函数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedGram.lean)
