@@ -260,3 +260,9 @@ OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相�
 整球以同一投影约定同时消费正规雅可比、预测残差和真正中心的 Gram。旧的首列参照接口以及新的 `SourceEnclosure.published_enclosure_anchored` 各自从头通过 4.35 源核验。后者选择发布程序的直接行差，整个闭球上的物理 Gram、四个相位、存储误差、连续性、解析性及零中心修正取同一个 $f$。联合输入 SHA-256 `a23511e2f5e51a96d7881f24fc2acf2f0a8c2dd08ed73794face1d4ef7b5d85c`，152.67 秒、2,325,784 KiB、退出码 0，两个约定的端点均只列三项标准公理。[按投影约定参数化的正式端点](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean)
 
 在原 0 号两中心管内，把 15 个实际复二阶行重叠按原顺序投影为 30 个实输出。Lean 证明双线性位移差的界为 $(7/2)\|A-B\|_F(\|A\|_F+\|B\|_F)$。代入切架误差 $\|A-B\|_F\le r/4000$ 与候选 $\|B\|_F\le2r$，得到真实 Hessian 残差预算的变分项 $(7/2)(1/4000)(4+1/4000)r^2$。严格 4.35 核验退出 0，259.31 秒、3,367,384 KiB，输入 SHA-256 `a3966cb95a1ee0f917b86b4187dfc9b1c2a67f17deac1d3ea3a6ce25163fc311`。[实际二阶行差和中心处的双线性误差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalHessianVariation.lean)
+
+### 真实中心上的 480 个二阶残差
+
+对首个种子的两侧 Krawczyk 管中任意 $h,v$，取原四块的 $H=\mathrm{actualH}(h,v)$，原切架候选 $U_0$ 和原 21×16 个法向系数产生的物理二阶帧 $H_0$。对于原三十个实行和十六个有序参数对，残差逐项为对六列求和的 $D^2F(H)[U_0,U_0]+J(H)H_0$。从真实 $H_{ik}\overline{H_{lk}}$ 取数，二阶权重分别为实部取负与虚部取负，一阶权重分别为虚部取负与实部。每一项的绝对值均被其源整数上界 `absNum i j / scale` 包住，480 项平方和不超过 $(201/10^6)^2$。[真实矩阵权重和区间和](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalQuadraticResidual.lean) · [已对齐两组相位帧的逐项结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuadraticResidualFrames.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6QuadraticResidualFramesRegression.lean)
+
+首个严格回读仅使用三项标准公理，530.22 秒，峰值 RSS 3,609,672 KiB，联编输入 SHA256 为 `8e4b6a1b055320692fd74e72ef1a693d2fc21eed4988fa99d6e3aa1e4e018e04`。提交 `ec485c04b6` 将一处行末空格移除。

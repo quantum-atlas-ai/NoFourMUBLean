@@ -42,6 +42,20 @@
       "requested_memory_mib": 2048,
       "archive_transfer_started": false,
       "kernel_started": false
+    },
+    {
+      "id": 18872,
+      "job": 23285,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18872/jobs/23285",
+      "head": "39b2a4ff028ccda08cd764286a6f57605e746689",
+      "submitted_at": "2026-12-01T19:09:01Z",
+      "shared_archive_source_run": 18848,
+      "zstd_package_sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
+      "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5",
+      "official_source_tree_bootstrap": true,
+      "requested_memory_mib": 2048,
+      "kernel_target": "NoFourMUBs.OQ.FirstTrueCompletion",
+      "download_archive": false
     }
   ]
 }
