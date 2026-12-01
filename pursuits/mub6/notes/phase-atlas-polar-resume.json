@@ -45,6 +45,24 @@
     "source_binding_conclusion": "success",
     "first_window_job": 23030,
     "first_window_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18855/jobs/23030",
-    "requested_memory_mib": 2048
+    "requested_memory_mib": 2048,
+    "first_window_conclusion": "failure",
+    "failure_stage": "external pinned checkout action retrieval",
+    "failure": "HTTP 502 from gitea.com during git smart-protocol discovery",
+    "new_kernel_results": 0
+  },
+  "origin_checkout_resume": {
+    "run": 18867,
+    "head": "44efd655b69eaa46b728ceba5eac488ddf483f9d",
+    "source_binding_job": 23222,
+    "source_binding_conclusion": "success",
+    "first_window_job": 23223,
+    "first_window_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18867/jobs/23223",
+    "first_source_interval": [
+      818,
+      869
+    ],
+    "requested_memory_mib": 2048,
+    "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository."
   }
 }
