@@ -12,8 +12,9 @@ def edges : List (Fin 155 × Fin 155) := [(12, 4), (18, 0), (25, 12), (26, 13), 
 /-- A colouring supplied as a witness and checked against each edge. -/
 def colours : Array (Fin 3) := #[1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 2, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1]
 
+set_option maxRecDepth 8192 in
 /-- Finest-grid bin coordinates of the midpoint of each label, in the checker ordering. -/
-def centreBins : Vector (Vector ℕ 5) 155 := ⟨#[
+def centreBins : Vector (Vector Nat 5) 155 := ⟨#[
     ⟨#[10, 0, 31, 31, 75], rfl⟩,
     ⟨#[11, 11, 43, 0, 43], rfl⟩,
     ⟨#[10, 10, 42, 92, 42], rfl⟩,

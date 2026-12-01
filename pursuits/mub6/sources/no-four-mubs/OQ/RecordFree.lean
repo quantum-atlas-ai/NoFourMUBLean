@@ -34,7 +34,7 @@ theorem noRecords_cannot_supply_tao_field :
 section Atlas
 
 variable {σ ι : Type} [Finite σ] [Finite ι]
-variable (S : σ → SeedBallCert) (E : ι → EdgeBallCert)
+variable (S : σ → SeedBallCert) (E : ι → NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert)
 
 /-- The compact seed/edge union is relatively open by the concrete boundary transfers. -/
 theorem recordFree_clopen
@@ -84,7 +84,7 @@ theorem noFourMatrixBases_of_recordFreeAtlas
 end Atlas
 
 /-- The published file has exactly 2775 seed entries, no full records and one edge. -/
-example (S : Fin 2775 → SeedBallCert) (E : Fin 1 → EdgeBallCert)
+example (S : Fin 2775 → SeedBallCert) (E : Fin 1 → NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert)
     (hs : ∀ j, Nonempty (SeedBoundaryCoverE S noRecords E j))
     (he : ∀ e, Nonempty (EdgeBoundaryCover S noRecords E e))
     (hf : CoveredMatrix (E 0).Ball fourierHadamard.1)
