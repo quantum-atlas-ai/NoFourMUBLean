@@ -26,6 +26,17 @@ Lean 的真实输入表直接复用前一级的保留函数。`initial_link` 对
 
 本次严格检验的消费源 SHA-256 为 `d96d20c634f0fcff5bd3b38b032a7a8a82e02c9d1a2312f7f7e7699703e5aa02`；两项生成输入 `Level24From9600` 和 `Adapter24From9600` 的 SHA-256 分别为 `de69b6781d1670bd73142ac05a76c97c5acfe9b628b4452789055cd3f615a8cc` 和 `285f2d4794676f5761b7ff773ca2e23907340c6d9795732d30e86fad79b64c3f`。这三项都能从仓内材料再现。云端断点运行的逐批读回程序校验原序区间、每个源模块 SHA-256、Lean 目标文件 SHA-256 及上一批的回执摘要。[分片回执核查](../../experiments/tao-clique/refined_readback.py)
 
+2026-12-01 14:58 UTC，OQ 接收了这 56 个串行作业，远端读回的验证提交为 `ed1e730118d766321267c3366efc9b6f33aed269`，科学输入提交为 `9bf7007019f7f04e240bf857d6f6f31698057d06`。第 0 个作业先校验 50 份仓内输入及 258 份生成源的字节摘要，再用唯一的核线程和 3 GiB 上限具名构建 `TaoM12OriginalRange0`（原 M=12 格编号 0 至 31,103），随后才检查 M=24 的前 24,576 个候选。它使用先前完成全部 27,854 个数值模板的专用持久检出。独立的 M=12 全量作业在另一份检出中验证全部 248,832 个原格。[后三层核验运行 #18695](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18695) · [M=12 全量核验 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) · [五级数值模板核验 #18649](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18649)
+
+提交派发时，服务端已经按 `batch000` 至 `batch055` 列出全数 56 个作业，job ID 22633 至 22688。首批尚在等待 runner，完整分层物理定理与末格消费者的具名运行仍待核。每批成功时会在原日志中给出 `TAO_REFINEMENT_JOB_OK` 和可逐项验证的源文件、Lean 对象及上一批回执 SHA-256。分片计划 SHA-256 为 `11f8bbd6098c5e184bbfd6a201db78ed325efc051125aff2a44cc7654f71770c`，生成源码归档 SHA-256 为 `2a639335ef3134094f1a8ebc376090ec185fcf9139beb65cf47f2191cc37f9ae`。用下列命令将真实成功的分片回读至本地目录，发生中断时可沿用已验回执。[首批与后续 55 份回执入口](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18695/jobs/0) · [冻结输入清单](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/ed1e730118d766321267c3366efc9b6f33aed269/.gitea/scripts/refined-inputs.json)
+
+```bash
+git show ed1e730118d766321267c3366efc9b6f33aed269:.gitea/scripts/refined-inputs.json > /tmp/tao-refined-inputs.json
+python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18695 \
+  /tmp/tao-refined-inputs.json pursuits/mub6/notes/tao-original-refinements/kernel-schedule.json \
+  /tmp/tao-refined-receipts --wait
+```
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
