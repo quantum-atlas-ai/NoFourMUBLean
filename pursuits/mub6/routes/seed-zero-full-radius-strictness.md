@@ -305,3 +305,5 @@ $\|{-XW\,D^2G[U_e p,U_e p]}-XZ_2^0(p\otimes p)\|_2\le0.005921950000592195\,\|p\|
 三阶误差推导中的权重项也已连接到真实中心。对实际两根所在的完整中心管，任一真实中心矩阵元素距发布的有理中点不超过 $1/100000$；在真实矩阵逐项单位模时，任一同列的两行 Gram 权重相距不超过 $1/40000$。4.35 源检查退出 0，988.27 秒、峰值 1,649,508 KiB，输入 SHA-256 为 `8868bc84611a3efc0c241995a385dfc0ac0a3a588b3466ce0c95ede0192f8ded`。[真实复权重与发布中点](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicWeights.lean)
 
 对于上述较宽辅助管，Lean 已核实全部原半径上的有理压缩与相位预算，并从管上的真实导数界、零点残差界推出唯一法向零点。该定理可直接用于实 21 维法向空间。4.35 严格检查退出 0，162.89 秒、峰值 1,337,292 KiB，输入 SHA-256 为 `38cd94a48b4411e89af6520da572929b5b0cfafb00ca992c971cdb7faa64f80b`。[直接误差界和唯一法向点](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasDirectTubeBudget.lean)
+
+另以目标 $191/64$ 构造 21 阶整数三角因子 $L$，Lean 对全部 441 个位置重新计算 $NN^T+LL^T-(191s/64)^2I$，逐项证明绝对值小于或等于 $100s$。构造中使用的十进制定点近似仅提出整数因子，最终检查的全是确切整数。源闭包和严格公理核验退出 0，340.62 秒、峰值 2,994,480 KiB，输入 SHA-256 为 `4d32c42358e463a03f3131759dc2e68d7ee01fce3230ce7751fa1b5b6b4cca42`。[原矩阵的 441 个精确 Gram 缺陷](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicSpectralData.lean)

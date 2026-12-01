@@ -1,5 +1,6 @@
 """Recompute the entire first center's cubic predictor proposal, using exact fractions."""
 import argparse
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from fractions import Fraction
 import gzip
 import hashlib
@@ -158,13 +159,71 @@ end QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
 """)
 
 
+def spectral_source(record, numerators):
+    """Produce an integer factor and verify its entire posterior Gram residual exactly."""
+    size = len(numerators)
+    scale = int(record["integer_scale"])
+    center, rem = divmod(191*scale, 64)
+    if rem:
+        raise ValueError("the dyadic spectral-center denominator does not divide the scale")
+    gram = [[sum(a*b for a, b in zip(x, y, strict=True)) for y in numerators] for x in numerators]
+    with localcontext() as ctx:
+        ctx.prec = len(str(scale))+40
+        lower = [[Decimal(0)]*size for _ in range(size)]
+        for i in range(size):
+            for j in range(i+1):
+                entry = Decimal((center**2 if i == j else 0)-gram[i][j]) - sum(
+                    lower[i][k]*lower[j][k] for k in range(j))
+                lower[i][j] = entry.sqrt() if i == j else entry/lower[j][j]
+        factor = [[int(x.to_integral_value(rounding=ROUND_HALF_EVEN)) for x in row] for row in lower]
+    for i in range(size):
+        for j in range(size):
+            residual = gram[i][j]+sum(a*b for a, b in zip(factor[i],factor[j], strict=True))
+            assert abs(residual-(center**2 if i == j else 0)) <= 100*scale
+    return ("""module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicData
+import Lean.Util.CollectAxioms
+
+/-!
+# Integer Gram certificate for the complete first cubic proposal in its 21 output coordinates
+oq_supports: mub6
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option warningAsError true
+namespace QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
+
+""" + f"def spectralCenter : ℤ := {center}\n"+
+        lean_matrix("factor", "(Fin 21) (Fin 21)", factor) + """
+def gramDefect (i j : Fin 21) : ℤ :=
+  (∑ k, numerator i k*numerator j k) + (∑ k, factor i k*factor j k) -
+    (if i=j then spectralCenter^2 else 0)
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 24000000 in
+theorem spectral_defect : ∀ i j : Fin 21, |gramDefect i j| ≤ 100*scale := by decide +kernel
+
+#print axioms spectral_defect
+run_cmd do
+  for ax in ← Lean.collectAxioms ``spectral_defect do
+    unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{ax}"
+
+end QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
+""")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("basis", type=Path, help="original cert/wholeball_basis.json")
     parser.add_argument("record", type=Path)
     parser.add_argument("--lean-output", type=Path)
+    parser.add_argument("--spectral-output", type=Path)
     args = parser.parse_args()
     report, numbers = build(args.basis)
     args.record.write_text(json.dumps(report, indent=2)+"\n")
     if args.lean_output:
         args.lean_output.write_text(lean_source(report, numbers))
+    if args.spectral_output:
+        args.spectral_output.write_text(spectral_source(report, numbers))
