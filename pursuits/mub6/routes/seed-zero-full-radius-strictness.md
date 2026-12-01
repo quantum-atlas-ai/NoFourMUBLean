@@ -107,3 +107,9 @@ OQ 的两份消费者直接导入固定上游的 `NoFourMUBs.L1.Existence` 与 `
 ### 全部正规方向的欧氏伸长率
 
 从发布的共同冻结基和精确双中心化公式恢复 36×21 个有理坐标。Lean 逐项验证每个展开系数与上游种子方向一致，并核对 21×21 个 Gram 元与单位矩阵的绝对差各不超过 $10^{-12}$。将误差二次型用 Cauchy–Schwarz 放大至 $21\cdot 10^{-12}$ 后，得到对任意 21 维实向量 $v$ 的 $\|Xv\|_2\le(1+10^{-10})\|v\|_2$。所有 2,775 个种子共用这一框架。2026-12-01 在 4.35 单核、4 GiB 限额通过分源作用域联编，101.85 秒、2,088,308 KiB，严格三公理白名单。联编 SHA256 为 `68c2bdd5f7a48df02ef29380f8aeb774d0ee7f412120f90b1f748e0fa2ba9a88`，数值模块 SHA256 为 `2464980b6f83d30211bbff0ca79436b0c109cb6ef90f0c3d97c95c9ec529e032`。[原始数值生成](../experiments/export_frozen_horizontal_frame.py) · [完整框架界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFrozenFrameNorm.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FrozenNormalFrameNormRegression.lean)
+
+### 首种子的二阶预测框架
+
+设 $Z_2$ 是 21×16 个发布程序的定点二阶近似系数，$H_{2,0}=XZ_2$。在原矩阵的全部 36 个复数矩形上，以 $U_0$ 作为一阶近似，逐项核对 30×16 个二阶残差。真实正规导数为 $A=JX$，复数相位差使用 $H_{ik}\overline{H_{lk}}$。严格有理计算给出 $\|AZ_2+D^2F[U_0,U_0]\|_F\le 201/10^6$。对 $U_0$ 和 $H_{2,0}$ 的 Gram 矩阵分别验证 4 个与 16 个严格正的有理 Schur 主元，确定其算子范数至多 $1.000001$ 和 $1.313$。$U_0$ 的 Frobenius 范数至多 2。[有理计算](../experiments/check_first_hessian_error.py) · [全部主元和范数证据](../notes/seed0-quadratic-frame-arithmetic.json)
+
+从 $WA=I$ 和真实二阶框架 $H_2=-XWD^2F[U_e,U_e]$ 可得误差界。若 $\|U_e-U_0\|_F\le 1/4000$ 且中心为单位模相位，则 $\|D^2F\|\le 2\sqrt 3<7/2$。按 16 对列求 Frobenius 范数，双线性扰动至多 $(7/2)(1/4000)(4+1/4000)$。再用已核的 $\|X\|\le 1+10^{-10}$、$\|W\|\le 8/5$ 可得 $\|H_2-H_{2,0}\|_F<0.005922$ 和 $\|H_2\|_2<1.319$。将 $u=1.000251,\beta=1.319,x=1+10^{-10},L_3=8$, 中心与切向间隙 $0.0022,0.00025$ 代入原标量条件，得到相位包络上界 $0.009441815$，原预算为 $0.009646268$。此处 $c,d,a_2,L_{3a},t_3,t_4,L_5$ 仍取原见证，其与实际导数和预测高阶项的算子界须另证。2026-12-01 双次从原输入重放得到相同 SHA256 `7a46ee3a647c603d2dbbc945ffbad7ad234735ed7f0fd2c4885a0b4a3d437c0c`。二阶残差、Gram 主元以及上述二阶推导目前属于独立有理计算与数学推导。
