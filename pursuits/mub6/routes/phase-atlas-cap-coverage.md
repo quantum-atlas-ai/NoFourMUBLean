@@ -117,3 +117,23 @@ python -B pursuits/mub6/experiments/check_atlas_center_samples.py \
 python3 -B pursuits/mub6/experiments/pack_atlas_center_witnesses.py \
   /tmp/oq-mub6-centers /tmp/all-centers.jsonl.gz /tmp/all-centers-manifest.json.gz
 ```
+
+### 全域中心族的 Lean 输入与验收入口
+
+固定 13,675,740 字节的紧凑证书后，全部 2,775 个原始记录模块均已实际生成，共 506,813,171 字节。生成耗时 144.26 秒，用户态 141.53 秒，峰值 RSS 32,204 KiB。每份记录有自己的两套精确参数、定点角度轨迹、六维方程、闭盒及方向。合成工具逐份核对路径、长度与 SHA-256，建立 44 个索引分组、一个公共族定义和一个总模块，共 2,821 个 Lean 源文件、510,251,707 字节。公开检验目标 `all_oriented_center_roots` 和 `all_center_unique_zeros` 对 $\mathrm{Fin}\ 2775$ 的原始 seed 索引与两种侧别全称量化。第二个命题断言方程零点在整个原始闭盒中唯一，对其他候选零点不附加方向条件。每一个具体分支都引用自己的源相位和已编写的数值证明项。全量生成及摘要已经完成，整套 2,821 个模块的内核构建尚待实跑。[全部记录模块摘要](../notes/phase-atlas-all-center-lean-inputs.json.gz) · [46 个合成模块摘要](../notes/phase-atlas-all-center-lean-collection.json.gz) · [记录导出器](../experiments/export_atlas_center_records.py) · [总定理生成器](../experiments/assemble_atlas_center_records.py)
+
+在独立的 OQ 验证工作树中，以下命令可以复现完整源树。可用 `--start` 与 `--stop` 划分记录区间。全域合成会检查全部 2,775 份已生成模块。
+
+```bash
+notes=pursuits/mub6/notes
+mods=QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch
+python3 -B pursuits/mub6/experiments/export_atlas_center_records.py \
+  --bundle "$notes/phase-atlas-all-center-witnesses.jsonl.gz" \
+  --manifest "$notes/phase-atlas-all-center-witnesses-manifest.json.gz" \
+  --output "$mods" --inventory /tmp/oq-mub6-center-inputs.json.gz
+cmp /tmp/oq-mub6-center-inputs.json.gz "$notes/phase-atlas-all-center-lean-inputs.json.gz"
+python3 -B pursuits/mub6/experiments/assemble_atlas_center_records.py \
+  "$mods" /tmp/oq-mub6-center-inputs.json.gz --receipt /tmp/oq-mub6-center-collection.json.gz
+cmp /tmp/oq-mub6-center-collection.json.gz "$notes/phase-atlas-all-center-lean-collection.json.gz"
+qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.AllOriginalCenters
+```

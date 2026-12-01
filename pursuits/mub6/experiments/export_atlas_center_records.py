@@ -54,24 +54,76 @@ set_option maxHeartbeats 4000000
     return text + f"end {ns}\n"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ARCHIVE)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    data = json.loads((args.archive/"selection.json").read_text())
+def sample_records(archive):
+    data = json.loads((archive/"selection.json").read_text())
     for filename, expected in sorted(data["pinned_capture_sha256"].items()):
-        raw = (args.archive/filename).read_bytes()
+        raw = (archive/filename).read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if digest != expected:
             raise ValueError(f"input digest mismatch for {filename}")
         record = json.loads(gzip.decompress(raw))["record"]
         if filename != f"seed-{record['seed_index']:04d}.json.gz" or record["source_atlas_sha256"] != data["original_atlas_sha256"]:
             raise ValueError(f"record identity mismatch for {filename}")
-        target = args.output / f"Record{record['seed_index']:04d}.lean"
-        target.write_text(module(record,digest))
-        print(target.name, hashlib.sha256(target.read_bytes()).hexdigest())
+        yield record,digest
+
+
+def packed_records(bundle, manifest):
+    summary=json.loads(gzip.decompress(manifest.read_bytes()))
+    if hashlib.sha256(bundle.read_bytes()).hexdigest()!=summary["bundle_sha256"]:
+        raise ValueError("center archive digest differs from its inventory")
+    with gzip.open(bundle,"rb") as stream:
+        for i,expected in summary["record_line_sha256"]:
+            raw=stream.readline()
+            if hashlib.sha256(raw).hexdigest()!=expected:
+                raise ValueError(f"center payload digest differs at {i}")
+            data=json.loads(raw)
+            if data["seed"]!=i or data["record"]["seed_index"]!=i or data["record"]["source_atlas_sha256"]!=summary["original_atlas_sha256"]:
+                raise ValueError(f"packed record identity mismatch at {i}")
+            yield data["record"],expected
+        if stream.readline():
+            raise ValueError("center archive includes unbound extra entries")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, default=ARCHIVE)
+    parser.add_argument("--bundle", type=Path)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--start",type=int,default=0)
+    parser.add_argument("--stop",type=int,default=2775)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--inventory",type=Path,help="also bind the generated module bytes for each selected record")
+    args = parser.parse_args()
+    if not 0<=args.start<args.stop<=2775:
+        parser.error("expected a nonempty half-open source range within 0..2775")
+    if args.bundle and not (args.manifest and (args.output or args.inventory)):
+        parser.error("--bundle requires --manifest and an --output directory or --inventory file")
+    folder=args.output if args.bundle else (args.output or OUTPUT)
+    if folder:
+        folder.mkdir(parents=True, exist_ok=True)
+    items=packed_records(args.bundle,args.manifest) if args.bundle else sample_records(args.archive)
+    inventory=[]
+    for record,digest in items:
+        i=record["seed_index"]
+        if not args.start<=i<args.stop: continue
+        raw=module(record,digest).encode("utf-8")
+        name=f"Record{i:04d}.lean"
+        sha=hashlib.sha256(raw).hexdigest()
+        if folder:
+            (folder/name).write_bytes(raw)
+        inventory.append([i,len(raw),sha])
+        if not args.bundle:
+            print(name,sha)
+    if args.inventory:
+        manifest={"scope":"generated actual Lean inputs, numerical source bound separately",
+                  "records":inventory,"total_bytes":sum(r[1] for r in inventory)}
+        if args.bundle:
+            source=json.loads(gzip.decompress(args.manifest.read_bytes()))
+            manifest.update({k: source[k] for k in ("bundle_sha256","original_atlas_sha256","upstream_commit")})
+        raw=(json.dumps(manifest,sort_keys=True,separators=(",",":"))+"\n").encode()
+        with args.inventory.open("wb") as out,gzip.GzipFile(filename="",fileobj=out,mode="wb",mtime=0) as archive:
+            archive.write(raw)
+        print("bound generated modules",len(inventory),"bytes",manifest["total_bytes"])
 
 
 if __name__ == "__main__":
