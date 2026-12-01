@@ -12,7 +12,7 @@ def midpoint(point):
     return sum((2 * digit + 1) * 192**i for i, digit in enumerate(point))
 
 
-def emit(path, physical=False):
+def source_clusters(path):
     graph = json.loads(Path(__file__).with_name("graph.json").read_text())
     raw = path.read_bytes()
     level = graph["levels"][-1]
@@ -21,13 +21,7 @@ def emit(path, physical=False):
     remaining = json.loads(raw)
     if len(remaining) != 6270 or len(set(map(tuple, remaining))) != len(remaining):
         raise ValueError("bad terminal bin list")
-    lines = [
-        "module", "", "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalGeometry",
-        "import Lean.Util.CollectAxioms", "", "@[expose] public section",
-        "set_option autoImplicit false", "set_option warningAsError true",
-        "namespace QatlibOpenQuestions.MUB6.TaoTerminal", "namespace Published", "",
-    ]
-    names = []
+    clusters = []
     for i, center in enumerate(graph["centres"]):
         if center != remaining[0]:
             raise ValueError(f"incorrect centre for label {i}")
@@ -43,13 +37,26 @@ def emit(path, physical=False):
         if len(bins) != graph["bin_counts"][i] or maximum != graph["maximum_numerators"][i]:
             raise ValueError(f"cluster {i} disagrees with the source")
         remaining = rest
+        clusters.append((center, bins))
+    if remaining or len(clusters) != 155:
+        raise ValueError("incomplete assignment")
+    return clusters
+
+
+def render(clusters, physical=False):
+    lines = [
+        "module", "", "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalGeometry",
+        "import Lean.Util.CollectAxioms", "", "@[expose] public section",
+        "set_option autoImplicit false", "set_option warningAsError true",
+        "namespace QatlibOpenQuestions.MUB6.TaoTerminal", "namespace Published", "",
+    ]
+    names = []
+    for i, (center, bins) in enumerate(clusters):
         name = f"label{i:03}"
         names.append(name)
         lines += [f"def {name} : Cluster where", f"  index := {i}", f"  center := {midpoint(center)}",
                   "  bins := [" + ", ".join(map(str, bins)) + "]",
                   f"theorem {name}_ok : {name}.check = true := by decide +kernel", ""]
-    if remaining or len(names) != 155:
-        raise ValueError("incomplete assignment")
     chunks = []
     for i in range(0, len(names), 16):
         names_i = names[i:i+16]
@@ -91,6 +98,10 @@ def emit(path, physical=False):
             '      throwError "unexpected axiom in continuous Tao terminal bin membership: {ax}"',
         ]
     return "\n".join(lines)
+
+
+def emit(path, physical=False):
+    return render(source_clusters(path), physical)
 
 
 if __name__ == "__main__":

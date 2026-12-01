@@ -105,3 +105,16 @@ python3 -B pursuits/mub6/experiments/tao-clique/compact_sieve.py lean .lake/mub6
 python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/mub6-tao/CheckProfiles.lean .lake/mub6-tao/Profiles12.lean
 qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/CheckProfiles.lean
 ```
+
+### 原始保留顺序到真实连续标签的核验
+
+论文按五位 96 进制从高位编码保留格，155 个聚类则以 192 为底从低位编码奇数中点。对每个 `j : Fin 6270`，`Published.source_member` 在原始 `level96.keptCode j` 中读取五位，验证一个实际聚类的位置，取出其成员并逐位比较。6,270 个真实原码均通过。此局部重放使用同一源文件的完整 `level24/48/96` 定义、全部保留表、155 个原始聚类及其成员与严格区间证明，耗时 365.70 秒，峰值 RSS 1,455,452 KiB。单独的连续证明沿用原版 `StageC/Bins.lean` 的五维立方体不等式，吸收五个偏移与固定零坐标的平均相位，在相应坐标盒中得到平方半径上界 $(29/6)/192^2$。实际向量传递及严格公理审计通过，耗时 173.53 秒，峰值 RSS 1,664,624 KiB。[原码到聚类的全体证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalSourceLookup.lean) · [闭盒内任意向量的证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalBox.lean)
+
+使用下列命令可从上文生成、已核验哈希的末格文件重新生成两份 Lean 源码。科学入口 `no_unbiased_basis_of_classifications` 对 M=12、24、48、96 四个原序筛选分类保留明确前提。[四级条件与连续排除](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoCanonicalSieve.lean)
+
+```bash
+mkdir -p .lake/mub6-tao/lookup
+python3 -B pursuits/mub6/experiments/tao-clique/terminal_addresses.py .lake/mub6-tao/tao_bins_96.json .lake/mub6-tao/lookup
+cmp .lake/mub6-tao/lookup/TaoTerminalSourceLookup.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalSourceLookup.lean
+cmp .lake/mub6-tao/lookup/TaoTerminalPublished.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalPublished.lean
+```
