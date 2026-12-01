@@ -50,4 +50,8 @@ python3 -B pursuits/mub6/experiments/batch_phase_atlas_spheres.py --binary /tmp/
 
 seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`seed1892_tree_covers` 由 `by decide +kernel` 对整数测试求值，再调用八面定理；严格消费者给出对任意 $r>0$、$\sqrt{\sum_i w_i^2}=r$ 的真实球冠。目标 mathlib 版本下，对源码和严格消费者逐项联编，四个线性界定理与新树定理的公理集合均为 `propext`、`Classical.choice`、`Quot.sound`。[完整实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapPilot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasCapPilotRegression.lean) · [按编号导出 Lean 实例](../experiments/export_phase_atlas_cap_tree.py)
 
+对 seed 0（34 个冠、3,396 个叶），将树拆成每段至多 128 叶；每段内核约简整数判据，段与段之间用 `BoxCovered.of_same` 核对八个整数端点，再由 `boxCovered_split` 合并父盒。在 OQ 精确依赖下对同一源码、分片、拼接与公理查询联编，获得 `Generated.Seed0000.sphereCovered`，只使用三项标准公理。单核 supervisor 校准总墙时 217.62 秒，用户态 242.59 秒，峰值 RSS 为 1,836,064 KiB（含依赖核查与通用源码编译）。同一实例一次性约简整棵树在单次 4 GiB 预算下报告内核内存不足。分片的接口保持每个实球面方向的存在量词。[可按 seed 范围或 Fourier 边界球导出分片](../experiments/export_phase_atlas_lean_shards.py)
+
+可在独立验证工作树以 `python3 -B pursuits/mub6/experiments/export_phase_atlas_lean_shards.py QatlibOpenQuestions/OpenQuestions/MUB6/PhaseAtlasBatch --start 0 --stop 1` 生成分片，输出的 `...Seed0000.Result` 是实际 Lake 目标。每个结果模块都查询最终全称定理的公理。完整 2,776 条树的 C++ 回读与已核内化的个别实例分别记账。
+
 完整 `EdgeAtlasCertificate` 还需要其余边界的核内证据、全部转移、各图的解析包络与 Stage C 排除、Fourier 图的图像及锚点、Tao 排除与最终组装。[上游末端定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean)
