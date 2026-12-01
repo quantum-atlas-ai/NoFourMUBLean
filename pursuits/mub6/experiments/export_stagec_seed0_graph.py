@@ -64,6 +64,13 @@ def build(o, u):
         if not 1 <= len(local) <= 5:
             raise ValueError("could not five-color the cross-neighborhood")
         locals_.append(local)
+    templates, choices = merge_classes(o, u, locals_)
+    if len(templates) != TEMPLATES:
+        raise ValueError("unexpected template count")
+    return templates, choices
+
+
+def merge_classes(o, u, locals_):
     # Reuse a class in several neighborhoods by merging whenever its union
     # is still independent in the original, unrestricted graph.
     templates = []
@@ -96,8 +103,6 @@ def build(o, u):
             covered |= templates[color]
         if cross & ~covered:
             raise ValueError("uncovered unbiased edge")
-    if len(templates) != TEMPLATES:
-        raise ValueError("unexpected template count")
     return templates, choices
 
 

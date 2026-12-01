@@ -35,3 +35,17 @@ cp pursuits/mub6/formalization/joint/MUB6Joint/Seed0Graph.lean "$joint/MUB6Joint
 对 Tao 例外有效的一阶办法也在这个种子的 741 个真实标签上检验过。令 $S$ 是两标签中心的未归一化相位内积，$r$ 是两半径之和。正交候选的必要条件是 $|S|≤2π\sqrt6r$，无偏候选的是 $\big||S|-\sqrt6\big|≤2π\sqrt6r$。仅用这两个条件建图，能找到两组各六个标签，组内 30 对与跨组 36 对全部满足各自条件。两组标签的原编号为 `[13,104,217,382,387,627]` 和 `[122,142,330,505,512,719]`。
 
 独立的有理数复核使用经 Lean 核验的 576 项相位表及每项 $2·10^{-8}$ 误差，逐项比较原始 dyadic 半径。全部组内余量大于 0.219812，全部跨组余量大于 0.001328。论文的实际最终图删掉了其中 9 条正交候选边和 13 条无偏候选边。由此可知，若要保留第 0 个种子的双六团排除，至少须对这个反例中的一条边使用更强的连续判据。它给出了检验后续删边证明的 22 个具体源编号对。[可重放的 66 对检查](../experiments/check_seed0_first_order_pair.py) · [源图与精确半径](seed0-stagec-geometry.json.gz)
+
+
+## 二阶中心检验已经足以排除第 0 个种子的双六团
+
+对原 741 个中心及半径，重新计算论文的直接检验与二阶支撑检验，得到 **42,388 条可能正交边与 136,848 条可能互无偏边**。这取的是上游联合检验之前的整张图，两个 NumPy 布尔数组按原顺序、类型及形状所得的 SHA-1 前缀 `0fbf4dad24a0d1af` 与原始运行一致。每个复相位采用 576 项整数表及 $2·10^{-8}$ 的误差。中心和 $S$ 有五个近似量和一个精确的 1，误差至多 $10^{-7}$。对每项 $\mathrm{Im}(\bar S q_j)$ 增加 $23·10^{-8}$ 后取平方和及外向平方根上界；对 $2π$、半径与 $|S|$ 也朝保留候选的方向取界。[整数建图及摘要复核](../experiments/seed0_support_graph.py)
+
+在当前剩余的标签集合中，若某标签的互无偏邻域能由五个正交独立集覆盖，它就不能属于任意一组兼容六元组。对两组对称使用此规则，每轮剩余的标签数为 **741 → 231 → 118 → 44 → 0**。各轮共复用 1,583 个独立集。另一项直接枚举逐个扩展两组六团，结论相同。该图比原最终图多 8,400 条正交候选边和 27,132 条无偏候选边。第 0 个种子在有限图步骤可以省去联合方向的进一步删边。完整的物理排除仍须把所有二阶删边与连续相位向量连接，并补足前面各层删盒的可靠性。[四轮排除的通用推理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRankCover.lean) · [具体图与证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraph.lean)
+
+```bash
+python3 -B pursuits/mub6/experiments/seed0_support_graph.py .lake/Seed0SupportGraphData.lean --checks .lake/Seed0SupportGraphChecks.lean
+cmp .lake/Seed0SupportGraphData.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphData.lean
+cmp .lake/Seed0SupportGraphChecks.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphChecks.lean
+qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraph
+```

@@ -25,13 +25,20 @@ def pinned(path, digest):
     return raw
 
 
-def main():
+def inputs():
     seed = json.loads(gzip.decompress(pinned(SEED, "32c299471d913e8acee3c56cea4bfc4c093443a1de3d83e53cba3c9abf7d2072")))
     text = pinned(TABLE, "822f089544ef6192791441f20c55eea905e1e3aea860d2ed29943cf8f3556ea1").decode()
     prefix = text.split("def integerTable (k :", 1)[0]
     table = [(int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", prefix)]
-    if len(table) != 576 or len(set(A+B)) != 12:
-        raise ValueError("unexpected phase table or witness")
+    if len(table) != 576:
+        raise ValueError("unexpected phase table")
+    return seed, table
+
+
+def main():
+    seed, table = inputs()
+    if len(set(A+B)) != 12:
+        raise ValueError("unexpected witness")
     labels = seed["labels"]
     rootsix = isqrt(6*SCALE*SCALE)
     pi_lower = Fraction(314159265358979323846, 10**20)
