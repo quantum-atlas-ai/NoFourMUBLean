@@ -219,3 +219,9 @@ Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转�
 二次列的 16 个参数方向严格按来源次序 $4i+j$ 展平。真实输入 $p\otimes p$ 的欧氏范数恰为 $\|p\|_2^2$。任意 $21\times16$ 源矩阵的欧氏算子谱界，乘以实际 $36\times21$ 冻结矩阵核过的谱界，就能代入物理二次相位项。4.35 严格联合源码输入 SHA-256 为 `cc29031c663f32c2a68b82878320a2fad6192d3f0974dfce747fd46005f30b0b`，核验 294.78 秒，峰值 2,306,308 KiB，退出码 0，仅三项标准公理。[物理二次项与真实矩阵谱界的对应](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasHessianTensorTransport.lean)
 
 同一整球相位图的中心修正已证明恰为零。中心处真实完成矩阵的 Gram 和图的 Gram 分别给出同一正规方程的零点，且二者位于同一收缩唯一性球内，因此 $f(0)=0$，该图在中心等于给定真实相位的水平投影。`calibrated_enclosure_anchored` 的其他条件与原入口相同。4.35 联合重放实际退出 0，含等待 545.86 秒，峰值 2,318,216 KiB，严格公理白名单通过，输入 SHA-256 `0012e6afdae67ad1c28955f0cedec635dbe11eb5cd16bc6665b043f9f1bdb915`。[中心唯一性及精确锚定](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean)
+
+### 有理近逆与实际冻结方向
+
+取发布中心和 36×21 冻结方向得到 30×21 区间雅可比。以 $A_0$ 表示 630 个有理中点，以 $W_0$ 表示 21×30 个有理近逆条目。Lean 从逐项整数关系推出 $G_0=A_0^{\mathsf T}A_0$，证明区间半径矩阵的 Frobenius 范数至多 $301/10^6$，以及 $\|A_0^{\mathsf T}-G_0W_0\|_F\le15/10^9$。这里的实中心雅可比还要用各个三角函数包含与扰动定理，才能推出真实左逆与 $W_0$ 的距离界。[有理几何和区间来源](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInverseProposalGeometry.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InverseProposalGeometryRegression.lean)
+
+2026-12-02 上海时间，固定提交 `f41e7b6f8e` 的源作用域与严格消费者以 OQ 4.35.0 联编通过，三项标准公理，455.68 秒，峰值 RSS 3,453,924 KiB。联编源码 SHA256 为 `e26d6bd757865130cc70cb425897b5c5e11e5cbb86887532c7e24c42f257b4fa`。
