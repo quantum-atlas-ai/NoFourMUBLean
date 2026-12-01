@@ -73,3 +73,9 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 最后一次原锁命名构建同时核验 `RecordFreeMaximum` 和 `TaoOrbit`，Lake 的 8901 个作业成功，实际退出码为 0。Tao 消费者把 155 个具体中心、半径和有限图用于标准矩阵；对覆盖所有共同无偏向量及不同标签间正交边的几何语义，仍保留显式前提。`taoExcluded_of_standard` 把标准矩阵的排除搬到整个 Tao 轨道，两条定理均通过三公理检查。[Tao 定理签名、编译对象和成功回执](native-tao-verification.json)
 
 空 record 的球族允许任意有限 seed 下标和 edge 下标，另以 2775 和 1 的实际规模作严格示例。导出最大数时仍须对这两族提交真实的语义证书。
+
+### 发布的 Fourier 边图和 SC175 的精确半径
+
+活跃证书仅有一个 `F6-012` 边图，`exclusion="X"`。其中 `x_radius=0x1.6666666666666p-3` 的精确值是 $3152519739159347/18014398509481984$，比 SC175 相位定理的 $7/40$ 小 $1/90071992547409920$。两种 Fourier 相位编号分别将第二个三元组的第 $j$ 项写成 $j+3$ 和 $3+j$，内核已核对所有相位相等。在零整数绕数、水平投影固定给定位移时，较大半径的相位定理可以直接用于该真实记录。半径、相位公式与零绕数等式已在 OQ 4.35 连同严格消费者从源重放，168.84 秒、峰值 RSS 1,303,220 KiB。[输入与上游源指纹](../../experiments/check_fourier_edge_radius.py) · [半径传递定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean) · [原锁的 XExclusion 字段适配](OQ/FourierRadius.lean)
+
+`OQ/Fourier.lean` 中的 `publishedEdgeX` 使用固定上游 `X.no_quartet_near_F6_r0175_phase`，后者导入原作者的 `KernelAtlas.X.SC175.core`。完整 SC175 数据模块的当次重建回执仍待取得。边图在零参数处包含 Fourier 矩阵的锚点另有整球原点检查。[上游数值定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) · [原点回执](../../experiments/fourier-anchor/origin.json)

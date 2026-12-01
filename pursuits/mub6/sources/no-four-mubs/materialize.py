@@ -66,7 +66,7 @@ def prepare(target: Path, native: bool = False) -> None:
         shutil.copy2(graph_dir / "TaoLabelRadius.lean", consumers / "TaoLabelRadius.lean")
         graph_modules = root / "lean/QatlibOpenQuestions/OpenQuestions/MUB6"
         graph_modules.mkdir(parents=True)
-        for name in ("TaoOrthogonalityGraph", "TaoOrthogonalityGraphData", "BasisModel",
+        for name in ("TaoOrthogonalityGraph", "TaoOrthogonalityGraphData", "FourierAtlasRadius", "BasisModel",
                      "BasisMatrixData", "BasisMatrixBridge", "UnitaryBasisData", "UnitaryBasisBridge"):
             shutil.copy2(graph_dir / f"{name}.lean", graph_modules)
         # Keep all library roots within the project as required by qatlib-env.

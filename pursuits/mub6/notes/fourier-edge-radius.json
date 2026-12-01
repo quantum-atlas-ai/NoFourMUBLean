@@ -1,0 +1,24 @@
+{
+  "chart": "F6-012",
+  "exclusion": "X",
+  "x_radius_hex": "0x1.6666666666666p-3",
+  "x_radius_exact": "3152519739159347/18014398509481984",
+  "phase_theorem_radius": "7/40",
+  "positive_difference": "1/90071992547409920",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "upstream_source_sha256": {
+    "lean/NoFourMUBs/X/Main.lean": "8576d0972278b21411bbede841193f519f461cef4b90a152f930bab4c4cab73a",
+    "lean/NoFourMUBs/X/Radius0175.lean": "35aadaa8f20ecd81fc09a29f66cfa1ead81fdc434ae8ee1b7dff395c9b59f3db",
+    "lean/NoFourMUBs/SeedAtlas/XShape.lean": "4224c78239095ed8caa2fd904ea8fe43400416ad6bc73fac8c064b16d3844d77",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/XC.lean": "7011494127d3c66ce7529e99a4de067a33b0e0db0981238f95b5306f9d14ee46"
+  },
+  "portable_kernel": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "scope": "Exact published dyadic equality, both source Fourier phase conventions, zero winding, and transfer of a supplied phase exclusion at 7/40",
+    "exit": 0,
+    "source_sha256": "64a74be49d15d8e1fe3ae5464af2253e0a5ed4c7dcf3ecd07e269faccd3bd8d8",
+    "strict_log_sha256": "593744d7178eedd9ffea6f550ee486f5223209a1968b2f17b8eefff1195a43a2",
+    "wall_seconds": 168.84,
+    "peak_rss_kib": 1303220
+  }
+}
