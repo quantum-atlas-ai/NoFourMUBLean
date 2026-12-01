@@ -10,7 +10,7 @@ open NoFourMUBs.SeedAtlas NoFourMUBs.SeedAtlas.EdgeX QatlibDev.OpenQuestions.MUB
 namespace NoFourMUBs.OQ
 
 theorem greatest_complete_three_of_recordFreeAtlas {σ ι : Type} [Finite σ] [Finite ι]
-    (S : σ → SeedBallCert) (E : ι → EdgeBallCert)
+    (S : σ → SeedBallCert) (E : ι → NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert)
     (hs : ∀ j, Nonempty (SeedBoundaryCoverE S noRecords E j))
     (he : ∀ e, Nonempty (EdgeBoundaryCover S noRecords E e))
     (hf : ∃ e, CoveredMatrix (E e).Ball fourierHadamard.1)
