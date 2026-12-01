@@ -12,7 +12,7 @@ def midpoint(point):
     return sum((2 * digit + 1) * 192**i for i, digit in enumerate(point))
 
 
-def emit(path):
+def emit(path, physical=False):
     graph = json.loads(Path(__file__).with_name("graph.json").read_text())
     raw = path.read_bytes()
     level = graph["levels"][-1]
@@ -74,6 +74,22 @@ def emit(path):
               "    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do",
               '      throwError "unexpected axiom in the actual Tao terminal labels: {ax}"',
               "end Published", "end QatlibOpenQuestions.MUB6.TaoTerminal", ""]
+    if physical:
+        lines.insert(3, "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalMembership")
+        at = lines.index("end Published")
+        lines[at:at] = [
+            "open TaoLinearEdge",
+            "set_option maxRecDepth 5000 in",
+            "theorem all_centres : groups.flatten.all sameCentre = true := by decide +kernel",
+            "theorem real_member (c : Cluster) (hc : c ∈ groups.flatten) (u : ℕ) (hu : u ∈ c.bins)",
+            "    (g : ℂ) (hg : ‖g‖ = 1) (d : Fin 6 → ℝ) (hd : (∑ i, d i^2) ≤ (29/6 : ℝ)/192^2) :",
+            "    InPublishedLabel c.index (fun i => g * phasor (StageCTerminal.phase u i + d i)) :=",
+            "  retained_mem c (List.all_eq_true.mp all_clusters _ hc) (List.all_eq_true.mp all_centres _ hc)",
+            "    u hu g hg d hd",
+            "run_cmd", "  for ax in (← Lean.collectAxioms ``real_member) do",
+            "    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do",
+            '      throwError "unexpected axiom in continuous Tao terminal bin membership: {ax}"',
+        ]
     return "\n".join(lines)
 
 
@@ -81,5 +97,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("bins", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--physical", action="store_true", help="also check the graph centres and continuous vector membership")
     args = p.parse_args()
-    args.output.write_text(emit(args.bins))
+    args.output.write_text(emit(args.bins, args.physical))

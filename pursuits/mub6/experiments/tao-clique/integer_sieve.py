@@ -46,7 +46,7 @@ def blocks(previous, m):
             yield (2*previous[i:i+500,None,:] + choices[None,:,:]).reshape(-1,5)
 
 
-def sift(group, m, ax, ay, witness):
+def sift(group, m, ax, ay, witness, on_rejections=None):
     q, e = SCALE, PHASE_ERROR
     t = math.ceil(q * PI_UPPER / m)
     t2 = (t*t + q - 1) // q
@@ -80,11 +80,14 @@ def sift(group, m, ax, ay, witness):
                                radius_upper=int(norm_up[i]), halfwidth_upper=t)
         n1 += int(first.sum())
         n2 += int((~first & second).sum())
-        group = group[~(first | second)]
+        rejected = first | second
+        if on_rejections is not None and rejected.any():
+            on_rejections(m, col, group[rejected])
+        group = group[~rejected]
     return group, n1, n2
 
 
-def replay(table, terminal_output=None):
+def replay(table, terminal_output=None, on_rejections=None):
     # On m >= 6, t < q, |sx| <= 6q, |sy| <= 5q and gradient <= 55q^2.
     # Every integer product or sum, including the quadratic RHS, is below 180q^2.
     if 180*SCALE**2 >= np.iinfo(np.int64).max:
@@ -102,7 +105,7 @@ def replay(table, terminal_output=None):
         tested = first = second = 0
         for group in blocks(previous, m):
             tested += len(group)
-            survivors, n1, n2 = sift(group, m, ax, ay, witness)
+            survivors, n1, n2 = sift(group, m, ax, ay, witness, on_rejections)
             pieces.append(survivors)
             first += n1
             second += n2

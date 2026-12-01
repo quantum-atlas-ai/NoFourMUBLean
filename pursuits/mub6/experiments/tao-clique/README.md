@@ -80,3 +80,28 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/Check.lean
 ## 只用一阶误差界排除 155 个实际标签中的任意六个正交向量
 
 对 155 个原标签的任意两个实际连续向量，若二者正交，内核证明其两个中心的整数相位和满足 $100(S_x^2+S_y^2)\le169\cdot10^{16}$。此处两分量的标度为 $10^8$，每个标签保留原半径，以及各向量独立的全局相位和连续位移。全部 $155^2=24,025$ 个有序标签对逐个与该整数式核对，得到 2,607 条无向边。每个标签的开邻域都能分成至多四个独立集。因此，**任何六个来自这些实际连续标签球的向量都不能两两正交**。这个推论只需一阶估计，原来 70 边图的二阶删边可靠性已从这条证明路线中移除。剩下的全称问题是把 Tao 矩阵的每个无偏向量送入这些已核的标签球。[连续中心误差界](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdgePhysical.lean) · [完全由整数定义的候选图](../../notes/tao-wide-integer-graph.md) · [无六个正交向量](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelledBasis.lean)
+
+
+已将这 6,270 个末格的几何半径直接接到连续向量。对每个指定格和标签，`Published.real_member` 用精确绕数、自由全局相位和原论文的居中盒界给出 `InPublishedLabel`；155 个标签的五个中心坐标也逐个与整数图的独立编码对照。用上方 `terminal_geometry.py` 加 `--physical` 重生该消费者，再用同一依赖合并和监督器命令核验。[连续标签成员证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalMembership.lean)
+
+## 用置换与共轭减少连续删盒证明
+
+对每个实际被删的五维盒，先减去使它被排除的那一列的五个 Tao 指数。各层细分数都是 3 的倍数，相移落在同层网格上。将五个坐标排序，再在该序列与其共轭序列中取固定代表。Lean 的 `original_of_matches` 证明，给定对应的五项整数绕数等式，一份模板证明对原始闭盒上的全部连续角都成立。这个过程保留全局相位、取模绕数和两种误差判据。[对称性](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoSymmetricBoxes.lean) · [原盒与模板的整数量词桥](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoBoxProfiles.lean)
+
+| 每个坐标的细分数 | 原筛排除的实际盒数 | 排序并取共轭后的模板数 | 已核验全部连续输入的不同模板数 |
+| --- | ---: | ---: | ---: |
+| 6 | 264 | 5 | 5 |
+| 12 | 216,144 | 747 | 747 |
+| 24 | 758,940 | 9,611 | 0 |
+| 48 | 527,520 | 11,860 | 0 |
+| 96 | 254,850 | 5,631 | 0 |
+
+独立程序验证每个被删盒都产生一个代表，再对全部 27,854 个代表逐一做有理数判据复核。至此 6 与 12 两层的 **752 个模板**已由 Lean 对物理角度逐项核验，用时 272 秒、峰值 RSS 约 2.46 GiB。12 层的 216,144 项原编号到模板的映射尚须由内核整体验收。先前在后四级核验的四个具体例子仍按原格号单列。模板按固定原序保留，解压 JSON 的 SHA-256 为 `002dc661db3b196b0060f6ff634caf41e6d83f04b98827184c49add120a6ca1a`。[五级模板数据](../../notes/tao-rejection-profiles.json.gz) · [完整重生程序](compact_sieve.py)
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/tao-clique/compact_sieve.py replay .lake/mub6-tao/profiles.json.gz
+cmp .lake/mub6-tao/profiles.json.gz pursuits/mub6/notes/tao-rejection-profiles.json.gz
+python3 -B pursuits/mub6/experiments/tao-clique/compact_sieve.py lean .lake/mub6-tao/profiles.json.gz 12 0 747 .lake/mub6-tao/Profiles12.lean
+python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/mub6-tao/CheckProfiles.lean .lake/mub6-tao/Profiles12.lean
+qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/CheckProfiles.lean
+```

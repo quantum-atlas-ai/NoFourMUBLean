@@ -1,6 +1,6 @@
 module
 
-public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoLinearEdgePhysical
+public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalMembership
 public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoWideGraph
 import Lean.Util.CollectAxioms
 
@@ -15,13 +15,6 @@ set_option warningAsError true
 namespace QatlibOpenQuestions.MUB6.TaoLinearEdge
 
 open Qatlib.MUB.TaoGraph
-
-/-- Finite-coordinate version of the original cycle-radius label, including
-a free global phase. The displacement need not have mean zero. -/
-def InPublishedLabel (a : Fin 155) (w : Fin 6 → ℂ) : Prop :=
-  ∃ (g : ℂ) (x : Fin 6 → ℝ), ‖g‖ = 1 ∧
-    Real.sqrt (∑ i, x i^2) ≤ actualLabelRadius a ∧
-    ∀ i, w i = g * phasor (clusterMidpoint (TaoWideGraph.centre a) i + x i)
 
 /-- This continuous exclusion uses just the original label centres and exact
 radii. All candidate edges follow from the first-order perturbation bound. -/
