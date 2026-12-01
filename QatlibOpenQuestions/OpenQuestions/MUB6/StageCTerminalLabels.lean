@@ -77,6 +77,24 @@ private theorem sqrt_margin (s m : ℝ) (hs : 0 ≤ s) (hm : 0 ≤ m)
   apply (sq_le_sq₀ (add_nonneg hx hy) hs).mp
   nlinarith only [xx, yy, hcross]
 
+/-- Decompose two cyclic bin midpoints into a centred displacement, a common
+phase and an integral winding, preserving their exact squared distance. -/
+theorem midpoint_wrap (u v : ℕ) :
+    ∃ (h : Fin 6 → ℝ) (k : Fin 6 → ℤ) (μ : ℝ),
+      (∀ i, phase u i - phase v i = h i + (k i : ℝ) + μ) ∧
+      (∑ i, h i = 0) ∧ ∑ i, (h i)^2 = (score u v : ℝ) / 221184 := by
+  refine ⟨shift (wrapped u v), fun i => (digit u i - digit v i + 96) / 192,
+    average (wrapped u v) / 192, ?_, centered _, energy _ _⟩
+  intro i
+  have hi : digit u i - digit v i =
+      wrapped u v i + 192 * ((digit u i - digit v i + 96) / 192) := by
+    unfold wrapped
+    omega
+  have hr := congrArg (Int.cast : ℤ → ℝ) hi
+  push_cast at hr
+  dsimp [phase, shift]
+  linarith
+
 /-- All three geometric premises of the original 'inLabel_of_wrap'. The
 offset works for every continuous point of this terminal bin; its remaining
 zero-mean displacement has the source's radius sqrt(29/6)/192. -/
@@ -95,23 +113,14 @@ theorem Label.wrap (l : Label) (ok : l.check = true) (u : ℕ) (hu : u ∈ l.bin
     exact_mod_cast disc
   have hscore : score u l.center ≤ l.maxScore := of_decide_eq_true (List.all_eq_true.mp bins u hu)
   have smallReal := (Rat.cast_lt (K := ℝ)).mpr small
-  refine ⟨by simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using smallReal, shift (wrapped u l.center),
-    fun i => (digit u i - digit l.center i + 96) / 192, average (wrapped u l.center) / 192, ?_,
-    centered _, ?_⟩
-  · intro i
-    have hi : digit u i - digit l.center i =
-        wrapped u l.center i + 192 * ((digit u i - digit l.center i + 96) / 192) := by
-      unfold wrapped
-      omega
-    have hr := congrArg (Int.cast : ℤ → ℝ) hi
-    push_cast at hr
-    dsimp [phase, shift]
-    linarith
-  · rw [energy]
-    have hle : (score u l.center : ℝ) / 221184 ≤ l.maxScore / 221184 :=
-      div_le_div_of_nonneg_right (by exact_mod_cast hscore) (by norm_num)
-    exact (add_le_add_left (Real.sqrt_le_sqrt hle) _).trans
-      (sqrt_margin _ _ hs'.le hm' (sub_nonneg.mpr marg') disc')
+  obtain ⟨h, k, μ, hw, hc, he⟩ := midpoint_wrap u l.center
+  refine ⟨by simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using smallReal,
+    h, k, μ, hw, hc, ?_⟩
+  rw [he]
+  have hle : (score u l.center : ℝ) / 221184 ≤ l.maxScore / 221184 :=
+    div_le_div_of_nonneg_right (by exact_mod_cast hscore) (by norm_num)
+  exact (add_le_add_left (Real.sqrt_le_sqrt hle) _).trans
+    (sqrt_margin _ _ hs'.le hm' (sub_nonneg.mpr marg') disc')
 
 run_cmd
   for ax in (← Lean.collectAxioms ``Label.wrap) do

@@ -1,7 +1,4 @@
-module
-
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import QatlibOpenQuestions.OpenQuestions.MUB6.ClosedUniformBins
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -14,7 +11,6 @@ import Lean.Util.CollectAxioms
 oq_supports: mub6
 -/
 
-@[expose] public section
 set_option autoImplicit false
 set_option warningAsError true
 namespace QatlibOpenQuestions.MUB6.StageCGrid
@@ -25,22 +21,15 @@ noncomputable def half (m : ℕ) : ℝ := 1 / (2 * m)
 private theorem bin_exists (m : ℕ) (hm : 0 < m) (z : ℝ) (hz : 0 ≤ z) (hz1 : z ≤ 1) :
     ∃ b : Fin m, |z - mid b| ≤ half m := by
   have hm' : 0 < (m : ℝ) := by exact_mod_cast hm
-  have hbounds (b : Fin m) (lo : (b.val : ℝ) ≤ m*z) (hi : m*z ≤ b.val+1) :
-      |z - mid b| ≤ half m := by
-    rw [abs_le]
-    simp only [half, mid]
-    constructor <;> field_simp <;> linarith
-  rcases eq_or_lt_of_le hz1 with he | hz'
-  · let b : Fin m := ⟨m-1, by omega⟩
-    have eqb : (b.val : ℝ) + 1 = m := by
-      exact_mod_cast (show b.val + 1 = m by dsimp [b]; omega)
-    exact ⟨b, hbounds b (by rw [he]; linarith) (by rw [he]; linarith)⟩
-  · let n := ⌊(m : ℝ)*z⌋₊
-    have h0 : (n : ℝ) ≤ m*z := Nat.floor_le (mul_nonneg hm'.le hz)
-    have h1 : m*z < (n : ℝ) + 1 := Nat.lt_floor_add_one _
-    have hn : n < m := by
-      exact_mod_cast (h0.trans_lt (by nlinarith [mul_lt_mul_of_pos_left hz' hm'] : (m:ℝ)*z < m))
-    exact ⟨⟨n, hn⟩, hbounds ⟨n, hn⟩ h0 h1.le⟩
+  obtain ⟨b, hlow, hhigh, _⟩ :=
+    QatlibDev.OpenQuestions.MUB6.closed_uniform_bin_cover m m z hm hm hz
+      (by simpa only [div_self hm'.ne'] using hz1)
+  have lo := (div_le_iff₀ hm').mp hlow
+  have hi := (le_div_iff₀ hm').mp hhigh
+  refine ⟨b, ?_⟩
+  rw [abs_le]
+  simp only [half, mid]
+  constructor <;> field_simp <;> nlinarith
 
 /-- The label index contains five effective digits when there are six phases
 and one is fixed. The unused digit at j0 has no effect on the physical cell. -/
