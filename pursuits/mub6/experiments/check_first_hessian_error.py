@@ -40,7 +40,7 @@ def encode(value):
     return [value.numerator, value.denominator]
 
 
-def score(basis_path):
+def center_frames(basis_path):
     raw = basis_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != SOURCE_SHA:
         raise ValueError("unexpected raw frozen normal basis")
@@ -89,6 +89,11 @@ def score(basis_path):
         [tuple(Fraction(z, center["scale"]) for z in y) for y in row]
         for row in center["completion"]
     ]
+    return x, u0, h0, h
+
+
+def score(basis_path):
+    _, u0, h0, h = center_frames(basis_path)
     radius = Fraction(1, 2**18)
     total = Fraction(0)
     for i, l in itertools.combinations(range(6), 2):

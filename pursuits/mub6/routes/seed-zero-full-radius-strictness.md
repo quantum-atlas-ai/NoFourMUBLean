@@ -117,3 +117,11 @@ OQ 的两份消费者直接导入固定上游的 `NoFourMUBs.L1.Existence` 与 `
 ### 首种子真实切向架的内核误差界
 
 对原始双侧闭盒中的每对点，Lean 从其真实 $H$ 及 $J$ 出发，验证 $U_e=(I-XWJ)VM_{th}$ 与原存储切向架的 Frobenius 距离至多 $1/4000$。原 $21\times4$ 切向校正、$36\times4$ 预测框架与 $30\times4$ 真实残差的区间核验共同给出 $\|JU_0\|_F\le69/500000$；再用 $U_e-U_0=-XWJU_0$、$\|W\|_2\le8/5$、$\|X\|_2\le1+10^{-10}$ 和 $\|U_0-U_{stored}\|_F\le2^{-28}$ 完成估计。此结论适用于刚性解所处的整个侧变量盒。2026-12-01 在 Lean 4.35.0 单核、4 GiB 限额内按文件作用域联编，427.66 秒、3,990,324 KiB。总输入 SHA256 `4739f08b0e4755bbd30308c678141b659366683290a98eda63c0e1e596cd9064`，数据模块 `7b2b9236c84aa6a18663bd3717ee0732d0d972c4f8c32d8aafea4228e7dad971`，全部严格检查的声明只依赖三项标准公理。[真实切向架](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTangent.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalTangentRegression.lean) · [原源数值转换](../experiments/export_first_tangent.py)
+
+### 将真实正规左逆和定点系数矩阵比较
+
+令 $A=JX$，$B$ 由第 0 个中心的 36 个复数矩形中点形成，再令 $V=(B^TB)^{-1}B^T$。矩形和冻结列的有理运算给出 $\|A-B\|_F\le 301/10^6$，而且中点 $B$ 本身也落在已验的 $1/256$ Jacobian 矩形中。独立生成 $21\times30$ 个分母为 $2^{32}$ 的候选定点数 $W_0$，然后用有理数验证其正规方程残差 $\|B^T-(B^TB)W_0\|_F\le15/10^9$。
+
+取 $E=A-B$, $P=I-BV$, $W=(A^TA)^{-1}A^T$，则 $B^TP=0$，$WA=VB=I$，并有
+$$W-V=-WEV+(A^TA)^{-1}E^TP.$$
+由于 $P$ 是正交投影，且 $\|(A^TA)^{-1}\|=\|WW^T\|\le(8/5)^2$，相同的界也适用于 $B$。于是 $\|W-W_0\|_F\le(8/5)^2(2\cdot 301/10^6+15/10^9)<31/20000$。原 Jacobian 盒中有理数的验证和 630 项候选值可以由标准 Python 独立重算。本轮保存的是上述定点证书及扰动推导；谱扰动定理及这份新误差的单一 Lean 消费者尚待验证。[检验器](../experiments/check_first_canonical_inverse_error.py) · [可重放定点证书](../notes/seed0-canonical-left-proposal.json.gz)
