@@ -19,6 +19,10 @@
 | 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。已有真实球冠的连续全称 Lean 证明。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
 | 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
 
+[`greatest_three_iff_no_atlas_quartet`](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasMaximum.lean) 在 OQ 的 Lean 4.35 锁下已通过：右侧是上游两个 `Fin 3` 区块上的任意四个酉矩阵及所有相对 Gram 元素条件，左侧是六维完整列基的确切最大数。证明双向保持矩阵坐标，复用公开库的三基构造，并把任意四组以上的家族限制到四组。这个等价式把全域证书的数学责任精确地留在排除四组一侧。
+
+Tao 记录另有两项已核结果。对上游 cubic 指数表形成的整数 Gram 矩阵 $B=2J^\top J$，设 $P$ 为零行和、零列和子空间的正交投影。Lean 验证 $D=4B-36P$ 满足 $D^\top D=60D$，并由此证明对所有该子空间的实向量 $x$ 有 $x^\top Bx\ge9\|x\|^2$。这里的 $J$ 取十五对行 Gram 方程，条目与水平投影的整数恒等式由内核计算。接入上游 `Jac P ν` 的复指数和 Frobenius 范数定义还需要解析表示桥。另一路从上游 Arb 程序复原 155 个标签、70 条可能正交边并在 Lean 核实三着色：该图的团至多有 3 个顶点。仍须把任意满足无偏条件的连续向量送入相应标签，并证明正交向量落到互异且相邻的标签。[Gram 证书](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [Tao 图源、构造与核验](experiments/tao-clique/README.md)
+
 独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。本轮成果和未闭合的义务保留在 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
 
 ## 2. 已解决部分及精确作用

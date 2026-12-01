@@ -85,6 +85,6 @@ theorem greatest_three_iff_no_atlas_quartet :
     refine ⟨fun i => b (Fin.castLE h4 i), fun i => hb.1 (Fin.castLE h4 i), ?_⟩
     intro r s hrs i j
     apply hb.2 _ _ _ i j
-    exact fun heq => hrs (Fin.ext (congrArg Fin.val heq))
+    exact fun heq => hrs (Fin.castLE_injective h4 heq)
 
 end QatlibDev.OpenQuestions.MUB6
