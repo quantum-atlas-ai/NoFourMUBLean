@@ -27,21 +27,16 @@ instance : Sub Expr := ⟨Expr.minus⟩
 instance : Neg Expr := ⟨Expr.neg⟩
 instance : Mul Expr := ⟨Expr.times⟩
 
-def Expr.onForms (p : I → Bool → Form) : Expr → Form
-  | .const z => Form.const z
+def Expr.evalWith {α : Type*} [Add α] [Sub α] [Neg α] [Mul α] (K : ℤ→α) (p : I → Bool → α) : Expr → α
+  | .const z => K z
   | .coord i v => p i v
-  | .plus a b => a.onForms p + b.onForms p
-  | .minus a b => a.onForms p - b.onForms p
-  | .neg a => -a.onForms p
-  | .times a b => a.onForms p * b.onForms p
+  | .plus a b => a.evalWith K p + b.evalWith K p
+  | .minus a b => a.evalWith K p - b.evalWith K p
+  | .neg a => -a.evalWith K p
+  | .times a b => a.evalWith K p * b.evalWith K p
 
-noncomputable def Expr.onReals (p : I → Bool → ℝ) : Expr → ℝ
-  | .const z => z
-  | .coord i v => p i v
-  | .plus a b => a.onReals p + b.onReals p
-  | .minus a b => a.onReals p - b.onReals p
-  | .neg a => -a.onReals p
-  | .times a b => a.onReals p * b.onReals p
+def Expr.onForms (p : I → Bool → Form) (e : Expr) : Form := e.evalWith Form.const p
+noncomputable def Expr.onReals (p : I → Bool → ℝ) (e : Expr) : ℝ := e.evalWith (fun z => (z:ℝ)) p
 
 theorem Expr.encloses (e : Expr) (p : I → Bool → Form) (x : I → Bool → ℝ)
     (u : I → ℝ) (hu : ∀ j, |u j|≤1) (hp : ∀ j v, (p j v).Mem u (x j v)) :
@@ -81,6 +76,13 @@ def polynomial {α : Type*} [Add α] [Sub α] [Neg α] [Mul α] (K : ℤ→α) (
 
 def strictExpr : Expr := polynomial Expr.const fun i => (Expr.coord i false,Expr.coord i true)
 
+theorem strictExpr_eval {α : Type*} [Add α] [Sub α] [Neg α] [Mul α] (K : ℤ→α) (p : I → Bool → α) :
+    strictExpr.evalWith K p = polynomial K (fun i => (p i false,p i true)) := rfl
+
+theorem strictExpr_forms (p : I → Bool → Form) :
+    strictExpr.onForms p = polynomial Form.const (fun i => (p i false,p i true)) :=
+  strictExpr_eval Form.const p
+
 /-- Original strictness formula on four complex seed entries. -/
 noncomputable def strictR (p : I → ℂ) : ℝ :=
   let s := -(1+p 0+p 1)
@@ -109,6 +111,7 @@ private theorem pair_sq (z : ℂ) : zsq (pairOf z) = Complex.normSq z := by simp
 private theorem pair_re (z : ℂ) : (pairOf z).1 = z.re := rfl
 
 theorem strictExpr_real (p : I → ℂ) : strictExpr.onReals (parts p) = strictR p := by
+  rw [Expr.onReals,strictExpr_eval]
   change polynomial (fun n : ℤ => (n:ℝ)) (fun i => pairOf (p i)) = _
   simp only [polynomial,Int.cast_ofNat,Int.cast_one,Int.cast_zero,pair_one,pair_add,
     pair_neg,pair_conj,pair_mul,pair_sq,pair_re,strictR,sq,mul_assoc]

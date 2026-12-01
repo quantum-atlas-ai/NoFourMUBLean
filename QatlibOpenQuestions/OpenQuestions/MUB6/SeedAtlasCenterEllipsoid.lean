@@ -3,6 +3,8 @@ module
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterNeighborhood
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedZeroFrame
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # First source-frame ellipsoid with genuine side roots

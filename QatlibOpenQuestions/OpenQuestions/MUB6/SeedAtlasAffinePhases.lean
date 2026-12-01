@@ -3,6 +3,10 @@ module
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasAffineArithmetic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GRewrite
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Affine enclosures of a phase on one cell of a real parameter cube
