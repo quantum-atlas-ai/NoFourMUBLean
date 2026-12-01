@@ -68,3 +68,9 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 | 纵侧（中间两个种子相位互换） | $9.509672\times10^{-30}$ | $7.323552\times10^{-67}$ | $2^{-100}$ |
 
 独立用有理端点对每个矩阵项重做区间乘加，得到 $\|I-YJ\|_\infty\le q<1$ 和 $\|YF(p)\|_\infty\le b$，且 $b+q\varepsilon<\varepsilon$；这里以捕获的实区间为输入。整球重放还得到余项上界 `0.007185389799358612`，小于原图预算 `0.009646268240401103`。上游回执的上界 `0.0071853897993586135` 与本机末位略有差异，两次均在同一预算内。原始三角函数、整盒雅可比区间以及从双侧根到整球的推导仍待 Lean 内核核验。重放时使用 Python 3.12、numpy 2.2.6、python-flint 0.9.0；在此环境运行 `python3 -B pursuits/mub6/experiments/capture_atlas_center_sides.py /path/to/pinned/NoFourMUBS /tmp/seed0-c1.json.gz`。
+
+### Seed 0 的双侧区间算术经 Lean 内核核验
+
+每侧的公开数据给出四个 seed 相位、六维中心点、一个精确 dyadic 近逆矩阵 $Y$、中心处六个残差区间及管内 36 个 Jacobian 区间。Lean 对每个区间乘以 $Y$ 中相应的有符号系数，按正负排序端点并求和，对 $I-YJ$ 再逐行累加绝对值上界。两侧均经 `by decide +kernel` 逐项验证，得到 $0\leq b$、$0\leq q<1$、$0<\epsilon$、$b+q\epsilon<\epsilon$。通用实数定理同时推出 $\lVert YF\rVert_\infty\leq b$ 及 $I-YJ$ 的每个绝对行和均不超过 $q$。[区间算术及实数定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterIntervals.lean) · [种子 0 的原始两侧数据与内核证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterPilot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasCentersRegression.lean)
+
+实数结论的两个输入条件有明确数学内容。给定原侧方程 $F_\theta$ 与中心 $p$，需证明每个 $F_\theta(p)_i$ 位于给定的中心残差区间。给定任意 $\lVert x-p\rVert_\infty\leq\epsilon$，还需证明每个 $D F_\theta(x)_{ij}$ 位于给定的 Jacobian 管区间。这两组包含关系来自原始 Arb 三角函数运行，当前 Lean 消费者显式接收它们。独立算术证明及水平、竖直实例公理检查仅出现 `propext`、`Classical.choice`、`Quot.sound`。OQ 锁下监督执行源码与消费者联编耗时 50.97 秒，峰值 RSS 1,083,360 KiB。[精确重导出器](../experiments/export_atlas_center_intervals.py)
