@@ -46,5 +46,21 @@
       "required_mib": 2048,
       "log_sha256": "3ebd3e73ccaff4c40adad63a244b5de4c1889c1344d22557f8b972570c5f20c6"
     }
+  },
+  "actual_source_run": {
+    "run": 18929,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18929",
+    "source": "ddb1a52f7dffa878329a7a8aa6adf608fb19cdbd",
+    "verifier": "1fd5f9aa50f7b152794778a6fbb7db5942e3a1e8",
+    "source_and_pin_files": 118,
+    "manifest_sha256": "bc6ffeebd826c14f7f7130418a9c302174e106ebc80db3a7af3ba44e51506229",
+    "targets": [
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstActualEnclosure",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstSourceJetBounds",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicSpectral",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstInverseGap",
+      "QatlibOpenQuestionsTests.MUB6PublishedFlatGermRegression",
+      "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
+    ]
   }
 }
