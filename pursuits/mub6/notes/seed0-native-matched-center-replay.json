@@ -1,0 +1,40 @@
+{
+  "native_target": "NoFourMUBs.OQ.FirstTrueCompletion",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "release_archive": {
+    "size": 574905502,
+    "sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c"
+  },
+  "input": {
+    "projected_oq_files": 21,
+    "adapter_sha256": "2cd6bd1174b978a5c97c161993535e60567d03f4e5c33fdcae59e614568a8428",
+    "specified_side_completion_sha256": "22011903ca5f8b261387405747b582aab6531e79ad063ac0feff920714a0efa8"
+  },
+  "runs": [
+    {
+      "id": 18733,
+      "job": 22726,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18733/jobs/22726",
+      "head": "82900e8e94c5f6a379278bd0eb6242115b1fdb69",
+      "completed_at": "2026-12-01T17:47:36Z",
+      "conclusion": "failure",
+      "last_completed_step": "pinned_source_projection",
+      "kernel_started": false,
+      "archive_transfer": {
+        "first_request_bytes": 320844945,
+        "time_limit_seconds": 600,
+        "automatic_retries": 2,
+        "last_error": "curl: (28) Send failure: Broken pipe"
+      }
+    },
+    {
+      "id": 18835,
+      "job": 22920,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18835/jobs/22920",
+      "head": "36274cbb6b24606f2510c0734d4c45cd1b94dc2d",
+      "submitted_at": "2026-12-01T17:48:12Z",
+      "change": "Resume the partial release archive, check its complete byte count and SHA-256, and retain the same mathematical inputs."
+    }
+  ]
+}
