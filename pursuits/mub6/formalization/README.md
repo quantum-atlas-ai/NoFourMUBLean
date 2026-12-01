@@ -29,3 +29,12 @@ python3 -B pursuits/mub6/experiments/check_atlas_tangent_norms.py pursuits/mub6/
 python3 -B pursuits/mub6/experiments/export_atlas_tangent_frames.py .lake/TangentSeed0.lean --start 0 --stop 1
 qatlib-env run --no-prepare -- lake lean .lake/TangentSeed0.lean
 ```
+
+## 冷工作区的单文件内核复核
+
+正常的模块验收使用 `qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6AtlasMaximumRegression` 等具名目标。如果本机只有已锁定的 Qatlib 与 Mathlib 缓存，也可将指定消费者及其 OQ 源依赖按 import 顺序写入一个临时 Lean 文件，保留每份源文件的 SHA-256、数学声明和公理白名单，再用同一工具链直接核验。它给出这些声明的内核回执；各原模块独立 import 的构建结果另外记录。
+
+```bash
+python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/MUB6CompleteBasisCheck.lean verification/QatlibOpenQuestionsTests/MUB6AtlasMaximumRegression.lean
+qatlib-env run --jobs 1 --lean-threads 1 --no-prepare -- lake --no-build lean .lake/MUB6CompleteBasisCheck.lean
+```
