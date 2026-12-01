@@ -8,6 +8,19 @@
 
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
 
+<a id="kernel-atlas"></a>
+### 2026-12-01 全域证书重构
+
+冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。据此逐项对照其类型与原始输入。[精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md)
+
+| 证明义务 | 已有证据与剩余工作 |
+| --- | --- |
+| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。 |
+| 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。已有真实球冠的连续全称 Lean 证明。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
+| 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
+
+独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。本轮成果和未闭合的义务保留在 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
+
 ## 2. 已解决部分及精确作用
 
 ### 无损题目转换（G1–G19）
