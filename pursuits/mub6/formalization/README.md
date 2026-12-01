@@ -20,7 +20,7 @@ qatlib-env run --jobs 1 --lean-threads 1 --no-prepare -- lake --no-build lean .l
 
 每条 seed 的 $36\times4$ 切向矩阵 $U$ 和两个范数阈值都来自固定的 NoFourMUBS 数据与 `seedcert.opnorm_up`。按作者的行序取出每一物理列的六行，再取全矩阵。对七个矩阵分别证明 $L^2I-U^\top U$ 的正定性即可控制任意实向量 $w$ 的像。这里的 $L$ 对六列使用作者取的共同上界 $t$，全矩阵使用 $\lambda_F$，便于后续以同一阈值接入阶段 C。[通用 Lean 定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TangentGramBounds.lean)
 
-已从原检查程序取得所有 2,775 行的两个二进制有理上界，写入[精确阈值表](../notes/atlas-tangent-norm-bounds.json.gz)，压缩文件 SHA-256 为 `dcd9eb789eacbda82b61395bc54d13b49ec55b38779e8354ad27740a632e50df`。采用共同正分母后，19,425 个 Gram 矩阵已逐一用整数 Schur 消元核对。Lean 证明每一步消元保持二次型的符号，继而证明任意 $w$ 上的实数列范数和 Frobenius 范数界。第 0 个实际 seed 的七个证书已在本仓 Lean 4.35 内核计算通过。全表的外部整数检查与已实际通过的 Lean 分片分开计数。
+已从原检查程序取得所有 2,775 行的两个二进制有理上界，写入[精确阈值表](../notes/atlas-tangent-norm-bounds.json.gz)，压缩文件 SHA-256 为 `dcd9eb789eacbda82b61395bc54d13b49ec55b38779e8354ad27740a632e50df`。采用共同正分母后，19,425 个 Gram 矩阵已逐一用整数 Schur 消元核对。Lean 证明每一步消元保持二次型的符号，继而证明任意 $w$ 上的实数列范数和 Frobenius 范数界。第 0 至 11 个实际 seed 的全部 84 个不等式已在本仓 Lean 4.35 内核计算通过，分片内部 26.481 秒。全表的外部整数检查与已实际通过的 Lean 分片分开计数。
 
 从 OQ 仓根可以重放全表整数检查，并按半开索引区间生成 Lean 数据分片。第二条命令假定已创建输出目录。将分片放入已构建通用 `TangentGramBounds` 的环境，即可核验其中每条记录。
 
