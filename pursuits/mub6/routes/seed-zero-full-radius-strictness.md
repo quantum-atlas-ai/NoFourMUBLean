@@ -19,3 +19,9 @@ $\|w^{\otimes k}\|_F=\|w\|_2^k$。逐项 Cauchy–Schwarz 给出第 $k$ 个 Tayl
 另一条检查覆盖 $|w_i|\le r$ 的完整立方体。每轴四等分，每个小格用四个共享的归一化变量 $u\in[-1,1]^4$ 表示。一个中间量以有理常数、四维梯度和标量余量表示；乘法保留两个一阶项，对中心误差和余下乘积作绝对值估计。这样同一参数在不同中间量中的一阶变化能在最终的 $R$ 表达式中抵消。相位的局部仿射包络使用原相位的双角证书、小角二／三次 Taylor 界和整格上的一阶变化余项。通用的有理乘加、三角仿射包络、从算术表达式到真实上游复数多项式的等式已完成 OQ 原锁 Lean 联编。[仿射算术](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAffineArithmetic.lean) · [相位包络](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAffinePhases.lean) · [原始判别式和表达式可靠性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasStrictPolynomial.lean)
 
 外部精确有理运算的 256 个格全部通过 $R>19$，最差格索引为 $(3,0,3,3)$，向下舍入至 $2^{-32}$ 的下界为 $85174953468/4294967296$。2026-12-01 该检验耗时 13.65 秒，峰值 RSS 441,268 KiB。[实际 256 个输入的精确重算](../experiments/check_seed0_affine_strictness.py) · [全部格的有理下界回执](../notes/seed0-affine-strictness-cells.json)
+
+### 原始种子 0 的连续全称内核结果
+
+`SeedAtlas.Affine.Seed0.full_source_cube` 对每个满足 $|w_i|\le r$ 的真实四维参数证明 $R(\theta_0+M_{th}w)>19$。由 $|w_i|\le\|w\|_2$ 得到 `full_source_ellipsoid`。Lean 直接从该记录的四组已核三角轨迹取出基点，逐项使用精确二进制有理矩阵和半径。每个坐标划分四段，16 个独立的核规约窗口共检查 256 个格，再用实数区间分割定理覆盖所有参数。用 $R>19$ 可直接取得原合同的严格性 $R>0$。整椭球上匹配完成矩阵的相位误差仍需验证。[实际椭球与全称定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFullStrictSeed.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FirstFullEllipsoidStrictRegression.lean)
+
+2026-12-01 使用 OQ 锁定 Lean 4.35.0、真实源声明及严格消费者，在共享池单核、4 GiB 下联编通过。输入 SHA256 为 `9f900e6cf017e765234e844cd57df2e52791aecee6a233e24e29ba95d74ec964`，耗时 402.94 秒，峰值 RSS 2,698,984 KiB。严格消费者对仿射乘法、相位包络、上游多项式等式、全立方体与整椭球定理逐一核公理闭包，均仅使用 `propext`、`Classical.choice`、`Quot.sound`。

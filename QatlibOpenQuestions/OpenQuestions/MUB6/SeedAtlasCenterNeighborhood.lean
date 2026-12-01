@@ -3,6 +3,8 @@ module
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterOrientation
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # A four-parameter neighbourhood of actual oriented side roots
