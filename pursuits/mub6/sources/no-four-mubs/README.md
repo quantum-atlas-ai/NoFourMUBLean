@@ -6,8 +6,16 @@ Cárdenes Wuttig 和 Tindall 在 2026 年 11 月 4 日的预印本中给出六�
 | --- | --- |
 | [Model.lean](OQ/Model.lean) | 上游的 `FourMUBs` 量化四个以 `Fin 3 ⊕ Fin 3` 为下标的六阶酉矩阵；任意两组不同基的每个交叉矩阵元模方为 $1/6$。`fourMUBs_iff_fourMatrixBases` 通过定义相等连接展开式。 |
 | [Global.lean](OQ/Global.lean) | `NoFourMUBs.OQ.noFourMatrixBases` 消费已发表的 `EdgeXFinal.no_four_mubs_seed`。调用者须给出具体 `SeedAtlas.EdgeX.EdgeAtlasCertificate`，其中包含边界转移、每球排除和 Tao、Fourier 等字段。[定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean) · [证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
+| [RecordFree.lean](OQ/RecordFree.lean) | 按发布数据的 2775 个 seed、0 个一般 record、1 个 edge 消费原版全域覆盖引理。调用者提供 seed/edge 球及边界转移、Fourier 锚点和独立的 Tao 排除。见下节。 |
 | [TaoLabel.lean](OQ/TaoLabel.lean) | 以本仓重放得到的 155 组整数半径接入上游 `norm_ip_gt_of_inLabel`，消费同一标签内两条向量的连续内积界。[数据与验算](../../experiments/tao-clique/README.md) |
+| [TaoOrbit.lean](OQ/TaoOrbit.lean) | 从标准 Tao 矩阵的 155 个具体中心和半径出发，证明全候选覆盖及不同标签正交边语义足以排除整个 Tao 轨道。用原版共轭及 Hadamard 等价不变性处理另一单位根和等价代表。 |
 | [Fourier.lean](OQ/Fourier.lean) | `NoFourMUBs.OQ.noQuartetNearFourier` 消费 `X.no_quartet_near_F6_r0175`。对任意 Hadamard 矩阵 $H$，相位距离 `dph H ≤ 7/40` 时排除包含这对基的四基组。原件包括这一局部覆盖的生成数据和内核检查器，调用者无需再提供数值证书。[局部定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) |
+
+## 发布数据如何接入全域定理
+
+发布的压缩 JSON 中，`seeds` 长 2775，`records` 为空，`edge` 长 1，`tao` 单独保存两个半径。原版 `EdgeAtlasCertificate.tao` 要求每个本原三次单位根对应的 Tao 矩阵与某个完整 record 内的矩阵等价。`InAtlas` 的首个存在量词遍历 record 下标。取一个已知本原三次单位根，空下标类型上无法构造这个见证，见 `noRecords_cannot_supply_tao_field`。[固定数据文件](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/results/seed_atlas_certificate.json.gz) · [原始结构](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean)
+
+`noFourMatrixBases_of_recordFreeAtlas` 取空 record 族，使用原版的紧性、内部开性与边界转移引理建立覆盖集合的开闭性。Fourier 边球提供锚点，`coverage_of_matched_density` 给出所有非 Tao 等价类的覆盖。Tao 单独通过 `∀ H, IsHadamard H → IsTaoOrbit H → ¬ QuartetEdge H` 接入原始四基排除定理。要得到无条件结论，仍须从实际数据构造每个语义球、全部边界转移和锚点，并证明连续 Tao 排除。[OQ 源码](OQ/RecordFree.lean) · [原版覆盖定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/Step2/FourierAnchor.lean)
 
 ## 固定来源
 
@@ -23,14 +31,27 @@ git archive --format=tar 827b48379bf52fc0272654afe54f682f7eb77036 \
 
 ## 在隔离项目中复核
 
-从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（仅将库源目录向根投影）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。
+从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（保留原依赖与源码，将库源目录投影到项目根，并登记 OQ 图数据和消费者）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。
 
 ```sh
-python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py /tmp/mub6-replay
+python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --native /tmp/mub6-replay
 cd /tmp/mub6-replay
 qatlib-env run -- lake build NoFourMUBs.OQ.Model
 qatlib-env run -- lake build NoFourMUBs.OQ.Global
+qatlib-env run --no-prepare -- lake env lean lean/NoFourMUBs/OQ/Global.lean
+qatlib-env run -- lake build NoFourMUBs.OQ.RecordFree NoFourMUBs.OQ.TaoOrbit
 qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 ```
 
-`Global` 和 `Fourier` 分开编译，分别拒绝其定理依赖的任何非标准公理。全域的条件性定理无需构建 Fourier 的大型生成数据；上游估计仅 Fourier 证书在 128 核节点可需 8 小时。可按机器条件选择其中一个目标。2026-12-01 已复核 Git 原件、源声明、锁和解包过程。OQ 4.35 全域和 Fourier 两条依赖闭包的内核重放仍待验证。本次固定提交的上游 CI 运行了基本构建和 Step 1 公理检查；`check_axioms.py --full` 才包含全域条件定理，Fourier 大证书另有专门构建。[上游 CI](https://github.com/JoeyT1994/NoFourMUBS/actions/runs/42026349223) · [上游检查脚本与完整检查范围](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/check_axioms.py) · [Fourier 证书资源说明](https://github.com/JoeyT1994/NoFourMUBS/tree/827b48379bf52fc0272654afe54f682f7eb77036/kernel_atlas)
+`Global` 和 `Fourier` 分开编译，分别拒绝其定理依赖的任何非标准公理。全域的条件性定理无需构建 Fourier 的大型生成数据；上游估计仅 Fourier 证书在 128 核节点可需 8 小时。可按机器条件选择其中一个目标。OQ 4.35 对原版全域闭包的移植以及 Fourier 大证书的本地重放仍待验证。本次固定提交的上游 CI 运行了基本构建和 Step 1 公理检查；`check_axioms.py --full` 才包含全域条件定理，Fourier 大证书另有专门构建。[上游 CI](https://github.com/JoeyT1994/NoFourMUBS/actions/runs/42026349223) · [上游检查脚本与完整检查范围](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/check_axioms.py) · [Fourier 证书资源说明](https://github.com/JoeyT1994/NoFourMUBS/tree/827b48379bf52fc0272654afe54f682f7eb77036/kernel_atlas)
+
+
+## 原锁内核核验记录
+
+2026-12-01 使用独立安装的官方 Linux Lean `v4.33.0-rc2`，发行包 SHA-256 为 `48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c`。[Lean 发行版](https://github.com/leanprover/lean4/releases/tag/v4.33.0-rc2)
+
+在上游原始 Mathlib 与 Hadamard6 锁下，由 `qatlib-env` 监督，以单作业和 8 GiB 总内存重建了 `NoFourMUBs.OQ.Global`。从固定源重建了 56 个 Hadamard6、5 个 Step1 和 126 个 NoFourMUBs 模块，最后一项包含两个 OQ 消费者，共 187 个。Lake 报告 8884 个作业成功，其中包括复用的锁定 Mathlib 缓存。在具名构建和随后的独立 `lake env lean lean/NoFourMUBs/OQ/Global.lean` 两次检查中，两条定理逐一运行 `#print axioms` 和公理白名单检查，均只列出 `propext`、`Classical.choice`、`Quot.sound`。独立读取的严格消费者 SHA-256 为 `fb045d373e316fae7536a243c0f9e036fc4ba01ee1388d9812053bb536f5fe1d`。[原定理与严格消费者](OQ/Global.lean)
+
+原定理 `NoFourMUBs.EdgeXFinal.no_four_mubs_seed` 接受一份 `EdgeAtlasCertificate` 推出 `¬ FourMUBs`；OQ 的 `NoFourMUBs.OQ.noFourMatrixBases` 将同一结论展开到任意四个六阶酉矩阵。此次记录覆盖这两条条件定理。真实 atlas 的语义证书实例仍需构造。
+
+以上内核核验记录所涵盖的源文件为 `OQ/Global.lean` 及其导入闭包。`OQ/RecordFree.lean`、`OQ/TaoOrbit.lean` 的原锁编译结果单列，当前仍在等待同一资源额度下的串行核验。
