@@ -103,3 +103,17 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 固定上游的原始 `wholeball_c1` 为四个样本分别重建两个 224 位中心及 Jacobian 管，并复核 `n_record≤n`。独立有理运算核对 48 个残差行、288 个导数条目以及八个方向；另跑 seed 0，与既有完整原始输入逐字段相同。五条共耗时 16.31 秒，驻留内存 441,756 KiB。进程已加载依赖后，每条 1.95 至 1.96 秒，线性外推一核心约 1.5 小时，未对其余记录计入验收。每条独立 gzip 带原始 seed 字段、固定上游版本及全部输入；`--resume` 重检摘要所指数据及谓词，临时文件写完才替换各自的输出。[四份固定样本](../notes/phase-atlas-center-extremes)
 
 四个极端样本的八个六维侧方程现已分别形成无假设的内核定理。通用 `checked_oriented_root` 消费固定区间整数运算、两张相位系数绑定、真实残差、整个 Jacobian 管和源方向，结论是在原始闭盒中存在唯一满足方程、非零行列式和指定签名方向的六相位解。四份源数据都从固定摘要重导出，严格消费者逐定理拒绝白名单外的公理。本轮共核验八个定理，连同原有 seed 0，累计 5 个不同 seed、10 个实际侧根。四个新样本的全部前置源码、数据和消费者在 OQ 原锁下监督联编耗时 332.79 秒，用户态 222.94 秒，峰值 RSS 1,656,812 KiB。[通用根及方向定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasOrientedRootFromChecks.lean) · [四份 Lean 实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasSamples) · [八个定理的严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExtremeCentersRegression.lean) · [确定性实例导出器](../experiments/export_atlas_center_records.py)
+
+### 全部 2,775 条 seed 的双侧中心证书
+
+对固定原始数据运行未修改的 `certified_side`，获取全部 5,550 个侧方程的中心、原始六维残差盒、36 项 Jacobian 管和近逆。中心专用运行的 224 位精度、两组种子相位顺序及预测点与发布的整球调用一致。五个原整球对照记录给出逐字段相同的两侧输入。每条数据独立检查原始 Newton 算术、真实正弦/余弦的有理双角充分条件、33,300 个残差行、199,800 个 Jacobian 项及规定方向。2,775 条全通过，无缺记录。单核耗时 664.17 秒，用户态 594.22 秒，峰值 RSS 441,560 KiB。根据这一批的外部有理运算，水平整管签名虚部百分位外包络的全局下端为 $0.53$（seed 2728），上端为 $9.86$（seed 1859）。[全量原始输入，13,675,740 字节](../notes/phase-atlas-all-center-witnesses.jsonl.gz) · [逐行 SHA-256 和范围](../notes/phase-atlas-all-center-witnesses-manifest.json.gz) · [有序打包与输入身份检查](../experiments/pack_atlas_center_witnesses.py)
+
+完整归档的 SHA-256 为 `0c1f95515080e3cc98b3d31a9caf7942e71b68f25a13c5c2feae3ffd944af6f2`。其中每行均保留精化的原始相位、整数尾数与二进制指数、Arb 端点、种子原始方向与标号，源索引为 0..2774。以下命令在隔离的 numpy 2.2.6、python-flint 0.9.0 环境重算全部有限输入。每个记录独立原子保存，运行中断后可加 `--resume` 逐项核身份和已有算术再继续。整批的当前证据为外部精确验证，内核逐实例实绩另为 5 个 seed 的 10 侧。
+
+```bash
+python -B pursuits/mub6/experiments/check_atlas_center_samples.py \
+  --checkout /path/to/NoFourMUBS --output /tmp/oq-mub6-centers \
+  --center-only --range 0 2775 --resume --keep-going
+python3 -B pursuits/mub6/experiments/pack_atlas_center_witnesses.py \
+  /tmp/oq-mub6-centers /tmp/all-centers.jsonl.gz /tmp/all-centers-manifest.json.gz
+```
