@@ -189,3 +189,9 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转置不变性、发布的 $R_S=4(\Im T_S)^2$ 和原中心左右侧管放在同一条严格证明中。对全参数球内连续、逐点解原六个实方程的两支侧行，判别式严格为正首先排除 $g=0$，再由 $|h_S|^2=g$ 排除侧矩阵奇异。横竖两侧的 $|\Im T_S|$ 均大于 2。闭欧氏参数球连通，连续实值签名不能从原中心的符号越过零。对上游实际按列置换的 permanent 与共轭乘积构成的 $\psi$，结论是全半径 $\Im\psi(B)>2$ 且 $\Im\psi(C)<-2$。这里 $C$ 是来源中的转置下侧块。要求的连续两支、原方程和起点位于两个原闭管均列在定理中。构造完整匹配分支仍属原 hC1 的独立义务。[平方恒等与连通延拓](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignatureContinuation.lean) · [实际完整椭球消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedZeroOrientation.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 将相同源 $R$ 的全数值格、实际源双侧中心管及上述连续结论按各文件作用域在同次执行内从源核验通过，558.24 秒、3,182,864 KiB，单核和 4 GiB。最终声明 `SignatureContinuation.full_seed0_published_signs` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。完整联编输入 SHA256 为 `04db6b928d53adf79fc8e9acb4595d1f2c2ab24370cff0cc22443f83ac49ee05`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroFullSignsRegression.lean)
+
+### 有理近逆与实际冻结方向
+
+取发布中心和 36×21 冻结方向得到 30×21 区间雅可比。以 $A_0$ 表示 630 个有理中点，以 $W_0$ 表示 21×30 个有理近逆条目。Lean 从逐项整数关系推出 $G_0=A_0^{\mathsf T}A_0$，证明区间半径矩阵的 Frobenius 范数至多 $301/10^6$，以及 $\|A_0^{\mathsf T}-G_0W_0\|_F\le15/10^9$。这里的实中心雅可比还要用各个三角函数包含与扰动定理，才能推出真实左逆与 $W_0$ 的距离界。[有理几何和区间来源](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInverseProposalGeometry.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InverseProposalGeometryRegression.lean)
+
+2026-12-02 上海时间，固定提交 `f41e7b6f8e` 的源作用域与严格消费者以 OQ 4.35.0 联编通过，三项标准公理，455.68 秒，峰值 RSS 3,453,924 KiB。联编源码 SHA256 为 `e26d6bd757865130cc70cb425897b5c5e11e5cbb86887532c7e24c42f257b4fa`。
