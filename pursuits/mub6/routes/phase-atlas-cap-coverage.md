@@ -54,4 +54,6 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 
 可在独立验证工作树以 `python3 -B pursuits/mub6/experiments/export_phase_atlas_lean_shards.py QatlibOpenQuestions/OpenQuestions/MUB6/PhaseAtlasBatch --start 0 --stop 1` 生成分片，输出的 `...Seed0000.Result` 是实际 Lake 目标。每个结果模块都查询最终全称定理的公理。完整 2,776 条树的 C++ 回读与已核内化的个别实例分别记账。
 
+以 550,347 个极点替代盒树的降本方案及其实际核验范围，见[极点与相邻边证书](phase-atlas-polar-neighbors.md)。
+
 完整 `EdgeAtlasCertificate` 还需要其余边界的核内证据、全部转移、各图的解析包络与 Stage C 排除、Fourier 图的图像及锚点、Tao 排除与最终组装。[上游末端定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean)
