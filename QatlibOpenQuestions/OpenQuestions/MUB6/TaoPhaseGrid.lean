@@ -1,9 +1,12 @@
 module
 
 public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -186,8 +189,105 @@ theorem first_last_boxes_excluded (k : Fin 5 → Fin 576) (hk : ∀ j, k j = 48 
   apply lt_of_lt_of_le _ (le_abs_self _)
   linarith [Real.pi_lt_d4]
 
+/-- Index of a six-bin midpoint in the common order-576 table. -/
+def coarseIndex (b : Fin 6) : Fin 576 :=
+  ⟨48 + 96 * b.val, by have := b.isLt; omega⟩
+
+def coarseX : Fin 6 → ℤ := ![866, 0, -866, -866, 0, 866]
+def coarseY : Fin 6 → ℤ := ![500, 1000, 500, -500, -1000, -500]
+
+def coarsePoint (b : Fin 6) : ℚ × ℚ := (coarseX b / 1000, coarseY b / 1000)
+
+private theorem coarse_table_error (b : Fin 6) :
+    ‖embed (coefficients (angle (coarseIndex b))) - embed (coarsePoint b)‖ ≤ 1 / 1000 := by
+  let t := coefficients (angle (coarseIndex b))
+  let p := coarsePoint b
+  have hq : |t.1 - p.1| + |t.2 - p.2| ≤ 1 / 1000 := by
+    change |(coefficients (angle (coarseIndex b))).1 - (coarsePoint b).1| +
+      |(coefficients (angle (coarseIndex b))).2 - (coarsePoint b).2| ≤ 1 / 1000
+    fin_cases b <;> decide +kernel
+  have h := (Rat.cast_le (K := ℝ)).mpr hq
+  push_cast at h
+  have hm := Complex.norm_le_abs_re_add_abs_im (embed t - embed p)
+  apply hm.trans
+  simpa [embed, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im] using h
+
+def coarseScore (b : Fin 5 → Fin 6) : ℤ :=
+  (1000 + ∑ j, coarseX (b j)) ^ 2 + (∑ j, coarseY (b j)) ^ 2
+
+private noncomputable def coarseSum (b : Fin 5 → Fin 6) : ℂ :=
+  1 + ∑ j, embed (coarsePoint (b j))
+
+private theorem coarse_score_norm (b : Fin 5 → Fin 6) :
+    (1000 : ℝ)^2 * ‖coarseSum b‖^2 = (coarseScore b : ℝ) := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  simp [coarseSum, coarseScore, coarsePoint, embed, Complex.add_re, Complex.add_im,
+    Complex.mul_re, Complex.mul_im, ← Finset.sum_div]
+  ring
+
+/-- The coarse integer test carries its own safety margin. For arbitrary
+phases in this rotated column box, it rigorously excludes unbiasedness. -/
+theorem coarse_reject_sound (b : Fin 5 → Fin 6) (hs : 5080 ^ 2 ≤ coarseScore b)
+    (z : Fin 5 → ℂ)
+    (hz : ∀ j, ‖z j - Complex.exp (Complex.I *
+      ((2 * Real.pi * (coarseIndex (b j)).val / 576 : ℝ) : ℂ))‖ ≤ Real.pi / 6) :
+    Complex.normSq (1 + ∑ j, z j) ≠ 6 := by
+  let k := fun j => coarseIndex (b j)
+  apply exclude_midpoint_box k _ (Real.pi / 6) hz
+  have hd : ‖midpointSum k - coarseSum b‖ ≤ (5 : ℝ)/1000 := by
+    rw [midpointSum, coarseSum, add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib]
+    calc
+      _ ≤ ∑ j, ‖embed (coefficients (angle (k j))) - embed (coarsePoint (b j))‖ := norm_sum_le _ _
+      _ ≤ ∑ _ : Fin 5, (1 / 1000 : ℝ) := Finset.sum_le_sum fun j _ => coarse_table_error (b j)
+      _ = _ := by norm_num
+  have hscore : (5080 : ℝ)^2 ≤ (coarseScore b : ℝ) := by exact_mod_cast hs
+  have hnorm : 5080/1000 ≤ ‖coarseSum b‖ := by
+    nlinarith [coarse_score_norm b, norm_nonneg (coarseSum b)]
+  have hdist := abs_norm_sub_norm_le (midpointSum k) (coarseSum b)
+  have hh := (abs_le.mp (hdist.trans hd)).1
+  have h6 : Real.sqrt 6 < (49 / 20 : ℝ) := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+  exact lt_of_lt_of_le (by linarith [Real.pi_lt_d4]) (le_abs_self _)
+
+def rotatedBin (b : Fin 6) (e : ℤ) : Fin 6 :=
+  ⟨(((b.val : ℤ) - 2 * e) % 6).toNat, by omega⟩
+
+noncomputable def coarseAngle (b : Fin 6) : ℝ := (2 * (b.val : ℝ) + 1) * Real.pi / 6
+
+private theorem shifted_midpoint (b : Fin 6) (e : ℤ) :
+    Complex.exp (Complex.I * ((coarseAngle b - 2 * Real.pi * e / 3 : ℝ) : ℂ)) =
+    Complex.exp (Complex.I * ((2 * Real.pi * (coarseIndex (rotatedBin b e)).val / 576 : ℝ) : ℂ)) := by
+  let w := rotatedBin b e
+  let n : ℤ := ((b.val : ℤ) - 2 * e) / 6
+  have hi : (b.val : ℤ) - 2 * e = (w.val : ℤ) + 6 * n := by
+    dsimp [w, n, rotatedBin]
+    omega
+  have hr : (b.val : ℝ) - 2 * (e : ℝ) = (w.val : ℝ) + 6 * (n : ℝ) := by exact_mod_cast hi
+  have he : coarseAngle b - 2 * Real.pi * e / 3 =
+      2 * Real.pi * (coarseIndex w).val / 576 + n * (2 * Real.pi) := by
+    simp only [coarseAngle, coarseIndex, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    linear_combination (Real.pi / 3) * hr
+  rw [he, Complex.ofReal_add, mul_add, Complex.exp_add]
+  have hp : Complex.exp (Complex.I * (((n : ℝ) * (2 * Real.pi) : ℝ) : ℂ)) = 1 := by
+    convert Complex.exp_int_mul_two_pi_mul_I n using 2
+    push_cast
+    ring
+  rw [hp, mul_one]
+
+/-- Rotate the actual input torus phases by the Tao column. The modulo-six
+table keeps the complex exponential unchanged, including bins crossing zero. -/
+theorem unrotated_coarse_reject (b : Fin 5 → Fin 6) (e : Fin 5 → ℤ)
+    (hs : 5080 ^ 2 ≤ coarseScore (fun j => rotatedBin (b j) (e j)))
+    (θ : Fin 5 → ℝ) (hθ : ∀ j, |θ j - coarseAngle (b j)| ≤ Real.pi / 6) :
+    Complex.normSq (1 + ∑ j, Complex.exp (Complex.I * ((θ j - 2 * Real.pi * e j / 3 : ℝ) : ℂ))) ≠ 6 := by
+  apply coarse_reject_sound _ hs
+  intro j
+  rw [← shifted_midpoint]
+  apply (phase_lipschitz _ _).trans
+  simpa only [sub_sub_sub_cancel_right] using hθ j
+
 run_cmd
-  for decl in #[``uniform_error, ``subgrid_error, ``first_last_boxes_excluded] do
+  for decl in #[``uniform_error, ``subgrid_error, ``first_last_boxes_excluded, ``coarse_reject_sound, ``unrotated_coarse_reject] do
     for ax in (← Lean.collectAxioms decl) do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "unexpected axiom {ax} in {decl}"

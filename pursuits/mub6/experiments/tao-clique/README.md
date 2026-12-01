@@ -23,3 +23,14 @@ cmp "$tao_source/graph.json" "$tao_dir/graph.json"
 cmp "$graph_module" "$tao_dir/GraphData.lean"
 qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6TaoGraphRegression
 ```
+
+
+## 第一层所有连续盒的 Lean 核验
+
+对每个粗格的五个中心相位，逐列减去 Tao 矩阵相位，再将角度取模。Lean 证明该取模保留复指数，统一界住中点到整盒的误差，并用整数余量判定 264 个互不相同的具体盒。定理 `retained_cover` 证明 $[0,2π]^5$ 中每个同时对六列无偏的点都属于剩余 7,512 盒之一。用原始字典序重建的保留序列 SHA-256 为 `9a2ff973a961d102884a3e6af43bdfd564a3fd0b28579b8044c0bf7136c0d5cb`。后四层仍须分别建立同样的连续保证。[一层证明和公理审计](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarseLevel.lean)
+
+```bash
+python3 -B pursuits/mub6/experiments/tao-clique/coarse_witnesses.py .lake/TaoCoarseWitnesses.lean
+cmp .lake/TaoCoarseWitnesses.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarseWitnesses.lean
+qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.TaoCoarseLevel
+```
