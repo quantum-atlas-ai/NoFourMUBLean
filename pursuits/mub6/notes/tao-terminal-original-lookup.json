@@ -1,0 +1,44 @@
+{
+  "mathematical_scope": "M=96 raw retained-code to actual cluster addressing, sharp closed-box radius and vector transport",
+  "source_head": "f8df66a0408fc56e0b67151d660612c5fa46928e",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "sources": {
+    "TaoTerminalPublished": "d66cbe45fe6b47a341bea4309264ba56d9159ed477b9e3aff8644d127eadce98",
+    "TaoTerminalAddress": "322a6416e8c4b8a79a023006d7d305028c99b25ce058f02ccb5b00d173debe5f",
+    "TaoTerminalSourceLookup": "4ff179b7cb016ed49d07a379a8612884e2efa2f047e8dec35e586ae7bf0baa4a",
+    "TaoTerminalBox": "bb1d0353cbb312cf9b960ef416a66a7abde0fe49cfcae280c74deea079a57a64",
+    "TaoCanonicalSieve": "afdcd5d9f4553298b2a03d5c06a29d84147ba8082c92fde412c1e74ba9b323c8"
+  },
+  "local_checks": [
+    {
+      "declaration": "Published.source_member",
+      "scope": "Published digit and cluster definitions, original refinement tables and named lookup proof; numerical and address scope",
+      "mode": "source replay in the project supervisor with existing locked imports",
+      "source_replay_sha256": "c7a8d695a16e237e800167c4b89357896e81af1b2aedff89b5e2ff601570aa57",
+      "console_sha256": "5e1165b9cac024d1b5810aa829b62040bb0b130c92ad247e1bfe60eb837d288e",
+      "exit": 0,
+      "seconds": 365.7,
+      "peak_rss_kib": 1455452
+    },
+    {
+      "declaration": "TaoTerminalBox.vector_of_matching_digits",
+      "scope": "Continuous physical proof including the exact 29/6 cube inequality; the five digit equalities and concrete cluster checks are inputs",
+      "mode": "source replay in the project supervisor with existing locked imports",
+      "source_replay_sha256": "25389e208761dcc003e2be7a02c43bcc3c815e850aa065de2a51a3dcbde446cd",
+      "console_sha256": "67c61078255059d2682a98779706b6c7164d62c056a619d3d3ef6a47ce0022b6",
+      "exit": 0,
+      "seconds": 173.53,
+      "peak_rss_kib": 1664624
+    }
+  ],
+  "named_run": {
+    "run": 18694,
+    "verifier_head": "caf6a64d5a",
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18694",
+    "targets": [
+      "TaoTerminalPublished",
+      "TaoTerminalSourceLookup",
+      "MUB6TaoCanonicalSieveRegression"
+    ]
+  }
+}
