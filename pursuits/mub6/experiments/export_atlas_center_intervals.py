@@ -47,7 +47,7 @@ def point(name, pairs, comment):
     )
 
 
-def render_side(side):
+def render_side(side, seed_label="zero"):
     name = side["side"]
     y = [[dyadic(pair) for pair in row] for row in side["Y"]]
     f = [[dyadic(pair) for pair in row[0]] for row in side["F_center"]]
@@ -60,7 +60,7 @@ def render_side(side):
     return (
         point(name + "Theta", side["theta"], f"Four seed phases used in the {name} center equation.")
         + point(name + "Center", side["p"], f"Refined six-phase {name} center.")
-        + f"/-- Seed zero, {name} center side, from the pinned whole-ball replay. -/\n"
+        + f"/-- Seed {seed_label}, {name} center side, from the pinned whole-ball replay. -/\n"
         + f"def {name} : Side where\n"
         + "  y := " + matrix([[scaled(x, dy) for x in row] for row in y]) + "\n"
         + "  f := " + vector(interval(pair, df) for pair in f) + "\n"
