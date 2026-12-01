@@ -1,0 +1,98 @@
+{
+  "source_scope": "Actual original Tao refinements and seed-0 physical support rows; authenticated completed batches only.",
+  "checked_utc": "2026-12-01T19:52:45Z",
+  "tao": {
+    "batches_complete": 2,
+    "batches_total": 56,
+    "range_by_level": {
+      "24": [
+        0,
+        49152
+      ],
+      "48": [
+        0,
+        0
+      ],
+      "96": [
+        0,
+        0
+      ]
+    },
+    "actual_profile_ranges_by_level": {
+      "24": [
+        [
+          0,
+          384
+        ]
+      ],
+      "48": [],
+      "96": []
+    },
+    "last_complete": {
+      "run": 18865,
+      "job": 23132,
+      "digest": "95f198803e706cc3524d4f564c617beaf50b81dcfd2182144ec0ecae64a6c29f"
+    },
+    "last_incomplete_attempts": [
+      {
+        "run": 18865,
+        "job": 23133,
+        "original_batch": 2,
+        "result": "pre-kernel ordinary headroom only 1183–1185 MiB in this checkout"
+      },
+      {
+        "run": 18892,
+        "result": "Gitea propagated consecutive skipped dependencies; no kernel jobs ran"
+      }
+    ],
+    "continuation": {
+      "run": 18893,
+      "resume_from": 2,
+      "next_original_position": 49152,
+      "worker_slot_zero_job": 23395,
+      "verification_head": "42ef564d192b4b564f0f3aa0f49a6eee445e032d"
+    },
+    "receipt_directory": "mub6-tao-18695-receipts"
+  },
+  "seed0": {
+    "batches_complete": 1,
+    "batches_total": 35,
+    "verified_rows": [
+      0,
+      124
+    ],
+    "verified_unordered_pair_ranks": [
+      0,
+      7626
+    ],
+    "total_pairs": 274170,
+    "last_complete": {
+      "run": 18866,
+      "job": 23187,
+      "digest": "119326871682b3e9fe8bfd87e46e453ad646eb77fc422cca4a88c29e1a4ef18d"
+    },
+    "last_incomplete_attempts": [
+      {
+        "run": 18866,
+        "job": 23188,
+        "original_batch": 1,
+        "result": "dependency preparation passed; headroom for the first physical target was 2806 MiB against the formerly configured 2880 MiB"
+      }
+    ],
+    "continuation": {
+      "run": 18891,
+      "resume_from": 1,
+      "next_original_pair": 7626,
+      "first_active_job": 23305,
+      "verification_head": "328bd286b5b5594b3485b971c4aa2bb62bb47a27"
+    },
+    "receipt_directory": "mub6-seed0-18736-receipts"
+  },
+  "new_named_stage_caps_mib": {
+    "tao_M12_original_ranges": 2048,
+    "tao_M24_to_M96_original_ranges": 2176,
+    "tao_physical_profile_adapters": 2688,
+    "tao_aggregate_maximum": 2816,
+    "seed0_physical_rows": 2688
+  }
+}

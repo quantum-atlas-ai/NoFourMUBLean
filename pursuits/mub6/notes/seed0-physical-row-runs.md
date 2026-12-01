@@ -1,5 +1,7 @@
 # 第零种子 741 个原标签的连续删边核验
 
+当前已核范围、完整回执及接续运行见[两条内核验证线的原始断点](tao-seed0-kernel-progress.json)。后续运行按回执中的原批次编号恢复，作业槽编号可随接续发生变化。
+
 每个不同的原标签对唯一写成 $(a,b)$，其中 $0\le b<a<741$。按下三角顺序，这对的编号是 $a(a-1)/2+b$。全部 274,170 对以原标签、原球半径和原支撑图的正交及无偏掩码为输入。每对使用四个 32 位整数验证模长、梯度及位移界，并核对两个方向的原掩码。对图中已删的正交边或无偏边，证明对这两个球内任意实际相位向量都成立的相应排除。对角 741 对使用独立的同标签定理。[实际整数判据及双向连续结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0IntegerEdges.lean) · [同标签定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SameLabel.lean)
 
 421 个具名输入模块各自认证一个完整原序行区间，每份涵盖 450 至 900 对。超过每份 900 对就须改切整行，因此部分模块只含一行。35 个串行作业分别处理 9 至 14 份输入模块，涵盖 6,419 至 9,163 对，每批再通过 `join_rows` 产生自己的连续区间定理。终端模块 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.AllRows` 将 35 个区间合成 `QatlibOpenQuestions.MUB6.Seed0Support.all_rows : RowRange 0 741`，再由 `labels_of_complete_range` 推出任何两个原标签的 `labelsPhysical`。421 份输入、35 份批次定理和 1 份末端消费者均有各自的源 SHA-256。[457 份源和 35 批的逐项清单](seed0-row-kernel-schedule.json) · [真实行生成](../experiments/seed0_integer_rows.py) · [逐批汇合与组包](../experiments/seed0_pair_batches.py)
