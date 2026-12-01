@@ -39,6 +39,20 @@ private theorem row_bound (M : Matrix (Fin 6) (Fin 6) ℝ) (s : ℝ) (hs : 0 ≤
 noncomputable def derivativeEntries (z : Space) : Matrix (Fin 6) (Fin 6) ℝ :=
   (jacobian z).toLinearMap.toMatrix'
 
+theorem angleRow_apply {n : ℕ} (a : Fin n → ℤ) (x : Fin n → ℝ) :
+    angleRow a x = ∑ j, (a j : ℝ) * x j := by
+  simp [angleRow]
+
+/-- One coordinate of the true derivative, in the row and column order of
+the captured six-by-six tube matrix. -/
+theorem derivativeEntries_apply (z : Space) (i j : Fin 6) :
+    derivativeEntries z i j = ∑ k : Fin 3,
+      (if i.val < 3 then -Real.sin (angleRow (sideExponents (pairIndex i) k) z)
+       else Real.cos (angleRow (sideExponents (pairIndex i) k) z)) *
+        (sideExponents (pairIndex i) k j : ℝ) := by
+  change (jacobian z (Pi.single j 1)) i = _
+  by_cases hi : i.val < 3 <;> simp [jacobian, hi, angleRow_apply, Pi.single_apply, mul_ite]
+
 /-- The consumed assumptions are exactly containment of the true residual and
 the true Jacobian on the whole source ball in their scaled integer boxes. -/
 theorem unique_zero_of_side_intervals (c : Side) (hc : c.check = true)
