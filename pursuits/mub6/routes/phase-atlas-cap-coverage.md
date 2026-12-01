@@ -78,3 +78,7 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 ### Seed 0 的真实正弦、余弦与中心残差
 
 两侧共用 27 个不同的有理相位线性组合。对每个相位 $x$，先在 $x/2^{128}$ 以 Mathlib 的正弦三次、余弦二次带余项界给出起始盒，然后用 550 位定点整数和双角公式作 128 次倍角。每一步都检查输入分量绝对值和舍入误差，以八步为一组检查端点，最终正弦、余弦的绝对误差均不超过 $2^{-241}$。两侧各六个真实残差由同一发布系数矩阵、相位点与三角函数相加。Lean 对每行验证系数绑定和两个区间端点，两个无假设结论 `horizontal_residual` 和 `vertical_residual` 直接给出真实 $F_\theta(p)$ 在原始 Arb 残差盒内。监督联编耗时 88.10 秒，峰值 RSS 1,389,760 KiB，公理查询仅见三项标准公理。[倍角证书可靠性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrigTrace.lean) · [27 个实际相位与证书](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterAngles.lean) · [两个真实残差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterResidual.lean) · [从原始数据重导出](../experiments/export_atlas_center_trig.py)
+
+### Seed 0 原始两侧闭盒内的唯一精确解
+
+对闭盒内任意 $z$，整数相位行 $a$ 的变化满足 $|a\cdot z-a\cdot p|\leq\lVert a\rVert_1\epsilon$。由三角和角公式、$|\sin h|\leq |h|$ 与 $1-\cos h\leq h^2/2$，正弦的变化至多为 $|\cos x|r+r^2/2$，余弦的变化至多为 $|\sin x|r+r^2/2$。将已证的 27 个相位及这些界代入真实导数，Lean 验证水平、竖直两管的共 72 个源区间，包含所有结构零。结合实际残差及闭球压缩定理，`center_sides_have_unique_zero` 对任选一侧无条件给出唯一的 $z$，使 $\|z-p\|_\infty\leq 2^{-100}$ 且 $F_\theta(z)=0$。严格消费者同时核验两侧和公理白名单，监督联编耗时 98.84 秒，峰值 RSS 1,515,724 KiB。这一结论只涉及编号 0 的两个六维侧方程；整球分支延拓、方向及其余记录有各自的证明义务。[导数区间与唯一解](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterTube.lean) · [无假设严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
