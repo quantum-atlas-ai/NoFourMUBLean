@@ -291,3 +291,7 @@ $\|{-XW\,D^2G[U_e p,U_e p]}-XZ_2^0(p\otimes p)\|_2\le0.005921950000592195\,\|p\|
 对任意实 $64$ 维输入，Lean 又将同一份原始候选数据的平方和接到 Cauchy–Schwarz 不等式，得到 $\|C_0x\|_2\le(21/5)\|x\|_2$。4.35 严格联编退出 0，用时 604.94 秒，峰值 2,255,976 KiB，输入 SHA-256 为 `c2c415eca4391b10b45a1cf6e37e9564525afb3ece05b890b00bae84998d79a9`。[所有 64 维实输入的算子界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicOperator.lean)
 
 在发布的直接行差方程上，`FirstActualEnclosure.signed_chart` 已把实际中心的规范左逆、真实切架、真实二阶张量、存储中心和存储切架放入同一张定向原球图。在两根落入指定中心管、存在物理局部连续拼块且实际法向投影满足两个统一界时，Lean 得到全原球 Gram、四个种子相位、两侧指定符号和原有 Frobenius 相位预算。该定理不再需要另给中心、线性或二阶项误差。4.35 严格源闭包退出 0，1,479.22 秒、峰值 4,046,152 KiB，输入 SHA-256 为 `6a3bde17f90f6d7ffee7ce2dbfa8d3e682d7424851f404d5025bf9b09f1ea842`。[真实投影方程和完整有条件的首球结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstActualEnclosure.lean)
+
+### 真实预测曲线的四阶与五阶导数
+
+在两个真实中心管和中心完整矩阵逐项单位模的条件下，对每个单位参数方向，Lean 证明了原投影曲线在零点的四阶导数范数不超过 $110$，以及从零到完整发布半径上每一点的五阶导数范数不超过 $500$。张量使用真实 $U_e$、真实 $-WD^2G[U_e,U_e]$，四阶式的三个项分别带系数 $1,-3,-6$，五阶式带 $10,1,-15$。由同一真实左逆和二至五阶的混合导数界，每个实方向的两项预算分别可压到 $106.803$ 和 $496.616$。4.35 完整源闭包严格核验退出 0，用时 960.10 秒，峰值 3,984,180 KiB，输入 SHA-256 为 `0cab79d51208b565ed1e8a4b2a61efa5f5b6045e6b36de181093fe37421f622a`。[真实中心所有单位方向的高阶导数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstSourceJetBounds.lean) · [四、五阶精确展开](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalPredictorJets.lean)
