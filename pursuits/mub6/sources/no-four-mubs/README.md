@@ -9,6 +9,7 @@ Cárdenes Wuttig 和 Tindall 在 2026 年 11 月 4 日的预印本中给出六�
 | [RecordFree.lean](OQ/RecordFree.lean) | 按发布数据的 2775 个 seed、0 个一般 record、1 个 edge 消费原版全域覆盖引理。调用者提供 seed/edge 球及边界转移、Fourier 锚点和独立的 Tao 排除。见下节。 |
 | [TaoLabel.lean](OQ/TaoLabel.lean) | 以本仓重放得到的 155 组整数半径接入上游 `norm_ip_gt_of_inLabel`，消费同一标签内两条向量的连续内积界。[数据与验算](../../experiments/tao-clique/README.md) |
 | [TaoOrbit.lean](OQ/TaoOrbit.lean) | 从标准 Tao 矩阵的 155 个具体中心和半径出发，证明全候选覆盖及不同标签正交边语义足以排除整个 Tao 轨道。用原版共轭及 Hadamard 等价不变性处理另一单位根和等价代表。 |
+| [FourierAnchorAtZero.lean](OQ/FourierAnchorAtZero.lean) | 将整球锚点的 31 项原点方程、22 维正规根唯一性和原 affine-Fourier 等价类接到 `EdgeX.fourier_of_edge`。[发布数据及核验范围](../../experiments/fourier-anchor/README.md) |
 | [Fourier.lean](OQ/Fourier.lean) | `NoFourMUBs.OQ.noQuartetNearFourier` 消费 `X.no_quartet_near_F6_r0175`。对任意 Hadamard 矩阵 $H$，相位距离 `dph H ≤ 7/40` 时排除包含这对基的四基组。原件包括这一局部覆盖的生成数据和内核检查器，调用者无需再提供数值证书。[局部定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) |
 
 ## 发布数据如何接入全域定理

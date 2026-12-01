@@ -30,5 +30,7 @@ srcDir = "kernel_atlas/lean"
 [[lean_lib]]
 name = "QatlibOpenQuestions"
 srcDir = "lean"
-roots = ["QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraph",
+roots = ["QatlibOpenQuestions.OpenQuestions.MUB6.FourierAnchorOrigin",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierAnchorOriginData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraph",
          "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData"]
