@@ -56,3 +56,6 @@ qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/tao-clique/integer_sieve.py --lean-table .lake/TaoIntegerPhaseData.lean
 cmp .lake/TaoIntegerPhaseData.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean
 ```
+
+
+在实际半宽 $π/M$ 上，内核另外检查了每个后续层的一个二阶拒绝格。四个五维输入箱都由原始格号绑定到指数表，对任意连续输入角证明 Tao 第一列的未归一化重叠模方不可能为 6。这 4 个见证与前述外部全遍历分开记录。[实际拒绝格与严格公理核验](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticCases.lean)
