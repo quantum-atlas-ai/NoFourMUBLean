@@ -1,0 +1,15 @@
+# 编号 0 的整个发布椭球满足严格种子判别式
+
+对发布的零基 seed 0，设 $\theta=\theta_0+M_{th}w$，其中输入表的 16 个 binary64 系数及半径 `0x1.999999999999ap-4` 均按精确有理数解释。下面的解析估计和整数程序给出 $\|w\|_2\le r$ 时 $R(\theta)>259$。这里 $R$ 是上游 `Step2.seedR`，这一项对应 `SeedBallCert.hC1` 的严格域条件。原椭球上的匹配矩阵和相位误差界仍有独立的证明义务。[上游判别式定义](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/Step2/Statements.lean) · [精确运算](../experiments/check_seed0_full_radius_strictness.py) · [固定回执](../notes/seed0-full-radius-strictness.json)
+
+记 $p_j=e^{i\theta_j}$。程序将 $S=-(1+p_0+p_1)$、$T=-(1+p_2+p_3)$、$B=-(1+p_2\bar p_0+p_3\bar p_1)$ 代入源式；共轭在单位环面上使 Laurent 指数取负。按原式依次算 $X=|S|^2$、$Y=|T|^2$、$Z=|B|^2$、$P=X+Y+Z$、$J=2\mathop{\rm Re}(SB\bar T)$、$G=27-3P+J$、$\eta=9-P+J$ 和 $\chi=XY+XZ+YZ-XYZ-(P-9)(P-18)+(P-15)J$，最后得到 $R=4G^2\eta-\chi^2$。合并同指数之后有 2,083 个整数 Laurent 项，系数绝对值之和为 5,038,848，反射对称检查 $c_{-\nu}=c_\nu$ 通过。
+
+设 $z_\nu=e^{i\nu\cdot\theta_0}$、$a_\nu=M_{th}^T\nu$。对 $\sum_\nu c_\nu\mathop{\rm Re}(z_\nu e^{it a_\nu\cdot w})$ 在 $t=0$ 作四阶 Taylor 展开，并在 $t=1$ 求值。其 $k$ 阶张量为
+\[
+ T^{(k)}_{j_1\ldots j_k}=\sum_\nu c_\nu\mathop{\rm Re}(i^kz_\nu)\prod_{s=1}^k a_{\nu,j_s}.
+\]
+$\|w^{\otimes k}\|_F=\|w\|_2^k$。逐项 Cauchy–Schwarz 给出第 $k$ 个 Taylor 项绝对值至多 $r^k\|T^{(k)}\|_F/k!$。对每个频率，五阶导数的绝对值至多 $|a_\nu\cdot w|^5$，这是因为 $|z_\nu|=1$。实变量 Taylor 定理因此将全部余项界定为 $\sum_\nu |c_\nu| (r\|a_\nu\|_2)^5/5!$。
+
+起始四个种子相位的正弦、余弦由 550 位双角轨迹界定。复数乘法采用有理矩形，每次将中心向下舍入到 $2^{-80}$ 并把误差向外加足一单位。重复指数的张量项用多项式系数 $k!/\prod_b m_b!$ 计其重数；在不涉及开方的平方不等式上逐阶核验 Frobenius 界。余项中的欧氏范数用整数平方根计算 $2^{-32}$ 网格上的向上界，并再次核对其平方。中心下界严格大于 $302$，四个缩放张量的上界依次为 $20,5,1,1$，余项严格小于 $16$，从而 $R>302-20-5-1-1-16=259$。原始严格有理端点及系数表摘要保存在回执中。
+
+2026-12-01 的确定性 Python 整数／有理验证耗时 5.12 秒，峰值 RSS 441,932 KiB。现有核内通用双角定理覆盖所用的基本三角余项原理。本项的 Laurent 恒等式、全体实际张量和该椭球上的最终严格判别式尚未组成 Lean 内核定理。
