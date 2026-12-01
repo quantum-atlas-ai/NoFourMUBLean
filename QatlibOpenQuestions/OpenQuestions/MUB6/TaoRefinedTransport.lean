@@ -78,6 +78,15 @@ private theorem matched (s : Level) (n r : Nat)
   dsimp only
   omega
 
+/-- Retain the exact selected column, profile, coordinate permutation, sign and windings from the record. -/
+theorem match_of_record {s : Level} {n r : Nat} (tag : r%4 = 2)
+    (checked : checkEntry s n r = true) :
+    key r < s.profiles ∧ OriginalMatch s n (key r) (col r) (order r) (conjugate r) (winding s n r) := by
+  have different : r%4 ≠ 1 := by omega
+  have h : key r < s.profiles ∧ checkRange 0 (coordinateOK s n r) 5 = true := by
+    simpa [checkEntry, different, tag] using checked
+  exact ⟨h.1, matched s n r h.2⟩
+
 def Classified (s : Level) (n : Nat) : Prop :=
   (∃ k, k < s.kept ∧ s.keptCode k = originalCode s n) ∨
     ∃ j, j < s.profiles ∧ ∃ c : Fin 6, ∃ p : Fin 5 ≃ Fin 5, ∃ neg : Bool, ∃ w : Fin 5 → ℤ,
