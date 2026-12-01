@@ -47,3 +47,9 @@ $\|w^{\otimes k}\|_F=\|w\|_2^k$。逐项 Cauchy–Schwarz 给出第 $k$ 个 Tayl
 另外，从未改的上游运行捕获其 $30\times21$ 中心 $JX$ 的 630 个 224 位 Arb 条目区间。它们逐项落入另一份 $1/256$ 区间，后者的严格内核定理对所有区间内实矩阵给出相同的 Gram 左逆结论。解析邻域的结果与该数值采样可以分别重放。将由两侧精确根迫定的全部 36 个复数中心值绑定到这个邻域或对应条目区间仍是独立任务。[原中心矩阵输入](../notes/seed0-wholeball-normal-jacobian.json.gz) · [上游重跑与提数](../experiments/capture_wholeball_gram.py) · [实际区间消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalGramData.lean)
 
 2026-12-01 OQ 原锁 Lean 4.35.0 在共享池单核、4 GiB 限额下以 `warningAsError true` 从源联编，181.83 秒、峰值 RSS 3,265,836 KiB。联编输入 SHA256 为 `81fa849eb6e4f0a09d602a083274ae8e00d80c6cb87117cabc71940fa5fbf0d1`。严格消费者直接使用源坐标导数以及真实 $P$ 的 Gram 左逆，相关定理只依赖三项标准公理。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6StoredNormalGramRegression.lean)
+
+### 全部相位矩阵共同使用的二阶和三阶导数界
+
+上游整球附录方程 (2) 要求 $\|D^2\Phi\|\le2\sqrt3$、$\|D^3\Phi\|\le2\sqrt6$。现用真实的十五组行内积、每组的六个复指数和证明这两个界对所有 $6\times6$ 实相位矩阵都成立。`gramCurve_derivative` 确认沿真实相位矩阵方向的一次微分在每项乘 $i(v_{ak}-v_{bk})$，`d2_gram`、`d3_gram` 对任意给出的两个或三个方向取得相应的混合导数。实部、虚部各算一次的 30 维平方范数恰等于十五个复数模平方的和。[全部源行次序、微分和全局估计](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGramVariation.lean) · [上游全域 Hessian 附录](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/theorems/Z_completion_hessian/Z_completion_hessian_return/THEOREM.md)
+
+对任一方向 $v$ 及行对 $p=(a,b)$，将 $e_p(v)=\sum_k(v_{ak}-v_{bk})^2$ 与全矩阵能量 $E(v)=\sum_{ik}v_{ik}^2$ 比较。求和恒等式给 $\sum_pe_p(v)\le6E(v)$，单对满足 $e_p(v)\le2E(v)$。对每一行对做 Cauchy–Schwarz 后按行对求和，二次与三次平方范数的上界常数分别为 12 和 24。开方后得到附录所需常数。2026-12-01 原锁 Lean 4.35.0 在共享池单核、4 GiB 限额下打开全源 `warningAsError true`，通用定理及严格消费者 57.47 秒联编通过，峰值 RSS 1,308,312 KiB。此结果覆盖所有源记录使用的未投影算子；每个实际左逆 $W$ 的范数以及局部高阶预测误差需分别核验。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6GlobalGramDerivativeRegression.lean)
