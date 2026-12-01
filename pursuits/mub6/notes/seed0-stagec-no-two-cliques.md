@@ -1,0 +1,30 @@
+# 第 0 个种子 Stage C 图的两组六团排除
+
+发布者的 Stage C 验证器在第 0 个种子构造了 741 个标签、33,988 条正交候选边 $O$ 和 109,716 条无偏候选边 $U$。保留邻接掩码的输入是[第 0 个种子的几何记录](seed0-stagec-geometry.json.gz)，压缩文件 SHA-256 为 `32c299471d913e8acee3c56cea4bfc4c093443a1de3d83e53cba3c9abf7d2072`。按原标签顺序将每一行写成 93 字节无符号小端整数，$O$、$U$ 两张表的 SHA-256 分别为 `537468b2b88078856728c7bccbc854f3a2225e8a40df001a6b397884591b9fd1`、`7c7691ad5acd62df12854e8614cfee804540260e85c67731497182f1270667fd`。作者原验证器报告 363,856 个搜索步骤。[发布者的有限图命题](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/StageC/Assembly.lean#L25-L29)
+
+对每个顶点 $a$，$U(a)$ 在图 $O$ 中能用五个独立集覆盖。若第二组的六个标签全部与 $a$ 有 $U$ 边，任选包含各标签的独立集，其中两个标签必被分配给同一集，所以它们之间不存在 $O$ 边。对第一组取任一顶点即可得到发布者所需的 `NoTwoCliques`。这个论证还排除了单个顶点的整个 $U$ 邻域内出现一个 $O$ 六团；独立集之间允许重叠。[Lean 中对任意有限图的引理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCGraphColorCover.lean)
+
+[证书提取程序](../experiments/export_stagec_seed0_graph.py)先按照顶点顺序贪心填充独立集。718 个邻域立即得到五色以内的覆盖。其余 23 个采用 DSATUR，先选已被相邻顶点占用颜色最多的顶点，再按剩余度数及标签序号打破平局。所有邻域均获覆盖。程序将原来 2,383 个不同的局部颜色按全图 $O$ 兼容性合并，得到 384 个独立集模板。它逐项检查每个模板内部无 $O$ 边，并检查每个 $U$ 行确实被指定的五个模板覆盖，再输出原始 $O/U$ 邻接数、模板成员掩码及每个顶点的五个模板编号。[Lean 中的原始邻接表与模板](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCSeed0GraphData.lean)
+
+[第 0 个种子的 Lean 证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCSeed0Graph.lean)对 384 个模板各自扫描全部 741 行，检查在模板中的顶点其 $O$ 行与模板按位交集为零。每份证书处理连续八个模板。之后核全部 741 个顶点的 $U$ 行与分配给它的五个模板的并集，用区间拼接引理产生全图结论。对六维原始指标 `Fin 3 ⊕ Fin 3` 的[严格回归](../../../verification/QatlibOpenQuestionsTests/MUB6StageCSeed0GraphRegression.lean)保留原定义中的两个单射、两个正交六团与 36 个跨边条件。
+
+2026-12-01，Lean 4.35.0 内核通过全部 48 份八模板证书、所有 741 个覆盖及全图排除定理；`#print axioms no_two_cliques` 返回 `propext`、`Classical.choice`、`Quot.sound`。284,544 次逐行测试中，共有 39,511 项实际模板成员还要验证其完整正交行与该模板不相交。
+
+这项有限图结论只依赖所列 741 个标签的精确邻接表。把它用于此种子下的连续排除，仍须在 Lean 中把实际无偏向量送入这些标签，并证明真实的正交与无偏关系分别映到同一份 $O/U$ 表。全图谱其余种子的有限图也需分别核对。
+
+在 OQ 根目录重新生成并独立检查所有掩码与归属。
+
+```bash
+python3 -B pursuits/mub6/experiments/export_stagec_seed0_graph.py \
+  pursuits/mub6/notes/seed0-stagec-geometry.json.gz --lean-data /tmp/StageCSeed0GraphData.lean
+cmp /tmp/StageCSeed0GraphData.lean QatlibOpenQuestions/OpenQuestions/MUB6/StageCSeed0GraphData.lean
+```
+
+[联合消费者](../formalization/joint/MUB6Joint/Seed0Graph.lean)导入作者的 `NoFourMUBs.StageC.Assembly` 与 OQ 图证书，直接把定理赋给 `NoFourMUBs.StageC.NoTwoCliques`。联合工程的两侧都用 4.35 生成依赖文件后，可在[已有联合工程](../formalization/joint/README.md)额外放入该源，并单独核验。
+
+```bash
+joint=.lake/mub6-joint/work/package
+mkdir -p "$joint/MUB6Joint"
+cp pursuits/mub6/formalization/joint/MUB6Joint/Seed0Graph.lean "$joint/MUB6Joint/"
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Graph)
+```
