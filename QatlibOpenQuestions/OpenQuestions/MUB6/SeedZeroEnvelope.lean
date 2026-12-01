@@ -55,17 +55,17 @@ theorem scalar_checks :
 section Analysis
 
 variable {P E : Type*}
-  [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup P] [NormedSpace ℝ P]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- An endomorphism within unit distance of the identity is invertible in finite dimension. -/
-private theorem invertible_of_defect (J : E →L[ℝ] E)
+private theorem invertible_of_defect [FiniteDimensional ℝ E] (J : E →L[ℝ] E)
     (bound : ‖ContinuousLinearMap.id ℝ E - J‖ < 1) : J.IsInvertible := by
   have inj : Function.Injective J := by
     intro y z eq
     have hz : J (y - z) = 0 := by rw [map_sub, eq, sub_self]
     have le := (ContinuousLinearMap.id ℝ E - J).le_opNorm (y - z)
-    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, hz, sub_zero] at le
+    simp only [sub_apply, ContinuousLinearMap.id_apply, hz, sub_zero] at le
     by_contra ne
     have pos : 0 < ‖y - z‖ := norm_pos_iff.mpr (sub_ne_zero.mpr ne)
     exact (not_lt_of_ge le) (by simpa only [one_mul] using mul_lt_mul_of_pos_right bound pos)
@@ -74,7 +74,7 @@ private theorem invertible_of_defect (J : E →L[ℝ] E)
   exact ⟨(LinearEquiv.ofBijective J.toLinearMap hbij).toContinuousLinearEquiv, rfl⟩
 
 /-- Strict contraction gives a unique projected zero in the interior of the correction ball. -/
-private theorem root_in_tube (G : E → E) (J : E → E →L[ℝ] E)
+private theorem root_in_tube [CompleteSpace E] (G : E → E) (J : E → E →L[ℝ] E)
     (deriv : ∀ z ∈ closedBall 0 (correctionRadius : ℝ), HasFDerivAt G (J z) z)
     (bound : ∀ z ∈ closedBall 0 (correctionRadius : ℝ),
       ‖ContinuousLinearMap.id ℝ E - J z‖ ≤ (rate : ℝ))
@@ -126,7 +126,8 @@ private theorem root_in_tube (G : E → E) (J : E → E →L[ℝ] E)
 
 /-- Uniform strict margins permit a single analytic projected solution on the open parameter
 ball. The same solution is continuous on the original closed ball, including its boundary. -/
-theorem analytic_correction (G : P × E → E) (J : P → E → E →L[ℝ] E)
+theorem analytic_correction [CompleteSpace P] [CompleteSpace E] [FiniteDimensional ℝ E]
+    (G : P × E → E) (J : P → E → E →L[ℝ] E)
     (smooth : ContDiff ℝ ω G)
     (deriv : ∀ w ∈ closedBall 0 (sourceRadius : ℝ), ∀ z ∈ closedBall 0 (correctionRadius : ℝ),
       HasFDerivAt (fun y => G (w, y)) (J w z) z)
@@ -145,28 +146,29 @@ theorem analytic_correction (G : P × E → E) (J : P → E → E →L[ℝ] E)
   let z (w : P) : E := if hw : w ∈ B then (root w hw).choose else 0
   have spec (w : P) (hw : w ∈ B) : z w ∈ ball 0 (correctionRadius : ℝ) ∧
       G (w, z w) = 0 ∧ ∀ y ∈ closedBall 0 (correctionRadius : ℝ), G (w, y) = 0 → z w = y := by
-    simpa only [z, dif_pos hw] using (root w hw).choose_spec
+    simpa only [z, dite_eq_left hw] using (root w hw).choose_spec
   have local_rep (w : P) (hw : w ∈ B) :
       ∃ f : P → E, AnalyticAt ℝ f w ∧ f =ᶠ[𝓝[B] w] z := by
     have cd : ContDiffAt ℝ ω G (w, z w) := smooth.contDiffAt
     have order : (ω : ℕ∞ω) ≠ 0 := by decide
-    have partial : fderiv ℝ G (w, z w) ∘L ContinuousLinearMap.inr ℝ P E = J w (z w) :=
+    have partialDeriv : fderiv ℝ G (w, z w) ∘L ContinuousLinearMap.inr ℝ P E = J w (z w) :=
       (((cd.differentiableAt order).hasFDerivAt).comp (z w)
         (hasFDerivAt_prodMk_right w (z w))).unique (deriv w hw _ (ball_subset_closedBall (spec w hw).1))
     have inv : (fderiv ℝ G (w, z w) ∘L ContinuousLinearMap.inr ℝ P E).IsInvertible := by
-      rw [partial]
+      rw [partialDeriv]
       have rlt : (rate : ℝ) < 1 := by exact_mod_cast scalar_checks.2.2.2.2.1
       exact invertible_of_defect _ ((bound w hw _ (ball_subset_closedBall (spec w hw).1)).trans_lt rlt)
     let f := cd.implicitFunction order inv
     have fa : AnalyticAt ℝ f w := (cd.contDiffAt_implicitFunction order inv).analyticAt
     have fw : f w = z w := cd.implicitFunction_apply_self order inv
+    have fm : f w ∈ ball 0 (correctionRadius : ℝ) := fw.symm ▸ (spec w hw).1
     have fnear : ∀ᶠ v in 𝓝 w, f v ∈ ball 0 (correctionRadius : ℝ) :=
-      fa.continuousAt.tendsto (isOpen_ball.mem_nhds (fw ▸ (spec w hw).1))
+      fa.continuousAt.tendsto (isOpen_ball.mem_nhds fm)
     have feq : ∀ᶠ v in 𝓝 w, G (v, f v) = 0 := by
       simpa only [f, (spec w hw).2.1] using cd.eventually_apply_implicitFunction order inv
     refine ⟨f, fa, ?_⟩
-    filter_upwards [fnear.filter_mono nhdsWithin_le_nhds, feq.filter_mono nhdsWithin_le_nhds,
-      self_mem_nhdsWithin] with v vin veq vb
+    apply eventuallyEq_nhdsWithin_iff.mpr
+    filter_upwards [fnear, feq] with v vin veq vb
     exact ((spec v vb).2.2 _ (ball_subset_closedBall vin) veq).symm
   refine ⟨z, spec, ?_, ?_⟩
   · intro w hw
@@ -191,7 +193,8 @@ theorem extend_center_identity {F : Type*} [NormedAddCommGroup F] [NormedSpace �
 
 /-- The projected branch agrees with the local physical branch and consequently
 solves the full analytic residual throughout the published closed ball. -/
-theorem corrected_full_residual {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem corrected_full_residual [CompleteSpace P] [CompleteSpace E] [FiniteDimensional ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (G : P × E → E) (J : P → E → E →L[ℝ] E) (full : P × E → F)
     (smooth : ContDiff ℝ ω G) (fullSmooth : ContDiff ℝ ω full)
     (deriv : ∀ w ∈ closedBall 0 (sourceRadius : ℝ), ∀ z ∈ closedBall 0 (correctionRadius : ℝ),
@@ -234,6 +237,8 @@ theorem stored_envelope {F : Type*} [SeminormedAddCommGroup F]
   rw [split]
   refine ((norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans
     (add_le_add corrected center)) tangent)).trans_lt ?_
-  exact_mod_cast scalar_checks.2.2.2.2.2.2
+  have allowed := (Rat.cast_lt (K := ℝ)).mpr scalar_checks.2.2.2.2.2.2
+  push_cast at allowed
+  exact allowed
 
 end QatlibOpenQuestions.MUB6.SeedZeroEnvelope
