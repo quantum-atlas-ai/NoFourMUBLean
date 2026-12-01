@@ -41,6 +41,8 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18695 \
 
 接续运行 #18792 使用同一 56 批工作流，17:14 UTC 服务端确认验证提交 `92c5c5e56abb24ed80437ab5463ab87f4e0d5b9f`、首批 job 22822。此前没有成功的整批，故从 batch000 开始。后续若中断，读回程序先核已完成的连续回执及其摘要链，以 Gitea 的 `resume_from` 输入选择首个未完成批次，同一检出会按对象内容与源 SHA-256 验证已有分片。该运行取代 #18695。在上面的读回命令中改用编号 `18792` 并沿用同一回执目录即可。[接续运行及批次回执](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18792)
 
+#18792 随后在 3,072 MiB 的统一前置门槛停止，尚未运行变更后的 Lake 目标查询。该检出对自己 193,127 个单链接普通文件做了干净页回收（11,594,642,662 字节），cgroup 余量由 116 MiB 升到 2,293–2,296 MiB。接续 #18850 按实际阶段申请资源：准备和具名 M=12 原始区间各 2,048 MiB，三级原编号区间 2,176 MiB，连续物理消费者与模板适配阶段 2,880 MiB。各额定值同时传给单核监督器和余量检查；哈希完全相同的科学清单仍划分为原 56 批。18:18 UTC Gitea 已接收验证提交 `3fd213adfa8077a2d8295a910622db5515a0647a`，首批 job 22969。原始回执目录可直接将编号改为 `18850` 后续读回。[分阶段接续任务 #18850](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18850)
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
