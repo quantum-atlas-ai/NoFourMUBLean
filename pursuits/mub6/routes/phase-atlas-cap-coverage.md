@@ -44,4 +44,10 @@ python3 -B pursuits/mub6/experiments/batch_phase_atlas_spheres.py --binary /tmp/
 
 空输出目录将重新构造所有树。已有树会针对同一原始证书直接复核。指定 `--start I --stop J --skip-edge` 可拆分半开 seed 区间；省略 `--skip-edge` 同时复核 Fourier 边界。程序对缺孩子、越界的冠、顶点不属于冠、尾部额外数据或未完成分割返回失败。
 
+## 把整数树接回实球面
+
+`CapTree.check` 的叶对有理高度 $p/q$ 检查整数不等式 $q(v\cdot a)\ge0$、$q^2(v\cdot a)^2\ge p^2\sum a_i^2$。`CapTree.sound` 给出回到实域的数学保证：一个通过的树覆盖输入盒中所有正比例代表的方向。其证明把整数比较转到欧氏范数，再用顶点凸性和两个子盒的穷尽性。`coversSphere_of_faceTrees` 选取实向量绝对值最大的坐标并归一化到对应的有符号面，最后在实际半径上产生原始冠。全部中间蕴含都在 Lean 内证明。[反射检查器及可靠性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapTree.lean)
+
+seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`seed1892_tree_covers` 由 `by decide +kernel` 对整数测试求值，再调用八面定理；严格消费者给出对任意 $r>0$、$\sqrt{\sum_i w_i^2}=r$ 的真实球冠。目标 mathlib 版本下，对源码和严格消费者逐项联编，四个线性界定理与新树定理的公理集合均为 `propext`、`Classical.choice`、`Quot.sound`。[完整实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapPilot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasCapPilotRegression.lean) · [按编号导出 Lean 实例](../experiments/export_phase_atlas_cap_tree.py)
+
 完整 `EdgeAtlasCertificate` 还需要其余边界的核内证据、全部转移、各图的解析包络与 Stage C 排除、Fourier 图的图像及锚点、Tao 排除与最终组装。[上游末端定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean)

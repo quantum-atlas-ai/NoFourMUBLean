@@ -13,7 +13,7 @@ Coordinates and heights are taken from the original seed records, with a positiv
 denominator clearing the exact dyadic height. Indices are zero based.
 -/
 
-public section
+@[expose] public section
 
 namespace QatlibOpenQuestions.MUB6.SeedAtlas
 
