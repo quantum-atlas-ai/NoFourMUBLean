@@ -27,4 +27,9 @@ srcDir = "kernel_atlas/lean"
 name = "QatlibOpenQuestions"
 srcDir = "lean"
 roots = ["QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraph",
-         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData"]
+         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisModel",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixBridge",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge"]

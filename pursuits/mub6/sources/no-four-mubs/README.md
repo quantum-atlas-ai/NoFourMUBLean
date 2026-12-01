@@ -62,3 +62,5 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 `OQ/Greatest.lean` 在同一环境中用一份 `EdgeAtlasCertificate` 证明 $3$ 是相互无偏酉基的可达组数的最大元。这里的坐标类型与论文一样，都是两个三元集合之和。下界由三组明确的酉矩阵给出，任意更大家族通过限制到四组基得到矛盾。这一消费者的源文件已就绪，原版 Lean 4.33 的具名构建另记实际回执。[确切最大元](OQ/Greatest.lean) · [显式三基与上界接合](OQ/ThreeMatrixBases.lean)
 
 为在原版 4.33 Mathlib 上独立重放下界，随材料附上 OQ 锁定 Public Qatlib 的原始 `MUBProductBases.lean`，含原许可头。该文件 SHA-256 为 `725a5ef0204b10ced683d1550f0af9c7eb25f0ee45c28461a99d4501f04ad0d7`。还原脚本从中逐字提取两个未归一化矩阵 $H,K$ 和五个 Gram、单项模方及相对模方定理，用 Mathlib 导入和本消费者的命名空间包裹。生成文件 SHA-256 为 `5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa`。在 4.35 的固定 Mathlib 中，这段原始数值证明已经独立核验。另一次直接导入公开 Qatlib 的检查验证了三矩阵见证以及 `greatest_three_of_no_four` 的所有量词。[锁定的 Public 源文件](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Concepts/UnbiasedBases/ThreeBasis/MUBProductBases.lean) · [离线原件](qatlib-product-bases.lean.gz)
+
+同一材料还含 `greatest_complete_three_of_certificate`，其结论直接量化 $\mathbb C^6$ 的 Mathlib 完整复正交基、所有不同的基对与全部向量重叠。还原脚本逐字复用本仓五个只依赖 Mathlib 的坐标与酉矩阵模块。4.35 预检分别核过物理模型与两块矩阵模型的双向等价，以及由矩阵最大元得到完整基最大元的最终应用。上述消费者正在相同 4.33 原锁的构建队列中。[真正正交基的原锁消费者](OQ/OrthonormalMaximum.lean)
