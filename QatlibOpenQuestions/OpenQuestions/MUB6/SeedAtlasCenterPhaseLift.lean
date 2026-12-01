@@ -27,7 +27,7 @@ def dephase {R : Type*} [AddGroup R] (q : Matrix S S R) (i j : S) :=
 
 def withZero : S→P := ![0,0,1,2,3,4]
 
-private theorem exact_indices : ∀ i : S, i≠0 → rows (withZero i)=(0,i) := by decide +kernel
+theorem exact_indices : ∀ i : S, i≠0 → rows (withZero i)=(0,i) := by decide +kernel
 
 def proposal (i j : S) (cosine : Bool) : ℚ :=
   if i=0 then (if cosine then 1 else 0) else (angles (withZero i) j).coeff cosine

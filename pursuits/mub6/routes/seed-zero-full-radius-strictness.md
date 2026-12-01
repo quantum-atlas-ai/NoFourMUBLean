@@ -135,3 +135,11 @@ $$W-V=-WEV+(A^TA)^{-1}E^TP.$$
 对 $p(t)=tU_e+\tfrac12 t^2H_2$，记 $u=1.000251,\beta=1.319,x=1+10^{-10},s=u+r\beta$。在 $|t|\le r$ 时 $\|p'\|\le s$、$\|p''\|\le\beta$。以 $K_2,\ldots,K_5$ 表示上段二至五阶系数，则 $d\le(8/5)K_2x^2$，$a_2\le(8/5)x(K_3u^2+K_2\beta)$，$L_{3a}\le(8/5)x(K_4s^3+3K_3s\beta)$。沿预测曲线反复求导给出 $t_4\le(8/5)(K_4u^4+6K_3u^2\beta+3K_2\beta^2)$ 和 $L_5\le(8/5)(K_5s^5+10K_4\beta s^3+15K_3\beta^2s)$。这些是作用在方向上的上界；使用它们时只需泰勒公式沿原径向参数和正规测试方向求值。
 
 在原发布半径和预算上取 $\tau=0.0024$, $\mathrm{gap}_P=1/7500$, $\mathrm{gap}_U=1/4000$。将 $c,d,a_2,L_{3a},t_3,t_4,L_5$ 依次向上取整为 $3,6,16,55,4.5,110,500$。所得收缩率为 $0.405636813$，原点残差至多 $0.001250001$，严格自映射余量大于 $0.00017647$，存储相位误差至多 $0.009153334$，发表预算为 $0.009646268$。精确有理输出 SHA256 为 `a46a8e8f2ae792d34136ae9dc00d715cc03325d757049129b0bdb839cc025f49`。这些数值与推导还需要同所选中心的二阶残差、规范左逆扰动、三至五阶链式法则和 Banach 方程组成单个 Lean 消费者。最后从中心匹配解析芽延拓到完整闭椭球也仍需接入。此记录不改变完整 hC1 实例数。
+
+### 真实中心相位误差缩小到 $1/7500$
+
+第零种子原有的 76 个双倍角轨迹保存了 $2^{-84}$ 定点的末项。逐项核验第一行所涉及的实际角度后，起始余量可取 $2^{-61}$；连续十六次已验证的双倍角传播放大到 $2^{-29}$。与原 36 个复数矩形合并后，真实 $H_{ij}$ 到各自去相位参考指数的复距离至多 $1/130000$。取同一分支的相角再作双中心化，得到真实相角矩阵距离存储中心的 Frobenius 范数至多 $1/7500$。这提供了上一段完整预算中所用的 $\mathrm{gap}_P$。[细端点误差与真实相角](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSharpCenterGauge.lean)
+
+对左右闭盒的任意实际 $H$，逐个复数的模也可直接从矩形及原相位逼近控制。由 $\|H_{ij}\|\le1+1/8192$ 得到每项 $\|H_{ik}\overline{H_{lk}}\|\le1001/1000$。在这个盒的全部 15 个行对上，真实二阶 Gram 张量满足 $\|D^2F[u,v]\|\le(7/2)\|u\|_F\|v\|_F$；这里无需把每个迫定元素的模先定为 1。[真实物理权重的二阶界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasHessianWeights.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 的分源作用域严格核验在单核、4 GiB 限额通过，墙钟 432.07 秒，峰值 RSS 3,367,084 KiB。两组消费者都只列标准三公理，输入 SHA256 为 `b246f439400dc556fdc9b12ad422db3d3f1d35a48113155828d982eea8d6d9df`。[相位消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SharpCenterGaugeRegression.lean) · [二阶消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalHessianWeightsRegression.lean)
