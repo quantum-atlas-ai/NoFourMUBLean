@@ -12,11 +12,11 @@
     ],
     [
       513,
-      818
+      869
     ]
   ],
-  "last_completed_batch": 15,
-  "cloud_records": 404,
+  "last_completed_batch": 16,
+  "cloud_records": 455,
   "local_indices": [
     0,
     1892,
@@ -26,12 +26,12 @@
     2764,
     2772
   ],
-  "unique_spheres": 410,
+  "unique_spheres": 461,
   "released_spheres": 2776,
-  "next_batch": 16,
+  "next_batch": 17,
   "next_source_interval": [
-    818,
-    869
+    869,
+    null
   ],
   "requested_memory_mib": 2048,
   "first_supervisor_headroom_mib": 2036,
@@ -63,6 +63,7 @@
       869
     ],
     "requested_memory_mib": 2048,
-    "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository."
+    "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository.",
+    "first_window_conclusion": "success"
   }
 }
