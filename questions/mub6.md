@@ -59,7 +59,7 @@ Cárdenes Wuttig–Tindall 的 [Basic.lean](https://github.com/JoeyT1994/NoFourM
 | [itay-hen/mub6-certificate](https://github.com/itay-hen/mub6-certificate/tree/0addc6308763a30e022c5a0b020deb2e76c56be9) | 96 次单位根网格搜索及该网格得到的 1,920 个三基、四类代表的全连续向量不可扩展证书。连续变量覆盖只针对这些固定三基，不推出任意三基或任意四基的排除。 |
 | [Cloudhabil 的实际定理](https://github.com/Cloudhabil/mub6-obstruction-lean4/blob/3d7b14f09a2ea4ed06f5f1fc4979a60428a7340f/ToposMUB6Obstruction.lean) 与 [Lean_MUBs 的 `dim6_upper_bound`](https://github.com/gaius-julius-caesar21/Lean_MUBs/blob/61978aa5fca7899918446034901b6d788e9f2956/MUBsUpperBound.lean#L557-L560) | 前者只是自定义容量函数及有理数的计算等式、不含任意复 ONB 的模型桥；后者为 `HasMUBs 6 m → m ≤ 7`。二者均不能作为四基排除的依据。 |
 
-当前尚未完成的本仓义务是重构与独立核验：明确选用的外部证明版本、重放范围及可信计算边界，并补齐从实际全域证书到 Lean 证书实例的接入。外部已有匹配原题的完整数学证明，与本仓尚未让全部实际证书接受 Lean 内核检查可以同时成立；本次来源登记不启动新的证书计算，不改写独立评价，也不将原题扩大为“无需计算证书的纯解析证明”。
+本仓正将论文的实际证书逐项变成 Lean 证明。完整正交基的三基下界、全域证书推出的三基最大元，以及每个已重放实例的覆盖范围均在下文列出。原题的端点是一个没有证书参数的最大元定理。[全域研究记录](../pursuits/mub6/proof-plan.md#kernel-atlas)
 
 ## 原始命题
 
