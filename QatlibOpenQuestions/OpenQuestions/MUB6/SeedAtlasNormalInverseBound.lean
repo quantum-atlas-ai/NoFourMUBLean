@@ -114,8 +114,8 @@ theorem box_expands (a : Matrix K N ℝ) (h : ∀ i j, |lift reference i j-a i j
 
 noncomputable def canonicalLeft (a : Matrix K N ℝ) : Matrix N K ℝ := (aᵀ*a)⁻¹*aᵀ
 
-private theorem projected_length (a : Matrix K N ℝ) (unit : IsUnit (aᵀ*a).det) (y : K→ℝ) :
-    length (a*ᵥ(canonicalLeft a*ᵥy)) ≤ length y := by
+theorem projected_and_residual (a : Matrix K N ℝ) (unit : IsUnit (aᵀ*a).det) (y : K→ℝ) :
+    length (a*ᵥ(canonicalLeft a*ᵥy)) ≤ length y ∧ length (y-a*ᵥ(canonicalLeft a*ᵥy))≤length y := by
   let x := canonicalLeft a*ᵥy
   let v := a*ᵥx
   have eq : aᵀ*ᵥ(y-v)=0 := by
@@ -134,15 +134,19 @@ private theorem projected_length (a : Matrix K N ℝ) (unit : IsUnit (aᵀ*a).de
     intro i _
     ring
   rw [orth,mul_zero,add_zero] at e
-  apply Real.sqrt_le_sqrt
-  change energy v ≤ energy y
-  linarith only [e,energy_nonneg (y-v)]
+  constructor
+  · apply Real.sqrt_le_sqrt
+    change energy v ≤ energy y
+    linarith only [e,energy_nonneg (y-v)]
+  · apply Real.sqrt_le_sqrt
+    change energy (y-v) ≤ energy y
+    linarith only [e,energy_nonneg v]
 
 /-- Euclidean induced norm of the exact Gram left inverse on every entry of the certified source box. -/
 theorem inverse_norm (a : Matrix K N ℝ) (h : ∀ i j, |lift reference i j-a i j| ≤ 1/256) (y : K→ℝ) :
     length (canonicalLeft a*ᵥy) ≤ (8/5)*length y := by
   have p := (enclosed_gram a h).2.1
-  have c := (box_expands a h (canonicalLeft a*ᵥy)).trans (projected_length a (isUnit_iff_ne_zero.mpr p) y)
+  have c := (box_expands a h (canonicalLeft a*ᵥy)).trans (projected_and_residual a (isUnit_iff_ne_zero.mpr p) y).1
   linarith only [c]
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed0
