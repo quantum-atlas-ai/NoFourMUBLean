@@ -13,7 +13,7 @@ finite set of labels. A single vertex of one proposed basis suffices to
 exclude the second basis.
 -/
 
-public section
+@[expose] public section
 
 namespace QatlibOpenQuestions.OpenQuestions.MUB6.StageCGraphColorCover
 
