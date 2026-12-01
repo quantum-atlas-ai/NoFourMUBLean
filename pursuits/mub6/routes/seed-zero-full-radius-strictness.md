@@ -209,3 +209,9 @@ Lean 已逐一对上来源中的 15 对行和每对的实、虚部。去掉首�
 实际切向列取 $V M_\theta+X Z_1$，二次列取 $X Z_2$。冻结正规矩阵的四个种子坐标全为零，$V$ 在这四个坐标上为恒等矩阵。Lean 对任意实参数及任意正规修正，证明该相位图的四个去相位坐标恰是中心加 $M_\theta w$，且居中性保持。将这条恒等式代入真实分块矩阵和距离界，得到同一正规根在原闭球上同时满足 36 项单位模、真实正交 Gram、四个源种子相位与严格的原存储框架误差。定理完整列出两组正规方程界、中心附近实际完成块的条件和二次项与存储误差界；要交付原球的 `RepO` 和 `hC1`，还须核实这些输入及整球定向。
 
 4.35 单核 4 GiB 限额从源重放 236.66 秒、峰值 2,322,476 KiB、退出码 0，联合源码 SHA-256 为 `7d0c55ec6d0eef2f49fd8b39015dbd321b9c5c5469313c4d99035fbafa80fb33`。完整消费者传递公理仅三项标准公理。[四相位保持与真实冻结框架](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceChartCoordinates.lean) · [同一相位图上的闭球结论与全部假设](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean)
+
+### 原第 0 个完整闭椭球上两种签名的方向
+
+Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转置不变性、发布的 $R_S=4(\Im T_S)^2$ 和原中心左右侧管放在同一条严格证明中。对全参数球内连续、逐点解原六个实方程的两支侧行，判别式严格为正首先排除 $g=0$，再由 $|h_S|^2=g$ 排除侧矩阵奇异。横竖两侧的 $|\Im T_S|$ 均大于 2。闭欧氏参数球连通，连续实值签名不能从原中心的符号越过零。对上游实际按列置换的 permanent 与共轭乘积构成的 $\psi$，结论是全半径 $\Im\psi(B)>2$ 且 $\Im\psi(C)<-2$。这里 $C$ 是来源中的转置下侧块。要求的连续两支、原方程和起点位于两个原闭管均列在定理中。构造完整匹配分支仍属原 hC1 的独立义务。[平方恒等与连通延拓](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignatureContinuation.lean) · [实际完整椭球消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedZeroOrientation.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 将相同源 $R$ 的全数值格、实际源双侧中心管及上述连续结论按各文件作用域在同次执行内从源核验通过，558.24 秒、3,182,864 KiB，单核和 4 GiB。最终声明 `SignatureContinuation.full_seed0_published_signs` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。完整联编输入 SHA256 为 `04db6b928d53adf79fc8e9acb4595d1f2c2ab24370cff0cc22443f83ac49ee05`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroFullSignsRegression.lean)
