@@ -1,0 +1,39 @@
+{
+  "original_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "source_seed": 0,
+  "verified_commit": "54ae622ca2041c4a88b8b79482e4c79eea6eadb4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "theorems": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.norm_dividedPhase",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.divided_factor",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.hasDerivAt_row",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.raw_difference",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.squared_derivative_difference",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.physical_packed_difference"
+  ],
+  "meaning": "For each of the fifteen unordered physical row pairs, the six complex frozen source products give the true directional derivative on raw phase increments. Its difference from the derivative at zero is exactly a bilinear form with modified coefficients of unchanged norm bound. For the original side tubes and actual canonical left inverse W, the Euclidean length of the W-projected difference of the thirty real components is at most (28/5) sqrt(energy a) sqrt(energy u). Each energy is the sum of all 36 squared real phase entries.",
+  "sources_sha256": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasDirectPhaseVariation.lean": "32a68db7e8b0339e279a5dcc4ca78db5f4bb1b20d994812fe2ec24d11e5a96e9",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasDirectDerivativeVariation.lean": "70519af153ae06d3da33d653645664756e35883eb5c964ff544ede01fc3c94cb",
+    "verification/QatlibOpenQuestionsTests/MUB6DirectDerivativeRegression.lean": "f70f38130e7661bb670aa89575d6b88a074dcb81604f8d022325aeac8b4138ad"
+  },
+  "scoped_scientific_source_sha256": "726a355a0c3f839f81d0e8dc4c0cba3fcc2a68def784e176bffed7ded943e5ad",
+  "verification": {
+    "exit_code": 0,
+    "axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsed_seconds_including_pool_queue": 454.52,
+    "user_cpu_seconds": 372.24,
+    "max_process_rss_kib": 3933520,
+    "workers": 1,
+    "memory_budget_mib": 4096
+  },
+  "remaining_for_first_direct_tube": [
+    "Identify the Fr\u00e9chet derivative of the original 21-dimensional normalMap on its actual normal argument with precisely these projected directional derivatives and identify its center action on the frozen columns with W J = I.",
+    "Apply the true tangent, Hessian and frozen normal frame bounds to the physical displacement and direction on the original parameter ball and the chosen normal tube.",
+    "Supply the uniform predictor residual on the same four-parameter ball to the analytic graph and signed-enclosure consumer."
+  ]
+}
