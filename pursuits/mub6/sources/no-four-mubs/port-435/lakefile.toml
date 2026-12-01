@@ -26,3 +26,9 @@ srcDir = "lean/Step1Gen/lean"
 [[lean_lib]]
 name = "KernelAtlas"
 srcDir = "kernel_atlas/lean"
+
+[[lean_lib]]
+name = "QatlibOpenQuestions"
+srcDir = "lean"
+roots = ["QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraph",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData"]

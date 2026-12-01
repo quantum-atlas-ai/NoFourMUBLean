@@ -68,6 +68,7 @@ def lean_input(graph: dict) -> str:
         raise ValueError("graph does not have the certified dimensions")
     pairs = ", ".join(f"({v}, {w})" for v, w in graph["edges"])
     colours = ", ".join(map(str, graph["colours"]))
+    rows = ",\n    ".join("⟨#[" + ", ".join(map(str, row)) + "], rfl⟩" for row in graph["centres"])
     return f"""/-!
 oq_supports: mub6
 
@@ -81,6 +82,10 @@ def edges : List (Fin 155 × Fin 155) := [{pairs}]
 
 /-- A colouring supplied as a witness and checked against each edge. -/
 def colours : Array (Fin 3) := #[{colours}]
+
+/-- Finest-grid bin coordinates of the midpoint of each label, in the checker ordering. -/
+def centreBins : Vector (Vector ℕ 5) 155 := ⟨#[
+    {rows}], rfl⟩
 
 end Qatlib.MUB.TaoGraph
 """
