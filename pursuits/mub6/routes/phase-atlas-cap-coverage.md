@@ -59,3 +59,12 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 完整 `EdgeAtlasCertificate` 还需要其余边界的核内证据、全部转移、各图的解析包络与 Stage C 排除、Fourier 图的图像及锚点、Tao 排除与最终组装。[上游末端定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean)
 
 **衔接 C1 时的第一个数值输入。** 上游的 `certify_c1` 先尝试整球法，失败后才把图细分。公开 Arb 回执的 2,775 个 seed 全部记录 `c1_boxes=0`。整球法首先从水平相位中心 `P` 的去相位形式选出横、纵两个侧块，每块须在 6 个实相位变量上解一个方程组。上游 `certified_side` 数值精化中心，取 $\varepsilon=2^{-100}$，用近似逆 $Y$ 验证闭盒中的 $q=\sup\|I-YJ\|_\infty<1$ 以及 $\|YF(p)\|_\infty+q\varepsilon<\varepsilon$。Lean 重放这一路线需要从原相位重建或导出可核的中心、$Y$、指数函数和雅可比区间；现有源文件提供程序与原图参数，逐 seed 回执则保存摘要。OQ 的 `image_contains_zero` 以已知 $F(x)=0$ 为前提证明零点落在估计盒中；要恢复论文的中心侧块，还需构建闭盒内实际零点并认证分支，随后验证整球余项与朝向。[整球与 fallback 的选择](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/seedcert.py#L621-L638) · [六维中心证书](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L142-L162) · [上游回执](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/results/arb_receipt.json) · [现有零点包络引理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/MUB6RationalKrawczyk.lean)
+
+2026-12-01 对 seed 0 重跑固定版本的 `centre_sides` 与 `wholeball_c1`。在两次 `certified_side` 正常返回时，只读捕获各自的六维中心 $p$、$6\times6$ 近逆 $Y$、$F(p)$ 的六个实区间、整盒 $J$ 的 36 个实区间及 $q,b$ 的保守上界。下列数值取自 224-bit Arb。压缩原件保留带符号尾数和二进制指数构成的精确 dyadic 数，两侧的相位次序及指数表均记录在内。[完整双侧见证](../notes/no-four-mubs-seed0-center-sides.json.gz) · [重放及精确算术复核脚本](../experiments/capture_atlas_center_sides.py)
+
+| seed 0 的侧块 | $q$ 上界（十进制近似） | $b=\|YF(p)\|_\infty$ 上界（十进制近似） | $\varepsilon$ |
+| --- | ---: | ---: | ---: |
+| 横侧 | $8.726893\times10^{-30}$ | $8.286109\times10^{-67}$ | $2^{-100}$ |
+| 纵侧（中间两个种子相位互换） | $9.509672\times10^{-30}$ | $7.323552\times10^{-67}$ | $2^{-100}$ |
+
+独立用有理端点对每个矩阵项重做区间乘加，得到 $\|I-YJ\|_\infty\le q<1$ 和 $\|YF(p)\|_\infty\le b$，且 $b+q\varepsilon<\varepsilon$；这里以捕获的实区间为输入。整球重放还得到余项上界 `0.007185389799358612`，小于原图预算 `0.009646268240401103`。上游回执的上界 `0.0071853897993586135` 与本机末位略有差异，两次均在同一预算内。原始三角函数、整盒雅可比区间以及从双侧根到整球的推导仍待 Lean 内核核验。重放时使用 Python 3.12、numpy 2.2.6、python-flint 0.9.0；在此环境运行 `python3 -B pursuits/mub6/experiments/capture_atlas_center_sides.py /path/to/pinned/NoFourMUBS /tmp/seed0-c1.json.gz`。
