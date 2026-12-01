@@ -38,3 +38,7 @@ qatlib-env run --no-prepare -- lake lean .lake/TangentSeed0.lean
 python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/MUB6CompleteBasisCheck.lean verification/QatlibOpenQuestionsTests/MUB6AtlasMaximumRegression.lean
 qatlib-env run --jobs 1 --lean-threads 1 --no-prepare -- lake --no-build lean .lake/MUB6CompleteBasisCheck.lean
 ```
+
+### 两个依赖全量数值作业的下游消费者
+
+[TaoSourceObstruction.lean](TaoSourceObstruction.lean) 读取后三级生成的 `TaoRefinedSuite.Terminal`，将任意六个平坦无偏向量逐个送入真实标签球，再排除正交六元组。[Seed0SourceLabelObstruction.lean](Seed0SourceLabelObstruction.lean) 读取 `Seed0PairRows.AllRows` 与全体着色证明，结论量化每列都在实际种子零标签球中的两组向量。生成模块的确切名字与源 SHA 在对应清单中。两份下游源的完整验收都要求实际导入生成模块，再运行严格公理检查。目前保留为待核接合点。[Tao 56 批](../notes/tao-original-refinements/README.md) · [种子零 35 批](../notes/seed0-physical-row-runs.md) · [具体着色输入](../notes/seed0-physical-coloring-verification.json)
