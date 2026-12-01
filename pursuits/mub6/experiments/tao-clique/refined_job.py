@@ -122,11 +122,24 @@ def saved_object(record, module):
     return object_roots()[ref["root"]] / relative
 
 
-def build_object(module):
-    """Build Lake's actual olean facet, including a direct hit in its native artifact cache."""
-    memory = os.environ.get("QATLIB_MEMORY_BUDGET", "3221225472")
+def module_environment(module, tag):
+    env = os.environ.copy()
+    memory = env.get("QATLIB_MEMORY_BUDGET", "3221225472")
     if not memory.isdecimal() or not 1024**3 <= int(memory) <= 3 * 1024**3:
         raise ValueError("outside the frozen one-thread runner allocation")
+    maximum = int(memory)
+    if tag == "TAO_REFINEMENT":
+        short = module.rsplit(".", 1)[-1]
+        if re.fullmatch(r"TaoM12OriginalRange[0-7]", short):
+            maximum = min(maximum, 2048 * 1024**2)
+        elif re.fullmatch(r"Range(24|48|96)From[0-9]+", short):
+            maximum = min(maximum, 2176 * 1024**2)
+    env["QATLIB_MEMORY_BUDGET"] = env["QATLAS_MEMORY_BUDGET"] = str(maximum)
+    return env
+
+
+def build_object(module, env):
+    """Build Lake's actual olean facet, including a direct hit in its native artifact cache."""
     cmd = [
         "qatlib-env",
         "--project",
@@ -139,7 +152,7 @@ def build_object(module):
         "--lean-threads",
         "1",
         "--memory-budget",
-        memory,
+        env["QATLIB_MEMORY_BUDGET"],
         "--",
         "lake",
         "--json",
@@ -147,7 +160,7 @@ def build_object(module):
         "+" + module + ":olean",
     ]
     outputs = []
-    with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True) as child:
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, env=env) as child:
         for line in child.stdout:
             print(line, end="", flush=True)
             if line.strip().startswith('"'):
@@ -192,15 +205,19 @@ def run_module(module, lock, receipts):
         old_proof,
         flush=True,
     )
-    subprocess.run([sys.executable, str(HERE / "mub6-private-cache.py")], check=True)
+    env = module_environment(module, tag)
+    subprocess.run(
+        [sys.executable, str(HERE / "mub6-private-cache.py")], check=True, env=env
+    )
     start = time.monotonic()
-    out, ref = build_object(module)
+    out, ref = build_object(module, env)
     after = time.monotonic()
     result = {
         "module": module,
         "source_sha256": sha,
         "olean_sha256": digest(out),
         "olean_ref": ref,
+        "memory_mib": int(env["QATLIB_MEMORY_BUDGET"]) // 1024**2,
         "object_bytes": out.stat().st_size,
         "prior_artifact_bound": old_proof,
         "elapsed_s": round(after - start, 3),
@@ -222,6 +239,7 @@ def run_module(module, lock, receipts):
     subprocess.run(
         [sys.executable, str(HERE / "mub6-private-cache.py"), "--after-stage"],
         check=True,
+        env=env,
     )
     return result
 
