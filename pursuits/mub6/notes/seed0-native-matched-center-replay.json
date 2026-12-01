@@ -90,7 +90,22 @@
         "fourier": 3072
       },
       "workers": 1,
-      "mathlib_cache_restores_per_project": 1
+      "mathlib_cache_restores_per_project": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "ended_at": "2026-12-01T20:14:57Z",
+      "preflight_memory_mib": 9696,
+      "verified_original_package_pins": 10,
+      "stopping_stage": "qatlib-env prepare rejected the symlinked .lake/packages root before preparing or building any module"
+    },
+    {
+      "id": 18909,
+      "job": 23466,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18909/jobs/23466",
+      "head": "283ccb7c8f63537d346e27a5426796ddc30f26ed",
+      "submitted_at": "2026-12-01T20:21:50Z",
+      "scope": "Same specified and Fourier targets and original two source closure fingerprints as run 18896. The combined project prepares its dependencies in its own real directory under the same private lock.",
+      "status_at_submission": "queued"
     }
   ],
   "shared_toolchain_installation": {
