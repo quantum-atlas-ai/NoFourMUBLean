@@ -29,8 +29,8 @@ def canonical(data):
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
-def remote_workflow(count):
-    first = """name: Verify complete Tao refinements
+def remote_workflow(count, *, name="Verify complete Tao refinements", group="oq-mub6-refined-serial", lane=LANE, index="TAO_JOB_INDEX"):
+    first = f"""name: {name}
 on:
   workflow_dispatch:
     inputs:
@@ -39,7 +39,7 @@ on:
         required: false
         default: '0'
 concurrency:
-  group: oq-mub6-refined-serial
+  group: {group}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source .gitea/scripts/runner-checkout.sh mub6-tao-profiles
+          source .gitea/scripts/runner-checkout.sh @LANE@
           if [[ -d "$runner_home/elan/bin" ]]; then export PATH="$runner_home/elan/bin:$PATH"; fi
           export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$runner_home/lake-cache}"
           export MATHLIB_CACHE_DIR="${MATHLIB_CACHE_DIR:-$runner_home/xdg-cache/mathlib}"
@@ -75,7 +75,7 @@ jobs:
             tail -c 2500 "$RUNNER_TEMP/mub6-refined-prepare.log"
             grep -Eq 'WORKSPACE_FAILED: [0-9]+ cold modules exceed configured limit' "$RUNNER_TEMP/mub6-refined-prepare.log"
           fi
-          python .gitea/scripts/refined_job.py run "$TAO_JOB_INDEX"
+          python .gitea/scripts/refined_job.py run "$@INDEX@"
         env:
           QATLIB_OQ_TOOLS_GH_PROXY: https://ghfast.top/
           QATLIB_GITHUB_PREFIX: https://ghfast.top/
@@ -89,6 +89,7 @@ jobs:
           QATLAS_POOL_BUDGET_MIB: '24576'
           QATLAS_POOL_CPU: '4'
 """
+    steps = steps.replace("@LANE@", lane).replace("@INDEX@", index)
     parts = [first]
     for i in range(count):
         parts.append(f"  batch{i:03}:\n")
@@ -107,7 +108,7 @@ jobs:
                 "    if: ${{ " + condition + " }}\n",
                 "    runs-on: qatlas-oq-build\n",
                 "    timeout-minutes: 60\n",
-                f"    env:\n      TAO_JOB_INDEX: '{i}'\n",
+                f"    env:\n      {index}: '{i}'\n",
                 steps if not i else "    steps: *refinement_steps\n",
             ]
         )

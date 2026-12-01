@@ -31,10 +31,10 @@ def all_jobs(api, base):
     return sorted(by_id.values(), key=lambda j: j["id"])
 
 
-def get_receipt(job_id):
+def get_receipt(job_id, marker=MARKER):
     cmd = ["qatlib-forge", "logs", "--platform", "gitea", "--repo", REPO, str(job_id)]
     records = json.loads(subprocess.check_output(cmd, text=True))["text"].splitlines()
-    found = [line.split(MARKER, 1)[1] for line in records if MARKER in line]
+    found = [line.split(marker, 1)[1] for line in records if marker in line]
     if not found:
         raise ValueError(f"no retained job receipt in job {job_id}")
     digest, raw = found[-1].split(" ", 1)
@@ -95,7 +95,8 @@ def state(run_id, lock, schedule, dest):
                 raise ValueError("changed local receipt")
         elif i in matches and matches[i].get("conclusion") == "success":
             job = matches[i]
-            digest, obj = get_receipt(job["id"])
+            marker = lock.get("receipt_tag", "TAO_REFINEMENT") + "_JOB_OK "
+            digest, obj = get_receipt(job["id"], marker)
             validate(i, obj, lock, schedule, previous)
             stored = {
                 "run_id": run_id,
@@ -106,8 +107,9 @@ def state(run_id, lock, schedule, dest):
             tmp = f.with_suffix(".tmp")
             tmp.write_text(json.dumps(stored, indent=2) + "\n")
             tmp.replace(f)
+            domain = schedule.get("unit", f"M={obj['level']} source candidates")
             print(
-                f"verified job {i} source candidates [{obj['start']},{obj['stop']}) in M={obj['level']} with {len(obj['outputs'])} actual named artifacts",
+                f"verified job {i} {domain} [{obj['start']},{obj['stop']}) with {len(obj['outputs'])} actual named artifacts",
                 flush=True,
             )
         else:
