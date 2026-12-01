@@ -89,3 +89,9 @@ OQ 的两份消费者直接导入固定上游的 `NoFourMUBs.L1.Existence` 与 `
 对原中心双侧闭盒中的任意两点，36 个迫定矩阵元素均落在对应参考相位的距离 $1/8192$ 内。取邻近的实相角，逐项得到 $H_{ij}=|H_{ij}|\exp(iq_{ij})$。双中心化是 Frobenius 范数下的收缩，因此双中心化相角到上游实际存储矩阵的 Frobenius 距离至多 $11/5000$。放宽该参数与三阶项至 $8$ 后，整球的有理标量判据仍通过。将这一中心相角表示用于原矩阵全部元素的平坦性，仍需要九个迫定元素的单位模证明。[实际相位规范](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterGauge.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalCenterGaugeRegression.lean)
 
 2026-12-01 在 OQ Lean 4.35.0 共享池单核、4 GiB 限额中，按各源独立作用域联编两项证明和消费者，输入 SHA256 为 `9722b0fd1f6c751633e3115324ce76db006a510ca8d87e9d2da95e43125e326f`。用时 223.51 秒，峰值 RSS 3,449,864 KiB。消费者严格检查的声明均只依赖三项标准公理。
+
+### 实际中心的规范左逆及投影二阶、三阶界
+
+把两个侧闭盒给出的 36 项复数矩形与 21 个冻结方向相乘，得到真实 $30\times21$ 正规 Jacobian 对原参考矩阵的逐项误差至多 $1/256$。21 个 LDLᵀ 主元给出的 $8/5$ 规范左逆范数界因此适用于真实 $W$。对于任意相位矩阵和实方向，把 Gram 二阶、三阶表达式的 15 个复值依原顺序打包为 30 个实数，所得投影的欧氏多线性界分别为 $6$ 和 $8$。把三阶界放宽到 $8$ 后种子 0 的整球有理判据仍通过。高阶预测框架与原存储二阶模型的误差仍须接入核验。[真实左逆](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalInverse.lean) · [投影变化界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedVariation.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalProjectedDerivativeRegression.lean)
+
+2026-12-01 在 Lean 4.35.0 单核、4 GiB 限额下，按各源独立作用域联编通过。输入 SHA256 为 `75eb3ecd2dde7889eb061d3a8a3bdd6b5a4289ef72b134dfb44be5bf9e7ddeaa`，耗时 345.88 秒，峰值 RSS 3,987,632 KiB，实际数值界与连续投影各声明均通过标准三公理检查。
