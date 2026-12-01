@@ -172,6 +172,28 @@ def materialize(directory):
     }
 
 
+def row_workflow():
+    return remote_workflow(
+        JOBS,
+        name="Verify physical edges for all seed-0 labels",
+        group="oq-mub6-seed0-physical-rows",
+        lane=LANE,
+        index="SEED0_JOB_INDEX",
+        memory_mib=2880,
+        prepare_only=True,
+    )
+
+
+def row_cache_helper():
+    template = git_bytes(VERIFIER, ".gitea/scripts/mub6-private-cache.py").decode()
+    old_lane = "mub6-tao-profiles"
+    if template.count(old_lane) != 2 or template.count("MINIMUM = 3072") != 1:
+        raise ValueError("unexpected frozen private-checkout helper")
+    return template.replace(old_lane, LANE).replace(
+        "MINIMUM = 3072", 'MINIMUM = 2048 if "--prepare-only" in sys.argv else 2880'
+    )
+
+
 def package(output, directory, plan):
     head = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=SCIENCE, text=True
@@ -266,20 +288,8 @@ def package(output, directory, plan):
     (scripts / "refined_job.py").write_bytes(
         git_bytes(head, "pursuits/mub6/experiments/tao-clique/refined_job.py")
     )
-    helper = git_bytes(VERIFIER, ".gitea/scripts/mub6-private-cache.py").decode()
-    old_lane = "mub6-tao-profiles"
-    if helper.count(old_lane) != 2:
-        raise ValueError("unexpected frozen private-checkout helper")
-    (scripts / "mub6-private-cache.py").write_text(helper.replace(old_lane, LANE))
-    (workflows / "build.yml").write_text(
-        remote_workflow(
-            len(plan["jobs"]),
-            name="Verify physical edges for all seed-0 labels",
-            group="oq-mub6-seed0-physical-rows",
-            lane=LANE,
-            index="SEED0_JOB_INDEX",
-        )
-    )
+    (scripts / "mub6-private-cache.py").write_text(row_cache_helper())
+    (workflows / "build.yml").write_text(row_workflow())
     return lock
 
 

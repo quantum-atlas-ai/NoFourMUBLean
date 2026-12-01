@@ -26,7 +26,7 @@ def canonical(data):
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
-def remote_workflow(count, *, name="Verify complete Tao refinements", group="oq-mub6-refined-serial", lane=LANE, index="TAO_JOB_INDEX"):
+def remote_workflow(count, *, name="Verify complete Tao refinements", group="oq-mub6-refined-serial", lane=LANE, index="TAO_JOB_INDEX", memory_mib=3072, prepare_only=False):
     first = f"""name: {name}
 on:
   workflow_dispatch:
@@ -87,6 +87,12 @@ jobs:
           QATLAS_POOL_CPU: '4'
 """
     steps = steps.replace("@LANE@", lane).replace("@INDEX@", index)
+    if not 1024 <= memory_mib <= 3072:
+        raise ValueError("unsupported runner allocation")
+    steps = steps.replace("3221225472", str(memory_mib * 1024**2))
+    if prepare_only:
+        steps = steps.replace("python .gitea/scripts/mub6-private-cache.py\n",
+                              "python .gitea/scripts/mub6-private-cache.py --prepare-only\n")
     parts = [first]
     for i in range(count):
         parts.append(f"  batch{i:03}:\n")

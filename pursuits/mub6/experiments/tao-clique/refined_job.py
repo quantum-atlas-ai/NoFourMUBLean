@@ -124,6 +124,9 @@ def saved_object(record, module):
 
 def build_object(module):
     """Build Lake's actual olean facet, including a direct hit in its native artifact cache."""
+    memory = os.environ.get("QATLIB_MEMORY_BUDGET", "3221225472")
+    if not memory.isdecimal() or not 1024**3 <= int(memory) <= 3 * 1024**3:
+        raise ValueError("outside the frozen one-thread runner allocation")
     cmd = [
         "qatlib-env",
         "--project",
@@ -136,7 +139,7 @@ def build_object(module):
         "--lean-threads",
         "1",
         "--memory-budget",
-        "3GiB",
+        memory,
         "--",
         "lake",
         "--json",
