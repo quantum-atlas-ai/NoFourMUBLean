@@ -1,6 +1,8 @@
 """Export Lean inputs and original-index ranges from the fixed, source-ordered M=12 transport."""
 
 import argparse
+import hashlib
+import json
 from pathlib import Path
 
 from m12_transport import DEFAULT_PROFILES, EXPONENTS, ORDER, PERMS, profile_level, read
@@ -145,6 +147,73 @@ def shard(data, lo, hi, step):
     return "\n".join(lines)
 
 
+def all_ranges(data, output):
+    """Emit eight actual modules, one full-domain consumer, and their byte-level manifest."""
+    output.mkdir(parents=True, exist_ok=True)
+    intervals = [(i, i + ORDER // 8) for i in range(0, ORDER, ORDER // 8)]
+    files = {}
+    names = []
+    for i, (lo, hi) in enumerate(intervals):
+        filename = f"TaoM12OriginalRange{i}.lean"
+        text = shard(data, lo, hi, 256)
+        (output / filename).write_text(text)
+        files[filename] = hashlib.sha256(text.encode()).hexdigest()
+        names.append(f"QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange{i}")
+    lines = [
+        "module",
+        "",
+        *["public import " + k for k in names],
+        "import Lean.Util.CollectAxioms",
+        "",
+        "/-!",
+        "# Complete classification of all original M=12 Tao boxes",
+        "",
+        "oq_supports: mub6",
+        "-/",
+        "",
+        "public section",
+        "",
+        "namespace QatlibOpenQuestions.MUB6.TaoM12",
+        "",
+        "theorem all_originals (n : Fin 248832) (hp : survivingParent n.val = true) :",
+        "    (∃ k : Fin 24240, retainedId k = n.val) ∨",
+        "      ∃ j : Fin 747, ∃ c : Fin 6, ∃ p : Fin 5 ≃ Fin 5, ∃ neg : Bool, ∃ w : Fin 5 → ℤ,",
+        "        OriginalMatch n.val c j p neg w := by",
+    ]
+
+    def split(first, after, indent):
+        if after == first + 1:
+            lo, hi = intervals[first]
+            lines.append(
+                indent
+                + f"exact Range{lo}to{hi}.classified n.val (by omega) (by omega) hp"
+            )
+            return
+        middle = (first + after) // 2
+        lines.append(indent + f"by_cases h{middle} : n.val < {intervals[middle][0]}")
+        for a, b in ((first, middle), (middle, after)):
+            lines.append(indent + "·")
+            split(a, b, indent + "  ")
+
+    split(0, len(intervals), "  ")
+    lines.extend(
+        [
+            "",
+            "run_cmd do",
+            "  for ax in ← Lean.collectAxioms ``all_originals do",
+            '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom: {ax}"',
+            "",
+            "end QatlibOpenQuestions.MUB6.TaoM12",
+            "",
+        ]
+    )
+    text = "\n".join(lines)
+    path = output / "TaoM12AllOriginals.lean"
+    path.write_text(text)
+    files[path.name] = hashlib.sha256(text.encode()).hexdigest()
+    return {"source_count": ORDER, "ranges": intervals, "files_sha256": files}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive", type=Path)
@@ -156,8 +225,16 @@ if __name__ == "__main__":
     d.add_argument("hi", type=int)
     d.add_argument("output", type=Path)
     d.add_argument("--step", type=int, default=256)
+    d = sub.add_parser("full")
+    d.add_argument("output", type=Path)
+    d.add_argument("manifest", type=Path)
     args = cli.parse_args()
     data = read(args.archive)
+    if args.mode == "full":
+        args.manifest.write_text(
+            json.dumps(all_ranges(data, args.output), indent=2) + "\n"
+        )
+        raise SystemExit
     args.output.write_text(
         base(data, profile_level(DEFAULT_PROFILES)["profiles"])
         if args.mode == "data"
