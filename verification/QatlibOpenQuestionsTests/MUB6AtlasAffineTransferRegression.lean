@@ -1,6 +1,6 @@
 module
 
-import QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer
+import QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransferWinding
 import Lean.Util.CollectAxioms
 
 /-! # Kernel regression for the cap from seed 0 to seed 11. -/
@@ -15,7 +15,8 @@ example (z : Fin 5 → ℝ) (hunit : ∑ i, (z i)^2 = 2) (h1 : z 4 = 1)
 run_cmd do
   let permitted := [``propext, ``Classical.choice, ``Quot.sound]
   for theoremName in [``FirstCap.check, ``FirstCap.frame_eq, ``FirstCap.maps_inside, ``FirstCap.maps_unit_cap,
-      ``interpolate_inside] do
+      ``interpolate_inside, ``Seed1127Cap5.Lower.frame_eq, ``Seed1127Cap5.Upper.frame_eq,
+      ``Seed1127Cap5.pi_interpolation, ``Seed1127Cap5.frame_at_pi, ``Seed1127Cap5.maps_inside_pi] do
     for axiomName in (← Lean.collectAxioms theoremName) do
       unless axiomName ∈ permitted do
         throwError "{theoremName} uses {axiomName}"
