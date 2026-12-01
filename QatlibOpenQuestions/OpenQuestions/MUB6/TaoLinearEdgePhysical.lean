@@ -19,11 +19,17 @@ open TaoPhaseGrid Qatlib.MUB.TaoGraph
 noncomputable def phasor (z : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((2 * Real.pi * z : ℝ) : ℂ))
 
-private theorem phasor_add (s t : ℝ) : phasor (s+t) = phasor s * phasor t := by
+theorem phasor_add (s t : ℝ) : phasor (s+t) = phasor s * phasor t := by
   unfold phasor
   rw [← Complex.exp_add]
   push_cast
   ring_nf
+
+theorem phasor_int (n : ℤ) : phasor n = 1 := by
+  unfold phasor
+  convert Complex.exp_int_mul_two_pi_mul_I n using 2
+  push_cast
+  ring
 
 private theorem star_phasor (t : ℝ) : star (phasor t) = phasor (-t) := by
   unfold phasor
@@ -54,12 +60,7 @@ private theorem difference_phase (a b : ℕ) (ha : a < 96) :
     simp only [differenceIndex, Nat.cast_mul, Nat.cast_ofNat]
     linarith only [hr]
   rw [split, phasor_add]
-  have integer : phasor n = 1 := by
-    unfold phasor
-    convert Complex.exp_int_mul_two_pi_mul_I n using 2
-    push_cast
-    ring
-  rw [integer, mul_one]
+  rw [phasor_int, mul_one]
   unfold phasor exactPhase
   push_cast
   ring_nf
