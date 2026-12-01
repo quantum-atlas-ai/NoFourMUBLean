@@ -15,5 +15,12 @@
     "QatlibOpenQuestionsTests.MUB6PhysicalGermRegression",
     "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
   ],
-  "mathematics": "The signed physical branch in this fixed verifier uses relative-to-first-column perturbations. Its norm and tangent targets have their own published source definitions."
+  "mathematics": "The signed physical branch in this fixed verifier uses relative-to-first-column perturbations. Its norm and tangent targets have their own published source definitions.",
+  "resumed_result": {
+    "job": 23092,
+    "job_log_sha256": "99d4a8a30dece81a8a28031e5a9397310862ec7087e7e08f9db613ae808b0445",
+    "conclusion": "failure",
+    "kernel_started": false,
+    "stage": "external checkout action returned HTTP 502 before scientific inputs were opened"
+  }
 }

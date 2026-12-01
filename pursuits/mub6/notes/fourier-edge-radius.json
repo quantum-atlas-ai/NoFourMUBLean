@@ -46,5 +46,21 @@
     "retry_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18848",
     "verifier_head": "1537834207c2031da3af52f6447a9f2506e43baa",
     "scope": "Identical 24-file input manifest and two source modules, with byte-range resumption and checksum verification."
+  },
+  "native_release_recovery": {
+    "run": 18848,
+    "job": 22967,
+    "job_log_sha256": "01f7249cfb8ba095334f2286117c07b917545b3cc80a3f1cb4657db4c246e564",
+    "resumed_at_byte": 286972864,
+    "release_bytes": 574905502,
+    "release_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "kernel_started": false,
+    "terminal_diagnostic": "Lean .tar.zst import requires zstd on PATH",
+    "next_run": 18869,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18869",
+    "verifier": "4ef76436e85f9c3ab3b2405bc1e60f3b002bb08e",
+    "zstd_version": "1.5.5",
+    "zstd_package_sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
+    "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5"
   }
 }
