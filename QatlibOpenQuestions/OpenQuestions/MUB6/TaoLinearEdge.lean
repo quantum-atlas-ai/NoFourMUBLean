@@ -2,6 +2,7 @@ module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoIntegerPhase
 public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoLabelRadius
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -88,9 +89,9 @@ theorem necessary (a b : Fin 155) (k : Fin 6 → Fin 576) (x y : Fin 6 → ℝ)
       _ = ((lo (k i)).2 : ℝ) := by simp [p, embed, Complex.add_im, Complex.mul_im]
       _ = _ := by simp [lo, unpack]
   have hr : (∑ i, p i).re = (sumRe k : ℝ)/10^8 := by
-    simp only [Complex.re_sum, realEntry, sumRe, Int.cast_sum, Finset.sum_div]
+    simp only [Complex.re_sum, realEntry, sumRe, Int.cast_sum, div_eq_mul_inv, Finset.sum_mul]
   have hi : (∑ i, p i).im = (sumIm k : ℝ)/10^8 := by
-    simp only [Complex.im_sum, imagEntry, sumIm, Int.cast_sum, Finset.sum_div]
+    simp only [Complex.im_sum, imagEntry, sumIm, Int.cast_sum, div_eq_mul_inv, Finset.sum_mul]
   have hs := (sq_le_sq₀ (norm_nonneg _) (by norm_num)).mpr hnorm
   rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, hr, hi] at hs
   have scaled : (100 : ℝ) * ((sumRe k : ℝ)^2 + (sumIm k : ℝ)^2) ≤ 169*(10^8 : ℝ)^2 := by
