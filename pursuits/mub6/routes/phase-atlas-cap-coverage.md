@@ -19,12 +19,29 @@ Cárdenes Wuttig–Tindall 的 `EdgeAtlasCertificate` 在每个图的边界上�
 
 对非零方向按绝对值最大的坐标归一化，得到 $[-1,1]^4$ 的八个面之一。把一个三维面分成八个 dyadic 子盒。若某个冠的锥 $\{y:h\|y\|_2\le v\cdot y\}$ 包含子盒的八个顶点，则由凸性也包含该盒。每个顶点具有整数齐次坐标 $a$，若 $h=p/q$，可用 $q(v\cdot a)\ge0$ 和 $q^2(v\cdot a)^2\ge p^2\sum a_i^2$ 精确检查。树的叶子记录冠编号，内部节点须有全部八个孩子。复核器根据另一套有理中点坐标重建全部叶顶点。Lean 中 `cap_on_box_of_vertices` 证明了从顶点到盒内所有实点的蕴含。树的读取、分割和逐顶点数字运算目前在 Python 中完成。[盒上蕴含](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapCone.lean) · [生成与复核脚本](../experiments/cover_seed_atlas_spheres.py)
 
-在首四个 seed 上分别获得 3,396、4,810、2,318、3,473 个叶节点的完整树，最大细分深度依次为 10、11、8、7。相同程序也覆盖上表四个 seed。以下命令从仓根重放八个指定实例，`--write` 只保存成功实例，选中实例有未决盒时程序返回非零。该实验没有遍历其余 seed 或 Fourier 边界球。
+在首四个 seed 上分别获得 3,396、4,810、2,318、3,473 个叶节点的完整树，最大细分深度依次为 10、11、8、7。相同程序也覆盖上表四个 seed。以下命令从仓根重放八个指定实例，`--write` 只保存成功实例，选中实例有未决盒时程序返回非零。全量重放使用下节的分片入口。
 
 ```bash
 python3 -B pursuits/mub6/experiments/check_seed_atlas_cap_rows.py
 python3 -B pursuits/mub6/experiments/cover_seed_atlas_spheres.py --seed 0 1 2 3 2747 2762 2763 2772 --max-nodes 18000 --write /tmp/mub6-c2.json
 python3 -B pursuits/mub6/experiments/cover_seed_atlas_spheres.py --verify /tmp/mub6-c2.json
 ```
+
+## 2,776 个边界的精确分割树
+
+在同一份固定原始证书上，生成并用独立的遍历模式回读了全部 2,775 个 seed 和 1 个边界球。文件包含 2,776 份按零基索引命名的完整树。总计 18,162,288 个节点，15,894,778 个叶，最深 21 层；其中 Fourier 边界占 1,348,040 叶。每个叶节点的 8 个顶点都用任意精度整数验算；搜索时使用的浮点筛选不参与回读。几何结论仅涉及每组球冠的全边界覆盖。树的全量数值回读在 C++ 中执行，以及上文 4 个具体 seed 的 Lean 全称证明，分别记录。[分割树及逐记录清单](../sources/no-four-mubs/phase-sphere-cover-trees.tar.gz) · [数值核验器](../experiments/phase_atlas_cap_tree.cpp) · [全量与分片入口](../experiments/batch_phase_atlas_spheres.py)
+
+归档 SHA-256 为 `1eda24477f1a3c14a54421a9f71e8e4b542d3e3b7b36a94628674eae12e0c238`。每份树以八个面（轴编号 0 到 3，每轴先负后正）的次序先序编码节点。无符号 LEB128 的 0 表示八个按三位二进制字典序排列的子节点，非零值减一是冠编号。回读要求用尽文件。`manifest.json` 分别绑定原证书、提取的有序法向量和有理高度、实际树字节。
+
+具备 C++17 编译器和 Boost.Multiprecision 头文件时，可从仓根执行：
+
+```bash
+g++ -std=c++17 -O2 pursuits/mub6/experiments/phase_atlas_cap_tree.cpp -o /tmp/mub6-cap-tree
+mkdir -p /tmp/mub6-c2-replay
+tar -xzf pursuits/mub6/sources/no-four-mubs/phase-sphere-cover-trees.tar.gz -C /tmp/mub6-c2-replay
+python3 -B pursuits/mub6/experiments/batch_phase_atlas_spheres.py --binary /tmp/mub6-cap-tree --out /tmp/mub6-c2-replay --jobs 3
+```
+
+空输出目录将重新构造所有树。已有树会针对同一原始证书直接复核。指定 `--start I --stop J --skip-edge` 可拆分半开 seed 区间；省略 `--skip-edge` 同时复核 Fourier 边界。程序对缺孩子、越界的冠、顶点不属于冠、尾部额外数据或未完成分割返回失败。
 
 完整 `EdgeAtlasCertificate` 还需要其余边界的核内证据、全部转移、各图的解析包络与 Stage C 排除、Fourier 图的图像及锚点、Tao 排除与最终组装。[上游末端定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean)
