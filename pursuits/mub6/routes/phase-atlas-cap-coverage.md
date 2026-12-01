@@ -137,3 +137,9 @@ python3 -B pursuits/mub6/experiments/assemble_atlas_center_records.py \
 cmp /tmp/oq-mub6-center-collection.json.gz "$notes/phase-atlas-all-center-lean-collection.json.gz"
 qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.AllOriginalCenters
 ```
+
+### Seed 0 从点提升到真实四参数邻域
+
+真实侧方程分成只依赖六个相位 $z$ 的部分和只依赖四个 seed 相位 $\theta$ 的部分。六相位 Jacobian 与 $\theta$ 无关。三张源 seed 指数行组的系数绝对值和至多为 4，由 $|\sin x-\sin y|, |\cos x-\cos y|\leq |x-y|$ 得到每行参数变化至多为 $4\|\theta-\theta_0\|_\infty$。按 $2^{-112}$ 的参数半径向外扩大原始中心残差盒，在原始 $Y$ 上重新作整数区间检查，可把真实 Newton 位移界扩大到 $\epsilon/2$ 且仍满足严格闭球不变性。原始 Jacobian 管和方向盒已经覆盖所有 $\|z-p\|_\infty\leq\epsilon=2^{-100}$。因此对于四维实参数立方体的每个点，两个真正的侧方程在各自相位闭盒中均有唯一的有向根，且两块行列式均非零；竖直方程用同一 seed 内角块的转置顺序。监督联编 `nearby_oriented_roots` 耗时 137.75 秒，峰值 RSS 1,534,944 KiB，公理仅见三项白名单。[四维邻域内的源方程结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterNeighborhood.lean)
+
+上游整球 Hessian 定理先假定局部实解析的匹配 Hadamard 相位族，然后构造 21 维正规方向中的投影校正解。源 `wholeball_c1` 在线性化 $J$ 和冻结基 $X$ 上用 $W=((JX)^T(JX))^{-1}(JX)^T$，验证二阶预测器、统一压缩、两侧方向以及最终 $n_{record}$ 误差界。上游 4.33 Lean 的 `SeedBallCert.hC1` 把全椭球上的相位界作为输入。已有的 `NoFourMUBs.L1.completion_rowGram'` 与 `completion_colGram'` 可用于候选侧块及其可逆行列式，`NoFourMUBs.L1.FlatCircuits.W_zero` 与 `NoFourMUBs.L1.flat_of_W` 给匹配根的迫定右下块建立逐项单位模。实例还须把精确方程根接到源的候选 Gram 三元组和配对签名，构成实解析匹配 Hadamard 局部族，然后证明完整发布半径上的投影延拓及相位误差。[整球 Hessian 定理 §§1–4](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/theorems/Z_completion_hessian/Z_completion_hessian_return/THEOREM.md) · [原始计算](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py) · [匹配块的 Lean 实际消费](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/L1/Existence.lean) · [全椭球假设合同](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean)
