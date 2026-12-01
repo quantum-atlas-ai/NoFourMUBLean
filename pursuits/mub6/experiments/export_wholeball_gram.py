@@ -24,6 +24,8 @@ oq_supports: mub6
 @[expose] public section
 
 namespace QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed0
+
+open Matrix
 """
     for name, field, denominator, m, n in (("reference","reference_scaled_4096",4096,"K","N"),
             ("left","left_scaled_64",64,"N","K")):

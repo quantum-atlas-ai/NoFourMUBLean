@@ -13,7 +13,7 @@ oq_supports: mub6
 
 namespace QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed0
 
-open NormalGram NormalBasis
+open Matrix NormalGram NormalBasis
 
 theorem frozen_gram_of_entry_bound (a : Matrix K N ℝ)
     (h : ∀ i j, |lift reference i j-a i j| ≤ 1/256) :
