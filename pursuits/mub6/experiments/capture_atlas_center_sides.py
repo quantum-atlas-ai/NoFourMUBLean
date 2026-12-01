@@ -62,7 +62,7 @@ def verify_arithmetic(rec):
         raise ValueError("rational interval inequalities for the recorded side do not close")
 
 
-def capture(root, index, *, atlas=None, center_only=False):
+def capture(root, index, *, atlas=None, center_only=False, wholeball_return=None):
     rev = subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
     if rev != COMMIT:
         raise ValueError("expected the pinned upstream commit")
@@ -88,6 +88,9 @@ def capture(root, index, *, atlas=None, center_only=False):
 
     sides=[]
     def profile(frame,event,result):
+        if (wholeball_return is not None and event=="return"
+                and frame.f_code is wholeball.wholeball_c1.__code__ and result and result.get("ok")):
+            wholeball_return(frame.f_locals)
         if frame.f_code is not wholeball.certified_side.__code__ or event!="return" or result is None:
             return
         x=frame.f_locals
