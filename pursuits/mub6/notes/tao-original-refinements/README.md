@@ -37,6 +37,10 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18695 \
   /tmp/tao-refined-receipts --wait
 ```
 
+#18695 的首批在 17:00:39 UTC 结束。前置源 `TaoM12OriginalRange0` 经 Lake 正常构建成功，随后核验脚本要求其 `.olean` 必须出现在检出的传统构建目录。Lake 原生缓存可以直接提供模块对象，因此这个附加路径条件使作业失败。当次没有完整分片回执，也没有执行 M=24 后续格段。现运行改用 `lake --json query +完整模块名:olean`，由 Lake 返回具体目标的真实对象路径。每份回执保存该对象的源 SHA-256、内容 SHA-256 与相对存储位置。原科学清单和 56 个区间保持同一摘要。[原首批记录](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18695/jobs/0) · [正式目标的对象读回实现](../../experiments/tao-clique/refined_job.py)
+
+接续运行 #18792 使用同一 56 批工作流，17:14 UTC 服务端确认验证提交 `92c5c5e56abb24ed80437ab5463ab87f4e0d5b9f`、首批 job 22822。此前没有成功的整批，故从 batch000 开始。后续若中断，读回程序先核已完成的连续回执及其摘要链，以 Gitea 的 `resume_from` 输入选择首个未完成批次，同一检出会按对象内容与源 SHA-256 验证已有分片。该运行取代 #18695。在上面的读回命令中改用编号 `18792` 并沿用同一回执目录即可。[接续运行及批次回执](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18792)
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
