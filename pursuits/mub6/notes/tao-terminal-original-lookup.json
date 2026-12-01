@@ -33,12 +33,111 @@
   ],
   "named_run": {
     "run": 18694,
-    "verifier_head": "caf6a64d5a",
+    "verifier_head": "caf6a64d5ad2e84a98b52d180f28206d17feb36d",
     "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18694",
     "targets": [
       "TaoTerminalPublished",
       "TaoTerminalSourceLookup",
       "MUB6TaoCanonicalSieveRegression"
-    ]
+    ],
+    "scientific_head": "f8df66a0408fc56e0b67151d660612c5fa46928e",
+    "job": 22632,
+    "result": "success",
+    "started_utc": "2026-12-01T16:51:32Z",
+    "finished_utc": "2026-12-01T16:58:16Z",
+    "log_text_sha256": "85dc8d58f3624b2c26031d89e0721c2c47b983b7c60142c8e4aba8b8950219b4",
+    "runner_log_bytes": 233165,
+    "source_lock_sha256": "7b9b412b54a324e1749a0b5d8146cccc4433581546eedcd04d6638c9d344e60c",
+    "source_sha256": {
+      "QatlibOpenQuestions/OpenQuestions/MUB6/StageCGraphColorCover.lean": "30c03e994f923acdd5013de6126462c31704ede5f727cc147d2d9d4778e5a54a",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/StageCTerminalLabels.lean": "fd6c9e96a9c2e939f61cc8ecfa5169acc819324a00c98d8c442aee0aaf6b433d",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoBoxProfiles.lean": "de26934e81b35fbffd2b683cf9c20a189c178560c4d460ba60791416103b2e0f",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoCanonicalSieve.lean": "afdcd5d9f4553298b2a03d5c06a29d84147ba8082c92fde412c1e74ba9b323c8",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarsePhaseCover.lean": "c6dd15f7e6c5f32b53722e043fba70820234280b9341cbde16a93e9f849b6656",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarseWitnesses.lean": "0db64a8ffe702062d6ff76871acbfa68ac47709434461a2ea939803e919f3e00",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoFlatPhases.lean": "2f69ecd8c42aa9b66d690b24113ed2603b96e699de653f74d33d6a3be7a54a09",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhase.lean": "e68c714e9bf210bbe9c55aa30017044cb078906708cca2b93914a9d46319413e",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean": "822f089544ef6192791441f20c55eea905e1e3aea860d2ed29943cf8f3556ea1",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean": "5219a9aeefcd467c7080c4eaa3866b6b5b901d3c88da35e675faf3f3dba5567b",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelledBasis.lean": "93565bb120701acb4087e8d351c704f4bceb7d4bbeac9d9098d08127e9df5eea",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearCells.lean": "a8ec48812ba82a5db20befda766bc9c0d26218fa2ab70f9b018310ae231cbfa5",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdge.lean": "7e5e3e385dcb475835bc8bf38165e54d86ef0bb2dc16fa731419df3819162c3e",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdgePhysical.lean": "d66e95c69e2800f4397b0e8cfeb9155c90159f59c57a221447413b27761379af",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12Transport.lean": "3d03fed3e5173120d621fe4eefdb32a2b48fc7dfeff44a16b5ddd95ea76db6e8",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12TransportData.lean": "713c40f1638aeb6f5abfc51e8a5bcb8af51381b17894a1ff128ce89e4d2dae0d",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoMatrixExponents.lean": "3a82aa7980482e68512e9d71413e57aa4812bce2265b296c22de9a881041561d",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean": "102c1e7a75e5974d6c23ff1bb40c99280bb60570a1b27dad12ed98f4d02b05ba",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticCases.lean": "b2c66082bb868606ff9cf272b5f191fa70464786f2a8a95927eb0dcfe48fa5ef",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean": "1cdc910247be90cdbb3f356af49d2bc4f91fce66b8a68d405a118fca208aa0c9",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedTables.lean": "e230667492447d802e072670e5301c569a4484afaf8187741e60717db9dc7e9d",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedTransport.lean": "a5e38deb02d334ef33e14678eb8d196321b15d65cbcb0ec573fb7152c831c126",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementCube.lean": "25d3ac62cbf35bef19dc2c4608762696fc369503bbd31ebb86f540cbe62522e3",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementEntry.lean": "dee747ad8a64f4dcfa3fc6bc4cb5f7fe6adc8694fa4c7a2e9af960a03e9af299",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementGeometry.lean": "303cad13be30fb7a24a394304ccf4d7943209a63b1af96e0f9f3f582637f6f1a",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRoundedSieve.lean": "0f61cae25b8ab572a383d968f8fee0515aae58f47ce7d5ef06c3178e2b4faec8",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoSymmetricBoxes.lean": "8469ec13bd79d459d96c45c893a0ef5fab85f3db8db4571ea1e77b46f3baaa7c",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalAddress.lean": "322a6416e8c4b8a79a023006d7d305028c99b25ce058f02ccb5b00d173debe5f",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalBox.lean": "bb1d0353cbb312cf9b960ef416a66a7abde0fe49cfcae280c74deea079a57a64",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalGeometry.lean": "5e1c57c374213a6f9ddb2b9be393594437a2c15a202827dc124e0ed36ce47dd4",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalMembership.lean": "d2021355d713f9be5bf420b284f720161d3581f5e4e44db63c5f6cb0ab89a65f",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalPublished.lean": "d66cbe45fe6b47a341bea4309264ba56d9159ed477b9e3aff8644d127eadce98",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalSourceLookup.lean": "4ff179b7cb016ed49d07a379a8612884e2efa2f047e8dec35e586ae7bf0baa4a",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoUnbiasedTerminal.lean": "08e27e49ed102445be0ada8a8f7574a66154864d2307275427e48e864150248a",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoWideGraph.lean": "001bab0c31c5d24befaa655a1c704d343a01ecf8062b8903baad08870e208fa7",
+      "QatlibOpenQuestions/OpenQuestions/MUB6/TaoWideGraphData.lean": "b281356edf87dd5b9585cc699728185a367cb582a6b2ae616816f2ec7f1977e3",
+      "verification/QatlibOpenQuestionsTests/MUB6TaoCanonicalSieveRegression.lean": "d3f4007b8b23271f79f94399ddf1e1f0f7f4793a5a876576568892f5a4d6669e"
+    },
+    "named_results": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalPublished",
+        "source_sha256": "d66cbe45fe6b47a341bea4309264ba56d9159ed477b9e3aff8644d127eadce98",
+        "accepted": "2026-12-01T16:54:22.6617333Z",
+        "checkpoint": {
+          "identity": "854d03bf8c7aae2b29527fd3564a28f98f5bd51f3367cf7042fa12bc4f70d199",
+          "modules": 1,
+          "new_modules": 1,
+          "local_only": true
+        }
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalSourceLookup",
+        "source_sha256": "4ff179b7cb016ed49d07a379a8612884e2efa2f047e8dec35e586ae7bf0baa4a",
+        "accepted": "2026-12-01T16:56:32.1354599Z",
+        "checkpoint": {
+          "identity": "854d03bf8c7aae2b29527fd3564a28f98f5bd51f3367cf7042fa12bc4f70d199",
+          "modules": 5,
+          "new_modules": 4,
+          "local_only": true
+        }
+      },
+      {
+        "module": "QatlibOpenQuestionsTests.MUB6TaoCanonicalSieveRegression",
+        "source_sha256": "d3f4007b8b23271f79f94399ddf1e1f0f7f4793a5a876576568892f5a4d6669e",
+        "accepted": "2026-12-01T16:58:14.1470020Z",
+        "checkpoint": {
+          "identity": "854d03bf8c7aae2b29527fd3564a28f98f5bd51f3367cf7042fa12bc4f70d199",
+          "modules": 22,
+          "new_modules": 17,
+          "local_only": true
+        }
+      }
+    ],
+    "gitea_artifacts_on_original_run": 0,
+    "mathematical_scope": {
+      "unconditional_6270": "Every j < 6270 has an actual published cluster and member bin, with all five odd midpoint digits exactly 2*component(96,level96.keptCode(j),i)+1.",
+      "physical_membership": "Any unit-global-phase vector whose coordinates lie in a specific actual retained box belongs to a published label among 155.",
+      "conditional_obstruction": "With four actual PhysicalTwelve / PhysicalClassification hypotheses at 12,24,48,96, six unit-modulus vectors, each column-unbiased to the original Tao matrix, cannot all be pairwise orthogonal.",
+      "checked_axioms": {
+        "source_member": [
+          "propext",
+          "Quot.sound"
+        ],
+        "no_unbiased_basis_of_classifications": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
   }
 }
