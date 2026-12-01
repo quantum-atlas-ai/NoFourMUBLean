@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option warningAsError true
 
 open QatlibOpenQuestions.MUB6.SeedAtlas
-open StoredJacobian StoredJacobian.Seed0 NormalGram
+open Matrix StoredJacobian StoredJacobian.Seed0 NormalGram
 
 example (i : K) (j : N) :
     HasDerivAt (gramCurve (lift stored) i (fun k =>

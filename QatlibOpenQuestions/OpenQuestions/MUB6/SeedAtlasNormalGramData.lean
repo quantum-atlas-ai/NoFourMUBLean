@@ -12,6 +12,8 @@ oq_supports: mub6
 
 namespace QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed0
 
+open Matrix
+
 def referenceInt : Matrix K N ℤ := Matrix.of ![
   ![2211, 145, -273, -3894, -450, 1938, -328, 442, -2762, -1201, 55, -287, 334, -1328, -652, -801, 1988, -540, -258, -1575, 1651],
   ![3190, 3654, 99, 965, -1147, -1763, -2176, 169, -1188, 678, -1903, -714, 1342, -167, 807, -997, 331, -487, -410, -1177, -606],
