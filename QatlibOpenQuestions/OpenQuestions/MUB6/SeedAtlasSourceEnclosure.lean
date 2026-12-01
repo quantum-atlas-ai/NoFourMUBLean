@@ -18,6 +18,7 @@ open Metric Filter Matrix
 open scoped Topology ContDiff
 namespace QatlibOpenQuestions.MUB6.SeedAtlas.SourceEnclosure
 open MatchedChart GramContinuation PhysicalNormalMap ProjectedPredictor SourceChartCoordinates
+open PublishedProjection (RowConvention)
 open MatchedPhaseError (flatten tangent quadratic)
 open NormalBasis (horizontal dephase seedCell)
 open SideGram (M3 cis E)
@@ -54,16 +55,16 @@ theorem source_phases (t : Fin 4 → ℝ) (m : SeedMatrix) (a : TangentNormal) (
   simpa [sourceAngles] using at0.symm
 
 /-- The true center and the chosen physical root lie in the same uniqueness ball. -/
-theorem correction_at_center (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
+theorem correction_at_center_with (conv : RowConvention) (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
     (jac : ∀ y ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ),
-      ‖ContinuousLinearMap.id ℝ Normal - fderiv ℝ (projection w q u h) (0,y) ∘L
+      ‖ContinuousLinearMap.id ℝ Normal - fderiv ℝ (projectionWith conv w q u h) (0,y) ∘L
         ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (WholeBall.Seed0.calibrated.rate:ℝ))
-    (res : ‖projection w q u h (0,0)‖ ≤ (WholeBall.Seed0.calibrated.residual:ℝ))
+    (res : ‖projectionWith conv w q u h (0,0)‖ ≤ (WholeBall.Seed0.calibrated.residual:ℝ))
     (center : gram (chart q u h 0 0) = (6:ℂ) • (1:CM)) (z : Normal)
     (tube : z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ))
     (candidate : gram (chart q u h 0 z) = (6:ℂ) • (1:CM)) : z = 0 := by
   let b := WholeBall.Seed0.calibrated
-  let G := projection w q u h
+  let G := projectionWith conv w q u h
   let J := fun y => fderiv ℝ G (0,y) ∘L ContinuousLinearMap.inr ℝ Parameters Normal
   have gs : ContDiff ℝ ω G := joint_smooth _ _ _ _ _
   have der (y : Normal) (_ : y ∈ closedBall 0 (b.tau:ℝ)) :
@@ -73,8 +74,91 @@ theorem correction_at_center (w : Weights) (q : Phase) (u : Directions4) (h : He
   have one := b.unique_projected_zero WholeBall.Seed0.calibrated_passes
     (fun v => G (0,v)) J der jac res
   have tau : 0 ≤ (b.tau:ℝ) := by norm_num [b,WholeBall.Seed0.calibrated]
-  exact one.unique ⟨tube,ProjectedGram.physical_zero w q u h NormalBasis.normalColumn (0,z) candidate⟩
-    ⟨Metric.mem_closedBall_self tau,ProjectedGram.physical_zero w q u h NormalBasis.normalColumn (0,0) center⟩
+  exact one.unique ⟨tube,conv.physical_zero w q u h NormalBasis.normalColumn (0,z) candidate⟩
+    ⟨Metric.mem_closedBall_self tau,conv.physical_zero w q u h NormalBasis.normalColumn (0,0) center⟩
+
+theorem correction_at_center (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
+    (jac : ∀ y ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ),
+      ‖ContinuousLinearMap.id ℝ Normal - fderiv ℝ (projection w q u h) (0,y) ∘L
+        ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (WholeBall.Seed0.calibrated.rate:ℝ))
+    (res : ‖projection w q u h (0,0)‖ ≤ (WholeBall.Seed0.calibrated.residual:ℝ))
+    (center : gram (chart q u h 0 0) = (6:ℂ) • (1:CM)) (z : Normal)
+    (tube : z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ))
+    (candidate : gram (chart q u h 0 z) = (6:ℂ) • (1:CM)) : z = 0 :=
+  correction_at_center_with .relativeToFirstColumn w q u h jac res center z tube candidate
+
+/-- Numerical and physical statement on a single correction at the first published radius.
+The convention applies to both the Jacobian and the center residual in this contract. -/
+abbrev AnchoredEnclosureContract (conv : RowConvention) : Prop :=
+  ∀ (w : Weights) (q : Phase) (t : Fin 4 → ℝ) (m : SeedMatrix)
+    (a : TangentNormal) (b : QuadraticNormal) (B C D : Parameters → M3)
+    (storedCenter : Phase) (storedU : Directions4)
+    (_jac : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ∀ z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ),
+      ‖ContinuousLinearMap.id ℝ Normal -
+        fderiv ℝ (projectionWith conv w (horizontal q) (tangentColumn m a) (quadraticColumn b)) (p,z) ∘L
+          ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (WholeBall.Seed0.calibrated.rate:ℝ))
+    (_res : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ‖projectionWith conv w (horizontal q) (tangentColumn m a) (quadraticColumn b) (p,0)‖ ≤
+        (WholeBall.Seed0.calibrated.residual:ℝ))
+    (_hc : ContinuousAt (fun p => joinBlocks (E (sourceAngles t m p)) (B p) (C p) (D p)) 0)
+    (_base : joinBlocks (E (sourceAngles t m 0)) (B 0) (C 0) (D 0) = phaseMatrix6 q)
+    (_physical : ∀ᶠ p in 𝓝 0, let v := joinBlocks (E (sourceAngles t m p)) (B p) (C p) (D p)
+      (∀ i j, ‖v i j‖ = 1) ∧ v * vᴴ = (6:ℂ) • (1:CM))
+    (_h2 : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ‖flatten (quadratic (quadraticColumn b) p)‖ ≤ (WholeBall.Seed0.calibrated.beta:ℝ)*(WholeBall.Seed0.calibrated.r:ℝ)^2)
+    (_center : ‖flatten (horizontal q)-flatten storedCenter‖ ≤ (WholeBall.Seed0.calibrated.gapP:ℝ))
+    (_first : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ‖flatten (tangent (tangentColumn m a) p)-flatten (tangent storedU p)‖ ≤
+        (WholeBall.Seed0.calibrated.r:ℝ)*(WholeBall.Seed0.calibrated.gapU:ℝ)),
+    ∃ f : Parameters → Normal, f 0 = 0 ∧
+      chart (horizontal q) (tangentColumn m a) (quadraticColumn b) 0 (f 0) = horizontal q ∧ ContinuousOn f (closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
+      AnalyticOnNhd ℝ f (ball 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
+      ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+        let phase := chart (horizontal q) (tangentColumn m a) (quadraticColumn b) p (f p)
+        (∀ i k, ‖phaseMatrix6 phase i k‖ = 1) ∧ gram phase = (6 : ℂ) • (1 : CM) ∧
+        (∀ i, cis (sourceAngles t m p i) = cis (seedRead i phase)) ∧
+        ‖flatten phase-flatten storedCenter-flatten (tangent storedU p)‖ < (WholeBall.Seed0.calibrated.budget:ℝ)
+
+set_option maxHeartbeats 1000000 in
+theorem certified_enclosure (conv : RowConvention) : AnchoredEnclosureContract conv := by
+  intro w q t m a b B C D storedCenter storedU jac res hc base physical h2 center first
+  let u := tangentColumn m a
+  let h := quadraticColumn b
+  let P := horizontal q
+  have pc0 : chart P u h 0 0 = horizontal q := chart_zero _ _ _
+  have fixed : ∀ᶠ p in 𝓝 (0:Parameters), horizontal (chart P u h p 0) = chart P u h p 0 :=
+    Eventually.of_forall (fun p => chart_fixed P (NormalBasis.horizontal_idempotent q) _ _ _ p 0)
+  have seeds : ∀ᶠ p in 𝓝 (0:Parameters), ∀ i, cis (sourceAngles t m p i) =
+      cis (dephase (chart P u h p 0) (seedCell i).1 (seedCell i).2) :=
+    Eventually.of_forall (fun p i => source_phases t m a b q _ _ _ base p 0 i)
+  obtain ⟨f,fc,fa,spec⟩ := JoinedSeedGerm.whole_ball_from_seed_blocks_with conv w P u h (sourceAngles t m)
+    B C D q jac res hc (predictor_continuous P u h).continuousAt base pc0 fixed physical seeds
+  have hr : 0 ≤ (WholeBall.Seed0.calibrated.r : ℝ) := by
+    have v := WholeBall.Seed0.calibrated_passes
+    simp only [WholeBall.Bounds.passes,decide_eq_true_eq] at v
+    exact_mod_cast v.1.le
+  have zeroIn := Metric.mem_closedBall_self (x := (0:Parameters)) hr
+  have sourceGram : gram q = (6:ℂ) • (1:CM) := by
+    unfold gram
+    rw [← base]
+    exact physical.self_of_nhds.2
+  have g0 : gram (chart P u h 0 0) = (6:ℂ) • (1:CM) := by
+    rw [pc0]
+    exact (ContinuousPhaseLift.gram_horizontal q).mpr sourceGram
+  have at0 := spec 0 zeroIn
+  have f0 := correction_at_center_with conv w P u h (jac 0 zeroIn) (res 0 zeroIn) g0 (f 0)
+    (ball_subset_closedBall at0.1) at0.2.2
+  refine ⟨f,f0,by rw [f0,pc0],fc,fa,?_⟩
+  intro p hp
+  obtain ⟨tube,unit,orth⟩ := spec p hp
+  exact ⟨unit,orth,fun i => source_phases t m a b q _ _ _ base p (f p) i,
+    MatchedPhaseError.phase_error P storedCenter u storedU h p (f p)
+      (ball_subset_closedBall tube) (h2 p hp) center (first p hp)⟩
+
+/-- The direct perturbation differences computed by wholeball.py with fixed center weights. -/
+theorem published_enclosure_anchored : AnchoredEnclosureContract .direct :=
+  certified_enclosure .direct
 
 section Enclosure
 variable (w : Weights) (q : Phase) (t : Fin 4 → ℝ) (m : SeedMatrix)
@@ -100,9 +184,7 @@ variable (w : Weights) (q : Phase) (t : Fin 4 → ℝ) (m : SeedMatrix)
         (WholeBall.Seed0.calibrated.r:ℝ)*(WholeBall.Seed0.calibrated.gapU:ℝ))
 include w q t m a b B C D storedCenter storedU jac res hc base physical h2 center first
 
-set_option maxHeartbeats 1000000 in
-/-- At the first published radius, a real, matched Hadamard phase and the strict source
-phase budget hold for the same correction. Its value at the origin is exactly zero. -/
+/-- Original first-column-relative interface with its named numerical hypotheses. -/
 theorem calibrated_enclosure_anchored :
     ∃ f : Parameters → Normal, f 0 = 0 ∧
       chart (horizontal q) (tangentColumn m a) (quadraticColumn b) 0 (f 0) = horizontal q ∧ ContinuousOn f (closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
@@ -111,39 +193,9 @@ theorem calibrated_enclosure_anchored :
         let phase := chart (horizontal q) (tangentColumn m a) (quadraticColumn b) p (f p)
         (∀ i k, ‖phaseMatrix6 phase i k‖ = 1) ∧ gram phase = (6 : ℂ) • (1 : CM) ∧
         (∀ i, cis (sourceAngles t m p i) = cis (seedRead i phase)) ∧
-        ‖flatten phase-flatten storedCenter-flatten (tangent storedU p)‖ < (WholeBall.Seed0.calibrated.budget:ℝ) := by
-  let u := tangentColumn m a
-  let h := quadraticColumn b
-  let P := horizontal q
-  have pc0 : chart P u h 0 0 = horizontal q := chart_zero _ _ _
-  have fixed : ∀ᶠ p in 𝓝 (0:Parameters), horizontal (chart P u h p 0) = chart P u h p 0 :=
-    Eventually.of_forall (fun p => chart_fixed P (NormalBasis.horizontal_idempotent q) _ _ _ p 0)
-  have seeds : ∀ᶠ p in 𝓝 (0:Parameters), ∀ i, cis (sourceAngles t m p i) =
-      cis (dephase (chart P u h p 0) (seedCell i).1 (seedCell i).2) :=
-    Eventually.of_forall (fun p i => source_phases t m a b q _ _ _ base p 0 i)
-  obtain ⟨f,fc,fa,spec⟩ := JoinedSeedGerm.whole_ball_from_seed_blocks w P u h (sourceAngles t m)
-    B C D q jac res hc (predictor_continuous P u h).continuousAt base pc0 fixed physical seeds
-  have hr : 0 ≤ (WholeBall.Seed0.calibrated.r : ℝ) := by
-    have v := WholeBall.Seed0.calibrated_passes
-    simp only [WholeBall.Bounds.passes,decide_eq_true_eq] at v
-    exact_mod_cast v.1.le
-  have zeroIn := Metric.mem_closedBall_self (x := (0:Parameters)) hr
-  have sourceGram : gram q = (6:ℂ) • (1:CM) := by
-    unfold gram
-    rw [← base]
-    exact physical.self_of_nhds.2
-  have g0 : gram (chart P u h 0 0) = (6:ℂ) • (1:CM) := by
-    rw [pc0]
-    exact (ContinuousPhaseLift.gram_horizontal q).mpr sourceGram
-  have at0 := spec 0 zeroIn
-  have f0 := correction_at_center w P u h (jac 0 zeroIn) (res 0 zeroIn) g0 (f 0)
-    (ball_subset_closedBall at0.1) at0.2.2
-  refine ⟨f,f0,by rw [f0,pc0],fc,fa,?_⟩
-  intro p hp
-  obtain ⟨tube,unit,orth⟩ := spec p hp
-  exact ⟨unit,orth,fun i => source_phases t m a b q _ _ _ base p (f p) i,
-    MatchedPhaseError.phase_error P storedCenter u storedU h p (f p)
-      (ball_subset_closedBall tube) (h2 p hp) center (first p hp)⟩
+        ‖flatten phase-flatten storedCenter-flatten (tangent storedU p)‖ < (WholeBall.Seed0.calibrated.budget:ℝ) :=
+  certified_enclosure .relativeToFirstColumn w q t m a b B C D storedCenter storedU
+    jac res hc base physical h2 center first
 
 /-- The physical and numerical enclosure without the extra center conclusions. -/
 theorem calibrated_enclosure :
@@ -161,7 +213,7 @@ end Enclosure
 
 #print axioms calibrated_enclosure
 run_cmd do
-  for n in [``source_phases,``correction_at_center,``calibrated_enclosure_anchored,``calibrated_enclosure] do
+  for n in [``source_phases,``published_enclosure_anchored,``correction_at_center,``calibrated_enclosure_anchored,``calibrated_enclosure] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{n} uses {ax}"
 
