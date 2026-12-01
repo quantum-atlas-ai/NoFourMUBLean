@@ -149,3 +149,5 @@ qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6
 ### 从六个实方程到源完成的两个 Gram 候选
 
 对任意参数 $t$ 和任意真实侧根 $z$，将六个实方程按 $3+3$ 组合为三个复方程。三个复和恰是相位块第 $(0,1),(0,2),(1,2)$ 个 Gram 元素的和；其余三个非对角元由共轭决定，对角元由单位模给出。新定理 `horizontal_gram`、`vertical_gram` 完整证明 $BB^*+EE^*=6I_3$ 与 $C^*C+E^*E=6I_3$；其中 $C$ 用转置种子的侧矩阵再转置，$E$ 是同一物理 seed 角块。$B$ 和 $E$ 的每一项都经 Lean 验证为单位模。对于源编号 0 的整个已证参数子椭球，`physical_side_candidates` 给出同一 $w$ 的两个根、原始两侧闭盒、实际完成块行列式非零、两项 Gram 等式和指定方向。严格消费者联编与公理查询耗时 151.44 秒，峰值 RSS 1,558,332 KiB。[两个实际源 Gram 条件及子椭球消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSideGram.lean) · [严格公理审计](../../../verification/QatlibOpenQuestionsTests/MUB6SeedSideGramRegression.lean)
+
+远端单独导入命名目标 `QatlibOpenQuestionsTests.MUB6SeedAtlasExactCentersRegression` 的 Lake 构建也已通过。该窗口逐个核对确定来源提交 `c87690bf8d891caff14a0b95c54b376c1d411d8c` 的 19 个闭包文件，严格消费者通过时再次打印两侧闭盒唯一根的三项公理。其他同窗目标分别报告；job 总状态为失败，中心消费者有独立的成功标志和原始定理输出。[固定输入与分项目标回执](../notes/seed-atlas-independent-module-window-18590.json) · [Gitea 原始工作记录](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18590/jobs/22400)

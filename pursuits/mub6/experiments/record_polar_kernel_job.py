@@ -22,13 +22,12 @@ def bound_job(job,log,run):
     if not m or m[4]!=head:
         raise ValueError("batch interval/commit missing")
     batch,start,stop=map(int,m.group(1,2,3))
-    # This receipt covers completed seed cohorts. The large single Fourier input has its own endpoint.
-    expected=[f"Seed{i:04d}" for i in range(start,stop)]
+    expected=["Edge0000"] if batch==64 else [f"Seed{i:04d}" for i in range(start,stop)]
     rows=text.splitlines()
     inventory=json.loads(gzip.decompress(INPUT.read_bytes()))
     evidence={}
     for pos,s in enumerate(rows):
-        found=re.search(r"'QatlibOpenQuestions\.MUB6\.SeedAtlas\.Polar\.Generated\.(Seed\d{4})\.sphereCovered' depends on axioms: \[",s)
+        found=re.search(r"'QatlibOpenQuestions\.MUB6\.SeedAtlas\.Polar\.Generated\.(Seed\d{4}|Edge0000)\.sphereCovered' depends on axioms: \[",s)
         if not found: continue
         key=found[1]
         actual=[s]

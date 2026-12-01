@@ -1,0 +1,24 @@
+{
+  "actual_center_theorem_axiom_output": [
+    "2026-12-01T11:46:21.5733258Z info: verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean:30:0: 'QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Seed0.center_sides_have_unique_zero' depends on axioms: [propext,",
+    "2026-12-01T11:46:21.5733832Z  Classical.choice,",
+    "2026-12-01T11:46:21.5734688Z  Quot.sound]"
+  ],
+  "complete_log_sha256": "f8ad2c177465b331bf1fb5749a8f3e79f30929d462e9bdacc24cddef41903e64",
+  "job_conclusion": "failure",
+  "job_id": 22400,
+  "job_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18590/jobs/22400",
+  "run_id": 18590,
+  "targets": [
+    "2026-12-01T11:41:42.7649972Z WINDOW_SOURCE_BOUND t0 9f562d3bd035e183e285bd6a61153c5173cf49db 5",
+    "2026-12-01T11:41:42.7656510Z WINDOW_SOURCE_BOUND named c87690bf8d891caff14a0b95c54b376c1d411d8c 19",
+    "2026-12-01T11:45:12.0140099Z WINDOW_KERNEL_TARGET_FAILED atlas-maximum QatlibOpenQuestionsTests.MUB6AtlasMaximumRegression",
+    "2026-12-01T11:46:24.9068639Z WINDOW_KERNEL_TARGET_PASSED actual-centers QatlibOpenQuestionsTests.MUB6SeedAtlasExactCentersRegression",
+    "2026-12-01T11:46:27.4546322Z T0_WINDOW_INPUT_BOUND 1135 1140 33 0aec724ffc75a6a6ff325b16d4d5f1e6d510786053387868d70287d70900461a c427030d4ddf39221fb9026ddb9a2ef5284e3955e196a95f5e2102b97af8134e",
+    "2026-12-01T11:47:29.7190178Z WINDOW_KERNEL_TARGET_FAILED TransferWarm1135to1140 QatlibOpenQuestions.OpenQuestions.MUB6.TransferWarm1135to1140",
+    "2026-12-01T11:47:32.2588623Z T0_WINDOW_INPUT_BOUND 1140 1145 17 e2666010702c8976292044598f8035c1be55207c2e0d0d7dbe92cfbc0d7ae6cc 936071c3638686b142ac3e275d4ef8c195bd5eaed038966bcccb5707d5f407d4",
+    "2026-12-01T11:48:15.8765145Z WINDOW_KERNEL_TARGET_FAILED TransferWarm1140to1145 QatlibOpenQuestions.OpenQuestions.MUB6.TransferWarm1140to1145",
+    "2026-12-01T11:49:25.9956087Z WINDOW_KERNEL_TARGET_FAILED transfer-union QatlibOpenQuestions.OpenQuestions.MUB6.TransferWarmUnion"
+  ],
+  "verified_head": "0c782b9bbc1fd290ca84494ddeea06fd768d4585"
+}
