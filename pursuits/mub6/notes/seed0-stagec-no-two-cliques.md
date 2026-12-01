@@ -78,3 +78,5 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0Support
 覆盖全体掩码的命名验证任务已提交，其四个目标从首段到最终连续消费者依次构建。该任务与 35 批原始标签对作业分开，完成情况按各自实际内核回执计。[着色作业 #18739](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18739) · [固定源码及已完成的局部回执](seed0-physical-coloring-verification.json) · [原始标签对作业](seed0-physical-row-runs.md)
 
 原单向图定理还要求原跨组邻接表本身对称。在旧验证分支，`Symmetry0.verified` 的 144 行最高位逐步检查在 4 GiB 限额内触发内核资源错误。现对同一原图核对每一行与平衡查表完全相同，以原始置位编号检验反向位，最后把 32 行的小段重组回原有具名区间。出现错误的同一前 144 行（包含到第 159 行的五个全段）已经在一般 3 GiB 预算下从源重放，退出 0、245.95 秒，峰值 RSS 1,465,748 KiB，三个标准公理。整张原表有 24 个这样的对称性区间，完整回执另计。物理定理使用的双向无偏关系具有独立的对称性证明。[原始第一个对称区间](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportChecks/Symmetry0.lean) · [位证书到原检查器的可靠性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SymmetryHints.lean)
+
+修复已送往同一物理着色缓存的独占作业，按顺序复核旧失败模块与整张原单向图。77 份源文件独立重生后逐字一致。[修复作业 #18760](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18760) · [已通过的 144 行源检查](seed0-raw-graph-verification.json)

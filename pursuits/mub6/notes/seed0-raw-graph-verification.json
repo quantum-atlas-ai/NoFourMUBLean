@@ -1,0 +1,46 @@
+{
+  "original_run": 18681,
+  "original_failing_module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Symmetry0",
+  "new_source_head": "99b68ffacc66ad0b744c330335f8b9c573a1240a",
+  "verifier_head": "63442924edd67184d07bb938f170d72b9a58744a",
+  "verification_run": 18760,
+  "verification_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18760",
+  "source_inputs": 85,
+  "regenerated_source_files": 77,
+  "checked_old_interval": [
+    0,
+    144
+  ],
+  "checked_production_blocks": [
+    [
+      0,
+      32
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      64,
+      96
+    ],
+    [
+      96,
+      128
+    ],
+    [
+      128,
+      160
+    ]
+  ],
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strict_source_check_exit": 0,
+  "source_replay_sha256": "13f015b8271a2e4400e0503f397f64ecd2653a76ac95f8b840c93f72555cd242",
+  "log_sha256": "74bb374ac6645f02a3c6a6eacad54e8413a5895843d99c161a78e45a77d246b5",
+  "elapsed_seconds": 245.95,
+  "peak_rss_kib": 1465748
+}
