@@ -149,3 +149,7 @@ $$W-V=-WEV+(A^TA)^{-1}E^TP.$$
 对任意真实相位方向 $v_1,\ldots,v_m$、任意复权重 $z$ 及 $m\ge 2$，Lean 核已证明加权行差乘积和的输出模方之和至多 $6\cdot2^{m-1}\|z\|_\infty^2\prod_j\|v_j\|_F^2$。方向列表可以取任何长度，覆盖上文二至五阶估计所用的全部乘积。对完整七项保守系数的独立有理判据也通过内核。第一条界是一般多线性表达式的证书；将对应表达式识别为真实 Banach 方程的各阶导数和 Taylor 余项，尚待组合。[任意阶张量](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasHigherVariation.lean) · [首种完整标量判据](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPredictorScalars.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额下按各源作用域联编 170.99 秒，峰值 RSS 1,366,144 KiB，严格检查均只列三项标准公理。总输入 SHA256 `c6108b1d032ea323c7fac4b14d39ec681c892b57f2d09c46b1e71a75cbe68706`。[一般张量消费者](../../../verification/QatlibOpenQuestionsTests/MUB6HigherGramVariationRegression.lean) · [标量消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FirstPredictorScalarsRegression.lean)
+
+### 规范逆扰动的 Lean 定理
+
+Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递。任意位于原 Jacobian 参考盒内的 $A,B$，若 $\|A-B\|_2\le301/10^6$ 且定点矩阵 $W_0$ 满足 $\|B^T-(B^TB)W_0\|_2\le15/10^9$，则 $\|(A^TA)^{-1}A^T-W_0\|_2\le31/20000$。证明给出正交投影与剩余投影对向量均不扩张，并用 $(A^TA)^{-1}=WW^T$ 控制逆 Gram。这里尚需把外部的真实矩形两项算术界绑定到此定理。2026-12-02 上海时间，Lean 4.35.0 共享池单核、4 GiB 限额按各源作用域联编通过，153.77 秒、3,449,904 KiB，严格公理白名单通过，SHA256 `32a8a0e372185c8c8392ed1a3edb1715cb03cd760b2d8e72b89d1d943f186999`。[扰动定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInversePerturbation.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InversePerturbationRegression.lean)
