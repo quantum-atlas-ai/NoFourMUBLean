@@ -49,6 +49,8 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18695 \
 
 #18850 的首批 job 22969 于 18:53:31 UTC 完成。按冻结清单独立核对的整批回执 SHA-256 为 `6dc1d0e584dcae113f9414a8b321c048f782635b380279189065453942d4b8bb`。原 M=12 首区间的缓存对象与 #18656 原物逐字相同；M=24 两个原序片的实际具名 Lean 对象分别为 231,312 字节及 231,320 字节，检查用时 156.664 及 158.545 秒。由此原始 M=24 区间 $[0,24{,}576)$ 取得与上述两个独立本地来源核验相符的远端具名回执。其余区间随同一 56 批工作流继续。[官方首批](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18850/jobs/0) · [三项实际对象与首份哈希链回执](named-job000-18850.json)
 
+#18850 的 batch001 在下载外部 `gitea.com/actions/checkout` 时收到 HTTP 502，未进入分片脚本。首批成功的三个对象与回执已经保全。接续工作流直接使用 OQ 自身冻结的加锁检出脚本，Git 从本仓权威服务器取事件指定的提交，检出后核对 SHA；持久缓存及原独占锁继续生效。#18865 实际带入 `resume_from=1`，服务端跳过已完成的 batch000，再从 job 23132 开始 batch001。恢复检查先将已有整批回执 `6dc1d0e5…` 与原科学锁核对，以便后续证据继续同一哈希链。[跳过首批的接续运行 #18865](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18865) · [权威 Git 检出与断点调度源](../../experiments/tao-clique/refined_ci_package.py)
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
