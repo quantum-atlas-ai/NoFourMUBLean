@@ -1,6 +1,5 @@
 import NoFourMUBs.OQ.Global
-import QatlibOpenQuestions.OpenQuestions.MUB6.AtlasMaximum
-import QatlibOpenQuestions.OpenQuestions.MUB6.BasisColumnsBridge
+import QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum
 import Lean.Util.CollectAxioms
 
 /-! The actual producer and consumer on a single Lean 4.35 / Mathlib lock. -/
@@ -25,11 +24,8 @@ theorem greatest_three_of_atlas (C : NoFourMUBs.SeedAtlas.EdgeX.EdgeAtlasCertifi
 /-- The same greatest element expressed directly on complex orthonormal bases. -/
 theorem greatest_three_complete_of_atlas (C : NoFourMUBs.SeedAtlas.EdgeX.EdgeAtlasCertificate) :
     IsGreatest {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} 3 := by
-  have heq : attainableBasisCounts = {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} := by
-    ext k
-    exact mub_family_exists_iff_complete_bases k
-  rw [← heq]
-  exact greatest_three_of_atlas C
+  apply greatest_complete_iff_no_atlas_quartet.mpr
+  exact fun h => NoFourMUBs.OQ.noFourMatrixBases C (same_four_bases.mp h)
 
 run_cmd
   for n in #[``greatest_three_of_atlas, ``greatest_three_complete_of_atlas] do
