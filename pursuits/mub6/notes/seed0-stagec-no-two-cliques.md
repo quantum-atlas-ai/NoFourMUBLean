@@ -28,3 +28,10 @@ mkdir -p "$joint/MUB6Joint"
 cp pursuits/mub6/formalization/joint/MUB6Joint/Seed0Graph.lean "$joint/MUB6Joint/"
 (cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Graph)
 ```
+
+
+## 第 0 个种子需要比一阶中心界更强的删边规则
+
+对 Tao 例外有效的一阶办法也在这个种子的 741 个真实标签上检验过。令 $S$ 是两标签中心的未归一化相位内积，$r$ 是两半径之和。正交候选的必要条件是 $|S|≤2π\sqrt6r$，无偏候选的是 $\big||S|-\sqrt6\big|≤2π\sqrt6r$。仅用这两个条件建图，能找到两组各六个标签，组内 30 对与跨组 36 对全部满足各自条件。两组标签的原编号为 `[13,104,217,382,387,627]` 和 `[122,142,330,505,512,719]`。
+
+独立的有理数复核使用经 Lean 核验的 576 项相位表及每项 $2·10^{-8}$ 误差，逐项比较原始 dyadic 半径。全部组内余量大于 0.219812，全部跨组余量大于 0.001328。论文的实际最终图删掉了其中 9 条正交候选边和 13 条无偏候选边。由此可知，若要保留第 0 个种子的双六团排除，至少须对这个反例中的一条边使用更强的连续判据。它给出了检验后续删边证明的 22 个具体源编号对。[可重放的 66 对检查](../experiments/check_seed0_first_order_pair.py) · [源图与精确半径](seed0-stagec-geometry.json.gz)
