@@ -96,7 +96,7 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/Check.lean
 | 48 | 527,520 | 11,860 | 0 |
 | 96 | 254,850 | 5,631 | 0 |
 
-独立程序验证每个被删盒都产生一个代表，再对全部 27,854 个代表逐一做有理数判据复核。至此 6 与 12 两层的 **752 个模板**已由 Lean 对物理角度逐项核验，用时 272 秒、峰值 RSS 约 2.46 GiB。独立远端其后核完 24 层全部 9,611 个模板，三个完整层的不同模板累计 10,363 个。12 层的 216,144 项原编号到模板的映射另行验收，首 1,024 个原编号已有实际连续消费者。先前在后四级核验的四个具体例子仍按原格号单列。模板按固定原序保留，解压 JSON 的 SHA-256 为 `002dc661db3b196b0060f6ff634caf41e6d83f04b98827184c49add120a6ca1a`。[已完成的命名层和公理回执](../../notes/tao-template-kernel-18649.json) · [五级模板数据](../../notes/tao-rejection-profiles.json.gz) · [完整重生程序](compact_sieve.py)
+独立程序验证每个被删盒都产生一个代表，再对全部 27,854 个代表逐一做有理数判据复核。至此 6 与 12 两层的 **752 个模板**已由 Lean 对物理角度逐项核验，用时 272 秒、峰值 RSS 约 2.46 GiB。独立远端其后核完 24 层全部 9,611 个模板及 48 层全部 11,860 个模板，四个完整层的不同模板累计 22,223 个。12 层的 216,144 项原编号到模板的映射另行验收，首 1,024 个原编号已有实际连续消费者。先前在后四级核验的四个具体例子仍按原格号单列。模板按固定原序保留，解压 JSON 的 SHA-256 为 `002dc661db3b196b0060f6ff634caf41e6d83f04b98827184c49add120a6ca1a`。[已完成的命名层和公理回执](../../notes/tao-template-kernel-18649.json) · [五级模板数据](../../notes/tao-rejection-profiles.json.gz) · [完整重生程序](compact_sieve.py)
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/tao-clique/compact_sieve.py replay .lake/mub6-tao/profiles.json.gz
