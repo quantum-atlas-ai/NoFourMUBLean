@@ -281,3 +281,9 @@ $\|{-XW\,D^2G[U_e p,U_e p]}-XZ_2^0(p\otimes p)\|_2\le0.005921950000592195\,\|p\|
 `published_signed_enclosure` 已针对发布程序的直接行差通过检查，在同一相位图上给出原先的全部物理结论与两个签名。它只接受直接投影对应的雅可比和残差条件。58 个源文件固定主线 `8e4e2f459a`，694.47 秒，峰值 RSS 3,355,088 KiB，联编输入 SHA256 为 `a7583815a790009afa3c43e8284ff6844d2ef0fbf0f0fed79336394314e62494`。[两种投影各自的严格端点](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean)
 
 另一次内核检查同时验过实际中心矩阵第一列恒为 1，以及直接模型的冻结权重恰为 $H_{ik}\overline{H_{lk}}$。同一轮复验了规范化源码中的 480 个真实残差及其平方和；489.52 秒，峰值 RSS 3,590,468 KiB，三项标准公理，输入 SHA256 为 `2296ff17d5158d429d6c1ea046bce4e7bd756f8418853634c4b924033ba4f36c`。[真实冻结权重](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFrozenActualCenter.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FrozenActualCenterRegression.lean)
+
+### 第 0 个种子三阶投影的有理候选
+
+取发布的中心矩阵、切架候选 $U_0$、二阶相位候选 $H_0$ 和左逆候选 $W_0$。按 $16i+4j+k$ 排列方向，保留全部 15 个复 Gram 行的实部和虚部，生成器以有理数算出 $21\times64$ 个三阶系数。Lean 从 1,344 个确切整数证明 $25\sum_{a,j}n_{aj}^2<441s^2$，故除以公分母 $s$ 后的候选 Frobenius 范数严格小于 $21/5$。4.35 原文件核验退出 0，用时 197.31 秒，峰值 1,875,668 KiB，源 SHA-256 为 `59d9d43a087ae42cd24195442dfee348a22b2c89e25cf9428dc4bd00e3fe87c0`。[Lean 整数平方和证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicData.lean) · [原序生成器](../experiments/check_first_cubic_jet.py) · [有理结果、来源指纹与尺度](../notes/seed0-cubic-predictor-proposal.json)
+
+将上述候选传给真实三阶导数，还需证明 Lean 中的候选矩阵恰等于原始源乘积，并传递参数、中心权重和左逆的误差。对单位参数方向，若 $\|A\|,\|A_0\|\le1.001$、$\|B\|,\|B_0\|\le1.319$、$\|A-A_0\|\le1/4000$、$\|B-B_0\|\le0.006$，中心行权重误差至多 $1/40000$，且 $\|W-W_0\|\le31/20000$，则双线性、三线性差的三角估计给出修正小于 $0.143$。脚本重算该有理标量后得到总界小于 $4.343$，留在原校准的 $4.5$ 内。该项的物理身份和完整解析传递仍属当前研究义务。
