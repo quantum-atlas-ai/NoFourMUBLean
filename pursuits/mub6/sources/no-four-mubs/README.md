@@ -55,3 +55,10 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 原定理 `NoFourMUBs.EdgeXFinal.no_four_mubs_seed` 接受一份 `EdgeAtlasCertificate` 推出 `¬ FourMUBs`；OQ 的 `NoFourMUBs.OQ.noFourMatrixBases` 将同一结论展开到任意四个六阶酉矩阵。此次记录覆盖这两条条件定理。真实 atlas 的语义证书实例仍需构造。
 
 以上内核核验记录所涵盖的源文件为 `OQ/Global.lean` 及其导入闭包。`OQ/RecordFree.lean`、`OQ/TaoOrbit.lean` 的原锁编译结果单列，当前仍在等待同一资源额度下的串行核验。
+
+
+## 原锁中直接表述最大数的消费者
+
+`OQ/Greatest.lean` 在同一环境中用一份 `EdgeAtlasCertificate` 证明 $3$ 是相互无偏酉基的可达组数的最大元。这里的坐标类型与论文一样，都是两个三元集合之和。下界由三组明确的酉矩阵给出，任意更大家族通过限制到四组基得到矛盾。这一消费者的源文件已就绪，原版 Lean 4.33 的具名构建另记实际回执。[确切最大元](OQ/Greatest.lean) · [显式三基与上界接合](OQ/ThreeMatrixBases.lean)
+
+为在原版 4.33 Mathlib 上独立重放下界，随材料附上 OQ 锁定 Public Qatlib 的原始 `MUBProductBases.lean`，含原许可头。该文件 SHA-256 为 `725a5ef0204b10ced683d1550f0af9c7eb25f0ee45c28461a99d4501f04ad0d7`。还原脚本从中逐字提取两个未归一化矩阵 $H,K$ 和五个 Gram、单项模方及相对模方定理，用 Mathlib 导入和本消费者的命名空间包裹。生成文件 SHA-256 为 `5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa`。在 4.35 的固定 Mathlib 中，这段原始数值证明已经独立核验。另一次直接导入公开 Qatlib 的检查验证了三矩阵见证以及 `greatest_three_of_no_four` 的所有量词。[锁定的 Public 源文件](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Concepts/UnbiasedBases/ThreeBasis/MUBProductBases.lean) · [离线原件](qatlib-product-bases.lean.gz)
