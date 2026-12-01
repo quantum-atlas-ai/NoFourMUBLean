@@ -73,5 +73,17 @@
       "requested_mib": 3072,
       "log_sha256": "699354cc8387f59b878060158a0d8f7448c789e9dca17216a8e8efaef89971dd"
     }
+  },
+  "joint_native_named_check": {
+    "run": 18896,
+    "job": 23453,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18896",
+    "verifier": "f0fb381b5fb2e5e89654e7ac2c2dbfc35f2e978e",
+    "shared_cache": "one original Mathlib cache restoration with source-bound projections for the specified side completion and two Fourier adapters",
+    "targets": [
+      "NoFourMUBs.OQ.FirstTrueCompletion",
+      "NoFourMUBs.OQ.FourierRadius",
+      "NoFourMUBs.OQ.FourierAnchorAtZero"
+    ]
   }
 }
