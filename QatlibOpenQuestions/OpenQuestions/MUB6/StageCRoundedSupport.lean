@@ -25,18 +25,16 @@ def projectedEntry (k : Fin 6 → Fin 576) (i : Fin 6) : ℚ :=
 def gradUpperSq (k : Fin 6 → Fin 576) : ℚ := ∑ i, (|projectedEntry k i| + 25/10^8)^2
 noncomputable def gridPhase (k : Fin 6 → Fin 576) (i : Fin 6) := exactPhase (k i).val
 
-/-- All six exact centre phases and the projected gradient are covered by two rational
-inequalities. The rounding allowance also covers a possibly nonzero first coordinate. -/
-theorem rounded_bounds (k : Fin 6 → Fin 576) (n g : ℚ)
-    (hn : 12/10^8 ≤ n) (hn2 : roundedScore k ≤ (n-12/10^8)^2)
-    (hg : 0 ≤ g) (hg2 : gradUpperSq k ≤ g^2) :
-    ‖∑ j, gridPhase k j‖ ≤ (n : ℝ) ∧ grad (gridPhase k) ≤ (g : ℝ) := by
+private theorem midpoint_info (k : Fin 6 → Fin 576) :
+    let s := ∑ i, gridPhase k i
+    let d := ∑ i, embed (lo (k i))
+    ‖s-d‖ ≤ 12/10^8 ∧ d.re = (rowRe k : ℝ) ∧ d.im = (rowIm k : ℝ) ∧
+      ‖d‖^2 = (roundedScore k : ℝ) := by
   let m := gridPhase k
   let p := fun i => embed (lo (k i))
   let s := ∑ i, m i
   let d := ∑ i, p i
-  have hm (i : Fin 6) : ‖m i‖ = 1 := Complex.norm_exp_I_mul_ofReal _
-  have hp (i : Fin 6) : ‖m i - p i‖ ≤ 2/10^8 := integer_phase_error (k i)
+  have hp (i : Fin 6) : ‖m i-p i‖ ≤ 2/10^8 := integer_phase_error (k i)
   have err : ‖s-d‖ ≤ 12/10^8 := by
     dsimp only [s,d]
     rw [← Finset.sum_sub_distrib]
@@ -52,6 +50,42 @@ theorem rounded_bounds (k : Fin 6 → Fin 576) (n g : ℚ)
     rw [Complex.sq_norm, Complex.normSq_apply, dre, dim]
     push_cast [roundedScore]
     ring
+  exact ⟨err, dre, dim, dn⟩
+
+/-- An outward lower bound on the exact centre norm, on the same table as the upper bound. -/
+theorem rounded_lower (k : Fin 6 → Fin 576) (l : ℚ) (hl : 0 ≤ l)
+    (check : l = 0 ∨ (l+12/10^8)^2 ≤ roundedScore k) :
+    (l : ℝ) ≤ ‖∑ i, gridPhase k i‖ := by
+  rcases check with rfl | lower
+  · simp
+  obtain ⟨err, _, _, dn⟩ := midpoint_info k
+  have low := (Rat.cast_le (K := ℝ)).mpr lower
+  push_cast at low
+  have hl' : (0 : ℝ) ≤ l := by exact_mod_cast hl
+  rw [← dn] at low
+  have reached := (sq_le_sq₀ (by positivity : (0 : ℝ) ≤ l+12/10^8) (norm_nonneg _)).mp low
+  have diff := (abs_norm_sub_norm_le _ _).trans err
+  linarith [(abs_le.mp diff).1]
+
+/-- All six exact centre phases and the projected gradient are covered by two rational
+inequalities. The rounding allowance also covers a possibly nonzero first coordinate. -/
+theorem rounded_bounds (k : Fin 6 → Fin 576) (n g : ℚ)
+    (hn : 12/10^8 ≤ n) (hn2 : roundedScore k ≤ (n-12/10^8)^2)
+    (hg : 0 ≤ g) (hg2 : gradUpperSq k ≤ g^2) :
+    ‖∑ j, gridPhase k j‖ ≤ (n : ℝ) ∧ grad (gridPhase k) ≤ (g : ℝ) := by
+  let m := gridPhase k
+  let p := fun i => embed (lo (k i))
+  let s := ∑ i, m i
+  let d := ∑ i, p i
+  have hm (i : Fin 6) : ‖m i‖ = 1 := Complex.norm_exp_I_mul_ofReal _
+  have hp (i : Fin 6) : ‖m i - p i‖ ≤ 2/10^8 := integer_phase_error (k i)
+  obtain ⟨err, dre, dim, dn⟩ := midpoint_info k
+  change ‖s-d‖ ≤ _ at err
+  change d.re = _ at dre
+  change d.im = _ at dim
+  change ‖d‖^2 = _ at dn
+  have pre (i : Fin 6) : (p i).re = ((lo (k i)).1 : ℝ) := by simp [p,embed,Complex.add_re,Complex.mul_re]
+  have pim (i : Fin 6) : (p i).im = ((lo (k i)).2 : ℝ) := by simp [p,embed,Complex.add_im,Complex.mul_im]
   have hn' := (Rat.cast_le (K := ℝ)).mpr hn
   have hn2' := (Rat.cast_le (K := ℝ)).mpr hn2
   push_cast at hn' hn2'

@@ -73,6 +73,20 @@ private theorem shifted (m : Fin 6 → ℂ) (h : Fin 6 → ℝ) :
   simp only [displacement, mul_sub, mul_one, Finset.sum_sub_distrib]
   ring
 
+/-- Direct first-order change of the real magnitude. -/
+theorem magnitude_change (m : Fin 6 → ℂ) (hm : ∀ i, ‖m i‖ = 1)
+    (h : Fin 6 → ℝ) (t : ℝ) (hh : Real.sqrt (∑ i, h i^2) ≤ t) :
+    |‖∑ i, m i * rot (h i)‖ - ‖∑ i, m i‖| ≤ Real.sqrt 6*t := by
+  have ht := (Real.sqrt_nonneg _).trans hh
+  have sq := displacement_sq m hm h t hh
+  rw [← Complex.sq_norm] at sq
+  have size : ‖displacement m h‖ ≤ Real.sqrt 6*t := by
+    apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+    rwa [mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 6)]
+  apply (abs_norm_sub_norm_le _ _).trans
+  rw [shifted, add_sub_cancel_left]
+  exact size
+
 /-- A complete perturbed inner product can reach squared norm six only within
 the scalar second-order support interval. Offsets and radius are in radians. -/
 theorem necessary_unbiased (m : Fin 6 → ℂ) (hm : ∀ i, ‖m i‖ = 1)

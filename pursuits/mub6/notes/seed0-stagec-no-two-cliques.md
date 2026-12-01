@@ -47,8 +47,14 @@ cp pursuits/mub6/formalization/joint/MUB6Joint/Seed0Graph.lean "$joint/MUB6Joint
 python3 -B pursuits/mub6/experiments/seed0_support_graph.py .lake/Seed0SupportGraphData.lean --checks .lake/Seed0SupportGraphChecks.lean
 cmp .lake/Seed0SupportGraphData.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphData.lean
 cmp .lake/Seed0SupportGraphChecks.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphChecks.lean
+diff -qr .lake/Seed0SupportChecks QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportChecks
 qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraph
 ```
 
 
 原图中的第一个实际连续删边消费者现已在内核通过。取标签 13 和 330 的原始五维中心以及两者的同一 dyadic 半径 $4458670145098449/144115188075855872$。对这两个球内任意两个含自由全局相位的向量，Lean 证明未归一化内积的模方不能等于 6。与标签编号、中心、半径和原图删边的对应由上面的脚本逐项核对。所用 6 项整数表下标为 `[0,240,258,306,570,360]`，真实中心和的模至多 1.52，投影梯度的二范数至多 1.49，两组位移相减后的弧度二范数至多 0.39。两个通用二阶必要条件、取整界和这个具体物理结论一起以严格公理审计重放通过，158 秒、峰值 RSS 约 1.58 GiB。[欧氏相位球的二阶估计](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCEuclideanSupport.lean) · [复相位取整误差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRoundedSupport.lean) · [两球无法互无偏](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportEdge.lean)
+
+
+复核入口将范围分为 7 个独立集模块和 6 个对称性模块，分别用 1 个 Lean 进程检查，再用 `checked_append` 连接相邻区间。先前把同样 1,583 个模板和全部 741 行放入单个解释器进程，在 4 GiB 限额处退出；该次单进程没有完整内核回执。分块不改变任何真实边和整数输入。
+
+统一的有理证书还包含中心模的下界、上界、梯度上界和弧度位移上界。对全部 274,170 个不同中心对按原序进行完整整数重算后，直接检验删去 226,970 条正交候选边与 114,937 条无偏候选边，二阶检验再删 4,812 条与 22,385 条。所得逐行位掩码仍与原始二阶源图完全相同。在 Lean 中，给定通过有限整数/有理比较的证书，两个必要条件已经接到实际中心的整数绕数、原半径及任意连续标签成员。这一通用可靠性定理与每个实际输入是否已获内核回执分别计数。[四个有限删边判据](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCDiscreteSupport.lean) · [真实标签对的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCLabelPair.lean)

@@ -10,36 +10,53 @@ from check_seed0_first_order_pair import inputs, SCALE
 from export_stagec_seed0_graph import bits, greedy_cover, saturation_cover, merge_classes, table
 
 
-def build_graph(seed, phases):
+def pair_witness(a, b, radii, digits, phases):
+    """Bounds in units 1/SCALE, exactly as consumed by StageCDiscreteSupport."""
     q = SCALE
-    pi = 314159266  # upper bound on q*pi
-    sqrt6 = math.isqrt(6*q*q)
-    radii = [math.ceil(q*Fraction(n, d)) for _, n, d, _ in seed['labels']]
-    digits = [[u//192**j % 192 for j in range(5)] for u, *_ in seed['labels']]
+    indices = [0] + [3*(v-u) % 576 for u,v in zip(digits[a],digits[b])]
+    z = [phases[k] for k in indices]
+    x = sum(t[0] for t in z)
+    y = sum(t[1] for t in z)
+    score = x*x+y*y
+    floor = math.isqrt(score)
+    low, high = max(0,floor-12), floor+13
+    # A common bound for the six Im(conj(S)Q_j) rounding errors is 25/q.
+    gradient_sq = sum((abs(x*im-y*re)+25*q)**2 for re,im in z)
+    grad = (math.isqrt(gradient_sq)+q)//q
+    angle = (2*314159266*(radii[a]+radii[b])+q-1)//q
+    if ((low != 0 and (low+12)**2 > score) or score > (high-12)**2 or gradient_sq > (grad*q)**2):
+        raise ArithmeticError("bad outward centre or gradient bound")
+    return low,high,grad,angle
+
+
+def rejected(bounds):
+    q = SCALE
+    low,high,grad,t = bounds
+    o1 = 244948975*t < low*q
+    o2 = 2*grad*t*q+high*t*t < 2*low*low*q
+    u1 = 244948975*(q+t) < low*q or high*q+244948975*t < 244948974*q
+    error = 2*grad*t*q+(6*q+high)*t*t
+    u2 = error < (6*q*q-high*high)*q or error < (low*low-6*q*q)*q
+    return o1,o2,u1,u2
+
+
+def label_coordinates(seed):
+    radii = [math.ceil(SCALE*Fraction(n,d)) for _,n,d,_ in seed['labels']]
+    digits = [[u//192**j % 192 for j in range(5)] for u,*_ in seed['labels']]
+    return radii,digits
+
+
+def build_graph(seed, phases):
+    radii,digits = label_coordinates(seed)
     size = len(digits)
     orth, cross = [0]*size, [0]*size
     for a in range(size):
         for b in range(a):
-            z = [(q, 0)] + [phases[3*(v-u) % 576] for u,v in zip(digits[a],digits[b])]
-            x = sum(t[0] for t in z)
-            y = sum(t[1] for t in z)
-            # Use the six-term uniform norm allowance of the formal checker.
-            root = math.isqrt(x*x+y*y)
-            low, high = max(0, root-12), root+13
-            # In units q^2, |Im(conj(S)Q_j)-Im(conj(Sr)Qr_j)| <= 25*q.
-            g2 = sum((abs(x*im-y*re)+25*q)**2 for re,im in z)
-            grad = (math.isqrt(g2)+q)//q
-            r = radii[a] + radii[b]
-            direct = 2*pi*(sqrt6+1)*r
-            linear_o = low*q*q <= direct
-            linear_u = (low-(sqrt6+1))*q*q <= direct and (sqrt6-high)*q*q <= direct
-            grad_term = pi*r*grad*q*q
-            curvature = pi*pi*r*r
-            if linear_o and low*low*q**3 <= 2*grad_term+2*curvature*high:
+            o1,o2,u1,u2 = rejected(pair_witness(a,b,radii,digits,phases))
+            if not (o1 or o2):
                 orth[a] |= 1 << b
                 orth[b] |= 1 << a
-            gap = max(0, low*low-6*q*q, 6*q*q-high*high)
-            if linear_u and gap*q**3 <= 4*grad_term+4*curvature*(6*q+high):
+            if not (u1 or u2):
                 cross[a] |= 1 << b
                 cross[b] |= 1 << a
     # Reproduce the original contiguous NumPy bool-array digest, including its type and shape.
@@ -100,32 +117,54 @@ def data(o, u, levels, ranks, masks, choices):
     return '\n'.join(lines)
 
 
-def checks_source(count):
-    lines = ['module', '', 'public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraphLogic',
-             '', '/-! Finite checks on the four seed-0 support domains.', 'oq_supports: mub6', '-/',
-             '@[expose] public section', 'namespace QatlibOpenQuestions.MUB6.Seed0Support',
-             'open QatlibOpenQuestions.OpenQuestions.MUB6.StageCGraphColorCover',
-             'set_option maxRecDepth 10000', 'set_option maxHeartbeats 1000000', '',
-             'theorem covers_checked : checkRange 0 checkCover 741 = true := by decide +kernel',
-             'theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) := by',
-             '  decide +kernel', '']
-    for pred, total, label, step in [('checkMask',count,'masks',12),('checkSym',741,'symmetry',12)]:
-        wins = []
-        for i in range(0,total,step):
-            length = min(step,total-i)
-            name = f'{label}{i}'
-            lines += [f'private theorem {name} : checkRange {i} {pred} {length} = true := by decide +kernel']
-            wins.append((i,length,name))
-        def compose(seq):
-            if len(seq)==1:
-                return seq[0]
-            a, n, ha = compose(seq[:len(seq)//2])
-            _, m, hb = compose(seq[len(seq)//2:])
-            return a, n+m, f'(checked_append {a} {pred} {n} {m} {ha} {hb})'
-        _, _, term = compose(wins)
-        lines += [f'theorem {label}_checked : checkRange 0 {pred} {total} = true :=', '  '+term, '']
-    lines += ['end QatlibOpenQuestions.MUB6.Seed0Support', '']
-    return '\n'.join(lines)
+def joined(windows, pred):
+    if len(windows) == 1:
+        return windows[0]
+    split = len(windows)//2
+    start, n, h1 = joined(windows[:split], pred)
+    _, m, h2 = joined(windows[split:], pred)
+    return start, n+m, f'(checked_append {start} {pred} {n} {m} {h1} {h2})'
+
+
+def write_checks(count, output):
+    """Each module gets its own kernel process; the parent composes checked intervals."""
+    root = 'QatlibOpenQuestions.OpenQuestions.MUB6'
+    namespace = 'QatlibOpenQuestions.MUB6.Seed0Support'
+    parts_folder = output.parent/'Seed0SupportChecks'
+    parts_folder.mkdir(parents=True, exist_ok=True)
+    prefix = ['@[expose] public section', f'namespace {namespace}',
+              'open QatlibOpenQuestions.OpenQuestions.MUB6.StageCGraphColorCover',
+              'set_option maxRecDepth 10000', 'set_option maxHeartbeats 1000000', '']
+    modules = []
+    results = []
+    for pred, total, name, size in [('checkMask',count,'Masks',240),('checkSym',741,'Symmetry',144)]:
+        windows = []
+        for start in range(0,total,size):
+            stop = min(start+size,total)
+            part = f'{name}{start}'
+            modules.append(part)
+            body = ['module', '', f'public import {root}.Seed0SupportGraphLogic',
+                    '', '/-! Numeric interval of the actual seed-0 support graph.', 'oq_supports: mub6', '-/',
+                    *prefix, 'namespace '+part, '']
+            sub = []
+            for lo in range(start,stop,12):
+                length = min(12,stop-lo)
+                proof = f'block{lo}'
+                body += [f'private theorem {proof} : checkRange {lo} {pred} {length} = true := by decide +kernel']
+                sub.append((lo,length,proof))
+            _, length, term = joined(sub, pred)
+            body += [f'theorem verified : checkRange {start} {pred} {length} = true :=',
+                     '  '+term, '#print axioms verified', f'end {part}', f'end {namespace}', '']
+            (parts_folder/(part+'.lean')).write_text('\n'.join(body))
+            windows.append((start,length,part+'.verified'))
+        _, _, term = joined(windows, pred)
+        results += [f'theorem {name.lower()}_checked : checkRange 0 {pred} {total} = true :=', '  '+term,'']
+    out = ['module','',*[f'public import {root}.Seed0SupportChecks.{m}' for m in modules],
+           '', '/-! Combined finite checks of all four source support domains.', 'oq_supports: mub6','-/',
+           *prefix, 'theorem covers_checked : checkRange 0 checkCover 741 = true := by decide +kernel',
+           'theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) := by',
+           '  decide +kernel', '', *results, f'end {namespace}', '']
+    output.write_text('\n'.join(out))
 
 
 if __name__ == '__main__':
@@ -138,6 +177,6 @@ if __name__ == '__main__':
     rounds, ranks, masks, choices = peel(orth, cross)
     args.output.write_text(data(orth, cross, rounds, ranks, masks, choices))
     if args.checks:
-        args.checks.write_text(checks_source(len(masks)))
+        write_checks(len(masks), args.checks)
     print('vertices',len(orth),'O',sum(x.bit_count() for x in orth)//2,'U',sum(x.bit_count() for x in cross)//2,
           'domain_sizes',[x.bit_count() for x in rounds],'masks',len(masks),flush=True)
