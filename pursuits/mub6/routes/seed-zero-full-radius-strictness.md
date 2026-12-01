@@ -187,3 +187,9 @@ Lean 已逐一对上来源中的 15 对行和每对的实、虚部。去掉首�
 在 OQ 当前工具链重放上游 `Step2/SideAlg.lean` 的侧行代数、`lam_eq` 和 `PRM/SideRoot.lean` 的完整签名二次方程证明。对两个实际三元单位行 $x,y$，若 $h_S(x,y)\ne0$，则 $R_S(s_S(x),s_S(y),r_S(x,y))=4\Im(T_S(x,y))^2$。此次保留原证明、原 MIT 许可与独立命名空间。上游两份源文件 SHA256 分别为 `7222a528d2ef4c2a62e7074e4a245c54b9c9e9085ce716f934cf72e2fe25c197`、`af04d05a2bc711aaa50583c8bf506d3da76e757c6cd7d3ba6bb03962345c91d1`。2026-12-02 上海时间，按各源作用域严格联编 60.47 秒，1,307,224 KiB，三公理白名单，输入 `b4b49bd663866b6fb1ab190a45a0f99878dec15156b983a6a35d414a755f8c72`。[4.35 原理证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedSideRoot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PublishedSideRootRegression.lean)
 
 在种子 0 的原校准半径上，`MatchedChart.calibrated_physical_chart` 现在将上述结果合成到单个闭球物理定理。给定论文实际型的 $W,U,H_2$、投影导数界与原点残差界，以及一支在中心邻域具有正确四个种子坐标与 Gram 矩阵的连续相位提升，内核推出存在同一支 21 维正规修正。此修正连续到闭球边界、在开球内解析，所得完整 $6\times6$ 复矩阵在原闭球每一点都满足单位模与 $HH^*=6I$。消除来源数值界和局部物理相位的假设，仍是给出本球实际 C1 实例的必要步骤。4.35 严格联合重放使用源码输入 SHA-256 `7900efb245c467a578c392e2448da1958ed24c7d6808f29b8ed64bcca7551800`，墙钟 127.34 秒、峰值 2,141,036 KiB，退出码 0，传递公理为 `propext`、`Classical.choice`、`Quot.sound`。[整球物理图的定理与全部前提](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasMatchedChart.lean)
+
+### 转置种子保留判别量 $R$
+
+在同一个 Lean 4.35.0 内核中，把原四个单位复相位 $a,b,c,d$ 的横侧 Gram 数据和纵侧 Gram 数据对应起来。以 $D=abcd$ 清除各相位共轭产生的分母后，三个多项式 $Dg,D\eta,D^3\chi$ 全部在交换 $b,c$ 下不变。因 $D\ne0$，得 $g,\eta,\chi$ 并由此得 $R$ 在转置下相等。已验的原水平 $R$ 与发布侧行判别式 $R_S$ 的正规化也在同一文件中证明，因此竖侧可以直接复用原有全半径 $R>19$。[全部相位的转置恒等式](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTransposeDiscriminant.lean)
+
+2026-12-02 上海时间，按各源作用域的严格消费者在单核、4 GiB 限额下通过，耗时 78.61 秒，峰值 RSS 1,595,008 KiB，依赖三项标准公理。联编源码 SHA256 为 `b9a2908e865233f3d4069444234eb9ab3ba79187cc3faca437cd34ee41e3b460`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6TransposeDiscriminantRegression.lean)
