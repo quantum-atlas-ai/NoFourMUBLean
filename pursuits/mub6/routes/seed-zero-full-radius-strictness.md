@@ -269,3 +269,7 @@ OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相�
 
 真实中心的法向修正取同一个左逆 $W$ 和同一个原法架 $X$。在两根的已证管内，Lean 给出每个四维方向上的误差界
 $\|{-XW\,D^2G[U_e p,U_e p]}-XZ_2^0(p\otimes p)\|_2\le0.005921950000592195\,\|p\|^2$，假设同一候选的真实行残差不超过 $201\times10^{-6}\|p\|^2$。另一个严格检查把张量的源顺序 $4i+j$ 和双线性作用逐项等同。误差定理的 4.35 严格检查退出 0，用时 561.30 秒、峰值 3,977,020 KiB，输入 SHA-256 为 `78ccb21ffc70b285f28a7e8effc734cf800666f4d4e6154a1847fc36f2d266c2`；张量恒等式检查用时 72.42 秒、峰值 1,338,900 KiB，两项均只用了三条标准公理。[真实向量误差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueQuadraticAction.lean) · [原顺序上的双线性作用](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPackedHessianTensor.lean)
+
+### 原图零的真实二阶法向项
+
+对第一组有理中心管中的每一对真实中心参数，`FirstHessian.true_source_hessian` 证明了原球上每个 $p$ 都满足 $\|XZ_2[p,p]\|_F\le1.319\,r^2$。这里 $Z_2=-W\,D^2G[U_e,U_e]$、$W$ 为该中心真实法向雅可比的左逆、$U_e$ 为同一中心的真实切架。证明将这一张量与发布的候选作比较，把真实中心的全部 $30\times16$ 个行残差接到上述误差推导中。此项只需两个已经能分别构造根的中心管，以及原球内的 $p$。4.35 的源闭包及严格公理检查用了 711.63 秒、峰值 3,968,352 KiB，退出码 0，输入 SHA-256 为 `76bbc94ee7a681ddef7d99f9e84481b82062925a47b7ef052bba304324179b00`。同一图的整个投影雅可比与整球残差仍待验证。[真实二阶法向项及连续方向全称](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueSourceQuadratic.lean)

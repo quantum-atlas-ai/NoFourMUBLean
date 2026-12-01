@@ -22,5 +22,22 @@
     "conclusion": "failure",
     "kernel_started": false,
     "stage": "external checkout action returned HTTP 502 before scientific inputs were opened"
+  },
+  "direct_enclosure_run": {
+    "run": 18878,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18878",
+    "source": "ad6e615db497705a3c3736eae3f9473fad841527",
+    "verifier": "5cf69f5543d24375366ae88221887714e2bfbd4d",
+    "source_and_pin_files": 92,
+    "manifest_sha256": "8ea24be1f2217a214cfa1c7e9ab36423c525c2959bec96c87992bd2d485a543e",
+    "targets": [
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstTangentSize",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualNorm",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualFrames",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPackedHessianTensor",
+      "QatlibOpenQuestionsTests.MUB6PhysicalGermRegression",
+      "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
+    ],
+    "scope": "Direct published row differences and legacy relative signed enclosure, physical 30-by-16 residual table, frozen proposal norms and the actual source-ordered second tensor."
   }
 }
