@@ -15,7 +15,7 @@
   "scientific_qatlib_lock": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
   "prepared_workspace_qatlib_lock": "571a16d3ad6c18a36dc46cd61b18e448999b1ef0",
   "uses_external_Qatlib_declarations": false,
-  "confirmed_source_prefix": 12288,
+  "confirmed_source_prefix": 24576,
   "ranges": [
     {
       "name": "QatlibOpenQuestions.MUB6.TaoRefined.M24Range0to12288.all_originals",
@@ -46,6 +46,50 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "QatlibOpenQuestions.MUB6.TaoRefined.M24Range12288to24576.all_originals",
+      "source_positions": [
+        12288,
+        24576
+      ],
+      "raw_template_rejections": 12066,
+      "actual_retained": 222,
+      "distinct_templates": 4447,
+      "rejects_by_zero_based_column": [
+        7046,
+        3068,
+        1134,
+        399,
+        167,
+        252
+      ],
+      "conjugate_witnesses": 3034,
+      "named_source_sha256": "0ec5409956a70590ac9f8d4724f8f51974196a19a17dfa4a47e796310305f063",
+      "checked_source_replay_sha256": "3c646bd6c781b0acc6dbb9ca2264c16b09fcd22f58c2cb31450cf049d03a1d46",
+      "console_sha256": "26efa75a7fde15a38e39a75c2e759be2ffd1de9f1cb67be811e62078df9a75da",
+      "exit": 0,
+      "elapsed_s": 753.98,
+      "peak_rss_kib": 1659268,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
-  ]
+  ],
+  "combined_counts": {
+    "raw_template_rejections": 24023,
+    "actual_retained": 553,
+    "distinct_templates": 5846,
+    "rejects_by_zero_based_column": [
+      13558,
+      5645,
+      2774,
+      1130,
+      478,
+      438
+    ],
+    "conjugate_witnesses": 5663
+  }
 }
