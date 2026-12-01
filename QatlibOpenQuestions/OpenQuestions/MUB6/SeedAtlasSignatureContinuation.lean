@@ -113,15 +113,14 @@ private theorem clearance {v : ℝ} (h : 19<4*v^2) : 2 < |v| := by
   rw [←sq, sq_abs] at bound
   nlinarith only [h,bound]
 
-/-- Only the actual six equations for each side and the initial prescribed tubes are needed.
-Both resulting source signatures stay more than two units away from the real locus. -/
-theorem orientation_of_bound (horizontalBranch verticalBranch : ParameterSpace→Space)
+/-- A gauge-independent choice of the two signs at the center fixes the whole closed ball. -/
+theorem orientation_of_center_signs (horizontalBranch verticalBranch : ParameterSpace→Space)
     (strict : ∀p∈domain, 19<strictR (params (physicalSeed (fun i => p i))))
     (hc : ContinuousOn horizontalBranch domain) (vc : ContinuousOn verticalBranch domain)
     (he : ∀ p∈domain, equations (physicalSeed (fun i => p i)) (horizontalBranch p)=0)
     (ve : ∀ p∈domain, equations (transposeSeed (physicalSeed (fun i => p i))) (verticalBranch p)=0)
-    (h0 : horizontalBranch 0 ∈ closedBall (rationalPoint Center.Seed0.horizontalCenter) Center.Seed0.horizontal.ε)
-    (v0 : verticalBranch 0 ∈ closedBall (rationalPoint Center.Seed0.verticalCenter) Center.Seed0.vertical.ε) :
+    (h0 : 0 < (signature (B (horizontalBranch 0))).im)
+    (v0 : (signature (B (verticalBranch 0))).im < 0) :
     ∀ p∈domain, 2<(signature (B (horizontalBranch p))).im ∧ (signature (B (verticalBranch p))).im < -2 := by
   let f (p : ParameterSpace) := -sideImag (horizontalBranch p)
   let g (p : ParameterSpace) := sideImag (verticalBranch p)
@@ -130,11 +129,11 @@ theorem orientation_of_bound (horizontalBranch verticalBranch : ParameterSpace�
   have a0 : 0<f 0 := by
     change 0 < -sideImag _
     rw [sideImag_eq,neg_neg]
-    exact (Orientation.Seed0.horizontal_orientation _ h0).2
+    exact h0
   have b0 : 0<g 0 := by
     change 0 < sideImag _
     rw [sideImag_eq,neg_pos]
-    exact (Orientation.Seed0.vertical_orientation _ v0).2
+    exact v0
   have far (p : ParameterSpace) (hp : p∈domain) : 2 < |f p| ∧ 2 < |g p| := by
     let ρ:=params (physicalSeed (fun i => p i))
     have unit (j) : Complex.normSq (ρ j)=1 := by simp [ρ,params,cis,Complex.normSq_eq_norm_sq]
@@ -161,5 +160,18 @@ theorem orientation_of_bound (horizontalBranch verticalBranch : ParameterSpace�
   rw [sideImag_eq,neg_neg] at left
   rw [sideImag_eq] at right
   exact ⟨left,by linarith only [right]⟩
+
+/-- Only the actual six equations for each side and the initial prescribed tubes are needed.
+Both resulting source signatures stay more than two units away from the real locus. -/
+theorem orientation_of_bound (horizontalBranch verticalBranch : ParameterSpace→Space)
+    (strict : ∀p∈domain, 19<strictR (params (physicalSeed (fun i => p i))))
+    (hc : ContinuousOn horizontalBranch domain) (vc : ContinuousOn verticalBranch domain)
+    (he : ∀ p∈domain, equations (physicalSeed (fun i => p i)) (horizontalBranch p)=0)
+    (ve : ∀ p∈domain, equations (transposeSeed (physicalSeed (fun i => p i))) (verticalBranch p)=0)
+    (h0 : horizontalBranch 0 ∈ closedBall (rationalPoint Center.Seed0.horizontalCenter) Center.Seed0.horizontal.ε)
+    (v0 : verticalBranch 0 ∈ closedBall (rationalPoint Center.Seed0.verticalCenter) Center.Seed0.vertical.ε) :
+    ∀ p∈domain, 2<(signature (B (horizontalBranch p))).im ∧ (signature (B (verticalBranch p))).im < -2 :=
+  orientation_of_center_signs horizontalBranch verticalBranch strict hc vc he ve
+    (Orientation.Seed0.horizontal_orientation _ h0).2 (Orientation.Seed0.vertical_orientation _ v0).2
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.SignatureContinuation
