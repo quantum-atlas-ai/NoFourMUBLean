@@ -23,3 +23,7 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18736 \
   /tmp/seed0-pair-inputs.json pursuits/mub6/notes/seed0-row-kernel-schedule.json \
   /tmp/seed0-pair-receipts --wait
 ```
+
+#18736 在首批取得了全部 457 个源码，但通用前置脚本在依赖准备前要求可准入 3,072 MiB。该检出对自己 26,847 个未共享文件进行干净文件页回收（4,157,756,908 字节），监督器实测可用值由 396 升至 3,046 MiB，仍在 Lean 启动前退出。该次完成的数学分片数为 0。[首次准入日志](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18736/jobs/0)
+
+接续运行 #18836 于 2026-12-01 17:54 UTC 收到 35 个原序批次，首批 job 22921，验证提交 `675feea88433de6c0c34eb37639f8d395daf6b86`。准备阶段按实际 2,048 MiB 核实普通余量；内核按 2,880 MiB 单线程申请并执行。这个上限高于实际端点测试的约 2,423 MiB 峰值，也低于首批实测的 3,046 MiB 余量。每个对象由 Lake 的具名 `:olean` 输出提供实际文件位置和可核对的内容 SHA-256。科学清单、原数值判据及全部源码摘要相同，替换上面命令的运行号为 `18836`，即可续用同一回执目录。[35 批接续运行](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18836)
