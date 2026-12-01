@@ -161,3 +161,9 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 ### 真实中心左逆候选的完整整数资料
 
 对实际中心矩形、共同冻结基及 630 个候选逆权重，Lean 把 630 个 Jacobian 中点和 630 个半径逐项重新展开为六个原行差项的乘积和，核对全部 441 个 Gram 整数和与参考盒的关系。半径平方和和正规方程残差平方和均在统一整数分母下直接规约，给出先前所用的两条 Frobenius 算术界 $301/10^6$、$15/10^9$。从这些整数逐项提升到真实矩形内任意 $H$ 的连续算子误差仍有一个几何消费者。2026-12-02 上海时间，Lean 4.35.0 在单核、4 GiB 限额下按文件作用域联编通过，248.01 秒、3,149,120 KiB，全部来源绑定及两条平方和只依赖三项标准公理。数值模块 SHA256 `f8e625c137890202a62925bcb7d61dadb695571f02e4dad23d8bb3367fb48179`，联编输入 `95b89a46d10c76eafa6ff443aa8ebb1d72edf561ae7f977c6583ed0b133cf67f`。[整数数据模块](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInverseProposalData.lean) · [标准 Python 导出](../experiments/export_first_inverse_proposal.py) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InverseProposalIntegersRegression.lean)
+
+### 真实正规方程的候选图在完整闭参数球上连续
+
+把发布的四个参数、21 个法向未知量分别置于欧氏空间。联合正规方程逐项计算 15 组加权复相位和，相位为切向一次项、二次预测项一半、以及正规线性项之和；再按原顺序取 15 个实部与 15 个虚部并左乘 $W$。Lean 已证明该联合映射处处实解析。在原保守半径上，只要真实联合映射满足校准的统一正规导数界和原点残差界，严格自映射余量就把每个闭盒中的投影零点放入开盒。正规偏导与恒等算子的距离小于 1，因而可逆。隐函数定理在每个点产生局部解析解，来源闭盒里的唯一性使这些解给出同一个选择函数。这个函数在整个闭参数球连续，在开球实解析，并在每一点满足真实正规方程。此定理将正常方程参数化的解析性与粘合从数值待验条件中消去。实际 $W,U,H_2$ 的统一导数界和原点 Taylor 残差仍需交给该消费者。[严格开盒与解析图](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAnalyticGraph.lean) · [实际联合正规方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalNormalMap.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 以共享池单核、4 GiB 限额按文件作用域联编通过，含等待墙钟 318.97 秒，峰值 RSS 1,440,884 KiB。最后声明 `PhysicalNormalMap.calibrated_graph` 及全部消费者只列三项标准公理，总输入 SHA256 为 `f6ef99932058e9b610f9475f9e9fc9d6e2cbc9f62ed3c8904fcbd77b5fae1b5c`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6AnalyticProjectedGraphRegression.lean)
