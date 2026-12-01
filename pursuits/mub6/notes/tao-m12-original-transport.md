@@ -28,6 +28,8 @@ $$
 
 2026-12-01 16:04:48 UTC，OQ 远端的 M=12 源域具名运行成功结束。Lean 4.35.0 在科学提交 `59b296817afac8e25b6f478f4694096abf1c25eb` 上，先具名构建了 `TaoM12Transport`，再依次构建八个各覆盖 31,104 个不同原编号的模块，最后将八项正式导入 `TaoM12AllOriginals`。定理 `QatlibOpenQuestions.MUB6.TaoM12.all_originals` 量化全部 $12^5=248,832$ 个原始格编号。若其 M=6 父格存活，它给出真实保留下标，或实际数值模板、源列、五坐标置换、共轭标志和五个整数绕数的匹配。十个具名监督调用累计 3,464.24 秒，峰值 RSS 1,884,852 KiB；末端汇合模块为 35.96 秒、855,180 KiB。逐项读回的 17 个输入文件 SHA-256 均与当次科学提交相符。整个 M=12 源域得到有限分类；整层连续闭盒定理 `all_originals_physical` 另列于 #18695 第 8 批（从 0 开始）。[运行 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) · [十项具名回执、逐段计数与输入摘要](tao-m12-named-kernels-18656.json) · [后续闭盒与末格核验](tao-original-refinements/README.md)
 
+另于 2026-12-01 16:30 UTC 派发了整层连续闭盒的独立具名验证。它沿用 #18656 的同一持久检出，绑定原 17 个哈希及物理消费者的传递闭包，合计 36 个不同输入；源中明确核对 747 对实际数值单元及证明。首步读取原十个 Lean 对象的 SHA-256、大小和修改时间，并要求 `lake --no-build build` 能直接加载原有限总汇。若这些原始对象仍有效，作业将构建 `TaoM12PhysicalProfiles`、`TaoM12FullPhysical` 及完全量化的严格消费者，再核对原十个对象保持同一身份。提交时服务端读回验证 SHA `e8eb14294307762561b528064295ba53a1e59480`，job 22787 已排队。[独立物理验证 #18759](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18759) · [具名严格消费者](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/e8eb14294307762561b528064295ba53a1e59480/verification/QatlibOpenQuestionsTests/MUB6TaoM12WarmFull.lean)
+
 从 OQ 仓根复核指定编号，或者重新生成全域命名模块与清单。
 
 ```bash
