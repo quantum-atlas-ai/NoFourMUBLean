@@ -22,4 +22,28 @@ s z_4^2-\|Kz\|^2+\lambda(\|x\|^2-z_4^2)-m z_4(v^Tx-hz_4)
 - [Lean 模块](../../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransfer.lean)证明从有理系数 Gram 恒等式与非负乘子推出整个连续实帽上的范数界，也证明两端之间的严格球内插值。内置证书来自源 seed 0 的 cap 0（第 9 号组，目标 seed 11，索引均从零开始）。其中 `FirstCap.check` 和 `FirstCap.frame_eq` 分别核系数恒等式、权重与实际源/目标框架及中心方程，`FirstCap.maps_inside` 对齐次坐标给出严格结论，`FirstCap.maps_unit_cap` 将它应用到普通四维单位球面上的原始帽不等式。2026-12-01 用共享池内的 Lean 4.35.0 将模块和[严格回归](../../../verification/QatlibOpenQuestionsTests/MUB6AtlasAffineTransferRegression.lean)的实际声明一起重放，四维单位球面定理的依赖公理为 `propext`、`Classical.choice`、`Quot.sound`。向上述命令追加 `--lean-first <out.lean>` 可以重新生成模块中的该段数据和声明。
 - [非零绕数的 Lean 实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransferWinding.lean)选取源 seed 1127 的 cap 5，目标 seed 1674，绕数 $(0,0,0,-1)$。两个有理端点各自核查了 Gram 恒等式和原始两球的框架方程。`pi_interpolation` 用 Mathlib 的严格界定位真实 $\pi$，`frame_at_pi` 确认插值后的物理坐标差正好带有 $2\pi N$，`maps_inside_pi` 对此帽上全部齐次实点给出严格目标范数界。真实绕数和整个单位球面的连续量词都进入了定理。[严格公理回归](../../../verification/QatlibOpenQuestionsTests/MUB6AtlasAffineTransferRegression.lean)
 - 生成器接受 `--lean-cap SEED CAP --output File.lean`，也可用 `--lean-seeds START STOP --output DIR` 按半开种子区间生成。零绕数文件含单次 Gram 分解，非零绕数文件含两个分解、真实 $\pi$ 的插值定理和框架方程。全范围 `0 2775` 已实际生成 13,519 个独立 Lean 模块，其中 87 个带绕数。最终生成的源码共 184,500,827 字节。对按文件名排序的每一项依次拼接 UTF-8 文件名、一个零字节和该文件的二进制 SHA-256 摘要，所得 SHA-256 为 `8a75c85c84c234b0f8973f1871e864aaf933283b0da6625ef5633f41fd7ee105`。可在外部构建目录按需生成并分片检查。
-- 全部 13,519 个 T0 的精确有理检查已完成，Lean 内逐项验过上述两个实例，剩余 13,517 个模块仍待完整内核重放。从全部上游球记录到 Lean 的统一读取、T1/T3 转移、覆盖与内部排除还要分别接入总定理。
+- 全部 13,519 个 T0 的精确有理检查已完成，Lean 已核的记录还包括下文的两个相邻完整分片，范围按源帽去重统计。从全部上游球记录到 Lean 的统一读取、T1/T3 转移、覆盖与内部排除还要分别接入总定理。
+
+## 从分片转移到区间全称
+
+[分片导出器](../experiments/export_atlas_transfer_shard.py)读取同一份固定证书，以半开种子区间为分片边界，按源球顺序遍历各帽。每条证据登记源 seed、cap、transfer group、目标 seed 以及完整四维绕数。manifest 对源/目标的中心、框架、半径、定向以及原始 cap 与 group 整条记录作规范 JSON 哈希，并另存生成 Lean 源的 SHA-256。区间检查器从压缩输入重建条目顺序，核几何摘要与 Lean 文件字节，并拒绝遗漏和重叠的区间。原始 JSON 到 Lean 字面量的输入绑定由这些外部源检查承担。
+
+每片使用同一 [Entry 模型](../../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransferShards.lean)。每个表项的实数转移定理与表项一起保存为子类型；`keys_eq` 在内核内断言实际键序列等于分片登记的完整字面序列，`all_entries` 则对属于该片的任意表项及其实帽上任意点给出转移界。`append_holds` 在同一类型上把任意两片的定理合为串联表的全称命题。以此得到全部 T0 的全称结论需要每个分片均完成 Lean 核验、键域无缺口且最终表与边界证书使用同一索引。
+
+在 OQ 根目录生成相邻两片并核对其与原记录的绑定。输出目录可选为独立构建目录，供 Lake 按模块名引用。
+
+```bash
+cert=pursuits/mub6/sources/no-four-mubs/seed_atlas_certificate.json.gz
+out=/tmp/mub6-t0-pilot
+mkdir -p "$out"
+for seed in 1127 1128; do
+  python3 -B pursuits/mub6/experiments/export_atlas_transfer_shard.py "$cert" "$seed" "$((seed+1))" \
+    --module "$out/Pilot$seed.lean" --manifest "$out/Pilot$seed.json"
+done
+python3 -B pursuits/mub6/experiments/export_atlas_transfer_shard.py "$cert" 1127 1129 \
+  --check-partition "$out/Pilot1127.json" "$out/Pilot1128.json" --module-dir "$out"
+```
+
+2026-12-01，本机共享池以 Lean 4.35.0 和严格警告重放两个相邻完整分片及其合并定理。seed 1127 含 9 个 T0，seed 1128 含 3 个；合计 11 条零绕数和 1 条非零绕数。合并的 `allPilot` 仅依赖三个标准公理。两片几何摘要、键序列和源文件哈希通过复核。负控删去区间、重复区间、漏掉一条帽、修改几何哈希或 Lean 文件哈希，五种情况均被拒绝。
+
+在已加载通用引理和 Mathlib 后，从第一片开始到两片合并及公理检查完成，Lean 内单调时钟实测 18.533 秒；完整监督调用耗时 72.39 秒，外层 GNU time 记录峰值 RSS 1,478,872 KiB。该样本含 12 条，未据此推定全图的实际核耗时。连同上文独立核过的 seed 0 cap 0，本地累计覆盖 13 条不同源帽，剩余 13,506 条尚待全量内核重放。
