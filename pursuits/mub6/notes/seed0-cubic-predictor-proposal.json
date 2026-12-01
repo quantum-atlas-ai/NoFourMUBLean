@@ -114,5 +114,23 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  "symbolic_physical_components": {
+    "file": "pursuits/mub6/formalization/NormalizedCubicPhysicalSourceParts.lean",
+    "sha256": "7adc23848de6ecd4d94aac7a692c903ad3050575fa7f44f4ebc5343c09f31dc3",
+    "claim": "For any two integer center arrays, real frame directions equal to the supplied dyadic quotients, and nonzero frame denominator, every ordered real or imaginary cubic column equals the corresponding integer numerator divided by the physical scale.",
+    "source_frame_equations": [
+      "QuadraticProposal.first_difference",
+      "QuadraticProposal.hessian_difference"
+    ],
+    "scope": "This checks the arithmetic of the physical column for all inputs satisfying these equations. Specializing the canonical named matrix and its direction is tracked separately.",
+    "local_exit": 0,
+    "elapsed_seconds": 45.35,
+    "max_rss_kib": 993632,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }
