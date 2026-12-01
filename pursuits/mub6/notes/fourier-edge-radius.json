@@ -61,6 +61,17 @@
     "verifier": "4ef76436e85f9c3ab3b2405bc1e60f3b002bb08e",
     "zstd_version": "1.5.5",
     "zstd_package_sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
-    "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5"
+    "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5",
+    "followup_result": {
+      "job": 23282,
+      "archive_checksum_verified": true,
+      "release_installed": true,
+      "dependency_preparation_finished": true,
+      "first_target_built": false,
+      "stage": "original mathlib cache executable",
+      "remaining_mib": 407,
+      "requested_mib": 3072,
+      "log_sha256": "699354cc8387f59b878060158a0d8f7448c789e9dca17216a8e8efaef89971dd"
+    }
   }
 }

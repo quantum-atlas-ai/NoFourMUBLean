@@ -38,6 +38,13 @@
       "QatlibOpenQuestionsTests.MUB6PhysicalGermRegression",
       "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
     ],
-    "scope": "Direct published row differences and legacy relative signed enclosure, physical 30-by-16 residual table, frozen proposal norms and the actual source-ordered second tensor."
+    "scope": "Direct published row differences and legacy relative signed enclosure, physical 30-by-16 residual table, frozen proposal norms and the actual source-ordered second tensor.",
+    "outcome": {
+      "job": 23291,
+      "result": "insufficient available memory before Lean",
+      "remaining_mib": 1426,
+      "required_mib": 2048,
+      "log_sha256": "3ebd3e73ccaff4c40adad63a244b5de4c1889c1344d22557f8b972570c5f20c6"
+    }
   }
 }
