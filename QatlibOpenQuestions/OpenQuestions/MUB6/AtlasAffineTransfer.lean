@@ -27,7 +27,7 @@ namespace QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer
 open Finset
 
 /-- A finite real quadratic polynomial with the given homogeneous coefficients. -/
-def quad {n : Type*} [Fintype n] (a : n → n → ℝ) (z : n → ℝ) : ℝ :=
+@[expose] def quad {n : Type*} [Fintype n] (a : n → n → ℝ) (z : n → ℝ) : ℝ :=
   ∑ i, ∑ j, a i j * z i * z j
 
 /-- A row squared contributes its rank-one matrix to the homogeneous Gram form. -/
@@ -74,7 +74,7 @@ theorem quad_mixed {n : Type*} [Fintype n] (f g z : n → ℝ) :
   ring
 
 /-- The homogeneous axis. The last coordinate evaluates the constant term. -/
-def axis {R : Type*} [Zero R] [One R] (i : Fin 5) : R := if i = 4 then 1 else 0
+@[expose] def axis {R : Type*} [Zero R] [One R] (i : Fin 5) : R := if i = 4 then 1 else 0
 
 /-- The sum of five coordinate squares is the diagonal quadratic form. -/
 theorem quad_diag (z : Fin 5 → ℝ) :

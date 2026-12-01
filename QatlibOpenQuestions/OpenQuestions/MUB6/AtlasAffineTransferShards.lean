@@ -24,11 +24,11 @@ structure Entry where
   image : (Fin 5 → ℝ) → Fin 4 → ℝ
 
 /-- The locator and winding as they appear in the canonical compressed certificate. -/
-def Entry.key (r : Entry) : ℕ × ℕ × ℕ × ℕ × List ℤ :=
+@[expose] def Entry.key (r : Entry) : ℕ × ℕ × ℕ × ℕ × List ℤ :=
   (r.seed, r.cap, r.group, r.target, [r.winding 0, r.winding 1, r.winding 2, r.winding 3])
 
 /-- The real transfer conclusion for every point of an entry's homogeneous unit cap. -/
-def Entry.Holds (r : Entry) : Prop := ∀ z : Fin 5 → ℝ, (∑ i, (z i)^2) = 2 →
+@[expose] def Entry.Holds (r : Entry) : Prop := ∀ z : Fin 5 → ℝ, (∑ i, (z i)^2) = 2 →
   z 4 = 1 → 0 ≤ ∑ i, (r.normal i : ℝ) * z i → (∑ i, (r.image z i)^2) < 1
 
 /-- Every member of a finite table of verified caps inherits its real transfer theorem. -/
@@ -69,23 +69,23 @@ structure ChartedEntry where
   weight : ℝ
 
 /-- The target's normalized coordinates, interpolated in the stored source frame. -/
-noncomputable def ChartedEntry.asEntry (a : ChartedEntry) : Entry :=
+@[expose] noncomputable def ChartedEntry.asEntry (a : ChartedEntry) : Entry :=
   ⟨a.seed, a.cap, a.group, a.target, a.winding, a.normal, fun z r =>
     (1-a.weight) * (∑ i, (a.lowerMap r i : ℝ) * z i) +
       a.weight * (∑ i, (a.upperMap r i : ℝ) * z i)⟩
 
 /-- The target-frame coordinate of a homogeneous column of an endpoint affine map. -/
-def RationalChart.column (c : RationalChart) (k : Fin 4 → Fin 5 → ℚ) (i : Fin 4) (j : Fin 5) : ℚ :=
+@[expose] def RationalChart.column (c : RationalChart) (k : Fin 4 → Fin 5 → ℚ) (i : Fin 4) (j : Fin 5) : ℚ :=
   c.radius * ∑ r, c.frame i r * k r j
 
 /-- Source-frame coordinates, including the actual integer winding in the constant column. -/
-noncomputable def ChartedEntry.sourceColumn (a : ChartedEntry) (i : Fin 4) (j : Fin 5) : ℝ :=
+@[expose] noncomputable def ChartedEntry.sourceColumn (a : ChartedEntry) (i : Fin 4) (j : Fin 5) : ℝ :=
   if h : j.val < 4 then ((a.sourceChart.radius * a.sourceChart.frame i ⟨j.val, h⟩ : ℚ) : ℝ)
   else ((a.sourceChart.center i - a.targetChart.center i : ℚ) : ℝ) +
     2 * Real.pi * (a.winding i : ℝ)
 
 /-- The checked input geometry and the universal cap inequality for the same target chart. -/
-def ChartedEntry.Valid (a : ChartedEntry) : Prop :=
+@[expose] def ChartedEntry.Valid (a : ChartedEntry) : Prop :=
   a.sourceChart.orientation = a.targetChart.orientation ∧ 0 < a.sourceChart.radius ∧
   0 < a.targetChart.radius ∧
   (∀ i j, (1-a.weight) * (a.targetChart.column a.lowerMap i j : ℝ) +
