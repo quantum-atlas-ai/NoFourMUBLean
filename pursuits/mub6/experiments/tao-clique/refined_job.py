@@ -103,20 +103,83 @@ def target_path(module):
     ).with_suffix(".lean")
 
 
+def object_roots():
+    return {
+        "workspace": Path.cwd().resolve(),
+        "lake_cache": Path(os.environ["LAKE_CACHE_DIR"]).resolve(),
+    }
+
+
+def saved_object(record, module):
+    ref = record.get("olean_ref")
+    if ref is None:
+        return Path(".lake/build/lib/lean") / Path(*module.split(".")).with_suffix(
+            ".olean"
+        )
+    relative = Path(ref["path"])
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError("unsafe recorded Lean object path")
+    return object_roots()[ref["root"]] / relative
+
+
+def build_object(module):
+    """Build Lake's actual olean facet, including a direct hit in its native artifact cache."""
+    cmd = [
+        "qatlib-env",
+        "--project",
+        ".",
+        "run",
+        "--no-prepare",
+        "--allow-local-heavy",
+        "--jobs",
+        "1",
+        "--lean-threads",
+        "1",
+        "--memory-budget",
+        "3GiB",
+        "--",
+        "lake",
+        "--json",
+        "query",
+        "+" + module + ":olean",
+    ]
+    outputs = []
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True) as child:
+        for line in child.stdout:
+            print(line, end="", flush=True)
+            if line.strip().startswith('"'):
+                value = json.loads(line)
+                if isinstance(value, str):
+                    outputs.append(Path(value))
+        if child.wait():
+            raise subprocess.CalledProcessError(child.returncode, cmd)
+    if len(outputs) != 1:
+        raise ValueError(
+            f"expected one Lake olean facet for {module}, got {len(outputs)}"
+        )
+    obj = outputs[0].resolve(strict=True)
+    if not obj.is_file() or not obj.stat().st_size:
+        raise ValueError(f"empty named olean facet for {module}")
+    for name, root in object_roots().items():
+        if obj.is_relative_to(root):
+            return obj, {"root": name, "path": obj.relative_to(root).as_posix()}
+    raise ValueError(f"unexpected Lake artifact root for {module}: {obj}")
+
+
 def run_module(module, lock, receipts):
     tag = lock.get("receipt_tag", "TAO_REFINEMENT")
     src = target_path(module)
     sha = lock["generated"].get(str(src), lock["science_files"].get(str(src)))
     if not sha or digest(SCOPE / src) != sha:
         raise ValueError(f"unbound named source: {module}")
-    out = Path(".lake/build/lib/lean") / Path(*module.split(".")).with_suffix(".olean")
     mark = receipts / (module + ".json")
     old = json.loads(mark.read_text()) if mark.exists() else {}
+    previous_path = saved_object(old, module)
     old_proof = bool(
         old
-        and out.is_file()
+        and previous_path.is_file()
         and old.get("source_sha256") == sha
-        and old.get("olean_sha256") == digest(out)
+        and old.get("olean_sha256") == digest(previous_path)
     )
     print(
         f"{tag}_BEGIN",
@@ -128,36 +191,13 @@ def run_module(module, lock, receipts):
     )
     subprocess.run([sys.executable, str(HERE / "mub6-private-cache.py")], check=True)
     start = time.monotonic()
-    # This script is installed only in the dispatched cloud verification branch.
-    # The runner and the shared supervisor enforce the real 3 GiB / one-core allocation.
-    subprocess.run(
-        [
-            "qatlib-env",
-            "--project",
-            ".",
-            "run",
-            "--no-prepare",
-            "--allow-local-heavy",
-            "--jobs",
-            "1",
-            "--lean-threads",
-            "1",
-            "--memory-budget",
-            "3GiB",
-            "--",
-            "lake",
-            "build",
-            module,
-        ],
-        check=True,
-    )
+    out, ref = build_object(module)
     after = time.monotonic()
-    if not out.is_file() or not out.stat().st_size:
-        raise ValueError(f"missing named object: {out}")
     result = {
         "module": module,
         "source_sha256": sha,
         "olean_sha256": digest(out),
+        "olean_ref": ref,
         "object_bytes": out.stat().st_size,
         "prior_artifact_bound": old_proof,
         "elapsed_s": round(after - start, 3),
@@ -207,9 +247,7 @@ def run_job(idx, lock, schedule):
             and [v["module"] for v in old.get("outputs", [])] == wanted
         )
         for record in old.get("outputs", []):
-            path = Path(".lake/build/lib/lean") / Path(
-                *record["module"].split(".")
-            ).with_suffix(".olean")
+            path = saved_object(record, record["module"])
             source = SCOPE / target_path(record["module"])
             valid = (
                 valid
