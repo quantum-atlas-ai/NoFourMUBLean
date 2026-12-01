@@ -1,6 +1,6 @@
 {
   "source_scope": "Actual original Tao refinements and seed-0 physical support rows; authenticated completed batches only.",
-  "checked_utc": "2026-12-01T19:52:45Z",
+  "checked_utc": "2026-12-01T20:07:02Z",
   "tao": {
     "batches_complete": 2,
     "batches_total": 56,
@@ -50,26 +50,27 @@
       "resume_from": 2,
       "next_original_position": 49152,
       "worker_slot_zero_job": 23395,
-      "verification_head": "42ef564d192b4b564f0f3aa0f49a6eee445e032d"
+      "verification_head": "42ef564d192b4b564f0f3aa0f49a6eee445e032d",
+      "worker_slot_zero_began_original_batch": 2
     },
     "receipt_directory": "mub6-tao-18695-receipts"
   },
   "seed0": {
-    "batches_complete": 1,
+    "batches_complete": 2,
     "batches_total": 35,
     "verified_rows": [
       0,
-      124
+      179
     ],
     "verified_unordered_pair_ranks": [
       0,
-      7626
+      15931
     ],
     "total_pairs": 274170,
     "last_complete": {
-      "run": 18866,
-      "job": 23187,
-      "digest": "119326871682b3e9fe8bfd87e46e453ad646eb77fc422cca4a88c29e1a4ef18d"
+      "run": 18891,
+      "job": 23305,
+      "digest": "58763b902db5ad6c997c3ca7adbde7068f7a5765ffbbfd1e6ffac6f1514a58b7"
     },
     "last_incomplete_attempts": [
       {
@@ -84,9 +85,20 @@
       "resume_from": 1,
       "next_original_pair": 7626,
       "first_active_job": 23305,
-      "verification_head": "328bd286b5b5594b3485b971c4aa2bb62bb47a27"
+      "verification_head": "328bd286b5b5594b3485b971c4aa2bb62bb47a27",
+      "next_unverified_original_pair": 15931
     },
-    "receipt_directory": "mub6-seed0-18736-receipts"
+    "receipt_directory": "mub6-seed0-18736-receipts",
+    "current_verified_graph_counts": {
+      "rows": [
+        0,
+        179
+      ],
+      "unordered_pairs": 15931,
+      "orthogonal_absent": 14677,
+      "unbiased_absent": 8731,
+      "both_absent": 7477
+    }
   },
   "new_named_stage_caps_mib": {
     "tao_M12_original_ranges": 2048,

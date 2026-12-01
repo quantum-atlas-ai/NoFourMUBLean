@@ -37,3 +37,5 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18736 \
 #18861 的首批在克隆外部 checkout action 时收到 HTTP 502，数学脚本尚未执行。本仓权威 Git 直取的修补使用同一份独占检出实现、确切事件 SHA、持久缓存及科学源码清单。#18866 已以原 35 批恢复，验证提交 `a006b6bc694c04705a31a916c6efadb15cc6b361`，首批 job 23187，继续使用同一回执目录。[权威 OQ Git 直取的 35 批 #18866](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18866)
 
 19:19:05 UTC，#18866 第一批通过，生成 `physicalBatch000 : RowRange 0 124`。对原前 124 个标签的所有 7,626 个不同标签对，两个方向上的连续删边含义均已具名验证。逐位复核同一支撑图及其精确整数见证，正交边缺失 6,522 对，无偏边缺失 4,961 对，其中 3,857 对在两种关系中均缺失。本批有 9 个真正的原序行模块、1 个区间归并和 1 个原图消费者。11 个具名目标的检查时间合计 452.508 秒，归并目标单独为 18.457 秒；首份回执 SHA-256 为 `119326871682b3e9fe8bfd87e46e453ad646eb77fc422cca4a88c29e1a4ef18d`。[含 11 个具名对象的首份回执及原图计数](seed0-named-row000-18866.json) · [原始运行日志](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18866/jobs/0)
+
+#18891 的第二个原序批次已具名认证 `physicalBatch001 : RowRange 124 55`。与原首批的回执连接后，前 179 个标签的全部 15,931 对已具两个方向的实际物理结论。独立核对该前缀的原掩码和四个整数判据，可数出 14,677 个正交删边、8,731 个无偏删边及 7,477 个双重删边。此次 12 项具名目标的实测 RSS 均在 1,302,132 至 1,442,728 KiB，监督调用累计 513.506 秒。[第二批实际对象、峰值及累积原图计数](seed0-named-row001-18891.json)
