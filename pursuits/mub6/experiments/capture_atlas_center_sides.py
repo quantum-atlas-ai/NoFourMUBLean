@@ -62,7 +62,7 @@ def verify_arithmetic(rec):
         raise ValueError("rational interval inequalities for the recorded side do not close")
 
 
-def capture(root, index, *, atlas=None):
+def capture(root, index, *, atlas=None, center_only=False):
     rev = subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
     if rev != COMMIT:
         raise ValueError("expected the pinned upstream commit")
@@ -103,18 +103,32 @@ def capture(root, index, *, atlas=None):
     old=sys.getprofile()
     sys.setprofile(profile)
     try:
-        result=wholeball.wholeball_c1(ball.theta0,ball.Mth,ball.r,ball.o,ball.P,ball.U,hguess,vguess)
+        if center_only:
+            original_prec=wholeball.ctx.prec
+            try:
+                wholeball.ctx.prec=224
+                th=[wholeball.arb(float(t)) for t in ball.theta0]
+                wholeball.certified_side(th,hguess)
+                wholeball.certified_side([th[k] for k in (0,2,1,3)],vguess)
+                extra={"scope":"original_center_sides_only"}
+            finally:
+                wholeball.ctx.prec=original_prec
+        else:
+            result=wholeball.wholeball_c1(ball.theta0,ball.Mth,ball.r,ball.o,ball.P,ball.U,hguess,vguess)
+            if not result.get("ok") or not result["n_record"]<=ball.n:
+                raise ValueError("the complete upstream whole-ball test did not accept this record")
+            extra={"wholeball_binary64":{k:v.hex() for k,v in result.items()
+                                         if type(v) is float and k!="seconds"}}
     finally:
         sys.setprofile(old)
-    if not result.get("ok") or not result["n_record"]<=ball.n or len(sides)!=2:
-        raise ValueError("the complete upstream whole-ball test did not accept this record")
+    if len(sides)!=2:
+        raise ValueError("the upstream run did not produce both original centers")
     return {"upstream_commit":COMMIT,"source_atlas_sha256":EXPECTED_SHA256,"seed_index":index,
             "versions":versions,"arb_prec_bits":224,
             "encoding":"[signed integer mantissa, binary exponent], bounds are [lower, upper]",
             "side_exponents":[[int(x) for x in row] for row in wholeball.SIDE_A],
             "seed_exponents":[[int(x) for x in row] for row in wholeball.SEED_A],
-            "sides":sides,"wholeball_binary64":{k:v.hex() for k,v in result.items()
-                                      if type(v) is float and k!="seconds"},
+            "sides":sides,**extra,
             "source_n_hex":row["n"],"source_orientation":row["o"],"source_theta0_hex":row["theta0"]}
 
 

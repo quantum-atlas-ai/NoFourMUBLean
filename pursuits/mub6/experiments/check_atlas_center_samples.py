@@ -163,18 +163,23 @@ def main():
     parser.add_argument("--checkout",type=Path)
     parser.add_argument("--resume",action="store_true",help="recheck and reuse individual complete records")
     parser.add_argument("--output",type=Path)
-    parser.add_argument("--seeds",nargs="+",type=int)
+    parser.add_argument("--center-only",action="store_true",help="replay just the two original certified_side calls")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--seeds",nargs="+",type=int)
+    group.add_argument("--range",nargs=2,type=int,metavar=("START","STOP"))
+    parser.add_argument("--keep-going",action="store_true",help="retain failed seed indices and check later records")
     args=parser.parse_args()
     if args.select:
         print(json.dumps(source_extremes(),sort_keys=True))
         return
-    if not args.checkout or not args.output or not args.seeds:
-        parser.error("pass --select or --checkout, --output and --seeds")
+    seeds=range(*args.range) if args.range else args.seeds
+    if not args.checkout or not args.output or not seeds:
+        parser.error("pass --select or --checkout, --output and --seeds/--range")
+    if any(i<0 or i>=2775 for i in seeds):
+        parser.error("seed must be in 0..2774")
     args.output.mkdir(parents=True,exist_ok=True)
     atlas=load_cert(ATLAS)
-    for i in args.seeds:
-        if not 0<=i<2775:
-            parser.error("seed must be in 0..2774")
+    def run(i):
         start=time.perf_counter()
         target=args.output/f"seed-{i:04d}.json.gz"
         if args.resume and target.exists():
@@ -184,14 +189,29 @@ def main():
             if (existing["seed"]!=i or record["seed_index"]!=i or record["upstream_commit"]!=COMMIT
                 or record["source_atlas_sha256"]!=EXPECTED_SHA256 or record["source_theta0_hex"]!=row["theta0"]
                 or record["source_orientation"]!=row["o"] or record["source_n_hex"]!=row["n"]
+                or (record.get("scope")=="original_center_sides_only")!=args.center_only
                 or existing["numerical_checks"]!=[check(record,side) for side in record["sides"]]):
                 raise ValueError(f"checkpoint identity or predicate mismatch for seed {i}")
             print(i,"resumed",hashlib.sha256(target.read_bytes()).hexdigest(),flush=True)
-            continue
-        record=capture(args.checkout.resolve(),i,atlas=atlas)
+            return
+        record=capture(args.checkout.resolve(),i,atlas=atlas,center_only=args.center_only)
         sides=[check(record,side) for side in record["sides"]]
         sha=write_gzip(target,{"seed":i,"record":record,"numerical_checks":sides})
         print(i,sha,round(time.perf_counter()-start,2),[s["signature_hundredths_outer"] for s in sides],flush=True)
+
+
+    failed=[]
+    for i in seeds:
+        try:
+            run(i)
+        except Exception as exc:
+            if not args.keep_going:
+                raise
+            failed.append({"seed":i,"error":f"{type(exc).__name__}: {exc}"})
+            print("FAILED",i,failed[-1]["error"],flush=True)
+    if failed:
+        write_gzip(args.output/f"failures-{min(seeds):04d}-{max(seeds):04d}.json.gz",failed)
+        raise SystemExit(f"{len(failed)} center witnesses left unresolved")
 
 
 if __name__=="__main__":
