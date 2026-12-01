@@ -173,3 +173,11 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 对任意 15 组复相位和及 $21\times30$ 实矩阵 $W$，Lean 将 15 个实部和 15 个虚部按发布顺序打包，以 $W$ 投影到真正的 21 维欧氏空间，并证明其范数平方就是 21 项实坐标平方和。任意实参数处，前一阶投影曲线的导数均等于后一阶投影曲线。若中心零、一、二阶投影为零，三、四阶中心范数受 $t_3,t_4$ 控制且整个参数线段上的五阶范数不超过 $L_5$，则在 $0\le t\le r$ 上，真实向量的范数至多 $t_3t^3/6+t_4t^4/24+L_5t^5/120$。证明依次积分五个有导数的向量范数界，保留了因子 $5!$。这将预算表中的原点残差接到真实相位与 $W$ 投影曲线，仍须对源 $(U_e,H_2)$ 的具体张量应用现有界。[Banach 值余项](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorRemainder.lean) · [真实投影曲线](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedPredictor.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额联编 136.13 秒，峰值 RSS 1,412,852 KiB，具名投影余项和各级消费者均仅列三项标准公理。联编输入 SHA256 `27d8c9c80287258316666fda67fa7174f7d971b77269db9ec6eebfa2d8185b49`。[五阶余项消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PredictorRemainderRegression.lean) · [实际投影消费者](../../../verification/QatlibOpenQuestionsTests/MUB6ProjectedPredictorRegression.lean)
+
+### 从四个种子坐标和真实复 Gram 矩阵识别物理解
+
+Lean 已逐一对上来源中的 15 对行和每对的实、虚部。去掉首列相位相当于给行重叠乘以一个非零复数。因此，对任意实相位矩阵，源文件的 30 个输出同时为零当且仅当 $HH^*=6I$。任意在开球内解析、连续到闭球边界的相位图，若在中心邻域确实给出 Hadamard 矩阵，则在整个闭球上都给出 Hadamard 矩阵。这一推导也包含边界，矩阵的 36 个元素全为单位模。[30 个输出与整球 Gram 恒等式](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGramContinuation.lean)
+
+对已居中且固定四个种子坐标的任意实相位差，取其余 21 个去相位坐标，再乘发布的冻结矩阵的逆，恰好得到唯一的 21 个正规方向系数。对与预测曲面同中心的连续解支，这些系数在中心附近进入欧氏正规球。因此，当独立的物理解在同一管内满足投影方程且投影零点唯一时，它与预测曲面加所选正规修正逐点相等。另已证明将实际二次相位图的中心、切向、曲率及正规方向全部按同一个行差取相位后，任何真实 Hadamard 解都会成为上述 21 维方程的零点。[冻结坐标与中心芽识别](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalCoordinates.lean) · [物理 Gram 到投影方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedGram.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalGermRegression.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 在共享池按上述源码自身的定义与作用域分别检查实际 Gram 延拓、21 个冻结方向与实际投影三项。墙钟分别为 203.24、72.28、89.76 秒，峰值 RSS 分别为 1,387,296、2,051,948、1,433,044 KiB，退出码均为 0。三项均启用 warnings-as-errors 和传递公理检查。应用到种子 0 仍须给出满足两组数值界的实际系数，并识别来自双侧解的同中心物理相位芽。

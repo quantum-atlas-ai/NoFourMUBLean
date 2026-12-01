@@ -54,12 +54,12 @@ private theorem side_as_phases (z : Space) : B z = phaseMatrix (sidePhases z) :=
   ext i j : 1
   fin_cases i <;> fin_cases j <;> simp [B,sideMatrix,phaseMatrix,sidePhases,phase,cis]
 
-private theorem cis_diff (x y : ℝ) : cis x * star (cis y) = cis (x-y) := by
+theorem cis_diff (x y : ℝ) : cis x * star (cis y) = cis (x-y) := by
   rw [cis,cis,cis,Complex.star_def,← Complex.exp_conj,← Complex.exp_add]
   congr 1; simp; ring
 
-private theorem cis_re (x : ℝ) : (cis x).re=Real.cos x := by simp [cis,Complex.exp_re]
-private theorem cis_im (x : ℝ) : (cis x).im=Real.sin x := by simp [cis,Complex.exp_im]
+theorem cis_re (x : ℝ) : (cis x).re=Real.cos x := by simp [cis,Complex.exp_re]
+theorem cis_im (x : ℝ) : (cis x).im=Real.sin x := by simp [cis,Complex.exp_im]
 
 private theorem gram_entry (a : Matrix I3 I3 ℝ) (i j : Fin 3) :
     (phaseMatrix a * (phaseMatrix a)ᴴ) i j = ∑ k, cis (a i k - a j k) := by
