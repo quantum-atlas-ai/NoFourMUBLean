@@ -15,7 +15,11 @@
 
 最直接的数学缺口是全体 2,775 个种子的 `hC1`。原程序对这批输入采用了整球区间法，其回执 `c1_boxes` 全为 0。内核要在这些实际数学输入上重建各图整椭球的相位误差证明。第 0 个种子的中心唯一根、一个严格子球、全原椭球上的判别式 $R>19$ 各有内核回执；其闭中心域的相位中心误差已核到 $1/7500$，切向架误差已核到 $1/4000$，保守标量判据也已通过。对真正的 21 维投影残差，Lean 已把沿线五阶导数界接到带有完整阶乘的 Taylor 界，并从统一正规导数与残差界导出连续到闭球边界的解析解支。按发布式 $V M_\theta+X Z_1$、$X Z_2$ 参数化，并给定两组统一估计、局部分块完成和列出的中心与切架误差时，Lean 已在同一支相位图上证明整个闭球的 Hadamard 恒等式、四个真实种子相位及严格包络。在原 0 号参数、原半径和原四向切架上，同一支相位的规范化矩阵已通过双侧方程及 $R>19$ 接到两侧定向，给出正、负签名和全零绕数。[同一支解上的定向包络](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean) 论文程序对扰动使用直接行差。整球锚点现有这一约定下的独立严格端点 `SourceEnclosure.published_enclosure_anchored`：源正规方程等于物理 Gram 乘以固定的中心相位，投影残差及整个导数采用同一约定。原先相对于首列的版本保留自己的估计。首球实际张量、整段导数估计和底块单位模仍须实例化。[首球逐项证明与余量](routes/seed-zero-full-radius-strictness.md) · [同一物理图的严格包络](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean) · [固定输入的具名复核与接续](notes/first-physical-enclosure-named.json)
 
+第 0 个种子已另行在发布程序的直接行差坐标中严格验证。对每一对水平与垂直中心管内的参数，真实切架的算子范数不超过 1.000222。用同一个法架和真实左逆，将 480 个二阶行残差的原序、真实中心权重及每个实方向的误差接合后，得到原闭球上 $\|XZ_2[p,p]\|_F\le 1.319 r^2$。同一直接投影的闭球图已有两侧符号与严格误差定理，统一雅可比界、投影残差界和实际局部完成仍须提供。[真实切架](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueTangentSize.lean) · [真实二阶项](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueSourceQuadratic.lean) · [原行差的定向闭球图](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean)
+
 Tao 筛的五级共 27,854 个不同数值模板已全部由内核检查，M=12 的 248,832 个原始编号已由十个具名模块验证，后三级 1,541,310 个拒绝格到模板的对应正在分批重放。全部 6,270 个末格与实际 155 个标签的对应已通过独立具名模块；从四级连续分类推出规范 Tao 无正交六元组的消费者也已通过。[末格与规范消费者](notes/tao-terminal-original-lookup.json) · [后三级具名重放](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18850)。[第二层实际输入](notes/tao-m12-named-kernels-18656.json) · [整球研究记录](routes/phase-atlas-cap-coverage.md) · [五级模板回执](notes/tao-template-kernel-18649.json)
+
+目前 M=24 的原序具名核验已覆盖 [0,49152)，其中首 384 个物理模板和对应源坐标均有回执。种子 0 阶段 C 已完成 [0,124) 的归并，对实际 7,626 个标号对同时给出物理结论，核准其中 6,522 个正交删边和 4,961 个无偏删边。[Tao 逐原序的第二批](notes/tao-original-refinements/named-job001-18865.json) · [种子 0 的第一批](notes/seed0-named-row000-18866.json)
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
