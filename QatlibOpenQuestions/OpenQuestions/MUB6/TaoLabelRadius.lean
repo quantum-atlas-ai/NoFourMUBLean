@@ -1,4 +1,6 @@
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -9,6 +11,7 @@ Squared midpoint numerators for the clusters in the published Tao record.
 Coordinates are measured in cycles; all 155 labels use the final grid of size 96.
 -/
 
+@[expose] public section
 namespace Qatlib.MUB.TaoGraph
 
 /-- The projected midpoint spread plus the radius of a final five-phase bin, in cycles. -/

@@ -1,14 +1,11 @@
-module
-
-public import QatlibOpenQuestions.OpenQuestions.MUB6.AtlasMaximum
-public import QatlibOpenQuestions.OpenQuestions.MUB6.BasisColumnsBridge
+import QatlibOpenQuestions.OpenQuestions.MUB6.AtlasMaximum
+import QatlibOpenQuestions.OpenQuestions.MUB6.BasisColumnsBridge
 
 /-!
 # The exact maximum stated on complete complex orthonormal bases
 oq_supports: mub6
 -/
 
-public section
 set_option autoImplicit false
 set_option warningAsError true
 

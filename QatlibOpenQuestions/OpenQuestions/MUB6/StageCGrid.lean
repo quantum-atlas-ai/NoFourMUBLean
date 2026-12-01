@@ -1,6 +1,4 @@
-module
-
-public import QatlibOpenQuestions.OpenQuestions.MUB6.ClosedUniformBins
+import QatlibOpenQuestions.OpenQuestions.MUB6.ClosedUniformBins
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -13,7 +11,6 @@ import Lean.Util.CollectAxioms
 oq_supports: mub6
 -/
 
-@[expose] public section
 set_option autoImplicit false
 set_option warningAsError true
 namespace QatlibOpenQuestions.MUB6.StageCGrid
