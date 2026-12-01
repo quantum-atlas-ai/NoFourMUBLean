@@ -36,5 +36,20 @@
       "resource_summary": "elapsed=251.08 rssKB=2468276",
       "checked_entries": null
     }
-  ]
+  ],
+  "preflight_and_merged_retry": {
+    "first_run": 18739,
+    "first_job": 22766,
+    "first_job_log_sha256": "d1aefc3907b73506e361a7582624f9fcb1013dcec784a3fa9f1f0cd9dac6aac4",
+    "kernel_started": false,
+    "failure": "A verification-only cache helper required a different exclusive checkout name. It exited before starting Lean.",
+    "retry_run": 18847,
+    "retry_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847",
+    "verifier_head": "69cceab8c34481eb7e9da3cfce9bd3b9a3c80b94",
+    "source_file_count": 109,
+    "manifest_sha256": "3f2478c651bd4ac8f6b15f60df7b4fbb68a9fd33413b24f7de3a065f42b633d8",
+    "scope": "Both original target inventories, in one locked checkout. Every input hash from each earlier manifest was preserved.",
+    "prepare_budget_mib": 2048,
+    "lean_budget_mib": 2688
+  }
 }

@@ -33,5 +33,18 @@
       "NoFourMUBs.OQ.FourierAnchorAtZero"
     ],
     "scope": "The 4.33 compatibility of both adapters. The large SC175 full certificate build is separate."
+  },
+  "native_download_and_retry": {
+    "run": 18774,
+    "job": 22802,
+    "log_sha256": "299a7cf359863eb6f2c584f674d82f7e7380551d78b13adeb64d37ed5b544d10",
+    "kernel_started": false,
+    "received_bytes_at_timeout": 286972864,
+    "release_bytes": 574905502,
+    "release_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "retry_run": 18848,
+    "retry_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18848",
+    "verifier_head": "1537834207c2031da3af52f6447a9f2506e43baa",
+    "scope": "Identical 24-file input manifest and two source modules, with byte-range resumption and checksum verification."
   }
 }

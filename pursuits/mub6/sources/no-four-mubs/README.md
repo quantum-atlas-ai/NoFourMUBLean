@@ -84,3 +84,5 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 4.33 的半径适配与原点 `CoveredMatrix` 适配共用一个原版具名构建，已核对两种 materialize 输出均包含两份原始源与配套的 Mathlib 模块。该运行固定 24 份输入，构建目标及源码摘要见[登记记录](../../notes/fourier-edge-radius.json)与[原锁作业 #18774](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774)。
 
 单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
+
+#18774 在下载固定的原版 Lean 时遇到时限与 HTTP 403，实际尚未进入其两个命名目标。接续核验使用同一份 24 项源码清单，以字节范围续传并核对整包长度及 SHA-256。[同一原锁的接续作业 #18848](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18848)
