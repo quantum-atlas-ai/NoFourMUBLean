@@ -175,6 +175,19 @@ private theorem hitsSome_of_mem {r : ℝ} {x : Fin 4 → ℝ} {c : Cap} {cs : Li
 def BoxCovered (caps : Array Cap) (b : ZBox) : Prop :=
   ∀ x : Fin 4 → ℝ, b.HasRay x → ∃ c ∈ caps.toList, c.Hits ‖euclid x‖ x
 
+/-- Compare the eight integer endpoints before accepting a separately generated subbox. -/
+def ZBox.same (a b : ZBox) : Bool :=
+  decide (∀ i, a.lo i = b.lo i ∧ a.hi i = b.hi i)
+
+/-- Reconnect a shard whose published endpoint numerals agree with a computed subbox. -/
+theorem BoxCovered.of_same {caps : Array Cap} {a b : ZBox} (hc : BoxCovered caps b)
+    (he : a.same b = true) : BoxCovered caps a := by
+  simp only [ZBox.same, decide_eq_true_eq] at he
+  intro x hx
+  obtain ⟨t, ht, hx⟩ := hx
+  refine hc x ⟨t, ht, fun i => ?_⟩
+  simpa only [(he i).1, (he i).2] using hx i
+
 /-- Separately checked subboxes combine into a semantic certificate for the parent. -/
 theorem boxCovered_split {caps : Array Cap} {b : ZBox} (i : Fin 4)
     (hl : BoxCovered caps (b.half i false)) (hr : BoxCovered caps (b.half i true)) :
