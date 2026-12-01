@@ -4,6 +4,7 @@ public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterEllipsoid
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # The side Gram constraints of the actual dephased seed completion
