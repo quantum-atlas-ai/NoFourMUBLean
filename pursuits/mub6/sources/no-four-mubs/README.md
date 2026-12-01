@@ -39,6 +39,7 @@ cd /tmp/mub6-replay
 qatlib-env run -- lake build NoFourMUBs.OQ.Model
 qatlib-env run -- lake build NoFourMUBs.OQ.Global
 qatlib-env run --no-prepare -- lake env lean lean/NoFourMUBs/OQ/Global.lean
+qatlib-env run --no-prepare -- lake env leanchecker --fresh NoFourMUBs.OQ.Global
 qatlib-env run -- lake build NoFourMUBs.OQ.RecordFree NoFourMUBs.OQ.TaoOrbit
 qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 ```
@@ -51,6 +52,8 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 2026-12-01 使用独立安装的官方 Linux Lean `v4.33.0-rc2`，发行包 SHA-256 为 `48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c`。[Lean 发行版](https://github.com/leanprover/lean4/releases/tag/v4.33.0-rc2)
 
 在上游原始 Mathlib 与 Hadamard6 锁下，由 `qatlib-env` 监督，以单作业和 8 GiB 总内存重建了 `NoFourMUBs.OQ.Global`。从固定源重建了 56 个 Hadamard6、5 个 Step1 和 126 个 NoFourMUBs 模块，最后一项包含两个 OQ 消费者，共 187 个。Lake 报告 8884 个作业成功，其中包括复用的锁定 Mathlib 缓存。在具名构建和随后的独立 `lake env lean lean/NoFourMUBs/OQ/Global.lean` 两次检查中，两条定理逐一运行 `#print axioms` 和公理白名单检查，均只列出 `propext`、`Classical.choice`、`Quot.sound`。独立读取的严格消费者 SHA-256 为 `fb045d373e316fae7536a243c0f9e036fc4ba01ee1388d9812053bb536f5fe1d`。[原定理与严格消费者](OQ/Global.lean)
+
+官方 `leanchecker --fresh NoFourMUBs.OQ.Global` 随后将该模块及全部导入的声明交给空内核环境重放。监督命令实际退出码为 0。systemd 记录运行历时 2 小时 5 分 20 秒，占用 1 小时 15 分 43.476 秒 CPU；cgroup 峰值正好达到 8 GiB，OOM-kill 为 0。原始输出和资源日志保留在本地，收据给出其 SHA-256、可复现的命令和两个被审模块的对象指纹。[机器可读核验收据](native-global-verification.json) · [此版本官方核验器](https://github.com/leanprover/lean4/blob/v4.33.0-rc2/src/LeanChecker.lean)
 
 原定理 `NoFourMUBs.EdgeXFinal.no_four_mubs_seed` 接受一份 `EdgeAtlasCertificate` 推出 `¬ FourMUBs`；OQ 的 `NoFourMUBs.OQ.noFourMatrixBases` 将同一结论展开到任意四个六阶酉矩阵。此次记录覆盖这两条条件定理。真实 atlas 的语义证书实例仍需构造。
 
