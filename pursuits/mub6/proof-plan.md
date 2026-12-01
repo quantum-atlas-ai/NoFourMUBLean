@@ -11,7 +11,9 @@
 <a id="kernel-atlas"></a>
 ### 2026-12-01 全域证书重构
 
-冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。原版 Lean 4.33.0-rc2 本地单作业重建成功，原定理与四酉矩阵消费者都只使用上述三条标准公理。据此逐项对照其类型与原始输入。[精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md)
+冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。原版 Lean 4.33.0-rc2 本地单作业重建成功，原定理与四酉矩阵消费者都只使用上述三条标准公理。其官方 `leanchecker --fresh` 已从空环境重放全部导入逻辑声明并返回 0。原锁下直接表述完整复正交基最大元的 `greatest_complete_three_of_certificate` 也已通过严格公理审计。[原版空内核回执](sources/no-four-mubs/native-global-verification.json)[精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md)
+
+最直接的数学缺口是全体 2,775 个种子的 `hC1`。实际源记录的 `c1_boxes` 全为 0，保留了重建整球方法的输入；每个种子仍要给出整个原始相位椭球上的误差证明。第 0 个种子的中心唯一根、一个严格子球、全原椭球上的判别式 $R>19$ 各有内核回执，但整椭球真实相位包络仍待证明。Tao 筛独立的五级共 27,854 个不同数值模板已全部由内核检查，1,541,310 个后三级原格到这些模板的对应另行核验。[整球研究记录](routes/phase-atlas-cap-coverage.md) · [五级模板回执](notes/tao-template-kernel-18649.json)
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
