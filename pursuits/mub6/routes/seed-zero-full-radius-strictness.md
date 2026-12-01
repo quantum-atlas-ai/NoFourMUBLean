@@ -195,3 +195,11 @@ Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转�
 取发布中心和 36×21 冻结方向得到 30×21 区间雅可比。以 $A_0$ 表示 630 个有理中点，以 $W_0$ 表示 21×30 个有理近逆条目。Lean 从逐项整数关系推出 $G_0=A_0^{\mathsf T}A_0$，证明区间半径矩阵的 Frobenius 范数至多 $301/10^6$，以及 $\|A_0^{\mathsf T}-G_0W_0\|_F\le15/10^9$。这里的实中心雅可比还要用各个三角函数包含与扰动定理，才能推出真实左逆与 $W_0$ 的距离界。[有理几何和区间来源](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInverseProposalGeometry.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InverseProposalGeometryRegression.lean)
 
 2026-12-02 上海时间，固定提交 `f41e7b6f8e` 的源作用域与严格消费者以 OQ 4.35.0 联编通过，三项标准公理，455.68 秒，峰值 RSS 3,453,924 KiB。联编源码 SHA256 为 `e26d6bd757865130cc70cb425897b5c5e11e5cbb86887532c7e24c42f257b4fa`。
+
+### 同一闭球物理图的两个源签名
+
+设 $Q$ 是六阶实相位，$H_{ij}=\exp(iQ_{ij})$。取 $D_{ij}=Q_{ij}-Q_{i0}-Q_{0j}+Q_{00}$，则 $\exp(iD)$ 第一行与第一列均为 1，并有显式行、列单位相位把它还原为 $H$。从 $HH^*=6I$ 取得前三行间的三个复正交关系，从 $H^*H=6I$ 取得前三列间的三个复正交关系。四个种子相位只需通过指数匹配。这六个复关系分别给出发布的横、竖各六个实方程。[六阶矩阵与实际双侧方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasObservedSides.lean)
+
+对原索引 0 的 $\theta_0$、$M_{\rm th}$ 和完整公布半径，闭球校准图在中心回到真实配对根。两侧的中心矩阵正是原 $B,C$，对实角的整数绕数没有附加限制。判别式连续性使同一校准图上的 $\operatorname{Im}\Psi(B)>2$ 且 $\operatorname{Im}\Psi(C)<-2$。定理同时保留整球 Gram、四个种子相位和相对原 $P,U$ 的 Frobenius 误差，并给出原型整数矩阵 $N=0$。它仍以实际投影的整管雅可比界、半径上残差界、局部物理解芽以及输入帧界为前提。[中心锚定](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAnchoredSignatures.lean) · [原参数闭球和符号](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SignedEnclosureRegression.lean)
+
+2026-12-02 上海时间，科学提交 `4eb49de6d5` 和主线 `9ee9a61587` 的 57 个源文件在 OQ 4.35.0 内核按各自作用域联编，严格消费者退出 0，只使用三项标准公理。联编输入 SHA256 为 `731341cb042d46d8e635efe1bffca3beb94c905ac6c9889ce57096a1d71109c9`，耗时 651.70 秒，峰值 RSS 3,412,776 KiB。
