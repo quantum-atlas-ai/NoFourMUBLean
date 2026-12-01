@@ -46,7 +46,7 @@ noncomputable def matrixAt (h v : Parameters → Space) (p : Parameters) : CM :=
   let e := E (physicalSeed (fun i => p i))
   joinBlocks e (B (h p)) (C (v p)) (ForcedCompletion.forced (B (h p)) (C (v p)) e)
 
-private theorem matrix_zero (h v : Parameters → Space) : matrixAt h v 0 = actualH (h 0) (v 0) := by
+theorem matrix_zero (h v : Parameters → Space) : matrixAt h v 0 = actualH (h 0) (v 0) := by
   have e : physicalSeed (fun i => (0:Parameters) i) = rationalPoint horizontalTheta := by
     funext i
     simp [physicalSeed]

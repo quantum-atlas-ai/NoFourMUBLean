@@ -55,5 +55,26 @@
     ],
     "elapsed_seconds_including_queue": 553.51,
     "max_process_rss_kib": 2498484
+  },
+  "signed_chart_reduction": {
+    "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.FirstActualEnclosure.first_source_chart_reduction",
+    "lean": "4.35.0",
+    "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstGermEnclosure.lean",
+    "source_sha256": "4cac5da11eb552c7125247e632bf86d9aa94ab5d281710c88ab3e0f84b962fb1",
+    "checked_scoped_closure_sha256": "8476b80150b58fe68662533297395c8cf1f37dffdfd06356e4c1603cd7f07571",
+    "checked_scoped_closure_bytes": 1046095,
+    "exit_code": 0,
+    "elapsed_wall_seconds_including_admission": 1153.1,
+    "max_rss_kib": 4013424,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "witness": "Existence of source-center roots, all 36 unit moduli, continuity and a complete local Hadamard germ. The same centers give the signed physical chart, with original parameter readout and budget, from the two named estimates.",
+    "remaining_hypotheses": [
+      "uniformJacobian over the calibrated closed normal tube",
+      "uniformResidual for each parameter in the original closed domain"
+    ]
   }
 }
