@@ -17,6 +17,7 @@ from refined_ci_package import (
     canonical,
     clean_bundle,
     git_bytes,
+    release_after_job,
     remote_workflow,
     sha,
 )
@@ -179,7 +180,7 @@ def row_workflow():
         group="oq-mub6-seed0-physical-rows",
         lane=LANE,
         index="SEED0_JOB_INDEX",
-        memory_mib=2880,
+        memory_mib=2688,
         prepare_only=True,
     )
 
@@ -189,8 +190,10 @@ def row_cache_helper():
     old_lane = "mub6-tao-profiles"
     if template.count(old_lane) != 2 or template.count("MINIMUM = 3072") != 1:
         raise ValueError("unexpected frozen private-checkout helper")
-    return template.replace(old_lane, LANE).replace(
-        "MINIMUM = 3072", 'MINIMUM = 2048 if "--prepare-only" in sys.argv else 2880'
+    return release_after_job(
+        template.replace(old_lane, LANE).replace(
+            "MINIMUM = 3072", 'MINIMUM = 2048 if "--prepare-only" in sys.argv else 2688'
+        )
     )
 
 
