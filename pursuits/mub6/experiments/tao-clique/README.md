@@ -75,3 +75,8 @@ gzip -cd pursuits/mub6/formalization/TaoTerminalData.lean.gz | cmp - .lake/mub6-
 python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/mub6-tao/Check.lean .lake/mub6-tao/Data.lean
 qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/Check.lean
 ```
+
+
+## 只用一阶误差界排除 155 个实际标签中的任意六个正交向量
+
+对 155 个原标签的任意两个实际连续向量，若二者正交，内核证明其两个中心的整数相位和满足 $100(S_x^2+S_y^2)\le169\cdot10^{16}$。此处两分量的标度为 $10^8$，每个标签保留原半径，以及各向量独立的全局相位和连续位移。全部 $155^2=24,025$ 个有序标签对逐个与该整数式核对，得到 2,607 条无向边。每个标签的开邻域都能分成至多四个独立集。因此，**任何六个来自这些实际连续标签球的向量都不能两两正交**。这个推论只需一阶估计，原来 70 边图的二阶删边可靠性已从这条证明路线中移除。剩下的全称问题是把 Tao 矩阵的每个无偏向量送入这些已核的标签球。[连续中心误差界](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdgePhysical.lean) · [完全由整数定义的候选图](../../notes/tao-wide-integer-graph.md) · [无六个正交向量](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelledBasis.lean)
