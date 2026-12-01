@@ -1,6 +1,7 @@
 module
 
 import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceEnclosure
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstHessianPhase
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -20,7 +21,8 @@ run_cmd do
       ``ContinuousPhaseLift.physical_phase_germ,``JoinedSeedGerm.whole_ball_from_seed_blocks,
       ``MatchedPhaseError.phase_error,
       ``SourceChartCoordinates.seed_chart,``SourceEnclosure.calibrated_enclosure_anchored,
-      ``SourceEnclosure.calibrated_enclosure] do
+      ``SourceEnclosure.calibrated_enclosure,
+      ``FirstHessian.physical_proposal_bound,``FirstHessian.true_quadratic_on_ball] do
     for a in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains a do
         throwError "{n} uses {a}"
