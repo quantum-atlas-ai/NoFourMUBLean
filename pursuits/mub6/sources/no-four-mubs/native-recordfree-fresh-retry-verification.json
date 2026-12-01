@@ -1,0 +1,160 @@
+{
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "hadamard6_commit": "57b03025ecbe259e474281f49e201ea7cb474e34",
+  "mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "qatlib_tools_version": "0.3.0",
+  "linux_leanchecker_sha256": "ed46f21c763051c26f89481096cbaaf5db9665d674d602e3daf3391613ba0e6a",
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "NoFourMUBs.OQ.RecordFreeMaximum"
+  ],
+  "exit_code": 0,
+  "supervisor_start_utc": "2026-12-01T19:09:35Z",
+  "supervisor_finish_utc": "2026-12-01T20:21:31Z",
+  "first_resource_sample_utc": "2026-12-01T19:12:27Z",
+  "last_resource_sample_utc": "2026-12-01T20:21:29Z",
+  "cpu_quota": 1,
+  "memory_max_bytes": 8589934592,
+  "observed_memory_peak_bytes": 8589934592,
+  "last_sample_cpu_seconds": 4076.392183,
+  "sampled_oom_kills": 0,
+  "sampled_memory_max_events": 2081,
+  "supervisor_checkpoint": "d9b3806a5bb61a2449e9aa733c39beadd28440138f81d893e2909c8b82f64fb8",
+  "supervisor_log_sha256": "fa73802875579c88e27770417d7d05ddc2d44740778e4bd96dbcf68c4482bcf0",
+  "sampled_resources_sha256": "168e678ad38718fde845fc5980a94c6a92e892669738696de48134b0b1ac4a99",
+  "journal_sha256": "cc09e5d392f17fff5469e99bf488569e9daeb78cd2c2032c34d3ec90f92db7a2",
+  "root_logic": "Conditional exact maximum for complete complex orthonormal bases in dimension six.",
+  "conditional_hypotheses": "The record-free theorem takes seed and edge ball certificates, seed and edge boundary coverage, the Fourier anchor and independent Tao exclusion.",
+  "native_named_build": "native-tao-verification.json",
+  "native_source_statements_and_axiom_audits": "native-maxima-verification.json",
+  "logic_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_global_fresh_receipt": "native-global-verification.json",
+  "frozen_inputs": {
+    "PublishedThree": {
+      "source_sha256": "5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa",
+      "olean_sha256": "864d01b08b17600b206a6dfc49a5ca5a7eb8ad4284e7e30e0b541ff7d29b8588"
+    },
+    "ThreeMatrixBases": {
+      "source_sha256": "a2f506973b0929de4bf9badcf03e91d9594ff29bf8aa417f3af26f2f81733f3d",
+      "olean_sha256": "3a27c66449764a1d8527b84eccf4af9c0d90dfbb8ca3b4cedfd576c3451f7713"
+    },
+    "Global": {
+      "source_sha256": "fb045d373e316fae7536a243c0f9e036fc4ba01ee1388d9812053bb536f5fe1d",
+      "olean_sha256": "4b12fac5f920c408058fe49824e37b25cdddbb37565bd22ebf6afac822391953"
+    },
+    "Greatest": {
+      "source_sha256": "24930e0aa7f69226ea582529f6cf0767bcf19a3711f153914853c97fc216551a",
+      "olean_sha256": "908141d048eb8e5bbde5e51133a814d9aeca142f36b2599c888e49ed2cb5a61f"
+    },
+    "OrthonormalMaximum": {
+      "source_sha256": "b72d26976088a6bf252b129c96527a3539dc5adc6de16321cf4600cebe7547be",
+      "olean_sha256": "1ea480de0154efff98810736aea88fdd327e2f18a4c0b341abdfceb0343a664c"
+    },
+    "RecordFree": {
+      "source_sha256": "5a747a1249f977b24e74f2b76fd6124f897a0111e2fc610327e0ba11216c6914",
+      "olean_sha256": "8086d7c401e73ea9456ec0b36454d557e3c2a172c0d5f9699ddbefae2a7dfdff"
+    },
+    "RecordFreeMaximum": {
+      "source_sha256": "ff177aef0cec9ed01148897dd6889eac4f834fad5eaa0eedc77c190ce2039f91",
+      "olean_sha256": "56607fc5864aac819e2d70fbb5b1e959ca4733b096eec972eae37805e13c4b15"
+    }
+  },
+  "status": "accepted",
+  "cpu_max": "100000 100000",
+  "stage_timeout_seconds": 43200,
+  "module_timeout_seconds": 43200,
+  "prior_attempt": "native-recordfree-fresh-verification.json",
+  "copied_project_device": "/dev/sda6",
+  "copied_project_filesystem": "ext4",
+  "staging_supervisor_log_sha256": "3c384e42a06b438a7f21f9b82b3208abcede1a5600b7a89144d51a549be305b7",
+  "all_mapped_copy_manifest_sha256": "7c368f66041225c3f080e3a50619eadd4ac91a802d81e2be06d58c3d852fbb18",
+  "git_pins_and_root_trees": [
+    {
+      "git_worktree": "no-four",
+      "commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+      "root_tree": "f85b35d36b4fe629ff3e40619eae3b0c6adf57fd"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/Cli",
+      "commit": "1319485273bf87833fa472afbcefdedecb16b45f",
+      "root_tree": "422055578e0ada4db1e19c027ced577439d34820"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/LeanSearchClient",
+      "commit": "f5c090429dff3cf66cb65562526c9ea6e8edfbcb",
+      "root_tree": "431681acd0fc1410d3db4eb89752018bd399b14e"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/Qq",
+      "commit": "ef42f8944eaf5b6cbfbe75d1917d824c7dd6cf33",
+      "root_tree": "c15652868106a96765c25dfeed01025e2a8cdc49"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/aesop",
+      "commit": "7db8190085343afde2f5d2cdcc9bac719b6ec02c",
+      "root_tree": "cfffae8acc28cb304ff1cb24afcbba0cdf957557"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/batteries",
+      "commit": "76e1c118b0700b4ceafe99532e887d6431625e1a",
+      "root_tree": "9d0aee6b2d05b2bb599f5e0c35617ef602f2e6c5"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/hadamard6_formal",
+      "commit": "57b03025ecbe259e474281f49e201ea7cb474e34",
+      "root_tree": "e46ff275d56373da44d2f463f89ba5f655e9a8a9"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/importGraph",
+      "commit": "bb3469a87774349fe01898d8bf2fc6a1ce6411ca",
+      "root_tree": "0891265502eb6718a14fd40760e762f371b4a72f"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/mathlib",
+      "commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+      "root_tree": "e7bfd7bc39c98874e58fa69f2644bb0fa9c0e5bf"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/plausible",
+      "commit": "123d15766ba49356c02ebad2a4462dfe12d79899",
+      "root_tree": "1df1ffdb3d662200ad45e410c68aacff76d1fbc1"
+    },
+    {
+      "git_worktree": "no-four/.lake/packages/proofwidgets",
+      "commit": "222c58dad7706a6e7cae46c0edd65ea881d3ee27",
+      "root_tree": "410ccf8617a53af7c5534455b0d80cc702e837f4"
+    }
+  ],
+  "cross_disk_file_count": 52651,
+  "cross_disk_file_bytes": 8043800491,
+  "additional_checked_mappings": {
+    "no-four/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SubcanonicalOver.olean": "db2a819880ee42f98447a8a07877b36ccfa57456bb913ce52787d0bfeacec93e",
+    "no-four/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SubcanonicalOver.olean.private": "252efb90192c3a6995d5e8c919b5f9bff460fe4293f441f0a9ac67b32d6365e1",
+    "no-four/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SubcanonicalOver.olean.server": "496f729fb4f71ee6fc400e500986540b318f6704febaf05dd16aff53c50dfdef"
+  },
+  "sampled_original_logic_mappings_outside_staged_disk": [],
+  "systemd_cpu_seconds": 4076.823,
+  "scope_start_utc": "2026-12-01T19:12:27Z",
+  "scope_finish_utc": "2026-12-01T20:21:30Z",
+  "scope_wall_seconds": 4143,
+  "exit_evidence": "The wrapper wrote the actual supervised shell exit code and stopped with that same exit code, which the independent outer wait also returned as 0. The checkpoint alone does not establish acceptance.",
+  "frozen_target_olean_sha256": "56607fc5864aac819e2d70fbb5b1e959ca4733b096eec972eae37805e13c4b15",
+  "included_logical_results": [
+    "NoFourMUBs.EdgeXFinal.no_four_mubs_seed",
+    "NoFourMUBs.OQ.noFourMatrixBases",
+    "NoFourMUBs.OQ.greatest_three_of_certificate",
+    "NoFourMUBs.OQ.greatest_complete_three_of_certificate",
+    "NoFourMUBs.OQ.noFourMatrixBases_of_recordFreeAtlas",
+    "NoFourMUBs.OQ.greatest_complete_three_of_recordFreeAtlas"
+  ],
+  "status_of_data": "Both maximum claims retain their explicit atlas or physical geometry premises. The complete orthonormal basis lower bound is explicit.",
+  "staging_note": "All original sampled logical inputs and runtime segments were independently matched byte for byte before the run on /dev/sda6. Historical Git objects were available via file-system alternates; all eleven HEAD commits and their root tree objects were independently saved."
+}

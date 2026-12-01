@@ -41,7 +41,8 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Model
 qatlib-env run -- lake build NoFourMUBs.OQ.Global
 qatlib-env run --no-prepare -- lake env lean lean/NoFourMUBs/OQ/Global.lean
 qatlib-env run --no-prepare -- lake env leanchecker --fresh NoFourMUBs.OQ.Global
-qatlib-env run -- lake build NoFourMUBs.OQ.RecordFree NoFourMUBs.OQ.TaoOrbit
+qatlib-env run -- lake build NoFourMUBs.OQ.RecordFreeMaximum NoFourMUBs.OQ.TaoOrbit
+qatlib-env run --no-prepare -- lake env leanchecker --fresh NoFourMUBs.OQ.RecordFreeMaximum
 qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 ```
 
@@ -65,3 +66,5 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 空 record 的球族允许任意有限 seed 下标和 edge 下标，另以 2775 和 1 的实际规模作严格示例。导出最大数时仍须对这两族提交真实的语义证书。
 
 单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
+
+在独立磁盘上复验同一原锁、同一对象时，官方 `leanchecker --fresh NoFourMUBs.OQ.RecordFreeMaximum` 从空内核环境重放了该根和整个导入图，监督命令实际退出码为 0。这次覆盖原版证书最大元、发布空 record 最大元、显式三基以及任意完整六维复正交基的双向建模。单核 cgroup 的实际运行时间为 1 小时 9 分 3 秒，消耗 1 小时 7 分 56.823 秒 CPU，内存峰值为 8 GiB，OOM-kill 为 0。此前复制到新盘的 52651 个文件逐项 SHA-256 一致，运行时额外观测到的三个逻辑段也与原文件一致。原版最大元仍需完整 `EdgeAtlasCertificate`，空 record 最大元仍需真实 seed/edge 及其边界覆盖、Fourier 锚点和独立 Tao 排除。[完整空内核回执、输入指纹和 Git 根](native-recordfree-fresh-retry-verification.json)
