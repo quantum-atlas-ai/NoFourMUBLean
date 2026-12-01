@@ -193,3 +193,7 @@ Lean 已逐一对上来源中的 15 对行和每对的实、虚部。去掉首�
 在同一个 Lean 4.35.0 内核中，把原四个单位复相位 $a,b,c,d$ 的横侧 Gram 数据和纵侧 Gram 数据对应起来。以 $D=abcd$ 清除各相位共轭产生的分母后，三个多项式 $Dg,D\eta,D^3\chi$ 全部在交换 $b,c$ 下不变。因 $D\ne0$，得 $g,\eta,\chi$ 并由此得 $R$ 在转置下相等。已验的原水平 $R$ 与发布侧行判别式 $R_S$ 的正规化也在同一文件中证明，因此竖侧可以直接复用原有全半径 $R>19$。[全部相位的转置恒等式](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTransposeDiscriminant.lean)
 
 2026-12-02 上海时间，按各源作用域的严格消费者在单核、4 GiB 限额下通过，耗时 78.61 秒，峰值 RSS 1,595,008 KiB，依赖三项标准公理。联编源码 SHA256 为 `b9a2908e865233f3d4069444234eb9ab3ba79187cc3faca437cd34ee41e3b460`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6TransposeDiscriminantRegression.lean)
+
+### 局部复 Hadamard 矩阵的连续实相位提升
+
+给定同一中心上的实相位代表，Lean 用各个复矩阵元素与中心相位之比的主辐角在中心附近作连续提升。逐行逐列居中保持全部 30 个 Gram 零条件。四个去相位种子坐标可由四个矩阵元素的乘积及其共轭直接读取。若预测与独立复矩阵的这四个复数在中心附近一致，两者选定的实相位在中心相同，则各差在中心附近作为实数也等于零。这给出整球定理需要的连续、居中、保种子坐标的相位差与真实 Gram 初始条件。4.35 共享池按实际源码联编，含等待 80.21 秒、峰值 2,121,304 KiB、退出码 0，输入 SHA-256 `f47c99878c689aa1e0d2840a0984329e9fe1d6311c418cb0ccd7536142a3bef9`；传递公理审计通过。[从单位模矩阵构造局部实相位](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasContinuousPhaseLift.lean)
