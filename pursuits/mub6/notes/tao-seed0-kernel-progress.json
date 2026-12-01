@@ -1,6 +1,6 @@
 {
   "source_scope": "Actual original Tao refinements and seed-0 physical support rows; authenticated completed batches only.",
-  "checked_utc": "2026-12-01T20:16:26Z",
+  "checked_utc": "2026-12-01T20:38:38Z",
   "tao": {
     "batches_complete": 3,
     "batches_total": 56,
@@ -58,24 +58,30 @@
     "next_unverified_source_range": [
       73728,
       98304
-    ]
+    ],
+    "kernel_stage_totals": {
+      "named_stage_receipts": 11,
+      "elapsed_s_including_cache_queries": 1235.635,
+      "stages_with_measured_rss": 4,
+      "highest_recorded_rss_kib": 2070600
+    }
   },
   "seed0": {
-    "batches_complete": 2,
+    "batches_complete": 3,
     "batches_total": 35,
     "verified_rows": [
       0,
-      179
+      219
     ],
     "verified_unordered_pair_ranks": [
       0,
-      15931
+      23871
     ],
     "total_pairs": 274170,
     "last_complete": {
       "run": 18891,
-      "job": 23305,
-      "digest": "58763b902db5ad6c997c3ca7adbde7068f7a5765ffbbfd1e6ffac6f1514a58b7"
+      "job": 23306,
+      "digest": "207f999b3c09782ec9c2ac91812c52a3d9a68c12b0f21b047b051bf9f4accc62"
     },
     "last_incomplete_attempts": [
       {
@@ -90,25 +96,31 @@
       "resume_from": 1,
       "first_active_job": 23305,
       "verification_head": "328bd286b5b5594b3485b971c4aa2bb62bb47a27",
-      "next_unverified_original_pair": 15931,
+      "next_unverified_original_pair": 23871,
       "original_start_when_submitted": 7626
     },
     "receipt_directory": "mub6-seed0-18736-receipts",
     "current_verified_graph_counts": {
       "rows": [
         0,
-        179
+        219
       ],
-      "unordered_pairs": 15931,
-      "orthogonal_absent": 14677,
-      "unbiased_absent": 8731,
-      "both_absent": 7477
+      "unordered_pairs": 23871,
+      "orthogonal_absent": 21842,
+      "unbiased_absent": 12410,
+      "both_absent": 10381
     },
-    "next_unverified_batch": 2,
+    "next_unverified_batch": 3,
     "next_unverified_source_range": [
-      15931,
-      23871
-    ]
+      23871,
+      31375
+    ],
+    "kernel_stage_totals": {
+      "named_stage_receipts": 34,
+      "elapsed_s_including_cache_queries": 1438.269,
+      "stages_with_measured_rss": 23,
+      "highest_recorded_rss_kib": 1468464
+    }
   },
   "new_named_stage_caps_mib": {
     "tao_M12_original_ranges": 2048,
@@ -119,10 +131,10 @@
   },
   "verified_receipts": {
     "file": "tao-seed0-named-receipts.jsonl.gz",
-    "records": 5,
-    "jsonl_sha256": "60365317536612d64ac4887e679762ca32c4c578e7c24de79b816083a1ecb356",
-    "compressed_sha256": "ba192cccc2008e8f748ba462310cd650940139bc18674e59f2fa5e1648c6fea4",
-    "compressed_bytes": 5119,
+    "records": 6,
+    "jsonl_sha256": "723cba85186d33df8dce9dbb447cd4f1dc574b879f244f0ad9e590764e3fb39f",
+    "compressed_sha256": "e7ddddce4aa4f3f85a7ab1b832f368ce0c3b3f1d6d177063e05a35d1d704ebe7",
+    "compressed_bytes": 6566,
     "record_format": "one canonical JSON row per completed original batch; suite, Gitea identifiers, source and Lean object hashes, and chained receipt"
   }
 }
