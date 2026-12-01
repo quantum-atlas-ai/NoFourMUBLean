@@ -118,6 +118,19 @@ jobs:
     return "".join(parts)
 
 
+def tao_workflow(count):
+    return remote_workflow(count, memory_mib=2880, prepare_only=True)
+
+
+def tao_cache_helper(template):
+    lower = "MINIMUM = 4096" if "MINIMUM = 4096" in template else "MINIMUM = 3072"
+    if template.count(lower) != 1 or LANE not in template:
+        raise ValueError("unexpected frozen Tao private-cache template")
+    chosen = ('MINIMUM = 2048 if "--prepare-only" in sys.argv else '
+              'int(os.environ.get("QATLIB_MEMORY_BUDGET", "3019898880")) // 1024**2')
+    return template.replace(lower, chosen).replace("if headroom() < 4096:", "if headroom() < MINIMUM:")
+
+
 def git_bytes(commit, relative):
     result = subprocess.run(
         ["git", "show", f"{commit}:{relative}"],
@@ -242,11 +255,9 @@ def assemble(output, numerical_verifier):
     ).decode()
     if LANE not in helper:
         raise ValueError("use only the exclusive numerical lane helper")
-    helper = helper.replace("MINIMUM = 4096", "MINIMUM = 3072").replace(
-        "if headroom() < 4096:", "if headroom() < MINIMUM:"
-    )
+    helper = tao_cache_helper(helper)
     (scripts / "mub6-private-cache.py").write_text(helper)
-    (workflows / "build.yml").write_text(remote_workflow(len(schedule["jobs"])))
+    (workflows / "build.yml").write_text(tao_workflow(len(schedule["jobs"])))
     return lock
 
 
