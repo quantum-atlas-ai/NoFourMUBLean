@@ -19,7 +19,7 @@ namespace QatlibOpenQuestions.MUB6.TaoQuadratic
 
 noncomputable def rot (t : ℝ) : ℂ := Complex.exp ((t : ℂ) * Complex.I)
 
-private theorem projected_error (w : ℂ) (h t : ℝ) (hh : |h| ≤ t) :
+theorem projected_error (w : ℂ) (h t : ℝ) (hh : |h| ≤ t) :
     |(w * (rot h - 1)).re| ≤ |w.im| * t + ‖w‖ * (t^2/2) := by
   have ht := (abs_nonneg h).trans hh
   have hsin := Real.abs_sin_le_abs (x := h) |>.trans hh

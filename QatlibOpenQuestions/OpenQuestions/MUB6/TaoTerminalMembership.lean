@@ -37,7 +37,7 @@ private theorem center_matches (c : Cluster) (hc : sameCentre c = true) (i : Fin
     rw [h j]
     simp [clusterMidpoint]
 
-private theorem length_add (v z : Fin 6 → ℝ) :
+theorem length_add (v z : Fin 6 → ℝ) :
     Real.sqrt (∑ i, (v i + z i)^2) ≤ Real.sqrt (∑ i, v i^2) + Real.sqrt (∑ i, z i^2) := by
   have hv := Finset.sum_nonneg (s := Finset.univ) (fun (i : Fin 6) _ => sq_nonneg (v i))
   have hz := Finset.sum_nonneg (s := Finset.univ) (fun (i : Fin 6) _ => sq_nonneg (z i))

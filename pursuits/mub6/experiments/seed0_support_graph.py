@@ -23,10 +23,11 @@ def build_graph(seed, phases):
             z = [(q, 0)] + [phases[3*(v-u) % 576] for u,v in zip(digits[a],digits[b])]
             x = sum(t[0] for t in z)
             y = sum(t[1] for t in z)
+            # Use the six-term uniform norm allowance of the formal checker.
             root = math.isqrt(x*x+y*y)
-            low, high = max(0, root-10), root+11
-            # In units q^2, |Im(conj(S)Q_j)-Im(conj(Sr)Qr_j)| <= 23*q.
-            g2 = sum((abs(x*im-y*re)+23*q)**2 for re,im in z)
+            low, high = max(0, root-12), root+13
+            # In units q^2, |Im(conj(S)Q_j)-Im(conj(Sr)Qr_j)| <= 25*q.
+            g2 = sum((abs(x*im-y*re)+25*q)**2 for re,im in z)
             grad = (math.isqrt(g2)+q)//q
             r = radii[a] + radii[b]
             direct = 2*pi*(sqrt6+1)*r

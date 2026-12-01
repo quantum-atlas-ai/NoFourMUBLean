@@ -40,6 +40,13 @@ def main():
     if len(set(A+B)) != 12:
         raise ValueError("unexpected witness")
     labels = seed["labels"]
+    example = (ROOT / "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportEdge.lean").read_text().splitlines()
+    a, b = labels[13], labels[330]
+    if (a[1:3] != b[1:3] or
+            not {f"def first : ℕ := {a[0]}", f"def second : ℕ := {b[0]}",
+                 f"def radius : ℚ := {a[1]} / {a[2]}"}.issubset(example) or
+            int(seed["U_hex"][13], 16) >> 330 & 1):
+        raise ValueError("the physical consumer differs from the released centres, radii or removed edge")
     rootsix = isqrt(6*SCALE*SCALE)
     pi_lower = Fraction(314159265358979323846, 10**20)
     kappa_lower = 2 * pi_lower * Fraction(rootsix, SCALE)

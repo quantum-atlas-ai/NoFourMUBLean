@@ -39,7 +39,7 @@ cp pursuits/mub6/formalization/joint/MUB6Joint/Seed0Graph.lean "$joint/MUB6Joint
 
 ## 二阶中心检验已经足以排除第 0 个种子的双六团
 
-对原 741 个中心及半径，重新计算论文的直接检验与二阶支撑检验，得到 **42,388 条可能正交边与 136,848 条可能互无偏边**。这取的是上游联合检验之前的整张图，两个 NumPy 布尔数组按原顺序、类型及形状所得的 SHA-1 前缀 `0fbf4dad24a0d1af` 与原始运行一致。每个复相位采用 576 项整数表及 $2·10^{-8}$ 的误差。中心和 $S$ 有五个近似量和一个精确的 1，误差至多 $10^{-7}$。对每项 $\mathrm{Im}(\bar S q_j)$ 增加 $23·10^{-8}$ 后取平方和及外向平方根上界；对 $2π$、半径与 $|S|$ 也朝保留候选的方向取界。[整数建图及摘要复核](../experiments/seed0_support_graph.py)
+对原 741 个中心及半径，重新计算论文的直接检验与二阶支撑检验，得到 **42,388 条可能正交边与 136,848 条可能互无偏边**。这取的是上游联合检验之前的整张图，两个 NumPy 布尔数组按原顺序、类型及形状所得的 SHA-1 前缀 `0fbf4dad24a0d1af` 与原始运行一致。每个复相位采用 576 项整数表及 $2·10^{-8}$ 的误差。统一为六项中心和 $S$ 计入 $12·10^{-8}$ 的误差。对每项 $\mathrm{Im}(\bar S q_j)$ 增加 $25·10^{-8}$ 后取平方和及外向平方根上界；对 $2π$、半径与 $|S|$ 也朝保留候选的方向取界。[整数建图及摘要复核](../experiments/seed0_support_graph.py)
 
 在当前剩余的标签集合中，若某标签的互无偏邻域能由五个正交独立集覆盖，它就不能属于任意一组兼容六元组。对两组对称使用此规则，每轮剩余的标签数为 **741 → 231 → 118 → 44 → 0**。各轮共复用 1,583 个独立集。另一项直接枚举逐个扩展两组六团，结论相同。该图比原最终图多 8,400 条正交候选边和 27,132 条无偏候选边。第 0 个种子在有限图步骤可以省去联合方向的进一步删边。完整的物理排除仍须把所有二阶删边与连续相位向量连接，并补足前面各层删盒的可靠性。[四轮排除的通用推理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRankCover.lean) · [具体图与证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraph.lean)
 
@@ -49,3 +49,6 @@ cmp .lake/Seed0SupportGraphData.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed
 cmp .lake/Seed0SupportGraphChecks.lean QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphChecks.lean
 qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraph
 ```
+
+
+原图中的第一个实际连续删边消费者现已在内核通过。取标签 13 和 330 的原始五维中心以及两者的同一 dyadic 半径 $4458670145098449/144115188075855872$。对这两个球内任意两个含自由全局相位的向量，Lean 证明未归一化内积的模方不能等于 6。与标签编号、中心、半径和原图删边的对应由上面的脚本逐项核对。所用 6 项整数表下标为 `[0,240,258,306,570,360]`，真实中心和的模至多 1.52，投影梯度的二范数至多 1.49，两组位移相减后的弧度二范数至多 0.39。两个通用二阶必要条件、取整界和这个具体物理结论一起以严格公理审计重放通过，158 秒、峰值 RSS 约 1.58 GiB。[欧氏相位球的二阶估计](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCEuclideanSupport.lean) · [复相位取整误差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRoundedSupport.lean) · [两球无法互无偏](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportEdge.lean)
