@@ -23,7 +23,7 @@ midpoint tables embed in the order-576 table. The Taylor polynomial has rational
 real and imaginary parts. Both truncation and replacement of π are accounted for.
 -/
 
-public section
+@[expose] public section
 
 set_option autoImplicit false
 set_option warningAsError true
