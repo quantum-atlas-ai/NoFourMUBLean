@@ -37,3 +37,22 @@ qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6
 
 
 五级共用的第二种删盒检验也已有独立的实数可靠性定理。设 $m_j$ 是一列的五个单位中点相位，$s=1+\sum_jm_j$，每个真实相位偏移满足 $|h_j|\leq t$。定理把真实模方的变化界为 $2t\sum_j|\operatorname{Im}(\overline s m_j)|+t^2(25+5|s|)$，与原作者程序的第二个判据逐项相同。任一盒只要严格超过该界，即能排除其整盒上的无偏等式。后四层每个实际删盒满足相应判据仍需数值证书接入。[二阶判据及公理检查](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean)
+
+## 五级整数重放
+
+[整数筛选程序](integer_sieve.py) 从同一 64 项有理多项式生成 576 个相位值。维持标度 $10^8$ 的整数实部、虚部、模方和梯度，逐列使用一阶幅值检验或二阶投影检验。对真实相位的每格误差 $2\cdot10^{-8}$、该误差计入两种检验后的连续可靠性，均有独立 Lean 定理。高精度的查表误差由一个严格检查的旋转步和 576 个有理递推不等式约束。数值平方根仅用来提出一个整数上界，随后逐个核验其平方。[全查表误差](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhase.lean) · [取整后判据的实数证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoRoundedSieve.lean)
+
+| 细分数 | 待测格 | 一阶排除 | 二阶排除 | 保留 |
+| --- | ---: | ---: | ---: | ---: |
+| 6 | 7,776 | 264 | 0 | 7,512 |
+| 12 | 240,384 | 169,144 | 47,000 | 24,240 |
+| 24 | 775,680 | 571,575 | 187,365 | 16,740 |
+| 48 | 535,680 | 375,814 | 151,706 | 8,160 |
+| 96 | 261,120 | 156,606 | 98,244 | 6,270 |
+
+五份保留序列的 SHA-256 均与固定原程序一致。表中五级计数来自完整外部整数重放；第一层的全域覆盖另外有内核证明，后四层的全部离散判定尚待逐项接入。以下命令同时检查重生的有理数值表与入库源码一致。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/tao-clique/integer_sieve.py --lean-table .lake/TaoIntegerPhaseData.lean
+cmp .lake/TaoIntegerPhaseData.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean
+```
