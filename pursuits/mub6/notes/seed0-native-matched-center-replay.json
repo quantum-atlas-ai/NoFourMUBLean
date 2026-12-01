@@ -105,6 +105,21 @@
       "head": "283ccb7c8f63537d346e27a5426796ddc30f26ed",
       "submitted_at": "2026-12-01T20:21:50Z",
       "scope": "Same specified and Fourier targets and original two source closure fingerprints as run 18896. The combined project prepares its dependencies in its own real directory under the same private lock.",
+      "status_at_submission": "queued",
+      "status": "completed",
+      "conclusion": "failure",
+      "ended_at": "2026-12-01T20:45:59Z",
+      "preflight_memory_mib": 9197,
+      "private_dependency_directory_verified": true,
+      "stopping_stage": "The supervised dependency resolver required GITEA_HOST when the source forge credential was configured. It stopped before fetching packages or starting Lean."
+    },
+    {
+      "id": 18932,
+      "job": 23490,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18932/jobs/23490",
+      "head": "debf3ee1d87b260081b8d14b580dff287034ca2f",
+      "submitted_at": "2026-12-01T20:47:51Z",
+      "scope": "Same two scientific source closures, original archive, real private dependency directory and three named targets as runs 18896/18909. The resolver restricts source-forge authentication to git.chenzhaoyun.com.",
       "status_at_submission": "queued"
     }
   ],
