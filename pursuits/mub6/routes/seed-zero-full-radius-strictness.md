@@ -63,3 +63,9 @@ $\|w^{\otimes k}\|_F=\|w\|_2^k$。逐项 Cauchy–Schwarz 给出第 $k$ 个 Tayl
 已知 $BB^*=6I-EE^*$、$C^*C=6I-E^*E$ 且 $B,C$ 可逆时，完整矩阵还满足 $HH^*=H^*H=6I$。证明先将 $E^*B+C^*D$ 右乘 $B^*$ 化为零，再利用 $(CC^*+DD^*)C=6C$ 和 $C$ 可逆得到最后一个行块；列等式随即成立。精确双侧根在原坐标半径 $2^{-113}$ 的整个子椭球上提供了这一假设的实例。右下角九个元素各自的单位模仍须结合匹配平坦性，整半径上的相位误差也仍须独立验证。[完整矩阵行列正交性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCompletionGram.lean)
 
 2026-12-01 锁定 Lean 4.35.0 在共享池单核、4 GiB 限额下开启全源 `warningAsError true`，相同输入 SHA256 `14f9514960d94392ee3f762fe0ef0167bd28394ad37014a509f768eca58958cd` 通过。墙钟 233.93 秒，峰值 RSS 3,331,544 KiB。严格消费者逐项核对迫定块、完整矩阵、正规导数与两根结论，公理仅 `propext`、`Classical.choice`、`Quot.sound`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6ExactPhysicalGramRegression.lean)
+
+### 以 $J U_0$ 验证第一条切向架的数值实验
+
+从未改动的上游 `wholeball_c1` 重放原模型，提取 $Z_0\approx-WJVM_{th}$ 的 21×4 个有理数，分母统一为 $2^{32}$。令 $U_0=VM_{th}+XZ_0$。由 $WJX=I_{21}$ 可得 $U_e-U_0=-XWJ U_0$，其中 $U_e=(V-XWJV)M_{th}$ 为原本需要逼近的切向架。核对 $J U_0$ 时，程序使用已经核过的 36 个复数坐标矩形，并逐项乘所处行对的相位导数方向。冻结基的 Gram 最大绝对行和与 1 之差约为 $4.78\times10^{-15}$，这给出 $\|X\|_2\le1+10^{-12}$ 的有理充分条件。全体 120 个 $J U_0$ 条目给出 $\|J U_0\|_F\le69/500000$，而 $\|U_0-U_{\mathrm{stored}}\|_F\le2^{-28}$。在 $\|W\|_2\le8/5$ 下，以上量合成的切向架误差严格小于 $1/4000$。[精确计算](../experiments/check_first_tangent_error.py) · [原始提议捕获](../experiments/capture_wholeball_tangent.py) · [固定数值输入](../notes/seed0-normal-tangent-proposals.json.gz) · [有理数回执](../notes/seed0-tangent-error-arithmetic.json)
+
+2026-12-01 分别重跑原程序与独立有理检查，两份输出均逐字节复现。提议数据 SHA256 为 `eab010d5a006c0df3d51d0846e08d0e5df8db4c95644828e5eef16f8d57c5e1a`，回执为 `0925d066d30934388ef4dc88cd288d82f78790c23224294653f096cdd7d24896`。本节记录外部精确算术；实际切向架误差的 Lean 定理须同时消费 $X,W,J,U_0$ 的核内一致性证据。提议档另保留原运行给出的 21×16 个正规 Hessian 系数。
