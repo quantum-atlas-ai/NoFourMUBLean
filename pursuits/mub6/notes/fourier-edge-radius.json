@@ -20,5 +20,18 @@
     "strict_log_sha256": "593744d7178eedd9ffea6f550ee486f5223209a1968b2f17b8eefff1195a43a2",
     "wall_seconds": 168.84,
     "peak_rss_kib": 1303220
+  },
+  "native_adapter_job": {
+    "run": 18774,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774",
+    "source_head": "977451a16df46e7e8f57bf5b115f2b2f38fcca32",
+    "verifier_head": "51f3f1040f8691d8b5ed8ef63df722e1aee0134d",
+    "source_count": 24,
+    "manifest_sha256": "09bd7e77abf371b90ae301942264ede638ffe46675f9f18c9623e1bfc829753a",
+    "targets": [
+      "NoFourMUBs.OQ.FourierRadius",
+      "NoFourMUBs.OQ.FourierAnchorAtZero"
+    ],
+    "scope": "The 4.33 compatibility of both adapters. The large SC175 full certificate build is separate."
   }
 }
