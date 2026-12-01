@@ -83,12 +83,15 @@ jobs:
           "$venv/bin/python" python/install_tools.py --no-build-isolation
           export PATH="$venv/bin:$PATH"
           python .gitea/scripts/refined_job.py stage
-          python .gitea/scripts/mub6-private-cache.py
-          if ! qatlib-env --project . prepare --jobs 1 --lean-threads 1 --memory-budget 2GiB > "$RUNNER_TEMP/mub6-refined-prepare.log" 2>&1; then
-            tail -c 2500 "$RUNNER_TEMP/mub6-refined-prepare.log"
-            grep -Eq 'WORKSPACE_FAILED: [0-9]+ cold modules exceed configured limit' "$RUNNER_TEMP/mub6-refined-prepare.log"
+          if ! python .gitea/scripts/refined_job.py ready "$@INDEX@"; then
+            python .gitea/scripts/mub6-private-cache.py
+            if ! qatlib-env --project . prepare --jobs 1 --lean-threads 1 --memory-budget 2GiB > "$RUNNER_TEMP/mub6-refined-prepare.log" 2>&1; then
+              tail -c 2500 "$RUNNER_TEMP/mub6-refined-prepare.log"
+              grep -Eq 'WORKSPACE_FAILED: [0-9]+ cold modules exceed configured limit' "$RUNNER_TEMP/mub6-refined-prepare.log"
+            fi
           fi
           python .gitea/scripts/refined_job.py run "$@INDEX@"
+          python .gitea/scripts/mub6-private-cache.py --release-job || echo MUB6_PRIVATE_RELEASE_UNAVAILABLE >&2
         env:
           QATLIB_OQ_TOOLS_GH_PROXY: https://ghfast.top/
           QATLIB_GITHUB_PREFIX: https://ghfast.top/
@@ -135,7 +138,14 @@ jobs:
 
 
 def tao_workflow(count):
-    return remote_workflow(count, memory_mib=2880, prepare_only=True)
+    return remote_workflow(count, memory_mib=2816, prepare_only=True)
+
+
+def release_after_job(template):
+    marker = 'if "--after-stage" in sys.argv:'
+    if template.count(marker) != 1:
+        raise ValueError("unexpected private release entry point")
+    return template.replace(marker, 'if "--release-job" in sys.argv:\n    release_private_checkout()\n    headroom()\n    sys.exit(0)\n\n' + marker)
 
 
 def tao_cache_helper(template):
@@ -143,8 +153,8 @@ def tao_cache_helper(template):
     if template.count(lower) != 1 or LANE not in template:
         raise ValueError("unexpected frozen Tao private-cache template")
     chosen = ('MINIMUM = 2048 if "--prepare-only" in sys.argv else '
-              'int(os.environ.get("QATLIB_MEMORY_BUDGET", "3019898880")) // 1024**2')
-    return template.replace(lower, chosen).replace("if headroom() < 4096:", "if headroom() < MINIMUM:")
+              'int(os.environ.get("QATLIB_MEMORY_BUDGET", "2952790016")) // 1024**2')
+    return release_after_job(template.replace(lower, chosen).replace("if headroom() < 4096:", "if headroom() < MINIMUM:"))
 
 
 def git_bytes(commit, relative):

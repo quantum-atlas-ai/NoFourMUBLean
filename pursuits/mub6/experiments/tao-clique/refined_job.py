@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -134,6 +135,8 @@ def module_environment(module, tag):
             maximum = min(maximum, 2048 * 1024**2)
         elif re.fullmatch(r"Range(24|48|96)From[0-9]+", short):
             maximum = min(maximum, 2176 * 1024**2)
+        elif re.fullmatch(r"Adapter(24|48|96)From[0-9]+", short):
+            maximum = min(maximum, 2688 * 1024**2)
     env["QATLIB_MEMORY_BUDGET"] = env["QATLAS_MEMORY_BUDGET"] = str(maximum)
     return env
 
@@ -160,15 +163,21 @@ def build_object(module, env):
         "+" + module + ":olean",
     ]
     outputs = []
-    with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, env=env) as child:
-        for line in child.stdout:
-            print(line, end="", flush=True)
-            if line.strip().startswith('"'):
-                value = json.loads(line)
-                if isinstance(value, str):
-                    outputs.append(Path(value))
-        if child.wait():
-            raise subprocess.CalledProcessError(child.returncode, cmd)
+    with tempfile.NamedTemporaryFile(mode="r+", prefix="mub6-olean-rss-") as timing:
+        timed = ["/usr/bin/time", "-f", "%M", "-o", timing.name, *cmd]
+        with subprocess.Popen(
+            timed, stdout=subprocess.PIPE, text=True, env=env
+        ) as child:
+            for line in child.stdout:
+                print(line, end="", flush=True)
+                if line.strip().startswith('"'):
+                    value = json.loads(line)
+                    if isinstance(value, str):
+                        outputs.append(Path(value))
+            if child.wait():
+                raise subprocess.CalledProcessError(child.returncode, cmd)
+        timing.seek(0)
+        peak_rss = int(timing.read().strip())
     if len(outputs) != 1:
         raise ValueError(
             f"expected one Lake olean facet for {module}, got {len(outputs)}"
@@ -178,7 +187,11 @@ def build_object(module, env):
         raise ValueError(f"empty named olean facet for {module}")
     for name, root in object_roots().items():
         if obj.is_relative_to(root):
-            return obj, {"root": name, "path": obj.relative_to(root).as_posix()}
+            return (
+                obj,
+                {"root": name, "path": obj.relative_to(root).as_posix()},
+                peak_rss,
+            )
     raise ValueError(f"unexpected Lake artifact root for {module}: {obj}")
 
 
@@ -210,7 +223,7 @@ def run_module(module, lock, receipts):
         [sys.executable, str(HERE / "mub6-private-cache.py")], check=True, env=env
     )
     start = time.monotonic()
-    out, ref = build_object(module, env)
+    out, ref, peak_rss = build_object(module, env)
     after = time.monotonic()
     result = {
         "module": module,
@@ -218,6 +231,7 @@ def run_module(module, lock, receipts):
         "olean_sha256": digest(out),
         "olean_ref": ref,
         "memory_mib": int(env["QATLIB_MEMORY_BUDGET"]) // 1024**2,
+        "peak_rss_kib": peak_rss,
         "object_bytes": out.stat().st_size,
         "prior_artifact_bound": old_proof,
         "elapsed_s": round(after - start, 3),
@@ -242,6 +256,66 @@ def run_module(module, lock, receipts):
         env=env,
     )
     return result
+
+
+def prepared_predecessor(idx, lock, schedule):
+    """A completed predecessor and exact installed Git roots can reuse this private environment."""
+    if not 0 < idx < len(schedule["jobs"]):
+        return False
+    key = hashlib.sha256(canonical(lock)).hexdigest()
+    prior = Path(".lake/mub6-refinement-receipts") / key / f"job{idx - 1:03}.json"
+    if not prior.is_file():
+        return False
+    done = json.loads(prior.read_bytes())
+    names = (
+        lock.get("warmup", {}).get(str(idx - 1), [])
+        + schedule["jobs"][idx - 1]["modules"]
+    )
+    if (
+        done.get("verification") != key
+        or [v["module"] for v in done["outputs"]] != names
+    ):
+        return False
+    if (
+        done.get("job") != idx - 1
+        or done.get("scientific_head") != lock["scientific_head"]
+    ):
+        return False
+    for output in done["outputs"]:
+        module = output["module"]
+        path = target_path(module)
+        src_sha = lock["generated"].get(str(path), lock["science_files"].get(str(path)))
+        obj = saved_object(output, module)
+        if (
+            src_sha != output["source_sha256"]
+            or not obj.is_file()
+            or digest(obj) != output["olean_sha256"]
+        ):
+            return False
+    manifest = Path("lake-manifest.json")
+    if digest(manifest) != lock["science_files"][str(manifest)]:
+        return False
+    for pkg in json.loads(manifest.read_bytes())["packages"]:
+        name = pkg["name"].strip("«»")
+        if (
+            Path(name).name != name
+            or pkg.get("type") != "git"
+            or not re.fullmatch("[0-9a-f]{40}", pkg["rev"])
+        ):
+            return False
+        directory = Path(".lake/packages") / name
+        if not directory.is_dir():
+            return False
+        head = subprocess.run(
+            ["git", "-C", directory, "rev-parse", "HEAD"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if head.returncode or head.stdout.strip() != pkg["rev"]:
+            return False
+    print("MUB6_PINNED_ENVIRONMENT_REUSED", idx, digest(prior), flush=True)
+    return True
 
 
 def run_job(idx, lock, schedule):
@@ -311,7 +385,7 @@ def run_job(idx, lock, schedule):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["stage", "run"])
+    cli.add_argument("action", choices=["stage", "ready", "run"])
     cli.add_argument("index", type=int, nargs="?")
     a = cli.parse_args()
     lock, schedule = input_lock()
@@ -327,4 +401,6 @@ if __name__ == "__main__":
     else:
         if a.index is None:
             cli.error("run requires the fixed job index")
+        if a.action == "ready":
+            sys.exit(0 if prepared_predecessor(a.index, lock, schedule) else 1)
         run_job(a.index, lock, schedule)
