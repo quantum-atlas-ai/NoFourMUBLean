@@ -51,6 +51,8 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18695 \
 
 #18850 的 batch001 在下载外部 `gitea.com/actions/checkout` 时收到 HTTP 502，未进入分片脚本。首批成功的三个对象与回执已经保全。接续工作流直接使用 OQ 自身冻结的加锁检出脚本，Git 从本仓权威服务器取事件指定的提交，检出后核对 SHA；持久缓存及原独占锁继续生效。#18865 实际带入 `resume_from=1`，服务端跳过已完成的 batch000，再从 job 23132 开始 batch001。恢复检查先将已有整批回执 `6dc1d0e5…` 与原科学锁核对，以便后续证据继续同一哈希链。[跳过首批的接续运行 #18865](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18865) · [权威 Git 检出与断点调度源](../../experiments/tao-clique/refined_ci_package.py)
 
+19:08:19 UTC，#18865 的 batch001 首次在权威 Git 直接检出下完成具名续跑，回执 `95f198803e706cc3524d4f564c617beaf50b81dcfd2182144ec0ecae64a6c29f` 的前驱即原首批 `6dc1d0e5…`。M=24 原序范围现为 $[0,49{,}152)$，已含 4 个不同原片的具名对象。该批还证得对所有模板下标 0 至 383，可取正确等级、五坐标逐一一致且通过实际数值判据的模板。模板适配 `Adapter24From0` 的 `.olean` 有 154,416 字节，实际检查 89.337 秒。[断点后的完整具名回执](named-job001-18865.json) · [第二批原日志](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18865/jobs/1)
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
