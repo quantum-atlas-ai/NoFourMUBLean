@@ -183,3 +183,9 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 在同一个 Lean 4.35.0 内核中，把原四个单位复相位 $a,b,c,d$ 的横侧 Gram 数据和纵侧 Gram 数据对应起来。以 $D=abcd$ 清除各相位共轭产生的分母后，三个多项式 $Dg,D\eta,D^3\chi$ 全部在交换 $b,c$ 下不变。因 $D\ne0$，得 $g,\eta,\chi$ 并由此得 $R$ 在转置下相等。已验的原水平 $R$ 与发布侧行判别式 $R_S$ 的正规化也在同一文件中证明，因此竖侧可以直接复用原有全半径 $R>19$。[全部相位的转置恒等式](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTransposeDiscriminant.lean)
 
 2026-12-02 上海时间，按各源作用域的严格消费者在单核、4 GiB 限额下通过，耗时 78.61 秒，峰值 RSS 1,595,008 KiB，依赖三项标准公理。联编源码 SHA256 为 `b9a2908e865233f3d4069444234eb9ab3ba79187cc3faca437cd34ee41e3b460`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6TransposeDiscriminantRegression.lean)
+
+### 原第 0 个完整闭椭球上两种签名的方向
+
+Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转置不变性、发布的 $R_S=4(\Im T_S)^2$ 和原中心左右侧管放在同一条严格证明中。对全参数球内连续、逐点解原六个实方程的两支侧行，判别式严格为正首先排除 $g=0$，再由 $|h_S|^2=g$ 排除侧矩阵奇异。横竖两侧的 $|\Im T_S|$ 均大于 2。闭欧氏参数球连通，连续实值签名不能从原中心的符号越过零。对上游实际按列置换的 permanent 与共轭乘积构成的 $\psi$，结论是全半径 $\Im\psi(B)>2$ 且 $\Im\psi(C)<-2$。这里 $C$ 是来源中的转置下侧块。要求的连续两支、原方程和起点位于两个原闭管均列在定理中。构造完整匹配分支仍属原 hC1 的独立义务。[平方恒等与连通延拓](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignatureContinuation.lean) · [实际完整椭球消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedZeroOrientation.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 将相同源 $R$ 的全数值格、实际源双侧中心管及上述连续结论按各文件作用域在同次执行内从源核验通过，558.24 秒、3,182,864 KiB，单核和 4 GiB。最终声明 `SignatureContinuation.full_seed0_published_signs` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。完整联编输入 SHA256 为 `04db6b928d53adf79fc8e9acb4595d1f2c2ab24370cff0cc22443f83ac49ee05`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroFullSignsRegression.lean)
