@@ -243,3 +243,14 @@ Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转�
 残差表采用的 336 个正规分子与给出谱界的 $Z_2$ 在 Lean 中逐项相等。全部 $36\times16$ 个 `hNum/uDen` 确实是同一个物理候选 $XZ_2$ 的坐标。对四个实参数的任意方向 $p$，满足源 480 个逐项区间的残差矩阵作用于 $p\otimes p$ 时，真实 30 维向量范数至多 $(201/10^6)\|p\|^2$。两项核验均退出 0、通过三公理白名单；输入 SHA-256 分别为 `51e25787663c80a69a9ac1fe6115a8217f29c323aa10efcc0a2571f2deae5ecc`（450.47 秒、2,102,424 KiB）与 `e935c57d192ac3e03be62fefe5b9258fad16b3f4c25aa4126b692724d04adbb3`（818.58 秒、3,248,636 KiB）。[残差与谱界采用的同一个相位张量](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuadraticProposalAlignment.lean) · [原始区间矩阵在四参数每个方向的作用](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuadraticResidualAction.lean)
 
 对原 `wholeball.py` 的直接行差，已独立证明 $\sum_k z_{ak}e^{i(A_{ik}-A_{lk})}$ 等于完整物理 Gram 项乘以仅依赖中心的单位相位。冻结中心第一列为 1 时，$z$ 恰为原矩阵两行对应元素及其共轭之积。这个等式对所有参数和所有正规方向成立；可对直接扰动使用原区间和 $W$。另一种以首列为参考的投影保留自己的数值假设。4.35 逐源与严格公理检查退出 0，102.59 秒、1,444,476 KiB，输入 SHA-256 `d8a19da05ef60949089f9114f1511ff2d93295fbcb471df487a8846ef6568066`。[原始行差的 Gram 公式与冻结中心权重](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedProjection.lean)
+
+### 发布数值所用的行差
+
+发布程序在行对 $(i,l)$ 上取 $d(A)_{ilk}=A_{ik}-A_{lk}$，据此计算 $J,U_e,H_2$ 及混合导数。原固定中心 $P$ 的系数为 $z_{ilk}=\exp(i(P_{ik}-P_{i0}-P_{lk}+P_{l0}))$。因此发布的扰动行与六阶物理 Gram 有精确关系
+
+$$
+\sum_k z_{ilk}\exp(i d(A)_{ilk})=
+\exp(i(P_{l0}-P_{i0}))\,\mathrm{Gram}(P+A)_{il}.
+$$
+
+OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相较上式多一个随 $A$ 改变的单位复因子。两种行函数在完整 Gram 为零时同时消失。给定 21×30 固定投影矩阵 $W$ 后，还需把发布的全管雅可比及中心残差接到使用 $d(A)$ 的实际投影。已验的 `ObservedSides.signed_enclosure` 保留其声明中的归一化投影假设。[固定上游的行差与雅可比](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L185-L195) · [OQ 既有相位函数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedGram.lean)
