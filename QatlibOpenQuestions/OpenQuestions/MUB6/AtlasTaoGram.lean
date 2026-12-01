@@ -1,5 +1,5 @@
 module
-public import Mathlib.LinearAlgebra.Matrix.Notation
+public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoMatrixExponents
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.BigOperators.Fin
@@ -28,11 +28,6 @@ open scoped Matrix
 namespace QatlibDev.OpenQuestions.MUB6.TaoGram
 
 abbrev Site := Fin 6 × Fin 6
-
-/-- Exponents of the third root of unity at the Tao centre, in upstream row order. -/
-def exponent : Matrix (Fin 6) (Fin 6) ℤ :=
-  !![0,0,0,0,0,0; 0,0,1,1,2,2; 0,1,0,2,2,1;
-     0,1,2,0,1,2; 0,2,2,1,0,1; 0,2,1,2,1,0]
 
 /-- Twice the real part of a cubic phase of exponent `e`. -/
 def twiceRealPhase (e : ℤ) : ℤ := if e % 3 = 0 then 2 else -1
