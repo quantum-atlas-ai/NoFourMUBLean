@@ -82,3 +82,5 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 `OQ/Fourier.lean` 中的 `publishedEdgeX` 使用固定上游 `X.no_quartet_near_F6_r0175_phase`，后者导入原作者的 `KernelAtlas.X.SC175.core`。完整 SC175 数据模块的当次重建回执仍待取得。边图在零参数处包含 Fourier 矩阵的锚点另有整球原点检查。[上游数值定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) · [原点回执](../../experiments/fourier-anchor/origin.json)
 
 4.33 的半径适配与原点 `CoveredMatrix` 适配共用一个原版具名构建，已核对两种 materialize 输出均包含两份原始源与配套的 Mathlib 模块。该运行固定 24 份输入，构建目标及源码摘要见[登记记录](../../notes/fourier-edge-radius.json)与[原锁作业 #18774](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774)。
+
+单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
