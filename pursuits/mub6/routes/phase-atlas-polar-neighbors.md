@@ -46,3 +46,17 @@ qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6
 ```
 
 在验证专用工作树中使用上述命令；`--start/--stop` 指定半开区间，`--with-edge` 额外输出 Fourier 边界图。每个 Result 模块都从通过的窗口得到同一实际数据的连续球面命题，并输出公理。全量 550,347 个极点的外部整数验证和已实际编译的有限样例范围仍分别记录。
+
+## 全域检验输入与合成目标
+
+按默认窗口参数从固定证书生成全部 2,776 份可独立验收的 `Result`，共 19,567 个 Lean 模块、185,450,081 字节源文本。Fourier 一球占 2,036 个模块。每条[输入清单](../notes/phase-atlas-polar-lean-inputs.json.gz)固定该球的文件数量、字节数、文件名和内容摘要。完整生成用时 99.59 秒，峰值 RSS 为 526,308 KiB。这是输入生成和身份绑定的范围，实际内核通过数须另查构建及公理回执。
+
+在专用验证工作树内，先对全量运行上一节的生成器（`--start 0 --stop 2775 --with-edge`），然后运行：
+
+```bash
+python3 -B pursuits/mub6/experiments/assemble_phase_atlas_polar.py \
+  QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch --receipt /tmp/mub6-c2-sources.json.gz --assemble
+cmp /tmp/mub6-c2-sources.json.gz pursuits/mub6/notes/phase-atlas-polar-lean-inputs.json.gz
+```
+
+[合成工具](../experiments/assemble_phase_atlas_polar.py) 生成 `QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.AllBoundaryCaps`。每个分支都必须给出其原始冠族及从该族所有实际顶点窗口得到的证明。最终声明 `all_boundary_spheres` 对 2,776 个原始记录索引全称量化，其中 `0..2774` 为 seed，`2775` 为 Fourier 边界球。合成源码已经生成，完整定理通过仍以全部依赖及最终模块的实际内核验收为准；此定理的数学范围限于 C2 球面覆盖。
