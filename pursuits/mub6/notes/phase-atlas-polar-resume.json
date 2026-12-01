@@ -31,7 +31,7 @@
   "next_batch": 17,
   "next_source_interval": [
     869,
-    null
+    922
   ],
   "requested_memory_mib": 2048,
   "first_supervisor_headroom_mib": 2036,
@@ -64,6 +64,8 @@
     ],
     "requested_memory_mib": 2048,
     "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository.",
-    "first_window_conclusion": "success"
+    "first_window_conclusion": "success",
+    "first_window_max_process_rss_kib": 1260056,
+    "first_window_elapsed_seconds": 761.61
   }
 }

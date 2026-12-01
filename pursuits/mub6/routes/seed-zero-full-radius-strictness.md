@@ -220,3 +220,9 @@ OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相�
 对首个种子的两侧 Krawczyk 管中任意 $h,v$，取原四块的 $H=\mathrm{actualH}(h,v)$，原切架候选 $U_0$ 和原 21×16 个法向系数产生的物理二阶帧 $H_0$。对于原三十个实行和十六个有序参数对，残差逐项为对六列求和的 $D^2F(H)[U_0,U_0]+J(H)H_0$。从真实 $H_{ik}\overline{H_{lk}}$ 取数，二阶权重分别为实部取负与虚部取负，一阶权重分别为虚部取负与实部。每一项的绝对值均被其源整数上界 `absNum i j / scale` 包住，480 项平方和不超过 $(201/10^6)^2$。[真实矩阵权重和区间和](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalQuadraticResidual.lean) · [已对齐两组相位帧的逐项结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuadraticResidualFrames.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6QuadraticResidualFramesRegression.lean)
 
 首个严格回读仅使用三项标准公理，530.22 秒，峰值 RSS 3,609,672 KiB，联编输入 SHA256 为 `8e4b6a1b055320692fd74e72ef1a693d2fc21eed4988fa99d6e3aa1e4e018e04`。提交 `ec485c04b6` 将一处行末空格移除。
+
+### 发布投影的真实中心系数
+
+`published_signed_enclosure` 已针对发布程序的直接行差通过检查，在同一相位图上给出原先的全部物理结论与两个签名。它只接受直接投影对应的雅可比和残差条件。58 个源文件固定主线 `8e4e2f459a`，694.47 秒，峰值 RSS 3,355,088 KiB，联编输入 SHA256 为 `a7583815a790009afa3c43e8284ff6844d2ef0fbf0f0fed79336394314e62494`。[两种投影各自的严格端点](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean)
+
+另一次内核检查同时验过实际中心矩阵第一列恒为 1，以及直接模型的冻结权重恰为 $H_{ik}\overline{H_{lk}}$。同一轮复验了规范化源码中的 480 个真实残差及其平方和；489.52 秒，峰值 RSS 3,590,468 KiB，三项标准公理，输入 SHA256 为 `2296ff17d5158d429d6c1ea046bce4e7bd756f8418853634c4b924033ba4f36c`。[真实冻结权重](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFrozenActualCenter.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FrozenActualCenterRegression.lean)
