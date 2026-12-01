@@ -20,6 +20,8 @@
 
 这些摘要标识少量明确科学原件，不是编译/审计缓存的逐文件内容扫描。许可证保留在 OpenAI 源包中，来源文件不为迎合本仓编译而改写。
 
+Tao 零维记录的[严格区间重放与具体正交图 Lean 证明](../experiments/tao-clique/README.md)单独核对三基分类所用的局部排除。
+
 ## 三基分类与九维种子覆盖的 Lean 来源
 
 - Jinze Yang 的 [三基分类原包](triples-829bd858.tar.gz) 是上游提交 `829bd858785d2d36bb0b9033aa3e76ee8e8ed212` 的完整 Git 归档，含 20 个 Lean 文件、依赖锁、校验入口与 MIT 许可证，SHA-256 为 `0bd81e2c952d85a566c6c3179aca3c2413abd5a73a3b4f3af845f49c34a50f30`。`MUBTriples.mubTriple_classification` 的输入是 `TripleCertificate`；`MUBTriples.no_four_mubs` 还接受 `NoQuartetThroughFourierFamily`。此项保全另一条组装路线，直接的全域排除路线见上方 NoFourMUBS 入口。[固定定理](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/MainTheorem.lean)
