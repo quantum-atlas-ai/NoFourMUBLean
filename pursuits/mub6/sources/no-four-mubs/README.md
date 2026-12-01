@@ -41,7 +41,8 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Model
 qatlib-env run -- lake build NoFourMUBs.OQ.Global
 qatlib-env run --no-prepare -- lake env lean lean/NoFourMUBs/OQ/Global.lean
 qatlib-env run --no-prepare -- lake env leanchecker --fresh NoFourMUBs.OQ.Global
-qatlib-env run -- lake build NoFourMUBs.OQ.RecordFree NoFourMUBs.OQ.TaoOrbit
+qatlib-env run -- lake build NoFourMUBs.OQ.RecordFreeMaximum NoFourMUBs.OQ.TaoOrbit
+qatlib-env run --no-prepare -- lake env leanchecker --fresh NoFourMUBs.OQ.RecordFreeMaximum
 qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 ```
 
@@ -75,6 +76,10 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 
 空 record 的球族允许任意有限 seed 下标和 edge 下标，另以 2775 和 1 的实际规模作严格示例。导出最大数时仍须对这两族提交真实的语义证书。
 
+单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
+
+在独立磁盘上复验同一原锁、同一对象时，官方 `leanchecker --fresh NoFourMUBs.OQ.RecordFreeMaximum` 从空内核环境重放了该根和整个导入图，监督命令实际退出码为 0。这次覆盖原版证书最大元、发布空 record 最大元、显式三基以及任意完整六维复正交基的双向建模。单核 cgroup 的实际运行时间为 1 小时 9 分 3 秒，消耗 1 小时 7 分 56.823 秒 CPU，内存峰值为 8 GiB，OOM-kill 为 0。此前复制到新盘的 52651 个文件逐项 SHA-256 一致，运行时额外观测到的三个逻辑段也与原文件一致。原版最大元仍需完整 `EdgeAtlasCertificate`，空 record 最大元仍需真实 seed/edge 及其边界覆盖、Fourier 锚点和独立 Tao 排除。[完整空内核回执、输入指纹和 Git 根](native-recordfree-fresh-retry-verification.json)
+
 ### 发布的 Fourier 边图和 SC175 的精确半径
 
 活跃证书仅有一个 `F6-012` 边图，`exclusion="X"`。其中 `x_radius=0x1.6666666666666p-3` 的精确值是 $3152519739159347/18014398509481984$，比 SC175 相位定理的 $7/40$ 小 $1/90071992547409920$。两种 Fourier 相位编号分别将第二个三元组的第 $j$ 项写成 $j+3$ 和 $3+j$，内核已核对所有相位相等。在零整数绕数、水平投影固定给定位移时，较大半径的相位定理可以直接用于该真实记录。半径、相位公式与零绕数等式已在 OQ 4.35 连同严格消费者从源重放，168.84 秒、峰值 RSS 1,303,220 KiB。[输入与上游源指纹](../../experiments/check_fourier_edge_radius.py) · [半径传递定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean) · [原锁的 XExclusion 字段适配](OQ/FourierRadius.lean)
@@ -83,6 +88,4 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 
 4.33 的半径适配与原点 `CoveredMatrix` 适配共用一个原版具名构建，已核对两种 materialize 输出均包含两份原始源与配套的 Mathlib 模块。该运行固定 24 份输入，构建目标及源码摘要见[登记记录](../../notes/fourier-edge-radius.json)与[原锁作业 #18774](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774)。
 
-单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
-
-#18774 在下载固定的原版 Lean 时遇到时限与 HTTP 403，实际尚未进入其两个命名目标。接续核验使用同一份 24 项源码清单，以字节范围续传并核对整包长度及 SHA-256。[同一原锁的接续作业 #18848](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18848)
+原工具链包已从 286,972,864 字节处续传，随后完整验证并安装了全部 574,905,502 字节。原 Fourier 与指定完成消费者的具名检查共用一次原 Mathlib 缓存恢复，各有独立来源清单。[两个适配的范围与回执](../../notes/fourier-edge-radius.json) · [同一原锁的联合具名核验](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18909)
