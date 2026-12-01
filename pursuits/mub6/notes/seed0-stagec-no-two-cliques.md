@@ -58,3 +58,5 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0Support
 复核入口将范围分为 7 个独立集模块和 6 个对称性模块，分别用 1 个 Lean 进程检查，再用 `checked_append` 连接相邻区间。先前把同样 1,583 个模板和全部 741 行放入单个解释器进程，在 4 GiB 限额处退出；该次单进程没有完整内核回执。分块不改变任何真实边和整数输入。
 
 统一的有理证书还包含中心模的下界、上界、梯度上界和弧度位移上界。对全部 274,170 个不同中心对按原序进行完整整数重算后，直接检验删去 226,970 条正交候选边与 114,937 条无偏候选边，二阶检验再删 4,812 条与 22,385 条。所得逐行位掩码仍与原始二阶源图完全相同。在 Lean 中，给定通过有限整数/有理比较的证书，两个必要条件已经接到实际中心的整数绕数、原半径及任意连续标签成员。这一通用可靠性定理与每个实际输入是否已获内核回执分别计数。[四个有限删边判据](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCDiscreteSupport.lean) · [真实标签对的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCLabelPair.lean)
+
+原序最前 20 个实际标签给出 190 个不同中心对。逐对检查输入中的中心、半径和支撑图两种边掩码后，Lean 对任意落在相应球内的连续向量证明了 190 条正交排除、188 条无偏排除。188 条中有 99 条可用直接估计，其余 89 条使用二阶估计。有限表、连续传递与最终定理在 Lean 4.35 共享池中一起重新检查，耗时 232.50 秒，峰值 RSS 1,788,128 KiB，公理为 `propext`、`Classical.choice`、`Quot.sound`。全表共有 274,170 个中心对。[真实标签与成对输入的生成器](../experiments/seed0_edge_witnesses.py) · [连续传递与 190 对核验](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0EdgeTransport.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0SupportEdgeWindow.lean)

@@ -175,6 +175,7 @@ if __name__ == '__main__':
     source, phases = inputs()
     orth, cross = build_graph(source, phases)
     rounds, ranks, masks, choices = peel(orth, cross)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(data(orth, cross, rounds, ranks, masks, choices))
     if args.checks:
         write_checks(len(masks), args.checks)

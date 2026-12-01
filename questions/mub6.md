@@ -99,7 +99,9 @@ $$
 
 2026-12-01 的重构已收录 NoFourMUBS 的原始 Lean、生成代码与依赖锁，并保存外部三基分类及九维种子盒判据。OQ 的 Lean 定理将原始矩阵模型的任意四基排除与最大元恰为 3 双向等价；全部 2,775 个 seed 的相位坐标框架已在内核中核验可逆。具体球面和转移的核验数量、Tao 记录、固定原始数据及余下的连续条件在研究工作区维护。[源码及版本索引](../pursuits/mub6/sources/README.md) · [完整最大数所需的证明](../pursuits/mub6/proof-plan.md#kernel-atlas)
 
-2026-12-01 在原版 Lean 4.33.0-rc2 下重新构建了 `EdgeXFinal.no_four_mubs_seed` 与任意四个酉矩阵的严格消费者，两者的传递公理均只有三项标准公理。该定理需要一个 `EdgeAtlasCertificate`。本仓已核验全部 2,775 个种子图坐标框架可逆，以及 5 个图的 10 个实际有向中心根。第 0 个图的 21,277 个末级保留盒已接到 741 个标签的真实半径；两张有限候选图的双六团也已由内核排除。全域重构仍需对实际被删格、删边、相位包络以及其余图间转移给出连续证明。[全表框架](../pursuits/mub6/formalization/README.md) · [两组中心方程的严格消费者](../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+2026-12-01 在原版 Lean 4.33.0-rc2 下重新构建了 `EdgeXFinal.no_four_mubs_seed` 与任意四个酉矩阵的严格消费者，两者的传递公理均只有三项标准公理。官方 `leanchecker --fresh` 从空环境重放整个导入图的逻辑声明，退出码为 0。该定理需要一个 `EdgeAtlasCertificate`。[固定原锁的空内核重放回执](../pursuits/mub6/sources/no-four-mubs/native-global-verification.json)
+
+本仓已核验全部 2,775 个种子图坐标框架可逆，以及 5 个图的 10 个实际有向中心根。第 0 个图的 21,277 个末级保留盒已接到 741 个标签的真实半径；两张有限候选图的双六团也已由内核排除。全域重构仍需对实际被删格、删边、相位包络以及其余图间转移给出连续证明。[全表框架](../pursuits/mub6/formalization/README.md) · [两组中心方程的严格消费者](../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
 
 同次研究还在 Lean 4.35 中证明，Tao 的全部 155 个原始连续标签球中任意六个向量不能两两正交，两个中心的 24,025 个有序比较逐一通过核验。全部 6,270 个末级保留盒已经对应到这些实际标签；完整 Tao 排除还要把任意无偏向量送入末级保留表。原论文 atlas 的边界球覆盖、图间转移与各图上的连续排除分别记录数量。完整基模型的最大元等价和上述 Tao 连续定理均有正式模块的独立编译回执。[完整基核验](../pursuits/mub6/notes/complete-basis-named-modules-18637.json) · [Tao 核验](../pursuits/mub6/notes/tao-physical-named-18646.json)
 
