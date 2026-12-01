@@ -36,6 +36,52 @@ def cubic_rows(tangent, hessian, center):
     return real + imag
 
 
+def positive_minors(gram, scale, bound):
+    """Compute the integer leading principal minors by symmetric Bareiss elimination."""
+    dim = len(gram)
+    upper = bound.numerator**2*scale**2
+    a = [[upper*int(i == j)-bound.denominator**2*gram[i][j]
+          for j in range(dim)] for i in range(dim)]
+    previous = 1
+    pivots = []
+    for k in range(dim):
+        pivot = a[k][k]
+        if pivot <= 0:
+            raise ValueError(f"nonpositive cubic Gram pivot at {k} for bound {bound}")
+        pivots.append(pivot)
+        for i in range(k+1, dim):
+            for j in range(i, dim):
+                updated, remainder = divmod(pivot*a[i][j]-a[i][k]*a[k][j], previous)
+                if remainder:
+                    raise ArithmeticError("cubic Gram elimination lost exact divisibility")
+                a[i][j] = a[j][i] = updated
+        previous = pivot
+    return pivots
+
+
+def direct_tube(perturbation):
+    """Keep the original phase/radius contract and enlarge only its auxiliary normal tube."""
+    from check_seed_atlas_cap_rows import ATLAS
+    from cover_seed_atlas_spheres import load_cert
+    seed = load_cert(ATLAS)["seeds"][0]
+    radius = Fraction.from_float(float.fromhex(seed["r"]))
+    budget = Fraction.from_float(float.fromhex(seed["n"]))
+    u, beta = Fraction(1000251, 10**6), Fraction(1319, 1000)
+    x, tau = 1+Fraction(1, 10**10), Fraction(7, 2500)
+    t3, t4, l5 = Fraction(16, 5), Fraction(110), Fraction(500)
+    if not 3+perturbation < t3:
+        raise ValueError("the projected cubic proposal leaves too little room")
+    rate = Fraction(28, 5)*x*(u*radius+beta*radius**2/2+x*tau)
+    residual = t3*radius**3/6+t4*radius**4/24+l5*radius**5/120
+    self_margin = tau-residual-rate*tau
+    phase_margin = budget-(beta*radius**2/2+x*tau+Fraction(1, 7500)+radius/Fraction(4000))
+    assert 0 <= rate < 1 and self_margin > Fraction(5, 100000)
+    assert phase_margin > Fraction(9, 100000)
+    return {k: str(v) for k, v in (("source_radius", radius), ("source_phase_budget", budget),
+        ("tau", tau), ("t3", t3), ("t4", t4), ("l5", l5), ("rate", rate),
+        ("residual", residual), ("self_mapping_margin", self_margin), ("phase_margin", phase_margin))}
+
+
 def build(basis):
     _, tangent, hessian, center = center_frames(basis)
     inverse = ROOT / "notes/seed0-canonical-left-proposal.json.gz"
@@ -69,6 +115,15 @@ def build(basis):
               "frobenius_squared_numerator": str(mass), "frobenius_strict_upper": "21/5",
               "perturbation_upper_from_stated_direction_and_weight_bounds": str(perturbation),
               "resulting_upper": str(Fraction(21, 5)+perturbation), "calibrated_t3": "9/2"}
+    gram = [[sum(a*b for a, b in zip(row, other, strict=True)) for other in numerators]
+            for row in numerators]
+    pivots = positive_minors(gram, scale, Fraction(3))
+    encoded = b"".join(p.to_bytes((p.bit_length()+7)//8, "big")+b"\n" for p in pivots)
+    record["exact_spectral_check"] = {
+        "method": "positive leading principal minors of 9 scale² I - numerator numeratorᵀ",
+        "positive_leading_minors": len(pivots), "principal_minor_bit_lengths": [p.bit_length() for p in pivots],
+        "principal_minor_sha256": hashlib.sha256(encoded).hexdigest(), "operator_strict_upper": "3"}
+    record["direct_normal_tube"] = direct_tube(perturbation)
     return record, numerators
 
 
