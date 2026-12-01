@@ -70,4 +70,6 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 
 原锁随后编译了显式三基及最大元接口。`greatest_three_of_certificate` 给出矩阵基族基数的 `IsGreatest … 3`，`greatest_complete_three_of_certificate` 对任意有限族的完整六维复正交基给出同一最大元；两者的唯一参数是原版 `EdgeAtlasCertificate`。按发布空 record 布局建立的 `noFourMatrixBases_of_recordFreeAtlas` 和 `greatest_complete_three_of_recordFreeAtlas` 也分别完成了具名内核编译与三公理审计。构造这个版本的数值输入仍须提供语义 seed/edge 球、两类覆盖、Fourier 锚点及整个 Tao 轨道的独立排除。[四个模块、精确量词与公理的收据](native-maxima-verification.json)
 
-在审计收据记录的两次合批中，上述各模块均有自己的成功编译条目和对象文件；合批尚在修复单独的条件性 Tao 标签消费者。`OQ/Global.lean` 及其导入闭包另有上述官方空环境重放记录。
+最后一次原锁命名构建同时核验 `RecordFreeMaximum` 和 `TaoOrbit`，Lake 的 8901 个作业成功，实际退出码为 0。Tao 消费者把 155 个具体中心、半径和有限图用于标准矩阵；对覆盖所有共同无偏向量及不同标签间正交边的几何语义，仍保留显式前提。`taoExcluded_of_standard` 把标准矩阵的排除搬到整个 Tao 轨道，两条定理均通过三公理检查。[Tao 定理签名、编译对象和成功回执](native-tao-verification.json)
+
+空 record 的球族允许任意有限 seed 下标和 edge 下标，另以 2775 和 1 的实际规模作严格示例。导出最大数时仍须对这两族提交真实的语义证书。

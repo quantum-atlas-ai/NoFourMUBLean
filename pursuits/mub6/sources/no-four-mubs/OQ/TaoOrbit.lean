@@ -33,7 +33,7 @@ theorem taoMatrix_eq_published_phase (ω : ℂ) (i j : I6) :
 /-- Centre phases in cycles. The dephased first entry is zero. -/
 noncomputable def taoCentre (l : Fin 155) (i : I6) : ℝ :=
   Fin.cases 0 (fun k : Fin 5 => ((2 * (centreBins.get l).get k + 1 : ℕ) : ℝ) / 192)
-    (finSumFinEquiv i)
+    ((finSumFinEquiv : I6 ≃ Fin 6) i)
 
 /-- For the standard Tao matrix, candidate coverage and orthogonality tests on distinct
 labels suffice. The same-label case follows from the certified radius. -/
