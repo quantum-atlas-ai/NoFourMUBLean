@@ -68,3 +68,9 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0Support
 对不同标签，六项中心和的实部、虚部、模平方与投影梯度可以在原 $10^8$ 分母上做整数运算。Lean 证明这些整数判据推出原有有理判据，且图上两个方向的删边均有对应的连续结论。前 32 行的 496 个无序对和最后一行的 740 个无序对已全部逐项验证。合计 1,236 个不同输入，包含 1,133 条正交排除与 776 条互无偏排除，各自在两个方向都成立。逐行证明量化一行内的所有原编号。全图共有 274,170 个不同标签对，其余行的状态另按实际运行回执记录。[整数判据推导](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCIntegerSupport.lean) · [前 32 行](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0FirstIntegerRows.lean) · [第 740 行](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0FinalIntegerRow.lean)
 
 当各行均已完成且四轮有限图证书通过时，`no_two_from_seed_labels` 排除两组各六个正交向量全部跨组互无偏。此结论量化实际的连续复向量，输入还要求它们各自落在这 741 个标签中。原始筛除格的覆盖证明是额外的数学义务。[区间组合与真实向量消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalGraph.lean)
+
+### 连续向量允许直接使用双向无偏边
+
+两列的内积互为共轭，所以模平方等于 6 时两个方向都满足无偏条件。四轮着色消去因此可以使用“两个方向都存在”的无偏边；该关系自身对称。给定五色覆盖、每个颜色掩码的正交独立性及四个删除域，Lean 即可在原连续向量上排除双六团。先前针对单向原表的有限定理仍可由同一证明和原表对称性得到。[双向着色证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphLogic.lean) · [连续向量与共轭内积](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalGraph.lean)
+
+独立性证书给出每个实际掩码的正位编号。Lean 对照原掩码，逐号检查对应源正交行与掩码按位交为零，最后核实没有剩余的位。经平衡查表的全部 741 个正交行均与原表逐项相等。第一段和最后一段的 111 个不同掩码在本地通过，耗时 219.14 秒，峰值 RSS 1,486,220 KiB。原始邻域覆盖第 0 至 79 和第 720 至 740 行也已通过，耗时 110.15 秒。完整入口组合 25 个独立性区间、10 个邻域区间和四个域。[源码生成器](../experiments/seed0_mask_hints.py) · [全量具体着色](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalColoring.lean) · [直接消费着色的列向量定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0ColoredObstruction.lean)

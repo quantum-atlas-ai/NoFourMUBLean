@@ -159,11 +159,11 @@ def write_checks(count, output):
             windows.append((start,length,part+'.verified'))
         _, _, term = joined(windows, pred)
         results += [f'theorem {name.lower()}_checked : checkRange 0 {pred} {total} = true :=', '  '+term,'']
-    out = ['module','',*[f'public import {root}.Seed0SupportChecks.{m}' for m in modules],
+    out = ['module','',f'public import {root}.Seed0ColoringShape',*[f'public import {root}.Seed0SupportChecks.{m}' for m in modules],
            '', '/-! Combined finite checks of all four source support domains.', 'oq_supports: mub6','-/',
-           *prefix, 'theorem covers_checked : checkRange 0 checkCover 741 = true := by decide +kernel',
-           'theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) := by',
-           '  decide +kernel', '', *results, f'end {namespace}', '']
+           *prefix, 'theorem covers_checked : checkRange 0 checkCover 741 = true := PhysicalColoring.covers',
+           'theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) :=',
+           '  PhysicalColoring.domains', '', *results, f'end {namespace}', '']
     output.write_text('\n'.join(out))
 
 

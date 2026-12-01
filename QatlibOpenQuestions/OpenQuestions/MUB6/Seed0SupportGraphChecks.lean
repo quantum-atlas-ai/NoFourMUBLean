@@ -1,5 +1,6 @@
 module
 
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0ColoringShape
 public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Masks0
 public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Masks240
 public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Masks480
@@ -23,9 +24,9 @@ open QatlibOpenQuestions.OpenQuestions.MUB6.StageCGraphColorCover
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
-theorem covers_checked : checkRange 0 checkCover 741 = true := by decide +kernel
-theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) := by
-  decide +kernel
+theorem covers_checked : checkRange 0 checkCover 741 = true := PhysicalColoring.covers
+theorem actual_domains : ∀ k : Fin 4, ∀ v : Fin 741, (domain k).testBit v.val = decide (k ≤ rank v) :=
+  PhysicalColoring.domains
 
 theorem masks_checked : checkRange 0 checkMask 1583 = true :=
   (checked_append 0 checkMask 720 863 (checked_append 0 checkMask 240 480 Masks0.verified (checked_append 240 checkMask 240 240 Masks240.verified Masks480.verified)) (checked_append 720 checkMask 480 383 (checked_append 720 checkMask 240 240 Masks720.verified Masks960.verified) (checked_append 1200 checkMask 240 143 Masks1200.verified Masks1440.verified)))

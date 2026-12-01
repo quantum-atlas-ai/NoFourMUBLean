@@ -17,7 +17,7 @@ namespace QatlibOpenQuestions.MUB6.Seed0Support
 private theorem present {b : Bool} (h : b = false → False) : b = true := by
   cases b <;> simp_all
 
-theorem no_two_from_seed_labels (C : Verified) (rows : RowRange 0 741)
+theorem no_two_from_seed_coloring (C : Coloring) (rows : RowRange 0 741)
     (A B : Fin 6 → Fin 6 → ℂ)
     (labelA : ∀ i, ∃ l : Fin 741, (label l).contains (A i))
     (labelB : ∀ i, ∃ l : Fin 741, (label l).contains (B i))
@@ -27,7 +27,7 @@ theorem no_two_from_seed_labels (C : Verified) (rows : RowRange 0 741)
   intro crossAB
   choose a ha using labelA
   choose b hb using labelB
-  apply C.no_two (ι := Fin 6) (by decide)
+  apply C.no_two_both (ι := Fin 6) (by decide)
   refine ⟨a,b,?_,?_,?_⟩
   · intro i j ne
     apply present
@@ -36,8 +36,26 @@ theorem no_two_from_seed_labels (C : Verified) (rows : RowRange 0 741)
     apply present
     exact fun absent => ((labels_of_complete_range rows _ _ _ _ (hb i) (hb j)).1 absent) (orthB i j ne)
   · intro i j
-    apply present
-    exact fun absent => ((labels_of_complete_range rows _ _ _ _ (ha i) (hb j)).2 absent) (crossAB i j)
+    constructor
+    · apply present
+      exact fun absent => ((labels_of_complete_range rows _ _ _ _ (ha i) (hb j)).2 absent) (crossAB i j)
+    · apply present
+      intro absent
+      apply (labels_of_complete_range rows _ _ _ _ (hb j) (ha i)).2 absent
+      have adj : (starRingEnd ℂ) (∑ k, star (A i k)*B j k) = ∑ k, star (B j k)*A i k := by
+        simp only [map_sum, map_mul, Complex.star_def, starRingEnd_self_apply]
+        exact Finset.sum_congr rfl (fun k _ => mul_comm _ _)
+      rw [← adj, Complex.normSq_conj]
+      exact crossAB i j
+
+theorem no_two_from_seed_labels (C : Verified) (rows : RowRange 0 741)
+    (A B : Fin 6 → Fin 6 → ℂ)
+    (labelA : ∀ i, ∃ l : Fin 741, (label l).contains (A i))
+    (labelB : ∀ i, ∃ l : Fin 741, (label l).contains (B i))
+    (orthA : ∀ i j, i ≠ j → ∑ k, star (A i k)*A j k = 0)
+    (orthB : ∀ i j, i ≠ j → ∑ k, star (B i k)*B j k = 0) :
+    ¬ ∀ i j, Complex.normSq (∑ k, star (A i k)*B j k) = 6 :=
+  no_two_from_seed_coloring C.coloring rows A B labelA labelB orthA orthB
 
 #print axioms no_two_from_seed_labels
 run_cmd do
