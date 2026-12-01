@@ -214,3 +214,9 @@ $$
 $$
 
 OQ 原 `ProjectedGram.slopes` 对扰动使用 $d(A)_{ilk}-A_{i0}+A_{l0}$，相较上式多一个随 $A$ 改变的单位复因子。两种行函数在完整 Gram 为零时同时消失。给定 21×30 固定投影矩阵 $W$ 后，还需把发布的全管雅可比及中心残差接到使用 $d(A)$ 的实际投影。已验的 `ObservedSides.signed_enclosure` 保留其声明中的归一化投影假设。[固定上游的行差与雅可比](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L185-L195) · [OQ 既有相位函数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedGram.lean)
+
+### 真实中心上的 480 个二阶残差
+
+对首个种子的两侧 Krawczyk 管中任意 $h,v$，取原四块的 $H=\mathrm{actualH}(h,v)$，原切架候选 $U_0$ 和原 21×16 个法向系数产生的物理二阶帧 $H_0$。对于原三十个实行和十六个有序参数对，残差逐项为对六列求和的 $D^2F(H)[U_0,U_0]+J(H)H_0$。从真实 $H_{ik}\overline{H_{lk}}$ 取数，二阶权重分别为实部取负与虚部取负，一阶权重分别为虚部取负与实部。每一项的绝对值均被其源整数上界 `absNum i j / scale` 包住，480 项平方和不超过 $(201/10^6)^2$。[真实矩阵权重和区间和](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalQuadraticResidual.lean) · [已对齐两组相位帧的逐项结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuadraticResidualFrames.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6QuadraticResidualFramesRegression.lean)
+
+首个严格回读仅使用三项标准公理，530.22 秒，峰值 RSS 3,609,672 KiB，联编输入 SHA256 为 `8e4b6a1b055320692fd74e72ef1a693d2fc21eed4988fa99d6e3aa1e4e018e04`。提交 `ec485c04b6` 将一处行末空格移除。
