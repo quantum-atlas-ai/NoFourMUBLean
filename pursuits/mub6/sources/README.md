@@ -20,7 +20,7 @@
 
 这些摘要标识少量明确科学原件，不是编译/审计缓存的逐文件内容扫描。许可证保留在 OpenAI 源包中，来源文件不为迎合本仓编译而改写。
 
-Tao 零维记录的[严格区间重放与具体正交图 Lean 证明](../experiments/tao-clique/README.md)单独核对三基分类所用的局部排除。
+Tao 零维记录的[严格区间重放与 155 标签图](../experiments/tao-clique/README.md)和 [Fourier／Tao 固定候选向量表的 Lean 复核](exact-spectral-pair/README.md)分别保存区间图与精确 90 向量表的有限结论和完备性义务。
 
 ## 三基分类与九维种子覆盖的 Lean 来源
 
