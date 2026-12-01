@@ -8,12 +8,13 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
-
-from integer_sieve import EXPONENTS, PI_UPPER, SCALE, phase_table, replay
+PROFILE_SHA256 = "002dc661db3b196b0060f6ff634caf41e6d83f04b98827184c49add120a6ca1a"
 
 
 def representatives(table):
+    import numpy as np
+    from integer_sieve import EXPONENTS, PI_UPPER, SCALE, replay
+
     keys = {m: set() for m in (6, 12, 24, 48, 96)}
     counts = {m: 0 for m in keys}
 
@@ -106,6 +107,49 @@ def lean_group(records, m, start, stop):
     return '\n'.join(lines)
 
 
+def export_batches(records, output, size):
+    if size < 1:
+        raise ValueError('batch size must be positive')
+    output.mkdir(parents=True, exist_ok=True)
+    prefix = 'QatlibOpenQuestions.OpenQuestions.MUB6.TaoProfiles'
+    manifest = []
+    for entry in records:
+        m = entry['M']
+        count = len(entry['profiles'])
+        chunks = []
+        for lo in range(0, count, size):
+            hi = min(lo+size, count)
+            mod = f'Level{m}From{lo}'
+            namespace = f'Profiles{m}_{lo}_{hi}'
+            contents = lean_group(records, m, lo, hi)
+            contents += f'\n#print axioms QatlibOpenQuestions.MUB6.TaoPhaseGrid.{namespace}.all_physical\n'
+            (output/(mod+'.lean')).write_text(contents)
+            chunks.append((mod, namespace))
+            manifest.append({'module':prefix+'.'+mod,'level':m,'start':lo,'stop':hi,
+                             'sha256':hashlib.sha256(contents.encode()).hexdigest()})
+        lines = ['module', '', *[f'public import {prefix}.{mod}' for mod, _ in chunks],
+                 'import Lean.Util.CollectAxioms', '', '@[expose] public section',
+                 'set_option autoImplicit false', 'set_option warningAsError true',
+                 'namespace QatlibOpenQuestions.MUB6.TaoPhaseGrid', f'namespace AllProfiles{m}',
+                 'def batches : List (List QuadraticCell) := [' +
+                 ', '.join(ns+'.groups.flatten' for _, ns in chunks) + ']',
+                 'theorem all_physical (c : QuadraticCell) (h : c ∈ batches.flatten) (θ : Fin 5 → ℝ)',
+                 '    (hθ : ∀ i, |θ i - (2*(c.digits i : ℝ)+1)*Real.pi/c.level| ≤ Real.pi/c.level) :',
+                 '    Complex.normSq (1 + ∑ i, TaoQuadratic.rot (θ i)) ≠ 6 := by',
+                 '  obtain ⟨b, hb, hc⟩ := List.mem_flatten.mp h',
+                 '  simp only [batches, List.mem_cons, List.not_mem_nil, or_false] at hb',
+                 '  rcases hb with '+' | '.join('rfl' for _ in chunks),
+                 *[f'  · exact {ns}.all_physical c hc θ hθ' for _, ns in chunks],
+                 '#print axioms all_physical',
+                 'run_cmd', '  for ax in (← Lean.collectAxioms ``all_physical) do',
+                 '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do',
+                 '      throwError "unexpected axiom in the full Tao profile level: {ax}"',
+                 f'end AllProfiles{m}', 'end QatlibOpenQuestions.MUB6.TaoPhaseGrid', '']
+        filename = f'Level{m}.lean'
+        (output/filename).write_text('\n'.join(lines))
+    (output/'inputs.json').write_text(json.dumps(manifest, indent=2)+'\n')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -117,12 +161,23 @@ if __name__ == '__main__':
     lean_parser.add_argument('start', type=int)
     lean_parser.add_argument('stop', type=int)
     lean_parser.add_argument('output', type=Path)
+    batch = sub.add_parser('batches', help='generate independently buildable Lean modules and a level-wise conclusion')
+    batch.add_argument('inputs', type=Path)
+    batch.add_argument('output', type=Path)
+    batch.add_argument('--size', type=int, default=384)
     a = parser.parse_args()
     if a.command == 'replay':
+        from integer_sieve import phase_table
         records = representatives(phase_table()[0])
         raw = json.dumps(records, separators=(',', ':')).encode()
         a.output.write_bytes(gzip.compress(raw, mtime=0))
         print('profiles', [(r['M'], len(r['profiles'])) for r in records], 'json_sha256', hashlib.sha256(raw).hexdigest())
     else:
-        records = json.loads(gzip.decompress(a.inputs.read_bytes()))
-        a.output.write_text(lean_group(records, a.level, a.start, a.stop))
+        raw = gzip.decompress(a.inputs.read_bytes())
+        if hashlib.sha256(raw).hexdigest() != PROFILE_SHA256:
+            raise ValueError('the supplied profiles differ from the fixed full replay')
+        records = json.loads(raw)
+        if a.command == 'lean':
+            a.output.write_text(lean_group(records, a.level, a.start, a.stop))
+        else:
+            export_batches(records, a.output, a.size)
