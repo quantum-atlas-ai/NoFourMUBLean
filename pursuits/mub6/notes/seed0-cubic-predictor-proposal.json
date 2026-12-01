@@ -97,5 +97,22 @@
       "Quot.sound"
     ],
     "remaining": "The real normalized directional third derivative must be identified with the certified coefficient action and perturbation bounds."
+  },
+  "normalization": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicRationalWeights",
+    "functions": [
+      "CubicNormalization.component",
+      "CubicNormalization.project"
+    ],
+    "applies_to": "Arbitrary real source, frame and projection denominators. The row with three mixed terms has two frame factors; the pure term has three. The matrix multiplication accounts for both dyadic scales.",
+    "source_sha256": "cd2368e7fed98aa8bd5996aa8061a87bcb97672dbb98c95de0a045aa909c903b",
+    "local_exit": 0,
+    "elapsed_seconds": 85.17,
+    "max_rss_kib": 895352,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }
