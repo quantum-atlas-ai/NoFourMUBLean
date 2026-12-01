@@ -11,9 +11,6 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from compact_sieve import export_batches
-from refined_kernel_plan import PREFIX, materialize
-
 ROOT = Path(__file__).resolve().parents[4]
 NOTES = ROOT / "pursuits/mub6/notes"
 BASEFILE = "pursuits/mub6/notes/tao-original-refinements"
@@ -138,6 +135,9 @@ def clean_bundle(files):
 
 
 def assemble(output, numerical_verifier):
+    from compact_sieve import export_batches
+    from refined_kernel_plan import PREFIX, materialize
+
     head = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
