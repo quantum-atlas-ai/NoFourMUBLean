@@ -34,3 +34,6 @@ python3 -B pursuits/mub6/experiments/tao-clique/coarse_witnesses.py .lake/TaoCoa
 cmp .lake/TaoCoarseWitnesses.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarseWitnesses.lean
 qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.TaoCoarseLevel
 ```
+
+
+五级共用的第二种删盒检验也已有独立的实数可靠性定理。设 $m_j$ 是一列的五个单位中点相位，$s=1+\sum_jm_j$，每个真实相位偏移满足 $|h_j|\leq t$。定理把真实模方的变化界为 $2t\sum_j|\operatorname{Im}(\overline s m_j)|+t^2(25+5|s|)$，与原作者程序的第二个判据逐项相同。任一盒只要严格超过该界，即能排除其整盒上的无偏等式。后四层每个实际删盒满足相应判据仍需数值证书接入。[二阶判据及公理检查](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean)
