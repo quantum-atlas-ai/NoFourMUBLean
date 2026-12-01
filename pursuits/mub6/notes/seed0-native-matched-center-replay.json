@@ -55,7 +55,22 @@
       "official_source_tree_bootstrap": true,
       "requested_memory_mib": 2048,
       "kernel_target": "NoFourMUBs.OQ.FirstTrueCompletion",
-      "download_archive": false
+      "download_archive": false,
+      "completed_at": "2026-12-01T19:38:49Z",
+      "conclusion": "failure",
+      "last_completed_step": "exact_origin_checkout",
+      "available_memory_mib": 1198,
+      "archive_verified_by_this_run": false,
+      "kernel_started": false
     }
-  ]
+  ],
+  "shared_toolchain_installation": {
+    "run": 18869,
+    "job": 23282,
+    "verified_archive_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "zstd_version": "1.5.5",
+    "installation_source": "verified-archive",
+    "independent_target": "native Fourier consumer",
+    "conclusion": "installation_succeeded_before_separate_build_admission_failure"
+  }
 }
