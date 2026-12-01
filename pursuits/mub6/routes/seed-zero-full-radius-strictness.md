@@ -81,3 +81,11 @@ OQ 的两份消费者直接导入固定上游的 `NoFourMUBs.L1.Existence` 与 `
 取未改原运行给出的 $30\times21$ 正规 Jacobian 的 $2^{-12}$ 网格参考矩阵 $M$。Lean 用全部 21 个正有理主元与 441 个条目恒等式证明 $M^TM-(9/16)I=LDL^T\succeq0$。于是 $\|Mx\|_2\ge3\|x\|_2/4$。对于每项误差 $|A_{ij}-M_{ij}|\le1/256$ 的任意真实矩阵，Cauchy–Schwarz 给出 $\|(A-M)x\|_2\le(26/256)\|x\|_2$，从而 $\|Ax\|_2\ge5\|x\|_2/8$。规范左逆 $W=(A^TA)^{-1}A^T$ 的最小二乘残差满足 $A^T(y-AWy)=0$，故 $\|AWy\|_2\le\|y\|_2$ 并且 $\|Wy\|_2\le(8/5)\|y\|_2$。这是对整个真实矩阵盒的算子范数界。[精确 LDLᵀ 生成器](../experiments/export_wholeball_gram_lower.py) · [21 个主元和分解见证](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalGramLowerData.lean) · [规范左逆的欧氏范数证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalInverseBound.lean)
 
 2026-12-01 在 OQ Lean 4.35.0 共享池单核、4 GiB 限额下，实际数值、分解及 `inverse_norm` 从源联编通过，整个定理只依赖三项标准公理。耗时 140.71 秒，峰值 RSS 3,445,268 KiB。联编输入 SHA256 为 `d7c71eb1003c4e8bddc1bd939be9f20c3e792cc919ba60f96341596a2073d927`；实际分解源文件 SHA256 为 `2605e98c6b945cec27926234f361b8448fb3d670c197da27786cdd27bdbcc3ee`。此前已核中心的截面 Gram 可逆性仍然有效；将该真实中心接到**这一**源矩形盒的定量界另由精确输入的消费者核验。
+
+### 首种实际中心的两支解析函数和相位规范
+
+对第 0 条种子的两个方程组，把参数和未知量同时作为实变量。原左右近逆收缩界使中心实际根的导数可逆。解析隐函数定理随后给出原四维参数某一公共邻域上的实解析函数 $h,v$。二者分别解原方程与转置参数的原方程，保留两个行列式非零和相反符号，并使迫定的完整矩阵满足两侧 Gram 等式。[实际两支定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalGerm.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6AnalyticSideGermRegression.lean)
+
+对原中心双侧闭盒中的任意两点，36 个迫定矩阵元素均落在对应参考相位的距离 $1/8192$ 内。取邻近的实相角，逐项得到 $H_{ij}=|H_{ij}|\exp(iq_{ij})$。双中心化是 Frobenius 范数下的收缩，因此双中心化相角到上游实际存储矩阵的 Frobenius 距离至多 $11/5000$。放宽该参数与三阶项至 $8$ 后，整球的有理标量判据仍通过。将这一中心相角表示用于原矩阵全部元素的平坦性，仍需要九个迫定元素的单位模证明。[实际相位规范](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterGauge.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalCenterGaugeRegression.lean)
+
+2026-12-01 在 OQ Lean 4.35.0 共享池单核、4 GiB 限额中，按各源独立作用域联编两项证明和消费者，输入 SHA256 为 `9722b0fd1f6c751633e3115324ce76db006a510ca8d87e9d2da95e43125e326f`。用时 223.51 秒，峰值 RSS 3,449,864 KiB。消费者严格检查的声明均只依赖三项标准公理。
