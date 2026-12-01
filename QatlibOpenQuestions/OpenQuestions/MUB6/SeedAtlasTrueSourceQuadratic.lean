@@ -90,21 +90,42 @@ theorem true_normal_action (h v : Space) (p : Parameters) :
     ← Matrix.mulVec_mulVec,tensor_on_line,Matrix.mulVec_neg]
   rfl
 
+theorem true_source_discrepancy (h v : Space)
+    (hh : h ∈ closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
+    (hv : v ∈ closedBall (rationalPoint verticalCenter) Center.Seed0.vertical.ε) (p : Parameters) :
+    ‖flatten (quadratic (quadraticColumn (coefficients (trueNormalTensor h v))) p) -
+      flatten (quadratic (quadraticColumn (coefficients proposal)) p)‖ ≤ (quadraticError:ℝ)*‖p‖^2 := by
+  rw [true_normal_action,HessianTensorTransport.action,image_normal,← map_sub]
+  change ‖flatten (phaseOf (trueVector h v p-proposedVector p))‖ ≤ _
+  rw [phaseOf_length]
+  exact true_vector_error h v hh hv p (source_residual_action h v hh hv p)
+
+/-- The same real tensor has a homogeneous bound, including at unit directions used by the
+third through fifth predictor jets. -/
+theorem true_source_quadratic_direction (h v : Space)
+    (hh : h ∈ closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
+    (hv : v ∈ closedBall (rationalPoint verticalCenter) Center.Seed0.vertical.ε) (p : Parameters) :
+    ‖flatten (quadratic (quadraticColumn (coefficients (trueNormalTensor h v))) p)‖ ≤
+      (1319/1000:ℝ)*‖p‖^2 := by
+  let a := flatten (quadratic (quadraticColumn (coefficients (trueNormalTensor h v))) p)
+  let b := flatten (quadratic (quadraticColumn (coefficients proposal)) p)
+  have e : ‖a‖ ≤ ‖a-b‖ + ‖b‖ := by simpa only [sub_add_cancel] using norm_add_le (a-b) b
+  apply e.trans
+  apply (add_le_add (true_source_discrepancy h v hh hv p) (physical_proposal_bound p)).trans
+  rw [←add_mul]
+  exact mul_le_mul_of_nonneg_right (by norm_num [quadraticError]) (sq_nonneg _)
+
 theorem true_source_hessian (h v : Space)
     (hh : h ∈ closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
     (hv : v ∈ closedBall (rationalPoint verticalCenter) Center.Seed0.vertical.ε) (p : Parameters)
     (hp : p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ)) :
     ‖flatten (quadratic (quadraticColumn (coefficients (trueNormalTensor h v))) p)‖ ≤
       (WholeBall.Seed0.calibrated.beta:ℝ)*(WholeBall.Seed0.calibrated.r:ℝ)^2 := by
-  apply true_quadratic_on_ball _ p hp
-  rw [true_normal_action,HessianTensorTransport.action,image_normal,← map_sub]
-  change ‖flatten (phaseOf (trueVector h v p-proposedVector p))‖ ≤ _
-  rw [phaseOf_length]
-  exact true_vector_error h v hh hv p (source_residual_action h v hh hv p)
+  exact true_quadratic_on_ball _ p hp (true_source_discrepancy h v hh hv p)
 
 #print axioms true_source_hessian
 run_cmd do
-  for n in [``tensor_residual_identity,``source_residual_action,``true_normal_action,``true_source_hessian] do
+  for n in [``tensor_residual_identity,``source_residual_action,``true_normal_action,``true_source_discrepancy,``true_source_quadratic_direction,``true_source_hessian] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{n} uses {ax}"
 
