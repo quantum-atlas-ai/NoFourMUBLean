@@ -70,31 +70,59 @@ def make_shard(raw, start, stop, output, manifest):
     names = []
     for (seed, cap, group, target, winding), scope in zip(items, scopes):
         name = f"row{seed}cap{cap}"
-        names.append(name)
-        vec = "![" + ", ".join(map(str, winding)) + "]"
-        if any(winding):
-            normal, theorem = scope + ".Lower.normal", scope + ".maps_inside_pi"
-            image = (
-                f"(1 - {scope}.piWeight) * (∑ i, ({scope}.Lower.targetMap r i : ℝ) * z i) + "
-                f"{scope}.piWeight * (∑ i, ({scope}.Upper.targetMap r i : ℝ) * z i)"
-            )
-        else:
-            normal, theorem = scope + ".Exact.normal", scope + ".Exact.maps_inside"
-            image = f"∑ i, ({scope}.Exact.targetMap r i : ℝ) * z i"
+        lo = scope + (".Lower" if any(winding) else ".Exact")
+        hi = scope + (".Upper" if any(winding) else ".Exact")
+        weight = scope + ".piWeight" if any(winding) else "0"
+        names.append(f"⟨{name}, {name}_valid⟩")
+        vec = "![" + ", ".join(map(str, winding)) + "]" if any(winding) else "(fun _ => 0)"
         chunks.extend(
             [
-                f"noncomputable def {name} : {{r : Entry // r.Holds}} :=",
-                f"  ⟨⟨{seed}, {cap}, {group}, {target}, {vec}, {normal},",
-                f"    (fun z r => {image})⟩, {theorem}⟩",
+                f"noncomputable def {name} : ChartedEntry :=",
+                f"  ⟨{seed}, {cap}, {group}, {target}, {vec}, {lo}.normal,",
+                f"   ⟨{lo}.sourceCenter, {lo}.sourceFrame, {lo}.sourceRadius, {raw['seeds'][seed]['o']}⟩,",
+                f"   ⟨{lo}.targetCenter, {lo}.targetFrame, {lo}.targetRadius, {raw['seeds'][target]['o']}⟩,",
+                f"   {lo}.targetMap, {hi}.targetMap, {weight}⟩",
                 "",
+                f"theorem {name}_valid : {name}.Valid := by",
+                "  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_⟩",
+                "  · intro i j",
             ]
         )
+        if any(winding):
+            chunks.extend(
+                [
+                    f"    have hq : ∀ t, ({name}.winding t : ℚ) = {lo}.wind t := by decide +kernel",
+                    f"    have hr : ({name}.winding i : ℝ) = ({lo}.wind i : ℝ) := by exact_mod_cast hq i",
+                    f"    simp only [ChartedEntry.sourceColumn, hr]",
+                    f"    exact {scope}.frame_at_pi i j",
+                    f"  · exact {scope}.maps_inside_pi",
+                    "",
+                ]
+            )
+        else:
+            chunks.extend(
+                [
+                    f"    have h := congrArg (fun v : ℚ => (v : ℝ)) ({lo}.frame_eq i j)",
+                    f"    by_cases hdim : j.val < 4 <;> simpa [{name}, ChartedEntry.sourceColumn,",
+                    "      RationalChart.column, hdim] using h",
+                    "  · intro z hz h1 hc",
+                    f"    simpa [{name}, ChartedEntry.asEntry] using {lo}.maps_inside z hz h1 hc",
+                    "",
+                ]
+            )
     locators = [f"({src}, {pos}, {grp}, {dst}, [{', '.join(map(str, w))}])" for src, pos, grp, dst, w in items]
     chunks.extend(
         [
-            "noncomputable def certified : List {r : Entry // r.Holds} :=",
+            "noncomputable def checkedCharts : List {r : ChartedEntry // r.Valid} :=",
             "  [" + ", ".join(names) + "]",
             "",
+            "noncomputable def charts : List ChartedEntry := checkedCharts.map Subtype.val",
+            "theorem all_valid (r : ChartedEntry) (hr : r ∈ charts) : r.Valid := by",
+            "  obtain ⟨c, _, rfl⟩ := List.mem_map.mp hr",
+            "  exact c.property",
+            "",
+            "noncomputable def certified : List {r : Entry // r.Holds} :=",
+            "  checkedCharts.map fun c => ⟨c.val.asEntry, c.property.2.2.2.2⟩",
             "noncomputable def entries : List Entry := certified.map Subtype.val",
             "",
             "theorem keys_eq : entries.map Entry.key =",
@@ -109,6 +137,7 @@ def make_shard(raw, start, stop, output, manifest):
             '    unless axiomName ∈ allowed do throwError "unapproved axiom: {axiomName}"',
             "",
             "#print axioms all_entries",
+            "#print axioms all_valid",
             f"end {ns}",
             "",
         ]
@@ -123,6 +152,7 @@ def make_shard(raw, start, stop, output, manifest):
         "module": output.name,
         "module_sha256": hashlib.sha256(text.encode()).hexdigest(),
         "theorem": ns + ".all_entries",
+        "charted_theorem": ns + ".all_valid",
     }
     manifest.write_text(json.dumps(record, separators=(",", ":")) + "\n")
     print(

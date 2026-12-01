@@ -28,7 +28,7 @@ s z_4^2-\|Kz\|^2+\lambda(\|x\|^2-z_4^2)-m z_4(v^Tx-hz_4)
 
 [分片导出器](../experiments/export_atlas_transfer_shard.py)读取同一份固定证书，以半开种子区间为分片边界，按源球顺序遍历各帽。每条证据登记源 seed、cap、transfer group、目标 seed 以及完整四维绕数。manifest 对源/目标的中心、框架、半径、定向以及原始 cap 与 group 整条记录作规范 JSON 哈希，并另存生成 Lean 源的 SHA-256。区间检查器从压缩输入重建条目顺序，核几何摘要与 Lean 文件字节，并拒绝遗漏和重叠的区间。原始 JSON 到 Lean 字面量的输入绑定由这些外部源检查承担。
 
-每片使用同一 [Entry 模型](../../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransferShards.lean)。每个表项的实数转移定理与表项一起保存为子类型；`keys_eq` 在内核内断言实际键序列等于分片登记的完整字面序列，`all_entries` 则对属于该片的任意表项及其实帽上任意点给出转移界。`append_holds` 在同一类型上把任意两片的定理合为串联表的全称命题。以此得到全部 T0 的全称结论需要每个分片均完成 Lean 核验、键域无缺口且最终表与边界证书使用同一索引。
+每片使用同一 [Entry 模型](../../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransferShards.lean)。每个表项的实数转移定理与表项一起保存为子类型；`keys_eq` 在内核内断言实际键序列等于分片登记的完整字面序列，`all_entries` 则对属于该片的任意表项及其实帽上任意点给出转移界。`append_holds` 在同一类型上把任意两片的定理合为串联表的全称命题。对带原始框架的 `ChartedEntry`，`all_valid` 同时核源目标定向相同、两半径为正、真实绕数下每个框架列对齐以及该帽上的范数界。`ChartedEntry.target_interior` 从这组事实直接构造目标坐标 $u$：对满足帽条件的四维单位向量 $x$，它证明 $\sqrt{\sum_i u_i^2}< r_l$ 且 $c_l+M_l u=c_j+M_j(r_jx)+2\pi N$。这是上游 `SeedTargetHolds` 的 T0 数学字段。`append_valid` 合并相邻两片的完整几何证书。把它交给整图还需每个分片均完成内核核验、全部键域无遗漏，并将这些球的数值字段与其他证书使用的同一 `SeedBallCert` 实例对齐。
 
 在 OQ 根目录生成相邻两片并核对其与原记录的绑定。输出目录可选为独立构建目录，供 Lake 按模块名引用。
 
@@ -44,6 +44,6 @@ python3 -B pursuits/mub6/experiments/export_atlas_transfer_shard.py "$cert" 1127
   --check-partition "$out/Pilot1127.json" "$out/Pilot1128.json" --module-dir "$out"
 ```
 
-2026-12-01，本机共享池以 Lean 4.35.0 和严格警告重放两个相邻完整分片及其合并定理。seed 1127 含 9 个 T0，seed 1128 含 3 个；合计 11 条零绕数和 1 条非零绕数。合并的 `allPilot` 仅依赖三个标准公理。两片几何摘要、键序列和源文件哈希通过复核。负控删去区间、重复区间、漏掉一条帽、修改几何哈希或 Lean 文件哈希，五种情况均被拒绝。
+2026-12-01，本机共享池以 Lean 4.35.0 和严格警告重放两个相邻完整分片及其合并定理。seed 1127 含 9 个 T0，seed 1128 含 3 个；合计 11 条零绕数和 1 条非零绕数。合并的范数定理 `allPilot` 和加强后的原始坐标与定向定理 `allPilotCharts` 均已分别用严格警告重放，均仅依赖三个标准公理。两片几何摘要、键序列和源文件哈希通过复核。负控删去区间、重复区间、漏掉一条帽、修改几何哈希或 Lean 文件哈希，五种情况均被拒绝。
 
 在已加载通用引理和 Mathlib 后，从第一片开始到两片合并及公理检查完成，Lean 内单调时钟实测 18.533 秒；完整监督调用耗时 72.39 秒，外层 GNU time 记录峰值 RSS 1,478,872 KiB。该样本含 12 条，未据此推定全图的实际核耗时。连同上文独立核过的 seed 0 cap 0，本地累计覆盖 13 条不同源帽，剩余 13,506 条尚待全量内核重放。
