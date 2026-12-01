@@ -5,6 +5,8 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 import Lean.Util.CollectAxioms
 
 /-!

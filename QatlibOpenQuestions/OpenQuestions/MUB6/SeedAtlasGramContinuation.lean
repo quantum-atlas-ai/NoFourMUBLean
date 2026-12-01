@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Topology.ContinuousOn
 import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Tactic.Abel
 import Lean.Util.CollectAxioms
 
 /-!

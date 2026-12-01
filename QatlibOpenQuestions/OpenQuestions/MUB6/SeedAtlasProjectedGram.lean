@@ -2,6 +2,8 @@ module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGramContinuation
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalNormalMap
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 import Lean.Util.CollectAxioms
 
 /-!

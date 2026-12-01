@@ -1,7 +1,6 @@
 module
 
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedGram
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasNormalCoordinates
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -16,7 +15,8 @@ example (q : GramContinuation.Phase) :
 run_cmd do
   for n in [``GramContinuation.gram_iff_thirty,``GramContinuation.physical_gram_on_closed_ball,
       ``NormalBasis.existsUnique_normal_coordinates,``NormalBasis.germ_in_normal_tube,
-      ``NormalBasis.matched_germ,``ProjectedGram.physical_zero] do
+      ``NormalBasis.matched_germ,``ProjectedGram.physical_zero,
+      ``MatchedChart.calibrated_physical_chart] do
     for a in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains a do
         throwError "{n} uses {a}"
