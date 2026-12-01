@@ -1,0 +1,51 @@
+{
+  "scientific_head": "9bf7007019f7f04e240bf857d6f6f31698057d06",
+  "generated_schedule_sha256": "11f8bbd6098c5e184bbfd6a201db78ed325efc051125aff2a44cc7654f71770c",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "external_imports": [
+    "Lean.Util.CollectAxioms",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Data.Fintype.Pigeonhole",
+    "Mathlib.Data.Nat.Bitwise"
+  ],
+  "mode": "one-thread supervised strict source replay with existing external imports",
+  "memory_mib": 2176,
+  "local_heavy_override": false,
+  "scientific_qatlib_lock": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+  "prepared_workspace_qatlib_lock": "571a16d3ad6c18a36dc46cd61b18e448999b1ef0",
+  "uses_external_Qatlib_declarations": false,
+  "confirmed_source_prefix": 12288,
+  "ranges": [
+    {
+      "name": "QatlibOpenQuestions.MUB6.TaoRefined.M24Range0to12288.all_originals",
+      "source_positions": [
+        0,
+        12288
+      ],
+      "raw_template_rejections": 11957,
+      "actual_retained": 331,
+      "distinct_templates": 4133,
+      "rejects_by_zero_based_column": [
+        6512,
+        2577,
+        1640,
+        731,
+        311,
+        186
+      ],
+      "conjugate_witnesses": 2629,
+      "named_source_sha256": "67706db636f24b4739efed3ab68503f59602b3d374543033b89ad4d11ad25ab1",
+      "checked_source_replay_sha256": "67632ace8b65d2642ef2119532578b9e86dce76e74c91f778c14db60a9cc5974",
+      "console_sha256": "52f97c551857198874b9a7cd84b53158c1c640db8404b10e8655ee326b4d4a83",
+      "exit": 0,
+      "elapsed_s": 753.57,
+      "peak_rss_kib": 1564008,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
