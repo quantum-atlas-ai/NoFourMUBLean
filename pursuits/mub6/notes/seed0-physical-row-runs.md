@@ -31,3 +31,5 @@ python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18736 \
 #18836 首批实际于 18:29:30 UTC 再次验证了同一源清单，随后合规地回收本检出 26,861 个未共享普通文件的干净页（4,157,772,899 字节）。普通 cgroup 余量从 170 MiB 升到 1,898、1,900 和 1,901 MiB，18:30:03 UTC 仍低于真正准备所需的 2,048 MiB，作业在启动 Lean 前结束。本次仍有 0 个完整远端行批次。已有两个端点的 1,236 对、本地四行归并、全 457 份源码及其 SHA 的覆盖范围如上。恢复 35 批时仍使用相同科学锁及回执目录；首批准备需实际 2,048 MiB，核验需实际 2,880 MiB。[#18836 首批准入日志](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18836/jobs/0)
 
 18:46:09 UTC，同一构建主机在另一个实际 OQ 检出报告普通 cgroup 余量 5,290 MiB，首次重新高于本行核验的 2,880 MiB 需求。18:47 UTC 原 35 批以原验证提交 `675feea88433de6c0c34eb37639f8d395daf6b86` 原样恢复，首批 job 23093。仍在本专属检出取得实时资源准入后才运行内核；上述运行号更新为 `18861` 即可沿用同一哈希回执目录。[恢复后的 35 批 #18861](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18861)
+
+#18861 的首批在克隆外部 checkout action 时收到 HTTP 502，数学脚本尚未执行。本仓权威 Git 直取的修补使用同一份独占检出实现、确切事件 SHA、持久缓存及科学源码清单。#18866 已以原 35 批恢复，验证提交 `a006b6bc694c04705a31a916c6efadb15cc6b361`，首批 job 23187，继续使用同一回执目录。[权威 OQ Git 直取的 35 批 #18866](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18866)
