@@ -107,8 +107,16 @@ def splitIndices : Fin 6 ≃ (Fin 3 ⊕ Fin 3) := (finSumFinEquiv : Fin 3 ⊕ Fi
 noncomputable def joinBlocks (e b c d : Mat) : Matrix I6 I6 ℂ :=
   (fromBlocks e b c d).submatrix splitIndices splitIndices
 
+/-- On the actual source block layout the left edge of E and the left edge of C are all ones. -/
+theorem joined_first_column (t : Fin 4 → ℝ) (h v : Space) (d : Mat) (i : I6) :
+    joinBlocks (E t) (B h) (C v) d i 0 = 1 := by
+  fin_cases i <;> first | rfl | change cis 0=1; simp [cis]
+
 noncomputable def actualH (h v : Space) : Matrix I6 I6 ℂ :=
   joinBlocks (E (rationalPoint horizontalTheta)) (B h) (C v) (actualD h v)
+
+theorem actual_first_column (h v : Space) (i : I6) : actualH h v i 0=1 :=
+  joined_first_column (rationalPoint horizontalTheta) h v (actualD h v) i
 
 private theorem widen {a b eps eps' : ℚ} {z : ℂ} (h : (boxOf a b eps).Mem z)
     (e : eps≤eps') : (boxOf a b eps').Mem z :=
