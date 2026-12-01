@@ -34,9 +34,20 @@ theorem project {ι : Type*} [Fintype ι] (w x : ι → ℝ) (ws xs : ℝ) :
   intro i _
   ring
 
+
+/-- The same integer identity can be used row by row without changing the paper's
+normalization. In the first chart, the integer multiplier is 216. -/
+theorem project_integer {ι : Type*} [Fintype ι] (w x : ι → ℤ) (ws xs D m a : ℤ)
+    (scales : xs*ws=m*D) (coeff : m*a=∑ i, w i*x i) (hm : (m:ℝ)≠0) (hD : (D:ℝ)≠0) :
+    (∑ i, ((w i:ℝ)/(ws:ℝ))*((x i:ℝ)/(xs:ℝ)))=(a:ℝ)/(D:ℝ) := by
+  have sc : (xs:ℝ)*(ws:ℝ)=(m:ℝ)*(D:ℝ) := by exact_mod_cast scales
+  have cf : (m:ℝ)*(a:ℝ)=∑ i, (w i:ℝ)*(x i:ℝ) := by exact_mod_cast coeff
+  rw [project,←cf,sc]
+  field_simp
+
 #print axioms component
 run_cmd do
-  for n in [``component,``project] do
+  for n in [``component,``project,``project_integer] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{n} uses {ax}"
 

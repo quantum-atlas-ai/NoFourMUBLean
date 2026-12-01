@@ -102,13 +102,14 @@
     "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicRationalWeights",
     "functions": [
       "CubicNormalization.component",
-      "CubicNormalization.project"
+      "CubicNormalization.project",
+      "CubicNormalization.project_integer"
     ],
     "applies_to": "Arbitrary real source, frame and projection denominators. The row with three mixed terms has two frame factors; the pure term has three. The matrix multiplication accounts for both dyadic scales.",
-    "source_sha256": "cd2368e7fed98aa8bd5996aa8061a87bcb97672dbb98c95de0a045aa909c903b",
+    "source_sha256": "bfd98505b4411fbe5a7462033a9c66e168abcaf3c444b8be62f19df81a92df32",
     "local_exit": 0,
-    "elapsed_seconds": 85.17,
-    "max_rss_kib": 895352,
+    "elapsed_seconds": 41.33,
+    "max_rss_kib": 903524,
     "axioms": [
       "propext",
       "Classical.choice",
