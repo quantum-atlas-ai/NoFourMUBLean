@@ -22,6 +22,10 @@ Lean 的真实输入表直接复用前一级的保留函数。`initial_link` 对
 
 数学消费者 `from_twelve_to_terminal` 已在普通 1 线程共享池、3 GiB 上限下严格重放，退出码为 0，耗时 153.71 秒，峰值 RSS 1,741,140 KiB。给定三层实际物理分类和一个无偏点的真实 M=12 保留盒，它将该点经过闭盒二分和实际父序传至 6,270 个确切末格之一。[真实闭盒细分与连续传递](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementGeometry.lean)
 
+普通共享池还对实际 $M=24$ 候选 313,376 做了贯通至连续原盒的严格检验。它的原格编号为 3,462,110，五位坐标为 $(10,10,10,14,14)$。使用第 0 列、真实数值模板 9,610、反序置换、共轭及五个绕数 $(1,1,1,1,1)$，内核证出了这整个闭相位盒的排除命题。检验源直接导入含 11 个实际数值模板的末段，亦重放了 7,776 个粗父格的覆盖、单位模复向量到五维实相位的归一化以及四层物理分类推出一个明确属于 6,270 个末格的下标。末项仍以四层全量物理分类为前提。Lean 4.35.0 退出码为 0，耗时 182.79 秒，峰值 RSS 2,687,752 KiB，列出的四项定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`。[实际连续原盒消费者](PhysicalSpot.lean) · [原复向量至末格的定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoUnbiasedTerminal.lean)
+
+本次严格检验的消费源 SHA-256 为 `d96d20c634f0fcff5bd3b38b032a7a8a82e02c9d1a2312f7f7e7699703e5aa02`；两项生成输入 `Level24From9600` 和 `Adapter24From9600` 的 SHA-256 分别为 `de69b6781d1670bd73142ac05a76c97c5acfe9b628b4452789055cd3f615a8cc` 和 `285f2d4794676f5761b7ff773ca2e23907340c6d9795732d30e86fad79b64c3f`。这三项都能从仓内材料再现。云端断点运行的逐批读回程序校验原序区间、每个源模块 SHA-256、Lean 目标文件 SHA-256 及上一批的回执摘要。[分片回执核查](../../experiments/tao-clique/refined_readback.py)
+
 从 OQ 根目录重新生成并读回所有源证书。任取原序区间均可生成为对应的 Lean 检查文件。示例覆盖最后一级的首 512 条原始候选。
 
 ```bash
