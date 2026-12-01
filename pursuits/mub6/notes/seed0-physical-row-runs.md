@@ -1,6 +1,6 @@
 # 第零种子 741 个原标签的连续删边核验
 
-当前已核范围、完整回执及接续运行见[两条内核验证线的原始断点](tao-seed0-kernel-progress.json)。后续运行按回执中的原批次编号恢复，作业槽编号可随接续发生变化。
+当前已核范围、完整回执及接续运行见[两条内核验证线的原始断点](tao-seed0-kernel-progress.json)。后续运行按回执中的原批次编号恢复，作业槽编号可随接续发生变化。每个已验批次的源及原生 Lean 对象摘要均收录于[逐批 JSONL 回执](tao-seed0-named-receipts.jsonl.gz)，解压后每行一个完整原序批次。
 
 每个不同的原标签对唯一写成 $(a,b)$，其中 $0\le b<a<741$。按下三角顺序，这对的编号是 $a(a-1)/2+b$。全部 274,170 对以原标签、原球半径和原支撑图的正交及无偏掩码为输入。每对使用四个 32 位整数验证模长、梯度及位移界，并核对两个方向的原掩码。对图中已删的正交边或无偏边，证明对这两个球内任意实际相位向量都成立的相应排除。对角 741 对使用独立的同标签定理。[实际整数判据及双向连续结论](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0IntegerEdges.lean) · [同标签定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SameLabel.lean)
 
