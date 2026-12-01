@@ -60,3 +60,11 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0Support
 统一的有理证书还包含中心模的下界、上界、梯度上界和弧度位移上界。对全部 274,170 个不同中心对按原序进行完整整数重算后，直接检验删去 226,970 条正交候选边与 114,937 条无偏候选边，二阶检验再删 4,812 条与 22,385 条。所得逐行位掩码仍与原始二阶源图完全相同。在 Lean 中，给定通过有限整数/有理比较的证书，两个必要条件已经接到实际中心的整数绕数、原半径及任意连续标签成员。这一通用可靠性定理与每个实际输入是否已获内核回执分别计数。[四个有限删边判据](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCDiscreteSupport.lean) · [真实标签对的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCLabelPair.lean)
 
 原序最前 20 个实际标签给出 190 个不同中心对。逐对检查输入中的中心、半径和支撑图两种边掩码后，Lean 对任意落在相应球内的连续向量证明了 190 条正交排除、188 条无偏排除。188 条中有 99 条可用直接估计，其余 89 条使用二阶估计。有限表、连续传递与最终定理在 Lean 4.35 共享池中一起重新检查，耗时 232.50 秒，峰值 RSS 1,788,128 KiB，公理为 `propext`、`Classical.choice`、`Quot.sound`。全表共有 274,170 个中心对。[真实标签与成对输入的生成器](../experiments/seed0_edge_witnesses.py) · [连续传递与 190 对核验](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0EdgeTransport.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0SupportEdgeWindow.lean)
+
+### 从整型源数据验证连续删边
+
+每个标签半径均不超过 $31/1000$。对同一标签球内的任意两个向量，中心相位相同，差向量允许独立的全局相位。用统一的已验中心界和弧度上界 $2/5$，内核排除了全部 741 个标签上的正交与互无偏，包括同一标签内取不同的向量。[同一标签的连续物理定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SameLabel.lean)
+
+对不同标签，六项中心和的实部、虚部、模平方与投影梯度可以在原 $10^8$ 分母上做整数运算。Lean 证明这些整数判据推出原有有理判据，且图上两个方向的删边均有对应的连续结论。前 32 行的 496 个无序对和最后一行的 740 个无序对已全部逐项验证。合计 1,236 个不同输入，包含 1,133 条正交排除与 776 条互无偏排除，各自在两个方向都成立。逐行证明量化一行内的所有原编号。全图共有 274,170 个不同标签对，其余行的状态另按实际运行回执记录。[整数判据推导](../../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCIntegerSupport.lean) · [前 32 行](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0FirstIntegerRows.lean) · [第 740 行](../../../verification/QatlibOpenQuestionsTests/MUB6Seed0FinalIntegerRow.lean)
+
+当各行均已完成且四轮有限图证书通过时，`no_two_from_seed_labels` 排除两组各六个正交向量全部跨组互无偏。此结论量化实际的连续复向量，输入还要求它们各自落在这 741 个标签中。原始筛除格的覆盖证明是额外的数学义务。[区间组合与真实向量消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalGraph.lean)
