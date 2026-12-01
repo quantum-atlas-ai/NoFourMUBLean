@@ -11,3 +11,11 @@ python3 pursuits/mub6/experiments/first-hessian/check_gram.py \
   pursuits/mub6/notes/seed0-normal-tangent-proposals.json.gz \
   QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstHessianBound.lean
 ```
+
+## 两侧中心盒上的精确投影消去
+
+原程序先从水平、竖直两组侧向输入构造物理矩阵 H，取 15 个行对的逐列乘积作为复权重，再把行 Gram 方程的实部和虚部依次放进 30 行实 Jacobian J。X 是固定的 36×21 法向矩阵，W 是 JX 的规范左逆。程序由此计算真实切向矩阵 Ue 和真实法向二阶系数 h₂。上节的 `normal_hessian` 是用于误差估计的定点近似，两种矩阵在 Lean 中有各自的定义。[发布源码](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L298-L307)
+
+对两个指定实中心盒中的每一对侧向输入，规范左逆满足 WJX＝I。真实切向矩阵满足 WJUe＝0。记 S 为 30×16 的原始 Gram 二阶张量，其第 4i+j 列由 Ue 的第 i、j 列配对给出；由 h₂＝−WS 得 W(JXh₂+S)＝0。[两项投影的 Lean 证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstProjectionCancellation.lean) · [完整源依赖闭包核验回执](projected-matrices-verification.json)
+
+由此得到每一真实方向上的两个导数。曲线逐列使用 H 的冻结复权重和真实行差；每个复相位项按 a·t+b·t²/2 推进。Lean 分别展开每个行对的实部和虚部，核对原程序的速度、加速度，以及真实法向矩阵和全部 16 列的顺序。对每个实四维方向，21 维投影行和在 t＝0 的一阶与二阶导数都等于零。[相位曲线和两个 HasDerivAt 定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstProjectedJets.lean) · [源码闭包、严格公理检查和回执](projected-jets-verification.json)
