@@ -82,3 +82,5 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0Support
 修复已送往同一物理着色缓存的独占作业，按顺序复核旧失败模块与整张原单向图。77 份源文件独立重生后逐字一致。[修复作业 #18760](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18760) · [已通过的 144 行源检查](seed0-raw-graph-verification.json)
 
 两次具名重建（#18739、#18760）的源码核对完成，缓存预检却沿用了另一个独占目录名，在 Lean 启动前退出。已修正目录检查，将同一批原始文件的着色与单向图目标合入一次新核验，两个旧清单的源码哈希均保留。[修正后的联合核验 #18847](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847) · [范围与机器回执](seed0-physical-coloring-verification.json)
+
+联合核验 #18847 已成功，六个具名目标包括原单向图的实际布尔对称性、全表双六团排除、原掩码着色和严格消费者。全部输入与作业的确切源码逐一核过哈希。在 741 个源标签上，这两条有限图路线均有具名结果；连续物理应用仍需完整的标签分配与删边依据。[六项返回时间与核验范围](seed0-raw-coloring-named-18847.json)
