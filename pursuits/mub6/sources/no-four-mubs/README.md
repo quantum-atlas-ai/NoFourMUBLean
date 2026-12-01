@@ -6,6 +6,7 @@ Cárdenes Wuttig 和 Tindall 在 2026 年 11 月 4 日的预印本中给出六�
 | --- | --- |
 | [Model.lean](OQ/Model.lean) | 上游的 `FourMUBs` 量化四个以 `Fin 3 ⊕ Fin 3` 为下标的六阶酉矩阵；任意两组不同基的每个交叉矩阵元模方为 $1/6$。`fourMUBs_iff_fourMatrixBases` 通过定义相等连接展开式。 |
 | [Global.lean](OQ/Global.lean) | `NoFourMUBs.OQ.noFourMatrixBases` 消费已发表的 `EdgeXFinal.no_four_mubs_seed`。调用者须给出具体 `SeedAtlas.EdgeX.EdgeAtlasCertificate`，其中包含边界转移、每球排除和 Tao、Fourier 等字段。[定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean) · [证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
+| [TaoLabel.lean](OQ/TaoLabel.lean) | 以本仓重放得到的 155 组整数半径接入上游 `norm_ip_gt_of_inLabel`，消费同一标签内两条向量的连续内积界。[数据与验算](../../experiments/tao-clique/README.md) |
 | [Fourier.lean](OQ/Fourier.lean) | `NoFourMUBs.OQ.noQuartetNearFourier` 消费 `X.no_quartet_near_F6_r0175`。对任意 Hadamard 矩阵 $H$，相位距离 `dph H ≤ 7/40` 时排除包含这对基的四基组。原件包括这一局部覆盖的生成数据和内核检查器，调用者无需再提供数值证书。[局部定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) |
 
 ## 固定来源
@@ -22,7 +23,7 @@ git archive --format=tar 827b48379bf52fc0272654afe54f682f7eb77036 \
 
 ## 在隔离项目中复核
 
-从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入三个消费者。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；其 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。
+从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（仅将库源目录向根投影）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。
 
 ```sh
 python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py /tmp/mub6-replay

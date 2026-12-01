@@ -4,6 +4,8 @@ Brierley–Weigert 用计算代数研究了六维 Hadamard 对的共同无偏向
 
 **具体图的结论。** 2026-12-01 在 python-flint 0.9.0、120 比特精度下重放上游计算。对网格级数 6、12、24、48、96，保留的五维相位盒依次为 7512、24240、16740、8160、6270；逐级 SHA-256 全部吻合上游两份回执。最后得到 155 个有序标签和 70 条候选正交边。对这张图给出一个三着色，任何团至多含三个顶点。因而任何六个两两正交的候选向量，一旦其标签映射把正交关系送到这些边，就会产生矛盾。[具体中心、边和三着色](graph.json) · [Lean 基数定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoOrthogonalityGraph.lean) · [独立消费者](../../../../verification/QatlibOpenQuestionsTests/MUB6TaoGraphRegression.lean)
 
+**同一标签内的正交性。** 对每个保留盒按原整数切分重新分配标签，6270 个盒全部归入 155 类。以 $M=96$ 计，每类的居中平方距离分子最大值均在 0 至 48 之间。上游使用的半径是 $s=\sqrt{m/(6M^2)}+\sqrt{29/6}/(2M)$；第一个项来自本标签分子 $m$，第二个项覆盖一个相位盒。Lean 用完整整数表验证每个标签都满足 $s<1/10$，从而可以消费上游 `norm_ip_gt_of_inLabel`：同属这么一个标签的两条扁平向量，其未归一化内积模大于 $\sqrt{6}$。上游 `StageC.bin_bounds` 居中盒定理给出 $29/6$ 估计，实际构造的标签成员关系仍须和坐标绑定。[半径定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean) · [同标签连续定理消费者](../../sources/no-four-mubs/OQ/TaoLabel.lean) · [上游居中盒界](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/StageC/Bins.lean)
+
 **连续问题尚需的证明。** 从给定矩阵 $I,T/\sqrt6$ 的所有共同无偏单位向量出发，需要消去全局相位，证明每个真向量都在保留盒或标签的集合内，并证明每一对正交向量必映到列表中的一条边。上游 Arb 检查涉及三角函数的有向区间运算、相位盒排除、聚类半径和图边的梯度不等式。Lean 的 `clique_size_le_three` 直接检查公开图上的着色；`no_basis_of_labels` 保留上面正交关系与标签之间的兼容性假设。进一步搬运到 Tao 矩阵的全部等价代表、再接到全域定理，也须在相同模型内证明。NoFourMUBS 的 `EdgeAtlasCertificate.taoExcluded` 和杨的 `TripleCertificate.taoNoThird` 在其各自的证明中均有证书输入。[NoFourMUBS 证书](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) · [三基分类证书](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/Assembly.lean)
 
 从 OQ 根复核时，将[MIT 许可的程序及两份原始回执](tao-827b4837.tar.gz) 解包到临时目录；SHA-256 为 `34c5ad3cc68b1bcefd75ab1869670f8b2d7d458d8cfaebe7acb303a1b3cbb7ed`。已安装 python-flint 0.9.0 的 Python 以如下方式重新生成 JSON 与 Lean 输入，并与入库版本逐字节比较。
@@ -15,7 +17,8 @@ graph_module=QatlibOpenQuestions/OpenQuestions/MUB6/TaoOrthogonalityGraphData.le
 tar -xzf "$tao_source/tao-827b4837.tar.gz" -C "$tao_dir"
 python3 -B "$tao_source/replay_graph.py" \
   "$tao_dir/proof/theorems/TC_triple_classification/tao.py" \
-  "$tao_dir/graph.json" --lean-data "$tao_dir/GraphData.lean"
+  "$tao_dir/graph.json" --lean-data "$tao_dir/GraphData.lean" \
+  --check-radii QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean
 cmp "$tao_source/graph.json" "$tao_dir/graph.json"
 cmp "$graph_module" "$tao_dir/GraphData.lean"
 qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6TaoGraphRegression
