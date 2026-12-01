@@ -214,12 +214,94 @@ end QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
 """)
 
 
+def row_checks(name, count, equation):
+    """Let Lean release the finite evaluator state between distinct original output rows."""
+    leaves = [f"private theorem {name}_{i:02} : ∀ j : Fin 64, {equation.format(i=i)} := by decide +kernel"
+              for i in range(count)]
+    statement = f"theorem {name} : ∀ i : Fin {count}, ∀ j : Fin 64, {equation.format(i='i')} := by"
+    steps = [f"  · exact {name}_{i:02}" for i in range(count)]
+    return "\n\n".join(leaves)+"\n\n"+statement+"\n  intro i\n  fin_cases i\n"+"\n".join(steps)+"\n\n"
+
+
+def source_binding(basis, record, numerators):
+    """Tie all 64 ordered cubic columns to the frozen complex weights and source frames."""
+    _, u, h, center = center_frames(basis)
+    t = 36*2**90
+    raw_scale = 2**62*t**3
+    raw = cubic_rows(u, h, center)
+    raw_num = [[int(x*raw_scale) for x in row] for row in raw]
+    if any(Fraction(n, raw_scale) != x for rr, xx in zip(raw_num, raw, strict=True)
+           for n, x in zip(rr, xx, strict=True)):
+        raise ArithmeticError("unexpected off-grid raw third tensor")
+    factor, remainder = divmod(raw_scale*2**32, int(record["integer_scale"]))
+    assert remainder == 0 and factor == 216
+    w = json.loads(gzip.decompress((ROOT / "notes/seed0-canonical-left-proposal.json.gz").read_bytes()))
+    for i, wr in enumerate(w["left_proposal"]):
+        for j, col in enumerate(zip(*raw_num, strict=True)):
+            assert sum(a*b for a, b in zip(wr, col, strict=True)) == factor*numerators[i][j]
+    return ("""module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicData
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualData
+import Mathlib.Tactic.FinCases
+import Lean.Util.CollectAxioms
+
+/-!
+# The published midpoint weights, both dyadic frames and the inverse give every cubic coefficient
+oq_supports: mub6
+-/
+
+@[expose] public section
+set_option autoImplicit false
+set_option warningAsError true
+namespace QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
+open StoredJacobian
+open ForcedCompletion.Seed0 (centerRe centerIm)
+open QuadraticProposal (uDiff hDiff)
+open FirstTangent (uDen)
+
+""" + lean_matrix("rawNumerator", "(Fin 30) (Fin 64)", raw_num)+"""
+def firstIndex (j : Fin 64) : Fin 4 := ⟨j.val/16, by omega⟩
+def middleIndex (j : Fin 64) : Fin 4 := ⟨j.val/4%4, Nat.mod_lt _ (by decide)⟩
+def lastIndex (j : Fin 64) : Fin 4 := ⟨j.val%4, Nat.mod_lt _ (by decide)⟩
+def pairIndex (a b : Fin 4) : Fin 16 := ⟨4*a.val+b.val, by omega⟩
+
+def sourceTerm (i : Fin 30) (k : Fin 6) (j : Fin 64) : ℤ :=
+  let a := firstIndex j
+  let b := middleIndex j
+  let c := lastIndex j
+  let row := rows (rowIndex i)
+  let zr := centerRe row.1 k*centerRe row.2 k + centerIm row.1 k*centerIm row.2 k
+  let zi := centerIm row.1 k*centerRe row.2 k - centerRe row.1 k*centerIm row.2 k
+  let rt := -(hDiff i k (pairIndex a b)*uDiff i k c + hDiff i k (pairIndex b c)*uDiff i k a +
+    hDiff i k (pairIndex a c)*uDiff i k b)*uDen
+  let it := -(uDiff i k a*uDiff i k b*uDiff i k c)
+  if isImag i then zi*rt+zr*it else zr*rt-zi*it
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 48000000
+
+""" + row_checks("source_raw_coefficients", 30, "rawNumerator {i} j = ∑ k, sourceTerm {i} k j") +
+        row_checks("projected_coefficients", 21, "216*numerator {i} j = ∑ k, InverseProposal.wNum {i} k*rawNumerator k j") + """
+theorem combined_scale : 2^62*uDen^3*InverseProposal.wScale=216*scale := by decide +kernel
+
+#print axioms projected_coefficients
+run_cmd do
+  for n in [``source_raw_coefficients,``projected_coefficients,``combined_scale] do
+    for ax in ← Lean.collectAxioms n do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{n} uses {ax}"
+
+end QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData
+""")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("basis", type=Path, help="original cert/wholeball_basis.json")
     parser.add_argument("record", type=Path)
     parser.add_argument("--lean-output", type=Path)
     parser.add_argument("--spectral-output", type=Path)
+    parser.add_argument("--binding-output", type=Path)
     args = parser.parse_args()
     report, numbers = build(args.basis)
     args.record.write_text(json.dumps(report, indent=2)+"\n")
@@ -227,3 +309,5 @@ if __name__ == "__main__":
         args.lean_output.write_text(lean_source(report, numbers))
     if args.spectral_output:
         args.spectral_output.write_text(spectral_source(report, numbers))
+    if args.binding_output:
+        args.binding_output.write_text(source_binding(args.basis, report, numbers))

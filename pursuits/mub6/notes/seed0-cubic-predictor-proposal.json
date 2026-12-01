@@ -21,7 +21,7 @@
   "resulting_upper": "694795189935931931/160000000000000000",
   "calibrated_t3": "9/2",
   "exact_spectral_check": {
-    "method": "positive leading principal minors of 9 scale\u00b2 I - numerator numerator\u1d40",
+    "method": "positive leading principal minors of 9 scale² I - numerator numeratorᵀ",
     "positive_leading_minors": 21,
     "principal_minor_bit_lengths": [
       747,
@@ -60,5 +60,42 @@
     "residual": "1881960489343675405625000395511235388057226112291473461892500147324142061486038057/1821252086461621003986995537647048974977256411611380801173574134130222767379882967040",
     "self_mapping_margin": "3457445388705833312726388463523924993969368169631330950421106932284585772889661694058384983215360839/67846927287489958255998624028528071007775381640023767991869678129636599398400000000000000000000000000000",
     "phase_margin": "35342697111500969665866660917725202232791/380295180068468820449010961612800000000000000"
+  },
+  "source_coefficient_binding": {
+    "theorems": [
+      "FirstCubicData.source_raw_coefficients",
+      "FirstCubicData.projected_coefficients",
+      "FirstCubicData.combined_scale"
+    ],
+    "source_sha256": "85dc7ebc53c338ca49dbb2e555693041924e9f924c680c44ffed7340b712c030",
+    "source_slots": {
+      "raw_rows": 30,
+      "projection_rows": 21,
+      "ordered_columns": 64,
+      "source_row_terms": 6
+    },
+    "scale_ratio": 216,
+    "kernel_checks": [
+      {
+        "scope": "published inputs and complete imported OQ Lean declarations in one module",
+        "exit": 0,
+        "elapsed_wall_seconds": 1940.8,
+        "max_rss_kib": 3673532,
+        "input_sha256": "8cb86a318ae1c34c0b0658cc90efc065c4a47c4ab4214671652acd4ad1c5d866"
+      },
+      {
+        "scope": "independent focused source arithmetic, same complete integer arrays and proof bytes",
+        "exit": 0,
+        "elapsed_wall_seconds": 1292.19,
+        "max_rss_kib": 2301816,
+        "input_sha256": "d5fda93b7bee6a3defc502a08141a1dee9bb02a5ab3fab04924b76f590adf74e"
+      }
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remaining": "The real normalized directional third derivative must be identified with the certified coefficient action and perturbation bounds."
   }
 }
