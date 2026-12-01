@@ -114,7 +114,7 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/CheckProfiles
 
 ```bash
 mkdir -p .lake/mub6-tao/lookup
-python3 -B pursuits/mub6/experiments/tao-clique/terminal_addresses.py .lake/mub6-tao/tao_bins_96.json .lake/mub6-tao/lookup
+python3 -B pursuits/mub6/experiments/tao-clique/terminal_addresses.py .lake/mub6-tao/bins.json .lake/mub6-tao/lookup
 cmp .lake/mub6-tao/lookup/TaoTerminalSourceLookup.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalSourceLookup.lean
 cmp .lake/mub6-tao/lookup/TaoTerminalPublished.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalPublished.lean
 ```
