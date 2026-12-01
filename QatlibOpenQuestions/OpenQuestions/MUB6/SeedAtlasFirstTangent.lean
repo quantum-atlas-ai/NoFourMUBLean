@@ -144,9 +144,10 @@ private theorem residual_gap (h : H6) (hv : ∀ i j, (centerBox (1/2^18) i j).Me
   have b := residual_in_box h hv i j
   exact (sq_le_sq).mpr (by simpa only [abs_of_nonneg ((abs_nonneg _).trans b)] using b)
 
-theorem true_tangent_error (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
+/-- Error against the actual dyadic tangent used in the quadratic residual interval data. -/
+theorem true_tangent_proposal_error (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
     (hv : v∈closedBall (rationalPoint verticalCenter) vertical.ε) :
-    magnitude (tangent (actualH h v)-sourceFrame) ≤ 1/4000 := by
+    magnitude (tangent (actualH h v)-proposalFrame) ≤ 221/10^6 := by
   let h0 := actualH h v
   let w := NormalGram.Seed0.canonicalLeft (normalJac h0)
   have b := all_entries h v hh hv
@@ -155,12 +156,21 @@ theorem true_tangent_error (h v : Space) (hh : h∈closedBall (rationalPoint hor
   have eps : (0:ℝ)≤frameBound := by norm_num [frameBound]
   have hx := mag_mul frame (w*(jac h0*proposalFrame)) (frameBound:ℝ) eps frame_operator_bound
   have corrected := correction h0 left
-  have tri := mag_add (tangent h0-proposalFrame) (proposalFrame-sourceFrame)
-  rw [show tangent h0-proposalFrame+(proposalFrame-sourceFrame)=tangent h0-sourceFrame by abel,
-    corrected,mag_neg] at tri
+  change magnitude (tangent h0-proposalFrame) ≤ _
+  rw [corrected,mag_neg]
   have up := residual_gap h0 b
-  change magnitude (tangent h0-sourceFrame) ≤ _
   norm_num [frameBound] at hx
-  linarith only [tri,hx,hw,up,stored_gap]
+  linarith only [hx,hw,up]
+
+theorem true_tangent_error (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
+    (hv : v∈closedBall (rationalPoint verticalCenter) vertical.ε) :
+    magnitude (tangent (actualH h v)-sourceFrame) ≤ 1/4000 := by
+  let h0 := actualH h v
+  have tri := mag_add (tangent h0-proposalFrame) (proposalFrame-sourceFrame)
+  rw [show tangent h0-proposalFrame+(proposalFrame-sourceFrame)=tangent h0-sourceFrame by abel] at tri
+  have hprop := true_tangent_proposal_error h v hh hv
+  change magnitude (tangent h0-proposalFrame) ≤ _ at hprop
+  change magnitude (tangent h0-sourceFrame) ≤ _
+  linarith only [tri,hprop,stored_gap]
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent
