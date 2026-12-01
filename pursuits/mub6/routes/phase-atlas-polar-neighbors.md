@@ -32,3 +32,17 @@
 `hits_of_directed_neighbors` 对有限顶点表证明上述最大化论证。`hits_of_integer_neighbors` 把正分母、平方范数、激活等式与邻边松弛的整数测试，变为对所有实数半径 $r>0$、所有满足 $\sqrt{\sum w_i^2}=r$ 的 $w$ 的球冠覆盖。零基编号 2764 的 6 个冠、8 个顶点和 32 条定向边已用 `by decide +kernel` 逐项求值；`seed2764_polar_covers` 返回原列表的冠编号。原 OQ 锁下实际联编与公理查询通过，公理为 `propext`、`Classical.choice`、`Quot.sound`。该实例联编含基础源码和监督器墙时 64.53 秒，峰值 RSS 1,282,984 KiB。[通用定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarCover.lean) · [原始数值实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarPilot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasPolarRegression.lean)
 
 `python3 -B pursuits/mub6/experiments/export_seed_atlas_polar.py seed 2764 /tmp/PolarPilot.lean` 从归档的原始 cap 和四元组重新导出该例的完整 Lean 源文件。[实例导出器](../experiments/export_seed_atlas_polar.py)
+
+## 大表分窗与实测
+
+对大图使用 `rowTest`。每个顶点检查其范数、四个激活等式和四个离开平面的严格不等式。对另三个平面的保留，只要按索引在邻点激活表找到同一冠就可使用已经验证的激活等式。由 `PassesWindow.join` 将相邻整数窗口接合，`hits_of_window` 使完成的全范围窗口产生原次序的冠编号。数值表用二分分派定位条目，逐组生成 Lake 模块，规避长线性查表和一次性大约简。[极点分片生成器](../experiments/export_seed_atlas_polar_shards.py)
+
+seed 0 有 34 个冠、158 个极点。按每个内核约简 8 行、每个源码模块 16 个约简生成并核验，含监督器、数学源码和最终全称结果的本地校准耗时 81.78 秒，用户态 77.21 秒，峰值 RSS 1,340,280 KiB；`Generated.Seed0000.sphereCovered` 的公理只有三项标准公理。相同输入直接核四组全表谓词也通过，墙时 155.12 秒、RSS 3,113,164 KiB。
+
+```bash
+python3 -B pursuits/mub6/experiments/export_seed_atlas_polar_shards.py \
+  QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch --start 0 --stop 1
+qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed0000.Result
+```
+
+在验证专用工作树中使用上述命令；`--start/--stop` 指定半开区间，`--with-edge` 额外输出 Fourier 边界图。每个 Result 模块都从通过的窗口得到同一实际数据的连续球面命题，并输出公理。全量 550,347 个极点的外部整数验证和已实际编译的有限样例范围仍分别记录。

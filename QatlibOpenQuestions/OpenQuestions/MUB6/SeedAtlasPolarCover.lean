@@ -163,4 +163,51 @@ theorem hits_of_integer_neighbors {V C : Type*} [Fintype V] [Nonempty V]
   rw [hdot] at hj
   exact (le_div_iff₀ hr).mp hj
 
+/-- The indices stored at a polar vertex. A neighbor for each opposite plane suffices. -/
+structure Vertex (n m : ℕ) where
+  point : Point
+  active : Fin 4 → Fin m
+  next : Fin 4 → Fin n
+
+/-- Integer checks of one vertex; unchanged planes are checked by exact index matching. -/
+def rowTest {n m : ℕ} (caps : Fin m → Cap) (entry : Fin n → Vertex n m) (s : Fin n) : Bool :=
+  decide (shortPoint (entry s).point = true ∧
+    (∀ i, onPlane (caps ((entry s).active i)) (entry s).point = true) ∧
+    (∀ i, belowPlane (caps ((entry s).active i)) (entry ((entry s).next i)).point = true) ∧
+    (∀ i j : Fin 4, i ≠ j → ∃ k : Fin 4, (entry ((entry s).next j)).active k = (entry s).active i))
+
+/-- Bounded natural-number indexing allows interval shards, including unequal final widths. -/
+def rowNatTest {n m : ℕ} (caps : Fin m → Cap) (entry : Fin n → Vertex n m) (i : ℕ) : Bool :=
+  if hi : i < n then rowTest caps entry ⟨i, hi⟩ else false
+
+/-- Every index in this half-open window satisfies the same Boolean predicate. -/
+abbrev PassesWindow (f : ℕ → Bool) (start width : ℕ) : Prop :=
+  ∀ i : Fin width, f (start + i.val) = true
+
+/-- Join certified consecutive windows without re-evaluating their contents. -/
+theorem PassesWindow.join {f : ℕ → Bool} {start a b : ℕ} (hl : PassesWindow f start a)
+    (hr : PassesWindow f (start+a) b) : PassesWindow f start (a+b) := by
+  intro i
+  by_cases h : i.val < a
+  · exact hl ⟨i.val, h⟩
+  · let j : Fin b := ⟨i.val-a, by have := i.isLt; omega⟩
+    have he : start+i.val = start+a+j.val := by dsimp [j]; omega
+    rw [he]
+    exact hr j
+
+/-- A complete window supplies a real boundary cover; row adjacency transports the three retained planes. -/
+theorem hits_of_window {n m : ℕ} [NeZero n] (caps : Fin m → Cap) (entry : Fin n → Vertex n m)
+    (window : PassesWindow (rowNatTest caps entry) 0 n) {r : ℝ} (hr : 0 < r)
+    {w : Fin 4 → ℝ} (hw : Real.sqrt (∑ i, w i ^ 2) = r) : ∃ j, (caps j).Hits r w := by
+  have row (s : Fin n) : rowTest caps entry s = true := by
+    simpa [rowNatTest, s.isLt] using window s
+  simp only [rowTest, decide_eq_true_eq] at row
+  apply hits_of_integer_neighbors (fun s => (entry s).point) caps
+    (fun s => (entry s).active) (fun s => (entry s).next)
+    (fun s => (row s).1) (fun s => (row s).2.1) (fun s => (row s).2.2.1) _ hr hw
+  intro s i j hij
+  obtain ⟨k, hk⟩ := (row s).2.2.2 i j hij
+  rw [← hk]
+  exact (row _).2.1 k
+
 end QatlibOpenQuestions.MUB6.SeedAtlas.Polar
