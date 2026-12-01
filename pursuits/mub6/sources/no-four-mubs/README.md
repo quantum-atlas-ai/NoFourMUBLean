@@ -63,3 +63,5 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 最后一次原锁命名构建同时核验 `RecordFreeMaximum` 和 `TaoOrbit`，Lake 的 8901 个作业成功，实际退出码为 0。Tao 消费者把 155 个具体中心、半径和有限图用于标准矩阵；对覆盖所有共同无偏向量及不同标签间正交边的几何语义，仍保留显式前提。`taoExcluded_of_standard` 把标准矩阵的排除搬到整个 Tao 轨道，两条定理均通过三公理检查。[Tao 定理签名、编译对象和成功回执](native-tao-verification.json)
 
 空 record 的球族允许任意有限 seed 下标和 edge 下标，另以 2775 和 1 的实际规模作严格示例。导出最大数时仍须对这两族提交真实的语义证书。
+
+单独从空内核环境重放更大的 `NoFourMUBs.OQ.RecordFreeMaximum` 时，首次运行由监督器在实际子进程时限 10751.422 秒后终止，退出码 124。该次 systemd 记录占用 1 小时 3 分 16.461 秒 CPU，cgroup 峰值约 7.11 GiB，OOM-kill 为 0。核验器映射了 10686 个 .olean 与 10488 对 server/private 段。此轮没有产出最大元完整重放通过的回执。具名编译、公理审计和原版 `Global` 空环境重放的独立结果见上文。[最大元首次空环境复验回执](native-recordfree-fresh-verification.json)
