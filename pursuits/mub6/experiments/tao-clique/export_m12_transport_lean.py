@@ -214,6 +214,134 @@ def all_ranges(data, output):
     return {"source_count": ORDER, "ranges": intervals, "files_sha256": files}
 
 
+def physical_sources(path, output):
+    """Reuse the retained producer bytes; associate every genuine finitely indexed witness with its checked cell."""
+    import gzip
+
+    from compact_sieve import lean_group
+
+    level = profile_level(path)
+    records = json.loads(gzip.decompress(path.read_bytes()))
+    count = len(level["profiles"])
+    output.mkdir(parents=True, exist_ok=True)
+    source = lean_group(records, 12, 0, count)
+    (output / "TaoM12CheckedTemplates.lean").write_text(source)
+    lines = [
+        "module",
+        "",
+        "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12Transport",
+        "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12CheckedTemplates",
+        "public import QatlibOpenQuestions.OpenQuestions.MUB6.TaoBoxProfiles",
+        "import Lean.Util.CollectAxioms",
+        "",
+        "/-!",
+        "# Actual M=12 physical column certificates",
+        "",
+        "oq_supports: mub6",
+        "-/",
+        "",
+        "@[expose] public section",
+        "set_option autoImplicit false",
+        "set_option warningAsError true",
+        "set_option maxRecDepth 10000",
+        "set_option maxHeartbeats 1000000",
+        "",
+        "namespace QatlibOpenQuestions.MUB6.TaoM12",
+        "",
+        "open QatlibOpenQuestions.OpenQuestions.MUB6.StageCGraphColorCover",
+        "open TaoPhaseGrid TaoPhaseGrid.Profiles12_0_747",
+        "",
+        "/-- The certificate carries the actual local test along with its cell data. -/",
+        "abbrev CertifiedProfile := {c : QuadraticCell // c.linearCheck = true ∨ c.check = true}",
+        "",
+        "/-- The 747 original producers and their proved certificates in source profile order. -/",
+        "def certificates : Array (Array CertifiedProfile) := #[",
+    ]
+    chunks = []
+    for a in range(0, count, 12):
+        chunks.append(
+            "  #["
+            + ", ".join(f"⟨cell{i}, cell{i}_ok⟩" for i in range(a, min(a + 12, count)))
+            + "]"
+        )
+    lines += [
+        ",\n".join(chunks) + "]",
+        "",
+        "/-- Read a certified cell by the public 747-element profile index. -/",
+        "def certifiedProfile (j : Fin 747) : CertifiedProfile :=",
+        "  (certificates.getD (j.val/12) #[]).getD (j.val%12) ⟨cell0, cell0_ok⟩",
+        "",
+        "private def agrees (i : Nat) : Bool :=",
+        "  let j := Fin.ofNat 747 i",
+        "  let c := (certifiedProfile j).1",
+        "  (c.level == 12) && decide (∀ k : Fin 5, c.digits k = profileDigit j k)",
+        "",
+    ]
+    names = []
+    for lo in range(0, count, 48):
+        size = min(48, count - lo)
+        name = f"agree{lo}"
+        names.append((name, size))
+        lines += [
+            f"private theorem {name} : checkRange {lo} agrees {size} = true := by decide +kernel",
+            "",
+        ]
+
+    def join(first, after):
+        if first + 1 == after:
+            return names[first][0]
+        k = (first + after) // 2
+        a = first * 48
+        b = k * 48
+        c = min(after * 48, count)
+        return f"(checked_append {a} agrees {b - a} {c - b}\n    {join(first, k)} {join(k, after)})"
+
+    lines += [
+        "private theorem allAgree : checkRange 0 agrees 747 = true :=",
+        "  " + join(0, len(names)),
+        "",
+        "/-- Every certificate has the right level and exactly the five digits used in the finite transport. -/",
+        "theorem profileAgrees (j : Fin 747) : (certifiedProfile j).1.level = 12 ∧",
+        "    ∀ i : Fin 5, (certifiedProfile j).1.digits i = profileDigit j i := by",
+        "  have h := checked_at 0 agrees (len := 747) allAgree j.val (Nat.zero_le _) (by omega)",
+        "  have hi : Fin.ofNat 747 j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)",
+        "  simpa [agrees, hi] using h",
+        "",
+        "/-- On every angle of a genuinely matched original closed box, the selected column is excluded. -/",
+        "theorem original_physical {n : Nat} {j : Fin 747} {c : Fin 6} {p : Fin 5 ≃ Fin 5}",
+        "    {neg : Bool} {w : Fin 5 → ℤ} (h : OriginalMatch n c j p neg w) :",
+        "    TaoBoxes.Excluded (fun i => TaoBoxes.middle 12 (inputDigit n i) - (sourceExponent c i : ℝ)/3)",
+        "      (1/(2*(12 : ℝ))) := by",
+        "  obtain ⟨hl, hd⟩ := profileAgrees j",
+        "  have hmatch : TaoBoxes.Matches (certifiedProfile j).1.level (inputDigit n) (sourceExponent c)",
+        "      (certifiedProfile j).1.digits p neg w := by",
+        "    rw [hl, funext hd]",
+        "    exact h",
+        "  have physical := TaoBoxes.original_of_matches (certifiedProfile j).1 (by omega)",
+        "    (certifiedProfile j).2 (inputDigit n) (sourceExponent c) p neg w hmatch",
+        "  simpa only [hl, Nat.cast_ofNat] using physical",
+        "",
+        "/-- Any checked original-index domain yields a physical cover using the same published retained array. -/",
+        "theorem physical_of_classification {n : Nat} (h : (∃ k : Fin 24240, retainedId k = n) ∨",
+        "    ∃ j : Fin 747, ∃ c : Fin 6, ∃ p : Fin 5 ≃ Fin 5, ∃ neg : Bool, ∃ w : Fin 5 → ℤ,",
+        "      OriginalMatch n c j p neg w) :",
+        "    (∃ k : Fin 24240, retainedId k = n) ∨ ∃ c : Fin 6,",
+        "      TaoBoxes.Excluded (fun i => TaoBoxes.middle 12 (inputDigit n i) - (sourceExponent c i : ℝ)/3)",
+        "        (1/(2*(12 : ℝ))) := by",
+        "  rcases h with hk | ⟨j, c, p, neg, w, hm⟩",
+        "  · exact Or.inl hk",
+        "  · exact Or.inr ⟨c, original_physical hm⟩",
+        "",
+        "run_cmd do",
+        "  for ax in ← Lean.collectAxioms ``physical_of_classification do",
+        '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom: {ax}"',
+        "",
+        "end QatlibOpenQuestions.MUB6.TaoM12",
+        "",
+    ]
+    (output / "TaoM12PhysicalProfiles.lean").write_text("\n".join(lines))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive", type=Path)
@@ -228,8 +356,13 @@ if __name__ == "__main__":
     d = sub.add_parser("full")
     d.add_argument("output", type=Path)
     d.add_argument("manifest", type=Path)
+    d = sub.add_parser("physical")
+    d.add_argument("output", type=Path)
     args = cli.parse_args()
     data = read(args.archive)
+    if args.mode == "physical":
+        physical_sources(DEFAULT_PROFILES, args.output)
+        raise SystemExit
     if args.mode == "full":
         args.manifest.write_text(
             json.dumps(all_ranges(data, args.output), indent=2) + "\n"
