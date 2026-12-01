@@ -1,0 +1,91 @@
+{
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "logic_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "fresh_upper_bound_receipt": "native-global-verification.json",
+  "jobs": 1,
+  "memory_max_bytes": 8589934592,
+  "runs": {
+    "native-followup.log": {
+      "sha256": "8732bdfdf0235d36280b8c731fa4472b701b6395072242c3636aa22257e19055",
+      "complete_multi_target_exit_code": 1,
+      "other_targets_requiring_repair": [
+        "NoFourMUBs.OQ.RecordFree",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData"
+      ]
+    },
+    "native-consumer-repair-1.log": {
+      "sha256": "3d31a987ed64dc019651fd6ed9f245583778aee0c41b8c52e0d0ac2fe95ba541",
+      "complete_multi_target_exit_code": 1,
+      "other_targets_requiring_repair": [
+        "NoFourMUBs.OQ.TaoOrbit"
+      ]
+    }
+  },
+  "modules": {
+    "Greatest": {
+      "module": "NoFourMUBs.OQ.Greatest",
+      "source_sha256": "24930e0aa7f69226ea582529f6cf0767bcf19a3711f153914853c97fc216551a",
+      "olean_sha256": "908141d048eb8e5bbde5e51133a814d9aeca142f36b2599c888e49ed2cb5a61f",
+      "run": "native-followup.log",
+      "lake_module_result": "Built",
+      "declarations": {
+        "NoFourMUBs.OQ.greatest_three_of_certificate": {
+          "source_signature": "theorem greatest_three_of_certificate (C : SeedAtlas.EdgeX.EdgeAtlasCertificate) :\n    IsGreatest {k : ℕ | MatrixCount k} 3",
+          "axiom_audit": "accepted"
+        }
+      }
+    },
+    "OrthonormalMaximum": {
+      "module": "NoFourMUBs.OQ.OrthonormalMaximum",
+      "source_sha256": "b72d26976088a6bf252b129c96527a3539dc5adc6de16321cf4600cebe7547be",
+      "olean_sha256": "1ea480de0154efff98810736aea88fdd327e2f18a4c0b341abdfceb0343a664c",
+      "run": "native-followup.log",
+      "lake_module_result": "Built",
+      "declarations": {
+        "NoFourMUBs.OQ.greatest_complete_three_of_certificate": {
+          "source_signature": "theorem greatest_complete_three_of_certificate (C : SeedAtlas.EdgeX.EdgeAtlasCertificate) :\n    IsGreatest {n : ℕ | ∃ b : Fin n → OrthonormalBasis (Fin 6) ℂ (EuclideanSpace ℂ (Fin 6)),\n      ∀ r s, r ≠ s → ∀ i j, Complex.normSq (inner ℂ (b r i) (b s j)) = 1/6} 3",
+          "axiom_audit": "accepted"
+        }
+      }
+    },
+    "RecordFree": {
+      "module": "NoFourMUBs.OQ.RecordFree",
+      "source_sha256": "5a747a1249f977b24e74f2b76fd6124f897a0111e2fc610327e0ba11216c6914",
+      "olean_sha256": "8086d7c401e73ea9456ec0b36454d557e3c2a172c0d5f9699ddbefae2a7dfdff",
+      "run": "native-consumer-repair-1.log",
+      "lake_module_result": "Built",
+      "declarations": {
+        "NoFourMUBs.OQ.noRecords_cannot_supply_tao_field": {
+          "source_signature": "theorem noRecords_cannot_supply_tao_field :\n    ¬ (∀ ω, IsPrimitiveCubicPhase ω →\n      ∃ K, InAtlas noRecords K ∧ Equivalent (taoMatrix ω) K)",
+          "axiom_audit": "accepted"
+        },
+        "NoFourMUBs.OQ.noFourMatrixBases_of_recordFreeAtlas": {
+          "source_signature": "theorem noFourMatrixBases_of_recordFreeAtlas\n    (hs : ∀ j, Nonempty (SeedBoundaryCoverE S noRecords E j))\n    (he : ∀ e, Nonempty (EdgeBoundaryCover S noRecords E e))\n    (hf : ∃ e, CoveredMatrix (E e).Ball fourierHadamard.1)\n    (htao : ∀ H, Hadamard6.IsHadamard H → IsTaoOrbit H → ¬ QuartetEdge H) :\n    ¬ FourMatrixBases",
+          "axiom_audit": "accepted"
+        }
+      }
+    },
+    "RecordFreeMaximum": {
+      "module": "NoFourMUBs.OQ.RecordFreeMaximum",
+      "source_sha256": "ff177aef0cec9ed01148897dd6889eac4f834fad5eaa0eedc77c190ce2039f91",
+      "olean_sha256": "56607fc5864aac819e2d70fbb5b1e959ca4733b096eec972eae37805e13c4b15",
+      "run": "native-consumer-repair-1.log",
+      "lake_module_result": "Built",
+      "declarations": {
+        "NoFourMUBs.OQ.greatest_complete_three_of_recordFreeAtlas": {
+          "source_signature": "theorem greatest_complete_three_of_recordFreeAtlas {σ ι : Type} [Finite σ] [Finite ι]\n    (S : σ → SeedBallCert) (E : ι → NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert)\n    (hs : ∀ j, Nonempty (SeedBoundaryCoverE S noRecords E j))\n    (he : ∀ e, Nonempty (EdgeBoundaryCover S noRecords E e))\n    (hf : ∃ e, CoveredMatrix (E e).Ball fourierHadamard.1)\n    (htao : ∀ H, Hadamard6.IsHadamard H → IsTaoOrbit H → ¬ QuartetEdge H) :\n    IsGreatest {n : ℕ | ∃ b : Fin n → OrthonormalBasis (Fin 6) ℂ (EuclideanSpace ℂ (Fin 6)),\n      ∀ r s, r ≠ s → ∀ i j, Complex.normSq (inner ℂ (b r i) (b s j)) = 1/6} 3",
+          "axiom_audit": "accepted"
+        }
+      }
+    }
+  },
+  "lower_bound_inputs": {
+    "PublishedThree": "5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa",
+    "ThreeMatrixBases": "a2f506973b0929de4bf9badcf03e91d9594ff29bf8aa417f3af26f2f81733f3d"
+  }
+}

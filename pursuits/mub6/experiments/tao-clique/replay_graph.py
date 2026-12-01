@@ -83,8 +83,9 @@ def edges : List (Fin 155 × Fin 155) := [{pairs}]
 /-- A colouring supplied as a witness and checked against each edge. -/
 def colours : Array (Fin 3) := #[{colours}]
 
+set_option maxRecDepth 8192 in
 /-- Finest-grid bin coordinates of the midpoint of each label, in the checker ordering. -/
-def centreBins : Vector (Vector ℕ 5) 155 := ⟨#[
+def centreBins : Vector (Vector Nat 5) 155 := ⟨#[
     {rows}], rfl⟩
 
 end Qatlib.MUB.TaoGraph
