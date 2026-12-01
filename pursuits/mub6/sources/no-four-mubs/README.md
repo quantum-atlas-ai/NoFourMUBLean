@@ -64,3 +64,6 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 为在原版 4.33 Mathlib 上独立重放下界，随材料附上 OQ 锁定 Public Qatlib 的原始 `MUBProductBases.lean`，含原许可头。该文件 SHA-256 为 `725a5ef0204b10ced683d1550f0af9c7eb25f0ee45c28461a99d4501f04ad0d7`。还原脚本从中逐字提取两个未归一化矩阵 $H,K$ 和五个 Gram、单项模方及相对模方定理，用 Mathlib 导入和本消费者的命名空间包裹。生成文件 SHA-256 为 `5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa`。在 4.35 的固定 Mathlib 中，这段原始数值证明已经独立核验。另一次直接导入公开 Qatlib 的检查验证了三矩阵见证以及 `greatest_three_of_no_four` 的所有量词。[锁定的 Public 源文件](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Concepts/UnbiasedBases/ThreeBasis/MUBProductBases.lean) · [离线原件](qatlib-product-bases.lean.gz)
 
 同一材料还含 `greatest_complete_three_of_certificate`，其结论直接量化 $\mathbb C^6$ 的 Mathlib 完整复正交基、所有不同的基对与全部向量重叠。还原脚本逐字复用本仓五个只依赖 Mathlib 的坐标与酉矩阵模块。4.35 预检分别核过物理模型与两块矩阵模型的双向等价，以及由矩阵最大元得到完整基最大元的最终应用。上述消费者正在相同 4.33 原锁的构建队列中。[真正正交基的原锁消费者](OQ/OrthonormalMaximum.lean)
+
+
+`OQ/RecordFreeMaximum.lean` 收录原始 JSON 布局对应的最大数消费者。它取 seed 与 Fourier 边界图的语义对象、各自的转移覆盖、Fourier 锚点和单独的 Tao 排除，结论直接量化所有六维复正交基。这样可以逐项接收真实零条 full records 的数据。原锁构建与其他三个消费者共用串行预算。[空记录布局最大元](OQ/RecordFreeMaximum.lean)
