@@ -143,3 +143,9 @@ $$W-V=-WEV+(A^TA)^{-1}E^TP.$$
 对左右闭盒的任意实际 $H$，逐个复数的模也可直接从矩形及原相位逼近控制。由 $\|H_{ij}\|\le1+1/8192$ 得到每项 $\|H_{ik}\overline{H_{lk}}\|\le1001/1000$。在这个盒的全部 15 个行对上，真实二阶 Gram 张量满足 $\|D^2F[u,v]\|\le(7/2)\|u\|_F\|v\|_F$；这里无需把每个迫定元素的模先定为 1。[真实物理权重的二阶界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasHessianWeights.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 的分源作用域严格核验在单核、4 GiB 限额通过，墙钟 432.07 秒，峰值 RSS 3,367,084 KiB。两组消费者都只列标准三公理，输入 SHA256 为 `b246f439400dc556fdc9b12ad422db3d3f1d35a48113155828d982eea8d6d9df`。[相位消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SharpCenterGaugeRegression.lean) · [二阶消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalHessianWeightsRegression.lean)
+
+### 任意阶加权方向张量与新的完整标量判据
+
+对任意真实相位方向 $v_1,\ldots,v_m$、任意复权重 $z$ 及 $m\ge 2$，Lean 核已证明加权行差乘积和的输出模方之和至多 $6\cdot2^{m-1}\|z\|_\infty^2\prod_j\|v_j\|_F^2$。方向列表可以取任何长度，覆盖上文二至五阶估计所用的全部乘积。对完整七项保守系数的独立有理判据也通过内核。第一条界是一般多线性表达式的证书；将对应表达式识别为真实 Banach 方程的各阶导数和 Taylor 余项，尚待组合。[任意阶张量](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasHigherVariation.lean) · [首种完整标量判据](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPredictorScalars.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额下按各源作用域联编 170.99 秒，峰值 RSS 1,366,144 KiB，严格检查均只列三项标准公理。总输入 SHA256 `c6108b1d032ea323c7fac4b14d39ec681c892b57f2d09c46b1e71a75cbe68706`。[一般张量消费者](../../../verification/QatlibOpenQuestionsTests/MUB6HigherGramVariationRegression.lean) · [标量消费者](../../../verification/QatlibOpenQuestionsTests/MUB6FirstPredictorScalarsRegression.lean)
