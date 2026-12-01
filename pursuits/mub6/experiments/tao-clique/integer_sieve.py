@@ -84,7 +84,7 @@ def sift(group, m, ax, ay, witness):
     return group, n1, n2
 
 
-def replay(table):
+def replay(table, terminal_output=None):
     # On m >= 6, t < q, |sx| <= 6q, |sy| <= 5q and gradient <= 55q^2.
     # Every integer product or sum, including the quadratic RHS, is below 180q^2.
     if 180*SCALE**2 >= np.iinfo(np.int64).max:
@@ -113,6 +113,8 @@ def replay(table):
             raise ValueError(f"replay disagrees with upstream at subdivision {m}")
         results.append({**record, "linear_rejections":first, "quadratic_rejections":second,
                         "quadratic_witness":witness or None})
+    if terminal_output is not None:
+        terminal_output.write_text(json.dumps(previous.tolist(), separators=(",", ":")))
     return results
 
 
@@ -140,8 +142,9 @@ def lean_table(table, high):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean-table", type=Path)
+    p.add_argument("--terminal-bins", type=Path, help="save the digest-checked final bins in source order")
     args = p.parse_args()
     table, high = phase_table()
     if args.lean_table:
         args.lean_table.write_text(lean_table(table, high))
-    print(json.dumps(replay(table), indent=2))
+    print(json.dumps(replay(table, args.terminal_bins), indent=2))

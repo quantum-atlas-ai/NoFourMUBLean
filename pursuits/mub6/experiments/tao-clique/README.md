@@ -59,3 +59,19 @@ cmp .lake/TaoIntegerPhaseData.lean QatlibOpenQuestions/OpenQuestions/MUB6/TaoInt
 
 
 在实际半宽 $π/M$ 上，内核另外检查了每个后续层的一个二阶拒绝格。四个五维输入箱都由原始格号绑定到指数表，对任意连续输入角证明 Tao 第一列的未归一化重叠模方不可能为 6。这 4 个见证与前述外部全遍历分开记录。[实际拒绝格与严格公理核验](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticCases.lean)
+
+
+## 6,270 个实际末格与标签的连续半径
+
+五级筛选的最终列表有 6,270 个互异格。按原程序“取剩余首格作中心”的顺序重新构造了 155 个标签。对每一个被分配的格及其指定标签，Lean 都给出了逐坐标的整数绕数、共同相位和总和为零的中心位移，并证明该位移的二范数加上整个末格的半径 $\sqrt{29/6}/192$ 小于等于原程序的对应标签半径。这补上了上方“同一标签内的正交性”所用的实际中心与成员数据。还需证明未标记的连续点均在先前层被合法排除。[通用位移定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalGeometry.lean) · [全部实际标签的 Lean 检验](../../formalization/TaoTerminalData.lean.gz)
+
+固定末格列表的 SHA-256 是 `d90f162b86f38d7668bfb0ac3c1f0bde51254a5b9da7473ec71829840f4a8dbf`，生成的 Lean 源码为 `afdf757dd719386e7c65768f8b675689813599f251581c16734fa1963c83388e`。一次按依赖顺序合并源码的核验用时 117 秒，峰值 RSS 约 1.46 GiB。核验覆盖 `Published.assigned` 及其传递公理白名单。下面的末级输入同时经过原公布摘要和整数筛的复核。
+
+```bash
+mkdir -p .lake/mub6-tao
+python3 -B pursuits/mub6/experiments/tao-clique/integer_sieve.py --terminal-bins .lake/mub6-tao/bins.json
+python3 -B pursuits/mub6/experiments/tao-clique/terminal_geometry.py .lake/mub6-tao/bins.json .lake/mub6-tao/Data.lean
+gzip -cd pursuits/mub6/formalization/TaoTerminalData.lean.gz | cmp - .lake/mub6-tao/Data.lean
+python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/mub6-tao/Check.lean .lake/mub6-tao/Data.lean
+qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/Check.lean
+```
