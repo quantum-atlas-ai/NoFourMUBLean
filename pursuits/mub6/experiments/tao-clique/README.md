@@ -112,6 +112,8 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/CheckProfiles
 
 远端命名运行于 2026-12-01 16:58:16 UTC 成功。对同一科学提交的 37 份源码逐一核对哈希后，Lean 依次接受 `TaoTerminalPublished`、`TaoTerminalSourceLookup` 和严格消费者 `MUB6TaoCanonicalSieveRegression`。每个原始末格到实际聚类成员的五个奇数中点坐标均成立；任一满足相应闭盒和坐标关系的向量确实属于一个发布标签。将六个逐分量模长为一、均对 Tao 原矩阵各列无偏的向量接到基排除时，具名定理明确以 12、24、48、96 四层完整物理分类为前提。日志记录了同一个本地检查点内先后 1、5、22 个模块；本次原运行的 Gitea 可下载附件数为零。后三层原始候选的独立串行任务 #18695 已于 16:58:16 UTC 启动，首批已校验完整源清单。[命名核验 #18694](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18694) · [37 份源摘要及具名目标回执](../../notes/tao-terminal-original-lookup.json) · [后三层运行 #18695](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18695)
 
+随后，独立的只读作业 #18785 从两份原始监督器检查点取回了 #18694 的 3 个具名对象及 #18656 的 10 个原格对象。已完整下载 Gitea 附件 2，校验 2,662,956 字节压缩包的 SHA-256 为 `1a2abf29d49993ebbe1df284d63b7c8ee0bbeae987cf9da4f620115cb1096f6b`。13 个实际 `.olean` 共 7,406,880 字节，逐项比对源码 SHA-256、产物 SHA-256 与 Lake 依赖哈希；其中原格的 10 件还与 #18759 独立读到的对象逐字节摘要相同。[可下载的原始 Lean 对象](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18785/artifacts/2) · [全部对象字节数与摘要](../../notes/tao-original-kernel-artifacts-18785.json)
+
 使用下列命令可从上文生成、已核验哈希的末格文件重新生成两份 Lean 源码。科学入口 `no_unbiased_basis_of_classifications` 对 M=12、24、48、96 四个原序筛选分类保留明确前提。[四级条件与连续排除](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoCanonicalSieve.lean)
 
 ```bash
