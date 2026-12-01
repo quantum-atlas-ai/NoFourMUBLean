@@ -12,3 +12,14 @@
 python3 -B pursuits/mub6/experiments/seed0_pair_batches.py /tmp/seed0-pair-sources /tmp/seed0-rows.json
 cmp /tmp/seed0-rows.json pursuits/mub6/notes/seed0-row-kernel-schedule.json
 ```
+
+2026-12-01 15:37 UTC，OQ 服务端接收验证提交 `de740f8be9917281a7550ce3443c9cf37bba0927`，并列出 35 个顺序作业（`batch000` 至 `batch034`，job ID 22729 至 22763）。数学来源为 `9b481f75858d438c4850ff317615abbd5f01d58e`，完整分片科学提交为 `84d641c85934c27bd8b78d39896eb2faf988a3fb`。在新检出中已重验 38 份锁定输入，并将 3,849,829 字节的源码归档展开后逐份匹配 457 个 SHA-256。归档 SHA-256 为 `78fddd7ada78778ffd1bc15b6a2f0c8cbedc9325be860d325d010993cebb042d`，分片科学清单 SHA-256 为 `b6fe44c6b94b510727d3b3647c4aae1e7c7bf7eda3ee7f7bd8f5165856387fbd`。首个作业开始前，全量区间的内核回执仍待核。[35 批完整运行 #18736](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18736) · [首批](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18736/jobs/0) · [独立冻结的验证输入](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/de740f8be9917281a7550ce3443c9cf37bba0927/.gitea/scripts/refined-inputs.json)
+
+本地普通共享池另使用实际原序行区间 $[0,1),[1,3),[3,4)$，对与全量包相同的平衡 `join_rows` 归并运行了严格消费者。这涵盖前四个标签的六个不同标签对和 `RowRange 0 4`；Lean 4.35.0 在单线程、3 GiB 预算下成功，耗时 248.79 秒、峰值 RSS 2,481,020 KiB，公理白名单通过。原始终端模块在第 35 批核验。可按下列命令将真实成功的作业回执写入单独目录。
+
+```bash
+git show de740f8be9917281a7550ce3443c9cf37bba0927:.gitea/scripts/refined-inputs.json > /tmp/seed0-pair-inputs.json
+python3 -B pursuits/mub6/experiments/tao-clique/refined_readback.py 18736 \
+  /tmp/seed0-pair-inputs.json pursuits/mub6/notes/seed0-row-kernel-schedule.json \
+  /tmp/seed0-pair-receipts --wait
+```
