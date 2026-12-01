@@ -11,7 +11,7 @@
 <a id="kernel-atlas"></a>
 ### 2026-12-01 全域证书重构
 
-冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。据此逐项对照其类型与原始输入。[精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md)
+冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。原版 Lean 4.33.0-rc2 本地单作业重建成功，原定理与四酉矩阵消费者都只使用上述三条标准公理。据此逐项对照其类型与原始输入。[精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md)
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
