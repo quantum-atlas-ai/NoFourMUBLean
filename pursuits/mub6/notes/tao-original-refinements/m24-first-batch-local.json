@@ -45,7 +45,9 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
-      ]
+      ],
+      "named_olean_sha256": "5176d8f7d176a7116894b7d8d38f1b08b68236d8c7b5598801a18c72e26a3cd7",
+      "named_olean_bytes": 231312
     },
     {
       "name": "QatlibOpenQuestions.MUB6.TaoRefined.M24Range12288to24576.all_originals",
@@ -75,7 +77,9 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
-      ]
+      ],
+      "named_olean_sha256": "5bb56c4bfa4c10e3e4fb9b978cdd6a1cd54ccd382b62bc977536d6ce50721875",
+      "named_olean_bytes": 231320
     }
   ],
   "combined_counts": {
@@ -91,5 +95,16 @@
       438
     ],
     "conjugate_witnesses": 5663
+  },
+  "named_remote_cross_check": {
+    "run": 18850,
+    "job": 22969,
+    "completed_count_at_readback": 1,
+    "receipt": "named-job000-18850.json",
+    "receipt_sha256": "6dc1d0e584dcae113f9414a8b321c048f782635b380279189065453942d4b8bb",
+    "verified_range": [
+      0,
+      24576
+    ]
   }
 }
