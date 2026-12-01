@@ -82,3 +82,9 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 ### Seed 0 原始两侧闭盒内的唯一精确解
 
 对闭盒内任意 $z$，整数相位行 $a$ 的变化满足 $|a\cdot z-a\cdot p|\leq\lVert a\rVert_1\epsilon$。由三角和角公式、$|\sin h|\leq |h|$ 与 $1-\cos h\leq h^2/2$，正弦的变化至多为 $|\cos x|r+r^2/2$，余弦的变化至多为 $|\sin x|r+r^2/2$。将已证的 27 个相位及这些界代入真实导数，Lean 验证水平、竖直两管的共 72 个源区间，包含所有结构零。结合实际残差及闭球压缩定理，`center_sides_have_unique_zero` 对任选一侧无条件给出唯一的 $z$，使 $\|z-p\|_\infty\leq 2^{-100}$ 且 $F_\theta(z)=0$。严格消费者同时核验两侧和公理白名单，监督联编耗时 98.84 秒，峰值 RSS 1,515,724 KiB。这一结论只涉及编号 0 的两个六维侧方程；整球分支延拓、方向及其余记录有各自的证明义务。[导数区间与唯一解](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterTube.lean) · [无假设严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+
+### Seed 0 原始完成块的行列式和分支方向
+
+取两侧方程解的六个单位相位 $v_j=e^{iz_j}$。发布侧矩阵 $S$ 的第一行为三个 1，第二、三行依次填入这六个相位。Lean 按全部六个置换核对其永久积和行列式，与发布的签名 $\operatorname{per}(S)\det(S)^2/\prod S_{jk}$ 对齐。把分子乘以分母的复共轭后，每步复数乘加都由有理中心、绝对误差构成的矩形包住。分母是单位相位的乘积，模长为 1。对原始方向编号 $o=+1$，水平整个闭球上的签名虚部严格位于 $(8.69,8.70)$，竖直整个闭球上的签名虚部严格位于 $(-8.70,-8.69)$。这也给出两个中心方程唯一精确根上的方向，以及 $B=S_h$ 和 $C=S_v^{\mathsf T}$ 的行列式均非零。[通用复区间和三阶矩阵恒等式](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasComplexBox.lean) · [原始相位到整管方向及唯一根](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterOrientation.lean) · [两个完成块的严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasOrientedCentersRegression.lean)
+
+在同一固定 OQ 环境监督联编所有前置源码、实际数据、严格消费者和公理查询，耗时 137.52 秒，峰值 RSS 1,526,380 KiB。区间、永久积、方向、行列式与唯一根定理仅依赖三项标准公理。这个版本还未把中心延拓到原始四维椭球的全部 seed 相位。
