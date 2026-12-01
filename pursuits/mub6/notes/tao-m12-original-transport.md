@@ -24,7 +24,9 @@ $$
 
 本地 Lean 4.35.0 对完整 `[0,1024)` 区间核验了 894 个真实拒绝、74 个实际保留和 56 个已删祖先；该区间包含全部六种列选择、281 种不同模板及 164 个共轭见证。连续四片的核内时间为 12.977 秒，监督调用耗时 57.91 秒，峰值 RSS 为 1,136,528 KiB。全域划为八个不重叠的实际模块，每片覆盖连续 31,104 个编号，各自以最多 256 个编号切分布尔计算。全域消费者按源编号选择对应的区间定理。[首个完整区间](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalPilot.lean) · [八片源文件摘要](tao-m12-full-source-manifest.json) · [全域消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12AllOriginals.lean)
 
-本仓使用相同的 747 个连续模板声明及其原验证定理，将每个证书的等级和五个坐标逐一对齐上述目录。本地 Lean 4.35.0 按真实依赖的源码合并重放了 747 个既有数值证书和全部 3,735 个坐标等式，随后通过起始 1,024 个原始输入的连续闭盒消费者及公理白名单。严格警告模式退出码为 0，监督调用用时 345.13 秒，峰值 RSS 为 2,789,180 KiB。整个源域的闭盒消费者还需要八片全域证明在同一次构建中成功导入。[747 个模板的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12PhysicalProfiles.lean) · [全部原始闭盒](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12FullPhysical.lean)
+本仓使用相同的 747 个连续模板声明及其原验证定理，将每个证书的等级和五个坐标逐一对齐上述目录。本地 Lean 4.35.0 按真实依赖的源码合并重放了 747 个既有数值证书和全部 3,735 个坐标等式，随后通过起始 1,024 个原始输入的连续闭盒消费者及公理白名单。严格警告模式退出码为 0，监督调用用时 345.13 秒，峰值 RSS 为 2,789,180 KiB。对于整个源域，八片原格分类已一起成功导入；将该具名有限总汇与 747 个数值模板接合的连续闭盒消费者另在下述后三级运行中检查。[747 个模板的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12PhysicalProfiles.lean) · [全部原始闭盒](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12FullPhysical.lean)
+
+2026-12-01 16:04:48 UTC，OQ 远端的 M=12 源域具名运行成功结束。Lean 4.35.0 在科学提交 `59b296817afac8e25b6f478f4694096abf1c25eb` 上，先具名构建了 `TaoM12Transport`，再依次构建八个各覆盖 31,104 个不同原编号的模块，最后将八项正式导入 `TaoM12AllOriginals`。定理 `QatlibOpenQuestions.MUB6.TaoM12.all_originals` 量化全部 $12^5=248,832$ 个原始格编号。若其 M=6 父格存活，它给出真实保留下标，或实际数值模板、源列、五坐标置换、共轭标志和五个整数绕数的匹配。十个具名监督调用累计 3,464.24 秒，峰值 RSS 1,884,852 KiB；末端汇合模块为 35.96 秒、855,180 KiB。逐项读回的 17 个输入文件 SHA-256 均与当次科学提交相符。整个 M=12 源域得到有限分类；整层连续闭盒定理 `all_originals_physical` 另列于 #18695 第 8 批（从 0 开始）。[运行 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) · [十项具名回执、逐段计数与输入摘要](tao-m12-named-kernels-18656.json) · [后续闭盒与末格核验](tao-original-refinements/README.md)
 
 从 OQ 仓根复核指定编号，或者重新生成全域命名模块与清单。
 
