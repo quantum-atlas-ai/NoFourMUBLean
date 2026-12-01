@@ -16,6 +16,7 @@
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
 | 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |
+| 切向列范数和 Frobenius 范数（`hcol`、`hfrob`） | 已按原阈值对所有 2,775 个种子的 19,425 个 Gram 矩阵完成独立整数检验。对任意实切向量的通用 Lean 证明以及第 0 个 seed 的七项具体核验均通过。[阈值、消元证明与数据生成](formalization/README.md) |
 | 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。另一份较短的精确证书利用极点及其四条邻边，已经逐项复核全部 550,347 个极点，并把核验器与一个真实球的实数全称命题接通。[极点法与核内实例](routes/phase-atlas-polar-neighbors.md) |
 | 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。连续索引 1120 至 1134 的 44 条和第 0 个 seed 的第一个球冠均通过连续全称 Lean 证明，共计 45 个不同的 T0，包含非零绕数。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
 | 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
@@ -26,7 +27,7 @@ Tao 记录另有两项已核结果。对上游 cubic 指数表形成的整数 Gr
 
 对 Tao 筛的五级网格，所有中点都可写成 $2πk/576$。Lean 用 64 项有理 Taylor 多项式和 π 的双边界证明每个复指数的绝对误差至多 $10^{-18}$，并从任意连续相位到中点的距离推出第一种删盒规则。粗网格中五个自由相位各取首格或末格的 32 个实盒已由内核排除。其余盒、后续各层筛选与正交边仍须连接。[Tao 相位筛的解析证明与具体盒](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean)
 
-对 seed 0 的实际水平、垂直两组边方程，Lean 已从源文件的四个种子相位、六个中心坐标和同一个半径 $2^{-100}$ 各自证明球内存在唯一零点。证明从有理角度计算三角函数的严格误差，在中心验证 12 个残差分量，在整个闭球内验证 72 个 Jacobian 分量，再用原近逆和闭球收缩定理得到零点。严格消费者逐项审计三条标准公理。原始 224 位 Arb 程序曾单独重放 seed 0 的整个 C1 检验。这个无假设的局部根定理解决了该种子的两侧中心求解；完整的 C1 相位包络还需要中心的定向、完成矩阵，以及整个图上的预测余量等步骤。[原始精确数据](notes/no-four-mubs-seed0-center-sides.json.gz) · [六条方程与 Fréchet 导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideContraction.lean) · [无假设唯一根的严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+对 seed 0 的实际水平、垂直两组边方程，Lean 已从源文件的四个种子相位、六个中心坐标和同一个半径 $2^{-100}$ 各自证明球内存在唯一零点。证明从有理角度计算三角函数的严格误差，在中心验证 12 个残差分量，在整个闭球内验证 72 个 Jacobian 分量，再用原近逆和闭球收缩定理得到零点。严格消费者逐项审计三条标准公理。原始 224 位 Arb 程序曾单独重放 seed 0 的整个 C1 检验。这个无假设的局部根定理解决了该种子的两侧中心求解；同一对闭球上，两个三阶完成块的行列式均非零；水平签名的虚部严格在 $(8.69,8.70)$，垂直签名的虚部严格在 $(-8.70,-8.69)$。完整 C1 相位包络还需要从中心提升到整个四参数图。[原始精确数据](notes/no-four-mubs-seed0-center-sides.json.gz) · [六条方程与 Fréchet 导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideContraction.lean) · [全闭球定向与行列式](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasOrientedCentersRegression.lean) · [无假设唯一根的严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
 
 独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。本轮成果和未闭合的义务保留在 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
 
