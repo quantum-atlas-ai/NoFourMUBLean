@@ -31,7 +31,7 @@ noncomputable def dyad (p : Parameters) : Flat :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 16 => ℝ)).symm
     (fun ij => p (order.symm ij).1*p (order.symm ij).2)
 
-private theorem dyad_order (p : Parameters) (i j : Fin 4) : dyad p (order (i,j)) = p i*p j := by
+theorem dyad_order (p : Parameters) (i j : Fin 4) : dyad p (order (i,j)) = p i*p j := by
   change p (order.symm (order (i,j))).1*p (order.symm (order (i,j))).2 = _
   rw [Equiv.symm_apply_apply]
 
