@@ -43,7 +43,7 @@ Mateo Cárdenes Wuttig 与 Joseph Tindall 的 [Using topology to reveal all mutu
 
 对 PRX 正文问题 2，只需完成“证明七组不存在”这一分支。OpenAI 发布的全局 Lean 上界 $N(6)\le5$ 已蕴含它；Cárdenes Wuttig–Tindall 的计算机辅助排除进一步给出本卡的精确最大值 $N(6)=3$。两项结论各自的 Lean 覆盖见下表。[OpenAI 形式化说明](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/266.md) · [四基排除与三基分类](https://arxiv.org/abs/2611.06917v1)
 
-Manvir Jaswal 的 2026-11-06 预印本 *Triplets of mutually unbiased bases in dimension six* 给出另一条三基分类证明。作者用一个三阶酉对称判别 Zauner 构造，再沿有限覆盖把任意三基送到具有该对称的情形，并由此恢复无四基结论。附录 A 明列计算假设；本卡将该文登记为独立的计算机辅助论文来源。它与 Jaswal 较早直接排除四基的计算报告有不同的主命题和 DOI。[作者原文与摘要](https://manvirjaswal.github.io/papers/mub-triplets/) · [固定论文记录](https://doi.org/10.5281/zenodo.23991330)
+Manvir Jaswal 的 2026-11-06 预印本 *Triplets of mutually unbiased bases in dimension six* 给出另一条三基分类证明。作者用一个三阶酉对称判别 Zauner 构造，再沿有限覆盖把任意三基送到具有该对称的情形，并由此恢复无四基结论。附录 A 明列计算假设；本卡将该文登记为独立的计算机辅助论文来源。它与 Jaswal 较早直接排除四基的计算报告有不同的主命题和 DOI。[作者原文与摘要](https://manvirjaswal.github.io/papers/mub-triplets/) · [固定论文记录](https://doi.org/10.5281/zenodo.23991330) 程序和数据已定位到作者固定版本 `10.5281/zenodo.23991125`，可核查附录 A.1 所用的计算环境与实例。[独立计算存档及核验范围](../pursuits/mub6/sources/jaswal-triplets.json)
 
 Cárdenes Wuttig–Tindall 的 [Basic.lean](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/Basic.lean) 将 `FourMUBs` 定义为存在 `U : Fin 4 → Mat6`，四个矩阵均酉，任意两基的每个交叉元素模方均为 `1/6`；没有把第二基限制为 Fourier、有限相位或乘积态。全域覆盖采用四相位重构、非 Tao 类连通性、2,775 个 seed 球及 Fourier 邻域，与旧 OpenAI 九相位搜索路线分别核对。
 

@@ -42,3 +42,10 @@ Tao 零维记录的[严格区间重放与 155 标签图](../experiments/tao-cliq
 - OpenAI：已有直接核读 seed/completion/refinement/phase-cover/exclusion/execution/rounding 的研究记录，但完整机器实现、全部误差/全局实际执行与独立审阅未闭合。具体源审范围和更正证据留原 PR。
 
 原运行结果、支持包精确4.34.1核验及未完成的五基端点构建是历史外部证据，不升级为本仓当前验证。大源快照、历史原日志与本轮验证记录按用户要求集中为可下载的[PR材料附件](../attachments/README.md)，不再依赖本机保全位置，也不展开成第二份长期进度库。
+
+
+### Jaswal 的独立三基分类与计算存档
+
+Jaswal 定理 1.3 给出三基属于 Zauner 构造的三阶酉对称判据；定理 1.2 中“每个三基均有这种对称”依赖附录 A.1 的计算假设。论文给出推论，可由此恢复任意四基的排除。[作者论文](https://manvirjaswal.github.io/papers/mub-triplets/jaswal-mub6-triplets.pdf) · [固定版本数据存档](https://zenodo.org/records/23991125)
+
+已核对发布方 README 的 MD5，并从两个 ZIP 文件的中央目录读取 20,324 和 95 个文件条目。两份外层目录均无 `.lean` 文件；小包列有 Python、C、C++、Sage 和 PARI/GP 源码。发布方登记的压缩包分别为 2,184,930,783 与 12,549,738,174 字节。内部压缩记录未展开，当前证据用于定位可复查的独立计算路线。[PDF 指纹、逐包文件名摘要与核验范围](jaswal-triplets.json)
