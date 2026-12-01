@@ -30,6 +30,8 @@ $$
 
 另于 2026-12-01 16:30 UTC 派发了整层连续闭盒的独立具名验证。它沿用 #18656 的同一持久检出，绑定原 17 个哈希及物理消费者的传递闭包，合计 36 个不同输入；源中明确核对 747 对实际数值单元及证明。首步读取原十个 Lean 对象的 SHA-256、大小和修改时间，并要求 `lake --no-build build` 能直接加载原有限总汇。若这些原始对象仍有效，作业将构建 `TaoM12PhysicalProfiles`、`TaoM12FullPhysical` 及完全量化的严格消费者，再核对原十个对象保持同一身份。提交时服务端读回验证 SHA `e8eb14294307762561b528064295ba53a1e59480`，job 22787 已排队。[独立物理验证 #18759](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18759) · [具名严格消费者](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/e8eb14294307762561b528064295ba53a1e59480/verification/QatlibOpenQuestionsTests/MUB6TaoM12WarmFull.lean)
 
+#18759 后续读回了原十个具名目标的全部热对象、各自大小和 SHA-256，且核对了旧输入及 747 个实际单元。整层有限总汇 `.olean` 为 9,032 字节，SHA-256 为 `b2016a14c7b8b81aab2943ff28ecc95cc9fa4774902f1f83556fb1ec8845e633`。在进入 Lean 前，普通 cgroup 余量为 735 MiB。本检出释放了自己 192,929 个非共享普通文件的干净缓存页，余量稳定于 2,751–2,753 MiB，低于 3,072 MiB 的监督预算。因此此次只取得源和热对象证据。整层物理核验仍由后三级接续运行 #18792 的第 8 批（从 0 开始）承担。[十个实际热对象与准入回执](tao-m12-named-kernels-18656.json) · [后三级接续 #18792](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18792)
+
 从 OQ 仓根复核指定编号，或者重新生成全域命名模块与清单。
 
 ```bash

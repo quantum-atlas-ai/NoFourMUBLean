@@ -178,5 +178,96 @@
   },
   "started": "2026-12-01T15:05:03Z",
   "toolchain": "leanprover/lean4:v4.35.0",
-  "verification_commit": "f7375ce6c4d90b2bcc2569dda5b556ade1e31206"
+  "verification_commit": "f7375ce6c4d90b2bcc2569dda5b556ade1e31206",
+  "warm_physical_attempt": {
+    "advised_bytes": 11521627866,
+    "advised_own_regular_unique_files": 192929,
+    "headroom_after_advice_mib": [
+      2751,
+      2753,
+      2752,
+      2753
+    ],
+    "headroom_before_advice_mib": 735,
+    "job": 22787,
+    "log_text_sha256": "76762092f9e5b7585a6252bd96668a5708ed5ba26a76bdfc25c692d3b49d14b0",
+    "minimum_mib": 3072,
+    "observed_named_objects": [
+      {
+        "bytes": 58536,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12Transport",
+        "mtime_ns": 1796137655089244207,
+        "sha256": "d74300adfe5f992bbe39ca291ceed00957c8199aefdea76e8bb99e4e3b6f0250",
+        "source_sha256": "3d03fed3e5173120d621fe4eefdb32a2b48fc7dfeff44a16b5ddd95ea76db6e8"
+      },
+      {
+        "bytes": 557000,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange0",
+        "mtime_ns": 1796138078168486523,
+        "sha256": "3e001c27e2789801f3afc2143fe6366bb39aec7e784205894105cf0f9f21f628",
+        "source_sha256": "374eea27b3af54776e342015f1bb4d92e67c69e743c58a5c6035b59c21193af7"
+      },
+      {
+        "bytes": 557200,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange1",
+        "mtime_ns": 1796138498406342995,
+        "sha256": "37a25d01d020f581761c5fdd1cf6e26a5ea43addc2c19566254bf8ac950ee4f0",
+        "source_sha256": "51f0d48393f3e3cc948524be7471b9e239a07cf33892c749d38dfedfabea2cfc"
+      },
+      {
+        "bytes": 557192,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange2",
+        "mtime_ns": 1796138913934044553,
+        "sha256": "f19a34d06826ca422ae45454e1f8d6ce590a575ebf5b279d013beaa4de41f0e7",
+        "source_sha256": "e94108dd4f99475ef7f08b6753159aa8fcd75ac64211fad84f11a0b39a42a31b"
+      },
+      {
+        "bytes": 557176,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange3",
+        "mtime_ns": 1796139331382929639,
+        "sha256": "c02f28a6ae00ce66adb7192d939de94dd8a948ffe047596b81f6231ed00c5b7d",
+        "source_sha256": "2f5285d64ee205010a830ffa429bf2ffaa23ea85c20fff0eee23fa60cd6b8acc"
+      },
+      {
+        "bytes": 557144,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange4",
+        "mtime_ns": 1796139758104325222,
+        "sha256": "78d1f0e61f45285b029d579f857842fe4111b84b9b8baec7d8d3abd93822e538",
+        "source_sha256": "a1cd0ac4860fa93ee09c81dba04eac5a3a87ff9e62ac2e37b731799cbcdc831f"
+      },
+      {
+        "bytes": 557240,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange5",
+        "mtime_ns": 1796140179946775467,
+        "sha256": "c7d99e3d80b2b8a78ecad46bfd1997baa87581a6c8313f9791f1efcd77763245",
+        "source_sha256": "1c4af4ab1a494fdbb9f15bd8ada0f799510252d1f46f902cb8135524645337e7"
+      },
+      {
+        "bytes": 557088,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange6",
+        "mtime_ns": 1796140613759149566,
+        "sha256": "911287411fa4a1b5e708677417927709abd169e0165f9f95464fab91a68fafe8",
+        "source_sha256": "cac342b64fcf147ade04ab3859857a4413f1e6e96a01e159b0748336740a00c7"
+      },
+      {
+        "bytes": 557272,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange7",
+        "mtime_ns": 1796141046018083672,
+        "sha256": "9916818ee67535023182c71adb6a0003431b7045f7bf2b8a69634fdaf9abdd0c",
+        "source_sha256": "977c8631645ccd7bc691763abbe0dbcd10aec084db95c0ed2bc6631ff107f1d3"
+      },
+      {
+        "bytes": 9032,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12AllOriginals",
+        "mtime_ns": 1796141082706551088,
+        "sha256": "b2016a14c7b8b81aab2943ff28ecc95cc9fa4774902f1f83556fb1ec8845e633",
+        "source_sha256": "f0976f34b59d8467f9cc48be0534f7f16fd7763f2c067be6069538a5820581fa"
+      }
+    ],
+    "physical_classification_checked": false,
+    "result": "pre-kernel runner memory refusal",
+    "run": 18759,
+    "scope": "Verified source files, original template enumeration, and retained object inspection preceding Lean.",
+    "verification_commit": "e8eb14294307762561b528064295ba53a1e59480"
+  }
 }
