@@ -84,20 +84,19 @@ private theorem cast_hRat (q : Matrix S S ℚ) : NormalBasis.horizontal (lift q)
   ext i j
   simp [NormalBasis.horizontal,hRat,lift,Matrix.map_apply]
 
-/-- The prescribed center admits a polar phase matrix on the stored branch, with an
-explicit Euclidean/Frobenius error small enough for the first source's final budget. -/
-theorem center_gauge (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
-    (hv : v∈closedBall (rationalPoint verticalCenter) vertical.ε) :
+/-- Convert entrywise physical phase errors into a centered Frobenius bound. -/
+theorem center_gauge_of_close (h v : Space) (δ target : ℝ) (δ0 : 0≤δ) (small : δ≤1/2)
+    (target0 : 0≤target) (mass : 2*36*(2*δ)^2+2*36*(1/2^40)^2≤target^2)
+    (close : ∀ i j : S, ‖actualH h v i j-unitPhase (dephase stored i j:ℚ)‖≤δ) :
     ∃ q : Matrix S S ℝ, (∀ i j, (‖actualH h v i j‖:ℂ)*unitPhase (q i j) = actualH h v i j) ∧
-      Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤11/5000 := by
+      Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤target := by
   let p := lift storedDeph
-  have part (i j : S) : ∃ x, (‖actualH h v i j‖:ℂ)*unitPhase x=actualH h v i j ∧ |x-p i j| ≤ 2*(1/8192) :=
-    lift_polar _ _ _ (by norm_num) (actual_phase_close h v hh hv i j)
+  have part (i j : S) : ∃ x, (‖actualH h v i j‖:ℂ)*unitPhase x=actualH h v i j ∧ |x-p i j| ≤ 2*δ :=
+    lift_polar _ _ _ small (close i j)
   choose q eq err using part
   let u : Matrix S S ℝ := Matrix.of q
-  have dh : sqMass (u-p) ≤ 36*((1:ℝ)/4096)^2 := box_mass _ _ (by norm_num) fun i j => by
-    change |q i j-p i j| ≤ 1/4096
-    linarith only [err i j]
+  have dh : sqMass (u-p) ≤ 36*(2*δ)^2 :=
+    box_mass _ _ (mul_nonneg (by norm_num) δ0) (fun i j => err i j)
   have ds : sqMass (NormalBasis.horizontal p-lift stored) ≤ 36*((1:ℝ)/2^40)^2 := by
     apply box_mass _ _ (by norm_num)
     intro i j
@@ -111,10 +110,19 @@ theorem center_gauge (h v : Space) (hh : h∈closedBall (rationalPoint horizonta
   refine ⟨u,eq,?_⟩
   rw [decomp]
   apply (Real.sqrt_le_iff).mpr
-  refine ⟨by norm_num,?_⟩
+  refine ⟨target0,?_⟩
   have a := mass_add (NormalBasis.horizontal (u-p)) (NormalBasis.horizontal p-lift stored)
   have b := (horizontal_contraction (u-p)).trans dh
-  linarith only [a,b,ds]
+  linarith only [a,b,ds,mass]
+
+/-- The prescribed center admits a polar phase matrix on the stored branch, with an
+explicit Euclidean/Frobenius error small enough for the first source's final budget. -/
+theorem center_gauge (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
+    (hv : v∈closedBall (rationalPoint verticalCenter) vertical.ε) :
+    ∃ q : Matrix S S ℝ, (∀ i j, (‖actualH h v i j‖:ℂ)*unitPhase (q i j) = actualH h v i j) ∧
+      Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤11/5000 := by
+  exact center_gauge_of_close h v (1/8192) (11/5000) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (actual_phase_close h v hh hv)
 
 theorem unit_center_gauge (h v : Space) (hh : h∈closedBall (rationalPoint horizontalCenter) Center.Seed0.horizontal.ε)
     (hv : v∈closedBall (rationalPoint verticalCenter) vertical.ε) (flat : ∀ i j, ‖actualH h v i j‖=1) :
