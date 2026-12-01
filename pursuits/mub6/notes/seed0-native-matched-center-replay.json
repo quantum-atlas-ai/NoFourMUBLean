@@ -62,6 +62,35 @@
       "available_memory_mib": 1198,
       "archive_verified_by_this_run": false,
       "kernel_started": false
+    },
+    {
+      "id": 18896,
+      "job": 23453,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18896/jobs/23453",
+      "head": "f0fb381b5fb2e5e89654e7ac2c2dbfc35f2e978e",
+      "submitted_at": "2026-12-01T19:53:35Z",
+      "scope": [
+        "NoFourMUBs.OQ.FirstTrueCompletion",
+        "NoFourMUBs.OQ.FourierRadius",
+        "NoFourMUBs.OQ.FourierAnchorAtZero"
+      ],
+      "source_projection": {
+        "fourier_closure_sha256": "238dc46dcceb9550db328d0efaa2ecdb2e9242bb2a57ad71b6a5016287c11c99",
+        "fourier_local_imports": 74,
+        "fourier_manifest_sha256": "09bd7e77abf371b90ae301942264ede638ffe46675f9f18c9623e1bfc829753a",
+        "fourier_source": "977451a16df46e7e8f57bf5b115f2b2f38fcca32",
+        "lake_manifest_sha256": "7c8b968ef890baf58fb13f45a482d262a358754097a1038968000bd054c522ae",
+        "publisher_head": "827b48379bf52fc0272654afe54f682f7eb77036",
+        "specified_closure_sha256": "7b1244cac00555a339e37fb5250c397f1b53b631034ff797825363223b309fdd",
+        "specified_local_imports": 81,
+        "specified_manifest_sha256": "1bed22dbc6b5193a5b1fd6b0de9db6f49a34ac6507d521ab1ff27081e90ec18f"
+      },
+      "native_resource_limits_mib": {
+        "specified": 2048,
+        "fourier": 3072
+      },
+      "workers": 1,
+      "mathlib_cache_restores_per_project": 1
     }
   ],
   "shared_toolchain_installation": {
