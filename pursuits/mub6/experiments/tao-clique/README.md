@@ -110,6 +110,8 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/mub6-tao/CheckProfiles
 
 论文按五位 96 进制从高位编码保留格，155 个聚类则以 192 为底从低位编码奇数中点。对每个 `j : Fin 6270`，`Published.source_member` 在原始 `level96.keptCode j` 中读取五位，验证一个实际聚类的位置，取出其成员并逐位比较。6,270 个真实原码均通过。此局部重放使用同一源文件的完整 `level24/48/96` 定义、全部保留表、155 个原始聚类及其成员与严格区间证明，耗时 365.70 秒，峰值 RSS 1,455,452 KiB。单独的连续证明沿用原版 `StageC/Bins.lean` 的五维立方体不等式，吸收五个偏移与固定零坐标的平均相位，在相应坐标盒中得到平方半径上界 $(29/6)/192^2$。实际向量传递及严格公理审计通过，耗时 173.53 秒，峰值 RSS 1,664,624 KiB。[原码到聚类的全体证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalSourceLookup.lean) · [闭盒内任意向量的证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalBox.lean) · [分项回执与实际命名作业](../../notes/tao-terminal-original-lookup.json)
 
+远端命名运行于 2026-12-01 16:58:16 UTC 成功。对同一科学提交的 37 份源码逐一核对哈希后，Lean 依次接受 `TaoTerminalPublished`、`TaoTerminalSourceLookup` 和严格消费者 `MUB6TaoCanonicalSieveRegression`。每个原始末格到实际聚类成员的五个奇数中点坐标均成立；任一满足相应闭盒和坐标关系的向量确实属于一个发布标签。将六个逐分量模长为一、均对 Tao 原矩阵各列无偏的向量接到基排除时，具名定理明确以 12、24、48、96 四层完整物理分类为前提。日志记录了同一个本地检查点内先后 1、5、22 个模块；本次原运行的 Gitea 可下载附件数为零。后三层原始候选的独立串行任务 #18695 已于 16:58:16 UTC 启动，首批已校验完整源清单。[命名核验 #18694](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18694) · [37 份源摘要及具名目标回执](../../notes/tao-terminal-original-lookup.json) · [后三层运行 #18695](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18695)
+
 使用下列命令可从上文生成、已核验哈希的末格文件重新生成两份 Lean 源码。科学入口 `no_unbiased_basis_of_classifications` 对 M=12、24、48、96 四个原序筛选分类保留明确前提。[四级条件与连续排除](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoCanonicalSieve.lean)
 
 ```bash
