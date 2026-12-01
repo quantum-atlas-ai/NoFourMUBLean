@@ -31,7 +31,7 @@ theorem phasor_int (n : ℤ) : phasor n = 1 := by
   push_cast
   ring
 
-private theorem star_phasor (t : ℝ) : star (phasor t) = phasor (-t) := by
+theorem star_phasor (t : ℝ) : star (phasor t) = phasor (-t) := by
   unfold phasor
   rw [Complex.star_def, ← Complex.exp_conj]
   push_cast
@@ -65,7 +65,7 @@ private theorem difference_phase (a b : ℕ) (ha : a < 96) :
   push_cast
   ring_nf
 
-private theorem index_phase (a b : Fin 5 → ℕ) (ha : ∀ i, a i < 96) (j : Fin 6) :
+theorem index_phase (a b : Fin 5 → ℕ) (ha : ∀ i, a i < 96) (j : Fin 6) :
     phasor (clusterMidpoint b j - clusterMidpoint a j) = exactPhase (midpointIndices a b j).val := by
   refine Fin.cases ?_ (fun i => ?_) j
   · simp [clusterMidpoint, midpointIndices, phasor, exactPhase]
