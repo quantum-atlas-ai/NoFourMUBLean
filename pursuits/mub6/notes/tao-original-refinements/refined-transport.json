@@ -1,0 +1,89 @@
+[
+  {
+    "M": 24,
+    "parents": 24240,
+    "tested": 775680,
+    "rejected": 758940,
+    "kept": 16740,
+    "templates": 9611,
+    "conjugated": 379827,
+    "parent_order_sha256": "971664f0f492de431b08f7969c3068befb3e2410eaeb9fd144adc6cf09369aea",
+    "retained_order_sha256": "1fa64cb508a18d5f577e9377d7acf36f45dc7ce1c2507bf01e0b5e8e90f07218",
+    "candidate_ids_u64le_sha256": "b48f816061a4cc5d63378be26ec8deeb87167c516acf28dcda6d19ab451704b0",
+    "per_column": [
+      400410,
+      188702,
+      92029,
+      44953,
+      21496,
+      11350
+    ],
+    "per_coordinate_windings": {
+      "-1": 276342,
+      "0": 2060525,
+      "1": 1457833
+    },
+    "filename": "m24-original-transport.bin.gz",
+    "raw_sha256": "0734d3de9159a04678875d34351430706ecce2ee0e69cc1d2a22b36063806e1b",
+    "gzip_sha256": "7ad6c3b25e5d48c7edf10bf7259fe98681c78c7c715a6af0168c7c47de9b5b3f",
+    "compressed_bytes": 2029881
+  },
+  {
+    "M": 48,
+    "parents": 16740,
+    "tested": 535680,
+    "rejected": 527520,
+    "kept": 8160,
+    "templates": 11860,
+    "conjugated": 263597,
+    "parent_order_sha256": "1fa64cb508a18d5f577e9377d7acf36f45dc7ce1c2507bf01e0b5e8e90f07218",
+    "retained_order_sha256": "bfec0d29c0bb789d3660d70d0df8cef8c342af54f5689ff96cb34fb628ca0116",
+    "candidate_ids_u64le_sha256": "d738be7a70dcd2c0bf44b8eb9f80f29fd97940da43026345ba17317892688a18",
+    "per_column": [
+      292330,
+      129616,
+      58783,
+      27697,
+      13124,
+      5970
+    ],
+    "per_coordinate_windings": {
+      "-1": 191304,
+      "0": 1407246,
+      "1": 1039050
+    },
+    "filename": "m48-original-transport.bin.gz",
+    "raw_sha256": "1257a91ea031f708817042cda1baa3e7d91ab9a35b09d30da471e4ee32a58e3b",
+    "gzip_sha256": "b0e0dc476212abf4aa0b0d26bd87cd11fa8fa3c848e0a903509d6d90693d6cbc",
+    "compressed_bytes": 1354848
+  },
+  {
+    "M": 96,
+    "parents": 8160,
+    "tested": 261120,
+    "rejected": 254850,
+    "kept": 6270,
+    "templates": 5631,
+    "conjugated": 127381,
+    "parent_order_sha256": "bfec0d29c0bb789d3660d70d0df8cef8c342af54f5689ff96cb34fb628ca0116",
+    "retained_order_sha256": "d90f162b86f38d7668bfb0ac3c1f0bde51254a5b9da7473ec71829840f4a8dbf",
+    "candidate_ids_u64le_sha256": "d435885a8c1f3ed05fedcfd3ac64a61c8e2cb3010a68e67928c82c5e87087770",
+    "per_column": [
+      132870,
+      62036,
+      31321,
+      16255,
+      8458,
+      3910
+    ],
+    "per_coordinate_windings": {
+      "-1": 99029,
+      "0": 683243,
+      "1": 491978
+    },
+    "filename": "m96-original-transport.bin.gz",
+    "raw_sha256": "a03e3dcae8f3fa965119e5eecea4653a2feae74ee407503879bd88211895ae1b",
+    "gzip_sha256": "99293fa532c91a7f63ba337b7b3275ecad99e6c81c39558bb3e72a0224521aa7",
+    "compressed_bytes": 661807
+  }
+]
