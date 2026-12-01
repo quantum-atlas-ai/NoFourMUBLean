@@ -19,3 +19,7 @@ python3 pursuits/mub6/experiments/first-hessian/check_gram.py \
 对两个指定实中心盒中的每一对侧向输入，规范左逆满足 WJX＝I。真实切向矩阵满足 WJUe＝0。记 S 为 30×16 的原始 Gram 二阶张量，其第 4i+j 列由 Ue 的第 i、j 列配对给出；由 h₂＝−WS 得 W(JXh₂+S)＝0。[两项投影的 Lean 证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstProjectionCancellation.lean) · [完整源依赖闭包核验回执](projected-matrices-verification.json)
 
 由此得到每一真实方向上的两个导数。曲线逐列使用 H 的冻结复权重和真实行差；每个复相位项按 a·t+b·t²/2 推进。Lean 分别展开每个行对的实部和虚部，核对原程序的速度、加速度，以及真实法向矩阵和全部 16 列的顺序。对每个实四维方向，21 维投影行和在 t＝0 的一阶与二阶导数都等于零。[相位曲线和两个 HasDerivAt 定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstProjectedJets.lean) · [源码闭包、严格公理检查和回执](projected-jets-verification.json)
+
+## 真实左逆与定点左逆的算子误差
+
+令 A 为两侧中心盒中的真实 30×21 法向 Jacobian，W 为其规范左逆，Wq 为已保存的定点候选。对任意实 30 维向量 y，Lean 核得 ‖(W−Wq)y‖₂ ≤ (31/20000)‖y‖₂。证明先用实际复数包围和冻结的 X 列差分别约束 630 个 Jacobian 系数，从而得到 A 与精确有理中点的算子误差 301/10⁶。精确有理 Gram 恒等式和余量平方和还给出候选正规方程的算子误差 15/10⁹。两项均在 Lean 中转移到实数并代入规范左逆的扰动定理。[真实左逆误差证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstInverseGap.lean) · [完整源闭包核验回执](inverse-gap-verification.json)
