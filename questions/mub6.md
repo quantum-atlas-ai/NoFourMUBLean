@@ -96,6 +96,8 @@ $$
 
 2026-12-01 的重构已收录 NoFourMUBS 的原始 Lean、生成代码与依赖锁，并保存外部三基分类及九维种子盒判据。OQ 的 Lean 定理将原始矩阵模型的任意四基排除与最大元恰为 3 双向等价；全部 2,775 个 seed 的相位坐标框架已在内核中核验可逆。具体球面和转移的核验数量、Tao 记录、固定原始数据及余下的连续条件在研究工作区维护。[源码及版本索引](../pursuits/mub6/sources/README.md) · [完整最大数所需的证明](../pursuits/mub6/proof-plan.md#kernel-atlas)
 
+本轮已由 Lean 内核核验所有 2,775 个种子图的坐标框架可逆；对第 0 个图，已直接从有理角度证明水平、垂直两组非线性方程各自在指定闭球中存在唯一零点。题目要求的最后一步仍是给出全域证书，使对任意四组完整基的排除没有未证前提。[全表框架](../pursuits/mub6/formalization/README.md) · [两组中心方程的严格消费者](../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+
 长期研究包为 [mub6](../pursuits/mub6/README.md)；唯一详细当前数学快照为 [proof-plan](../pursuits/mub6/proof-plan.md)，逐 G 合同及实际模块/Tests 入口由该研究包导航。
 
 已经有精确三基构造、固定2012 T0对任意扩展向量的排除、显式局部半径 `1/423795496418784`、两个非空132维柱形排除区、48连续角度域的几何障碍以及条件性可靠覆盖检查器。这些不是任意四基不存在性。

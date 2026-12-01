@@ -26,7 +26,7 @@ Tao 记录另有两项已核结果。对上游 cubic 指数表形成的整数 Gr
 
 对 Tao 筛的五级网格，所有中点都可写成 $2πk/576$。Lean 用 64 项有理 Taylor 多项式和 π 的双边界证明每个复指数的绝对误差至多 $10^{-18}$，并从任意连续相位到中点的距离推出第一种删盒规则。粗网格中五个自由相位各取首格或末格的 32 个实盒已由内核排除。其余盒、后续各层筛选与正交边仍须连接。[Tao 相位筛的解析证明与具体盒](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean)
 
-原作者的 224 位 Arb 脚本重放了 seed 0 的整个 C1 检验；已保存两侧的中心、近逆、半径、函数值区间与导数区间。Lean 按原表证明水平及垂直两组区间各自给出的严格收缩界和中心残差界。Lean 已从上游的 9 个可变相位和 9 个固定相位重建六条实方程并证明其 Fréchet 导数。零点存在唯一性由闭球收缩定理推出，有限维的近逆可逆性由同一个范数界推出。两侧真实中心与半径的严格消费者只留下两个明确前提：原函数的 12 个中心残差分量落入表中区间，以及整闭球的 72 个导数分量落入相应区间。[六条方程及导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideContraction.lean) · [原数据的零点消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideIntervals.lean)[种子原始区间](notes/no-four-mubs-seed0-center-sides.json.gz) · [双侧区间消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasCentersRegression.lean)
+对 seed 0 的实际水平、垂直两组边方程，Lean 已从源文件的四个种子相位、六个中心坐标和同一个半径 $2^{-100}$ 各自证明球内存在唯一零点。证明从有理角度计算三角函数的严格误差，在中心验证 12 个残差分量，在整个闭球内验证 72 个 Jacobian 分量，再用原近逆和闭球收缩定理得到零点。严格消费者逐项审计三条标准公理。原始 224 位 Arb 程序曾单独重放 seed 0 的整个 C1 检验。这个无假设的局部根定理解决了该种子的两侧中心求解；完整的 C1 相位包络还需要中心的定向、完成矩阵，以及整个图上的预测余量等步骤。[原始精确数据](notes/no-four-mubs-seed0-center-sides.json.gz) · [六条方程与 Fréchet 导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideContraction.lean) · [无假设唯一根的严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
 
 独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。本轮成果和未闭合的义务保留在 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
 
