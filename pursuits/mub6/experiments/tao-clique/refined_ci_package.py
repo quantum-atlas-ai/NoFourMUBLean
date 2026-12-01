@@ -26,6 +26,27 @@ def canonical(data):
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
+def direct_checkout(lane):
+    """Enter the protected per-lane repository using only the authoritative OQ Git host."""
+    if not re.fullmatch(r"mub6-[a-z0-9-]+", lane):
+        raise ValueError("invalid exclusive checkout name")
+    raw = git_bytes("9b481f75858d438c4850ff317615abbd5f01d58e", ".gitea/scripts/runner-checkout.sh")
+    if sha(raw) != "1d19cba87fba4cd446b0a964a83917207f6fff62c83a287d67c84eba1f777e8c":
+        raise ValueError("changed shared checkout implementation")
+    body = raw.decode()
+    from_bootstrap = 'head_sha=$(git rev-parse HEAD)\n[[ "$head_sha" == "$GITHUB_SHA" ]]'
+    from_event = 'head_sha="$GITHUB_SHA"\n[[ "$head_sha" =~ ^[0-9a-f]{40}$ ]]'
+    checkout = 'git checkout --quiet --detach --force "$head_sha"'
+    if body.count(from_bootstrap) != 1 or body.count(checkout) != 1:
+        raise ValueError("unexpected shared checkout bind points")
+    body = body.replace(from_bootstrap, from_event).replace(
+        checkout, checkout + '\n[[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]'
+    )
+    lines = ["enter_oq_checkout() {", *("  " + line for line in body.splitlines()), "}",
+             "enter_oq_checkout " + lane, "unset -f enter_oq_checkout"]
+    return "\n".join("          " + line if line.strip() else "" for line in lines)
+
+
 def remote_workflow(count, *, name="Verify complete Tao refinements", group="oq-mub6-refined-serial", lane=LANE, index="TAO_JOB_INDEX", memory_mib=3072, prepare_only=False):
     first = f"""name: {name}
 on:
@@ -43,16 +64,11 @@ permissions:
 jobs:
 """
     steps = """    steps: &refinement_steps
-      - uses: https://gitea.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 1
-          sparse-checkout: .gitea/scripts
-          persist-credentials: false
-      - name: Replay named modules in the exclusive checkpointed numerical lane
+      - name: Acquire the authoritative OQ source and replay the named modules
         shell: bash
         run: |
           set -euo pipefail
-          source .gitea/scripts/runner-checkout.sh @LANE@
+          @CHECKOUT@
           if [[ -d "$runner_home/elan/bin" ]]; then export PATH="$runner_home/elan/bin:$PATH"; fi
           export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$runner_home/lake-cache}"
           export MATHLIB_CACHE_DIR="${MATHLIB_CACHE_DIR:-$runner_home/xdg-cache/mathlib}"
@@ -86,7 +102,7 @@ jobs:
           QATLAS_POOL_BUDGET_MIB: '24576'
           QATLAS_POOL_CPU: '4'
 """
-    steps = steps.replace("@LANE@", lane).replace("@INDEX@", index)
+    steps = steps.replace("          @CHECKOUT@", direct_checkout(lane)).replace("@INDEX@", index)
     if not 1024 <= memory_mib <= 3072:
         raise ValueError("unsupported runner allocation")
     steps = steps.replace("3221225472", str(memory_mib * 1024**2))
