@@ -1,0 +1,182 @@
+{
+  "actual_candidates": 240384,
+  "finished": "2026-12-01T16:04:48Z",
+  "gitea_job": 22594,
+  "named_modules": [
+    {
+      "elapsed_s": 38.01,
+      "finish": "2026-12-01T15:07:37.8293131Z",
+      "module": "TaoM12Transport",
+      "peak_rss_kib": 895996,
+      "source_sha256": "3d03fed3e5173120d621fe4eefdb32a2b48fc7dfeff44a16b5ddd95ea76db6e8",
+      "start": "2026-12-01T15:06:59.8095108Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 26952,
+      "actually_retained": 2936,
+      "elapsed_s": 423.45,
+      "finish": "2026-12-01T15:14:41.4356835Z",
+      "module": "TaoM12OriginalRange0",
+      "parent_rejected": 1216,
+      "peak_rss_kib": 1865924,
+      "raw_range": [
+        0,
+        31104
+      ],
+      "source_sha256": "374eea27b3af54776e342015f1bb4d92e67c69e743c58a5c6035b59c21193af7",
+      "start": "2026-12-01T15:07:37.9799882Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 27066,
+      "actually_retained": 3142,
+      "elapsed_s": 420.02,
+      "finish": "2026-12-01T15:21:41.6205770Z",
+      "module": "TaoM12OriginalRange1",
+      "parent_rejected": 896,
+      "peak_rss_kib": 1854820,
+      "raw_range": [
+        31104,
+        62208
+      ],
+      "source_sha256": "51f0d48393f3e3cc948524be7471b9e239a07cf33892c749d38dfedfabea2cfc",
+      "start": "2026-12-01T15:14:41.5902403Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 26971,
+      "actually_retained": 3189,
+      "elapsed_s": 415.52,
+      "finish": "2026-12-01T15:28:37.3273442Z",
+      "module": "TaoM12OriginalRange2",
+      "parent_rejected": 944,
+      "peak_rss_kib": 1854288,
+      "raw_range": [
+        62208,
+        93312
+      ],
+      "source_sha256": "e94108dd4f99475ef7f08b6753159aa8fcd75ac64211fad84f11a0b39a42a31b",
+      "start": "2026-12-01T15:21:41.7971879Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 27083,
+      "actually_retained": 2853,
+      "elapsed_s": 417.26,
+      "finish": "2026-12-01T15:35:34.7338263Z",
+      "module": "TaoM12OriginalRange3",
+      "parent_rejected": 1168,
+      "peak_rss_kib": 1857544,
+      "raw_range": [
+        93312,
+        124416
+      ],
+      "source_sha256": "2f5285d64ee205010a830ffa429bf2ffaa23ea85c20fff0eee23fa60cd6b8acc",
+      "start": "2026-12-01T15:28:37.4682626Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 27001,
+      "actually_retained": 3031,
+      "elapsed_s": 428.44,
+      "finish": "2026-12-01T15:42:43.3500506Z",
+      "module": "TaoM12OriginalRange4",
+      "parent_rejected": 1072,
+      "peak_rss_kib": 1869616,
+      "raw_range": [
+        124416,
+        155520
+      ],
+      "source_sha256": "a1cd0ac4860fa93ee09c81dba04eac5a3a87ff9e62ac2e37b731799cbcdc831f",
+      "start": "2026-12-01T15:35:34.8977044Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 27053,
+      "actually_retained": 3011,
+      "elapsed_s": 419.64,
+      "finish": "2026-12-01T15:49:43.1605309Z",
+      "module": "TaoM12OriginalRange5",
+      "parent_rejected": 1040,
+      "peak_rss_kib": 1884852,
+      "raw_range": [
+        155520,
+        186624
+      ],
+      "source_sha256": "1c4af4ab1a494fdbb9f15bd8ada0f799510252d1f46f902cb8135524645337e7",
+      "start": "2026-12-01T15:42:43.5118618Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 26929,
+      "actually_retained": 3007,
+      "elapsed_s": 435.49,
+      "finish": "2026-12-01T15:56:58.8346541Z",
+      "module": "TaoM12OriginalRange6",
+      "parent_rejected": 1168,
+      "peak_rss_kib": 1879412,
+      "raw_range": [
+        186624,
+        217728
+      ],
+      "source_sha256": "cac342b64fcf147ade04ab3859857a4413f1e6e96a01e159b0748336740a00c7",
+      "start": "2026-12-01T15:49:43.3327512Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "actually_rejected": 27089,
+      "actually_retained": 3071,
+      "elapsed_s": 430.45,
+      "finish": "2026-12-01T16:04:09.4457260Z",
+      "module": "TaoM12OriginalRange7",
+      "parent_rejected": 944,
+      "peak_rss_kib": 1868080,
+      "raw_range": [
+        217728,
+        248832
+      ],
+      "source_sha256": "977c8631645ccd7bc691763abbe0dbcd10aec084db95c0ed2bc6631ff107f1d3",
+      "start": "2026-12-01T15:56:58.9829877Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    },
+    {
+      "elapsed_s": 35.96,
+      "finish": "2026-12-01T16:04:45.5801655Z",
+      "module": "TaoM12AllOriginals",
+      "peak_rss_kib": 855180,
+      "source_sha256": "f0976f34b59d8467f9cc48be0534f7f16fd7763f2c067be6069538a5820581fa",
+      "start": "2026-12-01T16:04:09.6108004Z",
+      "supervisor_checkpoint": "75a795ae9afbfa39526cc8e8c48c61f57f6d50665218cbcd4134fbe110dda0d9"
+    }
+  ],
+  "public_qatlib_lock": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+  "raw_grid_size": 248832,
+  "rejected_by_template": 216144,
+  "result": "success",
+  "retained": 24240,
+  "run": 18656,
+  "scientific_commit": "59b296817afac8e25b6f478f4694096abf1c25eb",
+  "source_sha256": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCGraphColorCover.lean": "30c03e994f923acdd5013de6126462c31704ede5f727cc147d2d9d4778e5a54a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12AllOriginals.lean": "f0976f34b59d8467f9cc48be0534f7f16fd7763f2c067be6069538a5820581fa",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange0.lean": "374eea27b3af54776e342015f1bb4d92e67c69e743c58a5c6035b59c21193af7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange1.lean": "51f0d48393f3e3cc948524be7471b9e239a07cf33892c749d38dfedfabea2cfc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange2.lean": "e94108dd4f99475ef7f08b6753159aa8fcd75ac64211fad84f11a0b39a42a31b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange3.lean": "2f5285d64ee205010a830ffa429bf2ffaa23ea85c20fff0eee23fa60cd6b8acc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange4.lean": "a1cd0ac4860fa93ee09c81dba04eac5a3a87ff9e62ac2e37b731799cbcdc831f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange5.lean": "1c4af4ab1a494fdbb9f15bd8ada0f799510252d1f46f902cb8135524645337e7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange6.lean": "cac342b64fcf147ade04ab3859857a4413f1e6e96a01e159b0748336740a00c7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalRange7.lean": "977c8631645ccd7bc691763abbe0dbcd10aec084db95c0ed2bc6631ff107f1d3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12Transport.lean": "3d03fed3e5173120d621fe4eefdb32a2b48fc7dfeff44a16b5ddd95ea76db6e8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12TransportData.lean": "713c40f1638aeb6f5abfc51e8a5bcb8af51381b17894a1ff128ce89e4d2dae0d",
+    "lake-manifest.json": "8b628dcd681b17ccc64d9f7a5a6343991543dc47ea4a038c5282310115ce9ae6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "pursuits/mub6/notes/tao-m12-full-source-manifest.json": "e33753266369ee1d1db1ba49f2efa49d6b0976d72d3786749d13ff9ff05f7cf0",
+    "pursuits/mub6/notes/tao-m12-original-transport.bin.gz": "7538c23cff96b62ea385366adc959f4e369cf35243b34f35a859cba9de50d483",
+    "pursuits/mub6/notes/tao-rejection-profiles.json.gz": "781c8f99354a263ea9729e29c0ca7666031139fe9e71faef166270b07abae75c"
+  },
+  "started": "2026-12-01T15:05:03Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "verification_commit": "f7375ce6c4d90b2bcc2569dda5b556ade1e31206"
+}
