@@ -15,13 +15,18 @@
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
-| 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |\n| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。另一份较短的精确证书利用极点及其四条邻边，已经逐项复核全部 550,347 个极点，并把核验器与一个真实球的实数全称命题接通。[极点法与核内实例](routes/phase-atlas-polar-neighbors.md) |
+| 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |
+| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。另一份较短的精确证书利用极点及其四条邻边，已经逐项复核全部 550,347 个极点，并把核验器与一个真实球的实数全称命题接通。[极点法与核内实例](routes/phase-atlas-polar-neighbors.md) |
 | 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。已有整片 9 条和 3 条及最早的一个真实球冠通过连续全称 Lean 证明，包含一个有非零绕数的实例。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
 | 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
 
 [`greatest_three_iff_no_atlas_quartet`](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasMaximum.lean) 在 OQ 的 Lean 4.35 锁下已通过：右侧是上游两个 `Fin 3` 区块上的任意四个酉矩阵及所有相对 Gram 元素条件，左侧是六维完整列基的确切最大数。证明双向保持矩阵坐标，复用公开库的三基构造，并把任意四组以上的家族限制到四组。这个等价式把全域证书的数学责任精确地留在排除四组一侧。
 
 Tao 记录另有两项已核结果。对上游 cubic 指数表形成的整数 Gram 矩阵 $B=2J^\top J$，设 $P$ 为零行和、零列和子空间的正交投影。Lean 验证 $D=4B-36P$ 满足 $D^\top D=60D$，并由此证明对所有该子空间的实向量 $x$ 有 $x^\top Bx\ge9\|x\|^2$。这里的 $J$ 取十五对行 Gram 方程，条目与水平投影的整数恒等式由内核计算。接入上游 `Jac P ν` 的复指数和 Frobenius 范数定义还需要解析表示桥。另一路从上游 Arb 程序复原 155 个标签、70 条可能正交边并在 Lean 核实三着色：该图的团至多有 3 个顶点。仍须把任意满足无偏条件的连续向量送入相应标签，并证明正交向量落到互异且相邻的标签。[Gram 证书](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [Tao 图源、构造与核验](experiments/tao-clique/README.md)
+
+对 Tao 筛的五级网格，所有中点都可写成 $2πk/576$。Lean 用 64 项有理 Taylor 多项式和 π 的双边界证明每个复指数的绝对误差至多 $10^{-18}$，并从任意连续相位到中点的距离推出第一种删盒规则。粗网格中五个自由相位各取首格或末格的 32 个实盒已由内核排除。其余盒、后续各层筛选与正交边仍须连接。[Tao 相位筛的解析证明与具体盒](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean)
+
+原作者的 224 位 Arb 脚本重放了 seed 0 的整个 C1 检验；已保存两侧的中心、近逆、半径、函数值区间与导数区间。Lean 按原表证明水平及垂直两组区间各自给出的严格收缩界和中心残差界。给出的 12 个残差分量区间与 72 个导数区间，还需要对原始三角函数及整个闭球证明包含性。[种子原始区间](notes/no-four-mubs-seed0-center-sides.json.gz) · [双侧区间消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasCentersRegression.lean)
 
 独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。本轮成果和未闭合的义务保留在 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
 
