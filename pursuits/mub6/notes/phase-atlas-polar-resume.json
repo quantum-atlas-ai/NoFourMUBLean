@@ -12,11 +12,11 @@
     ],
     [
       513,
-      869
+      922
     ]
   ],
-  "last_completed_batch": 16,
-  "cloud_records": 455,
+  "last_completed_batch": 17,
+  "cloud_records": 508,
   "local_indices": [
     0,
     1892,
@@ -26,12 +26,12 @@
     2764,
     2772
   ],
-  "unique_spheres": 461,
+  "unique_spheres": 514,
   "released_spheres": 2776,
-  "next_batch": 17,
+  "next_batch": 18,
   "next_source_interval": [
-    869,
-    922
+    922,
+    968
   ],
   "requested_memory_mib": 2048,
   "first_supervisor_headroom_mib": 2036,
@@ -67,5 +67,11 @@
     "first_window_conclusion": "success",
     "first_window_max_process_rss_kib": 1260056,
     "first_window_elapsed_seconds": 761.61
+  },
+  "latest_window_measurement": {
+    "batch": 17,
+    "job": 23224,
+    "max_process_rss_kib": 1257876,
+    "elapsed_seconds": 759.6
   }
 }
