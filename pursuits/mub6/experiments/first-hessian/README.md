@@ -23,3 +23,9 @@ python3 pursuits/mub6/experiments/first-hessian/check_gram.py \
 ## 真实左逆与定点左逆的算子误差
 
 令 A 为两侧中心盒中的真实 30×21 法向 Jacobian，W 为其规范左逆，Wq 为已保存的定点候选。对任意实 30 维向量 y，Lean 核得 ‖(W−Wq)y‖₂ ≤ (31/20000)‖y‖₂。证明先用实际复数包围和冻结的 X 列差分别约束 630 个 Jacobian 系数，从而得到 A 与精确有理中点的算子误差 301/10⁶。精确有理 Gram 恒等式和余量平方和还给出候选正规方程的算子误差 15/10⁹。两项均在 Lean 中转移到实数并代入规范左逆的扰动定理。[真实左逆误差证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstInverseGap.lean) · [完整源闭包核验回执](inverse-gap-verification.json)
+
+## 真实三阶导数与定点候选的差
+
+对两侧中心盒中的实际平坦矩阵 H 以及任意单位四维方向 p，比较两条三阶输出。真实输出使用规范左逆、H 的复行权重、真实切向量 A 和真实加速度 B。候选输出使用定点左逆 Wq、原中心中点的复行权重、由原切向提案得到的 A₀，以及由定点 Z₂ 和冻结矩阵 X 得到的 B₀。[发布程序的行求和与导数](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/cert/wholeball.py#L185-L212)
+
+在 t＝0，三阶导数有一个系数为 −3 的双线性项和一个含 −i 的三线性项。逐项更换左逆、行权重、切向量与曲率后，双线性差至多约 0.042827955，三线性差至多约 0.013986075。加上前项的系数 3，精确有理上界为 22795189935931931/160000000000000000，严格低于 0.143。[导数展开和误差预算](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCubicPerturbation.lean) · [真实单位方向上的三阶比较](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicGap.lean) · [源码闭包和成功回执](cubic-gap-verification.json)
