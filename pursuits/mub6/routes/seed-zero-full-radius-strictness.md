@@ -153,3 +153,7 @@ $$W-V=-WEV+(A^TA)^{-1}E^TP.$$
 ### 规范逆扰动的 Lean 定理
 
 Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递。任意位于原 Jacobian 参考盒内的 $A,B$，若 $\|A-B\|_2\le301/10^6$ 且定点矩阵 $W_0$ 满足 $\|B^T-(B^TB)W_0\|_2\le15/10^9$，则 $\|(A^TA)^{-1}A^T-W_0\|_2\le31/20000$。证明给出正交投影与剩余投影对向量均不扩张，并用 $(A^TA)^{-1}=WW^T$ 控制逆 Gram。这里尚需把外部的真实矩形两项算术界绑定到此定理。2026-12-02 上海时间，Lean 4.35.0 共享池单核、4 GiB 限额按各源作用域联编通过，153.77 秒、3,449,904 KiB，严格公理白名单通过，SHA256 `32a8a0e372185c8c8392ed1a3edb1715cb03cd760b2d8e72b89d1d943f186999`。[扰动定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInversePerturbation.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InversePerturbationRegression.lean)
+
+### 二次预测曲线上的一至五阶真实导数
+
+对每一对行和六个复权重 $z_k$，直接微分 $\sum_k z_k\exp(i(a_kt+b_kt^2/2))$。Lean 在任意实数 $t$ 判定了连续五次的真实导数关系。瞬时速度记为 $s=a+bt$，则各阶除去公共指数的多项式系数依次为 $1,is, ib-s^2,-3bs-is^3,s^4-3b^2-6ibs^2,10bs^3+is^5-15ib^2s$。这给出上文三阶张量中三项二次–一次混合项、四阶的 $6,3$ 和五阶的 $10,15$ 系数来源。2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额下按独立作用域联编 55.86 秒、1,312,248 KiB，严格三公理白名单。核输入 SHA256 `46e30f90c862727db2b68ee86ae527942378a5ee6d8e8c0a7292ccb62ef5a023`。[复数曲线及六项真实导数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean) · [五阶消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PredictorJetsRegression.lean)
