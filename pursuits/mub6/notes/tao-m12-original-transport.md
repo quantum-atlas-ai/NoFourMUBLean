@@ -1,0 +1,38 @@
+# Tao 筛在 12 等分层的全部原始盒与连续删盒模板
+
+将原始五位坐标 $(b_0,\ldots,b_4)$ 按高位在前解释为 12 进制数 $n$，可直接查询 $0\le n<248832$ 的每一个盒。原筛只测试 6 等分层存活父盒的孩子。[完整源编号证书](tao-m12-original-transport.bin.gz)
+
+| 条目 | 个数 | 所存证据 |
+|---|---:|---|
+| 6 等分层已删父盒的孩子 | 8,448 | 用逐坐标 $b_i/2$ 向下取整的 6 进制编号查询真实父级存活表 |
+| 12 等分层实际保留 | 24,240 | 原程序返回数组中的下标，逐条映回原始编号 |
+| 12 等分层实际删除 | 216,144 | 列、已核模板下标、五坐标置换、共轭位和可重构的五个整数绕数 |
+| 原始域合计 | 248,832 | 每个编号恰有一个记录 |
+
+使用已收录的[整数筛](../experiments/tao-clique/integer_sieve.py)，依照原父盒顺序产生每个父盒的 32 个孩子，再按原有的六列顺序选择第一个能严格删盒的列。6 等分层 7,512 个父项的原顺序 JSON 摘要为 `9a2ff973a961d102884a3e6af43bdfd564a3fd0b28579b8044c0bf7136c0d5cb`，12 等分层 24,240 个保留项为 `971664f0f492de431b08f7969c3068befb3e2410eaeb9fd144adc6cf09369aea`。两者与发布数据一致。逐盒选择的列是此次精确回放的见证。[原始集合回执](../experiments/tao-clique/graph.json) · [完整提取与查询](../experiments/tao-clique/m12_transport.py)
+
+对于源坐标 $b$、所选列的指数 $e$，先按 $(b_i-4e_i)\bmod12$ 排序；在排序结果与倒序共轭 $11-d$ 中选字典序较小者。相等时保留直接排序，坐标相等时按原下标稳定排序。排序或倒序产生实际置换 $p$。对每个 $i$ 重算整数 $w_i$ 并核查
+
+$$
+3(2b_{p(i)}+1)-24e_{p(i)}
+ = s\,3(2d_i+1)+72w_i,\qquad s\in\{-1,1\}.
+$$
+
+这些等式逐项就是连续转移 `TaoBoxes.original_of_matches` 在 $m=12$ 时使用的 `Matches`。Lean 从记录中读取实际列和 747 种已核模板的下标。120 个置换的正向与逆向表均有全称逆律。绕数由左、右两个整数之差除以 72 取得，内核同时要求余数为零。[有限匹配检查器](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12Transport.lean) · [连续转移](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoBoxProfiles.lean)
+
+逐条回放完整 240,384 个实际输入后，二进制证书的未压缩 SHA-256 为 `ceebe62d82bd66f9424e92d28e18f3edc98338b4e9315f586ab861f07cc691b6`，固定 gzip 的 SHA-256 为 `7538c23cff96b62ea385366adc959f4e369cf35243b34f35a859cba9de50d483`。原模板压缩包 SHA-256 为 `781c8f99354a263ea9729e29c0ca7666031139fe9e71faef166270b07abae75c`。实际压缩证书占 695,450 字节。编号 0 的父盒已删，编号 52 是原数组的第 0 个保留项，编号 4 由第 0 列映到第 0 个已核模板。编号 67 的五位坐标为 $(0,0,0,5,7)$，在第 1 列使用模板 234、倒序置换、共轭及绕数 $(0,0,0,0,1)$。全域 216,144 次删除实际使用了全部 747 个模板，其中 108,158 条取共轭。
+
+本地 Lean 4.35.0 对完整 `[0,1024)` 区间核验了 894 个真实拒绝、74 个实际保留和 56 个已删祖先；该区间包含全部六种列选择、281 种不同模板及 164 个共轭见证。连续四片的核内时间为 12.977 秒，监督调用耗时 57.91 秒，峰值 RSS 为 1,136,528 KiB。全域划为八个不重叠的实际模块，每片覆盖连续 31,104 个编号，各自以最多 256 个编号切分布尔计算。全域消费者按源编号选择对应的区间定理。[首个完整区间](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12OriginalPilot.lean) · [八片源文件摘要](tao-m12-full-source-manifest.json) · [全域消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12AllOriginals.lean)
+
+本仓使用相同的 747 个连续模板声明及其原验证定理，将每个证书的等级和五个坐标逐一对齐上述目录。本地 Lean 4.35.0 按真实依赖的源码合并重放了 747 个既有数值证书和全部 3,735 个坐标等式，随后通过起始 1,024 个原始输入的连续闭盒消费者及公理白名单。严格警告模式退出码为 0，监督调用用时 345.13 秒，峰值 RSS 为 2,789,180 KiB。整个源域的闭盒消费者还需要八片全域证明在同一次构建中成功导入。[747 个模板的连续消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12PhysicalProfiles.lean) · [全部原始闭盒](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12FullPhysical.lean)
+
+从 OQ 仓根复核指定编号，或者重新生成全域命名模块与清单。
+
+```bash
+dir=pursuits/mub6/experiments/tao-clique
+data=pursuits/mub6/notes/tao-m12-original-transport.bin.gz
+python3 -B "$dir/m12_transport.py" lookup "$data" 52
+python3 -B "$dir/m12_transport.py" replay /tmp/m12-original-transport.bin.gz
+python3 -B "$dir/export_m12_transport_lean.py" "$data" full /tmp/m12-ranges /tmp/m12-ranges.json
+python3 -B "$dir/export_m12_transport_lean.py" "$data" physical /tmp/m12-physics
+```
