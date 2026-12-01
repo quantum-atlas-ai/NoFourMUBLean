@@ -31,10 +31,12 @@ def PairEntry.check (e : PairEntry) : Bool :=
     e.witness.rejectsO = !((orth e.a).testBit e.b.val) ∧
     e.witness.rejectsU = !((cross e.a).testBit e.b.val))
 
-def PairEntry.Physical (e : PairEntry) : Prop :=
-  ∀ f g : Fin 6 → ℂ, (label e.a).contains f → (label e.b).contains g →
-    ((orth e.a).testBit e.b.val = false → (∑ i, star (f i)*g i) ≠ 0) ∧
-    ((cross e.a).testBit e.b.val = false → Complex.normSq (∑ i, star (f i)*g i) ≠ 6)
+def labelsPhysical (a b : Fin 741) : Prop :=
+  ∀ f g : Fin 6 → ℂ, (label a).contains f → (label b).contains g →
+    ((orth a).testBit b.val = false → (∑ i, star (f i)*g i) ≠ 0) ∧
+    ((cross a).testBit b.val = false → Complex.normSq (∑ i, star (f i)*g i) ≠ 6)
+
+def PairEntry.Physical (e : PairEntry) : Prop := labelsPhysical e.a e.b
 
 theorem PairEntry.sound (e : PairEntry) (h : e.check = true) : e.Physical := by
   obtain ⟨_,num,align,oo,uu⟩ := of_decide_eq_true h
