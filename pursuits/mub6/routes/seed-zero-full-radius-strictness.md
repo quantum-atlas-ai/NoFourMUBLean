@@ -167,3 +167,9 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 把发布的四个参数、21 个法向未知量分别置于欧氏空间。联合正规方程逐项计算 15 组加权复相位和，相位为切向一次项、二次预测项一半、以及正规线性项之和；再按原顺序取 15 个实部与 15 个虚部并左乘 $W$。Lean 已证明该联合映射处处实解析。在原保守半径上，只要真实联合映射满足校准的统一正规导数界和原点残差界，严格自映射余量就把每个闭盒中的投影零点放入开盒。正规偏导与恒等算子的距离小于 1，因而可逆。隐函数定理在每个点产生局部解析解，来源闭盒里的唯一性使这些解给出同一个选择函数。这个函数在整个闭参数球连续，在开球实解析，并在每一点满足真实正规方程。此定理将正常方程参数化的解析性与粘合从数值待验条件中消去。实际 $W,U,H_2$ 的统一导数界和原点 Taylor 残差仍需交给该消费者。[严格开盒与解析图](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAnalyticGraph.lean) · [实际联合正规方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalNormalMap.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 以共享池单核、4 GiB 限额按文件作用域联编通过，含等待墙钟 318.97 秒，峰值 RSS 1,440,884 KiB。最后声明 `PhysicalNormalMap.calibrated_graph` 及全部消费者只列三项标准公理，总输入 SHA256 为 `f6ef99932058e9b610f9475f9e9fc9d6e2cbc9f62ed3c8904fcbd77b5fae1b5c`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6AnalyticProjectedGraphRegression.lean)
+
+### 正规方程原点残差的完整 Taylor 系数
+
+对任意 15 组复相位和及 $21\times30$ 实矩阵 $W$，Lean 将 15 个实部和 15 个虚部按发布顺序打包，以 $W$ 投影到真正的 21 维欧氏空间，并证明其范数平方就是 21 项实坐标平方和。任意实参数处，前一阶投影曲线的导数均等于后一阶投影曲线。若中心零、一、二阶投影为零，三、四阶中心范数受 $t_3,t_4$ 控制且整个参数线段上的五阶范数不超过 $L_5$，则在 $0\le t\le r$ 上，真实向量的范数至多 $t_3t^3/6+t_4t^4/24+L_5t^5/120$。证明依次积分五个有导数的向量范数界，保留了因子 $5!$。这将预算表中的原点残差接到真实相位与 $W$ 投影曲线，仍须对源 $(U_e,H_2)$ 的具体张量应用现有界。[Banach 值余项](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorRemainder.lean) · [真实投影曲线](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedPredictor.lean)
+
+2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额联编 136.13 秒，峰值 RSS 1,412,852 KiB，具名投影余项和各级消费者均仅列三项标准公理。联编输入 SHA256 `27d8c9c80287258316666fda67fa7174f7d971b77269db9ec6eebfa2d8185b49`。[五阶余项消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PredictorRemainderRegression.lean) · [实际投影消费者](../../../verification/QatlibOpenQuestionsTests/MUB6ProjectedPredictorRegression.lean)
