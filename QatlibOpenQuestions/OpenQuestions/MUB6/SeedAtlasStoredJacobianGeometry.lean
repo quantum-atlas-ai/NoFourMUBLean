@@ -52,6 +52,10 @@ private theorem sum_variation (f : I6 → ℝ) (i : K) (j : N) :
   simp only [linearGram,variation]
   split_ifs <;> simp_all
 
+theorem sum_variation_general (f : K → I6 → ℝ) (i : K) (j : N) :
+    (∑ k, f i k * variation (rowIndex i) j k) = linearGram f i j := by
+  simpa only [linearGram] using sum_variation (f i) i j
+
 /-- Along any normal phase displacement, these are the real (rows 0–14) and imaginary
 (rows 15–29) parts of the fifteen overlaps of pairs of rows of the phase matrix. -/
 noncomputable def gramCurve (q : Matrix I6 I6 ℝ) (i : K) (v : I6 → ℝ) (t : ℝ) : ℝ :=

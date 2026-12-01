@@ -53,3 +53,13 @@ $\|w^{\otimes k}\|_F=\|w\|_2^k$。逐项 Cauchy–Schwarz 给出第 $k$ 个 Tayl
 上游整球附录方程 (2) 要求 $\|D^2\Phi\|\le2\sqrt3$、$\|D^3\Phi\|\le2\sqrt6$。现用真实的十五组行内积、每组的六个复指数和证明这两个界对所有 $6\times6$ 实相位矩阵都成立。`gramCurve_derivative` 确认沿真实相位矩阵方向的一次微分在每项乘 $i(v_{ak}-v_{bk})$，`d2_gram`、`d3_gram` 对任意给出的两个或三个方向取得相应的混合导数。实部、虚部各算一次的 30 维平方范数恰等于十五个复数模平方的和。[全部源行次序、微分和全局估计](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGramVariation.lean) · [上游全域 Hessian 附录](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/theorems/Z_completion_hessian/Z_completion_hessian_return/THEOREM.md)
 
 对任一方向 $v$ 及行对 $p=(a,b)$，将 $e_p(v)=\sum_k(v_{ak}-v_{bk})^2$ 与全矩阵能量 $E(v)=\sum_{ik}v_{ik}^2$ 比较。求和恒等式给 $\sum_pe_p(v)\le6E(v)$，单对满足 $e_p(v)\le2E(v)$。对每一行对做 Cauchy–Schwarz 后按行对求和，二次与三次平方范数的上界常数分别为 12 和 24。开方后得到附录所需常数。2026-12-01 原锁 Lean 4.35.0 在共享池单核、4 GiB 限额下打开全源 `warningAsError true`，通用定理及严格消费者 57.47 秒联编通过，峰值 RSS 1,308,312 KiB。此结果覆盖所有源记录使用的未投影算子；每个实际左逆 $W$ 的范数以及局部高阶预测误差需分别核验。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6GlobalGramDerivativeRegression.lean)
+
+### 两个精确侧根、完整 36 个复数元素与中心正规左逆
+
+`exact_two_roots_normal_gram` 在 Lean 中选出实际水平和垂直方程的两个根，使用各自的 $B,C$ 以及发布中心 $E$，按上游公式迫定 $D=-CE^*(B^*)^{-1}$。对由这四块组成的真实 $H$ 定义 15 个行对的实虚导数，每列都沿原 21 个冻结正规方向直接微分。已核结论为 $A=J(H)X$ 的 $A^TA$ 正定、行列式非零以及 $((A^TA)^{-1}A^T)A=I_{21}$。这一步把前节的参考相位邻域推进到由精确方程根确定的中心本身。[真实块的全称包络](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasActualCenterBlocks.lean) · [导数与存在性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasExactCenterGram.lean)
+
+验证器从未改的上游运行截取 36 个中心复数及 9 个近似逆元素，分别舍入到 $2^{-31}$。靠核内三角轨迹约束前三块中每个实部、虚部的误差 $\le2^{-29}$，然后以 $D_0,Y$ 为候选检查 $R=-CE^*-D_0B^*$ 与 $I-B^*Y$。源输入给出的复矩形模上界分别都小于 $2^{-20}$ 与 $1/24$，每个 $|Y_{ij}|\le1$。等式 $D-D_0=RY+(D-D_0)(I-B^*Y)$ 与逐行最大模比较给出全部 9 个迫定值的复数模误差 $\le2^{-18}$。36 个复数都已进入 $2^{-18}$ 坐标矩形，逐项检查 $H_{ak}\overline{H_{bk}}$ 的实、虚部验证真实正规矩阵所需的输入。[真实数值输入](../notes/seed0-forced-completion-points.json) · [原运算提取与定点化](../experiments/capture_wholeball_completion.py) · [正规校正的四块界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasForcedCompletion.lean)
+
+已知 $BB^*=6I-EE^*$、$C^*C=6I-E^*E$ 且 $B,C$ 可逆时，完整矩阵还满足 $HH^*=H^*H=6I$。证明先将 $E^*B+C^*D$ 右乘 $B^*$ 化为零，再利用 $(CC^*+DD^*)C=6C$ 和 $C$ 可逆得到最后一个行块；列等式随即成立。精确双侧根在原坐标半径 $2^{-113}$ 的整个子椭球上提供了这一假设的实例。右下角九个元素各自的单位模仍须结合匹配平坦性，整半径上的相位误差也仍须独立验证。[完整矩阵行列正交性](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCompletionGram.lean)
+
+2026-12-01 锁定 Lean 4.35.0 在共享池单核、4 GiB 限额下开启全源 `warningAsError true`，相同输入 SHA256 `14f9514960d94392ee3f762fe0ef0167bd28394ad37014a509f768eca58958cd` 通过。墙钟 233.93 秒，峰值 RSS 3,331,544 KiB。严格消费者逐项核对迫定块、完整矩阵、正规导数与两根结论，公理仅 `propext`、`Classical.choice`、`Quot.sound`。[严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6ExactPhysicalGramRegression.lean)

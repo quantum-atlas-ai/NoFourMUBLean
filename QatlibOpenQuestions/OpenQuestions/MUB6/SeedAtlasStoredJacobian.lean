@@ -82,7 +82,7 @@ def linearGram {R : Type*} [Field R] (coef : K → I6 → R) (i : K) (j : N) : R
 noncomputable def actualJac (q : Matrix I6 I6 ℝ) : Matrix K N ℝ :=
   linearGram fun i k => trigWeight (isImag i) (angle q (rowIndex i) k)
 
-private theorem linear_cast (v : K → I6 → ℚ) (i : K) (j : N) :
+theorem linear_cast (v : K → I6 → ℚ) (i : K) (j : N) :
     ((linearGram v i j : ℚ) : ℝ) = linearGram (fun u k => (v u k : ℝ)) i j := by
   unfold linearGram
   split_ifs <;> push_cast <;> rfl
@@ -97,18 +97,35 @@ private theorem angle_diff (q : Matrix I6 I6 ℝ) (s : Matrix I6 I6 ℚ)
   obtain ⟨h7,h8⟩ := abs_le.mp (h (rows p).2 0)
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
-private theorem linear_diff (v w : K → I6 → ℝ) (h : ∀ i k, |v i k-w i k|≤1/1024) (i : K) (j : N) :
-    |linearGram v i j-linearGram w i j|≤1/256 := by
-  have bound : |(∑ k, v i k)-(∑ k, w i k)|≤6/1024 := by
+theorem linearGram_lipschitz (v w : K → I6 → ℝ) (e : ℝ) (h : ∀ i k, |v i k-w i k|≤e) (i : K) (j : N) :
+    |linearGram v i j-linearGram w i j|≤4*e := by
+  have bound : |(∑ k, v i k)-(∑ k, w i k)|≤6*e := by
     rw [← Finset.sum_sub_distrib]
     calc
       _ ≤ ∑ k, |v i k-w i k| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _ : I6, (1:ℝ)/1024 := Finset.sum_le_sum (fun k _ => h i k)
+      _ ≤ ∑ _ : I6, e := Finset.sum_le_sum (fun k _ => h i k)
       _ = _ := by norm_num
   have v0 := abs_le.mp (h i (NormalBasis.freeCell j).2.succ)
   have s0 := abs_le.mp bound
+  have he := (abs_nonneg _).trans (h i 0)
   unfold linearGram
   split_ifs <;> apply abs_le.mpr <;> constructor <;> linarith
+
+private theorem linear_diff (v w : K → I6 → ℝ) (h : ∀ i k, |v i k-w i k|≤1/1024) (i : K) (j : N) :
+    |linearGram v i j-linearGram w i j|≤1/256 := by
+  have b := linearGram_lipschitz v w (1/1024) h i j
+  linarith only [b]
+
+/-- Every list of real Gram coefficients in the checked component boxes supplies a
+rectangular Jacobian accepted by the same rational rank criterion. -/
+theorem entry_box_of_coefficients (ref : Matrix K N ℚ) (r : K → I6 → ℚ) (v : K → I6 → ℝ)
+    (binding : ∀ i j, ref i j=linearGram r i j)
+    (close : ∀ i k, |(r i k:ℝ)-v i k|≤1/1024) :
+    ∀ i j, |lift ref i j-linearGram v i j|≤1/256 := by
+  intro i j
+  change |(ref i j:ℝ)-linearGram v i j|≤1/256
+  rw [binding,linear_cast]
+  exact linear_diff _ _ close i j
 
 /-- An arbitrary real phase matrix in the explicit closed neighborhood has its
 full normal Jacobian in the component box tested by Gershgorin. -/
