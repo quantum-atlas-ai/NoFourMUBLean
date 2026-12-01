@@ -1,7 +1,6 @@
 module
 
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasJoinedSeedGerm
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedPhaseError
+import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceEnclosure
 import Lean.Util.CollectAxioms
 
 set_option autoImplicit false
@@ -19,7 +18,8 @@ run_cmd do
       ``NormalBasis.matched_germ,``ProjectedGram.physical_zero,
       ``MatchedChart.calibrated_physical_chart,
       ``ContinuousPhaseLift.physical_phase_germ,``JoinedSeedGerm.whole_ball_from_seed_blocks,
-      ``MatchedPhaseError.phase_error] do
+      ``MatchedPhaseError.phase_error,
+      ``SourceChartCoordinates.seed_chart,``SourceEnclosure.calibrated_enclosure] do
     for a in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains a do
         throwError "{n} uses {a}"
