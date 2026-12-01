@@ -1,0 +1,34 @@
+# 用极点与相邻边核验四维球冠覆盖
+
+源证书用每个球冠的整数法向量 $v_i$、正 dyadic 高度 $h_i$ 和四元指标表描述边界。以下方法直接检查局部数据，避免先证明外部程序正确枚举了凸包的所有面。设 $P=\{y\in\mathbb R^4:v_i\cdot y\le h_i,\ \forall i\}$。目标是对每个单位向量 $x$ 找到 $v_i\cdot x\ge h_i$ 的冠。[上游证书格式，§4a](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/FORMAT.md)
+
+## 有限证书蕴含任意连续方向被覆盖
+
+令非空有限表 $S$ 的成员 $s$ 带四个激活方程 $A_s s=b_s$。对每个 $j=0,1,2,3$，给出同表中的邻点 $t_j$，要求 $t_j$ 保留另外三个等式并严格释放第 $j$ 个，即 $a_j\cdot t_j<b_j$。还要求所有表列点 $s$ 满足 $s\cdot s<1$。
+
+若某个单位向量 $x$ 避开所有闭冠，则对所有 $i$ 有 $v_i\cdot x<h_i$。选取表中使 $x\cdot s$ 最大的 $s$。对四个邻点设 $\delta_j=b_j-a_j\cdot t_j>0$，以 $(s-t_j)/\delta_j$ 为第 $j$ 列组成矩阵 $D$。激活平面与邻点的相交关系给出 $A_sD=I_4$，所以 $DA_s=I_4$。极大性给出 $x^{\mathsf T}D\ge0$（逐项），未命中球冠给出 $A_s(x-s)<0$（逐项），从而
+\[
+ x\cdot(x-s)=x^{\mathsf T}D A_s(x-s)\le 0 .
+\]
+于是 $0\le\|x-s\|^2\le s\cdot s-x\cdot x<0$，矛盾。按半径除以任意 $r>0$ 即得原始半径球冠。严格实证 $s\cdot s<1$ 足以完成论证。若改用弱不等式，最后须推出 $x=s$ 并用任一激活等式排除严格未命中。
+
+## 发布数据的核查范围
+
+在原始证书 SHA-256 `33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf` 上，从每个四元组的四个整数齐次平面求带符号余子式向量，约为正分母的最简齐次坐标。程序直接对每个激活平面回代，按三元指标生成邻接，对两端分别检查被释放平面的严格松弛。它同时核对重复条目、退化交点、球范数和未配对的三元组。[全量检查程序](../experiments/check_seed_atlas_polar_neighbors.py) · [全部逐记录回执](../notes/phase-atlas-polar-neighbor-check.json.gz)
+
+| 实际输入 | 所有 2,775 个 seed 加 Fourier 边界球 | Fourier 边界球 |
+| --- | ---: | ---: |
+| 球冠数 | 117,391 | 19,611 |
+| 四元组交点数 | 550,347 | 120,258 |
+| 恰有两个端点的三元组数 | 1,100,694 | 240,516 |
+| 两端分别核验的严格释放关系数 | 2,201,388 | 481,032 |
+| 范数恰为 1 的交点数 | 0 | 0 |
+| 最简齐次整数的最大位数 | 158 | 97 |
+
+运行 `python3 -B pursuits/mub6/experiments/check_seed_atlas_polar_neighbors.py --jobs 2 --report /tmp/mub6-polar.json`。2026-12-01 实测 2,776 份全数通过，墙时 36.31 秒、用户态 67.28 秒。相比[立方体面的树证书](phase-atlas-cap-coverage.md)，这条路线用 550,347 个交点替代 15,894,778 个叶盒。前述时间只对应精确 Python 算术；每个球的转移、图包络、Stage C 排除和 Tao/Fourier 输入均有独立的核验义务。
+
+## Lean 连续定理与首个完整实例
+
+`hits_of_directed_neighbors` 对有限顶点表证明上述最大化论证。`hits_of_integer_neighbors` 把正分母、平方范数、激活等式与邻边松弛的整数测试，变为对所有实数半径 $r>0$、所有满足 $\sqrt{\sum w_i^2}=r$ 的 $w$ 的球冠覆盖。零基编号 2764 的 6 个冠、8 个顶点和 32 条定向边已用 `by decide +kernel` 逐项求值；`seed2764_polar_covers` 返回原列表的冠编号。原 OQ 锁下实际联编与公理查询通过，公理为 `propext`、`Classical.choice`、`Quot.sound`。该实例联编含基础源码和监督器墙时 64.53 秒，峰值 RSS 1,282,984 KiB。[通用定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarCover.lean) · [原始数值实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarPilot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasPolarRegression.lean)
+
+`python3 -B pursuits/mub6/experiments/export_seed_atlas_polar.py seed 2764 /tmp/PolarPilot.lean` 从归档的原始 cap 和四元组重新导出该例的完整 Lean 源文件。[实例导出器](../experiments/export_seed_atlas_polar.py)
