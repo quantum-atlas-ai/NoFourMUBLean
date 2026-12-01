@@ -5,6 +5,7 @@ the pinned input and output to the ordered (seed, cap, transfer group, target,
 winding) identifiers. Join manifest runs with --check-partition before claiming
 complete index coverage. A real-kernel replay receipt is a separate requirement.
 """
+
 import argparse
 import hashlib
 import json
@@ -18,89 +19,160 @@ LIB = "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer"
 def keys(raw, start, stop):
     items = []
     for src in range(start, stop):
-        seed = raw['seeds'][src]
-        for pos, cap in enumerate(seed['caps']['caps']):
-            group = cap['group_index']
-            transfer = seed['transfers'][group]
-            if transfer['kind'] == 'T0':
-                items.append([src, pos, group, transfer['target'], transfer['wind']])
+        seed = raw["seeds"][src]
+        for pos, cap in enumerate(seed["caps"]["caps"]):
+            group = cap["group_index"]
+            transfer = seed["transfers"][group]
+            if transfer["kind"] == "T0":
+                items.append([src, pos, group, transfer["target"], transfer["wind"]])
     return items
 
 
+def geometry_digest(raw, item):
+    """Bind all exact inputs used by this transfer without reserializing floating-point values."""
+    src, cap, group, dst, _ = item
+    ball = raw["seeds"][src]
+
+    def geometry(seed):
+        return {field: seed[field] for field in ("o", "r", "theta0", "Mth")}
+
+    data = [
+        item,
+        geometry(ball),
+        geometry(raw["seeds"][dst]),
+        ball["caps"]["caps"][cap],
+        ball["transfers"][group],
+    ]
+    encoded = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def make_shard(raw, start, stop, output, manifest):
-    if not 0 <= start < stop <= len(raw['seeds']):
-        raise ValueError('invalid half-open seed range')
+    if not 0 <= start < stop <= len(raw["seeds"]):
+        raise ValueError("invalid half-open seed range")
     items = keys(raw, start, stop)
-    scopes = [f'Seed{seed}Cap{cap}' for seed, cap, *_ in items]
-    ns = f'{LIB}.Shard{start}to{stop}'
-    chunks = ['module', '', f'public import {LIB}Shards', 'public import Mathlib.Analysis.Real.Pi.Bounds',
-              'import Lean.Util.CollectAxioms', '', 'public section', '']
+    scopes = [f"Seed{seed}Cap{cap}" for seed, cap, *_ in items]
+    ns = f"{LIB}.Shard{start}to{stop}"
+    chunks = [
+        "module",
+        "",
+        f"public import {LIB}Shards",
+        "public import Mathlib.Analysis.Real.Pi.Bounds",
+        "import Lean.Util.CollectAxioms",
+        "",
+        "public section",
+        "",
+    ]
     for (seed, cap, *_), scope in zip(items, scopes):
         module = lean_module(raw, seed, cap)
-        chunks.append(module[module.index('namespace '+LIB+'.'+scope):])
-    chunks.extend([f'namespace {ns}', '', 'open Finset', ''])
+        chunks.append(module[module.index("namespace " + LIB + "." + scope) :])
+    chunks.extend([f"namespace {ns}", "", "open Finset", ""])
     names = []
     for (seed, cap, group, target, winding), scope in zip(items, scopes):
-        name = f'row{seed}cap{cap}'
+        name = f"row{seed}cap{cap}"
         names.append(name)
-        vec = '!['+', '.join(map(str, winding))+']'
+        vec = "![" + ", ".join(map(str, winding)) + "]"
         if any(winding):
-            normal, theorem = scope+'.Lower.normal', scope+'.maps_inside_pi'
-            image = (f'(1 - {scope}.piWeight) * (∑ i, ({scope}.Lower.targetMap r i : ℝ) * z i) + '
-                     f'{scope}.piWeight * (∑ i, ({scope}.Upper.targetMap r i : ℝ) * z i)')
+            normal, theorem = scope + ".Lower.normal", scope + ".maps_inside_pi"
+            image = (
+                f"(1 - {scope}.piWeight) * (∑ i, ({scope}.Lower.targetMap r i : ℝ) * z i) + "
+                f"{scope}.piWeight * (∑ i, ({scope}.Upper.targetMap r i : ℝ) * z i)"
+            )
         else:
-            normal, theorem = scope+'.Exact.normal', scope+'.Exact.maps_inside'
-            image = f'∑ i, ({scope}.Exact.targetMap r i : ℝ) * z i'
-        chunks.extend([f'noncomputable def {name} : {{r : Entry // r.Holds}} :=',
-                       f'  ⟨⟨{seed}, {cap}, {group}, {target}, {vec}, {normal},',
-                       f'    (fun z r => {image})⟩, {theorem}⟩', ''])
-    locators = [f'({src}, {pos}, {grp}, {dst}, [{", ".join(map(str,w))}])'
-                for src,pos,grp,dst,w in items]
-    chunks.extend(['noncomputable def certified : List {r : Entry // r.Holds} :=',
-                   '  ['+', '.join(names)+']', '', 'noncomputable def entries : List Entry := certified.map Subtype.val',
-                   '', 'theorem keys_eq : entries.map Entry.key =',
-                   '    ['+', '.join(locators)+'] := by rfl',
-                   '', 'theorem all_entries (r : Entry) (hr : r ∈ entries) : r.Holds := by',
-                   '  exact all_certified certified r hr', '',
-                   'run_cmd do', '  let allowed := [``propext, ``Classical.choice, ``Quot.sound]',
-                   '  for axiomName in (← Lean.collectAxioms ``all_entries) do',
-                   '    unless axiomName ∈ allowed do throwError "unapproved axiom: {axiomName}"',
-                   '', '#print axioms all_entries', f'end {ns}', ''])
-    text='\n'.join(chunks)
+            normal, theorem = scope + ".Exact.normal", scope + ".Exact.maps_inside"
+            image = f"∑ i, ({scope}.Exact.targetMap r i : ℝ) * z i"
+        chunks.extend(
+            [
+                f"noncomputable def {name} : {{r : Entry // r.Holds}} :=",
+                f"  ⟨⟨{seed}, {cap}, {group}, {target}, {vec}, {normal},",
+                f"    (fun z r => {image})⟩, {theorem}⟩",
+                "",
+            ]
+        )
+    locators = [f"({src}, {pos}, {grp}, {dst}, [{', '.join(map(str, w))}])" for src, pos, grp, dst, w in items]
+    chunks.extend(
+        [
+            "noncomputable def certified : List {r : Entry // r.Holds} :=",
+            "  [" + ", ".join(names) + "]",
+            "",
+            "noncomputable def entries : List Entry := certified.map Subtype.val",
+            "",
+            "theorem keys_eq : entries.map Entry.key =",
+            "    [" + ", ".join(locators) + "] := by rfl",
+            "",
+            "theorem all_entries (r : Entry) (hr : r ∈ entries) : r.Holds := by",
+            "  exact all_certified certified r hr",
+            "",
+            "run_cmd do",
+            "  let allowed := [``propext, ``Classical.choice, ``Quot.sound]",
+            "  for axiomName in (← Lean.collectAxioms ``all_entries) do",
+            '    unless axiomName ∈ allowed do throwError "unapproved axiom: {axiomName}"',
+            "",
+            "#print axioms all_entries",
+            f"end {ns}",
+            "",
+        ]
+    )
+    text = "\n".join(chunks)
     output.write_text(text)
-    record={'source_sha256':ARCHIVE_SHA,'source_seeds':[start,stop],'entries':items,
-            'module_sha256':hashlib.sha256(text.encode()).hexdigest(),'theorem':ns+'.all_entries'}
-    manifest.write_text(json.dumps(record,separators=(',',':'))+'\n')
-    print(f'T0_SHARD start={start} stop={stop} entries={len(items)} '
-          f'winding={sum(any(x[-1]) for x in items)} module_sha256={record["module_sha256"]}')
+    record = {
+        "source_sha256": ARCHIVE_SHA,
+        "source_seeds": [start, stop],
+        "entries": items,
+        "input_geometry_sha256": [geometry_digest(raw, item) for item in items],
+        "module": output.name,
+        "module_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "theorem": ns + ".all_entries",
+    }
+    manifest.write_text(json.dumps(record, separators=(",", ":")) + "\n")
+    print(
+        f"T0_SHARD start={start} stop={stop} entries={len(items)} "
+        f"winding={sum(any(x[-1]) for x in items)} module_sha256={record['module_sha256']}"
+    )
 
 
-def check_partition(raw, paths, start, stop):
-    records = sorted((json.loads(p.read_text()) for p in paths), key=lambda r:r['source_seeds'])
-    expected=keys(raw,start,stop)
-    items=[]
-    cursor=start
+def check_partition(raw, paths, start, stop, module_dir):
+    records = sorted((json.loads(p.read_text()) for p in paths), key=lambda r: r["source_seeds"])
+    expected = keys(raw, start, stop)
+    items = []
+    cursor = start
     for rec in records:
-        lo,hi=rec['source_seeds']
-        if rec['source_sha256']!=ARCHIVE_SHA or lo!=cursor or not lo<hi<=stop:
-            raise ValueError('input mismatch, overlapping ranges or gap')
-        if rec['entries']!=keys(raw,lo,hi): raise ValueError('manifest omits or changes an input record')
-        if len(rec['module_sha256'])!=64: raise ValueError('missing generated module SHA-256')
-        cursor=hi;items.extend(rec['entries'])
-    if cursor!=stop or items!=expected:raise ValueError('incomplete partition')
-    print(f'T0_PARTITION start={start} stop={stop} entries={len(items)} shards={len(records)}')
+        lo, hi = rec["source_seeds"]
+        if rec["source_sha256"] != ARCHIVE_SHA or lo != cursor or not lo < hi <= stop:
+            raise ValueError("input mismatch, overlapping ranges or gap")
+        if rec["entries"] != keys(raw, lo, hi):
+            raise ValueError("manifest omits or changes an input record")
+        if rec["input_geometry_sha256"] != [geometry_digest(raw, item) for item in rec["entries"]]:
+            raise ValueError("bound source or target geometry differs")
+        filename = rec["module"]
+        if Path(filename).name != filename:
+            raise ValueError("invalid module name")
+        module_hash = hashlib.sha256((module_dir / filename).read_bytes()).hexdigest()
+        if rec["module_sha256"] != module_hash:
+            raise ValueError("Lean module differs from manifest")
+        cursor = hi
+        items.extend(rec["entries"])
+    if cursor != stop or items != expected:
+        raise ValueError("incomplete partition")
+    print(f"T0_PARTITION start={start} stop={stop} entries={len(items)} shards={len(records)}")
 
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('certificate',type=Path)
-    p.add_argument('start',type=int);p.add_argument('stop',type=int)
-    p.add_argument('--module',type=Path);p.add_argument('--manifest',type=Path)
-    p.add_argument('--check-partition',nargs='+',type=Path)
-    args=p.parse_args()
-    atlas=read_atlas(args.certificate)
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("certificate", type=Path)
+    p.add_argument("start", type=int)
+    p.add_argument("stop", type=int)
+    p.add_argument("--module", type=Path)
+    p.add_argument("--manifest", type=Path)
+    p.add_argument("--check-partition", nargs="+", type=Path)
+    p.add_argument("--module-dir", type=Path, help="directory of generated Lean shard modules")
+    args = p.parse_args()
+    atlas = read_atlas(args.certificate)
     if args.check_partition:
-        check_partition(atlas,args.check_partition,args.start,args.stop)
+        if not args.module_dir:
+            p.error("--check-partition needs --module-dir")
+        check_partition(atlas, args.check_partition, args.start, args.stop, args.module_dir)
     elif args.module and args.manifest:
-        make_shard(atlas,args.start,args.stop,args.module,args.manifest)
-    else:p.error('provide a module and manifest destination or --check-partition')
+        make_shard(atlas, args.start, args.stop, args.module, args.manifest)
+    else:
+        p.error("provide a module and manifest destination or --check-partition")
