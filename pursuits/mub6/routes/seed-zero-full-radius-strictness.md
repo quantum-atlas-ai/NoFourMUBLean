@@ -181,3 +181,7 @@ Lean 已逐一对上来源中的 15 对行和每对的实、虚部。去掉首�
 对已居中且固定四个种子坐标的任意实相位差，取其余 21 个去相位坐标，再乘发布的冻结矩阵的逆，恰好得到唯一的 21 个正规方向系数。对与预测曲面同中心的连续解支，这些系数在中心附近进入欧氏正规球。因此，当独立的物理解在同一管内满足投影方程且投影零点唯一时，它与预测曲面加所选正规修正逐点相等。另已证明将实际二次相位图的中心、切向、曲率及正规方向全部按同一个行差取相位后，任何真实 Hadamard 解都会成为上述 21 维方程的零点。[冻结坐标与中心芽识别](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalCoordinates.lean) · [物理 Gram 到投影方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedGram.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalGermRegression.lean)
 
 2026-12-02 上海时间，Lean 4.35.0 在共享池按上述源码自身的定义与作用域分别检查实际 Gram 延拓、21 个冻结方向与实际投影三项。墙钟分别为 203.24、72.28、89.76 秒，峰值 RSS 分别为 1,387,296、2,051,948、1,433,044 KiB，退出码均为 0。三项均启用 warnings-as-errors 和传递公理检查。应用到种子 0 仍须给出满足两组数值界的实际系数，并识别来自双侧解的同中心物理相位芽。
+
+### 同一 4.35 内核的实际侧签名平方恒等式
+
+在 OQ 当前工具链重放上游 `Step2/SideAlg.lean` 的侧行代数、`lam_eq` 和 `PRM/SideRoot.lean` 的完整签名二次方程证明。对两个实际三元单位行 $x,y$，若 $h_S(x,y)\ne0$，则 $R_S(s_S(x),s_S(y),r_S(x,y))=4\Im(T_S(x,y))^2$。此次保留原证明、原 MIT 许可与独立命名空间。上游两份源文件 SHA256 分别为 `7222a528d2ef4c2a62e7074e4a245c54b9c9e9085ce716f934cf72e2fe25c197`、`af04d05a2bc711aaa50583c8bf506d3da76e757c6cd7d3ba6bb03962345c91d1`。2026-12-02 上海时间，按各源作用域严格联编 60.47 秒，1,307,224 KiB，三公理白名单，输入 `b4b49bd663866b6fb1ab190a45a0f99878dec15156b983a6a35d414a755f8c72`。[4.35 原理证明](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedSideRoot.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PublishedSideRootRegression.lean)
