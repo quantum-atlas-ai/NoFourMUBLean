@@ -20,6 +20,11 @@
 
 这些摘要标识少量明确科学原件，不是编译/审计缓存的逐文件内容扫描。许可证保留在 OpenAI 源包中，来源文件不为迎合本仓编译而改写。
 
+## 三基分类与九维种子覆盖的 Lean 来源
+
+- Jinze Yang 的 [三基分类原包](triples-829bd858.tar.gz) 是上游提交 `829bd858785d2d36bb0b9033aa3e76ee8e8ed212` 的完整 Git 归档，含 20 个 Lean 文件、依赖锁、校验入口与 MIT 许可证，SHA-256 为 `0bd81e2c952d85a566c6c3179aca3c2413abd5a73a3b4f3af845f49c34a50f30`。`MUBTriples.mubTriple_classification` 的输入是 `TripleCertificate`；`MUBTriples.no_four_mubs` 还接受 `NoQuartetThroughFourierFamily`。此项保全另一条组装路线，直接的全域排除路线见上方 NoFourMUBS 入口。[固定定理](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/MainTheorem.lean)
+- [OpenAI 路线独立重跑的 Lean 包](seed-box-ad961ac5.tar.gz) 保存提交 `ad961ac581c92eb3186f8c2fcb10af61223a7173` 的完整 `lean/`、许可证、结果与审计说明，SHA-256 为 `033be3c8489df213eaa9c1a2d6a98483be3dde9f0040dd343e8ebcd9c0a21bd2`。它与本仓同用 Lean 4.35.0 和 Mathlib `56a00585`。`Mub.boxCert_sound` 证明，给定九维网格中心差、逐坐标半格约束和通过的整数测试，任意盒内点到复用中心的距离小于 0.032。其适用范围是旧路线的一项种子覆盖判据。[BoxBound.lean](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean)
+
 ## OpenAI 两篇论文必须分开
 
 [全局最大数论文](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf) 的 Theorem 1.1 声称任意四基排除及 `N(6)=3`，依赖数学覆盖、机器算术/编译条件与完整 seed/A/B/C 执行。
