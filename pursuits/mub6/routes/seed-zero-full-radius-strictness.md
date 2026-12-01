@@ -273,3 +273,5 @@ $\|{-XW\,D^2G[U_e p,U_e p]}-XZ_2^0(p\otimes p)\|_2\le0.005921950000592195\,\|p\|
 ### 原图零的真实二阶法向项
 
 对第一组有理中心管中的每一对真实中心参数，`FirstHessian.true_source_hessian` 证明了原球上每个 $p$ 都满足 $\|XZ_2[p,p]\|_F\le1.319\,r^2$。这里 $Z_2=-W\,D^2G[U_e,U_e]$、$W$ 为该中心真实法向雅可比的左逆、$U_e$ 为同一中心的真实切架。证明将这一张量与发布的候选作比较，把真实中心的全部 $30\times16$ 个行残差接到上述误差推导中。此项只需两个已经能分别构造根的中心管，以及原球内的 $p$。4.35 的源闭包及严格公理检查用了 711.63 秒、峰值 3,968,352 KiB，退出码 0，输入 SHA-256 为 `76bbc94ee7a681ddef7d99f9e84481b82062925a47b7ef052bba304324179b00`。同一图的整个投影雅可比与整球残差仍待验证。[真实二阶法向项及连续方向全称](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueSourceQuadratic.lean)
+
+同一组真实中心现在也直接确定源坐标中的一阶系数 $Z_1=-(WJV)M_\theta$。将 $VM_\theta+XZ_1$ 的每一列重排至发布的 $36\times4$ 顺序，Lean 得到原闭球每个 $p$ 的线性相位误差不超过 $r/4000$，可与同一图的二阶项合用。4.35 源检查退出 0，504.21 秒，峰值 4,017,688 KiB，输入 SHA-256 为 `3618d681b003eb7aa6b02d24c89be534e6b48b1eed1526b9b2ea4ce415392d0c`。[真实切架在原图上的每方向误差](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstSourceTangent.lean)
