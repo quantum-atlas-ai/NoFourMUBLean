@@ -1,4 +1,4 @@
-"""Export the independent masks required by the seed-0 physical bidirectional graph."""
+"""Export the independent masks, neighborhood covers and raw cross symmetry of the seed-0 graph."""
 
 import argparse
 from pathlib import Path
@@ -28,10 +28,13 @@ def pack_indices(mask):
     return packed
 
 
-def lookup_module(orth):
-    lines = preamble([ROOT+".Seed0SupportHints"],
-        "Balanced lookup of the published possible-orthogonality rows. The kernel compares all 741 values.",
-        "FastOrth")
+def lookup_module(orth, *, cross=False):
+    name = "FastCross" if cross else "FastOrth"
+    source = "rawU" if cross else "rawO"
+    imports = [ROOT+(".Seed0SymmetryHints" if cross else ".Seed0SupportHints")]
+    description = ("Balanced lookup of the original cross rows. All 741 values are verified."
+                   if cross else "Balanced lookup of the published possible-orthogonality rows. The kernel compares all 741 values.")
+    lines = preamble(imports,description,name)
     width = 8
     blocks = [orth[i:i+width] for i in range(0,len(orth),width)]
     for i,rows in enumerate(blocks):
@@ -45,14 +48,19 @@ def lookup_module(orth):
                 [indent+"else"] + select(mid,hi,indent+"  "))
 
     lines += ["", "def get (n : Nat) : Nat :=", "  let block :="] + select(0,len(blocks),"    ")
-    lines += [f"  block.getD (n%{width}) 0", "", "theorem correct : Represents get rawO := by decide +kernel",
-              "#print axioms correct", f"end {NS}.FastOrth", ""]
+    lines += [f"  block.getD (n%{width}) 0", "", f"theorem correct : Represents get {source} := by decide +kernel",
+              "#print axioms correct", f"end {NS}.{name}", ""]
     return "\n".join(lines)
 
 
-def mask_module(masks, first, stop):
-    name = f"Masks{first}To{stop}"
-    lines = preamble([ROOT+".Seed0OrthLookup"], "The whole original mask is compared before testing the listed set bits.", name)
+def mask_module(masks, first, stop, *, cross=False):
+    name = ("Cross" if cross else "Masks")+f"{first}To{stop}"
+    table = "FastCross" if cross else "FastOrth"
+    check = "checkSym" if cross else "checkMask"
+    hint = "hintSymmetry" if cross else "hintMask"
+    sound = "symmetry_of_hint" if cross else "mask_of_hint"
+    imports = [ROOT+(".Seed0CrossLookup" if cross else ".Seed0OrthLookup")]
+    lines = preamble(imports, "The whole original mask is compared before testing the listed set bits.",name)
     chunks = [masks[i:min(i+8,stop)] for i in range(first,stop,8)]
     lines += ["noncomputable def hints : Array (Array (Nat × Nat)) := #["]
     for i,group in enumerate(chunks):
@@ -60,7 +68,7 @@ def mask_module(masks, first, stop):
         lines.append("  #["+entries+"]"+("," if i+1<len(chunks) else ""))
     lines += ["]", "", "noncomputable def test (i : Nat) : Bool :=", f"  let j := i - {first}",
               "  let x := (hints.getD (j/8) #[]).getD (j%8) (0,0)",
-              "  hintMask FastOrth.get i x.1 x.2", ""]
+              f"  {hint} {table}.get i x.1 x.2", ""]
     pieces = []
     for i in range(first,stop,8):
         n = min(8,stop-i)
@@ -68,8 +76,8 @@ def mask_module(masks, first, stop):
         pieces.append((i,n,f"part{i}"))
     _,n,term = joined(pieces,"test")
     lines += [f"private theorem tested : checkRange {first} test {n} = true :=", "  "+term, "",
-              f"theorem verified : checkRange {first} checkMask {n} = true :=",
-              f"  range_implies (p := test) (fun i => mask_of_hint FastOrth.correct i _ _) {first} {n} tested",
+              f"theorem verified : checkRange {first} {check} {n} = true :=",
+              f"  range_implies (p := test) (fun i => {sound} {table}.correct i _ _) {first} {n} tested",
               "#print axioms verified", f"end {NS}.{name}", ""]
     return "\n".join(lines)
 
@@ -132,7 +140,13 @@ def main(output):
     for i,j in cover_parts:
         (dest/f"Covers{i}To{j}.lean").write_text(neighborhood_module(i,j))
     (output/"Seed0ColoringShape.lean").write_text(shape_module(cover_parts))
-    print(f"Generated {len(parts)} independent modules for {len(masks)} masks and {len(orth)} source rows.")
+    symdir = output/"Seed0SymmetryRows"
+    symdir.mkdir(exist_ok=True)
+    (output/"Seed0CrossLookup.lean").write_text(lookup_module(cross,cross=True))
+    for i in range(0,len(cross),32):
+        j = min(i+32,len(cross))
+        (symdir/f"Cross{i}To{j}.lean").write_text(mask_module(cross,i,j,cross=True))
+    print(f"Generated {len(parts)} mask intervals, {len(cover_parts)} neighborhood intervals, and {(len(cross)+31)//32} symmetry intervals.")
 
 
 if __name__ == "__main__":

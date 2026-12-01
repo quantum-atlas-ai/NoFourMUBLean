@@ -143,19 +143,26 @@ def write_checks(count, output):
             stop = min(start+size,total)
             part = f'{name}{start}'
             modules.append(part)
-            body = ['module', '', f'public import {root}.Seed0SupportGraphLogic',
-                    '', '/-! Numeric interval of the actual seed-0 support graph.', 'oq_supports: mub6', '-/',
-                    *prefix, 'namespace '+part, '']
+            # Keep the original named intervals while composing smaller bounded-memory proofs.
+            chunk_size, folder, stem = (64, "Seed0IndependentMasks", "Masks") if pred == "checkMask" else (32, "Seed0SymmetryRows", "Cross")
             sub = []
-            for lo in range(start,stop,12):
-                length = min(12,stop-lo)
-                proof = f'block{lo}'
-                body += [f'private theorem {proof} : checkRange {lo} {pred} {length} = true := by decide +kernel']
-                sub.append((lo,length,proof))
-            _, length, term = joined(sub, pred)
-            body += [f'theorem verified : checkRange {start} {pred} {length} = true :=',
-                     '  '+term, '#print axioms verified', f'end {part}', f'end {namespace}', '']
-            (parts_folder/(part+'.lean')).write_text('\n'.join(body))
+            imports = []
+            for lo in range(start//chunk_size*chunk_size,stop,chunk_size):
+                hi = min(lo+chunk_size,total)
+                left,right = max(start,lo),min(stop,hi)
+                mod = f"{stem}{lo}To{hi}"
+                imports.append(f"public import {root}.{folder}.{mod}")
+                proof = mod+".verified"
+                if (left,right) != (lo,hi):
+                    proof = f"(checked_subrange {pred} {proof} {left} {right-left} (by decide) (by decide))"
+                sub.append((left,right-left,proof))
+            _, length, term = joined(sub,pred)
+            body = ["module","",f"public import {root}.Seed0CheckedSubrange",*imports,"",
+                    "/-! Numeric interval of the actual seed-0 support graph.", "oq_supports: mub6","-/",
+                    *prefix,"namespace "+part,"",
+                    f"theorem verified : checkRange {start} {pred} {length} = true :=", "  "+term,
+                    "#print axioms verified",f"end {part}",f"end {namespace}",""]
+            (parts_folder/(part+".lean")).write_text("\n".join(body))
             windows.append((start,length,part+'.verified'))
         _, _, term = joined(windows, pred)
         results += [f'theorem {name.lower()}_checked : checkRange 0 {pred} {total} = true :=', '  '+term,'']

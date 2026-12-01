@@ -1,6 +1,11 @@
 module
 
-public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraphLogic
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0CheckedSubrange
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SymmetryRows.Cross0To32
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SymmetryRows.Cross32To64
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SymmetryRows.Cross64To96
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SymmetryRows.Cross96To128
+public import QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SymmetryRows.Cross128To160
 
 /-! Numeric interval of the actual seed-0 support graph.
 oq_supports: mub6
@@ -13,20 +18,8 @@ set_option maxHeartbeats 1000000
 
 namespace Symmetry0
 
-private theorem block0 : checkRange 0 checkSym 12 = true := by decide +kernel
-private theorem block12 : checkRange 12 checkSym 12 = true := by decide +kernel
-private theorem block24 : checkRange 24 checkSym 12 = true := by decide +kernel
-private theorem block36 : checkRange 36 checkSym 12 = true := by decide +kernel
-private theorem block48 : checkRange 48 checkSym 12 = true := by decide +kernel
-private theorem block60 : checkRange 60 checkSym 12 = true := by decide +kernel
-private theorem block72 : checkRange 72 checkSym 12 = true := by decide +kernel
-private theorem block84 : checkRange 84 checkSym 12 = true := by decide +kernel
-private theorem block96 : checkRange 96 checkSym 12 = true := by decide +kernel
-private theorem block108 : checkRange 108 checkSym 12 = true := by decide +kernel
-private theorem block120 : checkRange 120 checkSym 12 = true := by decide +kernel
-private theorem block132 : checkRange 132 checkSym 12 = true := by decide +kernel
 theorem verified : checkRange 0 checkSym 144 = true :=
-  (checked_append 0 checkSym 72 72 (checked_append 0 checkSym 36 36 (checked_append 0 checkSym 12 24 block0 (checked_append 12 checkSym 12 12 block12 block24)) (checked_append 36 checkSym 12 24 block36 (checked_append 48 checkSym 12 12 block48 block60))) (checked_append 72 checkSym 36 36 (checked_append 72 checkSym 12 24 block72 (checked_append 84 checkSym 12 12 block84 block96)) (checked_append 108 checkSym 12 24 block108 (checked_append 120 checkSym 12 12 block120 block132))))
+  (checked_append 0 checkSym 64 80 (checked_append 0 checkSym 32 32 Cross0To32.verified Cross32To64.verified) (checked_append 64 checkSym 32 48 Cross64To96.verified (checked_append 96 checkSym 32 16 Cross96To128.verified (checked_subrange checkSym Cross128To160.verified 128 16 (by decide) (by decide)))))
 #print axioms verified
 end Symmetry0
 end QatlibOpenQuestions.MUB6.Seed0Support
