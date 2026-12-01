@@ -68,6 +68,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$MUB6_RESUME_FROM" =~ ^[0-9]+$ ]]
+          @INDEX@=$((10#$@INDEX@ + 10#$MUB6_RESUME_FROM))
+          export @INDEX@
+          printf 'MUB6_ORIGINAL_BATCH %s\\n' "$@INDEX@"
           @CHECKOUT@
           if [[ -d "$runner_home/elan/bin" ]]; then export PATH="$runner_home/elan/bin:$PATH"; fi
           export LAKE_CACHE_DIR="${LAKE_CACHE_DIR:-$runner_home/lake-cache}"
@@ -117,20 +121,16 @@ jobs:
         parts.append(f"  batch{i:03}:\n")
         if i:
             parts.append(f"    needs: batch{i - 1:03}\n")
-            condition = (
-                f"always() && (needs.batch{i - 1:03}.result == 'success' || "
-                f"(needs.batch{i - 1:03}.result == 'skipped' && "
-                f"fromJSON(github.event.inputs.resume_from || '0') == {i})) && "
-                f"fromJSON(github.event.inputs.resume_from || '0') <= {i}"
-            )
-        else:
-            condition = "fromJSON(github.event.inputs.resume_from || '0') == 0"
+        # Active slots are contiguous from zero. Gitea 1.x otherwise propagates two
+        # leading skipped prerequisites to every subsequent job.
+        condition = f"success() && fromJSON(github.event.inputs.resume_from || '0') < {count-i}"
         parts.extend(
             [
                 "    if: ${{ " + condition + " }}\n",
                 "    runs-on: qatlas-oq-build\n",
                 "    timeout-minutes: 60\n",
                 f"    env:\n      {index}: '{i}'\n",
+                "      MUB6_RESUME_FROM: \"${{ github.event.inputs.resume_from || '0' }}\"\n",
                 steps if not i else "    steps: *refinement_steps\n",
             ]
         )

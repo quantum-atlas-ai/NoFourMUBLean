@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import time
@@ -84,44 +85,70 @@ def state(run_id, lock, schedule, dest):
         if m:
             matches[int(m[1])] = j
     previous = None
-    count = 0
+    stored_jobs = set()
+    digests = []
     for i in range(len(schedule["jobs"])):
         f = dest / f"job{i:03}.json"
-        if f.is_file():
-            stored = json.loads(f.read_text())
-            digest = stored["digest"]
-            obj = stored["receipt"]
-            if hashlib.sha256(canonical(obj)).hexdigest() != digest:
-                raise ValueError("changed local receipt")
-        elif i in matches and matches[i].get("conclusion") == "success":
-            job = matches[i]
-            marker = lock.get("receipt_tag", "TAO_REFINEMENT") + "_JOB_OK "
-            digest, obj = get_receipt(job["id"], marker)
-            validate(i, obj, lock, schedule, previous)
-            stored = {
-                "run_id": run_id,
-                "gitea_job_id": job["id"],
-                "digest": digest,
-                "receipt": obj,
-            }
-            tmp = f.with_suffix(".tmp")
+        if not f.is_file():
+            break
+        stored = json.loads(f.read_bytes())
+        digest = stored["digest"]
+        obj = stored["receipt"]
+        if hashlib.sha256(canonical(obj)).hexdigest() != digest:
+            raise ValueError("changed local receipt")
+        validate(i, obj, lock, schedule, previous)
+        stored_jobs.add((stored["run_id"], stored["gitea_job_id"]))
+        digests.append(digest)
+        previous = digest
+    # The Gitea job is a worker slot; the authenticated receipt names its original
+    # mathematical batch. This supports both historical and offset-slot restarts.
+    for slot, j in sorted(matches.items()):
+        if j.get("conclusion") != "success" or (run_id, j["id"]) in stored_jobs:
+            continue
+        marker = lock.get("receipt_tag", "TAO_REFINEMENT") + "_JOB_OK "
+        digest, obj = get_receipt(j["id"], marker)
+        i = obj["job"]
+        if not isinstance(i, int) or not 0 <= i < len(schedule["jobs"]):
+            raise ValueError("receipt batch lies outside the frozen plan")
+        if i < len(digests):
+            if digests[i] != digest:
+                raise ValueError("conflicting receipts for one original source range")
+            continue
+        if i != len(digests):
+            raise ValueError(
+                f"load the verified earlier run receipts for original batches before {i}"
+            )
+        validate(i, obj, lock, schedule, previous)
+        f = dest / f"job{i:03}.json"
+        stored = {
+            "run_id": run_id,
+            "gitea_job_id": j["id"],
+            "worker_slot": slot,
+            "digest": digest,
+            "receipt": obj,
+        }
+        tmp = f.with_suffix(f".{os.getpid()}.tmp")
+        try:
             tmp.write_text(json.dumps(stored, indent=2) + "\n")
             tmp.replace(f)
-            domain = schedule.get("unit", f"M={obj['level']} source candidates")
-            print(
-                f"verified job {i} {domain} [{obj['start']},{obj['stop']}) with {len(obj['outputs'])} actual named artifacts",
-                flush=True,
-            )
-        else:
-            break
-        validate(i, obj, lock, schedule, previous)
+        finally:
+            tmp.unlink(missing_ok=True)
+        digests.append(digest)
         previous = digest
-        count += 1
+        domain = schedule.get("unit", f"M={obj['level']} source candidates")
+        print(
+            f"verified job {i} {domain} [{obj['start']},{obj['stop']}) with {len(obj['outputs'])} actual named artifacts",
+            flush=True,
+        )
     return (
         run["status"],
         run.get("conclusion"),
-        count,
-        [(i, j["id"]) for i, j in matches.items() if j.get("status") == "in_progress"],
+        len(digests),
+        [
+            (len(digests), j["id"])
+            for j in matches.values()
+            if j.get("status") == "in_progress"
+        ],
     )
 
 
