@@ -1,0 +1,62 @@
+{
+  "no_four_mubs_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_data_sha256": "1b6634427f0c25f485b9c0e4631a67190e3ef4409bc3aa755fa361b6ea82fbdd",
+  "materialized_native_consumer_sha256": "a45cd3d5039c3c47a2cd9821547aa0741199069358c220d6a241c5b9af350725",
+  "arb_replays_compared_byte_for_byte": 2,
+  "local_checks": [
+    {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOriginData.lean",
+      "source_sha256": "cf430acd1b44d52aec07827134df85b3344bbafe0d8fa4b7317c7f135f8abe1f",
+      "command": [
+        "lake",
+        "--no-build",
+        "lean",
+        "QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOriginData.lean"
+      ],
+      "process_exit_code": 0,
+      "jobs": 1,
+      "lean_threads": 1,
+      "memory_budget_mib": 4096,
+      "log_sha256": "7b3c1b75d0f0520d6d53ed3a2c3db928d6559ddf1f763935db77b7dce872f4d0",
+      "checkpoint": "deade26a0004503653dc3ed577e7f378143ca32d394af10f7a962fcdaba540eb",
+      "printed_declarations": [
+        "Qatlib.MUB.FourierAnchorOrigin.Data.all_31_residuals_vanish",
+        "Qatlib.MUB.FourierAnchorOrigin.Data.both_seven_dimensional_boxes_contain_zero",
+        "Qatlib.MUB.FourierAnchorOrigin.Data.every_predictor_at_zero_lt_one_millionth"
+      ],
+      "printed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOrigin.lean",
+      "source_sha256": "6c094e55e22100caab9d6b076615468afedab29f5cc16e52f235cd23059b4dac",
+      "command": [
+        "lake",
+        "--no-build",
+        "lean",
+        "QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOrigin.lean"
+      ],
+      "process_exit_code": 0,
+      "jobs": 1,
+      "lean_threads": 1,
+      "memory_budget_mib": 4096,
+      "log_sha256": "c11aca86772191c4c44101a770bd2d1af7e1e9863d530f12bf70b71e80fed16d",
+      "checkpoint": "27f5cabf61cac7f16797ed6bf0e4ee605882233f343fc84381cfce6a15e87510",
+      "printed_declarations": [
+        "Qatlib.MUB.FourierAnchorOrigin.fourier_satisfies_centreEquations",
+        "Qatlib.MUB.FourierAnchorOrigin.unique_wholeball_origin",
+        "Qatlib.MUB.FourierAnchorOrigin.forced_completion",
+        "Qatlib.MUB.FourierAnchorOrigin.affine_reordering"
+      ],
+      "printed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
