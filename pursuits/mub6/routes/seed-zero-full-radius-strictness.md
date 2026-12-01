@@ -157,3 +157,7 @@ Lean 现已证明上述 $W-V$ 矩阵恒等式和实算子范数的误差传递�
 ### 二次预测曲线上的一至五阶真实导数
 
 对每一对行和六个复权重 $z_k$，直接微分 $\sum_k z_k\exp(i(a_kt+b_kt^2/2))$。Lean 在任意实数 $t$ 判定了连续五次的真实导数关系。瞬时速度记为 $s=a+bt$，则各阶除去公共指数的多项式系数依次为 $1,is, ib-s^2,-3bs-is^3,s^4-3b^2-6ibs^2,10bs^3+is^5-15ib^2s$。这给出上文三阶张量中三项二次–一次混合项、四阶的 $6,3$ 和五阶的 $10,15$ 系数来源。2026-12-02 上海时间，Lean 4.35.0 单核、4 GiB 限额下按独立作用域联编 55.86 秒、1,312,248 KiB，严格三公理白名单。核输入 SHA256 `46e30f90c862727db2b68ee86ae527942378a5ee6d8e8c0a7292ccb62ef5a023`。[复数曲线及六项真实导数](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean) · [五阶消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PredictorJetsRegression.lean)
+
+### 真实中心左逆候选的完整整数资料
+
+对实际中心矩形、共同冻结基及 630 个候选逆权重，Lean 把 630 个 Jacobian 中点和 630 个半径逐项重新展开为六个原行差项的乘积和，核对全部 441 个 Gram 整数和与参考盒的关系。半径平方和和正规方程残差平方和均在统一整数分母下直接规约，给出先前所用的两条 Frobenius 算术界 $301/10^6$、$15/10^9$。从这些整数逐项提升到真实矩形内任意 $H$ 的连续算子误差仍有一个几何消费者。2026-12-02 上海时间，Lean 4.35.0 在单核、4 GiB 限额下按文件作用域联编通过，248.01 秒、3,149,120 KiB，全部来源绑定及两条平方和只依赖三项标准公理。数值模块 SHA256 `f8e625c137890202a62925bcb7d61dadb695571f02e4dad23d8bb3367fb48179`，联编输入 `95b89a46d10c76eafa6ff443aa8ebb1d72edf561ae7f977c6583ed0b133cf67f`。[整数数据模块](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInverseProposalData.lean) · [标准 Python 导出](../experiments/export_first_inverse_proposal.py) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6InverseProposalIntegersRegression.lean)
