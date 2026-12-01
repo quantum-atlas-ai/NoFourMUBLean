@@ -32,6 +32,8 @@ $$
 
 #18759 后续读回了原十个具名目标的全部热对象、各自大小和 SHA-256，且核对了旧输入及 747 个实际单元。整层有限总汇 `.olean` 为 9,032 字节，SHA-256 为 `b2016a14c7b8b81aab2943ff28ecc95cc9fa4774902f1f83556fb1ec8845e633`。在进入 Lean 前，普通 cgroup 余量为 735 MiB。本检出释放了自己 192,929 个非共享普通文件的干净缓存页，余量稳定于 2,751–2,753 MiB，低于 3,072 MiB 的监督预算。因此此次只取得源和热对象证据。整层物理核验仍由后三级接续运行 #18792 的第 8 批（从 0 开始）承担。[十个实际热对象与准入回执](tao-m12-named-kernels-18656.json) · [后三级接续 #18792](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18792)
 
+2026-12-01 21:30 UTC 读回，#18785 的附件已实际取回，十个有限分类 `.olean` 共 4,524,880 字节，均与原受测源码和 Lake 输入哈希相符。整层连续物理消费者的独立重放 #18916 先核对了 37 个输入及 747 对数值模板。该次可用余量为 9,120 MiB，监督器将 Lake 通用查询估算为整仓 8,192 MiB 门禁，在 Lean 执行前拒绝。接续 #18935 已改用监督器识别的具名 `lake build +模块:olean`；读取原对象的阶段启用 `--no-build`，并核对每项 Lean 源码、编译产物与原生 `depHash`。该作业与后三级及第 0 图各使用单独持久检出。当前 #18935 仍排队，物理作业与附件作业分别为 23493、23494。[已取回的原生产物](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18785/artifacts/2) · [首次重放 #18916](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18916) · [具名重放 #18935](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18935) · [固定验证源码](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/433c7ec45cd2ebbdde2f90670fbe7d19c37a843e/.gitea/scripts/m12-physical-warm.py)
+
 从 OQ 仓根复核指定编号，或者重新生成全域命名模块与清单。
 
 ```bash
