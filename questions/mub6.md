@@ -101,6 +101,8 @@ $$
 
 2026-12-01 在原版 Lean 4.33.0-rc2 下重新构建了 `EdgeXFinal.no_four_mubs_seed` 与任意四个酉矩阵的严格消费者，两者的传递公理均只有三项标准公理。该定理需要一个 `EdgeAtlasCertificate`。本仓已核验全部 2,775 个种子图坐标框架可逆，以及 5 个图的 10 个实际有向中心根。第 0 个图的 21,277 个末级保留盒已接到 741 个标签的真实半径；两张有限候选图的双六团也已由内核排除。全域重构仍需对实际被删格、删边、相位包络以及其余图间转移给出连续证明。[全表框架](../pursuits/mub6/formalization/README.md) · [两组中心方程的严格消费者](../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
 
+同次研究还在 Lean 4.35 中证明，Tao 的全部 155 个原始连续标签球中任意六个向量不能两两正交，两个中心的 24,025 个有序比较逐一通过核验。全部 6,270 个末级保留盒已经对应到这些实际标签；完整 Tao 排除还要把任意无偏向量送入末级保留表。原论文 atlas 的边界球覆盖、图间转移与各图上的连续排除分别记录数量。完整基模型的最大元等价和上述 Tao 连续定理均有正式模块的独立编译回执。[完整基核验](../pursuits/mub6/notes/complete-basis-named-modules-18637.json) · [Tao 核验](../pursuits/mub6/notes/tao-physical-named-18646.json)
+
 长期研究包为 [mub6](../pursuits/mub6/README.md)；唯一详细当前数学快照为 [proof-plan](../pursuits/mub6/proof-plan.md)，逐 G 合同及实际模块/Tests 入口由该研究包导航。
 
 已经有精确三基构造、固定2012 T0对任意扩展向量的排除、显式局部半径 `1/423795496418784`、两个非空132维柱形排除区、48连续角度域的几何障碍以及条件性可靠覆盖检查器。这些不是任意四基不存在性。
