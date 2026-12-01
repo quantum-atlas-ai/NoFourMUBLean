@@ -32,5 +32,28 @@
     "memory_budget_mib": 4096,
     "workers": 1
   },
-  "remaining_for_first_full_source_ball": "Instantiate the actual source-parameter map and prove both uniform inequalities for the raw projected normal derivative and the origin residual on the full released radius."
+  "remaining_for_first_full_source_ball": "Prove both uniform estimates for the actual raw projected normal derivative throughout the tube and the actual predictor residual on the original four-parameter closed ball.",
+  "source_parameter_replay": {
+    "verified_commit": "803619fa0cb8f00d0fdb132e1c0e87bd0e0da849",
+    "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.Physical.actual_parameter_germ",
+    "parameter": "The original first seed affine parameter map, with Euclidean norm on four reals.",
+    "conclusions": [
+      "The two functions land at the corresponding certified horizontal and vertical center tubes at zero.",
+      "The actual four-block complex matrix is continuous at zero.",
+      "On an open neighborhood of zero, all 36 entries have modulus one and the full row Gram equals six times the identity."
+    ],
+    "files_sha256": {
+      "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/SourceGerm.lean": "f3a0e5665fefb1e1ea3d2ee246afd33c324ef71d3180221005015287290b11af",
+      "verification/QatlibOpenQuestionsTests/MUB6PublishedFlatSourceRegression.lean": "58638d452c1c34b66fa6cb35ea5cfba49516aa9c82fbd83c90937ea6fb807219"
+    },
+    "scoped_scientific_source_sha256": "008eb072ff5396536fe63c395baa71175e40815d088477df7833e2b083df51ac",
+    "exit_code": 0,
+    "axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsed_seconds_including_queue": 553.51,
+    "max_process_rss_kib": 2498484
+  }
 }
