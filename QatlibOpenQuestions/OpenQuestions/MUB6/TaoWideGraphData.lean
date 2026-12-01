@@ -103,7 +103,7 @@ def pairSum (a b : Fin 155) : ℤ × ℤ :=
   ((10^8 : ℤ) + ∑ i, (f i).1, ∑ i, (f i).2)
 
 /-- The exact squared-norm threshold for the integer center sum. -/
-@[expose] def Threshold (a b : Fin 155) : Prop :=
+def Threshold (a b : Fin 155) : Prop :=
   let s := pairSum a b
   100 * (s.1 ^ 2 + s.2 ^ 2) ≤ 169 * (10^8 : ℤ) ^ 2
 
