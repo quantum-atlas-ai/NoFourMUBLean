@@ -62,21 +62,26 @@ def verify_arithmetic(rec):
         raise ValueError("rational interval inequalities for the recorded side do not close")
 
 
-def capture(root, index):
+def capture(root, index, *, atlas=None):
     rev = subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
     if rev != COMMIT:
         raise ValueError("expected the pinned upstream commit")
     subprocess.run(["git","-C",str(root),"diff","--exit-code","HEAD","--",
                     *[str(CODE/f) for f in FILES]],check=True)
-    sys.path.insert(0,str(root/CODE))
+    if str(root/CODE) not in sys.path:
+        sys.path.insert(0,str(root/CODE))
     import seedcert
     import wholeball
+    if Path(wholeball.__file__).resolve() != root/CODE/"wholeball.py" or Path(seedcert.__file__).resolve() != root/CODE/"seedcert.py":
+        raise ValueError("source modules were loaded from another checkout")
     expected = {"numpy":"2.2.6", "python-flint":"0.9.0"}
     versions = {pkg:importlib.metadata.version(pkg) for pkg in expected}
     if versions != expected:
         raise ValueError(f"unexpected upstream arithmetic versions: {versions}")
 
-    row=load_cert(ATLAS)["seeds"][index]
+    if atlas is None:
+        atlas = load_cert(ATLAS)
+    row=atlas["seeds"][index]
     ball=seedcert.Ball(row)
     hguess,vguess,ok=seedcert.centre_sides(ball)
     if not ok: raise ValueError("upstream center predictor failed")
