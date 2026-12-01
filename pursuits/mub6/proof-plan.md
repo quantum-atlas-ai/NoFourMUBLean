@@ -15,8 +15,8 @@
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
-| 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |\n| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。 |
-| 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。已有真实球冠的连续全称 Lean 证明。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
+| 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |\n| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。已由 Lean 内核检查的具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。另一份较短的精确证书利用极点及其四条邻边，已经逐项复核全部 550,347 个极点，并把核验器与一个真实球的实数全称命题接通。[极点法与核内实例](routes/phase-atlas-polar-neighbors.md) |
+| 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。已有整片 9 条和 3 条及最早的一个真实球冠通过连续全称 Lean 证明，包含一个有非零绕数的实例。另有改变角点的 T1 及进入或离开 Fourier 图的转移；覆盖树只负责选择球冠。[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
 | 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
 
 [`greatest_three_iff_no_atlas_quartet`](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasMaximum.lean) 在 OQ 的 Lean 4.35 锁下已通过：右侧是上游两个 `Fin 3` 区块上的任意四个酉矩阵及所有相对 Gram 元素条件，左侧是六维完整列基的确切最大数。证明双向保持矩阵坐标，复用公开库的三基构造，并把任意四组以上的家族限制到四组。这个等价式把全域证书的数学责任精确地留在排除四组一侧。
