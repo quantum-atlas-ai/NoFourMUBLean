@@ -19,7 +19,8 @@ run_cmd do
       ``MatchedChart.calibrated_physical_chart,
       ``ContinuousPhaseLift.physical_phase_germ,``JoinedSeedGerm.whole_ball_from_seed_blocks,
       ``MatchedPhaseError.phase_error,
-      ``SourceChartCoordinates.seed_chart,``SourceEnclosure.calibrated_enclosure] do
+      ``SourceChartCoordinates.seed_chart,``SourceEnclosure.calibrated_enclosure_anchored,
+      ``SourceEnclosure.calibrated_enclosure] do
     for a in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains a do
         throwError "{n} uses {a}"
