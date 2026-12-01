@@ -43,11 +43,12 @@ def atomic(path, data):
 
 def input_lock():
     lock = json.loads(LOCK.read_text())
-    if digest(SCHEDULE) != lock["schedule_sha256"]:
+    schedule = Path(lock.get("schedule_path", SCHEDULE))
+    if digest(schedule) != lock["schedule_sha256"]:
         raise ValueError("schedule is not the fixed full-domain manifest")
     if digest(Path("lakefile.toml")) != lock["scoped_lake_sha256"]:
         raise ValueError("unexpected named scope Lake configuration")
-    return lock, json.loads(SCHEDULE.read_text())
+    return lock, json.loads(schedule.read_text())
 
 
 def stage(lock):
@@ -103,6 +104,7 @@ def target_path(module):
 
 
 def run_module(module, lock, receipts):
+    tag = lock.get("receipt_tag", "TAO_REFINEMENT")
     src = target_path(module)
     sha = lock["generated"].get(str(src), lock["science_files"].get(str(src)))
     if not sha or digest(SCOPE / src) != sha:
@@ -117,7 +119,7 @@ def run_module(module, lock, receipts):
         and old.get("olean_sha256") == digest(out)
     )
     print(
-        "TAO_REFINEMENT_BEGIN",
+        f"{tag}_BEGIN",
         module,
         sha,
         "prior_artifact_bound",
@@ -170,7 +172,7 @@ def run_module(module, lock, receipts):
         result["first_success"] = datetime.now(UTC).isoformat()
     atomic(mark, canonical(result))
     print(
-        "TAO_REFINEMENT_MODULE_OK",
+        f"{tag}_MODULE_OK",
         json.dumps(result, separators=(",", ":")),
         flush=True,
     )
@@ -182,6 +184,7 @@ def run_module(module, lock, receipts):
 
 
 def run_job(idx, lock, schedule):
+    tag = lock.get("receipt_tag", "TAO_REFINEMENT")
     jobs = schedule["jobs"]
     if not 0 <= idx < len(jobs):
         raise ValueError("job outside frozen schedule")
@@ -215,9 +218,9 @@ def run_job(idx, lock, schedule):
                 and digest(source) == record["source_sha256"]
             )
         if valid:
-            print("TAO_REFINEMENT_REUSED", idx, flush=True)
+            print(f"{tag}_REUSED", idx, flush=True)
             print(
-                "TAO_REFINEMENT_JOB_OK",
+                f"{tag}_JOB_OK",
                 digest(done),
                 canonical(old).decode().rstrip(),
                 flush=True,
@@ -240,7 +243,7 @@ def run_job(idx, lock, schedule):
     done = receipts / f"job{idx:03}.json"
     atomic(done, canonical(result))
     print(
-        "TAO_REFINEMENT_JOB_OK",
+        f"{tag}_JOB_OK",
         digest(done),
         canonical(result).decode().rstrip(),
         flush=True,
@@ -256,7 +259,7 @@ if __name__ == "__main__":
     if a.action == "stage":
         stage(lock)
         print(
-            "TAO_REFINEMENT_SCHEDULE",
+            lock.get("receipt_tag", "TAO_REFINEMENT") + "_SCHEDULE",
             lock["scientific_head"],
             len(schedule["jobs"]),
             lock["schedule_sha256"],
