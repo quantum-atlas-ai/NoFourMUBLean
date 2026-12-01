@@ -95,3 +95,11 @@ OQ 的两份消费者直接导入固定上游的 `NoFourMUBs.L1.Existence` 与 `
 把两个侧闭盒给出的 36 项复数矩形与 21 个冻结方向相乘，得到真实 $30\times21$ 正规 Jacobian 对原参考矩阵的逐项误差至多 $1/256$。21 个 LDLᵀ 主元给出的 $8/5$ 规范左逆范数界因此适用于真实 $W$。对于任意相位矩阵和实方向，把 Gram 二阶、三阶表达式的 15 个复值依原顺序打包为 30 个实数，所得投影的欧氏多线性界分别为 $6$ 和 $8$。把三阶界放宽到 $8$ 后种子 0 的整球有理判据仍通过。高阶预测框架与原存储二阶模型的误差仍须接入核验。[真实左逆](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalInverse.lean) · [投影变化界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedVariation.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6PhysicalProjectedDerivativeRegression.lean)
 
 2026-12-01 在 Lean 4.35.0 单核、4 GiB 限额下，按各源独立作用域联编通过。输入 SHA256 为 `75eb3ecd2dde7889eb061d3a8a3bdd6b5a4289ef72b134dfb44be5bf9e7ddeaa`，耗时 345.88 秒，峰值 RSS 3,987,632 KiB，实际数值界与连续投影各声明均通过标准三公理检查。
+
+### 上游匹配平坦性证书的四个指定行
+
+对上游种子 $p_i=\operatorname{Circle.exp}(\theta_i)$，把横向六维根 $h$ 的前三个、后三个相位指数分别组成 $x,y:\operatorname{Fin}(3)\to\mathbb C$，同法从纵向根 $v$ 构造 $x',y'$。每个相位的 normSq 等于 1。横向 Gram 矩阵的 $(1,0),(2,0),(2,1)$ 元给出原生 $s_S(x)=s_h$, $s_S(y)=t_h$, $r_S(x,y)=r_h$，第三式采用 $r_S=\sum_jy_j\overline{x_j}$ 的顺序。转置种子交换第 1、2 号参数，得到纵向的 $s_v,t_v,r_v$。上游 $T_S$ 是这里 $\psi$ 的相反数，因此横向要求 $\Im T_S<0$，纵向要求 $0<\Im T'_S$。这六个复数矩条件、四个整行单位模条件和两个严格符号即为原核验证匹配定理的点态输入。[上游精确参数](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/L1/FlatBridge.lean) · [指定行的原锁定理](../formalization/PublishedSpecifiedSideCompletion.lean)
+
+原生 $H$ 用 $\operatorname{Fin}(3)\oplus\operatorname{Fin}(3)$ 编号。OQ 以 $\operatorname{finSumFinEquiv}^{-1}$ 同时重标行列到 $\operatorname{Fin}(6)$。右下块为 $-CE^*(B^{-1})^*$，与 OQ 的 $-CE^*(B^*)^{-1}$ 逐项一致。原锁 4.33.0-rc2 下的符号电路能将这些输入送至原矩阵的全部单位模条件及正取向匹配。将上述 4.35 实际数据证明和原生平坦性电路在一个工具链中联编，是把二者合成该数据实例的剩余验证。[原生有限补全](https://github.com/mateocardeneswuttig/all_hadamard_matrices_in_dimension_six/blob/57b03025ecbe259e474281f49e201ea7cb474e34/Hadamard6/FiniteDilation.lean)
+
+2026-12-01 的 4.35 内核从两侧闭盒的真实根推出全套四行参数，并证明邻域中同一组解析四行逐点满足所有参数、真实矩阵逐项等于原生布局的重编号。分源作用域严格联编输入 SHA256 为 `c6c113a1a5c82bd406feaf03975961ddbf91dbcaad5737fef5a1779b621a885f`，在单核、4 GiB 限额下耗时 146.30 秒，峰值 RSS 1,759,644 KiB。公理白名单通过。[四行实际输入](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSpecifiedSides.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SpecifiedSidesRegression.lean)
