@@ -1,8 +1,10 @@
 module
 
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicRationalWeights
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicSource
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicOperator
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualFrames
+import Mathlib.Data.Rat.Cast.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Lean.Util.CollectAxioms
@@ -62,7 +64,6 @@ theorem actual_column_term (i : Fin 30) (k : Fin 6) (j : Fin 64) :
     Int.cast_add,Int.cast_sub,Int.cast_neg,Int.cast_pow,Int.cast_ofNat,rawScale]
   split
   all_goals field_simp
-  all_goals ring
 
 theorem real_raw_columns (i : Fin 30) (j : Fin 64) :
     (∑ k, realColumn i k j) = (rawNumerator i j:ℝ)/(rawScale:ℝ) := by
@@ -73,22 +74,12 @@ the same 21-by-30 dyadic normal projection that the original finite source provi
 theorem projected_source_tensor :
     (lift wq * (fun (i:Fin 30) (j:Fin 64) => ∑ k, realColumn i k j)) = reference := by
   ext i j
-  have cs : (rawScale:ℝ)*(wScale:ℝ)=216*(scale:ℝ) := by
-    exact_mod_cast combined_scale
-  have c : (216:ℝ)*(numerator i j:ℝ)=∑ k, (wNum i k:ℝ)*(rawNumerator k j:ℝ) := by
-    exact_mod_cast projected_coefficients i j
-  have s0 : (scale:ℝ)≠0 := by norm_num [scale]
   have W (k : Fin 30) : lift wq i k=(wNum i k:ℝ)/(wScale:ℝ) := by
     change (((wNum i k:ℚ)/(wScale:ℚ):ℚ):ℝ)=_
     simp only [Rat.cast_div,Rat.cast_intCast]
   simp only [Matrix.mul_apply,real_raw_columns,W,reference]
-  calc
-    _ = (∑ k, (wNum i k:ℝ)*(rawNumerator k j:ℝ))/((rawScale:ℝ)*wScale) := by
-      rw [Finset.sum_div]
-      apply Finset.sum_congr rfl
-      intro k _
-      ring
-    _ = _ := by rw [←c,cs]; field_simp
+  exact CubicNormalization.project_integer _ _ _ _ _ 216 _ combined_scale
+    (projected_coefficients i j) (by norm_num) (by norm_num [scale])
 
 #print axioms projected_source_tensor
 run_cmd do
