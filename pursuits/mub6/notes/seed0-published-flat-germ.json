@@ -1,0 +1,36 @@
+{
+  "source": "https://github.com/JoeyT1994/NoFourMUBS",
+  "original_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "verified_commit": "20924fbe8382db4c5a10945a69585fb2ab8a7d0c",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "scope": "Original Kronecker, sparse and rational circuit identities; the four weighted flatness defects; the nine entries of the forced bottom block; two actual analytic side roots through the published center tubes; all 36 unit entries and the six-row Gram identity on an actual neighborhood of the original first center.",
+  "theorems": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.L1.FlatCircuits.F_valid",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.Physical.forced_flat_of_rows",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.Physical.forced_flat_of_sides",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.Physical.prescribed_center_flat",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedFlat.Physical.actual_local_flat_germ"
+  ],
+  "file_sha256": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Circuit.lean": "ed325fa8b7da84362b5f00e59fa20a57779af2f3cf1d36821b3543f2672925ef",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Model.lean": "6e6f763490575da1f6c5b896f92263c57bb96968b6f580af4c1d84982bc67aed",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Defects.lean": "6a798e9e6fae2b1fbe35ce934206e4ca054b73d3d6779abf9e56a3094e9ecdc7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Physical.lean": "60db5322b09f02414acbf7470a47d5e712a24cef0565a39f4cfe3cd55f87d4c4",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalGerm.lean": "c027a0886281b8065e996e7fc31777cfe46c019ca0c9ad370e195f9759daa042",
+    "verification/QatlibOpenQuestionsTests/MUB6PublishedFlatGermRegression.lean": "b7e276353599eae4c7ec4161c8065158bf3f64cf72f809f242745f9987480149"
+  },
+  "scoped_scientific_source_sha256": "030e4c94bddb883fd8132b029d599f9250a4a89e57f2b8ba7bc342864dff7285",
+  "verification": {
+    "exit_code": 0,
+    "axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "elapsed_seconds_including_pool_queue": 947.4,
+    "max_process_rss_kib": 2479104,
+    "memory_budget_mib": 4096,
+    "workers": 1
+  },
+  "remaining_for_first_full_source_ball": "Instantiate the actual source-parameter map and prove both uniform inequalities for the raw projected normal derivative and the origin residual on the full released radius."
+}
