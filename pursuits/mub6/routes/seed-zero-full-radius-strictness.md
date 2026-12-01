@@ -227,3 +227,11 @@ Lean 已把原始 256 个区间格的 $R>19$ 证明、四个实际相位的转�
 2026-12-02 上海时间，固定提交 `f41e7b6f8e` 的源作用域与严格消费者以 OQ 4.35.0 联编通过，三项标准公理，455.68 秒，峰值 RSS 3,453,924 KiB。联编源码 SHA256 为 `e26d6bd757865130cc70cb425897b5c5e11e5cbb86887532c7e24c42f257b4fa`。
 
 对原 0 号 Hessian 候选的 336 个坐标与全部 256 个 Gram 条目，Lean 证明 $Z_2$ 的欧氏算子范数至多 $1.3129$。作用于真实冻结矩阵后，在任意实方向上取得物理二次修正 $H_0=XZ_2$ 的界 $1.313\|p\|^2$。另有显式消费者将实际二次项与该候选之间 $0.005921950000592195\,\|p\|^2$ 的偏差界提升为原闭球所需的 $1.319r^2$；偏差界本身仍需从真实残差核准。4.35 严格联编所有具体谱数据、张量映射和相位结果，退出 0，325.10 秒，峰值 2,316,832 KiB，输入 SHA-256 `f9963dbcae450d0c10e286d7c7a965a6701e6a147f631757a47eca0ae6eb3061`，公理仅三项标准公理。[原 21×16 定量谱证书](../experiments/first-hessian/README.md) · [真实 36 维物理二次候选及偏差消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstHessianPhase.lean)
+
+### 同一闭球物理图的两个源签名
+
+设 $Q$ 是六阶实相位，$H_{ij}=\exp(iQ_{ij})$。取 $D_{ij}=Q_{ij}-Q_{i0}-Q_{0j}+Q_{00}$，则 $\exp(iD)$ 第一行与第一列均为 1，并有显式行、列单位相位把它还原为 $H$。从 $HH^*=6I$ 取得前三行间的三个复正交关系，从 $H^*H=6I$ 取得前三列间的三个复正交关系。四个种子相位只需通过指数匹配。这六个复关系分别给出发布的横、竖各六个实方程。[六阶矩阵与实际双侧方程](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasObservedSides.lean)
+
+对原索引 0 的 $\theta_0$、$M_{\rm th}$ 和完整公布半径，闭球校准图在中心回到真实配对根。两侧的中心矩阵正是原 $B,C$，对实角的整数绕数没有附加限制。判别式连续性使同一校准图上的 $\operatorname{Im}\Psi(B)>2$ 且 $\operatorname{Im}\Psi(C)<-2$。定理同时保留整球 Gram、四个种子相位和相对原 $P,U$ 的 Frobenius 误差，并给出原型整数矩阵 $N=0$。它仍以实际投影的整管雅可比界、半径上残差界、局部物理解芽以及输入帧界为前提。[中心锚定](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasAnchoredSignatures.lean) · [原参数闭球和符号](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean) · [严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SignedEnclosureRegression.lean)
+
+2026-12-02 上海时间，科学提交 `4eb49de6d5` 和主线 `9ee9a61587` 的 57 个源文件在 OQ 4.35.0 内核按各自作用域联编，严格消费者退出 0，只使用三项标准公理。联编输入 SHA256 为 `731341cb042d46d8e635efe1bffca3beb94c905ac6c9889ce57096a1d71109c9`，耗时 651.70 秒，峰值 RSS 3,412,776 KiB。
