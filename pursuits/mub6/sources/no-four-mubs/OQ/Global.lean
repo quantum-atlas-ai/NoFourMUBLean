@@ -21,10 +21,14 @@ example (C : SeedAtlas.EdgeX.EdgeAtlasCertificate) :
       ∀ k l, k ≠ l → ∀ i j, Complex.normSq (((U k)ᴴ * U l) i j) = 1 / 6 :=
   noFourMatrixBases C
 
+#print axioms EdgeXFinal.no_four_mubs_seed
+#print axioms noFourMatrixBases
+
 open Lean in
 run_cmd do
-  for axiomName in ← collectAxioms ``noFourMatrixBases do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains axiomName do
-      throwError "noFourMatrixBases depends on {axiomName}"
+  for target in #[``EdgeXFinal.no_four_mubs_seed, ``noFourMatrixBases] do
+    for axiomName in ← collectAxioms target do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains axiomName do
+        throwError "{target} depends on {axiomName}"
 
 end NoFourMUBs.OQ
