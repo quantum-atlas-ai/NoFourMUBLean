@@ -17,7 +17,7 @@ HADAMARD = "57b03025ecbe259e474281f49e201ea7cb474e34"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 
-def prepare(target: Path) -> None:
+def prepare(target: Path, native: bool = False) -> None:
     if target.exists():
         raise FileExistsError(f"choose a new directory: {target}")
     if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != DIGEST:
@@ -30,18 +30,29 @@ def prepare(target: Path) -> None:
                 raise ValueError("source archive records a different Git commit")
             source.extractall(root, filter="data")
 
-        shutil.copytree(HERE / "OQ", root / "lean/NoFourMUBs/OQ")
-        # The root is the isolated 4.35 port.  lean/ retains the upstream Lake files.
-        for filename in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
-            shutil.copy2(HERE / "port-435" / filename, root / filename)
+        consumers = root / "lean/NoFourMUBs/OQ"
+        shutil.copytree(HERE / "OQ", consumers)
+        graph_dir = HERE.parents[3] / "QatlibOpenQuestions/OpenQuestions/MUB6"
+        shutil.copy2(graph_dir / "TaoLabelRadius.lean", consumers / "TaoLabelRadius.lean")
+        # Keep all library roots within the project as required by qatlib-env.
+        if native:
+            shutil.copy2(HERE / "native-lakefile.toml", root / "lakefile.toml")
+            for name in ("lake-manifest.json", "lean-toolchain"):
+                shutil.copy2(root / "lean" / name, root / name)
+        else:
+            for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+                shutil.copy2(HERE / "port-435" / name, root / name)
         manifest = json.loads((root / "lake-manifest.json").read_text())
         pins = {p["name"]: p["rev"] for p in manifest["packages"]}
-        if pins["mathlib"] != MATHLIB or pins["hadamard6_formal"] != HADAMARD:
-            raise ValueError("port manifest does not match the research pins")
+        mathlib = "51e6992efd06126df61a496bebf8f49482a4e129" if native else MATHLIB
+        if pins["mathlib"] != mathlib or pins["hadamard6_formal"] != HADAMARD:
+            raise ValueError("manifest does not match the research pins")
         root.rename(target)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path, help="new directory in an existing parent")
-    prepare(parser.parse_args().target.resolve())
+    parser.add_argument("--native", action="store_true", help="use the upstream compiler and dependency locks")
+    args = parser.parse_args()
+    prepare(args.target.resolve(), native=args.native)
