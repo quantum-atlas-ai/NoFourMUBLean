@@ -1,0 +1,268 @@
+"""Stage or replay one source-hash-bound job in the exclusive OQ numerical-profile checkout."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+HERE = Path(".gitea/scripts")
+LOCK = HERE / "refined-inputs.json"
+SCOPE = Path(".lake/mub6-exact-sources")
+SCHEDULE = Path("pursuits/mub6/notes/tao-original-refinements/kernel-schedule.json")
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def canonical(obj):
+    return (json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n").encode()
+
+
+def checked_relative(name):
+    p = Path(name)
+    if p.is_absolute() or ".." in p.parts or not p.parts:
+        return False
+    return p.suffix == ".lean" and p.parts[0] in ("QatlibOpenQuestions", "verification")
+
+
+def atomic(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    work = path.with_suffix(path.suffix + ".new")
+    work.write_bytes(data)
+    os.replace(work, path)
+
+
+def input_lock():
+    lock = json.loads(LOCK.read_text())
+    if digest(SCHEDULE) != lock["schedule_sha256"]:
+        raise ValueError("schedule is not the fixed full-domain manifest")
+    if digest(Path("lakefile.toml")) != lock["scoped_lake_sha256"]:
+        raise ValueError("unexpected named scope Lake configuration")
+    return lock, json.loads(SCHEDULE.read_text())
+
+
+def stage(lock):
+    for root_path, sha in lock["science_files"].items():
+        src = Path(root_path)
+        if digest(src) != sha:
+            raise ValueError(f"changed scientific input: {src}")
+        if checked_relative(root_path):
+            target = SCOPE / src
+            if not target.exists() or digest(target) != sha:
+                atomic(target, src.read_bytes())
+    bundle = HERE / lock["bundle"]
+    if digest(bundle) != lock["bundle_sha256"]:
+        raise ValueError("changed generated-source archive")
+    expected = lock["generated"]
+    seen = set()
+    with tarfile.open(bundle, "r:gz") as tf:
+        for item in tf:
+            name = item.name
+            if (
+                not item.isreg()
+                or not checked_relative(name)
+                or name not in expected
+                or name in seen
+            ):
+                raise ValueError(f"unexpected archive entry: {name}")
+            seen.add(name)
+            target = SCOPE / name
+            if target.exists() and digest(target) == expected[name]:
+                continue
+            file = tf.extractfile(item)
+            if not file:
+                raise ValueError(name)
+            data = file.read()
+            if hashlib.sha256(data).hexdigest() != expected[name]:
+                raise ValueError(f"changed generated module: {name}")
+            atomic(target, data)
+    if seen != set(expected):
+        raise ValueError("incomplete generated module source set")
+
+
+def target_path(module):
+    if not re.fullmatch(
+        r"(QatlibOpenQuestions|QatlibOpenQuestionsTests)(\.[A-Za-z0-9_]+)+", module
+    ):
+        raise ValueError("unexpected Lean target")
+    base = Path(*module.split("."))
+    return (
+        Path("verification") / base
+        if module.startswith("QatlibOpenQuestionsTests.")
+        else base
+    ).with_suffix(".lean")
+
+
+def run_module(module, lock, receipts):
+    src = target_path(module)
+    sha = lock["generated"].get(str(src), lock["science_files"].get(str(src)))
+    if not sha or digest(SCOPE / src) != sha:
+        raise ValueError(f"unbound named source: {module}")
+    out = Path(".lake/build/lib/lean") / Path(*module.split(".")).with_suffix(".olean")
+    mark = receipts / (module + ".json")
+    old = json.loads(mark.read_text()) if mark.exists() else {}
+    old_proof = bool(
+        old
+        and out.is_file()
+        and old.get("source_sha256") == sha
+        and old.get("olean_sha256") == digest(out)
+    )
+    print(
+        "TAO_REFINEMENT_BEGIN",
+        module,
+        sha,
+        "prior_artifact_bound",
+        old_proof,
+        flush=True,
+    )
+    subprocess.run([sys.executable, str(HERE / "mub6-private-cache.py")], check=True)
+    start = time.monotonic()
+    # This script is installed only in the dispatched cloud verification branch.
+    # The runner and the shared supervisor enforce the real 3 GiB / one-core allocation.
+    subprocess.run(
+        [
+            "qatlib-env",
+            "--project",
+            ".",
+            "run",
+            "--no-prepare",
+            "--allow-local-heavy",
+            "--jobs",
+            "1",
+            "--lean-threads",
+            "1",
+            "--memory-budget",
+            "3GiB",
+            "--",
+            "lake",
+            "build",
+            module,
+        ],
+        check=True,
+    )
+    after = time.monotonic()
+    if not out.is_file() or not out.stat().st_size:
+        raise ValueError(f"missing named object: {out}")
+    result = {
+        "module": module,
+        "source_sha256": sha,
+        "olean_sha256": digest(out),
+        "object_bytes": out.stat().st_size,
+        "prior_artifact_bound": old_proof,
+        "elapsed_s": round(after - start, 3),
+    }
+    if (
+        old_proof
+        and old.get("olean_sha256") == result["olean_sha256"]
+        and "first_success" in old
+    ):
+        result["first_success"] = old["first_success"]
+    else:
+        result["first_success"] = datetime.now(UTC).isoformat()
+    atomic(mark, canonical(result))
+    print(
+        "TAO_REFINEMENT_MODULE_OK",
+        json.dumps(result, separators=(",", ":")),
+        flush=True,
+    )
+    subprocess.run(
+        [sys.executable, str(HERE / "mub6-private-cache.py"), "--after-stage"],
+        check=True,
+    )
+    return result
+
+
+def run_job(idx, lock, schedule):
+    jobs = schedule["jobs"]
+    if not 0 <= idx < len(jobs):
+        raise ValueError("job outside frozen schedule")
+    # Bind receipts to all actual source bytes and the scientific lock, independently of the scheduler SHA.
+    key = hashlib.sha256(canonical(lock)).hexdigest()
+    receipts = Path(".lake/mub6-refinement-receipts") / key
+    receipts.mkdir(parents=True, exist_ok=True)
+    previous = receipts / f"job{idx - 1:03}.json"
+    if idx and not previous.is_file():
+        raise ValueError(f"previous successful receipt missing for job {idx - 1}")
+    job = jobs[idx]
+    wanted = lock.get("warmup", {}).get(str(idx), []) + job["modules"]
+    done = receipts / f"job{idx:03}.json"
+    prior_sha = digest(previous) if idx else None
+    if done.exists():
+        old = json.loads(done.read_text())
+        valid = (
+            old.get("verification") == key
+            and old.get("previous_sha256") == prior_sha
+            and [v["module"] for v in old.get("outputs", [])] == wanted
+        )
+        for record in old.get("outputs", []):
+            path = Path(".lake/build/lib/lean") / Path(
+                *record["module"].split(".")
+            ).with_suffix(".olean")
+            source = SCOPE / target_path(record["module"])
+            valid = (
+                valid
+                and path.is_file()
+                and digest(path) == record["olean_sha256"]
+                and digest(source) == record["source_sha256"]
+            )
+        if valid:
+            print("TAO_REFINEMENT_REUSED", idx, flush=True)
+            print(
+                "TAO_REFINEMENT_JOB_OK",
+                digest(done),
+                canonical(old).decode().rstrip(),
+                flush=True,
+            )
+            return
+    outputs = []
+    for module in wanted:
+        outputs.append(run_module(module, lock, receipts))
+    result = {
+        "verification": key,
+        "scientific_head": lock["scientific_head"],
+        "run": os.environ.get("GITHUB_RUN_ID"),
+        "job": idx,
+        "level": job["level"],
+        "start": job["start"],
+        "stop": job["stop"],
+        "previous_sha256": prior_sha,
+        "outputs": outputs,
+    }
+    done = receipts / f"job{idx:03}.json"
+    atomic(done, canonical(result))
+    print(
+        "TAO_REFINEMENT_JOB_OK",
+        digest(done),
+        canonical(result).decode().rstrip(),
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("action", choices=["stage", "run"])
+    cli.add_argument("index", type=int, nargs="?")
+    a = cli.parse_args()
+    lock, schedule = input_lock()
+    if a.action == "stage":
+        stage(lock)
+        print(
+            "TAO_REFINEMENT_SCHEDULE",
+            lock["scientific_head"],
+            len(schedule["jobs"]),
+            lock["schedule_sha256"],
+            flush=True,
+        )
+    else:
+        if a.index is None:
+            cli.error("run requires the fixed job index")
+        run_job(a.index, lock, schedule)
