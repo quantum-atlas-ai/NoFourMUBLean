@@ -101,3 +101,5 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 | 竖直最大 | 2479 | 6.282592739 | $(5.64,5.65)$、$(-5.65,-5.64)$ |
 
 固定上游的原始 `wholeball_c1` 为四个样本分别重建两个 224 位中心及 Jacobian 管，并复核 `n_record≤n`。独立有理运算核对 48 个残差行、288 个导数条目以及八个方向；另跑 seed 0，与既有完整原始输入逐字段相同。五条共耗时 16.31 秒，驻留内存 441,756 KiB。进程已加载依赖后，每条 1.95 至 1.96 秒，线性外推一核心约 1.5 小时，未对其余记录计入验收。每条独立 gzip 带原始 seed 字段、固定上游版本及全部输入；`--resume` 重检摘要所指数据及谓词，临时文件写完才替换各自的输出。[四份固定样本](../notes/phase-atlas-center-extremes)
+
+四个极端样本的八个六维侧方程现已分别形成无假设的内核定理。通用 `checked_oriented_root` 消费固定区间整数运算、两张相位系数绑定、真实残差、整个 Jacobian 管和源方向，结论是在原始闭盒中存在唯一满足方程、非零行列式和指定签名方向的六相位解。四份源数据都从固定摘要重导出，严格消费者逐定理拒绝白名单外的公理。本轮共核验八个定理，连同原有 seed 0，累计 5 个不同 seed、10 个实际侧根。四个新样本的全部前置源码、数据和消费者在 OQ 原锁下监督联编耗时 332.79 秒，用户态 222.94 秒，峰值 RSS 1,656,812 KiB。[通用根及方向定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasOrientedRootFromChecks.lean) · [四份 Lean 实例](../../../QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasSamples) · [八个定理的严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExtremeCentersRegression.lean) · [确定性实例导出器](../experiments/export_atlas_center_records.py)

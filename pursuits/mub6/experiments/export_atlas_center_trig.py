@@ -26,7 +26,10 @@ def trace(x):
     for i in range(DEPTH):
         if abs(c)>D or abs(s)>D:
             raise ValueError("fixed-point iterate outside component interval")
-        c, s = (c*c - s*s + D//2)//D, (2*s*c + D//2)//D
+        nc, ns = c*c - s*s, 2*s*c
+        c, s = (nc + D//2)//D, (ns + D//2)//D
+        if abs(nc-D*c)>6*D or abs(ns-D*s)>6*D:
+            raise ValueError("double-angle rounding predicate failed")
         if (i+1) % WINDOW == 0:
             points.append((c, s))
     return a, points
@@ -40,15 +43,7 @@ def table(rows):
     return vector(vector(f"angle{j:02d}" for j in rows[3*i:3*i+3]) for i in range(3))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--pilot", action="store_true", help="render just the first genuine angle")
-    args = parser.parse_args()
-    raw = INPUT.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != INPUT_SHA:
-        raise ValueError("seed-zero witness bundle digest differs")
-    data = json.loads(gzip.decompress(raw))
+def render(data, namespace="Seed0", pilot=False):
     unique = []
     coeffs = {}
     for side in data["sides"]:
@@ -79,7 +74,7 @@ namespace QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Seed0
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
 """]
-    for i, x in enumerate(unique[:1] if args.pilot else unique):
+    for i, x in enumerate(unique[:1] if pilot else unique):
         a, points = trace(x)
         records = ",\n      ".join(pair(p) for p in points)
         out.extend((
@@ -90,11 +85,23 @@ set_option maxHeartbeats 4000000
             f"/-- Certified sine and cosine for source argument {i}. -/\n"
             f"def angle{i:02d} : Checked := ⟨data{i:02d}, by decide +kernel⟩\n",
         ))
-    if not args.pilot:
+    if not pilot:
         for name, ids in coeffs.items():
             out.append(f"def {name} : Fin 3 → Fin 3 → Checked := {table(ids)}\n")
     out.append("end QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Seed0\n")
-    args.output.write_text("\n".join(out))
+    return "\n".join(out).replace("Trig.Seed0", "Trig." + namespace)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--pilot", action="store_true", help="render just the first genuine angle")
+    args = parser.parse_args()
+    raw = INPUT.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != INPUT_SHA:
+        raise ValueError("seed-zero witness bundle digest differs")
+    data = json.loads(gzip.decompress(raw))
+    args.output.write_text(render(data,pilot=args.pilot))
 
 
 if __name__ == "__main__":
