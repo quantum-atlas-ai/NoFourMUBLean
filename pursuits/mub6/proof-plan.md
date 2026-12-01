@@ -19,7 +19,7 @@
 
 Tao 筛的五级共 27,854 个不同数值模板已全部由内核检查，M=12 的 248,832 个原始编号已由十个具名模块验证，后三级 1,541,310 个拒绝格到模板的对应正在分批重放。全部 6,270 个末格与实际 155 个标签的对应已通过独立具名模块；从四级连续分类推出规范 Tao 无正交六元组的消费者也已通过。[末格与规范消费者](notes/tao-terminal-original-lookup.json) · [后三级具名重放](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18850)。[第二层实际输入](notes/tao-m12-named-kernels-18656.json) · [整球研究记录](routes/phase-atlas-cap-coverage.md) · [五级模板回执](notes/tao-template-kernel-18649.json)
 
-目前 M=24 的原序具名核验已覆盖 [0,49152)，其中首 384 个物理模板和对应源坐标均有回执。种子 0 阶段 C 已完成 [0,124) 的归并，对实际 7,626 个标号对同时给出物理结论，核准其中 6,522 个正交删边和 4,961 个无偏删边。[Tao 逐原序的第二批](notes/tao-original-refinements/named-job001-18865.json) · [种子 0 的第一批](notes/seed0-named-row000-18866.json)
+目前 M=24 的原序具名核验已覆盖 [0,49152)，其中首 384 个物理模板和对应源坐标均有回执。种子 0 阶段 C 已完成 [0,179) 的归并，对实际 15,931 个标号对同时给出物理结论，核准其中 14,677 个正交删边和 8,731 个无偏删边。[Tao 逐原序的第二批](notes/tao-original-refinements/named-job001-18865.json) · [已完成的 Tao 与种子 0 原序范围](notes/tao-seed0-kernel-progress.json)
 
 | 证明义务 | 已有证据与剩余工作 |
 | --- | --- |
