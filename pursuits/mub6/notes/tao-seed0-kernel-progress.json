@@ -1,13 +1,13 @@
 {
   "source_scope": "Actual original Tao refinements and seed-0 physical support rows; authenticated completed batches only.",
-  "checked_utc": "2026-12-01T20:38:38Z",
+  "checked_utc": "2026-12-01T20:54:53Z",
   "tao": {
-    "batches_complete": 3,
+    "batches_complete": 4,
     "batches_total": 56,
     "range_by_level": {
       "24": [
         0,
-        73728
+        98304
       ],
       "48": [
         0,
@@ -22,7 +22,7 @@
       "24": [
         [
           0,
-          768
+          1152
         ]
       ],
       "48": [],
@@ -30,8 +30,8 @@
     },
     "last_complete": {
       "run": 18893,
-      "job": 23395,
-      "digest": "3e90fa6cb7b9f4a80dae44057a8295e5fed94a2c6212019fdbfc279c703d5b86"
+      "job": 23396,
+      "digest": "42b8600395a0de675ea5d170300459fcd2c00a9d40deca88ae79c780fdcd515b"
     },
     "last_incomplete_attempts": [
       {
@@ -54,16 +54,16 @@
       "original_start_when_submitted": 49152
     },
     "receipt_directory": "mub6-tao-18695-receipts",
-    "next_unverified_batch": 3,
+    "next_unverified_batch": 4,
     "next_unverified_source_range": [
-      73728,
-      98304
+      98304,
+      122880
     ],
     "kernel_stage_totals": {
-      "named_stage_receipts": 11,
-      "elapsed_s_including_cache_queries": 1235.635,
-      "stages_with_measured_rss": 4,
-      "highest_recorded_rss_kib": 2070600
+      "named_stage_receipts": 15,
+      "elapsed_s_including_cache_queries": 1696.993,
+      "stages_with_measured_rss": 8,
+      "highest_recorded_rss_kib": 2074000
     }
   },
   "seed0": {
@@ -131,10 +131,10 @@
   },
   "verified_receipts": {
     "file": "tao-seed0-named-receipts.jsonl.gz",
-    "records": 6,
-    "jsonl_sha256": "723cba85186d33df8dce9dbb447cd4f1dc574b879f244f0ad9e590764e3fb39f",
-    "compressed_sha256": "e7ddddce4aa4f3f85a7ab1b832f368ce0c3b3f1d6d177063e05a35d1d704ebe7",
-    "compressed_bytes": 6566,
+    "records": 7,
+    "jsonl_sha256": "afcebb849ae82112554212c1613bde5189d9f47f63e3caeefd99e06df3e3385a",
+    "compressed_sha256": "1fc9c2755848307813a5a105fe2064bdd6288c5349dc25bd93692d5f271ba98b",
+    "compressed_bytes": 7129,
     "record_format": "one canonical JSON row per completed original batch; suite, Gitea identifiers, source and Lean object hashes, and chained receipt"
   }
 }
