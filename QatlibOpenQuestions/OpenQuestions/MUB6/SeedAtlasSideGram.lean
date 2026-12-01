@@ -40,17 +40,17 @@ noncomputable def C (z : Space) : M3 := (B z).transpose
 def lo : I3 → I3 := ![0,0,1]
 def hi : I3 → I3 := ![1,2,2]
 
-private theorem side_arg (k j : Fin 3) (z : Space) : angleRow (sideExponents k j) z =
+theorem side_arg (k j : Fin 3) (z : Space) : angleRow (sideExponents k j) z =
     sidePhases z (lo k) j - sidePhases z (hi k) j := by
   fin_cases k <;> fin_cases j <;>
     simp [sideExponents,angleRow_apply,sidePhases,lo,hi,Fin.sum_univ_succ,sub_eq_add_neg]
 
-private theorem seed_arg (k j : Fin 3) (t : Fin 4 → ℝ) : angleRow (seedExponents k j) t =
+theorem seed_arg (k j : Fin 3) (t : Fin 4 → ℝ) : angleRow (seedExponents k j) t =
     seedPhases t (lo k) j - seedPhases t (hi k) j := by
   fin_cases k <;> fin_cases j <;>
     simp [seedExponents,angleRow_apply,seedPhases,lo,hi,Fin.sum_univ_succ,sub_eq_add_neg]
 
-private theorem side_as_phases (z : Space) : B z = phaseMatrix (sidePhases z) := by
+theorem side_as_phases (z : Space) : B z = phaseMatrix (sidePhases z) := by
   ext i j : 1
   fin_cases i <;> fin_cases j <;> simp [B,sideMatrix,phaseMatrix,sidePhases,phase,cis]
 
@@ -61,7 +61,7 @@ theorem cis_diff (x y : ℝ) : cis x * star (cis y) = cis (x-y) := by
 theorem cis_re (x : ℝ) : (cis x).re=Real.cos x := by simp [cis,Complex.exp_re]
 theorem cis_im (x : ℝ) : (cis x).im=Real.sin x := by simp [cis,Complex.exp_im]
 
-private theorem gram_entry (a : Matrix I3 I3 ℝ) (i j : Fin 3) :
+theorem gram_entry (a : Matrix I3 I3 ℝ) (i j : Fin 3) :
     (phaseMatrix a * (phaseMatrix a)ᴴ) i j = ∑ k, cis (a i k - a j k) := by
   rw [Matrix.mul_apply]
   apply Finset.sum_congr rfl
