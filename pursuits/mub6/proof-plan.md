@@ -22,7 +22,7 @@
 | 48 | 205,216 | 73,694 | 7,224 |
 | 96 | 231,168 | 16,705 | 21,277 |
 
-四级重放中的 455,060 个整数标记全部落在原程序同级单向量筛的排除集内。[四级连续排除定理](formalization/joint/MUB6Joint/Seed0Levels.lean)把每一级的真标记送入作者的 `LeafRej`，对整片闭格及全部容许扰动成立。第一级的 177,521 还通过了 Lean 内核的完整枚举。其余三级的上述计数来自固定输入的独立程序重放。
+四级重放中的 455,060 个整数标记全部落在原程序同级单向量筛的排除集内。[四级连续排除定理](formalization/joint/MUB6Joint/Seed0Levels.lean)把每一级的真标记送入作者的 `LeafRej`，对整片闭格及全部容许扰动成立。第一级的 177,521 还通过了 Lean 内核的完整枚举。其余三级的上述计数来自固定输入的独立程序重放。[逐叶结论](formalization/joint/MUB6Joint/FirstLeafCases.lean)把四级整数排除和原保留表的连续标签结论写成作者要求的析取，只对两者均未覆盖的叶子保留排除前提。
 
 [位打包定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCPackedColumns.lean)用 $2^{64}$ 进制的每一位存放一个后缀的平方模，证明位 62 的标记与普通整数筛逐项相等。[统计定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PackedCounts.lean)对同一个 `rejectedAt` 给出总数。锁定 Lean 4.35、每个 Lean 进程单线程，打包版完整计数模块用时 111 秒；同机逐格核验的 12 个分片构建用时合计 1,341 秒。这里记录具名模块耗时，未计依赖构建、排队和缓存恢复。两次独立核验的完整计数均只用三条标准公理。
 
@@ -36,7 +36,7 @@
 
 ### 首球 Stage C 的实际边证书
 
-2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 14 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,480)`，合计 114,960 个不同标签对。七批新增的 85 个生产模块逐字节匹配固定验证输入，15 批回执的前驱摘要连续，197 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 14 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch014.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 15 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,494)`，合计 121,771 个不同标签对。八批新增的 100 个生产模块逐字节匹配固定验证输入，16 批回执的前驱摘要连续，212 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 15 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch015.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。
 
 ### 首球两侧的复根与证书输入
 
