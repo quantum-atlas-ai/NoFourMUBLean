@@ -17,6 +17,12 @@
 
 把局部族用于发布者规定的完整种子球，仍需给出该半径上的解析与相位余项界，并接到种子覆盖和阶段 C。
 
+## 实际中心 Gram 及导数证书
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用种子 0 的[中心 Gram 消费者](../../verification/QatlibOpenQuestionsTests/MUB6ExactPhysicalGramRegression.lean)，其结论由实际水平、垂直中心根给出物理矩阵正规 Jacobian 的左逆。相同来源的[实际行导数](../../verification/QatlibOpenQuestionsTests/MUB6DirectDerivativeRegression.lean)、[二次剩余两套坐标架](../../verification/QatlibOpenQuestionsTests/MUB6QuadraticResidualFramesRegression.lean)和[带符号封闭区间](../../verification/QatlibOpenQuestionsTests/MUB6SignedEnclosureRegression.lean)保留原完整定理和公理审计。
+
+此批采用具体原中心与对应坐标架的定理。将带符号余项应用到发布者指定的整个种子球上仍需给定该球上的估计。
+
 ## 残余与恢复入口
 
 - 显式三基给出下界。全域上界仍需给出全部真实种子与边界球的覆盖、转移、Fourier 锚点，以及独立 Tao 排除。各路线所依赖的原始输入、局部核验和迁移诊断继续从 [#1766 固定数学快照](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/proof-plan.md)恢复。
