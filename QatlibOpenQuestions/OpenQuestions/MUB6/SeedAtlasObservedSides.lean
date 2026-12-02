@@ -1,6 +1,7 @@
 module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGramContinuation
+public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FinCases
