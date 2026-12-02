@@ -25,3 +25,9 @@
 - [半径适配](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean)将已供给的半径 `7/40` 排除谓词传递至实际二进制有理边半径，同时核对相位约定与零绕数。[核验回执](notes/fourier-edge-radius.json)
 
 这批的原点结论仍以所给投影方程的唯一性为前提，半径适配仍以所给排除谓词为前提。全域上界另需实际全球语义见证与其余连续排除。当前归并通过同名严格消费者核查组合。
+
+## Tao 矩阵中心的有理 Gram 下界
+
+[#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) 将 Tao 三次单位根矩阵在 15 个无序行对上的相位方程系数写成整数矩阵。设 `G` 为两倍实 Gram 矩阵、`P` 为行和列均为零的方向上的正交投影，则源码验证整数剩余矩阵 `R = 4G - 36P` 满足 `RᵀR = 60R`。由此得到每个实零行和、零列和方向的二次型下界 `xᵀGx ≥ 9‖x‖²`。 [指数表](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoMatrixExponents.lean) · [定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6AtlasTaoGramRegression.lean)
+
+该下界在给定 Tao 矩阵中心计算。把中心的线性数据变成邻域或全域排除仍需独立的覆盖及非线性证书。
