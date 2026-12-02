@@ -32,13 +32,15 @@ def prepare(target: Path, native: bool = False) -> None:
 
         consumers = root / "lean/NoFourMUBs/OQ"
         shutil.copytree(HERE / "OQ", consumers)
-        graph_dir = HERE.parents[3] / "QatlibOpenQuestions/OpenQuestions/MUB6"
-        shutil.copy2(graph_dir / "TaoLabelRadius.lean", consumers / "TaoLabelRadius.lean")
+        support = HERE / "replay-support"
+        certificates = support / "Certificates"
+        shutil.copy2(certificates / "TaoLabelRadius.lean", consumers / "TaoLabelRadius.lean")
         graph_modules = root / "lean/QatlibOpenQuestions/OpenQuestions/MUB6"
         graph_modules.mkdir(parents=True)
-        for name in ("TaoOrthogonalityGraph", "TaoOrthogonalityGraphData",
-                     "FourierAtlasRadius", "FourierAnchorOrigin", "FourierAnchorOriginData"):
-            shutil.copy2(graph_dir / f"{name}.lean", graph_modules)
+        for name in (certificates, support / "MathlibBases"):
+            for module in sorted(name.glob("*.lean")):
+                if module.name != "TaoLabelRadius.lean":
+                    shutil.copy2(module, graph_modules / module.name)
         # Keep all library roots within the project as required by qatlib-env.
         if native:
             shutil.copy2(HERE / "native-lakefile.toml", root / "lakefile.toml")

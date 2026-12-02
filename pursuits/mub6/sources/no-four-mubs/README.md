@@ -7,9 +7,9 @@ Cárdenes Wuttig 和 Tindall 在 2026 年 11 月 4 日的预印本中给出六�
 | [Model.lean](OQ/Model.lean) | 上游的 `FourMUBs` 量化四个以 `Fin 3 ⊕ Fin 3` 为下标的六阶酉矩阵；任意两组不同基的每个交叉矩阵元模方为 $1/6$。`fourMUBs_iff_fourMatrixBases` 通过定义相等连接展开式。 |
 | [Global.lean](OQ/Global.lean) | `NoFourMUBs.OQ.noFourMatrixBases` 消费已发表的 `EdgeXFinal.no_four_mubs_seed`。调用者须给出具体 `SeedAtlas.EdgeX.EdgeAtlasCertificate`，其中包含边界转移、每球排除和 Tao、Fourier 等字段。[定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXFinal.lean) · [证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
 | [RecordFree.lean](OQ/RecordFree.lean) | 按发布数据的 2775 个 seed、0 个一般 record、1 个 edge 消费原版全域覆盖引理。调用者提供 seed/edge 球及边界转移、Fourier 锚点和独立的 Tao 排除。见下节。 |
-| [TaoLabel.lean](OQ/TaoLabel.lean) | 以本仓重放得到的 155 组整数半径接入上游 `norm_ip_gt_of_inLabel`，消费同一标签内两条向量的连续内积界。[数据与验算](../../experiments/tao-clique/README.md) |
+| [TaoLabel.lean](OQ/TaoLabel.lean) | 以本仓重放得到的 155 组整数半径接入上游 `norm_ip_gt_of_inLabel`，消费同一标签内两条向量的连续内积界。[数据与验算](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/experiments/tao-clique/README.md) |
 | [TaoOrbit.lean](OQ/TaoOrbit.lean) | 从标准 Tao 矩阵的 155 个具体中心和半径出发，证明全候选覆盖及不同标签正交边语义足以排除整个 Tao 轨道。用原版共轭及 Hadamard 等价不变性处理另一单位根和等价代表。 |
-| [FourierAnchorAtZero.lean](OQ/FourierAnchorAtZero.lean) | 将整球锚点的 31 项原点方程、22 维正规根唯一性和原 affine-Fourier 等价类接到 `EdgeX.fourier_of_edge`。[发布数据及核验范围](../../experiments/fourier-anchor/README.md) |
+| [FourierAnchorAtZero.lean](OQ/FourierAnchorAtZero.lean) | 将整球锚点的 31 项原点方程、22 维正规根唯一性和原 affine-Fourier 等价类接到 `EdgeX.fourier_of_edge`。[发布数据及核验范围](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/experiments/fourier-anchor/README.md) |
 | [Fourier.lean](OQ/Fourier.lean) | `NoFourMUBs.OQ.noQuartetNearFourier` 消费 `X.no_quartet_near_F6_r0175`。对任意 Hadamard 矩阵 $H$，相位距离 `dph H ≤ 7/40` 时排除包含这对基的四基组。原件包括这一局部覆盖的生成数据和内核检查器，调用者无需再提供数值证书。[局部定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) |
 
 ## 发布数据如何接入全域定理
@@ -32,7 +32,7 @@ git archive --format=tar 827b48379bf52fc0272654afe54f682f7eb77036 \
 
 ## 在隔离项目中复核
 
-从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（保留原依赖与源码，将库源目录投影到项目根，并登记 OQ 图数据和消费者）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。
+从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（保留原依赖与源码，将库源目录投影到项目根，并登记 OQ 图数据和消费者）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。 独立的 [重放源文件](replay-support)包含原锁已验的完整基模型和 Tao 数据，以及 Fourier 适配的候选输入。
 
 ```sh
 python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --native /tmp/mub6-replay
@@ -82,10 +82,10 @@ qatlib-env run -- lake build NoFourMUBs.OQ.Fourier
 
 ### 发布的 Fourier 边图和 SC175 的精确半径
 
-活跃证书仅有一个 `F6-012` 边图，`exclusion="X"`。其中 `x_radius=0x1.6666666666666p-3` 的精确值是 $3152519739159347/18014398509481984$，比 SC175 相位定理的 $7/40$ 小 $1/90071992547409920$。两种 Fourier 相位编号分别将第二个三元组的第 $j$ 项写成 $j+3$ 和 $3+j$，内核已核对所有相位相等。在零整数绕数、水平投影固定给定位移时，较大半径的相位定理可以直接用于该真实记录。半径、相位公式与零绕数等式已在 OQ 4.35 连同严格消费者从源重放，168.84 秒、峰值 RSS 1,303,220 KiB。[输入与上游源指纹](../../experiments/check_fourier_edge_radius.py) · [半径传递定理](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean) · [原锁的 XExclusion 字段适配](OQ/FourierRadius.lean)
+活跃证书仅有一个 `F6-012` 边图，`exclusion="X"`。其中 `x_radius=0x1.6666666666666p-3` 的精确值是 $3152519739159347/18014398509481984$，比 SC175 相位定理的 $7/40$ 小 $1/90071992547409920$。两种 Fourier 相位编号分别将第二个三元组的第 $j$ 项写成 $j+3$ 和 $3+j$，内核已核对所有相位相等。在零整数绕数、水平投影固定给定位移时，较大半径的相位定理可以直接用于该真实记录。半径、相位公式与零绕数等式已在 OQ 4.35 连同严格消费者从源重放，168.84 秒、峰值 RSS 1,303,220 KiB。[输入与上游源指纹](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/experiments/check_fourier_edge_radius.py) · [半径传递定理](replay-support/Certificates/FourierAtlasRadius.lean) · [原锁的 XExclusion 字段适配](OQ/FourierRadius.lean)
 
-`OQ/Fourier.lean` 中的 `publishedEdgeX` 使用固定上游 `X.no_quartet_near_F6_r0175_phase`，后者导入原作者的 `KernelAtlas.X.SC175.core`。完整 SC175 数据模块的当次重建回执仍待取得。边图在零参数处包含 Fourier 矩阵的锚点另有整球原点检查。[上游数值定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) · [原点回执](../../experiments/fourier-anchor/origin.json)
+`OQ/Fourier.lean` 中的 `publishedEdgeX` 使用固定上游 `X.no_quartet_near_F6_r0175_phase`，后者导入原作者的 `KernelAtlas.X.SC175.core`。完整 SC175 数据模块的当次重建回执仍待取得。边图在零参数处包含 Fourier 矩阵的锚点另有整球原点检查。[上游数值定理](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/X/Radius0175.lean) · [原点回执](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/experiments/fourier-anchor/origin.json)
 
-4.33 的半径适配与原点 `CoveredMatrix` 适配共用一个原版具名构建，已核对两种 materialize 输出均包含两份原始源与配套的 Mathlib 模块。该运行固定 24 份输入，构建目标及源码摘要见[登记记录](../../notes/fourier-edge-radius.json)与[原锁作业 #18774](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774)。
+4.33 的半径适配与原点 `CoveredMatrix` 适配共用一个原版具名构建，已核对两种 materialize 输出均包含两份原始源与配套的 Mathlib 模块。该运行固定 24 份输入，构建目标及源码摘要见[登记记录](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/notes/fourier-edge-radius.json)与[原锁作业 #18774](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774)。
 
-原工具链包已从 286,972,864 字节处续传，随后完整验证并安装了全部 574,905,502 字节。原 Fourier 与指定完成消费者的具名检查共用一次原 Mathlib 缓存恢复，各有独立来源清单。[两个适配的范围与回执](../../notes/fourier-edge-radius.json) · [同一原锁的联合具名核验](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18909)
+原工具链包已从 286,972,864 字节处续传，随后完整验证并安装了全部 574,905,502 字节。原 Fourier 与指定完成消费者的具名检查共用一次原 Mathlib 缓存恢复，各有独立来源清单。[两个适配的范围与回执](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/notes/fourier-edge-radius.json) · [同一原锁的联合具名核验](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18909)

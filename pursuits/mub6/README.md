@@ -7,6 +7,8 @@
 
 ## 当前研究
 
+原版 Lean、完整证书输入及两份空内核重放回执已通过 [#1807](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1807) 纳入主线。当前研究继续按[阶段归并记录](consolidation.md)所载未完成的全域证书和具名构建范围组织。
+
 2026-12-01 恢复全域核验证明。现有证明的固定源码、证书输入、独立重放方法及尚待填入的 Lean 字段，集中在[全域证书重构](proof-plan.md#kernel-atlas)。既有的精确三基和完整正交基模型继续作为最大数结论的下界及消费者。[研究 PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)
 
 2026-11-15 来源更新：已核准外部 NoFourMUBS 的完整数学证明与严格计算证书覆盖任意四基排除，固定论文、源码、实际定理及证书回执见[原题卡的最新来源核对](../../questions/mub6.md#external-resolution-20261115)。本工作区沿原身份继续核验与重构；外部的 Lean 全域定理仍以 atlas 证书为显式参数，具体数值实例由 Lean 外的 Arb/Julia 检查。本仓尚未完成全域证书接入与全部重放，下文的局部成果和形式化缺口均指本仓现状，不表示全球尚无完整数学解答；原合同、独立评价及验收边界继续保留。

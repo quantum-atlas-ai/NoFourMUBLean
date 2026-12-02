@@ -20,12 +20,12 @@
 
 这些摘要标识少量明确科学原件，不是编译/审计缓存的逐文件内容扫描。许可证保留在 OpenAI 源包中，来源文件不为迎合本仓编译而改写。
 
-Tao 零维记录的[严格区间重放与 155 标签图](../experiments/tao-clique/README.md)和 [Fourier／Tao 固定候选向量表的 Lean 复核](exact-spectral-pair/README.md)分别保存区间图与精确 90 向量表的有限结论和完备性义务。
+Tao 零维记录的[严格区间重放与 155 标签图](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/experiments/tao-clique/README.md)和 [Fourier／Tao 固定候选向量表的 Lean 复核](exact-spectral-pair/README.md)分别保存区间图与精确 90 向量表的有限结论和完备性义务。
 
 ## 三基分类与九维种子覆盖的 Lean 来源
 
 - Jinze Yang 的 [三基分类原包](triples-829bd858.tar.gz) 是上游提交 `829bd858785d2d36bb0b9033aa3e76ee8e8ed212` 的完整 Git 归档，含 20 个 Lean 文件、依赖锁、校验入口与 MIT 许可证，SHA-256 为 `0bd81e2c952d85a566c6c3179aca3c2413abd5a73a3b4f3af845f49c34a50f30`。`MUBTriples.mubTriple_classification` 的输入是 `TripleCertificate`；`MUBTriples.no_four_mubs` 还接受 `NoQuartetThroughFourierFamily`。此项保全另一条组装路线，直接的全域排除路线见上方 NoFourMUBS 入口。[固定定理](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/MainTheorem.lean)
-- [OpenAI 路线独立重跑的 Lean 包](seed-box-ad961ac5.tar.gz) 保存提交 `ad961ac581c92eb3186f8c2fcb10af61223a7173` 的完整 `lean/`、许可证、结果与审计说明，SHA-256 为 `033be3c8489df213eaa9c1a2d6a98483be3dde9f0040dd343e8ebcd9c0a21bd2`。它与本仓同用 Lean 4.35.0 和 Mathlib `56a00585`。`Mub.boxCert_sound` 证明，给定九维网格中心差、逐坐标半格约束和通过的整数测试，任意盒内点到复用中心的距离小于 0.032。其适用范围是旧路线的一项种子覆盖判据。OQ 4.35 [可直接导入的移植](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedBoxDistance.lean)沿用原证明并缩小 Mathlib 导入范围；已核对 `Qatlib.MUB.SeedBox.boxCert_sound` 的完整命题及标准公理闭包。[BoxBound.lean](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean)
+- [OpenAI 路线独立重跑的 Lean 包](seed-box-ad961ac5.tar.gz) 保存提交 `ad961ac581c92eb3186f8c2fcb10af61223a7173` 的完整 `lean/`、许可证、结果与审计说明，SHA-256 为 `033be3c8489df213eaa9c1a2d6a98483be3dde9f0040dd343e8ebcd9c0a21bd2`。它与本仓同用 Lean 4.35.0 和 Mathlib `56a00585`。`Mub.boxCert_sound` 证明，给定九维网格中心差、逐坐标半格约束和通过的整数测试，任意盒内点到复用中心的距离小于 0.032。其适用范围是旧路线的一项种子覆盖判据。OQ 4.35 [移植候选](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/d7ae062861ce8ad71a9e3ffdb7102f6bb5458da7/QatlibOpenQuestions/OpenQuestions/MUB6/SeedBoxDistance.lean)沿用原证明并缩小 Mathlib 导入范围；已核对 `Qatlib.MUB.SeedBox.boxCert_sound` 的完整命题及标准公理闭包。[BoxBound.lean](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean)
 
 ## OpenAI 两篇论文必须分开
 

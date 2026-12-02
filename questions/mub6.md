@@ -61,6 +61,8 @@ Cárdenes Wuttig–Tindall 的 [Basic.lean](https://github.com/JoeyT1994/NoFourM
 
 本仓正将论文的实际证书逐项变成 Lean 证明。完整正交基的三基下界、全域证书推出的三基最大元，以及每个已重放实例的覆盖范围均在下文列出。原题的端点是一个没有证书参数的最大元定理。[全域研究记录](../pursuits/mub6/proof-plan.md#kernel-atlas)
 
+后续用发表源码的原始 Lean 4.33.0-rc2 和固定依赖，从空内核核验了全域排除与两个最大元消费者。显式三基构造给出下界；四基排除和两种最大数表述仍依赖证书语义。完整源码和回执见[工作区归档](../pursuits/mub6/sources/no-four-mubs/README.md)。
+
 ## 原始命题
 
 在 $\mathbb C^6$ 中，令 $B_r=(b_{r,1},\ldots,b_{r,6})$ 为正交归一基。是否存在四组基，使
