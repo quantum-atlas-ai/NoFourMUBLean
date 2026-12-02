@@ -77,3 +77,20 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0HintedL
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" .lake/mub6-seed0-native
 ```
+
+### 全种子中心算子范数
+
+以下命令分别复算 2,775 个种子的整数比较，以及为其中残差最大的 410 号生成具名内核目标。运行目录及 `joint` 沿用上文配置。数值复核覆盖了全部输入，各 Lean 目标的范围以实际构建结果为准。
+
+```bash
+python3 -B pursuits/mub6/experiments/check_atlas_center_norms.py
+python3 -B pursuits/mub6/experiments/check_atlas_center_norms.py --seed 410 --lean "$joint/MUB6Joint/CenterNorm"
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.CenterNorm.Seed0410)
+```
+
+全量目标把每 25 个原序种子写在同一模块内，共 111 组。每组逐个证明真实中心的 `e0OK`；`Whole.bound` 按种子编号取出证书。这减少了重复装载联合工程依赖的次数。全量 Lean 回执仍待取得。
+
+```bash
+python3 -B pursuits/mub6/experiments/check_atlas_center_norms.py --lean "$joint/MUB6Joint/CenterNorm"
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.CenterNorm.Whole)
+```
