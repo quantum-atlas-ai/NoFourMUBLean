@@ -11,7 +11,13 @@
 <a id="kernel-atlas"></a>
 ### 首球 Stage C 的实际边证书
 
-2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 12 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,452)`，合计 101,926 个不同标签对。五批新增的 55 个生产模块逐字节匹配固定验证输入，13 批回执的前驱摘要连续，167 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 12 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch012.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 13 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,466)`，合计 108,345 个不同标签对。六批新增的 70 个生产模块逐字节匹配固定验证输入，14 批回执的前驱摘要连续，182 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 13 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch013.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
+
+### 首球两侧的复根与证书输入
+
+在原始首球的每个参数上，[两侧根定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasMatchedRadicals.lean)由同一个物理相位代表实现右根 $2T_B=\chi-i\sqrt R$ 和下根 $2T_C=\chi+i\sqrt R$，同时保持发布的相位误差界。证明从实际侧块的 Gram 方程推出实部，将虚部平方与判别式相连，再用两侧符号选根。[独立消费者](../../verification/QatlibOpenQuestionsTests/MUB6ReleasedMatchedRoots.lean)按两个等式的完整类型核验，Lean 4.35 公理闭包仅含三条标准公理。
+
+[输入核对程序](experiments/export_first_hc1_input_check.py)从固定 SHA-256 的原证书直接读第 0 条记录，校验正向、四维和水平规范。生成的 Lean 等式逐项核对 4 个种子坐标、16 个框架系数、36 个中心相位、144 个切向系数、半径与相位误差容限，202 个有理数全部通过内核。切向数组的源顺序为矩阵行、矩阵列、参数。
 
 ### 2026-12-03 首球的完整物理相位见证
 
