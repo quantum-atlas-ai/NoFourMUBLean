@@ -68,3 +68,9 @@
 使用上游提交 `827b48379bf52fc0272654afe54f682f7eb77036` 和 224 位 Arb 重新生成上述角点证书，核对了 T1 的 `0:8 → 501`（群元素 19）、T3 的 `2346:0 → 0`（群元素 44）与边图 0 的完整 C1e 区间检验。生成的 Lean 文件与固定源逐字节一致，SHA-256 为 `ff854e6cc0f6c3ffb27987b097d4404dce68266da527e4a0d789dd642cef91b0`。重放的 JSON 也与固定源逐字节一致，SHA-256 为 `b9adb3e30640c0b518127d99f0203d278e981c8c063e50fbe0eb03d23a721342`。[两项角点的原始推导](notes/first-corner-transfers-20261201.md) · [固定输入与复验结果](notes/first-corner-transfers-20261201.json)
 
 这一阶段保留了角点与球面证书的实际量词。把三组点态余项前提接到真实非线性完成、构建其余全部语义转移并完成全域排除，仍属于原 PR 的剩余证明。
+
+## Tao 整数筛、终格和宽阈值图
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 Tao 整数筛的层间组合、末格索引和宽阈值有限图。[整数筛消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoCanonicalSieveRegression.lean)在完整的 12、24、48、96 层物理分类前提下排除六个两两正交的无偏列。[首层消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoM12OriginalRegression.lean)检验原序前 1,024 项幸存父格的物理分类。[宽阈值图消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoWideGraphRegression.lean)核查实际整数内积与阈值的正反例，并排除 155 个标签中的六元阈值团。
+
+这些结果固定原网格和标签。全域 Tao 排除仍需供给上述四层的完整分类实例。
