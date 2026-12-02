@@ -9,9 +9,12 @@ python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py .lake/mub6-upstream
 joint=.lake/mub6-joint/work/package
 mkdir -p "$joint"
 cp pursuits/mub6/formalization/joint/{lakefile.toml,lake-manifest.json,lean-toolchain,MUB6Joint.lean} "$joint"/
-cp -R pursuits/mub6/formalization/joint/MUB6Joint "$joint"/
+mkdir -p "$joint/MUB6Joint"
+cp -R pursuits/mub6/formalization/joint/MUB6Joint/. "$joint/MUB6Joint/"
+python3 -B pursuits/mub6/experiments/export_stagec_terminal.py --graph "$joint/MUB6Joint/Seed0TerminalCatalog.lean"
 cd "$joint"
 qatlib-env --project . run -- lake build MUB6Joint.FirstSeed MUB6Joint.FirstBall
+qatlib-env --project . run -- lake build MUB6Joint.Seed0Levels MUB6Joint.LeafGeometry
 qatlib-env --project . run -- lake build MUB6Joint
 ```
 
@@ -40,3 +43,15 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/FirstSeedC1.lean
 ## 从原始 Stage C 输入构造首球
 
 [首球记录](MUB6Joint/FirstBall.lean)的 `from_released` 接受一个 `StageCCert`，其中中心取原程序按 binary64 算出的 `Pc`。它填入发布的首球数据、框架可逆性、列范数与 Frobenius 范数界及 C1。位移从 `δ` 变为 `δ + (P/(2π) − Pc)`，使物理矩阵中的总相位保持相等。[舍入证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRoundedCenter.lean)逐项夹住 36 个相位，给出换心的 Frobenius 误差至多 $8.95\times10^{-17}$。[半径证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRecordFrame.lean)在法向、列及全矩阵的已发布半径中留出了同一份余量。实际 `StageCCert` 仍需要每片连续叶子和每条所用删边的证书。
+
+<a id="seed-hints"></a>
+## 用整数见证重放首球的叶树
+
+从 OQ 仓根执行以下命令。上游检出固定到 `827b48379bf52fc0272654afe54f682f7eb77036`，Python 环境需有上游实现的 NumPy 和 python-flint 依赖。生成步骤保存 144 个分片及中心、切向和算子范数的 Lean 数据模块。重放步骤逐格读取既有方向和标签，在每一个细分节点检查全部 32 个子格。两个命令报告相同的见证摘要。可用 `--slab 0 0` 单独复核一个分片。
+
+```bash
+upstream=/path/to/NoFourMUBS
+hints=.lake/mub6-seed0-hints
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_cover.py "$upstream" --output "$hints"
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_cover.py "$upstream" --verify "$hints"
+```
