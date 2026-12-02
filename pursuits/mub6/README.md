@@ -7,7 +7,7 @@
 
 ## 当前研究
 
-2026-12-03 起，同一条研究分支接续 [#1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 的原合同及全部提交。主线已采用 [2,775 个坐标框架与切向证书](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1943)、[四个极端中心的八侧根](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1944)、[首球 256 格的严格性与符号判据](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1945) 和 [Tao 的 12 等分层连续分类](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1933)。Tao 的 24、48、96 等分层及首球的完整物理排除仍待完成。
+2026-12-03 起，[当前研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) 接续 [#1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 的原合同及全部提交。主线已采用 [2,775 个坐标框架与切向证书](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1943)、[四个极端中心的八侧根](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1944)、[首球 256 格的严格性与符号判据](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1945) 和 [Tao 的 12 等分层连续分类](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1933)。Tao 的 24、48、96 等分层及首球的完整物理排除仍待完成。
 
 首球的新核验从真实相位的三阶导数出发。逐列求导给出 $z(-3uh-iu^3)$，其中 $u$、$h$ 是沿同一方向的一、二阶相位导数。[Lean 的实部与虚部恒等式](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCubicRow.lean)已在 4.35 内核通过。独立脚本逐一比较 256 个整数方向的 21 个投影坐标，重算全部 5,376 项；两式在每个变量上的次数至多为三，四点逐坐标插值足以确定多项式。可在仓根运行 `python3 -B pursuits/mub6/experiments/check_first_cubic_identity.py .`。[整数复算源码](experiments/check_first_cubic_identity.py)
 

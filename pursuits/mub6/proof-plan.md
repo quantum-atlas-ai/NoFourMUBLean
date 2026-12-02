@@ -9,6 +9,10 @@
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
 
 <a id="kernel-atlas"></a>
+### 2026-12-03 首球整域的实际 21 维法向解支
+
+[完整实例](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTubeInstance.lean)从发布的水平和垂直根管中取得物理中心，在第 0 个种子发布的整个四维参数球上构造 21 维法向方程的解。解在闭球上连续、在内部实解析，法向范数严格小于 7/2500。径向 Taylor 余项与一致雅可比界使用了同一个中心和同一个法向管。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroNormalGraph.lean)直接指定原始参数半径、法向半径和实际方程，并核查实际定理的公理闭包。下一项是用唯一性将该解支与原始物理解在中心附近认同，进而把全部 Gram 方程、侧签名及相位误差延拓到整球。
+
 ### 2026-12-03 首球的真实三阶导数与径向余项
 
 [真实三阶导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicPhysical.lean)将固定中点预测与 21×64 表在同一四维方向上的作用严格等同。结合谱界 3 和实际中心扰动界 143/1000，得到发布双侧根管内物理中心在任意单位方向上的三阶导数范数至多 3143/1000。[径向 Taylor 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRayResidual.lean)由此控制原参数半径内的整段射线，另使用四、五阶导数界与中心行正交。上述模块均已在原生 Lean 4.35 具名构建中通过。下节保留较早的工作记录。完整首球仍须将法向解支接回所有物理 Gram 等式、侧签名和同球的 Stage C，再与其余图块接合。
