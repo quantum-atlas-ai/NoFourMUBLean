@@ -33,6 +33,44 @@ def unpack(code):
     return [(code // 192**i) % 192 for i in range(5)]
 
 
+def split_table_proof(path):
+    """Prove the same upstream tabB proposition in small kernel reductions."""
+    base = path.read_text()
+    starter = """private def euTerm (k : ℕ) : Bool :=
+  decide (tab.eu k = cisRound (euArg k) tab.nT tab.p) &&
+    decide (|euArg k| / (tab.nT+1) ≤ 1/2) &&
+    decide (cisRem (euArg k) tab.nT + 1 / 2^tab.p + 1/10^20 ≤ tab.epsU)
+
+private theorem joinNat (f : ℕ → Bool) (n m : ℕ) (first : allNat n f = true)
+    (rest : allNat m (fun i => f (n+i)) = true) : allNat (n+m) f = true := by
+  induction m with
+  | zero => exact first
+  | succ m ih =>
+    obtain ⟨last,earlier⟩ := Bool.and_eq_true_iff.mp rest
+    exact Bool.and_eq_true_iff.mpr ⟨last,ih earlier⟩
+
+"""
+    parts = [
+        f"private theorem euGroup{i} : allNat 4 (fun j => euTerm ({i}+j)) = true := by decide +kernel"
+        for i in range(0, 192, 4)
+    ]
+    parts.extend(["private theorem eu_ok : euB tab = true := by", "  have h0 : allNat 0 euTerm = true := rfl"])
+    for i in range(0, 192, 4):
+        parts.append(f"  have h{i+4} := joinNat euTerm {i} 4 h{i} euGroup{i}")
+    parts.extend(["  exact h192", "private theorem ep_ok : epB tab = true := by decide +kernel"])
+    for i in range(1, 6):
+        parts.append(f"private theorem tree{i} : allL L{i} (treeB tab cfg.boff m{i} 3) = true := by decide +kernel")
+    parts.extend([
+        "theorem tabOK : tabB tab cfg pq L1 L2 L3 L4 L5 = true := by",
+        "  simp only [tabB,eu_ok,ep_ok,tree1,tree2,tree3,tree4,tree5]",
+        "  decide +kernel",
+    ])
+    old = "theorem tabOK : tabB tab cfg pq L1 L2 L3 L4 L5 = true := by decide +kernel"
+    if base.count(old) != 1:
+        raise ValueError("the upstream table proposition has changed")
+    path.write_text(base.replace(old, starter + "\n".join(parts)))
+
+
 def physical_parameters(g, record, args, output):
     p = [decode_dyadic(t) for t in record["P"]]
     u = [decode_dyadic(t) for t in record["U"]]
@@ -57,6 +95,7 @@ def physical_parameters(g, record, args, output):
             namespace = "NoFourMUBs.KernelAtlas.Seed0Check"
             title = "seed zero at the exact released radian center and dyadic frame"
             g.write_data(output, namespace, title, cd, source_args["Prad"])
+            split_table_proof(output / "Data.lean")
             g.write_t2data(output, namespace, title, cd)
             # The upstream comment describes the generator default, independently of its numeric DT field.
             tangent_data = output / "T2Data.lean"

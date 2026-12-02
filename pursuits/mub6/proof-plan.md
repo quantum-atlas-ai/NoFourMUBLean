@@ -32,11 +32,11 @@
 
 这棵树四级分别访问 248,832、262,272、212,160、278,592 个格，计 1,001,856 个。每个被排除的格都能在整数比较中重放。进入末端处理的 26,001 格中，21,090 格也出现在原程序保留表，另有 4,664 格能进入现有 741 个标签。233 格使用[额外切向见证](notes/seed0-extra-tangent-hints.json)。最后 14 格继续细分，13 格各分为 32 片，第 14 格的一个孩子再分为 32 片。479 个子格均找到含有整个连续扰动球的标签。10 个父格使用了多个标签，因此正面覆盖命题必须在子格上表述。两棵树采用的整数判据和访问集合不同，计数各自独立。
 
-144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。首球的 `StageCCert` 还需要把完整方向流、算子范数与全部图边接入作者的接口。[复算入口](formalization/joint/README.md#seed-hints)
+144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。首球的 `StageCCert` 还需要把完整方向流、算子范数与全部图边接入作者的接口。[复算入口](formalization/joint/README.md#seed-hints)
 
 ### 首球 Stage C 的实际边证书
 
-2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 14 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,480)`，合计 114,960 个不同标签对。七批新增的 85 个生产模块逐字节匹配固定验证输入，15 批回执的前驱摘要连续，197 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 14 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch014.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 14 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,480)`，合计 114,960 个不同标签对。七批新增的 85 个生产模块逐字节匹配固定验证输入，15 批回执的前驱摘要连续，197 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 14 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch014.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。
 
 ### 首球两侧的复根与证书输入
 

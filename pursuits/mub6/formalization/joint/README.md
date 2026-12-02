@@ -55,3 +55,11 @@ hints=.lake/mub6-seed0-hints
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_cover.py "$upstream" --output "$hints"
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_cover.py "$upstream" --verify "$hints"
 ```
+
+首球 192 个角度的相位表、36 个中心相位及五个坐标的四级二叉树可在同一 Lean 工程独立核验。`Data.lean` 每四个相位条目作一次内核归约，再合成原版 `tabOK`。用上述 `--output` 生成数据后，在 OQ 仓根执行以下命令。
+
+```bash
+joint=.lake/mub6-joint/work/package
+cp "$hints/Data.lean" "$joint/MUB6Joint/HintSeedData.lean"
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData)
+```
