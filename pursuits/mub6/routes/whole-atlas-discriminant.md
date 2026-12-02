@@ -8,7 +8,7 @@
 $$
  |z_\nu-Z_\nu|\le (1+3/2^{35})^{16}-1+2^{-50}\le \epsilon,qquad \epsilon=2^{-29}.
 $$
-[Lean 的稀疏 Laurent 算术](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentArithmetic.lean)已证明按频率合并、系数相消、乘法和共轭均保留字符求值。[源判别式的求值定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentDiscriminant.lean)把这一运算直接应用于发布判别式，证明对任意四个实角，稀疏电路的求值等于原式。共轭因子的误差相同。对所有 $u$，用 $Z_\nu$ 代替 $z_\nu$ 的总误差至多 $\epsilon\sum |c_\nu|$。
+[Lean 的稀疏 Laurent 算术](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentArithmetic.lean)已证明按频率合并、系数相消、乘法和共轭均保留字符求值。[源判别式的求值定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentDiscriminant.lean)把这一运算直接应用于发布判别式，证明对任意四个实角，稀疏电路的求值等于原式。[字符误差定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFourierCharacters.lean)已在内核证明上述 $2^{-29}$ 误差，覆盖四个带符号整数频率，负频率对近似相位取共轭。对所有 $u$，用 $Z_\nu$ 代替 $z_\nu$ 的总误差至多 $\epsilon\sum |c_\nu|$。
 
 定义实有序张量 $T_k=\sum_\nu c_\nu\operatorname{Re}(i^kZ_\nu) a_\nu^{\otimes k}$，$0\le k\le4$。先在原四坐标求矩，再沿每个指标与 $B$ 收缩，可避免对每个种子重新逐频率展开四维多项式。对任意单位球方向，$k$ 阶项的绝对值至多 $\|T_k\|_F/k!$，因为 $\|u^{\otimes k}\|_2=\|u\|_2^k\le1$。沿纯虚轴，四阶指数 Taylor 多项式的余项至多为 $ |a_\nu\cdot u|^5/120$。于是
 $$
@@ -20,7 +20,7 @@ $$
 
 所有开方都通过整数平方比较向上舍入到 $2^{-40}$。权重、张量变换、五次余项与最终下界的比较只含整数或有理数运算。[半平面指数余项的现有 Lean 证明](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Papers/QLinearODE17/TaylorAnalysis/Theorem5Aux2.lean)
 
-2026-12-03，以 Python 3 和 python-flint 在固定发布提交运行下列命令（`upstream` 指向 NoFourMUBS 检出），2,775 个种子的下界全部严格大于 $1/2$。最小下界来自原序第 2,728 个种子，约为 0.5299096297030953。原序矩、各阶上界与余项的 SHA-256 为 `ea9cd6fc24f40187d2deeedbf07d59ce4b56002e48d3165247c980c26ae1b96e`。另在原序 0、410、668、2050、2728、2774 六个种子上，直接在椭球坐标累加每个频率的张量，逐项重现相同的下界。[独立复核程序](../experiments/verify_atlas_strictness.py) 独立复核者另以基数 16 的无模 Laurent 运算重新展开源公式，并用 $BB^\top$ 的张量幂直接求矩的平方范数。该程序不导入主验证器，逐个重算全部 2,775 个种子，得到相同的端点摘要与最小精确分数。[独立全量实现](../audit/whole_atlas_discriminant.py) 此处全量覆盖来自精确算术程序；全体种子的 Lean 判别式实例和 C1 的匹配相位包络仍待核验。
+2026-12-03，以 Python 3 和 python-flint 在固定发布提交运行下列命令（`upstream` 指向 NoFourMUBS 检出），2,775 个种子的下界全部严格大于 $1/2$。最小下界来自原序第 2,728 个种子，约为 0.5299096297030953。原序矩、各阶上界与余项的 SHA-256 为 `ea9cd6fc24f40187d2deeedbf07d59ce4b56002e48d3165247c980c26ae1b96e`。另在原序 0、410、668、2050、2728、2774 六个种子上，直接在椭球坐标累加每个频率的张量，逐项重现相同的下界。[独立复核程序](../experiments/verify_atlas_strictness.py) 独立复核者另以基数 16 的无模 Laurent 运算重新展开源公式，并用 $BB^\top$ 的张量幂直接求矩的平方范数。该程序不导入主验证器，逐个重算全部 2,775 个种子，得到相同的端点摘要与最小精确分数。[独立全量实现](../audit/whole_atlas_discriminant.py) [Lean 端点表](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasStrictEndpoints.lean)逐一核过全部 2,775 条整数下界，证明第 2,728 条取得全表最小值。[有理数比较](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasStrictComparisons.lean)按原来的二进比例解释每条记录，证明所有记录扣除相位误差及余项后均严格大于 $1/2$。[导出器](../experiments/export_strict_endpoints.py)从发布文件可逐字节再生 Lean 表。全体种子的实际四个角和框架如何在 Lean 中逐条导出这些端点，以及 C1 的匹配相位包络，仍待核验。
 
 ```bash
 python3 -B pursuits/mub6/experiments/check_atlas_strictness.py
