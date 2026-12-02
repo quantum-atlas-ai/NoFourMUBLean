@@ -34,6 +34,15 @@
 
 这批的原点结论仍以所给投影方程的唯一性为前提，半径适配仍以所给排除谓词为前提。全域上界另需实际全球语义见证与其余连续排除。当前归并通过同名严格消费者核查组合。
 
+## 种子中心、球面覆盖与有限标签
+
+以下声明和消费者来自 [#1766 固定提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)。
+
+- [发布侧签名](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedSideRoot.lean)把实际非奇异侧签名写成由三项 Gram 数据决定的二次方程的根，并证明判别式等于四倍签名虚部的平方。[种子 0 中心检查](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterPilot.lean)对水平与垂直两侧检查六个残差和六个 Jacobian 行界；通过球内收缩判据得到满足指定区间前提时的唯一零点。
+- [四个种子的帽](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapBounds.lean)证明编号 2747、2762、2763、2772 的实际有理帽覆盖任意正半径的整个边界球面。编号 [1892](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapPilot.lean) 用八个坐标面上的递归分割树证明覆盖，编号 [2764](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarPilot.lean) 用有理极点枚举证明覆盖。
+- [种子 0 整球数值条件](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasWholeBallScalarData.lean)核查原半径和收缩率、误差、预算之间的有理界。[预测导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean)与[余项判据](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorRemainder.lean)验证二次相位路径上六项复指数和的逐阶导数，以及带供给导数界的 Taylor 余项。
+- [Tao 有限图](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoOrthogonalityGraph.lean)核查 155 个标签、70 条边和三色，并推出每个团至多有三个顶点。[标签半径](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean)核查每个标签在周期坐标中的半径小于十分之一。把任意连续配置投影到这些标签仍需单独的分格与交叉约束证书。
+
 ## Tao 矩阵中心的有理 Gram 下界
 
 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) 将 Tao 三次单位根矩阵在 15 个无序行对上的相位方程系数写成整数矩阵。设 `G` 为两倍实 Gram 矩阵、`P` 为行和列均为零的方向上的正交投影，则源码验证整数剩余矩阵 `R = 4G - 36P` 满足 `RᵀR = 60R`。由此得到每个实零行和、零列和方向的二次型下界 `xᵀGx ≥ 9‖x‖²`。 [指数表](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoMatrixExponents.lean) · [定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6AtlasTaoGramRegression.lean)
