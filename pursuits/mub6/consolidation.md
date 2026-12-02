@@ -82,3 +82,7 @@
 [独立构建 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) 以 Lean 4.35.0 和固定依赖构建运输模块、八段和汇合模块，十项目标退出码均为零。与本批对照，受测的完整项目导入闭包、工具链、依赖锁和 [17 份输入摘要](notes/tao-m12-named-kernels-18656.json) 相同。当前 Lake 配置额外关闭全量构件恢复。用[固定原始数据](notes/tao-m12-original-transport.bin.gz)与[原生成器](experiments/tao-clique/export_m12_transport_lean.py)重算的数据模块、八段源码及[分段清单](notes/tao-m12-full-source-manifest.json)均逐字节一致。
 
 把整数匹配推出整层连续闭盒排除，需要实际物理模板及对应的连续定理。
+
+## Tao 筛 12 等分层的连续闭盒分类
+
+[原整层定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12FullPhysical.lean)用已验证的八段原格分类和实际 747 个物理模板，把有限匹配转换为原闭盒上的连续删盒。对每个父格幸存的原编号，定理给出原表的保留下标，或一个实际 Tao 列在整个原闭盒上的排除结论。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoM12PhysicalRegression.lean)把完整声明赋给 Tao 筛的 `PhysicalTwelve` 前提，并审计公理白名单。后续三层各需自己的完整物理分类。
