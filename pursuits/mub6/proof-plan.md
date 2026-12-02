@@ -28,11 +28,11 @@
 
 ### 首球的完整整数叶树候选
 
-在第 0 个种子上，[有见证的叶树重放](experiments/check_seed0_hinted_cover.py)使用作者的直接、标量与切向整数检查器。中心采用发布记录的 36 个精确弧度有理数，144 个切向系数在共同分母 $2^{62}$ 下精确表示。四个半径覆盖原记录；法向、列与全矩阵半径还包含换心所需的 $8.95\times10^{-17}$ 周期。64 位中心表给出残差 $73/2^{40}$，满足算子范数上界 $1+10^{-9}$ 所需的数值比较。
+在第 0 个种子上，[有见证的叶树重放](experiments/check_seed0_hinted_cover.py)使用作者的直接、标量与切向整数检查器。中心采用发布记录的 36 个精确弧度有理数，144 个切向系数在共同分母 $2^{62}$ 下精确表示。四个半径覆盖原记录；法向、列与全矩阵半径还包含换心所需的 $8.95\times10^{-17}$ 周期。64 位中心表给出残差 $73/2^{40}$。由原版 `E0K.opnorm_sound`，[真实中心算子范数定理](formalization/joint/MUB6Joint/HintNorm.lean)在 Lean 中对每个复向量证明 $\|Qz\|_2\le(1+10^{-9})\|z\|_2$。
 
 这棵树四级分别访问 248,832、262,272、212,160、278,592 个格，计 1,001,856 个。每个被排除的格都能在整数比较中重放。进入末端处理的 26,001 格中，21,090 格也出现在原程序保留表，另有 4,664 格能进入现有 741 个标签。233 格使用[额外切向见证](notes/seed0-extra-tangent-hints.json)。最后 14 格继续细分，13 格各分为 32 片，第 14 格的一个孩子再分为 32 片。479 个子格均找到含有整个连续扰动球的标签。10 个父格使用了多个标签，因此正面覆盖命题必须在子格上表述。两棵树采用的整数判据和访问集合不同，计数各自独立。
 
-144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。[作者接口下的保留叶定理](formalization/joint/MUB6Joint/FirstTerminal.lean)对原保留表的 21,277 个地址给出实际图标签，对每个容许的实扰动直接证明原版 `InLabel`，并验证全部 741 个标签半径小于 1/10。[4,664 个附加末格的具体归属](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean)已由同一内核逐项验证。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。这棵整数树在原始弧度中心计算，最终可用 `FirstBall.of_stage` 连接。首球的 `StageCCert` 仍需要在同一个 Lean 类型中绑定中心、四个半径、算子范数、完整方向流与全部图边。[复算入口](formalization/joint/README.md#seed-hints)
+144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。[作者接口下的保留叶定理](formalization/joint/MUB6Joint/FirstTerminal.lean)对原保留表的 21,277 个地址给出实际图标签，对每个容许的实扰动直接证明原版 `InLabel`，并验证全部 741 个标签半径小于 1/10。[4,664 个附加末格的具体归属](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean)已由同一内核逐项验证。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。这棵整数树在原始弧度中心计算，最终可用 `FirstBall.of_stage` 连接。首球的 `StageCCert` 仍需要在同一个 Lean 类型中绑定中心、四个半径、已核验的算子范数、完整方向流与全部图边。[复算入口](formalization/joint/README.md#seed-hints)
 
 ### 其余种子的精确输入网格
 

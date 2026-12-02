@@ -61,7 +61,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_c
 ```bash
 joint=.lake/mub6-joint/work/package
 cp "$hints/Data.lean" "$joint/MUB6Joint/HintSeedData.lean"
-(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData)
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData MUB6Joint.HintNorm)
 ```
 
 附加 4,664 个终端地址各自对应的真实图标签已收录在 OQ 库。下列命令可核对生成源码与仓内模块逐字相同，并重新构建标签半径定理。
