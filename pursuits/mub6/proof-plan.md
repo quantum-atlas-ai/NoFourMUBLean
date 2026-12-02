@@ -38,9 +38,11 @@
 
 [切向筛的连续分片定理](formalization/joint/MUB6Joint/FirstHintedSlab.lean)已将一整个分片接入作者的 `subL_sound`。第一、第二个自由相位分别在 $[11/12,1]$ 与 $[1/6,1/4]$，其余三个自由相位取遍 $[0,1]$。对每个归一化实点，Lean 给出一个覆盖它的闭格，并证明该格对具体外半径内的所有容许扰动成立原版 `LeafRej`。此片遍历首层 1,728 格、第二层 544 格，读取 53 个提示词，其中 29 个一般切向排除、7 个标量排除，17 个继续细分，最终无需标签。四级标量和切向参数比较 `T2ParOK`、有限遍历及连续消费者均通过锁定 Lean 4.35 的公理审计。
 
-[完整连续叶覆盖的归约](formalization/joint/MUB6Joint/HintCover.lean)已把首球全部相位的叶覆盖化为恰好 144 条具体整数检查。给定这 144 条成功的回放，原版 `topL_sound` 对任意归一化相位向量都给出覆盖它的闭格；该格为全扰动排除格，或其整个相位扰动球都落在某个原图标签中。[终端处理](formalization/joint/MUB6Joint/HintOwners.lean)在同一证明内处理普通标签和需细分的父格。这条全称归约和单分片版已经通过内核。[混合分片 (10,5)](formalization/joint/MUB6Joint/Seed0Native/Slab10_05.lean) 的 994 个提示也已在内核按源序重放，含 37 个普通终端标签、2 个细分父格与 2 个附加切向排除。144 次具体的内核回放另计。
+[完整连续叶覆盖的归约](formalization/joint/MUB6Joint/HintCover.lean)已把首球全部相位的叶覆盖化为恰好 144 条具体整数检查。给定这 144 条成功的回放，原版 `topL_sound` 对任意归一化相位向量都给出覆盖它的闭格；该格为全扰动排除格，或其整个相位扰动球都落在某个原图标签中。[终端处理](formalization/joint/MUB6Joint/HintOwners.lean)在同一证明内处理普通标签和需细分的父格。这条全称归约和单分片版已经通过内核。[混合分片 (10,5)](formalization/joint/MUB6Joint/Seed0Native/Slab10_05.lean) 的 994 个提示也已在内核按源序重放，含 37 个普通终端标签、2 个细分父格与 2 个附加切向排除。[混合分片的连续定理](formalization/joint/MUB6Joint/FirstMixedSlab.lean)对第一、二个自由相位分别位于 $[5/6,11/12]$ 与 $[5/12,1/2]$ 的所有实点给出了上述排除或标签结论；其余三维取遍 $[0,1]$。两个实际分片的连续结论均已通过 Lean。144 次具体的内核回放另计。
 
 [同一输入上的首球定理](formalization/joint/MUB6Joint/HintBinding.lean)已在联合工程内核通过。它逐项识别整数叶树的 36 个弧度中心与 144 个切向系数，并验证四个外半径支配首球的实际扰动半径。因此，在该叶树的具体输入上给出原版 `StageCCert` 后即可构造对应的 `SeedBallCert`。每一个较小扰动的列界和全矩阵界都随之传入排除证明。该构造器的公理闭包只有三条标准公理；全体分片与图边的有限核验仍需完成。
+
+[首球的原版证书构造](formalization/joint/MUB6Joint/HintedBall.lean)已在联合工程内核通过。给定这 144 个分片的整数检查、741 行的物理删边证明及源图着色，`HintedBall.original` 直接产出 `NoFourMUBs.SeedAtlas.SeedBallCert`。其中已构造原版 `StageCCert` 的连续树、逐叶分类、标签半径、两种物理边与无双团字段。该定理的输入中已没有待构造的 `StageCCert`。图着色见 [PhysicalColoring.actual](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalColoring.lean)；分片与物理行的具体完成数分别记录。
 
 ### 其余种子的精确输入网格
 
@@ -50,7 +52,7 @@
 
 在所有发布种子上，36 个弧度系数都满足 $|P_{ji}|\le4$。取 Taylor 展开的前 26 项，实、虚分量舍入到 $2^{-34}$，每个相位的复误差由 $2\,4^{26}/26!+2^{-34}\le 3/2^{35}$ 控制。[全种子检查器](experiments/check_atlas_center_norms.py)以整数计算舍入结果和每个 $6\times6$ Gram 矩阵；在作者的 `e0OK` 判据中，所有种子均可使用同一个 $e_0=2^{-27}$。因此所需的算子常数可统一取 $1+10^{-9}$。这里使用的残差界比首球专用的 $73/2^{40}$ 宽。
 
-26 项的整数 Horner 求值与作者 `kbins.cis_round` 正向有理数递推在全部 99,900 个相位上逐项重放，原序相位表及其 Gram 平方和的共同摘要为 `7c7934b82b0e939bb26538a79b55ba376707b9becda09024e67c6ba78b815f89`。压缩表中 Gram 平方和最大的种子是 410。以上是全量精确算术复核；每个中心还可生成独立 Lean 目标，直接调用作者的 `opnorm_sound`。这个常数只用于中心算子，一整球的 C1 相位包络另需证明。
+26 项的整数 Horner 求值与作者 `kbins.cis_round` 正向有理数递推在全部 99,900 个相位上逐项重放，原序相位表及其 Gram 平方和的共同摘要为 `7c7934b82b0e939bb26538a79b55ba376707b9becda09024e67c6ba78b815f89`。压缩表中 Gram 平方和最大的种子是 410。以上是全量精确算术复核；[第 410 个中心的具名 Lean 定理](formalization/joint/MUB6Joint/CenterNorm/Seed0410.lean)已在内核直接调用作者的 `opnorm_sound`，对每个复向量证明同一个算子界，公理审计通过。全体种子的具名消费者可按 111 组生成。这个常数只用于中心算子，一整球的 C1 相位包络另需证明。
 
 ### 首球 Stage C 的实际边证书
 

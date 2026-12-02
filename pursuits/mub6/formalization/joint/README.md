@@ -82,13 +82,13 @@ OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" "$joint/MUB6Joint/Seed0Native" --lean
-(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintCover MUB6Joint.Seed0Native.Slab10_05)
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintCover MUB6Joint.Seed0Native.Slab10_05 MUB6Joint.FirstMixedSlab MUB6Joint.HintedBall)
 (cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Native.Whole)
 ```
 
 ### 全种子中心算子范数
 
-以下命令分别复算 2,775 个种子的整数比较，以及为其中残差最大的 410 号生成具名内核目标。运行目录及 `joint` 沿用上文配置。数值复核覆盖了全部输入，各 Lean 目标的范围以实际构建结果为准。
+以下命令分别复算 2,775 个种子的整数比较，以及为其中残差最大的 410 号生成具名内核目标。运行目录及 `joint` 沿用上文配置。数值复核覆盖了全部输入。410 号具名目标已经在锁定 Lean 4.35 中通过公理审计。
 
 ```bash
 python3 -B pursuits/mub6/experiments/check_atlas_center_norms.py
