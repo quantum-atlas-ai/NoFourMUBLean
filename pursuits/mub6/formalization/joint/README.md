@@ -63,3 +63,11 @@ joint=.lake/mub6-joint/work/package
 cp "$hints/Data.lean" "$joint/MUB6Joint/HintSeedData.lean"
 (cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData)
 ```
+
+附加 4,664 个终端地址各自对应的真实图标签已收录在 OQ 库。下列命令可核对生成源码与仓内模块逐字相同，并重新构建标签半径定理。
+
+```bash
+python3 -B pursuits/mub6/experiments/export_seed0_hinted_labels.py "$hints" "$hints/Seed0HintedLabels.lean"
+cmp "$hints/Seed0HintedLabels.lean" QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean
+qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0HintedLabels
+```
