@@ -14,7 +14,7 @@ cp -R pursuits/mub6/formalization/joint/MUB6Joint/. "$joint/MUB6Joint/"
 python3 -B pursuits/mub6/experiments/export_stagec_terminal.py --graph "$joint/MUB6Joint/Seed0TerminalCatalog.lean"
 cd "$joint"
 qatlib-env --project . run -- lake build MUB6Joint.FirstSeed MUB6Joint.FirstBall
-qatlib-env --project . run -- lake build MUB6Joint.Seed0Levels MUB6Joint.LeafGeometry MUB6Joint.FirstTerminal MUB6Joint.FirstLeafCases
+qatlib-env --project . run -- lake build MUB6Joint.Seed0Levels MUB6Joint.LeafGeometry MUB6Joint.FirstTerminal MUB6Joint.FirstLeafCases MUB6Joint.RefinedTerminal
 qatlib-env --project . run -- lake build MUB6Joint
 ```
 
