@@ -2,7 +2,7 @@
 
 对第 $j$ 个种子，写 $B=rM_\theta$。原椭球上的参数可写成 $\theta=\theta_0+Bu$，其中 $\|u\|_2\le1$。计算逐项读取发布文件的四个中心角、16 个框架项与半径，均按原来的二进有理数解释。[精确核对程序](../experiments/check_atlas_strictness.py)
 
-把原式 `seedR` 在四个相位及其共轭上展开，在单位圆上用逆元表示共轭。2,083 个整系数 Laurent 项中，正负频率成对。分别取实部、合并每一对，留下 1,042 个实模式，包括常数项。所得系数满足 $\sum_\nu |c_\nu|=5{,}038{,}848$，每个频率的四个整数分量都在 $[-4,4]$。用另一套整数多项式运算，在 $X^{9^4}-1$ 的商环中把第 $j$ 个变量送到 $X^{9^j}$，独立核对了全部系数。坐标范围保证九进制频率编码在此商环中一一对应。[原式与展开](../experiments/check_seed0_full_radius_strictness.py)
+把原式 `seedR` 在四个相位及其共轭上展开，在单位圆上用逆元表示共轭。2,083 个整系数 Laurent 项中，正负频率成对。分别取实部、合并每一对，留下 1,042 个实模式，包括常数项。所得系数满足 $\sum_\nu |c_\nu|=5{,}038{,}848$，每个频率的四个整数分量都在 $[-4,4]$。用另一套整数多项式运算，在 $X^{9^4}-1$ 的商环中把第 $j$ 个变量送到 $X^{9^j}$，独立核对了全部系数。坐标范围可直接从电路读出。$s,t$ 分别只用前两个和后两个变量，$\rho$ 在前两个坐标上的幂次为 0 或 −1，在后两个坐标上为 0 或 1。于是三个平方模以及 $s\rho\bar t$ 的各坐标幂次都在 $[-1,1]$。在 $xyz$ 中，$x$ 和 $y$ 的坐标支撑不相交，所以 $\chi$ 的各坐标幂次都在 $[-2,2]$，最终 $R$ 的各坐标幂次介于 −4 和 4。这样九进制频率编码在此商环中一一对应。[原式与展开](../experiments/check_seed0_full_radius_strictness.py)
 
 记 $a_\nu=B^\top\nu$，$z_\nu=\exp(i\nu\cdot\theta_0)$。用前 26 项 Taylor 多项式和 34 位网格计算四个中心相位，然后做精确复整数乘法，最后一次舍入到 $2^{-50}$ 得到 $Z_\nu$。每个输入角绝对值至多 4，单相位误差至多 $3/2^{35}$。每个字符中至多 16 个因子，因此
 $$
@@ -18,10 +18,11 @@ $$
 $$
 所有开方都通过整数平方比较向上舍入到 $2^{-40}$。权重、张量变换、五次余项与最终下界的比较只含整数或有理数运算。[半平面指数余项的现有 Lean 证明](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Papers/QLinearODE17/TaylorAnalysis/Theorem5Aux2.lean)
 
-2026-12-03，以 Python 3 和 python-flint 在固定发布提交运行下列命令（`upstream` 指向 NoFourMUBS 检出），2,775 个种子的下界全部严格大于 $1/2$。最小下界来自原序第 2,728 个种子，约为 0.5299096297030953。原序矩、各阶上界与余项的 SHA-256 为 `ea9cd6fc24f40187d2deeedbf07d59ce4b56002e48d3165247c980c26ae1b96e`。另在原序 0、410、668、2050、2728、2774 六个种子上，直接在椭球坐标累加每个频率的张量，逐项重现相同的下界。[独立复核程序](../experiments/verify_atlas_strictness.py) 此处全量覆盖来自精确算术程序；全体种子的 Lean 判别式实例和 C1 的匹配相位包络仍待核验。
+2026-12-03，以 Python 3 和 python-flint 在固定发布提交运行下列命令（`upstream` 指向 NoFourMUBS 检出），2,775 个种子的下界全部严格大于 $1/2$。最小下界来自原序第 2,728 个种子，约为 0.5299096297030953。原序矩、各阶上界与余项的 SHA-256 为 `ea9cd6fc24f40187d2deeedbf07d59ce4b56002e48d3165247c980c26ae1b96e`。另在原序 0、410、668、2050、2728、2774 六个种子上，直接在椭球坐标累加每个频率的张量，逐项重现相同的下界。[独立复核程序](../experiments/verify_atlas_strictness.py) 独立复核者另以基数 16 的无模 Laurent 运算重新展开源公式，并用 $BB^\top$ 的张量幂直接求矩的平方范数。该程序不导入主验证器，逐个重算全部 2,775 个种子，得到相同的端点摘要与最小精确分数。[独立全量实现](../audit/whole_atlas_discriminant.py) 此处全量覆盖来自精确算术程序；全体种子的 Lean 判别式实例和 C1 的匹配相位包络仍待核验。
 
 ```bash
 python3 -B pursuits/mub6/experiments/check_atlas_strictness.py
 python3 -B pursuits/mub6/experiments/check_atlas_strictness.py --seed 2728
 python3 -B pursuits/mub6/experiments/verify_atlas_strictness.py "$upstream"
+python3 -B pursuits/mub6/audit/whole_atlas_discriminant.py pursuits/mub6/sources/no-four-mubs/seed_atlas_certificate.json.gz
 ```
