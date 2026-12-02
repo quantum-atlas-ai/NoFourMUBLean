@@ -42,7 +42,7 @@
 
 [同一输入上的首球定理](formalization/joint/MUB6Joint/HintBinding.lean)已在联合工程内核通过。它逐项识别整数叶树的 36 个弧度中心与 144 个切向系数，并验证四个外半径支配首球的实际扰动半径。因此，在该叶树的具体输入上给出原版 `StageCCert` 后即可构造对应的 `SeedBallCert`。每一个较小扰动的列界和全矩阵界都随之传入排除证明。该构造器的公理闭包只有三条标准公理；全体分片与图边的有限核验仍需完成。
 
-[首球的原版证书构造](formalization/joint/MUB6Joint/HintedBall.lean)已在联合工程内核通过。给定这 144 个分片的整数检查、741 行的物理删边证明及源图着色，`HintedBall.original` 直接产出 `NoFourMUBs.SeedAtlas.SeedBallCert`。其中已构造原版 `StageCCert` 的连续树、逐叶分类、标签半径、两种物理边与无双团字段。该定理的输入中已没有待构造的 `StageCCert`。图着色见 [PhysicalColoring.actual](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhysicalColoring.lean)；分片与物理行的具体完成数分别记录。
+[首球的原版证书构造](formalization/joint/MUB6Joint/HintedBall.lean)已在联合工程内核通过。给定这 144 个分片的整数检查、741 行的物理删边证明及源图着色，`HintedBall.original` 直接产出 `NoFourMUBs.SeedAtlas.SeedBallCert`。其中已构造原版 `StageCCert` 的连续树、逐叶分类、标签半径、两种物理边与无双团字段。该定理的输入中已没有待构造的 `StageCCert`。[实际四基排除的首球定理](formalization/joint/MUB6Joint/FirstBallChecks.lean)已在联合工程中直接使用原着色。给定全部分片和物理行的两项有限核验，任一位于发布椭球、满足原匹配条件的 Hadamard 矩阵都不能扩展为四基。其公理闭包只有三条标准公理。
 
 ### 其余种子的精确输入网格
 
@@ -56,7 +56,7 @@
 
 ### 全部 2,775 个椭球的严格性判据
 
-在每个种子的原半径与四维框架上，四阶 Fourier–Taylor 展开给出全椭球上的 `seedR > 1/2` 精确算术界。最小下界约 0.52991，在原序 2728。计算计入 1,042 个实模式的舍入误差及五阶余项。全部 2,083 个 Laurent 系数由第二种整系数多项式算法独立核对，六个真实种子的张量还用直接频率求和复算。另一位复核者独立解析原文件，并在 2,775 个椭球上用 Gram 矩阵的张量幂复算全部端点，得到相同的 SHA-256。这项结果针对 C1 的严格性分量；匹配分支和相位近似误差仍有各自的义务。[公式、结果和复算命令](routes/whole-atlas-discriminant.md)
+在每个种子的原半径与四维框架上，四阶 Fourier–Taylor 展开给出全椭球上的 `seedR > 1/2` 精确算术界。最小下界约 0.52991，在原序 2728。计算计入 1,042 个实模式的舍入误差及五阶余项。全部 2,083 个 Laurent 系数由第二种整系数多项式算法独立核对，六个真实种子的张量还用直接频率求和复算。另一位复核者独立解析原文件，并在 2,775 个椭球上用 Gram 矩阵的张量幂复算全部端点，得到相同的 SHA-256。Lean 已分别验证稀疏 Laurent 算术、统一五阶余项、方向矩恒等式和 Frobenius 估计。全体种子的字符、张量与源参数还需在内核接合。这项结果针对 C1 的严格性分量；匹配分支和相位近似误差仍有各自的义务。[公式、结果和复算命令](routes/whole-atlas-discriminant.md)
 
 ### 首球 Stage C 的实际边证书
 
@@ -64,7 +64,11 @@
 
 第 16 号批次随后在本机受监督的 Lean 4.35 构建通过。14 个原序行模块覆盖第 494 至 507 行，批次汇总模块一并成功。15 个实际输出及所有传递项目源均已核对摘要，新增 7,007 个不同标签对。结合远端已验前缀，现有 17/35 批、508/741 行、128,778 个不同标签对。[本机接续回执](notes/seed0-pair-rows-local-continuation.json) · [第 16 号批次汇总](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch016.lean)
 
-第 17、18 号批次也已在本机通过，覆盖 508 至 535 行。和前面各批取并集后，已验证 **19/35 批、536/741 行、143,380 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
+第 17 至 19 号批次也已在本机通过，覆盖 508 至 549 行。和前面各批取并集后，已验证 **20/35 批、550/741 行、150,975 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
+
+### Tao 特殊点的原格到连续分类
+
+原图谱的完整记录数组为空，Tao 另有独立记录。按这一布局，需要把 Tao 的真实列向量分类接到四基排除。24 等分层的原序第 8 号批次已在本机续验：24,576 个新增候选和 384 个新增模板索引通过内核，连续已验范围分别达 221,184 个候选与 2,688 个模板索引。48、96 等分的全量连续分类仍待接合。[Tao 续验与冻结输入](notes/tao-original-refinements/README.md)
 
 ### 首球两侧的复根与证书输入
 

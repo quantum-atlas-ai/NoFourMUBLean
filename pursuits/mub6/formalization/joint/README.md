@@ -82,7 +82,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" "$joint/MUB6Joint/Seed0Native" --lean
-(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintCover MUB6Joint.Seed0Native.Slab10_05 MUB6Joint.FirstMixedSlab MUB6Joint.HintedBall)
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintCover MUB6Joint.Seed0Native.Slab10_05 MUB6Joint.FirstMixedSlab MUB6Joint.HintedBall MUB6Joint.FirstBallChecks)
 (cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Native.Whole)
 ```
 
