@@ -8,7 +8,7 @@
 $$
  |z_\nu-Z_\nu|\le (1+3/2^{35})^{16}-1+2^{-50}\le \epsilon,qquad \epsilon=2^{-29}.
 $$
-[Lean 的稀疏 Laurent 算术](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentArithmetic.lean)已证明按频率合并、系数相消、乘法和共轭均保留字符求值。共轭因子的误差相同。对所有 $u$，用 $Z_\nu$ 代替 $z_\nu$ 的总误差至多 $\epsilon\sum |c_\nu|$。
+[Lean 的稀疏 Laurent 算术](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentArithmetic.lean)已证明按频率合并、系数相消、乘法和共轭均保留字符求值。[源判别式的求值定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentDiscriminant.lean)把这一运算直接应用于发布判别式，证明对任意四个实角，稀疏电路的求值等于原式。共轭因子的误差相同。对所有 $u$，用 $Z_\nu$ 代替 $z_\nu$ 的总误差至多 $\epsilon\sum |c_\nu|$。
 
 定义实有序张量 $T_k=\sum_\nu c_\nu\operatorname{Re}(i^kZ_\nu) a_\nu^{\otimes k}$，$0\le k\le4$。先在原四坐标求矩，再沿每个指标与 $B$ 收缩，可避免对每个种子重新逐频率展开四维多项式。对任意单位球方向，$k$ 阶项的绝对值至多 $\|T_k\|_F/k!$，因为 $\|u^{\otimes k}\|_2=\|u\|_2^k\le1$。沿纯虚轴，四阶指数 Taylor 多项式的余项至多为 $ |a_\nu\cdot u|^5/120$。于是
 $$
@@ -16,7 +16,7 @@ $$
  -\frac{1+\epsilon}{120}\sum_\nu |c_\nu|\|a_\nu\|_2^5
  -\epsilon\sum_\nu |c_\nu|.
 $$
-[通用 Fourier–Taylor 定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFourierTaylor.lean)已在 Lean 内核验证有限字符和的上述五阶余项、方向张量的 Frobenius 界，以及变换后有序矩与原方向幂的恒等式。它们适用于任意四维单位球方向。
+[通用 Fourier–Taylor 定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFourierTaylor.lean)已在 Lean 内核验证有限字符和的上述五阶余项、方向张量的 Frobenius 界，以及变换后有序矩与原方向幂的恒等式。[整球下界定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFourierBound.lean)将这些估计合并为上式。其输入是各模式的相位误差、变换后方向长度及一至四阶矩范数上界。定理对任意四维单位球方向成立，公理闭包为三条标准公理。
 
 所有开方都通过整数平方比较向上舍入到 $2^{-40}$。权重、张量变换、五次余项与最终下界的比较只含整数或有理数运算。[半平面指数余项的现有 Lean 证明](https://github.com/quantum-atlas-ai/qatlib/blob/4e8ad0ff0c86d3f869146d488f93ab1a3eec961f/Qatlib/Papers/QLinearODE17/TaylorAnalysis/Theorem5Aux2.lean)
 

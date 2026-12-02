@@ -38,7 +38,9 @@
 
 [切向筛的连续分片定理](formalization/joint/MUB6Joint/FirstHintedSlab.lean)已将一整个分片接入作者的 `subL_sound`。第一、第二个自由相位分别在 $[11/12,1]$ 与 $[1/6,1/4]$，其余三个自由相位取遍 $[0,1]$。对每个归一化实点，Lean 给出一个覆盖它的闭格，并证明该格对具体外半径内的所有容许扰动成立原版 `LeafRej`。此片遍历首层 1,728 格、第二层 544 格，读取 53 个提示词，其中 29 个一般切向排除、7 个标量排除，17 个继续细分，最终无需标签。四级标量和切向参数比较 `T2ParOK`、有限遍历及连续消费者均通过锁定 Lean 4.35 的公理审计。
 
-[完整连续叶覆盖的归约](formalization/joint/MUB6Joint/HintCover.lean)已把首球全部相位的叶覆盖化为恰好 144 条具体整数检查。给定这 144 条成功的回放，原版 `topL_sound` 对任意归一化相位向量都给出覆盖它的闭格；该格为全扰动排除格，或其整个相位扰动球都落在某个原图标签中。[终端处理](formalization/joint/MUB6Joint/HintOwners.lean)在同一证明内处理普通标签和需细分的父格。这条全称归约和单分片版已经通过内核。[混合分片 (10,5)](formalization/joint/MUB6Joint/Seed0Native/Slab10_05.lean) 的 994 个提示也已在内核按源序重放，含 37 个普通终端标签、2 个细分父格与 2 个附加切向排除。[混合分片的连续定理](formalization/joint/MUB6Joint/FirstMixedSlab.lean)对第一、二个自由相位分别位于 $[5/6,11/12]$ 与 $[5/12,1/2]$ 的所有实点给出了上述排除或标签结论；其余三维取遍 $[0,1]$。两个实际分片的连续结论均已通过 Lean。144 次具体的内核回放另计。
+[完整连续叶覆盖的归约](formalization/joint/MUB6Joint/HintCover.lean)已把首球全部相位的叶覆盖化为恰好 144 条具体整数检查。给定这 144 条成功的回放，原版 `topL_sound` 对任意归一化相位向量都给出覆盖它的闭格；该格为全扰动排除格，或其整个相位扰动球都落在某个原图标签中。[终端处理](formalization/joint/MUB6Joint/HintOwners.lean)在同一证明内处理普通标签和需细分的父格。这条全称归约和单分片版已经通过内核。[混合分片 (10,5)](formalization/joint/MUB6Joint/Seed0Native/Slab10_05.lean) 的 994 个提示也已在内核按源序重放，含 37 个普通终端标签、2 个细分父格与 2 个附加切向排除。[混合分片的连续定理](formalization/joint/MUB6Joint/FirstMixedSlab.lean)对第一、二个自由相位分别位于 $[5/6,11/12]$ 与 $[5/12,1/2]$ 的所有实点给出了上述排除或标签结论；其余三维取遍 $[0,1]$。两个实际分片的连续结论均已通过 Lean。
+
+[分片 (0,6) 的整数证明](formalization/joint/MUB6Joint/Seed0Native/Slab00_06.lean)进一步覆盖了一个含 3,557 个提示词的密集分片。按原遍历顺序切分，在每个边界保留实际剩余的提示列表，分别证明局部调用恰好返回下一个列表，再依次组合成原版 `subL = true`。同一证明在联合工程的 `SplitFixed.checked` 下用时 430 秒，公理闭包仅含三条标准公理。导出器逐字核对全部 144 个分片的输入后生成全量 Lean 证明源，全量回放另计。
 
 [同一输入上的首球定理](formalization/joint/MUB6Joint/HintBinding.lean)已在联合工程内核通过。它逐项识别整数叶树的 36 个弧度中心与 144 个切向系数，并验证四个外半径支配首球的实际扰动半径。因此，在该叶树的具体输入上给出原版 `StageCCert` 后即可构造对应的 `SeedBallCert`。每一个较小扰动的列界和全矩阵界都随之传入排除证明。该构造器的公理闭包只有三条标准公理；全体分片与图边的有限核验仍需完成。
 
@@ -64,7 +66,7 @@
 
 第 16 号批次随后在本机受监督的 Lean 4.35 构建通过。14 个原序行模块覆盖第 494 至 507 行，批次汇总模块一并成功。15 个实际输出及所有传递项目源均已核对摘要，新增 7,007 个不同标签对。结合远端已验前缀，现有 17/35 批、508/741 行、128,778 个不同标签对。[本机接续回执](notes/seed0-pair-rows-local-continuation.json) · [第 16 号批次汇总](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch016.lean)
 
-第 17 至 19 号批次也已在本机通过，覆盖 508 至 549 行。和前面各批取并集后，已验证 **20/35 批、550/741 行、150,975 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
+第 17 至 20 号批次已在本机通过，覆盖 508 至 563 行。和前面各批取并集后，已验证 **21/35 批、564/741 行、158,766 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
 
 ### Tao 特殊点的原格到连续分类
 

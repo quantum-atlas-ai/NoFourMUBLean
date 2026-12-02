@@ -88,11 +88,14 @@ def rewrite(cd, slab, stored, refined, labels, g):
 
     a, b = slab
     roots = cd["R5"]
-    for tail in itertools.product(*roots[2:]):
-        visit(3, (roots[0][a], roots[1][b], *tail))
+    cuts = [0]
+    for third in roots[2]:
+        for fourth, fifth in itertools.product(*roots[3:]):
+            visit(3, (roots[0][a], roots[1][b], third, fourth, fifth))
+            cuts.append(pos)
     if pos != len(result) or seen != leaves.keys():
         raise ValueError(f"unconsumed hints or terminal assignments in {slab}")
-    return result, counts
+    return result, counts, cuts
 
 
 def lean_slab(a, b, hints):
@@ -110,6 +113,127 @@ def lean_slab(a, b, hints):
         '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"',
         "", f"end MUB6Joint.Seed0Native.{module}", "",
     ])
+
+
+def lean_slab_parts(a, b, hints, cuts):
+    """Compose short source runs for dense bins, checking each run against its actual remaining suffix."""
+    name = f"Slab{a:02}_{b:02}"
+    if (
+        len(cuts) != 12**3 + 1
+        or cuts[0] != 0
+        or cuts[-1] != len(hints)
+        or sorted(cuts) != cuts
+    ):
+        raise ValueError("invalid source-bin stream boundaries")
+    lines = [
+        "import MUB6Joint.HintOwners",
+        "import MUB6Joint.HintTangentData",
+        "import KernelAtlas.Tangent2L",
+        "import Lean.Util.CollectAxioms",
+        "",
+        "set_option autoImplicit false",
+        "set_option maxRecDepth 100000",
+        "set_option maxHeartbeats 0",
+        f"namespace MUB6Joint.Seed0Native.{name}",
+        "open NoFourMUBs.KernelAtlas NoFourMUBs.KernelAtlas.Seed0Check",
+        "",
+        "private theorem prepend {f : CT → List ℕ → Option (List ℕ)} {v : CT} {vs : List CT} {start next final : List ℕ}",
+        "    (first : f v start = some next) (rest : allH vs f next = some final) :",
+        "    allH (v::vs) f start = some final := by",
+        "  change (f v start).bind (allH vs f) = some final",
+        "  rw [first]",
+        "  exact rest",
+        "",
+    ]
+
+    boundaries = set()
+
+    def partition(n, start, cells):
+        first, last = cuts[start], cuts[start + cells]
+        if n and (last - first <= 256 or n == 3):
+            boundaries.update((first, last))
+            return
+        for j in range(12):
+            partition(n + 1, start + j * (cells // 12), cells // 12)
+
+    partition(0, 0, 12**3)
+    ordered = sorted(boundaries)
+    lines.append(f"private def suffix{ordered[-1]} : List ℕ := []")
+    for start, stop in reversed(list(zip(ordered, ordered[1:]))):
+        words = ", ".join(map(str, hints[start:stop]))
+        lines.append(f"private def suffix{start} : List ℕ := [{words}] ++ suffix{stop}")
+    lines.append("")
+
+    def emit(path, start, cells):
+        tag = "root" + "".join(f"_{v}" for v in path)
+        n = len(path)
+        parent = "root" + "".join(f"_{v}" for v in path[:-1])
+        depth = n + 2
+        check = (
+            f"run_{parent} T{depth}_{path[-1]}"
+            if n
+            else "top3L cfg t2cfg MUB6Joint.HintOwners.hinted "
+            + f"((cfg.W0.add T1_{a}.v).add T2_{b}.v) T1_{a} T2_{b} L3 L4 L5"
+        )
+        first, last = cuts[start], cuts[start + cells]
+        if n and (last - first <= 256 or n == 3):
+            lines.extend(
+                [
+                    f"private theorem ok_{tag} : {check} suffix{first} = some suffix{last} := by decide +kernel",
+                    "",
+                ]
+            )
+            return tag
+        roots = [f"T1_{a}", f"T2_{b}"] + [f"T{i + 3}_{v}" for i, v in enumerate(path)]
+        acc = "cfg.W0"
+        for root in [*roots, "v"]:
+            acc = f"({acc}.add {root}.v)"
+        head = ["top4L", "top5L", "binL"][n] + " cfg t2cfg MUB6Joint.HintOwners.hinted"
+        if n == 2:
+            head += " 3"
+        expr = " ".join([head, acc, *roots, "v", *["L4 L5", "L5", ""][n].split()])
+        lines.extend(
+            [
+                f"private noncomputable def run_{tag} (v : CT) : List ℕ → Option (List ℕ) :=",
+                f"  {expr}",
+                "",
+            ]
+        )
+        children = [
+            emit((*path, j), start + j * (cells // 12), cells // 12) for j in range(12)
+        ]
+        lines.extend(
+            [
+                f"private theorem ok_{tag} : {check} suffix{first} = some suffix{last} := by",
+                f"  have h12 : allH [] run_{tag} suffix{last} = some suffix{last} := rfl",
+            ]
+        )
+        lines.extend(
+            f"  have h{j} := prepend (f := run_{tag}) ok_{children[j]} h{j + 1}"
+            for j in reversed(range(12))
+        )
+        lines.extend(["  exact h0", ""])
+        return tag
+
+    emit((), 0, 12**3)
+    lines.extend(
+        [
+            "def hints : List ℕ := suffix0",
+            "",
+            "/-- Every original top-level bin accepts its portion of the source hint stream. -/",
+            f"theorem checked : subL cfg t2cfg MUB6Joint.HintOwners.hinted T1_{a} T2_{b} L3 L4 L5 hints = true :=",
+            "  congrArg Option.isSome ok_root",
+            "",
+            "#print axioms checked",
+            "run_cmd do",
+            "  for ax in ← Lean.collectAxioms ``checked do",
+            '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"',
+            "",
+            f"end MUB6Joint.Seed0Native.{name}",
+            "",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def lean_cover():
@@ -159,13 +283,14 @@ def export(upstream, directory, output, lean=False):
     totals = Counter()
     digest = hashlib.sha256()
     for (a, b), stored in slabs.items():
-        stream, counts = rewrite(cd, (a, b), stored, index, labels, g)
+        stream, counts, cuts = rewrite(cd, (a, b), stored, index, labels, g)
         data = json.dumps(stream, separators=(",", ":")).encode()
         digest.update(len(data).to_bytes(8, "big"))
         digest.update(data)
         (output / f"native-{a:02}-{b:02}.json").write_bytes(data)
         if lean:
-            (output / f"Slab{a:02}_{b:02}.lean").write_text(lean_slab(a, b, stream))
+            (output / f"Slab{a:02}_{b:02}.lean").write_text(
+                lean_slab_parts(a, b, stream, cuts) if len(stream) > 1024 else lean_slab(a, b, stream))
         totals.update(counts)
     if lean:
         (output / "Whole.lean").write_text(lean_cover())
