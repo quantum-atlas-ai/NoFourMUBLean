@@ -1,7 +1,7 @@
 module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalGerm
-import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Complex.Circle
 import Mathlib.Tactic.Ring
 
 /-!

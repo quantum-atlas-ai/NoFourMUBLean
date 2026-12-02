@@ -24,6 +24,14 @@
 
 九维种子盒的接收入口为 [Dev #1660](https://github.com/quantum-atlas-ai/qatlib-dev/pull/1660)。完整基最大元等价由该题工作区维护，后续全域证书继续从 [#1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 接续。
 
+## 第 0 个种子的 Stage C 有限排除
+
+[#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 的 [Stage C 图定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCSeed0Graph.lean)采用实际 741 个标签的正交与无偏邻接表。每个顶点的无偏邻域都含在至多五个正交独立集的并中，因此其中找不到六个两两正交的标签。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6StageCSeed0GraphRegression.lean)以 `Fin 3 ⊕ Fin 3` 为两组的索引，核验两组六团排除及允许公理。
+
+使用[固定几何输入](notes/seed0-stagec-geometry.json.gz)与[原提取程序](experiments/export_stagec_seed0_graph.py)重算全部 741 个邻域与 384 个独立集模板。生成 Lean 文件与[固定邻接数据](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCSeed0GraphData.lean)逐字节一致，SHA-256 为 `b3ad151be76e785f0a08d41d800eb2507c91f0bb0e61c3c1fe7f4db12b327d90`。[原推导和连续证明接口](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/pursuits/mub6/notes/seed0-stagec-no-two-cliques.md)
+
+要将该有限排除用于实际种子球，仍须将连续向量送入同一组标签，并证明真实的正交和互无偏关系分别映到这份邻接表。
+
 ## Fourier 图在原点的阶段归并
 
 本次固定 [#1766 的研究 head](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)，吸收 Fourier 图在零参数处的几何、精确有理数据，以及实际边球半径与论文排除半径的接合判据。
@@ -33,6 +41,15 @@
 - [半径适配](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean)将已供给的半径 `7/40` 排除谓词传递至实际二进制有理边半径，同时核对相位约定与零绕数。[核验回执](notes/fourier-edge-radius.json)
 
 这批的原点结论仍以所给投影方程的唯一性为前提，半径适配仍以所给排除谓词为前提。全域上界另需实际全球语义见证与其余连续排除。当前归并通过同名严格消费者核查组合。
+
+## 种子中心、球面覆盖与有限标签
+
+以下声明和消费者来自 [#1766 固定提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)。
+
+- [发布侧签名](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedSideRoot.lean)把实际非奇异侧签名写成由三项 Gram 数据决定的二次方程的根，并证明判别式等于四倍签名虚部的平方。[种子 0 中心检查](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCenterPilot.lean)对水平与垂直两侧检查六个残差和六个 Jacobian 行界；通过球内收缩判据得到满足指定区间前提时的唯一零点。
+- [四个种子的帽](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapBounds.lean)证明编号 2747、2762、2763、2772 的实际有理帽覆盖任意正半径的整个边界球面。编号 [1892](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapPilot.lean) 用八个坐标面上的递归分割树证明覆盖，编号 [2764](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPolarPilot.lean) 用有理极点枚举证明覆盖。
+- [种子 0 整球数值条件](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasWholeBallScalarData.lean)核查原半径和收缩率、误差、预算之间的有理界。[预测导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean)与[余项判据](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorRemainder.lean)验证二次相位路径上六项复指数和的逐阶导数，以及带供给导数界的 Taylor 余项。
+- [Tao 有限图](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoOrthogonalityGraph.lean)核查 155 个标签、70 条边和三色，并推出每个团至多有三个顶点。[标签半径](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean)核查每个标签在周期坐标中的半径小于十分之一。把任意连续配置投影到这些标签仍需单独的分格与交叉约束证书。
 
 ## Tao 矩阵中心的有理 Gram 下界
 
