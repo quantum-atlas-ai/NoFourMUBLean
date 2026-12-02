@@ -68,3 +68,11 @@
 使用上游提交 `827b48379bf52fc0272654afe54f682f7eb77036` 和 224 位 Arb 重新生成上述角点证书，核对了 T1 的 `0:8 → 501`（群元素 19）、T3 的 `2346:0 → 0`（群元素 44）与边图 0 的完整 C1e 区间检验。生成的 Lean 文件与固定源逐字节一致，SHA-256 为 `ff854e6cc0f6c3ffb27987b097d4404dce68266da527e4a0d789dd642cef91b0`。重放的 JSON 也与固定源逐字节一致，SHA-256 为 `b9adb3e30640c0b518127d99f0203d278e981c8c063e50fbe0eb03d23a721342`。[两项角点的原始推导](notes/first-corner-transfers-20261201.md) · [固定输入与复验结果](notes/first-corner-transfers-20261201.json)
 
 这一阶段保留了角点与球面证书的实际量词。把三组点态余项前提接到真实非线性完成、构建其余全部语义转移并完成全域排除，仍属于原 PR 的剩余证明。
+
+## Tao 筛 12 等分层的原格全域有限分类
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 [`all_originals`](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12AllOriginals.lean) 及八段原格证明。定理量化全部 248,832 个编号。对每个父格在 6 等分层幸存的编号，给出原保留表中的下标，或相应删盒模板、源列、置换、共轭位及绕数的精确匹配见证。
+
+[独立构建 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) 以 Lean 4.35.0 和固定依赖构建运输模块、八段和汇合模块，十项目标退出码均为零。与本批对照，受测的完整项目导入闭包、工具链、依赖锁和 [17 份输入摘要](notes/tao-m12-named-kernels-18656.json) 相同。当前 Lake 配置额外关闭全量构件恢复。用[固定原始数据](notes/tao-m12-original-transport.bin.gz)与[原生成器](experiments/tao-clique/export_m12_transport_lean.py)重算的数据模块、八段源码及[分段清单](notes/tao-m12-full-source-manifest.json)均逐字节一致。
+
+把整数匹配推出整层连续闭盒排除，需要实际物理模板及对应的连续定理。
