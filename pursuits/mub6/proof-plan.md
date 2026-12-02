@@ -9,6 +9,10 @@
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
 
 <a id="kernel-atlas"></a>
+### 首球 Stage C 的实际边证书
+
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 12 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,452)`，合计 101,926 个不同标签对。五批新增的 55 个生产模块逐字节匹配固定验证输入，13 批回执的前驱摘要连续，167 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 12 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch012.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
+
 ### 2026-12-03 首球的完整物理相位见证
 
 [首球定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalWitness.lean)量化原半径内全部四个实参数，给出严格性 $R>19$ 及同一个实际相位矩阵。其去相位代表逐项单位模，满足 $HH^{†}=6I$、指定左上块和右正下负的方向条件；单位行、列相位把它还原成原矩阵，相对发布中心与切架的 Frobenius 误差严格小于发布容差，整数绕数可取零。证明用同一法向管中的唯一性识别中心附近的物理解，再把三十个实 Gram 条件解析延拓到闭球。[物理延拓](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalEnvelope.lean) · [独立量词与公理检查](../../verification/QatlibOpenQuestionsTests/MUB6FirstPhysicalWitness.lean)
