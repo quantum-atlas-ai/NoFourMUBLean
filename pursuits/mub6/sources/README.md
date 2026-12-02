@@ -2,6 +2,7 @@
 
 六维四基排除的 [NoFourMUBS 固定 Lean 源、证书与两个消费者](no-four-mubs/README.md) 同时保留证书参数化的全域定理和半径 $7/40$ 的局部内核证书。
 
+[OQ 图谱重构固定源码](atlas-reconstruction/README.md)保存 #1766 的 367 份 Lean 文件及精确来源边界，可与各阶段归并回执逐项对照。
 
 本目录保存数学研究所需的原件，而不是本仓逐轮运行日志或第二套 metadata。归档仅是便于离线核读的源快照；不得自动运行其中脚本，也不能以文件存在认证原论文本身。论文统一身份、正式结果标签与 coverage 仍归对应 metadata。明确来源绑定的源码归属为 [2012 Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md)、[Sun Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026/README.md) 与 [OpenAI Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026/README.md)；三者真实QuantumAtlas绑定仍有准入缺口，不移走源结果逃避检查。
 
@@ -25,7 +26,7 @@ Tao 零维记录的[严格区间重放与 155 标签图](https://git.chenzhaoyun
 ## 三基分类与九维种子覆盖的 Lean 来源
 
 - Jinze Yang 的 [三基分类原包](triples-829bd858.tar.gz) 是上游提交 `829bd858785d2d36bb0b9033aa3e76ee8e8ed212` 的完整 Git 归档，含 20 个 Lean 文件、依赖锁、校验入口与 MIT 许可证，SHA-256 为 `0bd81e2c952d85a566c6c3179aca3c2413abd5a73a3b4f3af845f49c34a50f30`。`MUBTriples.mubTriple_classification` 的输入是 `TripleCertificate`；`MUBTriples.no_four_mubs` 还接受 `NoQuartetThroughFourierFamily`。此项保全另一条组装路线，直接的全域排除路线见上方 NoFourMUBS 入口。[固定定理](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/MainTheorem.lean)
-- [OpenAI 路线独立重跑的 Lean 包](seed-box-ad961ac5.tar.gz) 保存提交 `ad961ac581c92eb3186f8c2fcb10af61223a7173` 的完整 `lean/`、许可证、结果与审计说明，SHA-256 为 `033be3c8489df213eaa9c1a2d6a98483be3dde9f0040dd343e8ebcd9c0a21bd2`。它与本仓同用 Lean 4.35.0 和 Mathlib `56a00585`。`Mub.boxCert_sound` 证明，给定九维网格中心差、逐坐标半格约束和通过的整数测试，任意盒内点到复用中心的距离小于 0.032。其适用范围是旧路线的一项种子覆盖判据。OQ 4.35 [移植候选](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/d7ae062861ce8ad71a9e3ffdb7102f6bb5458da7/QatlibOpenQuestions/OpenQuestions/MUB6/SeedBoxDistance.lean)沿用原证明并缩小 Mathlib 导入范围；已核对 `Qatlib.MUB.SeedBox.boxCert_sound` 的完整命题及标准公理闭包。[BoxBound.lean](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean)
+- [OpenAI 路线独立重跑的 Lean 包](seed-box-ad961ac5.tar.gz) 保存提交 `ad961ac581c92eb3186f8c2fcb10af61223a7173` 的完整 `lean/`、许可证、结果与审计说明，SHA-256 为 `033be3c8489df213eaa9c1a2d6a98483be3dde9f0040dd343e8ebcd9c0a21bd2`。它与本仓同用 Lean 4.35.0 和 Mathlib `56a00585`。`Mub.boxCert_sound` 证明，给定九维网格中心差、逐坐标半格约束和通过的整数测试，任意盒内点到复用中心的距离小于 0.032。其适用范围是旧路线的一项种子覆盖判据。OQ 4.35 [论文层 Lean 判据](../../../QatlibOpenQuestions/Papers/MUB6SeedRerun26/BoxDistance.lean)沿用原证明并缩小 Mathlib 导入范围；已核对 `Qatlib.MUB.SeedBox.boxCert_sound` 的完整命题及标准公理闭包。[BoxBound.lean](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean)
 
 ## OpenAI 两篇论文必须分开
 

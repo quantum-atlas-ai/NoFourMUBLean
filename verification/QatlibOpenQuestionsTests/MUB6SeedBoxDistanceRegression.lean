@@ -1,4 +1,4 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBoxDistance
+import QatlibOpenQuestions.Papers.MUB6SeedRerun26.BoxDistance
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
