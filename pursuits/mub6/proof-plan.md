@@ -21,7 +21,11 @@
 
 ### 原始首球的 C1 字段
 
-[首球适配](formalization/joint/MUB6Joint/FirstSeed.lean)直接用上述两个复根等式构造发布定义的 `MatchedO`，给出 `RepO` 中的单位行列相位，并证明重编号前后的 Frobenius 误差相同。用[字段提取程序](sources/no-four-mubs/first_hc1_projection.py)从固定上游归档读取 `SeedBallCert.hC1` 字段原文及相关定义后，同一份适配在 Lean 4.35 上编译通过。末端定理 `released_field` 对原椭球内全部参数成立，整数绕数矩阵取零，公理仅有 `propext`、`Classical.choice`、`Quot.sound`。该检查覆盖原始第 0 条记录的 C1 字段，整条 `SeedBallCert` 还需要 Stage C。直接导入完整上游模块树的联编走[另一个入口](formalization/joint/README.md)。
+[首球适配](formalization/joint/MUB6Joint/FirstSeed.lean)直接用上述两个复根等式构造发布定义的 `MatchedO`，给出 `RepO` 中的单位行列相位，并证明重编号前后的 Frobenius 误差相同。用[字段提取程序](sources/no-four-mubs/first_hc1_projection.py)从固定上游归档读取 `SeedBallCert.hC1` 字段原文及相关定义后，同一份适配在 Lean 4.35 上编译通过。末端定理 `released_field` 对原椭球内全部参数成立，整数绕数矩阵取零，公理仅有 `propext`、`Classical.choice`、`Quot.sound`。该检查覆盖原始第 0 条记录的 C1 字段，整条 `SeedBallCert` 还需要 Stage C。在[联合工程](formalization/joint/README.md)直接导入完整上游 `NoFourMUBs.SeedAtlas.Cert` 的具名构建也已通过。Lake 报告 9,245 个任务（含缓存），实际编译了上游 `Cert` 与 `MUB6Joint.FirstSeed`，`first_hC1` 的公理闭包仍为上述三项。
+
+### 从同一组发布输入回到首球排除
+
+[首球构造器](formalization/joint/MUB6Joint/FirstBall.lean)把唯一剩余的参数写成原始第 0 次 Stage C 计算使用的 `StageCCert`。坐标框架可逆，四维切向在六个物理列和全矩阵的实际范数均受发布阈值控制。原程序将中心逐项舍入为 `Pc`；[换心误差证明](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRoundedCenter.lean)用 π 的二十位有理夹逼，给出 $\|P/(2\pi)-P_c\|_F\le 8.95\times10^{-17}$。[四个半径的核验](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRecordFrame.lean)表明原程序向外舍入的法向、列与全矩阵半径都能吸收该误差。变换后的扰动保持总相位相同，故每个连续叶排除和两种删边都可在相同的物理矩阵上使用。输入重放已覆盖 202 个 C1 有理数以及记录的 36 个舍入中心项、两个范数阈值和四个半径，合计 244 项。完整联合目标 `MUB6Joint.FirstBall` 在 Lean 4.35 通过，Lake 报告 9,248 个任务（含缓存）。`of_stage` 与 `excludes_released` 仅依赖三条标准公理。首球连续 Stage C 实例仍未构造。
 
 ### 2026-12-03 首球的完整物理相位见证
 
@@ -31,11 +35,11 @@
 
 ### 2026-12-03 首球整域的实际 21 维法向解支
 
-[完整实例](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTubeInstance.lean)从发布的水平和垂直根管中取得物理中心，在第 0 个种子发布的整个四维参数球上构造 21 维法向方程的解。解在闭球上连续、在内部实解析，法向范数严格小于 7/2500。径向 Taylor 余项与一致雅可比界使用了同一个中心和同一个法向管。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroNormalGraph.lean)直接指定原始参数半径、法向半径和实际方程，并核查实际定理的公理闭包。下一项是用唯一性将该解支与原始物理解在中心附近认同，进而把全部 Gram 方程、侧签名及相位误差延拓到整球。
+[完整实例](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTubeInstance.lean)从发布的水平和垂直根管中取得物理中心，在第 0 个种子发布的整个四维参数球上构造 21 维法向方程的解。解在闭球上连续、在内部实解析，法向范数严格小于 7/2500。径向 Taylor 余项与一致雅可比界使用了同一个中心和同一个法向管。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroNormalGraph.lean)直接指定原始参数半径、法向半径和实际方程，并核查实际定理的公理闭包。随后利用唯一性识别原始物理解，再把全部 Gram 方程、侧签名及相位误差延拓到整球，得到了前述 C1 字段。
 
 ### 2026-12-03 首球的真实三阶导数与径向余项
 
-[真实三阶导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicPhysical.lean)将固定中点预测与 21×64 表在同一四维方向上的作用严格等同。结合谱界 3 和实际中心扰动界 143/1000，得到发布双侧根管内物理中心在任意单位方向上的三阶导数范数至多 3143/1000。[径向 Taylor 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRayResidual.lean)由此控制原参数半径内的整段射线，另使用四、五阶导数界与中心行正交。上述模块均已在原生 Lean 4.35 具名构建中通过。下节保留较早的工作记录。完整首球仍须将法向解支接回所有物理 Gram 等式、侧签名和同球的 Stage C，再与其余图块接合。
+[真实三阶导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicPhysical.lean)将固定中点预测与 21×64 表在同一四维方向上的作用严格等同。结合谱界 3 和实际中心扰动界 143/1000，得到发布双侧根管内物理中心在任意单位方向上的三阶导数范数至多 3143/1000。[径向 Taylor 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRayResidual.lean)由此控制原参数半径内的整段射线，另使用四、五阶导数界与中心行正交。上述模块均已在原生 Lean 4.35 具名构建中通过。下节保留首球 C1 闭合之前的分阶段记录。
 
 ### 2026-12-01 至 12-02 的全域证书重构
 

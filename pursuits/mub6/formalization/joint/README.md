@@ -11,22 +11,22 @@ mkdir -p "$joint"
 cp pursuits/mub6/formalization/joint/{lakefile.toml,lake-manifest.json,lean-toolchain,MUB6Joint.lean} "$joint"/
 cp -R pursuits/mub6/formalization/joint/MUB6Joint "$joint"/
 cd "$joint"
-qatlib-env --project . run -- lake build MUB6Joint.FirstSeed
+qatlib-env --project . run -- lake build MUB6Joint.FirstSeed MUB6Joint.FirstBall
 qatlib-env --project . run -- lake build MUB6Joint
 ```
 
-联合锁中的 12 个 Git 包已与两份源锁逐一核对。整体最大数的两个定理仍以全域证书为参数。[当前研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
+联合锁中的 12 个 Git 包已与两份源锁逐一核对。锁定 Lean 4.35 的具名构建 `MUB6Joint.FirstSeed` 已通过。它实际生成原版 `NoFourMUBs.SeedAtlas.Cert` 及首球适配的编译对象，`first_hC1` 公理闭包通过白名单检查。整体最大数的两个定理仍以全域证书为参数。[当前研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
 
 ## 单独核验原始首球的 C1 字段
 
 [首球适配](MUB6Joint/FirstSeed.lean)把两侧复根等式、原坐标框架与 Frobenius 范数送入 NoFourMUBs 的参数类型。[字段提取程序](../../sources/no-four-mubs/first_hc1_projection.py)读取固定发布归档中 `SeedBallCert.hC1` 的字段原文、它用到的上游定义及 Frobenius 范数公式，再把同一份首球适配及字段类型交给 Lean。Hadamard 基本矩阵定义来自固定依赖的 `Hadamard6/Basic.lean`，提取时校验源文件 SHA-256。该检查可在 OQ 根工程单独运行，适用于还没完成上游整个模块树重建的工作区。
 
-从准备过依赖的 OQ 根目录运行以下命令。最后两个检查分别核对证书中 202 个有理数和原字段上的无前提见证。
+从准备过依赖的 OQ 根目录运行以下命令。数值检查覆盖首球 C1 的 202 个有理数、Stage C 用到的 36 个舍入中心项、两个切向范数和四个半径。单独字段检查核验原 C1 上的无前提见证。
 
 ```bash
 joint=.lake/mub6-joint/work/package
 first=./pursuits/mub6/formalization/joint/MUB6Joint/FirstSeed.lean
-qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6ReleasedMatchedRoots
+qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6ReleasedMatchedRoots QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstRoundedCenter
 python3 -B pursuits/mub6/experiments/export_first_hc1_input_check.py .lake/ReleasedFirstSeedInputs.lean
 qatlib-env run --no-prepare -- lake --no-build lean .lake/ReleasedFirstSeedInputs.lean
 python3 -B pursuits/mub6/sources/no-four-mubs/first_hc1_projection.py \
@@ -35,3 +35,8 @@ qatlib-env run --no-prepare -- lake --no-build lean .lake/FirstSeedC1.lean
 ```
 
 发布的第 0 条记录取正方向。其 C1 字段只描述原椭球内每一点的匹配及相位误差。首球 Stage C 排除、其余种子的各自字段与全域拼接进度见[证明记录](../../proof-plan.md)。
+
+
+## 从原始 Stage C 输入构造首球
+
+[首球记录](MUB6Joint/FirstBall.lean)的 `from_released` 接受一个 `StageCCert`，其中中心取原程序按 binary64 算出的 `Pc`。它填入发布的首球数据、框架可逆性、列范数与 Frobenius 范数界及 C1。位移从 `δ` 变为 `δ + (P/(2π) − Pc)`，使物理矩阵中的总相位保持相等。[舍入证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRoundedCenter.lean)逐项夹住 36 个相位，给出换心的 Frobenius 误差至多 $8.95\times10^{-17}$。[半径证明](../../../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRecordFrame.lean)在法向、列及全矩阵的已发布半径中留出了同一份余量。实际 `StageCCert` 仍需要每片连续叶子和每条所用删边的证书。
