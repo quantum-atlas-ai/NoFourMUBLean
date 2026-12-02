@@ -2,6 +2,7 @@ module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstTangent
 public import QatlibOpenQuestions.OpenQuestions.MUB6.TangentGramBounds
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
