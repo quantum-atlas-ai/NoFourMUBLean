@@ -63,6 +63,10 @@
 - [种子 0 整球数值条件](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasWholeBallScalarData.lean)核查原半径和收缩率、误差、预算之间的有理界。[预测导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean)与[余项判据](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorRemainder.lean)验证二次相位路径上六项复指数和的逐阶导数，以及带供给导数界的 Taylor 余项。
 - [Tao 有限图](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoOrthogonalityGraph.lean)核查 155 个标签、70 条边和三色，并推出每个团至多有三个顶点。[标签半径](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean)核查每个标签在周期坐标中的半径小于十分之一。把任意连续配置投影到这些标签仍需单独的分格与交叉约束证书。
 
+## 实际种子中心的极端样本
+
+[选择记录](notes/phase-atlas-center-extremes/selection.json)固定 2,775 个原中心中水平和垂直绝对角量的四个极值。已从四份固定输入重新生成编号 0442、2132、2479、2547 的八侧 Lean 证书，生成文件与原归档逐字节一致。严格消费者量化原六维相位中心闭球内的唯一零点和所选侧的符号区间。种子 0 的两个有向根和无方向的中心唯一性也有各自的严格消费者。全种子按原数据的存在性依然是剩余范围。 [极端样本消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExtremeCentersRegression.lean) · [记录生成器](experiments/export_atlas_center_records.py)
+
 ## Tao 矩阵中心的有理 Gram 下界
 
 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) 将 Tao 三次单位根矩阵在 15 个无序行对上的相位方程系数写成整数矩阵。设 `G` 为两倍实 Gram 矩阵、`P` 为行和列均为零的方向上的正交投影，则源码验证整数剩余矩阵 `R = 4G - 36P` 满足 `RᵀR = 60R`。由此得到每个实零行和、零列和方向的二次型下界 `xᵀGx ≥ 9‖x‖²`。 [指数表](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoMatrixExponents.lean) · [定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6AtlasTaoGramRegression.lean)
