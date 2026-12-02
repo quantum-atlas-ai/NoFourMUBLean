@@ -74,3 +74,11 @@
 从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 Tao 整数筛的层间组合、末格索引和宽阈值有限图。[整数筛消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoCanonicalSieveRegression.lean)在完整的 12、24、48、96 层物理分类前提下排除六个两两正交的无偏列。[首层消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoM12OriginalRegression.lean)检验原序前 1,024 项幸存父格的物理分类。[宽阈值图消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoWideGraphRegression.lean)核查实际整数内积与阈值的正反例，并排除 155 个标签中的六元阈值团。
 
 这些结果固定原网格和标签。全域 Tao 排除仍需供给上述四层的完整分类实例。
+
+## Tao 筛 12 等分层的原格全域有限分类
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 [`all_originals`](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12AllOriginals.lean) 及八段原格证明。定理量化全部 248,832 个编号。对每个父格在 6 等分层幸存的编号，给出原保留表中的下标，或相应删盒模板、源列、置换、共轭位及绕数的精确匹配见证。
+
+[独立构建 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) 以 Lean 4.35.0 和固定依赖构建运输模块、八段和汇合模块，十项目标退出码均为零。与本批对照，受测的完整项目导入闭包、工具链、依赖锁和 [17 份输入摘要](notes/tao-m12-named-kernels-18656.json) 相同。当前 Lake 配置额外关闭全量构件恢复。用[固定原始数据](notes/tao-m12-original-transport.bin.gz)与[原生成器](experiments/tao-clique/export_m12_transport_lean.py)重算的数据模块、八段源码及[分段清单](notes/tao-m12-full-source-manifest.json)均逐字节一致。
+
+把整数匹配推出整层连续闭盒排除，需要实际物理模板及对应的连续定理。
