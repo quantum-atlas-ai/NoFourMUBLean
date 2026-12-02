@@ -5,7 +5,7 @@ same-input bridge (`MUB6ExclusionCoverageBridge.lean`).
 This script verifies:
 1. Provenance & local archive boundary: checks whether full global OpenAI
    Stage C records or a complete Sun whole-root `CoverTree` archive exist locally,
-   separating verified finite/bridge data in `.lake/packages/qatlas_frozen` from
+   separating verified finite/bridge data in the Qatlib dependency from
    unacquired global execution archives.
 2. Exact rational constants for the Frobenius-to-overlap perturbation bridge
    (`unnormalized_overlap_perturbation_bridge`, `phaseSolution_center_residual_bound`,
@@ -30,18 +30,12 @@ import re
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CENTERS_LEAN = (
+COMPLETION = (
     REPO_ROOT
-    / ".lake/packages/qatlas_frozen/Qatlib/Papers"
-    / "MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026"
-    / "MUB6DirectCenters.lean"
+    / ".lake/packages/Qatlib/Qatlib/Papers/MUBCompletion26/Completion"
 )
-A119_DATA_LEAN = (
-    REPO_ROOT
-    / ".lake/packages/qatlas_frozen/Qatlib/Papers"
-    / "MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026"
-    / "MUB6A119Data.lean"
-)
+CENTERS_LEAN = COMPLETION / "MUB6DirectCenters.lean"
+A119_DATA_LEAN = COMPLETION / "MUB6A119Data.lean"
 
 
 def check_local_archive_boundary() -> dict[str, object]:
@@ -57,12 +51,12 @@ def check_local_archive_boundary() -> dict[str, object]:
         rel for rel in openai_required_11 if (REPO_ROOT / rel).exists()
     ]
     sun_root_tree_files = list(
-        (REPO_ROOT / "OPEN-QUESTIONS/mub6").rglob("*cover_tree*")
+        (REPO_ROOT / "pursuits/mub6").rglob("*cover_tree*")
     )
     certified_rerun_dirs = list(REPO_ROOT.rglob("*mub6-certified-rerun*"))
     return {
-        "frozen_a119_centers_present": CENTERS_LEAN.exists(),
-        "frozen_a119_pair_table_present": A119_DATA_LEAN.exists(),
+        "qatlib_a119_centers_present": CENTERS_LEAN.exists(),
+        "qatlib_a119_pair_table_present": A119_DATA_LEAN.exists(),
         "openai_native_execution_files_present": len(present_openai),
         "sun_whole_root_cover_tree_present": len(sun_root_tree_files) > 0,
         "local_mub6_certified_rerun_cache_present": len(certified_rerun_dirs) > 0,

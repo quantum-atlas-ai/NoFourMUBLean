@@ -77,7 +77,7 @@ $$|\langle \mathrm{col}_j(H) - \mathrm{col}_j(H_0), v \rangle|^2 \le \left(\sum_
 
 ## 3. Exact Verification and Replay Boundary (`exclusion-coverage-bridge-checks.py`)
 
-Executing `python3 OPEN-QUESTIONS/mub6/routes/exclusion-coverage-bridge-checks.py` confirms all rational bridge constants, all 1,176 pairs in the Sun 48-domain table, the 8 unitary signed-seed Hadamard centers over $\mathbb{Z}[\sqrt{-3}]$, and the exact local boundary for external archives:
+With the locked `Qatlib` sources available in `.lake/packages/Qatlib`, run `python3 pursuits/mub6/routes/exclusion-coverage-bridge-checks.py` from the OQ root to verify the bridge constants, all 1,176 pairs in the Sun 48-domain table, the eight unitary signed-seed Hadamard centers over $\mathbb{Z}[\sqrt{-3}]$, and the local availability of external archives.
 
 | Verification Target | Verified Exact Value / Result | Status |
 | --- | --- | --- |
