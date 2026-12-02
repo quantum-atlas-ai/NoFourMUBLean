@@ -106,7 +106,7 @@ seed 1892 的原始 7 个冠与固定 272 节点树已用这条通路核验。`s
 
 ### 全部 2,775 条 seed 的双侧中心证书
 
-对固定原始数据运行未修改的 `certified_side`，获取全部 5,550 个侧方程的中心、原始六维残差盒、36 项 Jacobian 管和近逆。中心专用运行的 224 位精度、两组种子相位顺序及预测点与发布的整球调用一致。五个原整球对照记录给出逐字段相同的两侧输入。每条数据独立检查原始 Newton 算术、真实正弦/余弦的有理双角充分条件、33,300 个残差行、199,800 个 Jacobian 项及规定方向。2,775 条全通过，无缺记录。单核耗时 664.17 秒，用户态 594.22 秒，峰值 RSS 441,560 KiB。根据这一批的外部有理运算，水平整管签名虚部百分位外包络的全局下端为 $0.53$（seed 2728），上端为 $9.86$（seed 1859）。[全量原始输入，13,675,740 字节](../notes/phase-atlas-all-center-witnesses.jsonl.gz) · [逐行 SHA-256 和范围](../notes/phase-atlas-all-center-witnesses-manifest.json.gz) · [有序打包与输入身份检查](../experiments/pack_atlas_center_witnesses.py)
+对固定原始数据运行未修改的 `certified_side`，获取全部 5,550 个侧方程的中心、原始六维残差盒、36 项 Jacobian 管和近逆。中心专用运行的 224 位精度、两组种子相位顺序及预测点与发布的整球调用一致。五个原整球对照记录给出逐字段相同的两侧输入。每条数据独立检查原始 Newton 算术、真实正弦/余弦的有理双角充分条件、33,300 个残差行、199,800 个 Jacobian 项及规定方向。2,775 条全通过，无缺记录。单核耗时 664.17 秒，用户态 594.22 秒，峰值 RSS 441,560 KiB。根据这一批的外部有理运算，水平整管签名虚部百分位外包络的全局下端为 $0.53$（seed 2728），上端为 $9.86$（seed 1859）。[全量原始输入，13,675,740 字节](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/pursuits/mub6/notes/phase-atlas-all-center-witnesses.jsonl.gz) · [逐行 SHA-256 和范围](../notes/phase-atlas-all-center-witnesses-manifest.json.gz) · [有序打包与输入身份检查](../experiments/pack_atlas_center_witnesses.py)
 
 完整归档的 SHA-256 为 `0c1f95515080e3cc98b3d31a9caf7942e71b68f25a13c5c2feae3ffd944af6f2`。其中每行均保留精化的原始相位、整数尾数与二进制指数、Arb 端点、种子原始方向与标号，源索引为 0..2774。以下命令在隔离的 numpy 2.2.6、python-flint 0.9.0 环境重算全部有限输入。每个记录独立原子保存，运行中断后可加 `--resume` 逐项核身份和已有算术再继续。整批的当前证据为外部精确验证，内核逐实例实绩另为 5 个 seed 的 10 侧。
 
@@ -126,15 +126,19 @@ python3 -B pursuits/mub6/experiments/pack_atlas_center_witnesses.py \
 
 ```bash
 notes=pursuits/mub6/notes
+replay_dir="$HOME/.qatlas-lean-lib/tmp/mub6-center-replay"
+mkdir -p "$replay_dir"
+git show "cd5db8fd2e8320ae4b9f67730938f47196cea39f:$notes/phase-atlas-all-center-witnesses.jsonl.gz" > "$replay_dir/centers.jsonl.gz"
+printf '%s  %s\n' 0c1f95515080e3cc98b3d31a9caf7942e71b68f25a13c5c2feae3ffd944af6f2 "$replay_dir/centers.jsonl.gz" | sha256sum -c -
 mods=QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch
 python3 -B pursuits/mub6/experiments/export_atlas_center_records.py \
-  --bundle "$notes/phase-atlas-all-center-witnesses.jsonl.gz" \
+  --bundle "$replay_dir/centers.jsonl.gz" \
   --manifest "$notes/phase-atlas-all-center-witnesses-manifest.json.gz" \
-  --output "$mods" --inventory /tmp/oq-mub6-center-inputs.json.gz
-cmp /tmp/oq-mub6-center-inputs.json.gz "$notes/phase-atlas-all-center-lean-inputs.json.gz"
+  --output "$mods" --inventory "$replay_dir/center-inputs.json.gz"
+cmp "$replay_dir/center-inputs.json.gz" "$notes/phase-atlas-all-center-lean-inputs.json.gz"
 python3 -B pursuits/mub6/experiments/assemble_atlas_center_records.py \
-  "$mods" /tmp/oq-mub6-center-inputs.json.gz --receipt /tmp/oq-mub6-center-collection.json.gz
-cmp /tmp/oq-mub6-center-collection.json.gz "$notes/phase-atlas-all-center-lean-collection.json.gz"
+  "$mods" "$replay_dir/center-inputs.json.gz" --receipt "$replay_dir/center-collection.json.gz"
+cmp "$replay_dir/center-collection.json.gz" "$notes/phase-atlas-all-center-lean-collection.json.gz"
 qatlib-env run --no-prepare -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.AllOriginalCenters
 ```
 
