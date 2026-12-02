@@ -1,0 +1,38 @@
+name = "nofourmubs"
+version = "0.1.0"
+defaultTargets = ["NoFourMUBs", "Step1"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "hadamard6_formal"
+git = "https://github.com/mateocardeneswuttig/all_hadamard_matrices_in_dimension_six"
+rev = "57b0302"
+
+[[lean_lib]]
+name = "NoFourMUBs"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Step1"
+srcDir = "lean/Step1Gen/lean"
+
+[[lean_lib]]
+name = "KernelAtlas"
+srcDir = "kernel_atlas/lean"
+
+[[lean_lib]]
+name = "QatlibOpenQuestions"
+srcDir = "lean"
+roots = ["QatlibOpenQuestions.OpenQuestions.MUB6.FourierAtlasRadius",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierAnchorOrigin",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierAnchorOriginData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraph",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.TaoOrthogonalityGraphData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixBridge",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.BasisModel",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge",
+         "QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisData"]

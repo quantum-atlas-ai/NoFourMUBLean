@@ -1,0 +1,87 @@
+{
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "hadamard6_commit": "57b03025ecbe259e474281f49e201ea7cb474e34",
+  "mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "qatlib_tools_version": "0.3.0",
+  "linux_leanchecker_sha256": "ed46f21c763051c26f89481096cbaaf5db9665d674d602e3daf3391613ba0e6a",
+  "command": [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "NoFourMUBs.OQ.RecordFreeMaximum"
+  ],
+  "exit_code": 124,
+  "supervisor_start_utc": "2026-12-01T15:12:34Z",
+  "supervisor_finish_utc": "2026-12-01T18:13:27Z",
+  "first_resource_sample_utc": "2026-12-01T15:14:11Z",
+  "last_resource_sample_utc": "2026-12-01T18:13:02Z",
+  "cpu_quota": 1,
+  "memory_max_bytes": 8589934592,
+  "observed_memory_peak_bytes": 7634784256,
+  "last_sample_cpu_seconds": 3793.067517,
+  "sampled_oom_kills": 0,
+  "sampled_memory_max_events": 0,
+  "supervisor_checkpoint": "d9b3806a5bb61a2449e9aa733c39beadd28440138f81d893e2909c8b82f64fb8",
+  "supervisor_log_sha256": "6d2232330b7e9894c779191d3e2ea6cff19da7bc30c50e9d85ee9f9278ae681a",
+  "sampled_resources_sha256": "9999bbb661203ea0dc522c796ab54f305b4adc981d128a4b4c364c73d257eddc",
+  "journal_sha256": "a7949080263e3a14a383fcc46809e082f95c1d6a3fe4556af53085903571f1f9",
+  "root_logic": "Conditional exact maximum for complete complex orthonormal bases in dimension six.",
+  "conditional_hypotheses": "The record-free theorem takes seed and edge ball certificates, seed and edge boundary coverage, the Fourier anchor and independent Tao exclusion.",
+  "native_named_build": "native-tao-verification.json",
+  "native_source_statements_and_axiom_audits": "native-maxima-verification.json",
+  "logic_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_global_fresh_receipt": "native-global-verification.json",
+  "frozen_inputs": {
+    "PublishedThree": {
+      "source_sha256": "5284c80be992e222e24d569195780f83a6f7d1957e7df8599ad4afdc40d140aa",
+      "olean_sha256": "864d01b08b17600b206a6dfc49a5ca5a7eb8ad4284e7e30e0b541ff7d29b8588"
+    },
+    "ThreeMatrixBases": {
+      "source_sha256": "a2f506973b0929de4bf9badcf03e91d9594ff29bf8aa417f3af26f2f81733f3d",
+      "olean_sha256": "3a27c66449764a1d8527b84eccf4af9c0d90dfbb8ca3b4cedfd576c3451f7713"
+    },
+    "Global": {
+      "source_sha256": "fb045d373e316fae7536a243c0f9e036fc4ba01ee1388d9812053bb536f5fe1d",
+      "olean_sha256": "4b12fac5f920c408058fe49824e37b25cdddbb37565bd22ebf6afac822391953"
+    },
+    "Greatest": {
+      "source_sha256": "24930e0aa7f69226ea582529f6cf0767bcf19a3711f153914853c97fc216551a",
+      "olean_sha256": "908141d048eb8e5bbde5e51133a814d9aeca142f36b2599c888e49ed2cb5a61f"
+    },
+    "OrthonormalMaximum": {
+      "source_sha256": "b72d26976088a6bf252b129c96527a3539dc5adc6de16321cf4600cebe7547be",
+      "olean_sha256": "1ea480de0154efff98810736aea88fdd327e2f18a4c0b341abdfceb0343a664c"
+    },
+    "RecordFree": {
+      "source_sha256": "5a747a1249f977b24e74f2b76fd6124f897a0111e2fc610327e0ba11216c6914",
+      "olean_sha256": "8086d7c401e73ea9456ec0b36454d557e3c2a172c0d5f9699ddbefae2a7dfdff"
+    },
+    "RecordFreeMaximum": {
+      "source_sha256": "ff177aef0cec9ed01148897dd6889eac4f834fad5eaa0eedc77c190ce2039f91",
+      "olean_sha256": "56607fc5864aac819e2d70fbb5b1e959ca4733b096eec972eae37805e13c4b15"
+    }
+  },
+  "status": "supervisor_wall_timeout",
+  "explanation": "The supervisor stopped the running official leanchecker at its wall deadline. The final LOCAL_CHECKPOINT is not a successful replay.",
+  "configured_stage_timeout_seconds": 10800,
+  "effective_child_timeout_seconds": 10751.42221840797,
+  "systemd_cpu_seconds": 3796.461,
+  "scope_start_utc": "2026-12-01T15:14:10Z",
+  "scope_finish_utc": "2026-12-01T18:13:22Z",
+  "sampled_replay_files": {
+    "olean": 10686,
+    "olean_server": 10488,
+    "olean_private": 10488,
+    "ir": 10489,
+    "ir_sig": 10489,
+    "native_binary_and_shared_libraries": 6,
+    "total_files": 52646,
+    "total_bytes": 8043773088
+  }
+}

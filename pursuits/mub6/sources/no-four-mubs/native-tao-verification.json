@@ -1,0 +1,36 @@
+{
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "command": [
+    "lake",
+    "build",
+    "NoFourMUBs.OQ.RecordFreeMaximum",
+    "NoFourMUBs.OQ.TaoOrbit"
+  ],
+  "exit_code": 0,
+  "lake_jobs": 8901,
+  "log_sha256": "176407c291afe271d674ec7e2d958ad24049f5e500b0c07e02ef78bb706fbb5e",
+  "qatlib_env_checkpoint": "d9b3806a5bb61a2449e9aa733c39beadd28440138f81d893e2909c8b82f64fb8",
+  "source_sha256": "0569d2f81f50e1337e65c6066cbcb2878f409f6582ae978e6aa05b812cf21855",
+  "olean_sha256": "ae9be11e61ca8b8412d9fe626387f5596fa177fe952cfae9f5086ee6583e20c2",
+  "graph_with_155_centres_sha256": "0a52a9dd9ade6a9a50aa4d099dd0df226fd980fb3ae5e0a6b42f097e9056d3b0",
+  "record_free_maximum_rechecked": "NoFourMUBs.OQ.greatest_complete_three_of_recordFreeAtlas",
+  "declarations": {
+    "NoFourMUBs.OQ.not_quartetEdge_standardTao_of_labels": {
+      "source_signature": "theorem not_quartetEdge_standardTao_of_labels\n    (hcover : ∀ w, Flat w → ColUnb (taoMatrix standardOmega) w →\n      ∃ a, InLabel (taoCentre a) (actualLabelRadius a) w)\n    (hedges : ∀ a b, a ≠ b → ∀ w w', Flat w → Flat w' →\n      ColUnb (taoMatrix standardOmega) w → ColUnb (taoMatrix standardOmega) w' →\n      InLabel (taoCentre a) (actualLabelRadius a) w →\n      InLabel (taoCentre b) (actualLabelRadius b) w' → ip w w' = 0 → Adjacent a b) :\n    ¬ QuartetEdge (taoMatrix standardOmega)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "NoFourMUBs.OQ.taoExcluded_of_standard": {
+      "source_signature": "theorem taoExcluded_of_standard (hstandard : ¬ QuartetEdge (taoMatrix standardOmega)) :\n    ∀ H, Hadamard6.IsHadamard H → IsTaoOrbit H → ¬ QuartetEdge H",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

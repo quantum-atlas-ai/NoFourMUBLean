@@ -1,0 +1,81 @@
+{
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "hadamard6_commit": "57b03025ecbe259e474281f49e201ea7cb474e34",
+  "mathlib_commit": "51e6992efd06126df61a496bebf8f49482a4e129",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "qatlib_tools_version": "0.3.0",
+  "linux_leanchecker_sha256": "ed46f21c763051c26f89481096cbaaf5db9665d674d602e3daf3391613ba0e6a",
+  "consumer_source_sha256": "fb045d373e316fae7536a243c0f9e036fc4ba01ee1388d9812053bb536f5fe1d",
+  "theorems": {
+    "NoFourMUBs.EdgeXFinal.no_four_mubs_seed": {
+      "parameter": "NoFourMUBs.SeedAtlas.EdgeX.EdgeAtlasCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "NoFourMUBs.OQ.noFourMatrixBases": {
+      "parameter": "NoFourMUBs.SeedAtlas.EdgeX.EdgeAtlasCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "NoFourMUBs.OQ.Global"
+      ],
+      "exit_code": 0,
+      "lake_jobs": 8884,
+      "source_modules": {
+        "Hadamard6": 56,
+        "Step1": 5,
+        "NoFourMUBs_including_two_OQ_consumers": 126
+      },
+      "log_sha256": "446d8e04f7bf72cb6abcb7327931dfd285c99c46b1ab8cd8a3310cf4dbd89a1b"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "lean/NoFourMUBs/OQ/Global.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "75d13a450931220de691c7dac280c490bd04d2b69de8b57cf178999e9dac3385"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "NoFourMUBs.OQ.Global"
+      ],
+      "exit_code": 0,
+      "exit_evidence": "The supervised command was the last simple command in the completed shell; process wait returned 0.",
+      "start_utc": "2026-12-01T12:24:51Z",
+      "finish_utc": "2026-12-01T14:30:11Z",
+      "wall_seconds": 7520,
+      "systemd_cpu_seconds": 4543.476,
+      "cpu_quota": 1,
+      "memory_max_bytes": 8589934592,
+      "observed_memory_peak_bytes": 8589934592,
+      "oom_kills": 0,
+      "observed_memory_max_events": 281,
+      "qatlib_env_checkpoint": "ba7f2227fdf01317b4c3b1f800250ed84c60f45cf08fcadaa7ce5a49a04fe1a2",
+      "log_sha256": "91d4da0201e69007e1aaef10f9820c6560f40022a1fc20c0c5836c9ac2b78c96",
+      "sampled_resources_sha256": "0bd56224415bd056fdfe9d96f0de1c3596d27e29e0f702f499458170619c3995"
+    }
+  ],
+  "checked_olean_sha256": {
+    "NoFourMUBs.SeedAtlas.EdgeXFinal": "e4ca4bad79513ca6fe85f7075ed0c2f7da784f1afaa29fdd3c9aa98be9c13813",
+    "NoFourMUBs.OQ.Global": "4b12fac5f920c408058fe49824e37b25cdddbb37565bd22ebf6afac822391953"
+  }
+}
