@@ -2,6 +2,7 @@
 
 六维四基排除的 [NoFourMUBS 固定 Lean 源、证书与两个消费者](no-four-mubs/README.md) 同时保留证书参数化的全域定理和半径 $7/40$ 的局部内核证书。
 
+[OQ 图谱重构固定源码](atlas-reconstruction/README.md)保存 #1766 的 367 份 Lean 文件及精确来源边界，可与各阶段归并回执逐项对照。
 
 本目录保存数学研究所需的原件，而不是本仓逐轮运行日志或第二套 metadata。归档仅是便于离线核读的源快照；不得自动运行其中脚本，也不能以文件存在认证原论文本身。论文统一身份、正式结果标签与 coverage 仍归对应 metadata。明确来源绑定的源码归属为 [2012 Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/OnTheImpossibilityToExtendTriplesOfMutuallyUnbiasedProductBasesInDimensionSix2012/README.md)、[Sun Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/MutuallyUnbiasedBasesCommonStatesCompletionAndExtensionObstructions2026/README.md) 与 [OpenAI Paper](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-lean-lib-frozen/src/branch/main/Qatlib/Papers/TheMaximumNumberOfMutuallyUnbiasedBasesInDimensionSix2026/README.md)；三者真实QuantumAtlas绑定仍有准入缺口，不移走源结果逃避检查。
 
