@@ -32,7 +32,7 @@ git archive --format=tar 827b48379bf52fc0272654afe54f682f7eb77036 \
 
 ## 在隔离项目中复核
 
-从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（保留原依赖与源码，将库源目录投影到项目根，并登记 OQ 图数据和消费者）；原始 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始 Lake 工程。 独立的 [重放源文件](replay-support)包含原锁已验的完整基模型和 Tao 数据，以及 Fourier 适配的候选输入。
+从 OQ 根运行下列命令。在已有临时目录下选择一个尚不存在的目标，工具校验归档 SHA 和 Git 提交后解包，放入 OQ 消费者与具体 Tao 半径定理。目标根是 OQ 的 Lean `v4.35.0` 移植项目，与 OQ 当前固定的 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 相同；另一次解包时加 `--native` 会在新目录根创建可由监督器识别的原锁项目（保留原依赖与源码，将库源目录投影到项目根，并登记 OQ 图数据和消费者）；原锁模式的 `lean/` 保留上游 `v4.33.0-rc2` 和 Mathlib `51e6992efd06126df61a496bebf8f49482a4e129` 的原始工程。4.35 模式另应用[证明兼容补丁](port-435/proofs.patch)以适配多元多项式系数接口。 独立的 [重放源文件](replay-support)包含原锁已验的完整基模型和 Tao 数据，以及 Fourier 适配的候选输入。
 
 ```sh
 python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --native /tmp/mub6-replay

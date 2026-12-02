@@ -19,11 +19,15 @@
 
 [输入核对程序](experiments/export_first_hc1_input_check.py)从固定 SHA-256 的原证书直接读第 0 条记录，校验正向、四维和水平规范。生成的 Lean 等式逐项核对 4 个种子坐标、16 个框架系数、36 个中心相位、144 个切向系数、半径与相位误差容限，202 个有理数全部通过内核。切向数组的源顺序为矩阵行、矩阵列、参数。
 
+### 原始首球的 C1 字段
+
+[首球适配](formalization/joint/MUB6Joint/FirstSeed.lean)直接用上述两个复根等式构造发布定义的 `MatchedO`，给出 `RepO` 中的单位行列相位，并证明重编号前后的 Frobenius 误差相同。用[字段提取程序](sources/no-four-mubs/first_hc1_projection.py)从固定上游归档读取 `SeedBallCert.hC1` 字段原文及相关定义后，同一份适配在 Lean 4.35 上编译通过。末端定理 `released_field` 对原椭球内全部参数成立，整数绕数矩阵取零，公理仅有 `propext`、`Classical.choice`、`Quot.sound`。该检查覆盖原始第 0 条记录的 C1 字段，整条 `SeedBallCert` 还需要 Stage C。直接导入完整上游模块树的联编走[另一个入口](formalization/joint/README.md)。
+
 ### 2026-12-03 首球的完整物理相位见证
 
 [首球定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalWitness.lean)量化原半径内全部四个实参数，给出严格性 $R>19$ 及同一个实际相位矩阵。其去相位代表逐项单位模，满足 $HH^{†}=6I$、指定左上块和右正下负的方向条件；单位行、列相位把它还原成原矩阵，相对发布中心与切架的 Frobenius 误差严格小于发布容差，整数绕数可取零。证明用同一法向管中的唯一性识别中心附近的物理解，再把三十个实 Gram 条件解析延拓到闭球。[物理延拓](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalEnvelope.lean) · [独立量词与公理检查](../../verification/QatlibOpenQuestionsTests/MUB6FirstPhysicalWitness.lean)
 
-三份严格消费者在锁定 Lean 4.35 的同一次具名构建中通过。该定理采用 OQ 的 `Fin 6` 坐标。与原版 `Fin 3 ⊕ Fin 3` 的 `RepO`、`SeedBallCert.hC1` 之间的接口需在联合工程中单独核验。首球的逐图 Stage C 与全域证书也各有独立义务。
+三份严格消费者在锁定 Lean 4.35 的同一次具名构建中通过。该定理采用 OQ 的 `Fin 6` 坐标。上节原字段检查还核验了转到 `Fin 3 ⊕ Fin 3` 的矩阵重编号。首球的逐图 Stage C 与全域证书各有独立义务。
 
 ### 2026-12-03 首球整域的实际 21 维法向解支
 

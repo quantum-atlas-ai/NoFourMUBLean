@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 
@@ -47,6 +48,10 @@ def prepare(target: Path, native: bool = False) -> None:
             for name in ("lake-manifest.json", "lean-toolchain"):
                 shutil.copy2(root / "lean" / name, root / name)
         else:
+            subprocess.run(
+                ["git", "apply", "--no-index", str(HERE / "port-435" / "proofs.patch")],
+                cwd=root, check=True,
+            )
             for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
                 shutil.copy2(HERE / "port-435" / name, root / name)
         manifest = json.loads((root / "lake-manifest.json").read_text())

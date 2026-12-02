@@ -1,0 +1,24 @@
+--- a/lean/NoFourMUBs/Identity/Kronecker.lean
++++ b/lean/NoFourMUBs/Identity/Kronecker.lean
+@@ -136,10 +136,10 @@
+   | var i => intro m; simp only [toPoly, abs, coeff_X]; split_ifs <;> simp
+   | const z => intro m; simp only [toPoly, abs, coeff_C]; split_ifs <;> simp
+   | add a b ha hb =>
+-    intro m; simp only [toPoly, abs, coeff_add]
++    intro m; simp only [toPoly, abs, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+     exact (abs_add_le _ _).trans (add_le_add (ha m) (hb m))
+   | sub a b ha hb =>
+-    intro m; simp only [toPoly, abs, coeff_add, coeff_sub]
++    intro m; simp only [toPoly, abs, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_sub]
+     exact (abs_sub _ _).trans (add_le_add (ha m) (hb m))
+   | mul a b ha hb => exact ha.mul hb
+   | pow a k ha => exact ha.pow k
+@@ -244,7 +244,7 @@
+   | 0, D, P, _, _, h0 => by
+     rw [eval_fin_zero] at h0
+     ext m
+-    rw [Subsingleton.elim m 0, h0, coeff_zero]
++    rw [Subsingleton.elim m 0, h0] <;> rfl
+   | n + 1, D, P, hP, hD, h0 => by
+     set Y : ℤ := (X : ℤ) ^ W (Fin.tail D) with hY
+     have hY1 : 1 ≤ Y := one_le_pow₀ (by exact_mod_cast (show 1 ≤ X by omega))

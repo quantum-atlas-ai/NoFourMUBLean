@@ -9,8 +9,29 @@ python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py .lake/mub6-upstream
 joint=.lake/mub6-joint/work/package
 mkdir -p "$joint"
 cp pursuits/mub6/formalization/joint/{lakefile.toml,lake-manifest.json,lean-toolchain,MUB6Joint.lean} "$joint"/
+cp -R pursuits/mub6/formalization/joint/MUB6Joint "$joint"/
 cd "$joint"
+qatlib-env --project . run -- lake build MUB6Joint.FirstSeed
 qatlib-env --project . run -- lake build MUB6Joint
 ```
 
-Lake 已在 4.35.0 下解析本工程；锁中 12 个 Git 包逐一与两份源锁比对一致。联合消费文件的内核重建仍取决于整个上游 4.35 移植能否编译。上游原版、4.35 移植和本仓局部证明的检查结果分别记录在[研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)。
+联合锁中的 12 个 Git 包已与两份源锁逐一核对。整体最大数的两个定理仍以全域证书为参数。[当前研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
+
+## 单独核验原始首球的 C1 字段
+
+[首球适配](MUB6Joint/FirstSeed.lean)把两侧复根等式、原坐标框架与 Frobenius 范数送入 NoFourMUBs 的参数类型。[字段提取程序](../../sources/no-four-mubs/first_hc1_projection.py)读取固定发布归档中 `SeedBallCert.hC1` 的字段原文、它用到的上游定义及 Frobenius 范数公式，再把同一份首球适配及字段类型交给 Lean。Hadamard 基本矩阵定义来自固定依赖的 `Hadamard6/Basic.lean`，提取时校验源文件 SHA-256。该检查可在 OQ 根工程单独运行，适用于还没完成上游整个模块树重建的工作区。
+
+从准备过依赖的 OQ 根目录运行以下命令。最后两个检查分别核对证书中 202 个有理数和原字段上的无前提见证。
+
+```bash
+joint=.lake/mub6-joint/work/package
+first=./pursuits/mub6/formalization/joint/MUB6Joint/FirstSeed.lean
+qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6ReleasedMatchedRoots
+python3 -B pursuits/mub6/experiments/export_first_hc1_input_check.py .lake/ReleasedFirstSeedInputs.lean
+qatlib-env run --no-prepare -- lake --no-build lean .lake/ReleasedFirstSeedInputs.lean
+python3 -B pursuits/mub6/sources/no-four-mubs/first_hc1_projection.py \
+  "$joint/.lake/packages/hadamard6_formal/Hadamard6/Basic.lean" "$first" .lake/FirstSeedC1.lean
+qatlib-env run --no-prepare -- lake --no-build lean .lake/FirstSeedC1.lean
+```
+
+发布的第 0 条记录取正方向。其 C1 字段只描述原椭球内每一点的匹配及相位误差。首球 Stage C 排除、其余种子的各自字段与全域拼接进度见[证明记录](../../proof-plan.md)。
