@@ -15,3 +15,13 @@
 - 独立复评 [#1798](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1798)确认 #1787 的阶段成果。要把编号 0 的实际两侧签名、张量界与原相位预算连接到 `SeedBallCert.hC1`，仍需在 Lean 4.35 上完成同一个实例，再接同球的 Stage C。这个接合是继续投入的首个检验。
 
 九维种子盒的接收入口为 [Dev #1660](https://github.com/quantum-atlas-ai/qatlib-dev/pull/1660)。完整基最大元等价由该题工作区维护，后续全域证书继续从 [#1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 接续。
+
+## Fourier 图在原点的阶段归并
+
+本次固定 [#1766 的研究 head](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)，吸收 Fourier 图在零参数处的几何、精确有理数据，以及实际边球半径与论文排除半径的接合判据。
+
+- [原点几何](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOrigin.lean)证明实际 31 个实方程在 Fourier 矩阵上成立，给出矩阵块补全和 affine 重排。对原 22 维投影方程，已经给定的球内唯一根只能是零。
+- [有理数据](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAnchorOriginData.lean)检验 31 项精确零值及两个七维盒的原点包含。原输入、重放入口与逐文件核验摘要见[固定实验](experiments/fourier-anchor/README.md)。
+- [半径适配](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierAtlasRadius.lean)将已供给的半径 `7/40` 排除谓词传递至实际二进制有理边半径，同时核对相位约定与零绕数。[核验回执](notes/fourier-edge-radius.json)
+
+这批的原点结论仍以所给投影方程的唯一性为前提，半径适配仍以所给排除谓词为前提。全域上界另需实际全球语义见证与其余连续排除。当前归并通过同名严格消费者核查组合。
