@@ -1,0 +1,1623 @@
+{
+  "kind": "seed0",
+  "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+  "verification_head": "328bd286b5b5594b3485b971c4aa2bb62bb47a27",
+  "verified_original_batches": [
+    {
+      "digest": "119326871682b3e9fe8bfd87e46e453ad646eb77fc422cca4a88c29e1a4ef18d",
+      "gitea_job_id": 23187,
+      "receipt": {
+        "job": 0,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 29.927,
+            "first_success": "2026-12-01T19:11:40.328735+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PhysicalGraph",
+            "object_bytes": 16360,
+            "olean_ref": {
+              "path": "artifacts/6e5f565b1ee0c88c.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "58cb71f30fccb874f40bca6987f9129bb58b1257607094821f16d9204f8ff787",
+            "prior_artifact_bound": false,
+            "source_sha256": "d7c260904250ccca678c0e03dd328c360df69c8a6f394f850f389765a57bde04"
+          },
+          {
+            "elapsed_s": 45.199,
+            "first_success": "2026-12-01T19:12:28.656046+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows0To42",
+            "object_bytes": 289032,
+            "olean_ref": {
+              "path": "artifacts/145117af0f9e0336.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "024d3f7296fbdee199681783bd5e8a0420038f387aca8958b10e2196732f46b2",
+            "prior_artifact_bound": false,
+            "source_sha256": "75072ee2ffa8fd6f8bbbcb9812c795f0e993e67ea4a42f21328af05e51acb141"
+          },
+          {
+            "elapsed_s": 44.582,
+            "first_success": "2026-12-01T19:13:14.873071+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows42To59",
+            "object_bytes": 246768,
+            "olean_ref": {
+              "path": "artifacts/04a1c0d80914c97b.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "b30168a589a737b2d4c7f591e0aed8e2bc3bbbc92cd8dece9e7054e50ee84137",
+            "prior_artifact_bound": false,
+            "source_sha256": "bc32946b38765a61e2350961713e4f19fc483a53426a80bb0232e107f5c29745"
+          },
+          {
+            "elapsed_s": 44.925,
+            "first_success": "2026-12-01T19:14:03.056334+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows59To72",
+            "object_bytes": 239760,
+            "olean_ref": {
+              "path": "artifacts/30c23ceb489724df.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "3ea586d1655c845033214e9f1c19d9beef1a888458194d741fa0fdebc284edda",
+            "prior_artifact_bound": false,
+            "source_sha256": "dad12fe93208576dbcf92c6e8fd95bd9d43ca2c6290c48663bb265b43fb10a47"
+          },
+          {
+            "elapsed_s": 45.652,
+            "first_success": "2026-12-01T19:14:50.365607+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows72To83",
+            "object_bytes": 236096,
+            "olean_ref": {
+              "path": "artifacts/0cb5858d95d2264f.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f184dfbd229fb9193beac999d2808b52f3aebe2b308a0ded66e8c585d41ac2e4",
+            "prior_artifact_bound": false,
+            "source_sha256": "adb336661bde64b116e00b6fc9d3657d48e6b34deae73d377adf871dcf052de0"
+          },
+          {
+            "elapsed_s": 46.223,
+            "first_success": "2026-12-01T19:15:38.189444+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows83To93",
+            "object_bytes": 241440,
+            "olean_ref": {
+              "path": "artifacts/1bc6a8bd9b1fdc11.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "76d8f76413173e5003bc9d6da7fa4160798e2e0735a43b059701a678143d7351",
+            "prior_artifact_bound": false,
+            "source_sha256": "a1a036d66932d62ee7c957e79ef079ad3248758db027070652db9c6c6dc2aadc"
+          },
+          {
+            "elapsed_s": 45.769,
+            "first_success": "2026-12-01T19:16:27.602482+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows93To102",
+            "object_bytes": 238784,
+            "olean_ref": {
+              "path": "artifacts/94b9c20df8b3e055.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "dfab5b7994c4cf8f46fd30bfd2b7b73c9a2f5a6fff1c432e953cdc201692a851",
+            "prior_artifact_bound": false,
+            "source_sha256": "f5f6664f3e80e6339ab84e149c60c1fee408d2de03282590a0abf50324f1eeb1"
+          },
+          {
+            "elapsed_s": 44.295,
+            "first_success": "2026-12-01T19:17:13.757735+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows102To110",
+            "object_bytes": 231328,
+            "olean_ref": {
+              "path": "artifacts/f84deaa01745ebce.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "2bd34271b01e52c3c413e02c2cc8f539f99cdb9e04325601b68bb3c2b23c49fd",
+            "prior_artifact_bound": false,
+            "source_sha256": "45eebf15ddd6444f03820a5053847975795a7b7c27e2b7d56227e403a3d49fbd"
+          },
+          {
+            "elapsed_s": 43.122,
+            "first_success": "2026-12-01T19:17:58.525806+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows110To117",
+            "object_bytes": 216624,
+            "olean_ref": {
+              "path": "artifacts/f42b5864ac99a9c1.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f856811780a716bcfc1c4e1a2c1688fc5248a0e2a3ba9202e3446850db5809ac",
+            "prior_artifact_bound": false,
+            "source_sha256": "b4b7759fe24d71f6d64f64964b018863f0ee1da2c0bc15c97b40db3b86d734ee"
+          },
+          {
+            "elapsed_s": 44.357,
+            "first_success": "2026-12-01T19:18:46.590939+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows117To124",
+            "object_bytes": 228080,
+            "olean_ref": {
+              "path": "artifacts/9aa1038f0897e156.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "c6b4ce86b01a86f61bed1972bb34edcd515909e6f5babc2abeadff7cd6112735",
+            "prior_artifact_bound": false,
+            "source_sha256": "40b8e70e5a95b3e73edfaf47bbddeda60196bc45652ecf54596306b6f4eb1227"
+          },
+          {
+            "elapsed_s": 18.457,
+            "first_success": "2026-12-01T19:19:05.222759+00:00",
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch000",
+            "object_bytes": 4872,
+            "olean_ref": {
+              "path": "artifacts/0dd1fd6db3dfcdda.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "4452f6cee8e83313e30f99ed0cf46b4d6a925462d4429273ee16c1659b2605e6",
+            "prior_artifact_bound": false,
+            "source_sha256": "7b211c4a4aee6ea16bb6a1f4fe7ce54648e3d6d92d2b4ba369346d9ba21ef72b"
+          }
+        ],
+        "previous_sha256": null,
+        "run": "18866",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 0,
+        "stop": 7626,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "run_id": 18866,
+      "suite": "seed0"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23305,
+      "digest": "58763b902db5ad6c997c3ca7adbde7068f7a5765ffbbfd1e6ffac6f1514a58b7",
+      "receipt": {
+        "job": 1,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 42.631,
+            "first_success": "2026-12-01T19:57:52.355576+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestionsTests.MUB6Seed0FirstIntegerRows",
+            "object_bytes": 182424,
+            "olean_ref": {
+              "path": "artifacts/5d9a6c108258dd43.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "2d12f3baca096d48b1b27cd59c6cb5241dbcab41ff785f38369b86c2ded2fb45",
+            "peak_rss_kib": 1405448,
+            "prior_artifact_bound": false,
+            "source_sha256": "dcf3dae25bc16cd0fb481d6c4400bae53920960a07742fa41f0bdf4148cd9c7c"
+          },
+          {
+            "elapsed_s": 45.877,
+            "first_success": "2026-12-01T19:58:41.401480+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows124To131",
+            "object_bytes": 240656,
+            "olean_ref": {
+              "path": "artifacts/9c6f083815a1645b.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0eaba929b05e4cfc188b08f4c35fc7ac963e7e79f782395cde74287730af2951",
+            "peak_rss_kib": 1436328,
+            "prior_artifact_bound": false,
+            "source_sha256": "9fce680df7a287c74c163c857cd270c2ce2a3f4746589a6a0f46ea615808193d"
+          },
+          {
+            "elapsed_s": 43.149,
+            "first_success": "2026-12-01T19:59:26.301950+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows131To137",
+            "object_bytes": 217488,
+            "olean_ref": {
+              "path": "artifacts/3e297c6b928b673b.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "2e5b7d3ccf47c87bb353daf10a11d23f64eb70e9fcd6138ba5ff30e756a740d0",
+            "peak_rss_kib": 1431776,
+            "prior_artifact_bound": false,
+            "source_sha256": "662b0f261a687a349282ce3e8938c32d4e835b34a68188910609b82f50e76004"
+          },
+          {
+            "elapsed_s": 45.699,
+            "first_success": "2026-12-01T20:00:13.686883+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows137To143",
+            "object_bytes": 226128,
+            "olean_ref": {
+              "path": "artifacts/8f59654b0cea07cf.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "cc0befb40d200c66a49d7c2d59fedddd0e64d0a6cc390514c07ec7d5e3a6d9bc",
+            "peak_rss_kib": 1439712,
+            "prior_artifact_bound": false,
+            "source_sha256": "735f8ea989a656341f15e740b8ca1ba182b8d32ef8b90043f9ef69c10a300e11"
+          },
+          {
+            "elapsed_s": 45.976,
+            "first_success": "2026-12-01T20:01:01.843251+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows143To149",
+            "object_bytes": 234944,
+            "olean_ref": {
+              "path": "artifacts/0aa433b164ac20f9.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "4c4b263941c52a344f31ae2c841af24b7347fec37fa6e092c89cd126d5e3ecf5",
+            "peak_rss_kib": 1433684,
+            "prior_artifact_bound": false,
+            "source_sha256": "6200b7f5445e44dbe52d68ea82fbd36ea679954415edc67ad0434dc6aa04adaa"
+          },
+          {
+            "elapsed_s": 42.936,
+            "first_success": "2026-12-01T20:01:48.001715+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows149To154",
+            "object_bytes": 204400,
+            "olean_ref": {
+              "path": "artifacts/c5999f5c63f33fab.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "015436f2676fe41707f548ec357ed113a85e47b7c4cca10cc4c205adee031425",
+            "peak_rss_kib": 1442728,
+            "prior_artifact_bound": false,
+            "source_sha256": "2568744d210724f65c622f52dae774fda8adfad40bb7ec326f9a04a75e12125b"
+          },
+          {
+            "elapsed_s": 44.198,
+            "first_success": "2026-12-01T20:02:33.857382+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows154To159",
+            "object_bytes": 209152,
+            "olean_ref": {
+              "path": "artifacts/27a42565c63c6e81.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "08380fe894aea8d25e6577d4ef1ca7cf6be71756a99799a4bf209e7e96e597aa",
+            "peak_rss_kib": 1433396,
+            "prior_artifact_bound": false,
+            "source_sha256": "b713e3fb4c1f9295c13886c85e7e0956d7e2d614428e9a8ff5b97d893ea5cc43"
+          },
+          {
+            "elapsed_s": 44.037,
+            "first_success": "2026-12-01T20:03:19.506254+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows159To164",
+            "object_bytes": 215440,
+            "olean_ref": {
+              "path": "artifacts/5e35534b0638bd41.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "6e1d5850bfd1b2bd7fccca194afae3c68f8e26d09147895b5d827df2e85f84cc",
+            "peak_rss_kib": 1432608,
+            "prior_artifact_bound": false,
+            "source_sha256": "a2dacb488a757718cef421e4feca6af883a73dc67a0f36c10a7eaa1519bbac0f"
+          },
+          {
+            "elapsed_s": 44.751,
+            "first_success": "2026-12-01T20:04:07.411010+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows164To169",
+            "object_bytes": 222880,
+            "olean_ref": {
+              "path": "artifacts/7520c7ee5b2abdf0.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "43dfa8f982bead9b19d631962e3449229b04ef8b1a1077d207d228ec9a19230c",
+            "peak_rss_kib": 1439940,
+            "prior_artifact_bound": false,
+            "source_sha256": "3fe48398843e0f8aa233bc1d97f86b68cc8be3ea2b01251a49025371438420c7"
+          },
+          {
+            "elapsed_s": 48.078,
+            "first_success": "2026-12-01T20:04:57.602470+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows169To174",
+            "object_bytes": 228464,
+            "olean_ref": {
+              "path": "artifacts/41f983f6b651cc93.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f845520b3f558a7895e864e142cf5d23ce1a606701ab0ed650e6f997aecfcb07",
+            "peak_rss_kib": 1442092,
+            "prior_artifact_bound": false,
+            "source_sha256": "b7db6b86f53b3ee8e05f067242e351c3667dad96813c610d0c9dea295e293a1a"
+          },
+          {
+            "elapsed_s": 47.947,
+            "first_success": "2026-12-01T20:05:47.617498+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows174To179",
+            "object_bytes": 234656,
+            "olean_ref": {
+              "path": "artifacts/379b1c68e8a1f959.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "b920ff6c18e37afbb60de48797a39d3d4bb08efaace08a5ee60e87b339b04d69",
+            "peak_rss_kib": 1436448,
+            "prior_artifact_bound": false,
+            "source_sha256": "1c55bdf7b79b2269633f0fdc8c2988870ead0efb5aa5c9a62b323a80c1f11860"
+          },
+          {
+            "elapsed_s": 18.227,
+            "first_success": "2026-12-01T20:06:05.995822+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch001",
+            "object_bytes": 4984,
+            "olean_ref": {
+              "path": "artifacts/d0644f9888fe6e63.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "031a2dfce37a1750b829f7ec69071393b4a789840aa3a437f847a9682d891297",
+            "peak_rss_kib": 1302132,
+            "prior_artifact_bound": false,
+            "source_sha256": "0a9685e748ef695fd8927666aefe7faa081550f4adc4aaad9b2a9ea9966555b1"
+          }
+        ],
+        "previous_sha256": "119326871682b3e9fe8bfd87e46e453ad646eb77fc422cca4a88c29e1a4ef18d",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 7626,
+        "stop": 15931,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "80f3d4a7488dad249999d6e5e2cbffda0f9507ddb2e04113fd357b0443fe5bcb"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23306,
+      "digest": "207f999b3c09782ec9c2ac91812c52a3d9a68c12b0f21b047b051bf9f4accc62",
+      "receipt": {
+        "job": 2,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 49.533,
+            "first_success": "2026-12-01T20:29:49.766475+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows179To183",
+            "object_bytes": 194624,
+            "olean_ref": {
+              "path": "artifacts/c2b90d6ac13e56cb.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "9048cadd78abca2d82b6de574ec66cf6eb2bdaf18a37330444ff1601bcc378fb",
+            "peak_rss_kib": 1466380,
+            "prior_artifact_bound": false,
+            "source_sha256": "494c7b1fa0df91b196ef5255b644c5fa64e0f5739c97cae1ef8ca87d965b91d8"
+          },
+          {
+            "elapsed_s": 44.367,
+            "first_success": "2026-12-01T20:30:35.618233+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows183To187",
+            "object_bytes": 198256,
+            "olean_ref": {
+              "path": "artifacts/45ce1c6fe399d90e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "a60fc3277f84422d9190d2af14f1811df93d87315c57ce6875f4d21c46643da8",
+            "peak_rss_kib": 1459620,
+            "prior_artifact_bound": false,
+            "source_sha256": "36526516c91f0c5d41212f191bff8e76d70a4971d4922bbad527a4d0351fd92c"
+          },
+          {
+            "elapsed_s": 43.054,
+            "first_success": "2026-12-01T20:31:18.821922+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows187To191",
+            "object_bytes": 201056,
+            "olean_ref": {
+              "path": "artifacts/1581dc9b85805e02.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "aad1c051e2be8c331a695d8a9c24f5c403d2b5d6125e51c653730425afd89599",
+            "peak_rss_kib": 1468464,
+            "prior_artifact_bound": false,
+            "source_sha256": "182105ec5a6e1a6bab11a9e7f740177345936f7f0885b23872b496ff4b7a1882"
+          },
+          {
+            "elapsed_s": 44.473,
+            "first_success": "2026-12-01T20:32:06.355902+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows191To195",
+            "object_bytes": 205920,
+            "olean_ref": {
+              "path": "artifacts/9d58be343429ec21.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "4c6d22caf753605acf8c026a8b66867c087156cf0068c658659a65dcbdff5d76",
+            "peak_rss_kib": 1460276,
+            "prior_artifact_bound": false,
+            "source_sha256": "c00dd0cb898972043d705be5729d832a1fc731bdff61f57864536c97b61ee079"
+          },
+          {
+            "elapsed_s": 44.284,
+            "first_success": "2026-12-01T20:32:52.437340+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows195To199",
+            "object_bytes": 210160,
+            "olean_ref": {
+              "path": "artifacts/d1b0d288269e6f72.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "94d852a0c3772b8144bc7c217f808299b99c64070c6fd8dfafafba238d0ef543",
+            "peak_rss_kib": 1466920,
+            "prior_artifact_bound": false,
+            "source_sha256": "f2be32f3bcd0a2b24e9dd767031f2b893c0ae5188ba39ad39ad892e069cda950"
+          },
+          {
+            "elapsed_s": 44.577,
+            "first_success": "2026-12-01T20:33:38.260459+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows199To203",
+            "object_bytes": 214208,
+            "olean_ref": {
+              "path": "artifacts/a2440a784af6dc12.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f4b85e90b09b36efc9b0d29eacf32853fb84653d31ed45a579ec32c496c6309a",
+            "peak_rss_kib": 1464160,
+            "prior_artifact_bound": false,
+            "source_sha256": "8d9211aac7522ca7cd8713bdd9074076d2ebbf833844a79e165158810d6b70f2"
+          },
+          {
+            "elapsed_s": 45.892,
+            "first_success": "2026-12-01T20:34:26.037648+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows203To207",
+            "object_bytes": 217424,
+            "olean_ref": {
+              "path": "artifacts/e895782226d78b8c.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "76f17a377cc278ae30827e35e3b39ccfa6423fedf9d29b4506a7afc3a2abc8aa",
+            "peak_rss_kib": 1465740,
+            "prior_artifact_bound": false,
+            "source_sha256": "849a476c51f791362752efd6531c211cd7110beb20abd8f1a9e87b6fe67b4c34"
+          },
+          {
+            "elapsed_s": 46.92,
+            "first_success": "2026-12-01T20:35:16.315917+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows207To211",
+            "object_bytes": 222288,
+            "olean_ref": {
+              "path": "artifacts/3c3dcf2ddec8462d.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f2c86e1e8af52edd8e9a3734cdf3d4c94a69d6886d37ec90e6a3113eb1381918",
+            "peak_rss_kib": 1466804,
+            "prior_artifact_bound": false,
+            "source_sha256": "ea805fd142b2547719d2cec32e109b3e75961b17a044d3395d044ba3aab7ed71"
+          },
+          {
+            "elapsed_s": 44.927,
+            "first_success": "2026-12-01T20:36:03.084516+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows211To215",
+            "object_bytes": 225696,
+            "olean_ref": {
+              "path": "artifacts/7e88c4e2bce1af6e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "eb8f2a016be9275ecd5b959b69048090f4f3e941434f53d005adcc65c2be243d",
+            "peak_rss_kib": 1464632,
+            "prior_artifact_bound": false,
+            "source_sha256": "33c1999449f5932a05302545b0d6403845b57f0009c224ff9cfd872f373de66d"
+          },
+          {
+            "elapsed_s": 47.379,
+            "first_success": "2026-12-01T20:36:54.011385+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows215To219",
+            "object_bytes": 229952,
+            "olean_ref": {
+              "path": "artifacts/ba3599cbbed2d543.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "fdbeed7a5ba035d01a934e2d206bb9b5c7121aa804640ae44dd1ba37e939973d",
+            "peak_rss_kib": 1468176,
+            "prior_artifact_bound": false,
+            "source_sha256": "6232bfc9fea5a6f83e4b757e4c68a6e793fe8d85c8b444a4de78f773e2f9c5af"
+          },
+          {
+            "elapsed_s": 16.849,
+            "first_success": "2026-12-01T20:37:11.017941+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch002",
+            "object_bytes": 4984,
+            "olean_ref": {
+              "path": "artifacts/2951cb5d75199370.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0bffe01d295b7308fb38bdb2f0255a5e60f3e7c9122df269457854698497b580",
+            "peak_rss_kib": 1299996,
+            "prior_artifact_bound": false,
+            "source_sha256": "41d96506ea32ce4527721fcc0812275e258eb1798b06076157ed351e0d35f3f3"
+          }
+        ],
+        "previous_sha256": "58763b902db5ad6c997c3ca7adbde7068f7a5765ffbbfd1e6ffac6f1514a58b7",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 15931,
+        "stop": 23871,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "f94f4bde6d0c49021d6f7bd18c6f33e783b9989067b3e301578aff1c73571764"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23307,
+      "digest": "554e97c5c38b96e8a706c46a98507729f3e63ee049df24390fcf6a09dbf6f39c",
+      "receipt": {
+        "job": 3,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 61.664,
+            "first_success": "2026-12-01T21:39:08.762704+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows219To223",
+            "object_bytes": 233584,
+            "olean_ref": {
+              "path": "artifacts/bb9c6a303c603b90.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "e33e63d8263855dfd6fdd1661f9b715391f1ca8fab2bbc3d158743f82253f85f",
+            "peak_rss_kib": 1457236,
+            "prior_artifact_bound": false,
+            "source_sha256": "552f2637cba525ddcddbac26536e5690e246df8dfddc9bf1056035cc2335b4db"
+          },
+          {
+            "elapsed_s": 59.693,
+            "first_success": "2026-12-01T21:40:10.229885+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows223To227",
+            "object_bytes": 236784,
+            "olean_ref": {
+              "path": "artifacts/98366d057510c5f7.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "fce9fe47cff0f868245cc2af6f8246d3187c1c28fb790e59ba6ac56e345f1c6d",
+            "peak_rss_kib": 1458932,
+            "prior_artifact_bound": false,
+            "source_sha256": "31a27add7677a85b1e503f5213c3721d349dcb66c13549d6dd4a6c2b574d99fa"
+          },
+          {
+            "elapsed_s": 44.685,
+            "first_success": "2026-12-01T21:40:58.692124+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows227To230",
+            "object_bytes": 183136,
+            "olean_ref": {
+              "path": "artifacts/96cd017903294eb8.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "ad6d45a2b4006e00efaba27aec8aca815ac4e967ae290bc94cd91787544f202f",
+            "peak_rss_kib": 1468180,
+            "prior_artifact_bound": false,
+            "source_sha256": "53513c9a4001e1aaa9b688158831666f4125ef6b38a4888ec329d1fcce928a04"
+          },
+          {
+            "elapsed_s": 46.059,
+            "first_success": "2026-12-01T21:41:46.654033+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows230To233",
+            "object_bytes": 185712,
+            "olean_ref": {
+              "path": "artifacts/f1626bc3c588d34f.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "370d923e93a2e24e4c04b46fed24d570331a9c38ac46ccf6bb52bce376240a95",
+            "peak_rss_kib": 1472264,
+            "prior_artifact_bound": false,
+            "source_sha256": "f576d29f1905f7baa3b4f29d67a3b6dba7f57e6547253c5a00c8141c494b7a0a"
+          },
+          {
+            "elapsed_s": 46.824,
+            "first_success": "2026-12-01T21:42:36.047106+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows233To236",
+            "object_bytes": 188080,
+            "olean_ref": {
+              "path": "artifacts/6d23cc52b607528b.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "b4c5e095386bcfa9826cfce6d4ea16747d004ac8348a122e87824d68b1cb5083",
+            "peak_rss_kib": 1464084,
+            "prior_artifact_bound": false,
+            "source_sha256": "eee552e99b9e16e7c793cf1b061811557834a41c14180b4d2ffdb1e5d579ea51"
+          },
+          {
+            "elapsed_s": 48.114,
+            "first_success": "2026-12-01T21:43:28.174210+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows236To239",
+            "object_bytes": 190032,
+            "olean_ref": {
+              "path": "artifacts/8e65b12279a98dbb.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0658017f1c955870a91e942bf709b804191eace18027a2b577a4965112d9539f",
+            "peak_rss_kib": 1465564,
+            "prior_artifact_bound": false,
+            "source_sha256": "8f8821e01862054e43d6a32d20ca318dccb25aac7551968f489ee29f1cb88a01"
+          },
+          {
+            "elapsed_s": 49.938,
+            "first_success": "2026-12-01T21:44:19.650685+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows239To242",
+            "object_bytes": 192080,
+            "olean_ref": {
+              "path": "artifacts/4cc9d17f8ed7c3a8.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "5c617c995d627f08343b56d9b2a4423e9ce9d39317e8162f8d6c3eeddb9737e2",
+            "peak_rss_kib": 1460452,
+            "prior_artifact_bound": false,
+            "source_sha256": "2105b8c51bd3c330628c6204fb3674def89eafcf651617d554c83cdc4d5b248c"
+          },
+          {
+            "elapsed_s": 49.2,
+            "first_success": "2026-12-01T21:45:10.783954+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows242To245",
+            "object_bytes": 194224,
+            "olean_ref": {
+              "path": "artifacts/d2c0b821e4c103aa.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "901a130cc5cacc3e203a6182446ee9820b217499efbaa5083e0b5763d0fa5241",
+            "peak_rss_kib": 1472592,
+            "prior_artifact_bound": false,
+            "source_sha256": "eef51978c4ce2150962d4a48b231b067cdb5e3c0f0ffe525cc0e292672a92227"
+          },
+          {
+            "elapsed_s": 51.308,
+            "first_success": "2026-12-01T21:46:04.612210+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows245To248",
+            "object_bytes": 195968,
+            "olean_ref": {
+              "path": "artifacts/f48c35118cc6636d.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "93cb511e157f6af89af92de26da3e6ac6e7fbf5b5ae366a54f51d8856a493685",
+            "peak_rss_kib": 1462128,
+            "prior_artifact_bound": false,
+            "source_sha256": "bc5de70872c009ee68cb17e35372d07e3c721218c959b2c337e8686f6a5947e3"
+          },
+          {
+            "elapsed_s": 50.701,
+            "first_success": "2026-12-01T21:46:56.789679+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows248To251",
+            "object_bytes": 198336,
+            "olean_ref": {
+              "path": "artifacts/691f74a59c469c81.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "24da0d499ded04f957d9460c0575863c0a7900855c2e9db51d8c79265310c1a5",
+            "peak_rss_kib": 1477444,
+            "prior_artifact_bound": false,
+            "source_sha256": "e27754606a2f080ac510068020f829ca8e9d53d5c2f88093d68c72bf245e6e1a"
+          },
+          {
+            "elapsed_s": 17.433,
+            "first_success": "2026-12-01T21:47:15.858524+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch003",
+            "object_bytes": 4984,
+            "olean_ref": {
+              "path": "artifacts/f9b6161e8ff5a204.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "a6580e2447d6b1e4b6d67067e302d530ac62a76f22728b1738683064df634fe3",
+            "peak_rss_kib": 1301028,
+            "prior_artifact_bound": false,
+            "source_sha256": "277866aa43ae4bccf2d39f53cf7bb6839546970fb12851f416fd06cd48a1f819"
+          }
+        ],
+        "previous_sha256": "207f999b3c09782ec9c2ac91812c52a3d9a68c12b0f21b047b051bf9f4accc62",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 23871,
+        "stop": 31375,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "c11c60e2efcd5a5c38f7efa974c0b617524be5aa484d4746a6326130e56b5271"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23308,
+      "digest": "ea13f7e0e0ced9464c20093a33c09b56fa917cccd4bdf83daacf1339381851a4",
+      "receipt": {
+        "job": 4,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 56.449,
+            "first_success": "2026-12-01T22:57:28.860015+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows251To254",
+            "object_bytes": 200704,
+            "olean_ref": {
+              "path": "artifacts/a948cf44345d8779.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0b6176bd2259497c02c9817d82c376ff8b0bf773c3985a2e308c1c6459741eb8",
+            "peak_rss_kib": 1455204,
+            "prior_artifact_bound": false,
+            "source_sha256": "4e8722949e01d4026977aa89721e30960889755d4a945f679420173e3001454d"
+          },
+          {
+            "elapsed_s": 49.246,
+            "first_success": "2026-12-01T22:58:19.823899+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows254To257",
+            "object_bytes": 202864,
+            "olean_ref": {
+              "path": "artifacts/ed62c793737fd62f.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "40896316f710c5485fb42fd72990064df0cbc4ad95d3101a3fe8a9fcb8ca3406",
+            "peak_rss_kib": 1460872,
+            "prior_artifact_bound": false,
+            "source_sha256": "43df7dacdb50cbcec6d3d87c40d8b1956cff14392c2b54560b9d67b8725fcdc5"
+          },
+          {
+            "elapsed_s": 47.678,
+            "first_success": "2026-12-01T22:59:09.987083+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows257To260",
+            "object_bytes": 205520,
+            "olean_ref": {
+              "path": "artifacts/3891c89a3760df76.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "a9c9b2f725688b705ae27fd45550a8ddc0d1eab23ba96997da571897fa8f767f",
+            "peak_rss_kib": 1469840,
+            "prior_artifact_bound": false,
+            "source_sha256": "a6288fa15c79e1a8cedbc6c4d8e30f413c5c3b4b9267e28a367fccde44f5431d"
+          },
+          {
+            "elapsed_s": 51.501,
+            "first_success": "2026-12-01T23:00:05.562387+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows260To263",
+            "object_bytes": 208096,
+            "olean_ref": {
+              "path": "artifacts/85aee73c6b1a1c8a.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "700441c63af4dc3351b8c1a4d79c13a31fbac361838ce9e592a7eae298ccdc96",
+            "peak_rss_kib": 1486132,
+            "prior_artifact_bound": false,
+            "source_sha256": "50cb7b211a046dc0be99ca0b66337ce402b293449da08104720605540967648b"
+          },
+          {
+            "elapsed_s": 52.614,
+            "first_success": "2026-12-01T23:01:01.561992+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows263To266",
+            "object_bytes": 210048,
+            "olean_ref": {
+              "path": "artifacts/e2b4867146ee6930.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "6060ab685a1dc3f068b7b809862f2390b9fe0c88e58803bca1dd88b07188f2b5",
+            "peak_rss_kib": 1472900,
+            "prior_artifact_bound": false,
+            "source_sha256": "d795bc96930817d8814c9b5ad27382755044ed1a133ad2e5440c0fd8b0fdc40b"
+          },
+          {
+            "elapsed_s": 53.372,
+            "first_success": "2026-12-01T23:01:56.749108+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows266To269",
+            "object_bytes": 212000,
+            "olean_ref": {
+              "path": "artifacts/7d07cfd705045e70.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "e6505b84c6dbd9a4aee835ab85f05f3c0b271690e08a644378650b6d6ae443b2",
+            "peak_rss_kib": 1479236,
+            "prior_artifact_bound": false,
+            "source_sha256": "82ffffd6dddaf600e29096f8cdb361fbddbc2574ff11483aeebe12614d707828"
+          },
+          {
+            "elapsed_s": 51.848,
+            "first_success": "2026-12-01T23:02:51.976771+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows269To272",
+            "object_bytes": 214160,
+            "olean_ref": {
+              "path": "artifacts/8fdddb1a0364297e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f43019c4f309628aecfd360c0ab35ddb4b305b60a74cf5387981d5fdc4eaa149",
+            "peak_rss_kib": 1470204,
+            "prior_artifact_bound": false,
+            "source_sha256": "78422134494c58b0a580ccdf6ca971df2147e43ffe99d7e98056074c31650cf8"
+          },
+          {
+            "elapsed_s": 50.463,
+            "first_success": "2026-12-01T23:03:44.022271+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows272To275",
+            "object_bytes": 215888,
+            "olean_ref": {
+              "path": "artifacts/3e3cca608aad51e7.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "bc0888426775a6934c2f8ca6a5687529475756cad9ca5f4387c8cd0751be3ad5",
+            "peak_rss_kib": 1467360,
+            "prior_artifact_bound": false,
+            "source_sha256": "362c2e5dd092146b9368dbc8c74316bd16b19d3e6300beddaa766dbffb01b116"
+          },
+          {
+            "elapsed_s": 52.758,
+            "first_success": "2026-12-01T23:04:41.231532+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows275To278",
+            "object_bytes": 218560,
+            "olean_ref": {
+              "path": "artifacts/96ea85574e28b33e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "47d4aebaf07afd2976fc0005a194a9f3a7529c712f191b6c3fcd9e253491d023",
+            "peak_rss_kib": 1486964,
+            "prior_artifact_bound": false,
+            "source_sha256": "96743b29d345496398f575b576fcbf34f466842727a2e34b8ee29f37a3bdbfa3"
+          },
+          {
+            "elapsed_s": 52.369,
+            "first_success": "2026-12-01T23:05:35.500962+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows278To281",
+            "object_bytes": 220928,
+            "olean_ref": {
+              "path": "artifacts/df0309ac87b20d80.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "5582525830cf695ee50d63a9c096d85686141c3c3f97eb5d6e8cf62f2973c759",
+            "peak_rss_kib": 1496156,
+            "prior_artifact_bound": false,
+            "source_sha256": "ead72b3870727b8aa7ee063f04b95300f9fe59eed8168bc9a708a22134a2ddc5"
+          },
+          {
+            "elapsed_s": 19.815,
+            "first_success": "2026-12-01T23:05:57.247586+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch004",
+            "object_bytes": 4984,
+            "olean_ref": {
+              "path": "artifacts/70339d4a6b7b6cdd.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "5557481a1df14b01d2e37ed85ab41c8a0e7cf319d37a43f031e209aa723b7977",
+            "peak_rss_kib": 1296872,
+            "prior_artifact_bound": false,
+            "source_sha256": "69d22cff7c36611e052daa13fbe3a92125518d525e3f8ab9d5215e595211fb34"
+          }
+        ],
+        "previous_sha256": "554e97c5c38b96e8a706c46a98507729f3e63ee049df24390fcf6a09dbf6f39c",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 31375,
+        "stop": 39340,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "34f94293a741212a960bc62deb65e8d95ec759f53a5b278d9f36b45418cc9122"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23309,
+      "digest": "d832b1cd436f8eb4c867f745f23bcf0f39ede009e658659543e134136de3e5f6",
+      "receipt": {
+        "job": 5,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 61.096,
+            "first_success": "2026-12-01T23:36:17.322861+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows281To284",
+            "object_bytes": 222880,
+            "olean_ref": {
+              "path": "artifacts/b02725a0422a4782.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "d588c246175c2c3e94b61b43bdfd17c2260f6f9a4dbc70246c0dc28df0597664",
+            "peak_rss_kib": 1486456,
+            "prior_artifact_bound": false,
+            "source_sha256": "f1b35a9f0c4ce344c922acc84118d6da289a1d295e6d195e09299aa059d228f6"
+          },
+          {
+            "elapsed_s": 54.672,
+            "first_success": "2026-12-01T23:37:15.508398+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows284To287",
+            "object_bytes": 225456,
+            "olean_ref": {
+              "path": "artifacts/1c63425963e89bc1.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "8ab78b5c92333d18d34988b54fec92916749b37fce8a5c2590fc1c634b9e265a",
+            "peak_rss_kib": 1494228,
+            "prior_artifact_bound": false,
+            "source_sha256": "a6d90501e11f8e4da672b64afb686b547c9411a4aef4ba79ceca491567388a97"
+          },
+          {
+            "elapsed_s": 51.552,
+            "first_success": "2026-12-01T23:38:10.581182+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows287To290",
+            "object_bytes": 227920,
+            "olean_ref": {
+              "path": "artifacts/f65b0ac30eb2a065.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f94cf99b927f8978a0f63efdce76888d922753c5bbc5f140f10e014dd42786c7",
+            "peak_rss_kib": 1493448,
+            "prior_artifact_bound": false,
+            "source_sha256": "4a34166abe32912e95d21b8b4f579fd224e3aba3892ff569b7e545dcc48322aa"
+          },
+          {
+            "elapsed_s": 51.535,
+            "first_success": "2026-12-01T23:39:03.961526+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows290To293",
+            "object_bytes": 229856,
+            "olean_ref": {
+              "path": "artifacts/1b3465cff7fbb66e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "520809ebe7a871c32e963d2d731984e85bf6371f4b6b7ab51506b7b25e581a68",
+            "peak_rss_kib": 1497996,
+            "prior_artifact_bound": false,
+            "source_sha256": "590ba6c894e4bd0c5e740ab946205bada09d7036ee9c92f9344eaff011c957a6"
+          },
+          {
+            "elapsed_s": 55.319,
+            "first_success": "2026-12-01T23:40:02.709988+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows293To296",
+            "object_bytes": 232016,
+            "olean_ref": {
+              "path": "artifacts/487c0ca5b996aeea.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "ed887fa592403e114af7787f24beea599fb99d9f40441f296a101dd65489a17e",
+            "peak_rss_kib": 1493124,
+            "prior_artifact_bound": false,
+            "source_sha256": "247211e6cbfa94b240555313956c25e29e19bf58ae706fe6ad23543396b63b54"
+          },
+          {
+            "elapsed_s": 52.1,
+            "first_success": "2026-12-01T23:40:57.101374+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows296To299",
+            "object_bytes": 234384,
+            "olean_ref": {
+              "path": "artifacts/e91da1c13a6a6535.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "721bacce74922d30a43de02330e3c7c569bdcab8a6cedf26c63ff51db38bcf8d",
+            "peak_rss_kib": 1496304,
+            "prior_artifact_bound": false,
+            "source_sha256": "e9ee5363ac657c801e23d730fd76ddd61466b95ff931acf9b9935c17e28484a5"
+          },
+          {
+            "elapsed_s": 54.267,
+            "first_success": "2026-12-01T23:41:55.948499+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows299To302",
+            "object_bytes": 236544,
+            "olean_ref": {
+              "path": "artifacts/d221219b046065eb.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "641963aee3ee5f4f3ce81cd0c7000c133cebb00596e14dd1504b323b8dbb2f2a",
+            "peak_rss_kib": 1483264,
+            "prior_artifact_bound": false,
+            "source_sha256": "0a3b223110c1a5886a79ba92eabacf9258e2a009ecb1d687da138e7a4036b97f"
+          },
+          {
+            "elapsed_s": 41.302,
+            "first_success": "2026-12-01T23:42:39.219654+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows302To304",
+            "object_bytes": 162464,
+            "olean_ref": {
+              "path": "artifacts/a7510e2a09602ce2.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "1aeb4354cd5e0c142176dbf32cb4ac909de4faecf3b893b8ef21cb3b28637214",
+            "peak_rss_kib": 1479660,
+            "prior_artifact_bound": false,
+            "source_sha256": "d5228412b30a5d00db5275e8af9e399468d4494765268243ebd46271f6b40f32"
+          },
+          {
+            "elapsed_s": 40.647,
+            "first_success": "2026-12-01T23:43:21.734160+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows304To306",
+            "object_bytes": 163520,
+            "olean_ref": {
+              "path": "artifacts/b9d1e3b4db8e84b7.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "bfc684118eca66a48948c97f378ca4db2bda724492877816d065769685e55f9d",
+            "peak_rss_kib": 1503724,
+            "prior_artifact_bound": false,
+            "source_sha256": "0e02390d05f3d3031e012c8922a1b2117fd148111972acd4b7ed5817a2b8db35"
+          },
+          {
+            "elapsed_s": 42.02,
+            "first_success": "2026-12-01T23:44:07.847501+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows306To308",
+            "object_bytes": 164576,
+            "olean_ref": {
+              "path": "artifacts/04818679d1fb0192.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "1821823fd7e43f2e00271bf6818eeac6de5c0bbf7bd158351150dc0b6b25730c",
+            "peak_rss_kib": 1465912,
+            "prior_artifact_bound": false,
+            "source_sha256": "64fd92033240f05663bacd0944384c95029f00eb3aa86b89de560246c312f2dd"
+          },
+          {
+            "elapsed_s": 16.575,
+            "first_success": "2026-12-01T23:44:24.583604+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch005",
+            "object_bytes": 4984,
+            "olean_ref": {
+              "path": "artifacts/0dce311ea23d061a.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0953f90e3569633f65ff2cb64d78359861a3a51544d8ca16ebf23269890a01ac",
+            "peak_rss_kib": 1299976,
+            "prior_artifact_bound": false,
+            "source_sha256": "0ffdd274c0b950a5c2b04d5b8c3d3a0b8a93a1d46963d18df89b104676ea1ba5"
+          }
+        ],
+        "previous_sha256": "ea13f7e0e0ced9464c20093a33c09b56fa917cccd4bdf83daacf1339381851a4",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 39340,
+        "stop": 47278,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "d5446e16f386979f56a9c8520a7a0e90ecfbd3acf384c50f0486dc1e80a9c4f1"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23310,
+      "digest": "4e2665cb844436c0c3be3d89c3bc4c344ea591bee2067e2a86de998f489cfa5a",
+      "receipt": {
+        "job": 6,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 52.675,
+            "first_success": "2026-12-02T00:08:21.231026+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows308To310",
+            "object_bytes": 165536,
+            "olean_ref": {
+              "path": "artifacts/34ae333f67cda986.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "ae44555b16f708f70b32c6a9ab83010a05cbea6e0c95ffc8f87ea583ea4ccebc",
+            "peak_rss_kib": 1476964,
+            "prior_artifact_bound": false,
+            "source_sha256": "669b00df2743410941617571a5cd637752f65ebc4ed17dbe24a6f2ab3e308c5d"
+          },
+          {
+            "elapsed_s": 41.472,
+            "first_success": "2026-12-02T00:09:04.124378+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows310To312",
+            "object_bytes": 165664,
+            "olean_ref": {
+              "path": "artifacts/2ed7ad73ee6cc2ab.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "d43d5a1de3cca7b8be1a2cb93deea3f202429d7526d6444e786b321f54d081bc",
+            "peak_rss_kib": 1490764,
+            "prior_artifact_bound": false,
+            "source_sha256": "ef64c4f2064ca5e058d7a77aa8136c127907a6237efb0fdb5dfc29022a73ead5"
+          },
+          {
+            "elapsed_s": 43.089,
+            "first_success": "2026-12-02T00:09:50.892285+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows312To314",
+            "object_bytes": 167248,
+            "olean_ref": {
+              "path": "artifacts/9c3dc4df75a0cd46.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "c73ebd27a7e933875e2cf1ff4e0bfa51192a3dd4781ab0b7be3466f71c0b42f4",
+            "peak_rss_kib": 1500844,
+            "prior_artifact_bound": false,
+            "source_sha256": "42c2b6f54268c5cb29ed820904798e5ce85627cf1b48fb853d361c171a743a2d"
+          },
+          {
+            "elapsed_s": 41.495,
+            "first_success": "2026-12-02T00:10:34.623823+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows314To316",
+            "object_bytes": 168000,
+            "olean_ref": {
+              "path": "artifacts/a0b5fecbc11df0ee.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f1d6bd305c314bd22ea8e3ffd6b65ea6f34bd9fae18f254732fb18eb0db26570",
+            "peak_rss_kib": 1484360,
+            "prior_artifact_bound": false,
+            "source_sha256": "5039ac37a053bb7d430762bf30aeb835c9a9eb1eaaddf5138c71f19d408bf36d"
+          },
+          {
+            "elapsed_s": 40.255,
+            "first_success": "2026-12-02T00:11:16.959553+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows316To318",
+            "object_bytes": 169168,
+            "olean_ref": {
+              "path": "artifacts/b90c662a0f29f9a8.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "dc37fb8b73c846b0c4ed17824ccc4f7267a8232ee8d1085d596cc9a4e8dae01c",
+            "peak_rss_kib": 1498304,
+            "prior_artifact_bound": false,
+            "source_sha256": "7eaacf172a95da5921997d57f281ccfd51ca75fc4faff60e8f18f9d78385d6c2"
+          },
+          {
+            "elapsed_s": 43.642,
+            "first_success": "2026-12-02T00:12:05.360929+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows318To320",
+            "object_bytes": 170128,
+            "olean_ref": {
+              "path": "artifacts/f47ef45e55c1b968.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "093ff74a848d438b75fb496892de04da3a4857d8b43c96eb5d5e7d2e0d14a5e2",
+            "peak_rss_kib": 1500368,
+            "prior_artifact_bound": false,
+            "source_sha256": "efa9286e775cafaa6dc6d94eeae2f93a2a034e3ef9cdf27a9d9b287c86e2beef"
+          },
+          {
+            "elapsed_s": 42.22,
+            "first_success": "2026-12-02T00:12:50.028466+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows320To322",
+            "object_bytes": 171392,
+            "olean_ref": {
+              "path": "artifacts/0a5d34116814138e.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "6c79d3c38ad8c238be73ae8074f2720c1388020b32eb95d68d971558cb51469a",
+            "peak_rss_kib": 1495120,
+            "prior_artifact_bound": false,
+            "source_sha256": "823cc40b46e9b1f436d98ae478a95ad6e628b226dfb634d62a4a8ca070fc6ff5"
+          },
+          {
+            "elapsed_s": 44.834,
+            "first_success": "2026-12-02T00:13:36.580486+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows322To324",
+            "object_bytes": 172032,
+            "olean_ref": {
+              "path": "artifacts/b8598f9e23716f4b.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "2db1e63865095dbcd427f5d08e7863d94a51cafac4cd20c8a2a3d3c868b0e1bd",
+            "peak_rss_kib": 1482060,
+            "prior_artifact_bound": false,
+            "source_sha256": "7f863fb64d4758dc241733ea1d9f47e9b038a75ca943ac8f9b1ed08aafcb490a"
+          },
+          {
+            "elapsed_s": 42.751,
+            "first_success": "2026-12-02T00:14:20.961860+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows324To326",
+            "object_bytes": 173408,
+            "olean_ref": {
+              "path": "artifacts/ae9d3b3a5be1e123.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "bb4656b829808f090ae75651cb8676370cbce95ddfe61cb7b02caacad1a21c29",
+            "peak_rss_kib": 1489396,
+            "prior_artifact_bound": false,
+            "source_sha256": "049cf8349bc7cb6b6d4542ff27db36485acfc86cfb0d90c1e6186ca06cbe75f9"
+          },
+          {
+            "elapsed_s": 43.774,
+            "first_success": "2026-12-02T00:15:09.075031+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows326To328",
+            "object_bytes": 174160,
+            "olean_ref": {
+              "path": "artifacts/435a5e29e8f645e4.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "2b694f934a68a4775ba76311e3f9f89a1f1917fda3b10fde9a42f4ed45eafae1",
+            "peak_rss_kib": 1490564,
+            "prior_artifact_bound": false,
+            "source_sha256": "2206275f51906bd02be527664ed54932a43675a52431254933ec70ff3256a523"
+          },
+          {
+            "elapsed_s": 45.784,
+            "first_success": "2026-12-02T00:15:56.910872+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows328To330",
+            "object_bytes": 175120,
+            "olean_ref": {
+              "path": "artifacts/6bd1d678dc031e3a.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "a4af7bede39959cae3636a06fc6b963afff59fa4e9ec8c778ddf0d2176caed21",
+            "peak_rss_kib": 1488068,
+            "prior_artifact_bound": false,
+            "source_sha256": "2bdc8a0ec999814040d79b1cbae393762ba0b476dd21b8c23a4c733cd6254c6b"
+          },
+          {
+            "elapsed_s": 47.728,
+            "first_success": "2026-12-02T00:16:46.725501+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows330To332",
+            "object_bytes": 176080,
+            "olean_ref": {
+              "path": "artifacts/6092cb209247e318.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "645227edd4beb295c42d4c7f7b4c1c66aacc3f60dd7ce2e196618a8fb3f910a4",
+            "peak_rss_kib": 1487912,
+            "prior_artifact_bound": false,
+            "source_sha256": "1e8bb3a4573ffabae5b9b29fe7d55400649258ecaed9cb653c4336e713d39b64"
+          },
+          {
+            "elapsed_s": 18.898,
+            "first_success": "2026-12-02T00:17:07.604684+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch006",
+            "object_bytes": 5208,
+            "olean_ref": {
+              "path": "artifacts/a54e1bd99ace7661.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "c6de314a983b9091da6328ae767e9b8d649b090d022c0c88b75123217b4aabdd",
+            "peak_rss_kib": 1302184,
+            "prior_artifact_bound": false,
+            "source_sha256": "a6eb35411ca85204f12c31f7e7007578ebe88ead26a79524e4d336bde6961a52"
+          }
+        ],
+        "previous_sha256": "d832b1cd436f8eb4c867f745f23bcf0f39ede009e658659543e134136de3e5f6",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 47278,
+        "stop": 54946,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "f3859343f762a153eb7b2a7556ab0b3909c99e6f80a0eb1855aa9d8168bf7423"
+    },
+    {
+      "run_id": 18891,
+      "gitea_job_id": 23311,
+      "digest": "8477d6f4308f9cdec851360b91e0da3b9faaba72dd22590d123f8b2fe698994e",
+      "receipt": {
+        "job": 7,
+        "level": 0,
+        "outputs": [
+          {
+            "elapsed_s": 57.215,
+            "first_success": "2026-12-02T00:43:55.414277+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows332To334",
+            "object_bytes": 177040,
+            "olean_ref": {
+              "path": "artifacts/9e152c74d3e52ff5.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "d37001bbbb344fe03ae33383eef08d839c1beae33c92bd74af2c072cc1c315e9",
+            "peak_rss_kib": 1467208,
+            "prior_artifact_bound": false,
+            "source_sha256": "54638a98712ce707fd1982193bf4b9f34db128a86ecfa098fb1bb802eefb25ca"
+          },
+          {
+            "elapsed_s": 45.821,
+            "first_success": "2026-12-02T00:44:46.245109+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows334To336",
+            "object_bytes": 178208,
+            "olean_ref": {
+              "path": "artifacts/0954797043ecf6d1.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "81d32abcf0498dc24794fa7c971f354bbd29ee740a8ecf7527607eb5e076df79",
+            "peak_rss_kib": 1481432,
+            "prior_artifact_bound": false,
+            "source_sha256": "8c7ae675d652ea6ad079f95014bb6214286e0ff3b812781191b957d6aadff89a"
+          },
+          {
+            "elapsed_s": 46.003,
+            "first_success": "2026-12-02T00:45:34.489439+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows336To338",
+            "object_bytes": 178816,
+            "olean_ref": {
+              "path": "artifacts/db1c50dfd0ff0d95.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "0b3773615d635c2b1bd873c614f9b05f4f1fbf2a59846258989c81106872b0f4",
+            "peak_rss_kib": 1480356,
+            "prior_artifact_bound": false,
+            "source_sha256": "d06ece2a86d67e57ef161b1477082db05fc43953508da1672197c695a606aeb3"
+          },
+          {
+            "elapsed_s": 46.416,
+            "first_success": "2026-12-02T00:46:22.071464+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows338To340",
+            "object_bytes": 179696,
+            "olean_ref": {
+              "path": "artifacts/04fbcd08d0b59cbe.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "b378962e9d2b7d908834fa3e7a9e0841f900d5741d160a56706664c6027ec936",
+            "peak_rss_kib": 1482272,
+            "prior_artifact_bound": false,
+            "source_sha256": "8ee91c11ff29f98b7eb5bac106de275fe206bb494c21c0b2715db81d72172c5f"
+          },
+          {
+            "elapsed_s": 45.01,
+            "first_success": "2026-12-02T00:47:09.148571+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows340To342",
+            "object_bytes": 181280,
+            "olean_ref": {
+              "path": "artifacts/c6cd8d3f7af71d27.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "649cb2a50d069d5f341fcbd0124fef79af0fa625060582f0e08fd84ae015280d",
+            "peak_rss_kib": 1484260,
+            "prior_artifact_bound": false,
+            "source_sha256": "d4f8f7e819231bea643de4d75f92c3fa7e4f87cd3b49489bbf88e2f2820d5560"
+          },
+          {
+            "elapsed_s": 43.842,
+            "first_success": "2026-12-02T00:47:56.457274+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows342To344",
+            "object_bytes": 182240,
+            "olean_ref": {
+              "path": "artifacts/48ffb9448ab60d74.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "a46bcb7ff40590c6d487b45c43db1bb10457f7cbbc3538dbad14ed11ec8a2c1f",
+            "peak_rss_kib": 1507236,
+            "prior_artifact_bound": false,
+            "source_sha256": "ae4443e14ff6f140356b46319c4851d874ed230e81a9e72b81706b63097050dc"
+          },
+          {
+            "elapsed_s": 45.477,
+            "first_success": "2026-12-02T00:48:43.953032+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows344To346",
+            "object_bytes": 183200,
+            "olean_ref": {
+              "path": "artifacts/bc816a08ccac4034.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "090c38f7da71ee46870b2bf23ca7d170a2669ebfc0dc0d67dacad300b292ee78",
+            "peak_rss_kib": 1487096,
+            "prior_artifact_bound": false,
+            "source_sha256": "8463c4b7c6eb462d1815520e926eaf2091248ae8d5acde39137686f31ade5e4b"
+          },
+          {
+            "elapsed_s": 47.49,
+            "first_success": "2026-12-02T00:49:34.160848+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows346To348",
+            "object_bytes": 183952,
+            "olean_ref": {
+              "path": "artifacts/4cd67d08593dbaf7.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "ff9ee2c7bb132933ea1bbacc8de74b736da3f69066bb12745c9420180e38b944",
+            "peak_rss_kib": 1518996,
+            "prior_artifact_bound": false,
+            "source_sha256": "584b4c7c5eea74d0b0cf21924b358eca67a5f0ad0635f20e75fc5a22e724ca9f"
+          },
+          {
+            "elapsed_s": 47.625,
+            "first_success": "2026-12-02T00:50:24.166394+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows348To350",
+            "object_bytes": 184704,
+            "olean_ref": {
+              "path": "artifacts/bdeccc8c608db03d.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "08cfd76c553c8fcc73837ab0497f60810aed5b3d01621864448b89de793150ac",
+            "peak_rss_kib": 1498256,
+            "prior_artifact_bound": false,
+            "source_sha256": "4f258ecf41e867a6a6eac56bb97548ffe1312b6c3346531039f13f4a874334a9"
+          },
+          {
+            "elapsed_s": 50.211,
+            "first_success": "2026-12-02T00:51:18.600864+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows350To352",
+            "object_bytes": 185664,
+            "olean_ref": {
+              "path": "artifacts/29dc7d73af424a45.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "f362580e76430c88bd4c10e7b4b5bd859167645833e9666b7b955eabe8a75d0e",
+            "peak_rss_kib": 1478404,
+            "prior_artifact_bound": false,
+            "source_sha256": "89e3d2f0cbf107d84aff2a75b1aad8ff977781022c0e249e0226d1c8ce70f964"
+          },
+          {
+            "elapsed_s": 49.2,
+            "first_success": "2026-12-02T00:52:10.067991+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Rows352To354",
+            "object_bytes": 186928,
+            "olean_ref": {
+              "path": "artifacts/48efdf98bbea4d0f.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "99e1b67f2deca23dbc1d6e2c86832171d593aad5411241e7b5f9daab4130bd31",
+            "peak_rss_kib": 1494640,
+            "prior_artifact_bound": false,
+            "source_sha256": "63cf08d3839072f969dbd09587dcd6e56d038370c29fef8f165953b7ad02b799"
+          },
+          {
+            "elapsed_s": 18.396,
+            "first_success": "2026-12-02T00:52:30.632167+00:00",
+            "memory_mib": 2688,
+            "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.Batch007",
+            "object_bytes": 5096,
+            "olean_ref": {
+              "path": "artifacts/797df79cb0bc391c.olean",
+              "root": "lake_cache"
+            },
+            "olean_sha256": "6bc5ecc2b2d03c16b80fe0ba941c7ce2622d2d60fe437e3d2f974404887f332b",
+            "peak_rss_kib": 1291796,
+            "prior_artifact_bound": false,
+            "source_sha256": "660ad1da7dbdf22dbd8af9a12ac7ef115378c431d5ffe088143bfa5dbe6cd10b"
+          }
+        ],
+        "previous_sha256": "4e2665cb844436c0c3be3d89c3bc4c344ea591bee2067e2a86de998f489cfa5a",
+        "run": "18891",
+        "scientific_head": "84d641c85934c27bd8b78d39896eb2faf988a3fb",
+        "start": 54946,
+        "stop": 62481,
+        "verification": "b7b6c13a48e9a52cc0a16d434f3d021161bbb936bef5a428c4e14aff283bbdf3"
+      },
+      "log_sha256": "3fcdb2ae44653d9d43e364192659317a896db86051bbb9836207930b3032bfce"
+    }
+  ],
+  "project_closure_sha256": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch000.lean": "7b211c4a4aee6ea16bb6a1f4fe7ce54648e3d6d92d2b4ba369346d9ba21ef72b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch001.lean": "0a9685e748ef695fd8927666aefe7faa081550f4adc4aaad9b2a9ea9966555b1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch002.lean": "41d96506ea32ce4527721fcc0812275e258eb1798b06076157ed351e0d35f3f3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch003.lean": "277866aa43ae4bccf2d39f53cf7bb6839546970fb12851f416fd06cd48a1f819",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch004.lean": "69d22cff7c36611e052daa13fbe3a92125518d525e3f8ab9d5215e595211fb34",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch005.lean": "0ffdd274c0b950a5c2b04d5b8c3d3a0b8a93a1d46963d18df89b104676ea1ba5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch006.lean": "a6eb35411ca85204f12c31f7e7007578ebe88ead26a79524e4d336bde6961a52",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch007.lean": "660ad1da7dbdf22dbd8af9a12ac7ef115378c431d5ffe088143bfa5dbe6cd10b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows0To42.lean": "75072ee2ffa8fd6f8bbbcb9812c795f0e993e67ea4a42f21328af05e51acb141",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows102To110.lean": "45eebf15ddd6444f03820a5053847975795a7b7c27e2b7d56227e403a3d49fbd",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows110To117.lean": "b4b7759fe24d71f6d64f64964b018863f0ee1da2c0bc15c97b40db3b86d734ee",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows117To124.lean": "40b8e70e5a95b3e73edfaf47bbddeda60196bc45652ecf54596306b6f4eb1227",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows124To131.lean": "9fce680df7a287c74c163c857cd270c2ce2a3f4746589a6a0f46ea615808193d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows131To137.lean": "662b0f261a687a349282ce3e8938c32d4e835b34a68188910609b82f50e76004",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows137To143.lean": "735f8ea989a656341f15e740b8ca1ba182b8d32ef8b90043f9ef69c10a300e11",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows143To149.lean": "6200b7f5445e44dbe52d68ea82fbd36ea679954415edc67ad0434dc6aa04adaa",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows149To154.lean": "2568744d210724f65c622f52dae774fda8adfad40bb7ec326f9a04a75e12125b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows154To159.lean": "b713e3fb4c1f9295c13886c85e7e0956d7e2d614428e9a8ff5b97d893ea5cc43",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows159To164.lean": "a2dacb488a757718cef421e4feca6af883a73dc67a0f36c10a7eaa1519bbac0f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows164To169.lean": "3fe48398843e0f8aa233bc1d97f86b68cc8be3ea2b01251a49025371438420c7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows169To174.lean": "b7db6b86f53b3ee8e05f067242e351c3667dad96813c610d0c9dea295e293a1a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows174To179.lean": "1c55bdf7b79b2269633f0fdc8c2988870ead0efb5aa5c9a62b323a80c1f11860",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows179To183.lean": "494c7b1fa0df91b196ef5255b644c5fa64e0f5739c97cae1ef8ca87d965b91d8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows183To187.lean": "36526516c91f0c5d41212f191bff8e76d70a4971d4922bbad527a4d0351fd92c",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows187To191.lean": "182105ec5a6e1a6bab11a9e7f740177345936f7f0885b23872b496ff4b7a1882",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows191To195.lean": "c00dd0cb898972043d705be5729d832a1fc731bdff61f57864536c97b61ee079",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows195To199.lean": "f2be32f3bcd0a2b24e9dd767031f2b893c0ae5188ba39ad39ad892e069cda950",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows199To203.lean": "8d9211aac7522ca7cd8713bdd9074076d2ebbf833844a79e165158810d6b70f2",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows203To207.lean": "849a476c51f791362752efd6531c211cd7110beb20abd8f1a9e87b6fe67b4c34",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows207To211.lean": "ea805fd142b2547719d2cec32e109b3e75961b17a044d3395d044ba3aab7ed71",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows211To215.lean": "33c1999449f5932a05302545b0d6403845b57f0009c224ff9cfd872f373de66d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows215To219.lean": "6232bfc9fea5a6f83e4b757e4c68a6e793fe8d85c8b444a4de78f773e2f9c5af",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows219To223.lean": "552f2637cba525ddcddbac26536e5690e246df8dfddc9bf1056035cc2335b4db",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows223To227.lean": "31a27add7677a85b1e503f5213c3721d349dcb66c13549d6dd4a6c2b574d99fa",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows227To230.lean": "53513c9a4001e1aaa9b688158831666f4125ef6b38a4888ec329d1fcce928a04",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows230To233.lean": "f576d29f1905f7baa3b4f29d67a3b6dba7f57e6547253c5a00c8141c494b7a0a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows233To236.lean": "eee552e99b9e16e7c793cf1b061811557834a41c14180b4d2ffdb1e5d579ea51",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows236To239.lean": "8f8821e01862054e43d6a32d20ca318dccb25aac7551968f489ee29f1cb88a01",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows239To242.lean": "2105b8c51bd3c330628c6204fb3674def89eafcf651617d554c83cdc4d5b248c",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows242To245.lean": "eef51978c4ce2150962d4a48b231b067cdb5e3c0f0ffe525cc0e292672a92227",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows245To248.lean": "bc5de70872c009ee68cb17e35372d07e3c721218c959b2c337e8686f6a5947e3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows248To251.lean": "e27754606a2f080ac510068020f829ca8e9d53d5c2f88093d68c72bf245e6e1a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows251To254.lean": "4e8722949e01d4026977aa89721e30960889755d4a945f679420173e3001454d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows254To257.lean": "43df7dacdb50cbcec6d3d87c40d8b1956cff14392c2b54560b9d67b8725fcdc5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows257To260.lean": "a6288fa15c79e1a8cedbc6c4d8e30f413c5c3b4b9267e28a367fccde44f5431d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows260To263.lean": "50cb7b211a046dc0be99ca0b66337ce402b293449da08104720605540967648b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows263To266.lean": "d795bc96930817d8814c9b5ad27382755044ed1a133ad2e5440c0fd8b0fdc40b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows266To269.lean": "82ffffd6dddaf600e29096f8cdb361fbddbc2574ff11483aeebe12614d707828",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows269To272.lean": "78422134494c58b0a580ccdf6ca971df2147e43ffe99d7e98056074c31650cf8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows272To275.lean": "362c2e5dd092146b9368dbc8c74316bd16b19d3e6300beddaa766dbffb01b116",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows275To278.lean": "96743b29d345496398f575b576fcbf34f466842727a2e34b8ee29f37a3bdbfa3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows278To281.lean": "ead72b3870727b8aa7ee063f04b95300f9fe59eed8168bc9a708a22134a2ddc5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows281To284.lean": "f1b35a9f0c4ce344c922acc84118d6da289a1d295e6d195e09299aa059d228f6",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows284To287.lean": "a6d90501e11f8e4da672b64afb686b547c9411a4aef4ba79ceca491567388a97",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows287To290.lean": "4a34166abe32912e95d21b8b4f579fd224e3aba3892ff569b7e545dcc48322aa",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows290To293.lean": "590ba6c894e4bd0c5e740ab946205bada09d7036ee9c92f9344eaff011c957a6",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows293To296.lean": "247211e6cbfa94b240555313956c25e29e19bf58ae706fe6ad23543396b63b54",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows296To299.lean": "e9ee5363ac657c801e23d730fd76ddd61466b95ff931acf9b9935c17e28484a5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows299To302.lean": "0a3b223110c1a5886a79ba92eabacf9258e2a009ecb1d687da138e7a4036b97f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows302To304.lean": "d5228412b30a5d00db5275e8af9e399468d4494765268243ebd46271f6b40f32",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows304To306.lean": "0e02390d05f3d3031e012c8922a1b2117fd148111972acd4b7ed5817a2b8db35",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows306To308.lean": "64fd92033240f05663bacd0944384c95029f00eb3aa86b89de560246c312f2dd",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows308To310.lean": "669b00df2743410941617571a5cd637752f65ebc4ed17dbe24a6f2ab3e308c5d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows310To312.lean": "ef64c4f2064ca5e058d7a77aa8136c127907a6237efb0fdb5dfc29022a73ead5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows312To314.lean": "42c2b6f54268c5cb29ed820904798e5ce85627cf1b48fb853d361c171a743a2d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows314To316.lean": "5039ac37a053bb7d430762bf30aeb835c9a9eb1eaaddf5138c71f19d408bf36d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows316To318.lean": "7eaacf172a95da5921997d57f281ccfd51ca75fc4faff60e8f18f9d78385d6c2",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows318To320.lean": "efa9286e775cafaa6dc6d94eeae2f93a2a034e3ef9cdf27a9d9b287c86e2beef",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows320To322.lean": "823cc40b46e9b1f436d98ae478a95ad6e628b226dfb634d62a4a8ca070fc6ff5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows322To324.lean": "7f863fb64d4758dc241733ea1d9f47e9b038a75ca943ac8f9b1ed08aafcb490a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows324To326.lean": "049cf8349bc7cb6b6d4542ff27db36485acfc86cfb0d90c1e6186ca06cbe75f9",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows326To328.lean": "2206275f51906bd02be527664ed54932a43675a52431254933ec70ff3256a523",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows328To330.lean": "2bdc8a0ec999814040d79b1cbae393762ba0b476dd21b8c23a4c733cd6254c6b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows330To332.lean": "1e8bb3a4573ffabae5b9b29fe7d55400649258ecaed9cb653c4336e713d39b64",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows332To334.lean": "54638a98712ce707fd1982193bf4b9f34db128a86ecfa098fb1bb802eefb25ca",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows334To336.lean": "8c7ae675d652ea6ad079f95014bb6214286e0ff3b812781191b957d6aadff89a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows336To338.lean": "d06ece2a86d67e57ef161b1477082db05fc43953508da1672197c695a606aeb3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows338To340.lean": "8ee91c11ff29f98b7eb5bac106de275fe206bb494c21c0b2715db81d72172c5f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows340To342.lean": "d4f8f7e819231bea643de4d75f92c3fa7e4f87cd3b49489bbf88e2f2820d5560",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows342To344.lean": "ae4443e14ff6f140356b46319c4851d874ed230e81a9e72b81706b63097050dc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows344To346.lean": "8463c4b7c6eb462d1815520e926eaf2091248ae8d5acde39137686f31ade5e4b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows346To348.lean": "584b4c7c5eea74d0b0cf21924b358eca67a5f0ad0635f20e75fc5a22e724ca9f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows348To350.lean": "4f258ecf41e867a6a6eac56bb97548ffe1312b6c3346531039f13f4a874334a9",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows350To352.lean": "89e3d2f0cbf107d84aff2a75b1aad8ff977781022c0e249e0226d1c8ce70f964",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows352To354.lean": "63cf08d3839072f969dbd09587dcd6e56d038370c29fef8f165953b7ad02b799",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows42To59.lean": "bc32946b38765a61e2350961713e4f19fc483a53426a80bb0232e107f5c29745",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows59To72.lean": "dad12fe93208576dbcf92c6e8fd95bd9d43ca2c6290c48663bb265b43fb10a47",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows72To83.lean": "adb336661bde64b116e00b6fc9d3657d48e6b34deae73d377adf871dcf052de0",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows83To93.lean": "a1a036d66932d62ee7c957e79ef079ad3248758db027070652db9c6c6dc2aadc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Rows93To102.lean": "f5f6664f3e80e6339ab84e149c60c1fee408d2de03282590a0abf50324f1eeb1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0IntegerEdges.lean": "6be111beeeddb7b0c0da5a49056ccc3f2c028af269288e4540abbdf6fb434a2f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCIntegerSupport.lean": "e9884130a04ed9ab209a675b9d6f318a74aed8502b4ab6c3d15be5c5996ab828",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SameLabel.lean": "75ac8e2d4f9e2f1f8704220c4b03c137c3cedd5eb6c844c57ebc9ae5d76d7eca",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCDiscreteSupport.lean": "e1b105fbe1faf255a7f1c6e2f3290475badfd94f1234fe4662980ae8fb43a929",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0EdgeTransport.lean": "b00e64af06ab30dd682a62c20d4399731b14ca3f12efeb02e7111bfd8238b9ae",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCRoundedSupport.lean": "720a8554ee24ba2ba048c6d531a4e48c4107f19f057e88963e8a3e9f92a37f5a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PhaseLabels.lean": "935d83abcdac4e810d0115d0eb0656f2f2e9e4dd2cd7d142b8c8c8c4b1a28562",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SupportGraphData.lean": "efecf68595a24a60b09e68b5424234e685a25cc1801eccf8282334e6bfedd76d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCEuclideanSupport.lean": "0a8f6e9f2dc5a161dcf210f7fb84e2fd2e07f47ae93c684146b38f11ae798945",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhase.lean": "e68c714e9bf210bbe9c55aa30017044cb078906708cca2b93914a9d46319413e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCLabelPair.lean": "532f616fd2ec60d9066dd8623594a0b1979322b252478e5659780cc378e87b04",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCGraphColorCover.lean": "30c03e994f923acdd5013de6126462c31704ede5f727cc147d2d9d4778e5a54a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean": "1cdc910247be90cdbb3f356af49d2bc4f91fce66b8a68d405a118fca208aa0c9",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean": "102c1e7a75e5974d6c23ff1bb40c99280bb60570a1b27dad12ed98f4d02b05ba",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean": "822f089544ef6192791441f20c55eea905e1e3aea860d2ed29943cf8f3556ea1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalMembership.lean": "d2021355d713f9be5bf420b284f720161d3581f5e4e44db63c5f6cb0ab89a65f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdgePhysical.lean": "d66e95c69e2800f4397b0e8cfeb9155c90159f59c57a221447413b27761379af",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoTerminalGeometry.lean": "5e1c57c374213a6f9ddb2b9be393594437a2c15a202827dc124e0ed36ce47dd4",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoWideGraphData.lean": "b281356edf87dd5b9585cc699728185a367cb582a6b2ae616816f2ec7f1977e3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdge.lean": "7e5e3e385dcb475835bc8bf38165e54d86ef0bb2dc16fa731419df3819162c3e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCTerminalLabels.lean": "fd6c9e96a9c2e939f61cc8ecfa5169acc819324a00c98d8c442aee0aaf6b433d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean": "5219a9aeefcd467c7080c4eaa3866b6b5b901d3c88da35e675faf3f3dba5567b"
+  }
+}

@@ -38,6 +38,12 @@
 
 [具名回执](notes/seed0-raw-coloring-named-18847.json) 固定 [独立构建 #18847](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847) 的 109 项 Lean 闭包。六个目标均通过，其中 [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6Seed0PhysicalColoringRegression.lean) 在给定全部物理行证书、实际标签归属及两组内部正交时，排除两组六向量间的完全互无偏。实际物理行证书继续按原序分批接入。
 
+## 第 0 个种子的实际物理行
+
+[八批具名模块及前驱摘要](notes/seed0-pair-rows-named-prefix-18891.json) 固定原序 `[0,354)` 的 62,481 个不同标签对，记录其在实际相位球中的双向物理证明。90 个新 Lean 文件保留原始分片与八个批次入口，均由 [整数行生成器](experiments/seed0_pair_batches.py) 重算为相同字节。采用树的 112 份项目 Lean 闭包与固定来源相同。[接续构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891)
+
+实际连续覆盖仍需证明 `[354,741)` 行，并给出任意物理输入总能进入这些实际标签的全域条件。
+
 ## Fourier 图在原点的阶段归并
 
 本次固定 [#1766 的研究 head](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)，吸收 Fourier 图在零参数处的几何、精确有理数据，以及实际边球半径与论文排除半径的接合判据。
