@@ -54,11 +54,17 @@
 
 26 项的整数 Horner 求值与作者 `kbins.cis_round` 正向有理数递推在全部 99,900 个相位上逐项重放，原序相位表及其 Gram 平方和的共同摘要为 `7c7934b82b0e939bb26538a79b55ba376707b9becda09024e67c6ba78b815f89`。压缩表中 Gram 平方和最大的种子是 410。以上是全量精确算术复核；[第 410 个中心的具名 Lean 定理](formalization/joint/MUB6Joint/CenterNorm/Seed0410.lean)已在内核直接调用作者的 `opnorm_sound`，对每个复向量证明同一个算子界，公理审计通过。全体种子的具名消费者可按 111 组生成。这个常数只用于中心算子，一整球的 C1 相位包络另需证明。
 
+### 全部 2,775 个椭球的严格性判据
+
+在每个种子的原半径与四维框架上，四阶 Fourier–Taylor 展开给出全椭球上的 `seedR > 1/2` 精确算术界。最小下界约 0.52991，在原序 2728。计算计入 1,042 个实模式的舍入误差及五阶余项。全部 2,083 个 Laurent 系数由第二种整系数多项式算法独立核对，六个真实种子的张量还用直接频率求和复算。这项结果针对 C1 的严格性分量；匹配分支和相位近似误差仍有各自的义务。[公式、结果和复算命令](routes/whole-atlas-discriminant.md)
+
 ### 首球 Stage C 的实际边证书
 
 2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 15 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,494)`，合计 121,771 个不同标签对。八批新增的 100 个生产模块逐字节匹配固定验证输入，16 批回执的前驱摘要连续，212 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 15 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch015.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。同一运行的第 16 号批次曾切换到另一台运行机，启动阶段缺少第 15 号批次缓存的成功回执。前 16 批均有各自的具名编译对象和摘要；后续行按新取得的实际回执单独计数。
 
 第 16 号批次随后在本机受监督的 Lean 4.35 构建通过。14 个原序行模块覆盖第 494 至 507 行，批次汇总模块一并成功。15 个实际输出及所有传递项目源均已核对摘要，新增 7,007 个不同标签对。结合远端已验前缀，现有 17/35 批、508/741 行、128,778 个不同标签对。[本机接续回执](notes/seed0-pair-rows-local-continuation.json) · [第 16 号批次汇总](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch016.lean)
+
+第 17 号批次也已在本机通过，覆盖 508 至 521 行。和前面各批取并集后，已验证 **18/35 批、522/741 行、135,981 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
 
 ### 首球两侧的复根与证书输入
 
