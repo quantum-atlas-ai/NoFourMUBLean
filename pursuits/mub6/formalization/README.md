@@ -1,6 +1,6 @@
 # 六维种子图的坐标框架与切向范数证书
 
-固定论文源码的 [2,775 个原始种子](../sources/no-four-mubs/seed_atlas_certificate.json.gz)各含一个实数上 (4\times4) 的坐标框架。程序从原十六进制字段逐项重建二进制有理数，取共同分母后由 Lean 检查每个整数行列式，进而证明实数行列式为单位。数据生成版的 SHA-256 为 `721b9c30869c82f4d97490674a9a911de922c107814f6b37a73e2622b7a5091e`。 [回放基座](AtlasFrameCheck.lean) · [完整 Lean 源](AtlasSeedFrames.lean.gz) · [生成程序](../experiments/export_atlas_frame_determinants.py)
+固定论文源码的 [2,775 个原始种子](../sources/no-four-mubs/seed_atlas_certificate.json.gz)各含一个实数上 4×4 的坐标框架。程序从原十六进制字段逐项重建二进制有理数，取共同分母后由 Lean 检查每个整数行列式，进而证明实数行列式为单位。数据生成版的 SHA-256 为 `721b9c30869c82f4d97490674a9a911de922c107814f6b37a73e2622b7a5091e`。 [回放基座](AtlasFrameCheck.lean) · [完整 Lean 源](AtlasSeedFrames.lean.gz) · [生成程序](../experiments/export_atlas_frame_determinants.py)
 
 从 OQ 仓根重现全部坐标框架。
 
