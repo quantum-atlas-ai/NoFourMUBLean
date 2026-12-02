@@ -34,6 +34,10 @@
 
 144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。[作者接口下的保留叶定理](formalization/joint/MUB6Joint/FirstTerminal.lean)对原保留表的 21,277 个地址给出实际图标签，对每个容许的实扰动直接证明原版 `InLabel`，并验证全部 741 个标签半径小于 1/10。[4,664 个附加末格的具体归属](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean)已由同一内核逐项验证。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。这棵整数树在原始弧度中心计算，最终可用 `FirstBall.of_stage` 连接。首球的 `StageCCert` 仍需要在同一个 Lean 类型中绑定中心、四个半径、算子范数、完整方向流与全部图边。[复算入口](formalization/joint/README.md#seed-hints)
 
+### 其余种子的精确输入网格
+
+[全图谱分母检查](experiments/check_atlas_dyadic_grid.py)从固定的发布证书解析全部 2,775 个种子。99,900 个弧度中心系数都能精确写在 $2^{-68}$ 网格上；399,600 个切向框架系数都能精确写在 $2^{-70}$ 网格上。中心有 29 个种子的 30 项、框架有 2,123 个种子的 4,167 项需要超过 60 个二进制小数位。后续可以让检查器共享分母 $2^{70}$，保留每个发布系数的原值，或按种子使用最小精确分母以缩短整数。这个结论只涉及有限输入的表示；每个种子的几何界与排除证书仍须各自提供。
+
 ### 首球 Stage C 的实际边证书
 
 2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 15 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,494)`，合计 121,771 个不同标签对。八批新增的 100 个生产模块逐字节匹配固定验证输入，16 批回执的前驱摘要连续，212 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 15 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch015.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。
