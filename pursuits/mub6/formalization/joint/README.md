@@ -71,3 +71,9 @@ python3 -B pursuits/mub6/experiments/export_seed0_hinted_labels.py "$hints" "$hi
 cmp "$hints/Seed0HintedLabels.lean" QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean
 qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0HintedLabels
 ```
+
+将已核实的方向和标签索引放入源递归实际消费的同一串提示后，可分别重放 144 个分片。低两位沿用源方向标志；标签索引 0 至 740 指向原图，741 至 754 指向 14 个需细分的父格。导出程序检查每个实际到达的地址、方向、叶归属及分片末端。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" .lake/mub6-seed0-native
+```

@@ -34,6 +34,8 @@
 
 144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。[作者接口下的保留叶定理](formalization/joint/MUB6Joint/FirstTerminal.lean)对原保留表的 21,277 个地址给出实际图标签，对每个容许的实扰动直接证明原版 `InLabel`，并验证全部 741 个标签半径小于 1/10。[4,664 个附加末格的具体归属](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean)已由同一内核逐项验证。[原版连续消费者](formalization/joint/MUB6Joint/RefinedTerminal.lean)进一步把这 4,664 个格和 14 个细分父格接入 `InLabel`。每个细分父格中的实点先选子格，再获得该子格上对全部容许扰动成立的标签结论。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。这棵整数树在原始弧度中心计算，最终可用 `FirstBall.of_stage` 连接。首球的 `StageCCert` 仍需要在同一个 Lean 类型中绑定中心、四个半径、已核验的算子范数、完整方向流与全部图边。[复算入口](formalization/joint/README.md#seed-hints)
 
+[单流导出与复验](experiments/export_seed0_native_hints.py)将附加方向插回源递归实际消费的位置，每个末端标签带原图索引或 14 个细分父格之一的索引。144 个分片共有 326,422 个提示词，SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。独立回放直接沿固定的上游递归检查每个词、地址和标签。访问分解是 675,434 个直接排除、108,970 个标量排除、167,919 个原切向排除、233 个附加切向排除、23,532 个继续向下的内部格、25,754 个普通末格和 14 个需额外细分的末格。[标签索引与细分索引的可靠性](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintOwner.lean)已由 Lean 内核证明。
+
 [切向筛的连续分片定理](formalization/joint/MUB6Joint/FirstHintedSlab.lean)已将一整个分片接入作者的 `subL_sound`。第一、第二个自由相位分别在 $[11/12,1]$ 与 $[1/6,1/4]$，其余三个自由相位取遍 $[0,1]$。对每个归一化实点，Lean 给出一个覆盖它的闭格，并证明该格对具体外半径内的所有容许扰动成立原版 `LeafRej`。此片遍历首层 1,728 格、第二层 544 格，读取 53 个提示词，其中 29 个一般切向排除、7 个标量排除，17 个继续细分，最终无需标签。四级标量和切向参数比较 `T2ParOK`、有限遍历及连续消费者均通过锁定 Lean 4.35 的公理审计。
 
 ### 其余种子的精确输入网格
