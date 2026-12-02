@@ -2,8 +2,8 @@ module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenBasis
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenFrameData
-import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

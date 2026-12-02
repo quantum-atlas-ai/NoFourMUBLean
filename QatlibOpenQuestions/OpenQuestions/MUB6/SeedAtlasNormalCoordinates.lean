@@ -1,8 +1,8 @@
 module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenBasis
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel

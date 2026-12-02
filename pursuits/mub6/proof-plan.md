@@ -9,6 +9,10 @@
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
 
 <a id="kernel-atlas"></a>
+### 2026-12-03 首球的真实三阶导数与径向余项
+
+[真实三阶导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicPhysical.lean)将固定中点预测与 21×64 表在同一四维方向上的作用严格等同。结合谱界 3 和实际中心扰动界 143/1000，得到发布双侧根管内物理中心在任意单位方向上的三阶导数范数至多 3143/1000。[径向 Taylor 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRayResidual.lean)由此控制原参数半径内的整段射线，另使用四、五阶导数界与中心行正交。上述模块均已在原生 Lean 4.35 具名构建中通过。下节保留较早的工作记录。完整首球仍须将法向解支接回所有物理 Gram 等式、侧签名和同球的 Stage C，再与其余图块接合。
+
 ### 2026-12-01 至 12-02 的全域证书重构
 
 第 0 个种子的三阶系数已从论文原始中点和两阶坐标架逐项核准。30×64 个未投影系数与 21×64 个经原左逆投影的系数，以及两张整数表之间的 216 倍尺度关系，在两次独立的 Lean 4.35 内核重放均通过。21×64 实矩阵已有算子范数上界 3；还须把该有序张量在同一实际物理方向上的作用与中心预测的三阶导数对齐。[原始系数和投影](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicSource.lean) · [精确输入与验证范围](notes/seed0-cubic-predictor-proposal.json)

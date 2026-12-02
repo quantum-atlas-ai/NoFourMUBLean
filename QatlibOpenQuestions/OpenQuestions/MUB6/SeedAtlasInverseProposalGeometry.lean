@@ -1,4 +1,5 @@
 module
+import Mathlib.Algebra.BigOperators.Field
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasInverseProposalData
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasExactCenterGram
