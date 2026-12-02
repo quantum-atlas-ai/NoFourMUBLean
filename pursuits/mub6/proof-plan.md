@@ -26,7 +26,7 @@
 
 ### 首球 Stage C 的实际边证书
 
-2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 13 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,466)`，合计 108,345 个不同标签对。六批新增的 70 个生产模块逐字节匹配固定验证输入，14 批回执的前驱摘要连续，182 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 13 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch013.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 14 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,480)`，合计 114,960 个不同标签对。七批新增的 85 个生产模块逐字节匹配固定验证输入，15 批回执的前驱摘要连续，197 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 14 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch014.lean)。后面的行及连续向量的标签覆盖仍是阶段 C 的独立义务。
 
 ### 首球两侧的复根与证书输入
 
