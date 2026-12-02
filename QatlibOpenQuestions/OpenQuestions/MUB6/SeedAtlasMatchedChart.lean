@@ -73,46 +73,44 @@ private theorem continuous_graph_entry (q : Phase) (u : Directions4) (h : Hessia
 set_option maxHeartbeats 1000000 in
 /-- To propagate the physical chart it suffices to supply a matched physical solution
 near the center and the uniform Jacobian and predictor residual bounds. -/
-theorem calibrated_physical_chart_with (conv : RowConvention) (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
+theorem physical_chart_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (conv : RowConvention) (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
     (actual : Parameters → Phase)
-    (jac : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
-      ∀ z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ),
+    (jac : ∀ p ∈ closedBall 0 (limits.r:ℝ),
+      ∀ z ∈ closedBall 0 (limits.tau:ℝ),
       ‖ContinuousLinearMap.id ℝ Normal - fderiv ℝ (projectionWith conv w q u h) (p,z) ∘L
-        ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (WholeBall.Seed0.calibrated.rate:ℝ))
-    (res : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
-      ‖projectionWith conv w q u h (p,0)‖ ≤ (WholeBall.Seed0.calibrated.residual:ℝ))
+        ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (limits.rate:ℝ))
+    (res : ∀ p ∈ closedBall 0 (limits.r:ℝ),
+      ‖projectionWith conv w q u h (p,0)‖ ≤ (limits.residual:ℝ))
     (ct : ContinuousAt (fun p => actual p - chart q u h p 0) 0)
     (same : actual 0 = chart q u h 0 0)
     (shape : ∀ᶠ p in 𝓝 0,
       horizontal (actual p - chart q u h p 0) = actual p - chart q u h p 0 ∧
       ∀ i, dephase (actual p - chart q u h p 0) (seedCell i).1 (seedCell i).2 = 0)
     (valid : ∀ᶠ p in 𝓝 0, gram (actual p) = (6 : ℂ) • (1 : CM)) :
-    ∃ f : Parameters → Normal, ContinuousOn f (closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
-      AnalyticOnNhd ℝ f (ball 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
-      ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
-        f p ∈ ball 0 (WholeBall.Seed0.calibrated.tau:ℝ) ∧
+    ∃ f : Parameters → Normal, ContinuousOn f (closedBall 0 (limits.r:ℝ)) ∧
+      AnalyticOnNhd ℝ f (ball 0 (limits.r:ℝ)) ∧
+      ∀ p ∈ closedBall 0 (limits.r:ℝ),
+        f p ∈ ball 0 (limits.tau:ℝ) ∧
         (∀ i k, ‖phaseMatrix6 (chart q u h p (f p)) i k‖ = 1) ∧
         gram (chart q u h p (f p)) = (6 : ℂ) • (1 : CM) := by
-  let b := WholeBall.Seed0.calibrated
-  have ok := WholeBall.Seed0.calibrated_passes
   have passes := ok
   simp only [WholeBall.Bounds.passes,decide_eq_true_eq] at passes
-  have hr : 0 < (b.r : ℝ) := by exact_mod_cast passes.1
-  have ht : 0 < (b.tau : ℝ) := by exact_mod_cast passes.2.1
-  obtain ⟨f,hf,fc,fa⟩ := calibrated_graph w (centerWeights q) (conv.slope u) (conv.curvature h)
-    (conv.normal normalColumn) jac res
+  have hr : 0 < (limits.r : ℝ) := by exact_mod_cast passes.1
+  have ht : 0 < (limits.tau : ℝ) := by exact_mod_cast passes.2.1
+  obtain ⟨f,hf,fc,fa⟩ := limits.analytic_graph ok (projectionWith conv w q u h)
+    (fun _ _ _ _ => (joint_smooth _ _ _ _ _).contDiffAt) jac res
   let G := projectionWith conv w q u h
   have gs : ContDiff ℝ ω G := joint_smooth _ _ _ _ _
-  have nearby : ∀ᶠ p : Parameters in 𝓝 0, p ∈ closedBall 0 (b.r:ℝ) :=
+  have nearby : ∀ᶠ p : Parameters in 𝓝 0, p ∈ closedBall 0 (limits.r:ℝ) :=
     Filter.mem_of_superset (ball_mem_nhds (0:Parameters) hr) ball_subset_closedBall
-  have unique (p : Parameters) (hp : p ∈ closedBall 0 (b.r:ℝ)) :
-      ∀ z ∈ closedBall 0 (b.tau:ℝ), G (p,z) = 0 → z = f p := by
+  have unique (p : Parameters) (hp : p ∈ closedBall 0 (limits.r:ℝ)) :
+      ∀ z ∈ closedBall 0 (limits.tau:ℝ), G (p,z) = 0 → z = f p := by
     let J := fun z => fderiv ℝ G (p,z) ∘L ContinuousLinearMap.inr ℝ Parameters Normal
-    have der (z : Normal) (_ : z ∈ closedBall 0 (b.tau:ℝ)) :
+    have der (z : Normal) (_ : z ∈ closedBall 0 (limits.tau:ℝ)) :
         HasFDerivAt (fun t => G (p,t)) (J z) z :=
       (gs.contDiffAt.differentiableAt (by decide : (ω:ℕ∞ω) ≠ 0)).hasFDerivAt.comp z
         (hasFDerivAt_prodMk_right p z)
-    have one := b.unique_projected_zero ok (fun t => G (p,t)) J der (jac p hp) (res p hp)
+    have one := limits.unique_projected_zero ok (fun t => G (p,t)) J der (jac p hp) (res p hp)
     intro z hz he
     exact one.unique ⟨hz,he⟩ ⟨ball_subset_closedBall (hf p hp).1,(hf p hp).2⟩
   let gap := fun p => actual p - chart q u h p 0
@@ -135,6 +133,29 @@ theorem calibrated_physical_chart_with (conv : RowConvention) (w : Weights) (q :
   refine ⟨f,fc,fa,fun p hp => ⟨(hf p hp).1,?_⟩⟩
   exact physical_gram_on_closed_ball (fun p => chart q u h p (f p)) _ hr
     (analytic_graph_entry q u h f _ fa) (continuous_graph_entry q u h f _ fc) germ p hp
+
+/-- The physical chart for the original calibrated normal tube. -/
+theorem calibrated_physical_chart_with (conv : RowConvention) (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)
+    (actual : Parameters → Phase)
+    (jac : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ∀ z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ),
+      ‖ContinuousLinearMap.id ℝ Normal - fderiv ℝ (projectionWith conv w q u h) (p,z) ∘L
+        ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (WholeBall.Seed0.calibrated.rate:ℝ))
+    (res : ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+      ‖projectionWith conv w q u h (p,0)‖ ≤ (WholeBall.Seed0.calibrated.residual:ℝ))
+    (ct : ContinuousAt (fun p => actual p - chart q u h p 0) 0)
+    (same : actual 0 = chart q u h 0 0)
+    (shape : ∀ᶠ p in 𝓝 0,
+      horizontal (actual p - chart q u h p 0) = actual p - chart q u h p 0 ∧
+      ∀ i, dephase (actual p - chart q u h p 0) (seedCell i).1 (seedCell i).2 = 0)
+    (valid : ∀ᶠ p in 𝓝 0, gram (actual p) = (6 : ℂ) • (1 : CM)) :
+    ∃ f : Parameters → Normal, ContinuousOn f (closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
+      AnalyticOnNhd ℝ f (ball 0 (WholeBall.Seed0.calibrated.r:ℝ)) ∧
+      ∀ p ∈ closedBall 0 (WholeBall.Seed0.calibrated.r:ℝ),
+        f p ∈ ball 0 (WholeBall.Seed0.calibrated.tau:ℝ) ∧
+        (∀ i k, ‖phaseMatrix6 (chart q u h p (f p)) i k‖ = 1) ∧
+        gram (chart q u h p (f p)) = (6 : ℂ) • (1 : CM) :=
+  physical_chart_in_bounds WholeBall.Seed0.calibrated WholeBall.Seed0.calibrated_passes conv w q u h actual jac res ct same shape valid
 
 /-- The first-column-relative version of the projected graph. -/
 theorem calibrated_physical_chart (w : Weights) (q : Phase) (u : Directions4) (h : Hessian4)

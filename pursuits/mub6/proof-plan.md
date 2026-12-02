@@ -9,6 +9,12 @@
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
 
 <a id="kernel-atlas"></a>
+### 2026-12-03 首球的完整物理相位见证
+
+[首球定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalWitness.lean)量化原半径内全部四个实参数，给出严格性 $R>19$ 及同一个实际相位矩阵。其去相位代表逐项单位模，满足 $HH^{†}=6I$、指定左上块和右正下负的方向条件；单位行、列相位把它还原成原矩阵，相对发布中心与切架的 Frobenius 误差严格小于发布容差，整数绕数可取零。证明用同一法向管中的唯一性识别中心附近的物理解，再把三十个实 Gram 条件解析延拓到闭球。[物理延拓](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalEnvelope.lean) · [独立量词与公理检查](../../verification/QatlibOpenQuestionsTests/MUB6FirstPhysicalWitness.lean)
+
+三份严格消费者在锁定 Lean 4.35 的同一次具名构建中通过。该定理采用 OQ 的 `Fin 6` 坐标。与原版 `Fin 3 ⊕ Fin 3` 的 `RepO`、`SeedBallCert.hC1` 之间的接口需在联合工程中单独核验。首球的逐图 Stage C 与全域证书也各有独立义务。
+
 ### 2026-12-03 首球整域的实际 21 维法向解支
 
 [完整实例](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTubeInstance.lean)从发布的水平和垂直根管中取得物理中心，在第 0 个种子发布的整个四维参数球上构造 21 维法向方程的解。解在闭球上连续、在内部实解析，法向范数严格小于 7/2500。径向 Taylor 余项与一致雅可比界使用了同一个中心和同一个法向管。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroNormalGraph.lean)直接指定原始参数半径、法向半径和实际方程，并核查实际定理的公理闭包。下一项是用唯一性将该解支与原始物理解在中心附近认同，进而把全部 Gram 方程、侧签名及相位误差延拓到整球。

@@ -25,7 +25,7 @@ open WholeBall.Seed0
 /-- Package the independently established direct rate in the scalar interface
 of the analytic graph lemma. Its radius, residual and phase error are unchanged
 from those of the direct-tube computation. -/
-private def bounds : WholeBall.Bounds :=
+def directBounds : WholeBall.Bounds :=
   {calibrated with
     tau := DirectTube.tube
     t3 := DirectTube.cubic
@@ -37,9 +37,9 @@ private def bounds : WholeBall.Bounds :=
 
 /-- The exact scalar graph test holds for the very same tube, rate and residual
 used by the two estimates of the physical normal equation. -/
-private theorem scalar_identity :
-    bounds.passes = true ∧ bounds.rate = DirectTube.rate ∧
-    bounds.residual = DirectTube.residual ∧ bounds.error = DirectTube.storedError := by
+theorem direct_bounds_spec :
+    directBounds.passes = true ∧ directBounds.rate = DirectTube.rate ∧
+    directBounds.residual = DirectTube.residual ∧ directBounds.error = DirectTube.storedError := by
   decide +kernel
 
 /-- For any physical pair of center roots of seed zero, the actual 21-component
@@ -54,14 +54,14 @@ theorem full_ball_graph (h v : Space)
         f p ∈ ball 0 (DirectTube.tube : ℝ) ∧ normalMap h v (p, f p) = 0) ∧
       ContinuousOn f (closedBall 0 (calibrated.r : ℝ)) ∧
       AnalyticOnNhd ℝ f (ball 0 (calibrated.r : ℝ)) := by
-  apply bounds.analytic_graph scalar_identity.1 (normalMap h v)
+  apply directBounds.analytic_graph direct_bounds_spec.1 (normalMap h v)
   · intro _ _ _ _
     exact (PhysicalNormalMap.joint_smooth _ _ _ _ _).contDiffAt
   · intro p hp z hz
-    rw [scalar_identity.2.1]
+    rw [direct_bounds_spec.2.1]
     exact DirectDifference.first_jacobian_bound h v hh hv p hp z hz
   · intro p hp
-    rw [scalar_identity.2.2.1]
+    rw [direct_bounds_spec.2.2.1]
     exact full_ball_residual h v hh hv flat gram p hp
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubic

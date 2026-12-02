@@ -48,6 +48,35 @@ private theorem chart_split (q : Phase) (u : Directions4) (h : Hessian4) (p : Pa
 
 /-- For a normal root in the actual source tube, the frozen source frame bound and a
 bound for the quadratic term yield the calibrated budget relative to the stored tangent. -/
+theorem phase_error_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ)) (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)
+    (p : Parameters) (z : Normal)
+    (tube : z ∈ closedBall 0 (limits.tau:ℝ))
+    (h2 : ‖flatten (quadratic h p)‖ ≤ (limits.beta:ℝ)*(limits.r:ℝ)^2)
+    (center : ‖flatten q-flatten storedCenter‖ ≤ (limits.gapP:ℝ))
+    (first : ‖flatten (tangent u p)-flatten (tangent storedU p)‖ ≤
+      (limits.r:ℝ)*(limits.gapU:ℝ)) :
+    ‖flatten (chart q u h p z)-flatten storedCenter-flatten (tangent storedU p)‖ <
+      (limits.budget:ℝ) := by
+  have nz : ‖z‖ ≤ (limits.tau:ℝ) := by simpa only [mem_closedBall,dist_zero_right] using tube
+  have x0 : (0:ℝ) ≤ (frameBound:ℝ) := by norm_num [frameBound]
+  have dn : ‖flatten (normalCombination (fun j => z j))‖ ≤ (limits.x:ℝ)*(limits.tau:ℝ) :=
+    (normal_bound z).trans (by rw [← frameSize]; exact mul_le_mul_of_nonneg_left nz x0)
+  have dd : ‖flatten (chart q u h p z)-flatten q-flatten (tangent u p)‖ ≤ (limits.direct:ℝ) := by
+    rw [← map_sub,← map_sub,chart_split,map_add,map_smul]
+    apply (norm_add_le _ _).trans
+    rw [norm_smul]
+    have half : ‖(1/2:ℝ)‖ = 1/2 := by norm_num
+    rw [half]
+    have rhs : (limits.direct:ℝ) = (1/2:ℝ)*((limits.beta:ℝ)*(limits.r:ℝ)^2) + (limits.x:ℝ)*(limits.tau:ℝ) := by
+      unfold WholeBall.Bounds.direct
+      push_cast
+      ring
+    rw [rhs]
+    exact add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num)) dn
+  exact limits.stored_phase_error ok _ _ _ _ _ dd center (by
+    simpa only [Rat.cast_mul] using first)
+
+/-- The phase estimate specialized to the original calibrated normal tube. -/
 theorem phase_error (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)
     (p : Parameters) (z : Normal)
     (tube : z ∈ closedBall 0 (WholeBall.Seed0.calibrated.tau:ℝ))
@@ -56,27 +85,8 @@ theorem phase_error (q storedCenter : Phase) (u storedU : Directions4) (h : Hess
     (first : ‖flatten (tangent u p)-flatten (tangent storedU p)‖ ≤
       (WholeBall.Seed0.calibrated.r:ℝ)*(WholeBall.Seed0.calibrated.gapU:ℝ)) :
     ‖flatten (chart q u h p z)-flatten storedCenter-flatten (tangent storedU p)‖ <
-      (WholeBall.Seed0.calibrated.budget:ℝ) := by
-  let b := WholeBall.Seed0.calibrated
-  have nz : ‖z‖ ≤ (b.tau:ℝ) := by simpa only [mem_closedBall,dist_zero_right] using tube
-  have x0 : (0:ℝ) ≤ (frameBound:ℝ) := by norm_num [frameBound]
-  have xeq : (frameBound:ℝ) = (b.x:ℝ) := rfl
-  have dn : ‖flatten (normalCombination (fun j => z j))‖ ≤ (b.x:ℝ)*(b.tau:ℝ) :=
-    (normal_bound z).trans (by rw [← xeq]; exact mul_le_mul_of_nonneg_left nz x0)
-  have dd : ‖flatten (chart q u h p z)-flatten q-flatten (tangent u p)‖ ≤ (b.direct:ℝ) := by
-    rw [← map_sub,← map_sub,chart_split,map_add,map_smul]
-    apply (norm_add_le _ _).trans
-    rw [norm_smul]
-    have half : ‖(1/2:ℝ)‖ = 1/2 := by norm_num
-    rw [half]
-    have rhs : (b.direct:ℝ) = (1/2:ℝ)*((b.beta:ℝ)*(b.r:ℝ)^2) + (b.x:ℝ)*(b.tau:ℝ) := by
-      unfold WholeBall.Bounds.direct
-      push_cast
-      ring
-    rw [rhs]
-    exact add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num)) dn
-  exact b.stored_phase_error WholeBall.Seed0.calibrated_passes _ _ _ _ _ dd center (by
-    simpa only [Rat.cast_mul] using first)
+      (WholeBall.Seed0.calibrated.budget:ℝ) :=
+  phase_error_in_bounds WholeBall.Seed0.calibrated WholeBall.Seed0.calibrated_passes rfl q storedCenter u storedU h p z tube h2 center first
 
 #print axioms phase_error
 run_cmd do
