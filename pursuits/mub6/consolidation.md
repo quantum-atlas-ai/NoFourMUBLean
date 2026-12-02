@@ -40,6 +40,6 @@
 
 [首个 T1 与 T3 角点的预测](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasFirstCornerPredictors.lean) 给出三组实际有理一次项的 Gram 证书和两项签名预测。定理以指定的点态余项预算为前提，覆盖四维目标种子坐标、四维边图参数、36 维相位距离和两项有符号边界。[角点严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6AtlasFirstCornerPredictorsRegression.lean)审计各项证书与结论；[重放程序](experiments/replay_first_corner_transfers.py)保留固定上游版本及再生成入口。
 
-使用上游提交 `827b48379bf52fc0272654afe54f682f7eb77036` 和 224 位 Arb 重新生成上述角点证书，核对了 T1 的 `0:8 → 501`（群元素 19）与 T3 的 `2346:0 → 0`（群元素 44）。生成的 Lean 文件与固定源逐字节一致，SHA-256 为 `ff854e6cc0f6c3ffb27987b097d4404dce68266da527e4a0d789dd642cef91b0`。[两项角点的原始推导](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f/pursuits/mub6/notes/first-corner-transfers-20261201.md)
+使用上游提交 `827b48379bf52fc0272654afe54f682f7eb77036` 和 224 位 Arb 重新生成上述角点证书，核对了 T1 的 `0:8 → 501`（群元素 19）、T3 的 `2346:0 → 0`（群元素 44）与边图 0 的完整 C1e 区间检验。生成的 Lean 文件与固定源逐字节一致，SHA-256 为 `ff854e6cc0f6c3ffb27987b097d4404dce68266da527e4a0d789dd642cef91b0`。重放的 JSON 也与固定源逐字节一致，SHA-256 为 `b9adb3e30640c0b518127d99f0203d278e981c8c063e50fbe0eb03d23a721342`。[两项角点的原始推导](notes/first-corner-transfers-20261201.md) · [固定输入与复验结果](notes/first-corner-transfers-20261201.json)
 
 这一阶段保留了角点与球面证书的实际量词。把三组点态余项前提接到真实非线性完成、构建其余全部语义转移并完成全域排除，仍属于原 PR 的剩余证明。
