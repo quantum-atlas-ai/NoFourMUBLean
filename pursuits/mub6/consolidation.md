@@ -88,3 +88,9 @@
 [独立构建 #18656](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18656) 以 Lean 4.35.0 和固定依赖构建运输模块、八段和汇合模块，十项目标退出码均为零。与本批对照，受测的完整项目导入闭包、工具链、依赖锁和 [17 份输入摘要](notes/tao-m12-named-kernels-18656.json) 相同。当前 Lake 配置额外关闭全量构件恢复。用[固定原始数据](notes/tao-m12-original-transport.bin.gz)与[原生成器](experiments/tao-clique/export_m12_transport_lean.py)重算的数据模块、八段源码及[分段清单](notes/tao-m12-full-source-manifest.json)均逐字节一致。
 
 把整数匹配推出整层连续闭盒排除，需要实际物理模板及对应的连续定理。
+
+## Tao 筛的细化证书与 24 等分原序前缀
+
+采用 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 的 [三层原序见证与重放程序](notes/tao-original-refinements/README.md)。24、48、96 等分层的 1,572,480 个原序候选均已重算，1,541,310 次删除逐项核对五个整数方程。三个压缩文件及记录清单与固定版本逐字节一致。
+
+[具名模块的哈希链回执](notes/tao-original-refinements/named-prefix-m24-18893.json) 将 24 等分层的已通过内核范围推进至原序 `[0,196608)`，并记录前 2,304 个物理模板适配。两类范围各按原定理的量词保留。全格连续覆盖仍需要完成剩余原序分片及三层组合。 [接续构建 #18893](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18893)
