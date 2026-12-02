@@ -61,7 +61,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/check_seed0_hinted_c
 ```bash
 joint=.lake/mub6-joint/work/package
 cp "$hints/Data.lean" "$joint/MUB6Joint/HintSeedData.lean"
-(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData MUB6Joint.HintNorm MUB6Joint.FirstHintedSlab)
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintSeedData MUB6Joint.HintNorm MUB6Joint.FirstHintedSlab MUB6Joint.HintBinding)
 ```
 
 附加 4,664 个终端地址各自对应的真实图标签已收录在 OQ 库。下列命令可核对生成源码与仓内模块逐字相同，并重新构建标签半径定理。
@@ -76,6 +76,14 @@ qatlib-env run -- lake build QatlibOpenQuestions.OpenQuestions.MUB6.Seed0HintedL
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" .lake/mub6-seed0-native
+```
+
+整数见证还可生成 144 个具名 Lean 分片和一个按源序取齐全部分片的消费者。联合定理 `HintCover.closed` 已由内核验证：若这 144 条有限检查成立，任意首球相位都落在一个完全排除或带有原图标签的闭格中。对于 14 个需细分的父格，定理先取覆盖该点的子格，再给出标签。单独重放一个分片和构建整个叶树可分别执行。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_hints.py "$upstream" "$hints" "$joint/MUB6Joint/Seed0Native" --lean
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.HintCover MUB6Joint.Seed0Native.Slab10_05)
+(cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Native.Whole)
 ```
 
 ### 全种子中心算子范数

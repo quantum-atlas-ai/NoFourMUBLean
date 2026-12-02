@@ -95,7 +95,51 @@ def rewrite(cd, slab, stored, refined, labels, g):
     return result, counts
 
 
-def export(upstream, directory, output):
+def lean_slab(a, b, hints):
+    module = f"Slab{a:02}_{b:02}"
+    return "\n".join([
+        "import MUB6Joint.HintOwners", "import MUB6Joint.HintTangentData", "import KernelAtlas.Tangent2L",
+        "import Lean.Util.CollectAxioms", "", "set_option autoImplicit false", "set_option maxRecDepth 100000",
+        f"namespace MUB6Joint.Seed0Native.{module}", "open NoFourMUBs.KernelAtlas NoFourMUBs.KernelAtlas.Seed0Check",
+        "", "def hints : List ℕ := [" + ", ".join(map(str, hints)) + "]", "",
+        "set_option maxHeartbeats 0 in",
+        "/-- Complete integer check of one sub-slab at the exact published seed-zero input. -/",
+        f"theorem checked : subL cfg t2cfg MUB6Joint.HintOwners.hinted T1_{a} T2_{b} L3 L4 L5 hints = true := by",
+        "  decide +kernel", "", "#print axioms checked", "run_cmd do",
+        "  for ax in ← Lean.collectAxioms ``checked do",
+        '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"',
+        "", f"end MUB6Joint.Seed0Native.{module}", "",
+    ])
+
+
+def lean_cover():
+    names = [f"Slab{a:02}_{b:02}" for a, b in itertools.product(range(12), repeat=2)]
+    alternatives = " | ".join(["rfl"] * 12)
+    proofs = ", ".join(f"⟨_, {name}.checked⟩" for name in names)
+    return "\n".join([
+        *(f"import MUB6Joint.Seed0Native.{name}" for name in names), "import MUB6Joint.HintCover",
+        "import Lean.Util.CollectAxioms", "", "set_option autoImplicit false", "set_option maxRecDepth 100000",
+        "namespace MUB6Joint.Seed0Native", "open Hadamard6 NoFourMUBs NoFourMUBs.StageC",
+        "open NoFourMUBs.KernelAtlas NoFourMUBs.KernelAtlas.Seed0Check", "",
+        "/-- The 144 separately checked integer witnesses exhaust both source coordinate lists. -/",
+        "theorem all_checks : HintCover.Checks := by",
+        "  intro c₁ h₁ c₂ h₂",
+        "  simp only [L1, List.mem_cons, List.mem_nil_iff, or_false] at h₁",
+        "  simp only [L2, List.mem_cons, List.mem_nil_iff, or_false] at h₂",
+        f"  rcases h₁ with {alternatives} <;> rcases h₂ with {alternatives}", f"  exacts [{proofs}]", "",
+        "/-- The original continuous tree cover at the actual first-seed input. -/",
+        "theorem full_cover (β : I6 → ℝ) (h0 : β j0 = 0) (cube : ∀ j, 0 ≤ β j ∧ β j ≤ 1) :",
+        "    ∃ (u : I6 → ℝ) (a : ℝ), u j0 = 0 ∧ 0 ≤ a ∧ (∀ j, |β j-u j| ≤ a) ∧",
+        "      ((∀ δ, Admissible (Tmat tcfg2 tq2) tq2.rHbar tq2.nbar pq.rbar pq.rFbar δ →",
+        "        LeafRej ((1/(2*Real.pi)) • Pmat tab.pq) δ u a) ∨ HintOwners.Labelled u a) :=",
+        "  HintCover.closed all_checks β h0 cube", "", "#print axioms full_cover", "run_cmd do",
+        "  for ax in ← Lean.collectAxioms ``full_cover do",
+        '    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"',
+        "end MUB6Joint.Seed0Native", "",
+    ])
+
+
+def export(upstream, directory, output, lean=False):
     if subprocess.check_output(["git", "-C", upstream, "rev-parse", "HEAD"], text=True).strip() != UPSTREAM:
         raise ValueError("unexpected NoFourMUBS release")
     subprocess.run(["git", "-C", upstream, "diff", "--quiet", "HEAD", "--", "kernel_atlas/generators", "proof/atlas"], check=True)
@@ -120,7 +164,11 @@ def export(upstream, directory, output):
         digest.update(len(data).to_bytes(8, "big"))
         digest.update(data)
         (output / f"native-{a:02}-{b:02}.json").write_bytes(data)
+        if lean:
+            (output / f"Slab{a:02}_{b:02}.lean").write_text(lean_slab(a, b, stream))
         totals.update(counts)
+    if lean:
+        (output / "Whole.lean").write_text(lean_cover())
     return {"slabs": len(slabs), "decisions": dict(totals), "native_stream_sha256": digest.hexdigest()}
 
 
@@ -129,5 +177,6 @@ if __name__ == "__main__":
     ap.add_argument("upstream", type=Path)
     ap.add_argument("directory", type=Path, help="saved witnesses from check_seed0_hinted_cover.py")
     ap.add_argument("output", type=Path)
+    ap.add_argument("--lean", action="store_true", help="also write one named Lean kernel target per sub-slab")
     opts = ap.parse_args()
-    print(json.dumps(export(opts.upstream.resolve(), opts.directory, opts.output), indent=2))
+    print(json.dumps(export(opts.upstream.resolve(), opts.directory, opts.output, opts.lean), indent=2))
