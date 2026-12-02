@@ -32,6 +32,12 @@
 
 要将该有限排除用于实际种子球，仍须将连续向量送入同一组标签，并证明真实的正交和互无偏关系分别映到这份邻接表。
 
+## 第 0 个种子的支持图与实际着色
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 741 个实际相位标签的支持图与四轮着色。整数重算得到 42,388 条候选正交边、136,848 条候选无偏边和 1,583 个独立位掩码。四轮支持域分别含 741、231、118 和 44 个标签。[重算程序](experiments/seed0_support_graph.py) 生成的图数据、总检查和各分片与采用版逐字节一致。
+
+[具名回执](notes/seed0-raw-coloring-named-18847.json) 固定 [独立构建 #18847](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847) 的 109 项 Lean 闭包。六个目标均通过，其中 [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6Seed0PhysicalColoringRegression.lean) 在给定全部物理行证书、实际标签归属及两组内部正交时，排除两组六向量间的完全互无偏。实际物理行证书继续按原序分批接入。
+
 ## Fourier 图在原点的阶段归并
 
 本次固定 [#1766 的研究 head](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)，吸收 Fourier 图在零参数处的几何、精确有理数据，以及实际边球半径与论文排除半径的接合判据。
@@ -86,3 +92,9 @@
 ## Tao 筛 12 等分层的连续闭盒分类
 
 [原整层定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12FullPhysical.lean)用已验证的八段原格分类和实际 747 个物理模板，把有限匹配转换为原闭盒上的连续删盒。对每个父格幸存的原编号，定理给出原表的保留下标，或一个实际 Tao 列在整个原闭盒上的排除结论。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6TaoM12PhysicalRegression.lean)把完整声明赋给 Tao 筛的 `PhysicalTwelve` 前提，并审计公理白名单。后续三层各需自己的完整物理分类。
+
+## Tao 筛的细化证书与 24 等分原序前缀
+
+采用 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 的 [三层原序见证与重放程序](notes/tao-original-refinements/README.md)。24、48、96 等分层的 1,572,480 个原序候选均已重算，1,541,310 次删除逐项核对五个整数方程。三个压缩文件及记录清单与固定版本逐字节一致。
+
+[具名模块的哈希链回执](notes/tao-original-refinements/named-prefix-m24-18893.json) 将 24 等分层的已通过内核范围推进至原序 `[0,196608)`，并记录前 2,304 个物理模板适配。两类范围各按原定理的量词保留。全格连续覆盖仍需要完成剩余原序分片及三层组合。 [接续构建 #18893](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18893)
