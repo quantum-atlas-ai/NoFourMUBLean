@@ -32,6 +32,12 @@
 
 要将该有限排除用于实际种子球，仍须将连续向量送入同一组标签，并证明真实的正交和互无偏关系分别映到这份邻接表。
 
+## 第 0 个种子的支持图与实际着色
+
+从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 741 个实际相位标签的支持图与四轮着色。整数重算得到 42,388 条候选正交边、136,848 条候选无偏边和 1,583 个独立位掩码。四轮支持域分别含 741、231、118 和 44 个标签。[重算程序](experiments/seed0_support_graph.py) 生成的图数据、总检查和各分片与采用版逐字节一致。
+
+[具名回执](notes/seed0-raw-coloring-named-18847.json) 固定 [独立构建 #18847](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847) 的 109 项 Lean 闭包。六个目标均通过，其中 [严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6Seed0PhysicalColoringRegression.lean) 在给定全部物理行证书、实际标签归属及两组内部正交时，排除两组六向量间的完全互无偏。实际物理行证书继续按原序分批接入。
+
 ## Fourier 图在原点的阶段归并
 
 本次固定 [#1766 的研究 head](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)，吸收 Fourier 图在零参数处的几何、精确有理数据，以及实际边球半径与论文排除半径的接合判据。

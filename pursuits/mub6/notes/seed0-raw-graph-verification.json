@@ -1,0 +1,62 @@
+{
+  "original_run": 18681,
+  "original_failing_module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Symmetry0",
+  "new_source_head": "99b68ffacc66ad0b744c330335f8b9c573a1240a",
+  "verifier_head": "63442924edd67184d07bb938f170d72b9a58744a",
+  "verification_run": 18760,
+  "verification_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18760",
+  "source_inputs": 85,
+  "regenerated_source_files": 77,
+  "checked_old_interval": [
+    0,
+    144
+  ],
+  "checked_production_blocks": [
+    [
+      0,
+      32
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      64,
+      96
+    ],
+    [
+      96,
+      128
+    ],
+    [
+      128,
+      160
+    ]
+  ],
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strict_source_check_exit": 0,
+  "source_replay_sha256": "13f015b8271a2e4400e0503f397f64ecd2653a76ac95f8b840c93f72555cd242",
+  "log_sha256": "74bb374ac6645f02a3c6a6eacad54e8413a5895843d99c161a78e45a77d246b5",
+  "elapsed_seconds": 245.95,
+  "peak_rss_kib": 1465748,
+  "preflight_and_merged_retry": {
+    "first_run": 18760,
+    "first_job": 22788,
+    "first_job_log_sha256": "e85412b14742700c7c4261a4010856b0a4a42b4b5f2df0f8b0d25e103611c6f7",
+    "kernel_started": false,
+    "failure": "A verification-only cache helper required a different exclusive checkout name. It exited before starting Lean.",
+    "retry_run": 18847,
+    "retry_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847",
+    "verifier_head": "69cceab8c34481eb7e9da3cfce9bd3b9a3c80b94",
+    "source_file_count": 109,
+    "manifest_sha256": "3f2478c651bd4ac8f6b15f60df7b4fbb68a9fd33413b24f7de3a065f42b633d8",
+    "scope": "Both original target inventories, in one locked checkout. Every input hash from each earlier manifest was preserved.",
+    "prepare_budget_mib": 2048,
+    "lean_budget_mib": 2688
+  },
+  "successful_named_receipt": "seed0-raw-coloring-named-18847.json"
+}
