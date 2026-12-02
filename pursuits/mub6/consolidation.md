@@ -9,6 +9,14 @@
 - [#1787](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1787) 固定于 `8eb819aa443b0064410a44f4573d2e4bfca78a7b`，提供编号 0 在原发布半径上的中心误差认证、有理二次预测、严格相位预算与条件性解析延拓。源码进入 [SeedZeroEnvelope](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedZeroEnvelope.lean)，[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroEnvelopeRegression.lean)使用 4、21、30、36 维的原模型维数并审计五个声明。该模块的常量和结论绑定本题固定种子。
 - [数学推导](notes/atlas-field-pilot-20261201.md)与[有理重放](experiments/seed0-envelope/check.py)保留完整来源。从 `fe84a3b70425fbcff5e52293945d2446823a1e54` 解包只读数据，并用固定上游 `wholeball_basis.json` 重算。输出与[归档证书](experiments/seed0-envelope/certificate.json)逐字节相同，SHA-256 为 `6af9d422fec4971d8ac76873c2a8b98a11be7390721b77cafec5acab0ce8c66a`。
 
+## 第 0 个种子的实际局部 Hadamard 族
+
+[#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 的[实相位构造](../../QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Physical.lean)在发布的水平与垂直中心球内取两边的实际根。两条分支在原中心解析，存在一个共同邻域，使每个完成矩阵的元素模长均为 1，且满足 `H * Hᴴ = 6 I`。证明用[两项多项式电路](../../QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Circuit.lean)核验强制块的平坦性。
+
+[物理参数定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/SourceGerm.lean)将该族接回原始实参数，证明在参数零点连续，并在零点邻域保留逐元素模长与 Gram 条件。严格消费者审计多项式电路、指定中心、实际局部族与物理参数定理的公理依赖。[局部族消费者](../../verification/QatlibOpenQuestionsTests/MUB6PublishedFlatGermRegression.lean) · [物理参数消费者](../../verification/QatlibOpenQuestionsTests/MUB6PublishedFlatSourceRegression.lean)
+
+把局部族用于发布者规定的完整种子球，仍需给出该半径上的解析与相位余项界，并接到种子覆盖和阶段 C。
+
 ## 残余与恢复入口
 
 - 显式三基给出下界。全域上界仍需给出全部真实种子与边界球的覆盖、转移、Fourier 锚点，以及独立 Tao 排除。各路线所依赖的原始输入、局部核验和迁移诊断继续从 [#1766 固定数学快照](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/76ffd0d27f950335547f86872bbec1519ba8a6a8/pursuits/mub6/proof-plan.md)恢复。
