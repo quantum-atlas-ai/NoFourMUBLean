@@ -38,6 +38,12 @@
 
 要将该有限排除用于实际种子球，仍须将连续向量送入同一组标签，并证明真实的正交和互无偏关系分别映到这份邻接表。
 
+## 第 0 个种子的整个发布椭球
+
+原 [严格判别式消费者](../../verification/QatlibOpenQuestionsTests/MUB6FirstFullEllipsoidStrictRegression.lean) 直接应用主线已采用的仿射相位、严格多项式与全椭球定理，对原半径中的任意实际四维参数核验严格性。256 个仿射格的原有理下界已重算，结果与归档逐字节相符。[原有理回执](notes/seed0-affine-strictness-cells.json) · [重算程序](experiments/check_seed0_affine_strictness.py)
+
+[全域符号消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroFullSignsRegression.lean) 使用同一整椭球。结论沿用原定理对匹配矩阵和已给连续分支的前提，原半径上的统一存在性由后续源证书承接。
+
 ## 第 0 个种子的支持图与实际着色
 
 从 [#1766 固定源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f) 采用 741 个实际相位标签的支持图与四轮着色。整数重算得到 42,388 条候选正交边、136,848 条候选无偏边和 1,583 个独立位掩码。四轮支持域分别含 741、231、118 和 44 个标签。[重算程序](experiments/seed0_support_graph.py) 生成的图数据、总检查和各分片与采用版逐字节一致。
