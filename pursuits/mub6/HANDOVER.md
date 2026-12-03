@@ -46,6 +46,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个原球的整球延拓已接上各自的法向基算子范数上界。Lean 核验了 `enclosure2346`、`enclosure2569`、`enclosure2598` 和 `enclosure2634`，从已验标量收缩条件推出各球的 `BoundedEnclosure` 接口，并对四项检查标准公理白名单。这个接口仍要求真实投影在整球上的 Jacobian 与残差界、中心物理解、二次项以及中心和切向误差。它们还须对这四个原始参数图分别构造。联合模块对象 SHA-256 为 `83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc`。[四个延拓定理](formalization/joint/MUB6Joint/Mixed/Group00FrameBound.lean)
 
+四个 Fourier 种子的全部 19 个同角转移（T0）已核验原始参数图。种子 2346、2569、2598、2634 各有 1、3、5、10 项。四个 `all_valid` 定理证明源与目标朝向一致、两球半径为正、框架列按原绕数对齐，且单位方向落在指定球冠时进入目标内部。将这些结果应用于球面覆盖使用的实际参数和索引，还需对齐两种球冠表示。[19 个源帽、目标球、绕数与 Lean 回执](notes/fourier-group00-same-corner.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
