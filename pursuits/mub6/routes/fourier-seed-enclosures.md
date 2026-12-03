@@ -88,3 +88,5 @@ python3 -B pursuits/mub6/experiments/export_sc175_physical_cell.py "$upstream" "
 cd "$output"
 qatlib-env run --allow-local-heavy --jobs 1 --lean-threads 1 --memory-budget 4GiB -- lake build KernelAtlas.X.SC175.Subslabs.Cell00_04
 ```
+
+另有六个短分片 `Cell01_02`、`Cell02_05`、`Cell03_06`、`Cell04_09`、`Cell05_10`、`Cell06_01` 已按发布的整片 `decide +kernel` 验收。六片都保留原数值及 `subL` 声明，逐片公理为 `propext`。使用上述物理生成器加 `--direct` 与相应的 `--cell A B` 参数，可逐字节重建全部六个具名输入。[物理声明、词数及源文件和对象哈希](../notes/sc175-short-physical-cells.json)

@@ -84,11 +84,34 @@ def physical_parts(root, a, b, words, proof):
     (root / "Subslabs" / f"{cell}.lean").write_text(imports + options + proof[stop:])
 
 
+def direct_cell(root, a, b, release):
+    """Keep the short released hint declaration and its original kernel decision together."""
+    decl = f"hs_{a}_{b}"
+    name = f"sub2_{a}_{b}"
+    block = re.search(rf"^noncomputable def {decl} : [^\n]+\n\nset_option maxHeartbeats 0 in\n"
+                      rf"theorem {name} : [^\n]+ := by decide \+kernel\n", release, re.M)
+    if not block:
+        raise ValueError(f"missing released decision {name}")
+    header = release[release.index("namespace " + NAMESPACE):release.index("noncomputable def hs_")]
+    qualified = f"{NAMESPACE}.{name}"
+    lines = ["import Lean.Elab.Command", "import KernelAtlas.SC175Replay.Data", "import KernelAtlas.Pack",
+             "import Lean.Util.CollectAxioms", "", 'local notation "ℕ" => Nat',
+             header + block[0], f"end {NAMESPACE}", "", f"#print axioms {qualified}", "run_cmd do",
+             f"  for ax in ← Lean.collectAxioms ``{qualified} do",
+             "    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do",
+             '      throwError "unexpected axiom {ax}"', ""]
+    target = root / "Subslabs" / f"Cell{a:02}_{b:02}.lean"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text("\n".join(lines))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("upstream", type=Path, help="checkout of the pinned full NoFourMUBs sources")
     cli.add_argument("output", type=Path, help="new standalone project directory")
     cli.add_argument("--cell", type=int, nargs=2, metavar=("A", "B"), action="append", required=True)
+    cli.add_argument("--direct", action="store_true",
+                     help="use the original single kernel decision for every selected short cell")
     args = cli.parse_args()
     upstream = args.upstream.resolve()
     if any(not (0 <= a < 12 and 0 <= b < 12) for a, b in args.cell):
@@ -106,6 +129,10 @@ def main():
     shutil.copy2(Path(__file__).resolve().parents[3] / "lean-toolchain", args.output / "lean-toolchain")
     (args.output / "lakefile.toml").write_text('name = "Mub6LightReplay"\ndefaultTargets = ["KernelAtlas"]\n'
                                               '[[lean_lib]]\nname = "KernelAtlas"\n')
+    if args.direct:
+        for a, b in args.cell:
+            direct_cell(root, a, b, source_text(upstream, f"X/SC175/H2Slab{a:02}"))
+        return
     sys.path.insert(0, str(upstream / "kernel_atlas/generators"))
     import x_stagec as stage
     cd = stage.SS.checker_data(stage.x_data(Fraction(175002, 1000000), Fraction(2501, 100000), Fraction(12606, 100000)))
