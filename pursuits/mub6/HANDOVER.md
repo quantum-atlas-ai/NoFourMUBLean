@@ -40,6 +40,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 首球最后一批的 `physicalBatch034 : RowRange 730 11` 由第 730 至 740 行的 11 个具名定理合成。[最后 11 行与原批次的源及对象摘要](notes/seed0-final-pair-batch.json)
 
+四个原球的标量收缩条件已通过 Lean 4.35。对种子 2346、2569、2598、2634，`checked2346` 等定理逐一证明发布的收缩、残差和误差不等式，并把检验使用的半径与法向预算等同于其 Fourier 包络的原字段。四项公理闭包都只含标准三公理。将这些数值应用于真实的 Jacobian、残差和匹配代表，仍属于整球 C1 的证明义务。[四球标量回执](notes/fourier-group00-wholeball-budgets.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
