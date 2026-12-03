@@ -20,6 +20,10 @@
 
 首球的 `MUB6Joint.Seed0Native.Slab00_08.checked` 已通过内核和三公理审计。原第 `(11,8,8)` 个密集格的 32 个子证明按五层 `Option.bind` 的实际中间后缀合成。此分片源码与编译对象的 SHA-256 分别为 `9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825` 和 `6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174`。从冻结来源重新生成的 144 个分片仍包含原来的 326,422 个提示词，聚合 SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。33 个密集分片采用子证明合成，其余 111 份源码与快照逐字相同。整树验收以 `Seed0Native.Whole` 和物理消费定理为准。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_08.lean) · [子证明合成引理](formalization/joint/MUB6Joint/HintSteps.lean)
 
+首球的 `Slab00_00.checked` 也已通过 Lean 4.35 内核及标准三公理审计。原格 `(9,2,9)` 从后缀 1369 到 2353，细分证明保持了这 984 个提示词。整片源码 SHA-256 为 `073a808e853615f929073e56dba960fc3678a1ae77293597cad1738a05f1e59e`，编译对象为 `46f9dba08e40c0c18202939ee955b33be072431ee6bf143e09c79b72c9a3192f`。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_00.lean)
+
+SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的物理检查。提交 `27e0228fec` 另已核验密集分片 `Cell00_03` 的 12,432 个原始提示词。分段解码等式只用 `propext`。该片的物理谓词和四个 Fourier 球的排除仍待核验。[解码回执和复现命令](routes/fourier-seed-enclosures.md)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
