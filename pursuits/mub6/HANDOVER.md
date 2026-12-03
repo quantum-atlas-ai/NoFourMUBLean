@@ -6,7 +6,13 @@
 
 [研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
 
-## 停下时可以依赖的结果
+## 本轮已经复验的进展
+
+在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
+
+首球物理删边第 23 号批次已通过。连续覆盖现为 606/741 行和 183,315 个无序标签对，下一批从第 606 行开始。Tao 的 24 等分层第 12 号批次已通过，候选区间现连续覆盖 `[0,319488)`，物理模板覆盖 `[0,3840)`。这两批共 18 个具名目标的冻结源码和编译对象摘要已写入各自回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
+
+## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
 | --- | --- | --- |
