@@ -82,6 +82,8 @@ SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoRel
 
 四个原种子的八项侧块符号已由同一个 Lean 定理 `Pilot.signs` 组合，作用于各自的完整切向和法向误差盒。原几何中的 `original_signature` 将计算用的四相位表达式识别为真实三阶侧块的 `psi`。在给定 Hadamard、定相、原始角块和行列相位关系时，`matched_from_physical` 从两个严格符号推出匹配代表。[原始侧块、八个输入对象与公理审计](notes/fourier-group00-side-bounds.json)
 
+Tao 的 M24 最后两个原序候选段 [761856,774144) 和 [774144,775680) 均已在本地内核通过。它们与第 30 批的终点相接。第 31 批还包含末段物理模板和整层 `All24.physical`，整批按各目标的回执验收。[末段两个内核对象](notes/tao-original-refinements/m24-final-two-original-ranges.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
