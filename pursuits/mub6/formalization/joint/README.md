@@ -5,7 +5,7 @@
 从 OQ 仓根解包到配置的相对路径，再把联合核验工程放到仓根的构建缓存。解包只需执行一次，生成程序拒绝覆盖已有目录。两个路径依赖分别指向本检出和其 `.lake/mub6-upstream`；共同使用 Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`。
 
 ```bash
-python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py .lake/mub6-upstream
+python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --joint .lake/mub6-upstream
 joint=.lake/mub6-joint/work/package
 mkdir -p "$joint"
 cp pursuits/mub6/formalization/joint/{lakefile.toml,lake-manifest.json,lean-toolchain,MUB6Joint.lean} "$joint"/
@@ -19,6 +19,12 @@ qatlib-env --project . run -- lake build MUB6Joint
 ```
 
 联合锁中的 12 个 Git 包已与两份源锁逐一核对。锁定 Lean 4.35 的具名构建 `MUB6Joint.FirstSeed` 已通过。它实际生成原版 `NoFourMUBs.SeedAtlas.Cert` 及首球适配的编译对象，`first_hC1` 公理闭包通过白名单检查。整体最大数的两个定理仍以全域证书为参数。[当前研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
+
+## 混合图谱的局部排除与全局接口
+
+`phase_close` 处理发布包络中的任意相位矩阵。它把中心、切向和法向的范数界合成一个 `7/40` 界，并同时给出 Fourier 代表的行列置换与整数绕数。两重有限求和分别沿其行、列双射换元。[包络几何证明](MUB6Joint/FourierEnclosureGeometry.lean)
+
+种子证书保留原参数图与 C1 字段。每个种子的局部排除可以采用 Stage C 树，也可用 Fourier 邻域排除与包含证明。`noFourMatrixBases_of_recordFreeAtlas` 将这两类种子接入同一个覆盖证明。边球使用原版 `NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert`。该定理仍需要实际种子和边球、种子及边球的边界转移、Fourier 锚点和 Tao 排除。各参数、结论及公理审计见[局部证书](MUB6Joint/Mixed/Core.lean)与[任意四基的消费者](MUB6Joint/Mixed/RecordFree.lean)。
 
 ## 单独核验原始首球的 C1 字段
 
