@@ -2,9 +2,9 @@
 
 ## 给接手者的 prompt
 
-> 请在用户明确恢复研究后，接续 OQ 的 `pursue/mub6-certified-atlas` 分支和研究 PR #1946。目标是在 Lean 中对六维复空间的任意完整正交基族证明最大数恰为 3。已有三基构造给出下界。请优先打通 97 个 Fourier 包络从原始有理数数据到 SC175 的证明，然后把这种局部排除接入全局覆盖消费者。首球和 Tao 的有限验证从已有具名回执续跑。每次交付都给出真正通过的提交、定理和剩余前提。最终验收要读回无外加证书参数的最大元定理，构建真实消费者并审计公理。按用户最新要求，研究在本地 `pursue/mub6-certified-atlas` 分支继续，#1946 保留作历史基线。
+> 在 OQ 的本地分支 `pursue/mub6-certified-atlas` 继续研究，使用归档 PR #1946 的提交 `b065cb13d2` 核对原始快照。目标是在 Lean 中证明六维复空间中两两互无偏的完整正交基最多有三组。已有三基构造给出下界。先把 Group00 的四个原始种子 2346、2569、2598、2634 从有理数包络接到 SC175 局部排除，再扩至全部 97 个种子，核验全局覆盖定理能调用这些结果。首球和 Tao 从已有具名回执续跑。最终验收须读回完整最大元定理，确认所有证书前提已在库内证明，并审计其传递公理依赖。
 
-[研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
+[历史 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
 
 2026 年 12 月 3 日 22:25（北京时间），PR #1946 关闭归档，未合并。远端保留的 `refs/pull/1946/head` 指向 `b065cb13d27e217358bc14fcf86af7a993485ca5`，原具名远端分支已删除。本地研究分支保留从该提交开始的完整历史。交接归档的 SHA-256 与下文一致，归档内清单列出的 256 份文件已逐一复验。[归档 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
 
