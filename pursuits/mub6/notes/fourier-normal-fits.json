@@ -310,6 +310,23 @@
         "MUB6Joint.Mixed.FourierGroup00Bounds": "0c5f93f3c5621ae95354a62596944f2fd175de9200ad26d758f2f606efcc2200",
         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Core": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
       }
+    },
+    "MUB6Joint.Mixed.FourPlaced": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.original_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "796729e64132eb88256cac94ce9ed29ee148305b572dd19b3aafcc98ebcf8d8b",
+      "olean_sha256": "414818e6c9a7e2a19017f738504002e0a1274717a722a09e10429eb0049d1a29",
+      "actual_imports": {
+        "MUB6Joint.Mixed.SourceTube": "3678eab0ebc4b06383d9fde10242d7d550fea687d5a3ecb02064944bb88f7282",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+        "KernelAtlas.X.SC175.DirectTube": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f"
+      }
     }
   }
 }
