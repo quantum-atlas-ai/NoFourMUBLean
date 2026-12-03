@@ -62,6 +62,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个 Fourier 种子的原始中心闭球已经给出完整的六阶复 Hadamard 矩阵。Lean 核验了每个元素的模为一、左右 Gram 矩阵均为六倍单位阵，以及八个有向侧解在中心邻域的解析性。[十二个定理及输入回执](notes/fourier-group00-physical-solutions.json)
 
+对四个原中心的任意仿射参数框架，Lean 已构造通过两侧原盒的连续六阶复 Hadamard 矩阵族。结论在零点的一个邻域内成立，整颗发布半径内的延拓仍待证明。[定理与审计](notes/fourier-group00-physical-solutions.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
