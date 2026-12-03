@@ -37,10 +37,32 @@ def declarations(source):
         if match is None:
             continue
         stop = start + 1
-        while stop < len(lines) and (not lines[stop].strip() or lines[stop][0].isspace()):
+        while stop < len(lines) and (not lines[stop].strip() or lines[stop][0].isspace()
+                                     or re.fullmatch(r"\]+", lines[stop].rstrip())):
             stop += 1
         records[match[1]] = "".join(lines[start:stop]).rstrip()
     return records
+
+
+def _blocks(module, records, names, manifest):
+    """Retain the exact declaration text and record its digest at the upstream source location."""
+    result = []
+    for name in names:
+        text = records[name]
+        manifest[f"{module}:{name}"] = hashlib.sha256(text.encode()).hexdigest()
+        result.append(text)
+    return "\n\n".join(result) + "\n\n"
+
+
+
+def numerical_core(upstream, manifest):
+    """Share the exact released integer checker with geometric and first-seed consumers."""
+    core = ('set_option autoImplicit false\nlocal notation "ℕ" => Nat\n'
+            'local notation "I6" => Sum (Fin 3) (Fin 3)\nnamespace NoFourMUBs.KernelAtlas\n'
+            'noncomputable section\n\n')
+    for module, selected in GENERIC.items():
+        core += _blocks(module, declarations(source_text(upstream, module)), selected.split(), manifest)
+    return core + "end\nend NoFourMUBs.KernelAtlas\n"
 
 
 def project(upstream: Path, destination: Path) -> None:
@@ -50,20 +72,7 @@ def project(upstream: Path, destination: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
     manifest = {}
 
-    def blocks(module, records, names):
-        result = []
-        for name in names:
-            text = records[name]
-            manifest[f"{module}:{name}"] = hashlib.sha256(text.encode()).hexdigest()
-            result.append(text)
-        return "\n\n".join(result) + "\n\n"
-
-    core = ('set_option autoImplicit false\nlocal notation "ℕ" => Nat\n'
-            'local notation "I6" => Sum (Fin 3) (Fin 3)\nnamespace NoFourMUBs.KernelAtlas\n'
-            'noncomputable section\n\n')
-    for module, selected in GENERIC.items():
-        core += blocks(module, declarations(source_text(upstream, module)), selected.split())
-    (output / "Numerics.lean").write_text(core + "end\nend NoFourMUBs.KernelAtlas\n")
+    (output / "Numerics.lean").write_text(numerical_core(upstream, manifest))
     data = ('import KernelAtlas.SC175Replay.Numerics\n\nset_option autoImplicit false\nlocal notation "ℕ" => Nat\n'
             'namespace NoFourMUBs.KernelAtlas.X.SC175\nopen NoFourMUBs.KernelAtlas\n\n')
     for module in ["X/SC175/Data", "X/SC175/T2Data", "X/SC175/L2Data"]:
@@ -74,7 +83,7 @@ def project(upstream: Path, destination: Path) -> None:
             names = ["tcfg2", "t2cfg"]
         else:
             names = [n for n in records if n in ["labs2", "labT2"] or n.startswith("lT_")]
-        data += blocks(module, records, names)
+        data += _blocks(module, records, names, manifest)
     if len(manifest) != 975:
         raise ValueError("unexpected numerical declaration closure for the pinned release")
     (output / "Data.lean").write_text(data + "end NoFourMUBs.KernelAtlas.X.SC175\n")

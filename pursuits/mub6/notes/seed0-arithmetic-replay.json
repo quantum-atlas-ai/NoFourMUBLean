@@ -1,0 +1,100 @@
+{
+  "original_144_streams_sha256": "4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203",
+  "original_words": 326422,
+  "numerical_source_blocks": 86,
+  "regenerated_lean_modules": 659,
+  "generated_sources_sha256": "8d6c96a9c9d292ca1bef5a303d3dae9f824725fab82681331de9f24d26a7ab61",
+  "assembly": "MUB6Joint.FirstArithmetic.Whole.integer_checks",
+  "whole_assembly_generates_source_only": true,
+  "kernel_checked_examples": {
+    "Slab06_10": {
+      "theorem": "MUB6Joint.Seed0Native.Slab06_10.checked",
+      "original_words": 474,
+      "source_sha256": "61d2658cc76a01b3dce2c1e818f6ad00c6aca7e495bf80ba0a5f9f75397cbbbd",
+      "olean_sha256": "09efdac04ac0da27c5301154a42ad1072241bde2bbac17c2d1feb32d006cf227",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab11_02": {
+      "theorem": "MUB6Joint.Seed0Native.Slab11_02.checked",
+      "original_words": 53,
+      "source_sha256": "5a4a868d5521a49f57549c1de13499a3c398328387e6a2e945d8a813ae8f9a9a",
+      "olean_sha256": "9feddaf49b23f1b89de2703d234c9cca215827f6ddc1956d62293ca96c89b1a1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab11_01": {
+      "theorem": "MUB6Joint.Seed0Native.Slab11_01.checked",
+      "original_words": 72,
+      "source_sha256": "377440a5bde4d25bc8c5e0a5094ea23d2b7793ca94a8a9671ee4ad8b5071c6e0",
+      "olean_sha256": "e7c8a1e40a4eb64a1d7f9339cc91c8f28447f85ab249637ee2cae01c8e08f9c1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab05_01": {
+      "theorem": "MUB6Joint.Seed0Native.Slab05_01.checked",
+      "original_words": 79,
+      "source_sha256": "854157c6bf681e21db0dde164f6833f5d209e29674843a79a3baf38651bd6315",
+      "olean_sha256": "9956c831524fa6d0bff954cd361dc53dcab569d21fe2cbdca8c999cc9fdaa22f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab04_00": {
+      "theorem": "MUB6Joint.Seed0Native.Slab04_00.checked",
+      "original_words": 82,
+      "source_sha256": "d6333581df9e293a3ad3a3f278f70ef7284684b06a25fb5d46a20a6c96882e7c",
+      "olean_sha256": "a4c20e4960202a954997f0d80049aadd2c4dda5dc471433ce84134e986574584",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab11_00": {
+      "theorem": "MUB6Joint.Seed0Native.Slab11_00.checked",
+      "original_words": 90,
+      "source_sha256": "4565965809c4d58bf5a4fc131d39643ccff0d60fcbd5f192eda86602cf00190d",
+      "olean_sha256": "8a91f03e2403594f2f2441344f748d4ba8bec6ff5a3f15ab297b16f361d272c7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab02_05": {
+      "theorem": "MUB6Joint.Seed0Native.Slab02_05.checked",
+      "original_words": 92,
+      "source_sha256": "37b8a61d2cadc0e346fe4ada7a684a61c971dee25eb440de3472ac4057b88b73",
+      "olean_sha256": "b643d1d822653d85493086eb778d10687094ba957455422a45bd13d72245526f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Slab02_06": {
+      "theorem": "MUB6Joint.Seed0Native.Slab02_06.checked",
+      "original_words": 100,
+      "source_sha256": "1631ec784169ed5f9a4de94002ff9ecfabb045098163c050bab1d2275e34263a",
+      "olean_sha256": "ca24500796db2713e95adea45ae1791059fc215a60b9756a1e8976800183c24a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "sc175_regression": "All 975 shared numerical declaration bodies and the published source manifest reproduce byte for byte."
+}
