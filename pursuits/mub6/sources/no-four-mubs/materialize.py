@@ -127,6 +127,8 @@ def prepare(target: Path, native: bool = False, joint: bool = False, split: bool
             raise ValueError("manifest does not match the research pins")
         if split:
             split_sc175(root)
+            if not native:
+                shutil.copy2(HERE / "sc175/PilotSlabs.lean", root / "kernel_atlas/lean/KernelAtlas/X/SC175")
         root.rename(target)
 
 

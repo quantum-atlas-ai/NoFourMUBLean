@@ -56,6 +56,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 在四个 Fourier 原种子的中心，八个 `oriented_root` 定理已通过 Lean 4.35。每一侧在本侧发布的闭球内有唯一满足原方程、行列式非零且定向正确的根。水平侧签名的虚部为正，垂直侧为负。中心结论与整球 C1 分别核验。[四个原始中心和八项公理审计](notes/fourier-group00-center-roots.json)
 
+原版 SC175 连续定理 `PilotSlabs.covered` 已在 Lean 4.35 通过三公理审计。对第一、第二根坐标为 (0,0)、(0,1)、(0,2)、(0,8) 的四个相位子区，只要算子与半径满足原定理的界，区内每个实相位向量都满足发布的 Stage C 覆盖结论。四个原始物理判定及其导入对象已核对。这些坐标编号的是相位树子区。四个种子球的局部排除仍等完整半径定理。[连续定理](sources/no-four-mubs/sc175/PilotSlabs.lean) · [原始输入与输出](notes/sc175-four-continuous-slabs.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
