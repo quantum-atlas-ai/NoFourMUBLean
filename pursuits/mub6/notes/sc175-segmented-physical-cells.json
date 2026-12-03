@@ -1,0 +1,66 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "cells": {
+    "Cell00_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_0",
+      "words": 4375,
+      "physical_parts": 6,
+      "explicit_command_import": false,
+      "source_files": 19,
+      "closure_sha256": "ad6aeb8977c13fea3eb63967f11e6a428dd876f706034fd506144d8825ea8b79",
+      "source_sha256": "7b04a72721aa4061b42616e0cbee63aa057d407481a3e301cbcf7c9ba92f92b9",
+      "olean_sha256": "f7ed9af8031ee57181a877bd81a08a69324de29a49090f966262aadd1f82b95f",
+      "lake_input": "578355b660886ba4",
+      "lake_output": "538b2015be1b4310",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_3",
+      "words": 12432,
+      "physical_parts": 12,
+      "explicit_command_import": true,
+      "source_files": 38,
+      "closure_sha256": "c7d0a4a256007423d1043b15ffa7e2d893851f0715f3dcb508f748b98e5e18cb",
+      "source_sha256": "5eb705e6b8830c0a89a96c068d90a71017b6ad33214adb5202a030f97cd19684",
+      "olean_sha256": "1b495a657a5d14266d273affe2de4a35855431b0553c19a9e5fede54397b00e7",
+      "lake_input": "1bba17514b91a0f3",
+      "lake_output": "2a38096ad9605b40",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_4",
+      "words": 5107,
+      "physical_parts": 6,
+      "explicit_command_import": false,
+      "source_files": 19,
+      "closure_sha256": "9d19e816eee05539b34e5f8928a5f9387ba860fc8ae3197e383ba1a93fd565ad",
+      "source_sha256": "0bbb2e8cc9bf7a468a2504d416ba9526206a93b35c4550c691cb488dd125f732",
+      "olean_sha256": "c6a9dbc8c2b88607e3414c2a76c4141508e6208f6f5c2439c1b4fa96c6151281",
+      "lake_input": "12586da05b98cf14",
+      "lake_output": "2eefbf6e2c4e5f5e",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_8",
+      "words": 4031,
+      "physical_parts": 4,
+      "explicit_command_import": false,
+      "source_files": 13,
+      "closure_sha256": "caf6ed6e70cb47630a8f740c9e7a9b3bc5bd22b0dcb8e0a1fc14162e192772e6",
+      "source_sha256": "9aca0ea6aa085cd3cab69fb1bca167121feb96739bb4116f8ae8c8b3bb536510",
+      "olean_sha256": "28e1e794557e34d6b1c7da67ecd503ff5663ea1b3f57479f4c2af9e1c75de877",
+      "lake_input": "4841130e22457fb0",
+      "lake_output": "f94469eab3c4c7ba",
+      "axioms": [
+        "propext"
+      ]
+    }
+  }
+}
