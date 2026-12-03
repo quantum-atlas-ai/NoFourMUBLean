@@ -84,6 +84,8 @@ SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoRel
 
 Tao 的 M24 最后两个原序候选段 [761856,774144) 和 [774144,775680) 均已在本地内核通过。它们与第 30 批的终点相接。第 31 批还包含末段物理模板和整层 `All24.physical`，整批按各目标的回执验收。[末段两个内核对象](notes/tao-original-refinements/m24-final-two-original-ranges.json)
 
+Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两个 π 端点、四个投影方向和包含发布法向误差的 1/50 总界。[原表对象与公理审计](notes/fourier-normal-fits.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |

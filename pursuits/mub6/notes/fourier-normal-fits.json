@@ -213,5 +213,38 @@
         "Quot.sound"
       ]
     }
+  },
+  "lean_numeric": {
+    "Core": {
+      "source_sha256": "1abe3e19ce5eac5f4278d467d9e0675cddb3fbcaa5936bbb340e1287a9d4092f",
+      "olean_sha256": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
+    },
+    "Group00": {
+      "source_sha256": "5a1d0ae0b4f88fc3c2204bb2d7aa842e3804763c3a84d3aa1ea23ab010d2300d",
+      "olean_sha256": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+      "imported_source_seeds_olean_sha256": "e72abe6a4433a86dc65a3251625018ffde7482891bc9305d6c67c8a529556dad",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
   }
 }
