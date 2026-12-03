@@ -48,7 +48,7 @@ private theorem chart_split (q : Phase) (u : Directions4) (h : Hessian4) (p : Pa
 
 /-- For a normal root in the actual source tube, the frozen source frame bound and a
 bound for the quadratic term yield the calibrated budget relative to the stored tangent. -/
-theorem phase_error_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ)) (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)
+theorem phase_error_of_frame_le (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) ≤ (limits.x : ℝ)) (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)
     (p : Parameters) (z : Normal)
     (tube : z ∈ closedBall 0 (limits.tau:ℝ))
     (h2 : ‖flatten (quadratic h p)‖ ≤ (limits.beta:ℝ)*(limits.r:ℝ)^2)
@@ -60,7 +60,8 @@ theorem phase_error_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = 
   have nz : ‖z‖ ≤ (limits.tau:ℝ) := by simpa only [mem_closedBall,dist_zero_right] using tube
   have x0 : (0:ℝ) ≤ (frameBound:ℝ) := by norm_num [frameBound]
   have dn : ‖flatten (normalCombination (fun j => z j))‖ ≤ (limits.x:ℝ)*(limits.tau:ℝ) :=
-    (normal_bound z).trans (by rw [← frameSize]; exact mul_le_mul_of_nonneg_left nz x0)
+    (normal_bound z).trans ((mul_le_mul_of_nonneg_left nz x0).trans
+      (mul_le_mul_of_nonneg_right frameSize ((norm_nonneg z).trans nz)))
   have dd : ‖flatten (chart q u h p z)-flatten q-flatten (tangent u p)‖ ≤ (limits.direct:ℝ) := by
     rw [← map_sub,← map_sub,chart_split,map_add,map_smul]
     apply (norm_add_le _ _).trans
@@ -75,6 +76,18 @@ theorem phase_error_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = 
     exact add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num)) dn
   exact limits.stored_phase_error ok _ _ _ _ _ dd center (by
     simpa only [Rat.cast_mul] using first)
+
+/-- An exactly calibrated frame is a special case of the operator-norm inequality. -/
+theorem phase_error_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ)) (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)
+    (p : Parameters) (z : Normal)
+    (tube : z ∈ closedBall 0 (limits.tau:ℝ))
+    (h2 : ‖flatten (quadratic h p)‖ ≤ (limits.beta:ℝ)*(limits.r:ℝ)^2)
+    (center : ‖flatten q-flatten storedCenter‖ ≤ (limits.gapP:ℝ))
+    (first : ‖flatten (tangent u p)-flatten (tangent storedU p)‖ ≤
+      (limits.r:ℝ)*(limits.gapU:ℝ)) :
+    ‖flatten (chart q u h p z)-flatten storedCenter-flatten (tangent storedU p)‖ <
+      (limits.budget:ℝ) :=
+  phase_error_of_frame_le limits ok frameSize.le q storedCenter u storedU h p z tube h2 center first
 
 /-- The phase estimate specialized to the original calibrated normal tube. -/
 theorem phase_error (q storedCenter : Phase) (u storedU : Directions4) (h : Hessian4)

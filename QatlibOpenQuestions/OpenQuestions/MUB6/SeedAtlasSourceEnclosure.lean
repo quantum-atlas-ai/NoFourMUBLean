@@ -137,7 +137,8 @@ abbrev BoundedEnclosure (limits : WholeBall.Bounds) (conv : RowConvention) : Pro
 abbrev AnchoredEnclosureContract := BoundedEnclosure WholeBall.Seed0.calibrated
 
 set_option maxHeartbeats 1000000 in
-theorem enclosure_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ))
+/-- An outward frame-norm bound suffices for the original physical chart on its closed parameter ball. -/
+theorem enclosure_of_frame_le (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) ≤ (limits.x : ℝ))
     (conv : RowConvention) : BoundedEnclosure limits conv := by
   intro w q t m a b B C D storedCenter storedU jac res hc base physical h2 center first
   let u := tangentColumn m a
@@ -170,8 +171,13 @@ theorem enclosure_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = tr
   intro p hp
   obtain ⟨tube,unit,orth⟩ := spec p hp
   exact ⟨unit,orth,fun i => source_phases t m a b q _ _ _ base p (f p) i,
-    MatchedPhaseError.phase_error_in_bounds limits ok frameSize P storedCenter u storedU h p (f p)
+    MatchedPhaseError.phase_error_of_frame_le limits ok frameSize P storedCenter u storedU h p (f p)
       (ball_subset_closedBall tube) (h2 p hp) center (first p hp)⟩
+
+/-- Recover the exact-frame formulation used by the first seed. -/
+theorem enclosure_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ))
+    (conv : RowConvention) : BoundedEnclosure limits conv :=
+  enclosure_of_frame_le limits ok frameSize.le conv
 
 /-- Apply the original contraction and phase budgets to the anchored chart. -/
 theorem certified_enclosure (conv : RowConvention) : AnchoredEnclosureContract conv :=

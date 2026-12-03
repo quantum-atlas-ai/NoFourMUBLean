@@ -44,6 +44,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个原球的标量收缩条件已通过 Lean 4.35。对种子 2346、2569、2598、2634，`checked2346` 等定理逐一证明发布的收缩、残差和误差不等式，并把检验使用的半径与法向预算等同于其 Fourier 包络的原字段。四项公理闭包都只含标准三公理。将这些数值应用于真实的 Jacobian、残差和匹配代表，仍属于整球 C1 的证明义务。[四球标量回执](notes/fourier-group00-wholeball-budgets.json)
 
+四个原球的整球延拓已接上各自的法向基算子范数上界。Lean 核验了 `enclosure2346`、`enclosure2569`、`enclosure2598` 和 `enclosure2634`，从已验标量收缩条件推出各球的 `BoundedEnclosure` 接口，并对四项检查标准公理白名单。这个接口仍要求真实投影在整球上的 Jacobian 与残差界、中心物理解、二次项以及中心和切向误差。它们还须对这四个原始参数图分别构造。联合模块对象 SHA-256 为 `83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc`。[四个延拓定理](formalization/joint/MUB6Joint/Mixed/Group00FrameBound.lean)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
