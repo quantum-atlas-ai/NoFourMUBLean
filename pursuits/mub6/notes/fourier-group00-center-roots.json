@@ -1,0 +1,88 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "center_bundle_sha256": "0c1f95515080e3cc98b3d31a9caf7942e71b68f25a13c5c2feae3ffd944af6f2",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "scope": "Unique oriented roots in the two released closed center balls for each of four seeds.",
+  "audit_module": "MUB6Joint.Mixed.Group00Centers",
+  "audit_source_sha256": "30e0d4824c496b2a70225022a927aed8164b90827d0fa03b77b7f3adc32ce3f0",
+  "audit_object_sha256": "9005b3aceb2edc28507e999a0408e87f64b760aa21b658d916da6d5697836bf4",
+  "records": {
+    "2346": {
+      "record_sha256": "a6bed1099ecce09772ca1ad895b35b97e8c3d00dcb4ccb31e2f317c81224774b",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record2346.lean",
+      "source_sha256": "d4f88d4b20d296df85ff069eac1aa283bded6a751aa13dc85afdfa21ef3e44e7",
+      "imported_olean_sha256": "cc72d51127ce64b8032a59b373da025314e793d05b8cc97ca5a18940325c0fd1",
+      "orientation": 1,
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2346.horizontal_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2346.vertical_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2569": {
+      "record_sha256": "09360931dabd9eea05c71c5706937bcf4d56076404b96154e0cb700f07596f49",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record2569.lean",
+      "source_sha256": "8b5159885427b2cb167710eba67579279075a8ce00df0d19eb796947fa605f18",
+      "imported_olean_sha256": "a555f5ae8cb8059f05f3c9dd6d77b4a67c5d011c8fe2a82c831f4a2b9a34a74d",
+      "orientation": 1,
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2569.horizontal_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2569.vertical_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2598": {
+      "record_sha256": "c6da027df9670baeab41ccc5d24a993e6e44c76cfd7a8be041cce5e1df053ad0",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record2598.lean",
+      "source_sha256": "4611f63c6ff8fc00a7c41f972dd749e840c66c8fcf1f2afb2deaf5a7d2f30c91",
+      "imported_olean_sha256": "d79e5d0ada3267dc0e95812eb4e9da292ba338b24a9a827adf09acef504c34f4",
+      "orientation": 1,
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2598.horizontal_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2598.vertical_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2634": {
+      "record_sha256": "d6a9bd0bfe3d35242a29a53292aaf3582e23860f72967044c1ecd0268e941449",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record2634.lean",
+      "source_sha256": "b46121f8128fa44edf0588e2a7c6a2915268733b56989f2246fd39225f01b4e3",
+      "imported_olean_sha256": "fa8e2e065c8ca744b30b0dcd3f863304a8fb6f36283eddeaac06bf8082fdbf9d",
+      "orientation": 1,
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2634.horizontal_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record2634.vertical_oriented_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

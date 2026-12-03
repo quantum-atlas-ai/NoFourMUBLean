@@ -54,6 +54,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个种子的球面覆盖已直接用于全局定理 `greatest_with_cap_transfers`。该定理仍需各球冠的转移、完整种子与边球证书，以及 Tao 排除。[回执](notes/fourier-group00-boundary-spheres.json)
 
+在四个 Fourier 原种子的中心，八个 `oriented_root` 定理已通过 Lean 4.35。每一侧在本侧发布的闭球内有唯一满足原方程、行列式非零且定向正确的根。水平侧签名的虚部为正，垂直侧为负。中心结论与整球 C1 分别核验。[四个原始中心和八项公理审计](notes/fourier-group00-center-roots.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
