@@ -66,6 +66,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 有理数相位、方向矩和五阶余项已接到真实 Fourier 判别式。定理 `FourierTableChecks.physical` 从同一行的各项精确算术检查，推出整个闭参数球上判别式严格大于 1/2。逐球算术继续按原坐标核验。[定理与前提](notes/fourier-rational-strictness.json)
 
+四个原种子的精确标量余量均容纳中心误差 2⁻¹⁸ 和切向误差 1/1024，半径和最终法向预算分别保持原值。这项结论只涉及误差分配。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
