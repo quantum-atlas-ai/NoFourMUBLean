@@ -60,6 +60,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。8 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
 
+四个 Fourier 种子的原始中心闭球已经给出完整的六阶复 Hadamard 矩阵。Lean 核验了每个元素的模为一、左右 Gram 矩阵均为六倍单位阵，以及八个有向侧解在中心邻域的解析性。[十二个定理及输入回执](notes/fourier-group00-physical-solutions.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
