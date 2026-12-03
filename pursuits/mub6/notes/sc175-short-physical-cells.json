@@ -3,6 +3,15 @@
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "build_checkpoint": "b59113426d550538d690a72521dc31314ad10b4e4a1eedd1224c3d21da710d04",
   "cells": {
+    "Cell00_02": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "a2df6dcf335202fbaa91acc7729167c2f0ed0b43216576b95265736dd32b402c",
+      "source_sha256": "136a1ff19ed95df2a8826afd068888af172d8848ee755087de6bff26d70ae596",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_2",
+      "words": 609
+    },
     "Cell01_02": {
       "axioms": [
         "propext"
@@ -30,6 +39,15 @@
       "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_2_6",
       "words": 587
     },
+    "Cell03_05": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "fa0fbb73b1a49216478f17974054823f69e57171b348106ba3e297616ea2d094",
+      "source_sha256": "8506805e8cf6f907a4a20739e89df9a30b445bea34c9a95af9675d1a40317c25",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_3_5",
+      "words": 587
+    },
     "Cell03_06": {
       "axioms": [
         "propext"
@@ -47,6 +65,15 @@
       "source_sha256": "549c9b3c958c74734f8735d8c9d4fe8f73d7ac36ce82e0a443cc7cbca79ff668",
       "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_9",
       "words": 241
+    },
+    "Cell05_09": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "c460c75b88a2f748efc56eab1fcce68a4bf187b3dca8a896a330b98cea719ce9",
+      "source_sha256": "6e20cb75be35755a88c46ea35611fc35e84dcb8da3a7f8a9cf9751a1e190511f",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_9",
+      "words": 609
     },
     "Cell05_10": {
       "axioms": [
@@ -66,6 +93,15 @@
       "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_1",
       "words": 241
     },
+    "Cell06_02": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "723a3d7b93d317d46c3826882da5e394381a41ad28c4055c823b5291cccc810a",
+      "source_sha256": "6719962b400f60199501a9483a870837c1da90fdfd6ed1983a768182a8b8dc5f",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_2",
+      "words": 609
+    },
     "Cell07_02": {
       "axioms": [
         "propext"
@@ -83,6 +119,24 @@
       "source_sha256": "92cd7d56c5199e598b6083286fff1f144e030581c3051d7d92450d18ee28468f",
       "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_8_5",
       "words": 241
+    },
+    "Cell08_06": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "59c2b2a410a58633fc1a320a53d2acf1a5a33c086c5a3c372b5417e5f8fa9ddc",
+      "source_sha256": "49ad9ac768a51dd21696b4bda7b9de460facca6cc45cd90733e1ef284ee6d5fd",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_8_6",
+      "words": 587
+    },
+    "Cell09_05": {
+      "axioms": [
+        "propext"
+      ],
+      "object_sha256": "38b4e09a60a3b49c2025aaef9b590f631bb1a6337bc5bd03c43b50ef828a5d62",
+      "source_sha256": "35d12980b007b51a43586c5b8d75c653b53556215d7e32ac5b6d870eb812383c",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_9_5",
+      "words": 587
     },
     "Cell09_06": {
       "axioms": [
@@ -113,6 +167,7 @@
     }
   },
   "later_checkpoints": {
-    "sc175-light-cells-Cell07_02": "b59113426d550538d690a72521dc31314ad10b4e4a1eedd1224c3d21da710d04"
+    "sc175-light-cells-Cell07_02": "b59113426d550538d690a72521dc31314ad10b4e4a1eedd1224c3d21da710d04",
+    "sc175-light-cells-Cell03_05": "b59113426d550538d690a72521dc31314ad10b4e4a1eedd1224c3d21da710d04"
   }
 }
