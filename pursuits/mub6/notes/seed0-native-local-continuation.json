@@ -603,6 +603,25 @@
       ],
       "words": 53,
       "stream_sha256": "0ed63b65b5ce1ebaf7812754d52085f6fc85f3afff89786c01b0767b6faebeb2"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab11_11",
+      "theorem": "MUB6Joint.Seed0Native.Slab11_11.checked",
+      "source_sha256": "e57ca922bdb99915d3c83d72a86b26a13607efafd1950e80e1497aca2906cee1",
+      "olean_sha256": "0bf68f3daf358dbc1f537130e46982aa4f7dff4b1dd7c85914d9c8e83709f3b0",
+      "lake_input": "c50f4663eae8cf41",
+      "lake_output": "cf76b4319f044e46",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 117,
+      "stream_sha256": "5215e18804f2a094ccc874d4f31311d0106e50f13e8b5096e2caf60d7a21245b"
     }
   ]
 }
