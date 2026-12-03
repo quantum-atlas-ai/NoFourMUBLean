@@ -34,3 +34,5 @@ Lean 4.35 已审计有理字符求值器 `FourierPhaseGrid.error`。四个实角
 ## 匹配代表的侧块取向
 
 对首行、首列均为 1 的三阶单位相位块，`SideSigns.spectrum` 把 permanent 乘行列式平方、再乘全体分量乘积的共轭所得复数的虚部，精确写为 24 个正弦之和。定理对四个自由弧度坐标的任意实数取值成立。Lean 使用原有 Laurent 有序合并证明共轭差的系数恒等式，公理审计只列出 `propext`、`Classical.choice` 和 `Quot.sound`。本次源码 SHA-256 为 `3dd6aff63e8530d32e6f26ec6fac753d852ad66ddd6f2a12de9a4496166d4ed3`，编译对象为 `2c073e6836f60fbc87d09decedf51cb0ad46690fd56d2ebcf9525959458cfd4c`。四个种子各自两个侧块在整个包络上的符号界仍需逐项核验。[频率表和精确展开](../formalization/joint/MUB6Joint/SideSigns/Spectrum.lean)
+
+对上述 24 项，`summed_lower` 先沿每个实坐标合并线性导数，再用单项余项界控制整个和。`physical_sign` 将这条界用于原有理数见证的四个切向坐标和九个侧块法向分量，得出整个指定管状邻域内的侧块取向不等式。调用仍需对应的三角函数轨迹和正余量证书。上述三个证明均通过 Lean 4.35 的标准三公理审计。物理坐标模块源码 SHA-256 为 `213ba75e285d7a86ab3b067635934f427666907b9d392973869525c627c4d303`，对象为 `a8ba92449b8c81644e4b3432c0ba5850dbc7f0c9b7db967489704c862224f4a0`。[误差传播](../formalization/joint/MUB6Joint/SideSigns/Box.lean) · [有理数判据](../formalization/joint/MUB6Joint/SideSigns/Bounds.lean) · [侧块相位坐标](../formalization/joint/MUB6Joint/SideSigns/Physical.lean)
