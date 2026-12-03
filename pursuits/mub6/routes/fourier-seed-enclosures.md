@@ -40,6 +40,8 @@ $$
 
 ## 接回全局证明
 
+联合构造 `checked_seed` 已通过 Lean 内核及公理审计。它从同一个有理数见证的 Gram 检查推出任意实切向的六个列范数界和全矩阵 Frobenius 界，将这些界与局部 Fourier 排除一起装入覆盖定理实际消费的 `Mixed.SeedBallCert`。调用还需原参数图的可逆性、整球匹配代表的 C1，以及共用的 `XExclusion (7/40)`。[已核的构造](../formalization/joint/MUB6Joint/Mixed/FourierChart.lean)
+
 97 个种子可以把 SC175 用作局部的四基排除。现有 `SeedBallCert` 的字段直接要求 `StageCCert`，后者还要对允许扰动提供树和图。要真正省去这 97 次局部 Stage C 计算，覆盖消费者必须接收由 SC175 推出的局部排除，并保留其他种子的原树证书。还需要建立这些真实种子的 C1 与边界转移。当前整表包含与外点分类由精确算术程序完成，其 Lean 实例与原版消费者正在接合。[原种子证书](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean)
 
 在 OQ 根目录下复验，`$upstream` 指向含固定发布提交的 NoFourMUBS 检出。
