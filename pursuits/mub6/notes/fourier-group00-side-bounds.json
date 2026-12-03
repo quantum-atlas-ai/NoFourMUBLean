@@ -93,6 +93,36 @@
           "Quot.sound"
         ]
       }
+    },
+    "2634": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2634Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "6a640d63357f9b97bd4d4b781cee76b3970f37650342df1c430dfa8d89e8adb7",
+        "olean_sha256": "280132c9d0a34f8e93a8d3a4486813961c51318beb96e37a9d0a7f3aca4513e1",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2634Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "ea217cbe98eb7e242623f5488cf4d1bb030268491c1e02086f8199be01614cb8",
+        "olean_sha256": "adda24d772d92fdde7bd672a1ecea815646668ccf30aa94ab6aefb788c4d1688",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   },
   "physical_signature_2346": {
