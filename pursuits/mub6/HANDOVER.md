@@ -22,7 +22,7 @@
 
 首球的 `Slab00_00.checked` 也已通过 Lean 4.35 内核及标准三公理审计。原格 `(9,2,9)` 从后缀 1369 到 2353，细分证明保持了这 984 个提示词。整片源码 SHA-256 为 `073a808e853615f929073e56dba960fc3678a1ae77293597cad1738a05f1e59e`，编译对象为 `46f9dba08e40c0c18202939ee955b33be072431ee6bf143e09c79b72c9a3192f`。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_00.lean)
 
-SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的物理检查。提交 `27e0228fec` 另已核验密集分片 `Cell00_03` 的 12,432 个原始提示词。分段解码等式只用 `propext`。该片的物理谓词和四个 Fourier 球的排除仍待核验。[解码回执和复现命令](routes/fourier-seed-enclosures.md)
+SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的物理检查。提交 `27e0228fec` 另已核验密集分片 `Cell00_03` 的 12,432 个原始提示词。分段解码等式只用 `propext`。同一分片的物理谓词 `sub2_0_3` 已在 Lean 4.35 的整数检查器通过，12 份子树证明合成原始整片检查，公理为 `propext`。四个 Fourier 球的局部排除还需要完整 SC175 半径定理。[密集分片回执](notes/sc175-cell00-03.json)[解码回执和复现命令](routes/fourier-seed-enclosures.md)
 
 首球整树已有 17 个不同的具名分片通过源码、编译对象及公理闭包复核。Lake 独立回读了这 17 组输入输出摘要。`Slab10_05` 对应仓内保留的 994 词版本，后续整树构建已复用匹配的源码。[逐片回执和生成布局](notes/seed0-native-local-continuation.json)
 

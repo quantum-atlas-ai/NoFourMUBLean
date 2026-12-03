@@ -39,7 +39,7 @@ def physical_source(a, b, words, cuts, children, release):
     return proof
 
 
-def physical_parts(root, a, b, words, proof):
+def physical_parts(root, a, b, words, proof, *, explicit_command_import=False):
     """Check short runs on a symbolic untouched tail and combine them at their exact original suffixes."""
     cell = f"Cell{a:02}_{b:02}"
     scope = f"{NAMESPACE}.Replay{a:02}_{b:02}"
@@ -76,12 +76,13 @@ def physical_parts(root, a, b, words, proof):
         group.append(text)
         chars += len(text)
     blocks.append(group)
+    command_import = "import Lean.Elab.Command\n" if explicit_command_import else ""
     for index, block in enumerate(blocks):
         name = f"Part{index:03}"
-        (parts / f"{name}.lean").write_text(imports + options + "".join(block) + f"end {scope}\n")
+        (parts / f"{name}.lean").write_text(command_import + imports + options + "".join(block) + f"end {scope}\n")
         imports = f"import {prefix}.{name}\n\n"
     (root / "Subslabs").mkdir(exist_ok=True)
-    (root / "Subslabs" / f"{cell}.lean").write_text(imports + options + proof[stop:])
+    (root / "Subslabs" / f"{cell}.lean").write_text(command_import + imports + options + proof[stop:])
 
 
 def direct_cell(root, a, b, release):
@@ -112,6 +113,8 @@ def main():
     cli.add_argument("--cell", type=int, nargs=2, metavar=("A", "B"), action="append", required=True)
     cli.add_argument("--direct", action="store_true",
                      help="use the original single kernel decision for every selected short cell")
+    cli.add_argument("--explicit-command-import", action="store_true",
+                     help="reproduce segmented physical modules that import command elaboration directly")
     args = cli.parse_args()
     upstream = args.upstream.resolve()
     if any(not (0 <= a < 12 and 0 <= b < 12) for a, b in args.cell):
@@ -143,7 +146,7 @@ def main():
         offsets = hint_boundaries(cuts, children, 257)
         write_parts(root, a, b, decl, width, packed, words, offsets, stage.kpack.split_text)
         proof = physical_source(a, b, words, cuts, children, release)
-        physical_parts(root, a, b, words, proof)
+        physical_parts(root, a, b, words, proof, explicit_command_import=args.explicit_command_import)
         print(f"Cell{a:02}_{b:02}: {len(words)} original hints, sub2_{a}_{b} on the released phase tree")
 
 
