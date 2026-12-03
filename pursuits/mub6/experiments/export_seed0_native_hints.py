@@ -32,7 +32,7 @@ def load_slabs(directory):
     return slabs
 
 
-def rewrite(cd, slab, stored, refined, labels, g):
+def rewrite(cd, slab, stored, refined, labels, g, subdivisions=None):
     """Follow the same depth-first CT traversal and replace the terminal hint at its consumed position."""
     stream, leaves = stored
     result = stream.copy()
@@ -59,8 +59,12 @@ def rewrite(cd, slab, stored, refined, labels, g):
                 return
         if depth:
             counts["subdivided_in_tree"] += 1
+            child_cuts = [pos]
             for children in itertools.product(*[(n[2], n[3]) for n in nodes]):
                 visit(depth - 1, children)
+                child_cuts.append(pos)
+            if subdivisions is not None and pos-cursor > 256:
+                subdivisions[depth,cursor,pos] = child_cuts
             return
         ticks = np.array([n[0] for n in nodes], dtype=np.int64)
         code = pack(ticks)
@@ -115,7 +119,7 @@ def lean_slab(a, b, hints):
     ])
 
 
-def lean_slab_parts(a, b, hints, cuts):
+def lean_slab_parts(a, b, hints, cuts, subdivisions=None):
     """Compose short source runs for dense bins, checking each run against its actual remaining suffix."""
     name = f"Slab{a:02}_{b:02}"
     if (
@@ -148,10 +152,43 @@ def lean_slab_parts(a, b, hints, cuts):
 
     boundaries = set()
 
+    def split_inside(first, last):
+        return subdivisions is not None and last-first >= 1536
+
+    def inner_cuts(depth, first, last):
+        boundaries.update((first,last))
+        if depth == 0 or last-first <= 256:
+            return
+        children = subdivisions[depth,first,last]
+        if len(children) != 33 or children[0] != first+1 or children[-1] != last or children != sorted(children):
+            raise ValueError("bad binary subtree hint boundaries")
+        for lo,hi in zip(children,children[1:]):
+            inner_cuts(depth-1,lo,hi)
+
+    if any(split_inside(lo,hi) for lo,hi in zip(cuts,cuts[1:])):
+        lines.insert(0, "import MUB6Joint.HintSteps")
+
+    def join_children(names, cuts, level=0):
+        """Follow the five nested Option.bind calls at their exact input suffixes."""
+        if len(names) == 1:
+            return ["exact " + names[0]]
+        half = len(names) // 2
+        steps = ["kidsH", "h2H", "h3H", "h4H", "h5H"]
+        proof = ["unfold " + steps[level],
+                 f"apply MUB6Joint.HintSteps.bind_some (mid := suffix{cuts[half]})"]
+        for child_names, child_cuts in [(names[:half], cuts[:half+1]),
+                                         (names[half:], cuts[half:])]:
+            first, *rest = join_children(child_names, child_cuts, level+1)
+            proof.append("· " + first)
+            proof.extend("  " + line for line in rest)
+        return proof
+
     def partition(n, start, cells):
         first, last = cuts[start], cuts[start + cells]
         if n and (last - first <= 256 or n == 3):
             boundaries.update((first, last))
+            if n == 3 and split_inside(first,last):
+                inner_cuts(3,first,last)
             return
         for j in range(12):
             partition(n + 1, start + j * (cells // 12), cells // 12)
@@ -163,6 +200,26 @@ def lean_slab_parts(a, b, hints, cuts):
         words = ", ".join(map(str, hints[start:stop]))
         lines.append(f"private def suffix{start} : List ℕ := [{words}] ++ suffix{stop}")
     lines.append("")
+
+    def inner(tag, depth, nodes, first, last):
+        acc = "cfg.W0"
+        for v in nodes:
+            acc = f"({acc}.add {v}.v)"
+        run = f"binL cfg t2cfg MUB6Joint.HintOwners.hinted {depth} {acc} " + " ".join(nodes)
+        stmt = f"private theorem ok_{tag} : {run} suffix{first} = some suffix{last} := by"
+        if depth == 0 or last-first <= 256:
+            lines.extend([stmt+" decide +kernel", ""])
+            return
+        children = subdivisions[depth,first,last]
+        names = []
+        for j,bits in enumerate(itertools.product(("l","r"),repeat=5)):
+            name = f"{tag}_b{j}"
+            names.append("ok_"+name)
+            inner(name, depth-1, [v+"."+b for v,b in zip(nodes,bits)], children[j], children[j+1])
+        lines.extend([stmt, "  apply MUB6Joint.HintSteps.descend", "  · decide +kernel", "  · decide +kernel",
+            f"  · change kidsH cfg.W0 (binL cfg t2cfg MUB6Joint.HintOwners.hinted {depth-1}) " +
+            " ".join(nodes) + f" suffix{first+1} = some suffix{last}",
+            *("    " + step for step in join_children(names, children)), ""])
 
     def emit(path, start, cells):
         tag = "root" + "".join(f"_{v}" for v in path)
@@ -176,6 +233,10 @@ def lean_slab_parts(a, b, hints, cuts):
             + f"((cfg.W0.add T1_{a}.v).add T2_{b}.v) T1_{a} T2_{b} L3 L4 L5"
         )
         first, last = cuts[start], cuts[start + cells]
+        if n == 3 and split_inside(first,last):
+            nodes = [f"T1_{a}",f"T2_{b}"]+[f"T{i+3}_{v}" for i,v in enumerate(path)]
+            inner(tag,3,nodes,first,last)
+            return tag
         if n and (last - first <= 256 or n == 3):
             lines.extend(
                 [
@@ -283,14 +344,15 @@ def export(upstream, directory, output, lean=False):
     totals = Counter()
     digest = hashlib.sha256()
     for (a, b), stored in slabs.items():
-        stream, counts, cuts = rewrite(cd, (a, b), stored, index, labels, g)
+        subdivisions = {}
+        stream, counts, cuts = rewrite(cd, (a, b), stored, index, labels, g, subdivisions)
         data = json.dumps(stream, separators=(",", ":")).encode()
         digest.update(len(data).to_bytes(8, "big"))
         digest.update(data)
         (output / f"native-{a:02}-{b:02}.json").write_bytes(data)
         if lean:
             (output / f"Slab{a:02}_{b:02}.lean").write_text(
-                lean_slab_parts(a, b, stream, cuts) if len(stream) > 1024 else lean_slab(a, b, stream))
+                lean_slab_parts(a, b, stream, cuts, subdivisions) if len(stream) > 1024 else lean_slab(a, b, stream))
         totals.update(counts)
     if lean:
         (output / "Whole.lean").write_text(lean_cover())
