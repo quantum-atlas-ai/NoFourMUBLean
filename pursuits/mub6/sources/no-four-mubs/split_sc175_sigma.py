@@ -32,7 +32,7 @@ def proofs(root: Path) -> dict[str, str]:
         "/-- The released 64-bit complex grid passes every original Taylor and remainder check. -/\n" +
         "theorem sigmaGrid : epB tabN = true := by\n" +
         "  have h := e0OK_\n  simp only [e0OK, Bool.and_eq_true] at h\n  exact h.1.1\n")}
-    row_check = """def sigmaCell (p q : I6) : Bool :=
+    row_check = """noncomputable def sigmaCell (p q : I6) : Bool :=
   decide (offRow tabN (frameOf tcfg2 tq2) sigq p q ≤ remQ tabN (frameOf tcfg2 tq2) sigq p q p q) &&
   decide (offCol tabN (frameOf tcfg2 tq2) sigq p q ≤ remQ tabN (frameOf tcfg2 tq2) sigq p q p q)
 """
