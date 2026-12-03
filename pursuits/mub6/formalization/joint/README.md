@@ -28,7 +28,9 @@ qatlib-env --project . run -- lake build MUB6Joint
 
 `phase_close` 处理发布包络中的任意相位矩阵。它把中心、切向和法向的范数界合成一个 `7/40` 界，并同时给出 Fourier 代表的行列置换与整数绕数。两重有限求和分别沿其行、列双射换元。[包络几何证明](MUB6Joint/FourierEnclosureGeometry.lean)
 
-种子证书保留原参数图与 C1 字段。每个种子的局部排除可以采用 Stage C 树，也可用 Fourier 邻域排除与包含证明。`noFourMatrixBases_of_recordFreeAtlas` 将这两类种子接入同一个覆盖证明。边球使用原版 `NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert`。该定理仍需要实际种子和边球、种子及边球的边界转移、Fourier 锚点和 Tao 排除。各参数、结论及公理审计见[局部证书](MUB6Joint/Mixed/Core.lean)与[任意四基的消费者](MUB6Joint/Mixed/RecordFree.lean)。
+种子证书保留原参数图与 C1 字段。每个种子的局部排除可以采用 Stage C 树，也可用 Fourier 邻域排除与包含证明。`noFourMatrixBases_of_recordFreeAtlas` 将这两类种子接入同一个覆盖证明。边球使用原版 `NoFourMUBs.SeedAtlas.EdgeX.EdgeBallCert`。该定理仍需要实际种子和边球、种子及边球的边界转移、Fourier 锚点和 Tao 排除。`greatest_of_covers` 已通过 Lean 4.35 内核和公理审计，其结论是任意完整复正交基族的可达个数集合以 3 为最大元。声明仍显式量化这六项输入。[完整基的有条件最大元](MUB6Joint/Mixed/Greatest.lean)
+
+各参数、结论及公理审计见[局部证书](MUB6Joint/Mixed/Core.lean)与[任意四基的消费者](MUB6Joint/Mixed/RecordFree.lean)。
 
 ## 单独核验原始首球的 C1 字段
 
