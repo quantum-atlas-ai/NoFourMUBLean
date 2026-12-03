@@ -72,7 +72,8 @@ def split_sc175(root: Path) -> None:
             raise ValueError(f"conflicting SC175 source: {path}")
     (base / "Subslabs").mkdir(exist_ok=True)
     for path, data in cells.items():
-        path.write_bytes(data)
+        if not path.exists():
+            path.write_bytes(data)
     for path, data in wrappers.items():
         path.write_bytes(data)
 
