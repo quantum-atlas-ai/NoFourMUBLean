@@ -119,7 +119,7 @@ def lean_slab(a, b, hints):
     ])
 
 
-def lean_slab_parts(a, b, hints, cuts, subdivisions=None):
+def lean_slab_parts(a, b, hints, cuts, subdivisions=None, split_after=1536):
     """Compose short source runs for dense bins, checking each run against its actual remaining suffix."""
     name = f"Slab{a:02}_{b:02}"
     if (
@@ -153,7 +153,7 @@ def lean_slab_parts(a, b, hints, cuts, subdivisions=None):
     boundaries = set()
 
     def split_inside(first, last):
-        return subdivisions is not None and last-first >= 1536
+        return subdivisions is not None and last - first >= split_after
 
     def inner_cuts(depth, first, last):
         boundaries.update((first,last))
@@ -324,7 +324,9 @@ def lean_cover():
     ])
 
 
-def export(upstream, directory, output, lean=False):
+def export(upstream, directory, output, lean=False, split_after=1536):
+    if split_after < 257:
+        raise ValueError("binary child positions are recorded for intervals longer than 256 words")
     if subprocess.check_output(["git", "-C", upstream, "rev-parse", "HEAD"], text=True).strip() != UPSTREAM:
         raise ValueError("unexpected NoFourMUBS release")
     subprocess.run(["git", "-C", upstream, "diff", "--quiet", "HEAD", "--", "kernel_atlas/generators", "proof/atlas"], check=True)
@@ -352,7 +354,8 @@ def export(upstream, directory, output, lean=False):
         (output / f"native-{a:02}-{b:02}.json").write_bytes(data)
         if lean:
             (output / f"Slab{a:02}_{b:02}.lean").write_text(
-                lean_slab_parts(a, b, stream, cuts, subdivisions) if len(stream) > 1024 else lean_slab(a, b, stream))
+                lean_slab_parts(a, b, stream, cuts, subdivisions, split_after)
+                if len(stream) >= min(1025, split_after) else lean_slab(a, b, stream))
         totals.update(counts)
     if lean:
         (output / "Whole.lean").write_text(lean_cover())
@@ -365,5 +368,7 @@ if __name__ == "__main__":
     ap.add_argument("directory", type=Path, help="saved witnesses from check_seed0_hinted_cover.py")
     ap.add_argument("output", type=Path)
     ap.add_argument("--lean", action="store_true", help="also write one named Lean kernel target per sub-slab")
+    ap.add_argument("--split-after", type=int, default=1536,
+                    help="compose binary children when a depth-three bin consumes at least this many words")
     opts = ap.parse_args()
-    print(json.dumps(export(opts.upstream.resolve(), opts.directory, opts.output, opts.lean), indent=2))
+    print(json.dumps(export(opts.upstream.resolve(), opts.directory, opts.output, opts.lean, opts.split_after), indent=2))

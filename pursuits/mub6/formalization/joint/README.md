@@ -98,6 +98,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B pursuits/mub6/experiments/export_seed0_native_
 (cd "$joint" && qatlib-env --project . run -- lake build MUB6Joint.Seed0Native.Whole)
 ```
 
+对单次归约触及内核预算的稠密格，可给上面的导出命令加入 `--split-after 257`。它为消费至少 257 个提示词的原三层子格生成 32 个子证明，并保留原端点。两个配置生成的 144 条整数提示流逐字节相同。已通过的分片可以沿用其受测源码，整树仍以 `Seed0Native.Whole` 的构建结果为准。
+
 ### 全种子中心算子范数
 
 以下命令分别复算 2,775 个种子的整数比较，以及为其中残差最大的 410 号生成具名内核目标。运行目录及 `joint` 沿用上文配置。数值复核覆盖了全部输入。410 号具名目标已经在锁定 Lean 4.35 中通过公理审计。
