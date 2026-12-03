@@ -19,6 +19,8 @@
 | 首球 | 原图的 741 行、274,170 对均已接入标签排除。两套树构建的具名回执去重共 93/144 片，分别有 37 片和 73 片，其中 17 片相同。[原物理图](notes/seed0-physical-graph.json) · [原几何构建](notes/seed0-native-local-continuation.json) · [独立整数构建](notes/seed0-arithmetic-replay.json) | 全部树分片进入同一个整球排除定理。 |
 | Tao | M24 的全部 775,680 个原序候选和 9,611 个物理模板已接入 `All24.physical`。[原序回执与对象摘要](notes/tao-original-refinements/named-local-continuation.json) | 继续 M48、M96 和终止层。 |
 
+Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认 775,680 个原序候选与 9,611 个物理模板的范围，并读回第 31 批同一个 `All24.physical` 对象。M48 已按原回执接续。[完整 M24 类型和三个公理审计](notes/tao-original-refinements/m24-complete-physical.json)
+
 ## 本轮已经复验的进展
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
