@@ -10,6 +10,8 @@ import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 
+from split_sc175_sigma import split as split_sigma
+
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE / "nofour-827b4837.tar.gz"
@@ -128,7 +130,9 @@ def prepare(target: Path, native: bool = False, joint: bool = False, split: bool
         if split:
             split_sc175(root)
             if not native:
-                shutil.copy2(HERE / "sc175/PilotSlabs.lean", root / "kernel_atlas/lean/KernelAtlas/X/SC175")
+                for source in ("PilotSlabs.lean", "PilotSlabBars.lean"):
+                    shutil.copy2(HERE / "sc175" / source, root / "kernel_atlas/lean/KernelAtlas/X/SC175")
+                split_sigma(root / "kernel_atlas/lean/KernelAtlas/X/SC175")
         root.rename(target)
 
 

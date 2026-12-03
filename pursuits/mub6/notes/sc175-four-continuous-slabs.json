@@ -65,5 +65,42 @@
       "imported_olean_sha256": "0d6632f7b117f5e9fa6e84fde9eafe6b9f83fc56aeb1ce0c859d8dd7c3f17f42",
       "words": 4031
     }
+  },
+  "at_published_radii": {
+    "module": "KernelAtlas.X.SC175.PilotSlabBars",
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.PilotSlabs.covered_at_bars",
+    "source_sha256": "1a4394a2cc11e62c4b671da70751058b0a35f4561c1c11f2234e7c6332790fef",
+    "olean_sha256": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputs": {
+      "SigmaData": {
+        "source_sha256": "e4bf31b0e8696ab60622dcb4e568434b6243d4054e443b44aca26c20ddf9688c",
+        "imported_olean_sha256": "3ef2e5286452b10c2a588cbbd933b1fe292ba3043fd3f6c3e80a234bec861af3"
+      },
+      "SigmaOperator": {
+        "source_sha256": "ec02d9215c0ea40da58526b9a8c604009c2a3db0c9e80f992ef226aa01448b53",
+        "imported_olean_sha256": "67a2a6076746f2b4ab5c9413795029e192f994b06f0b9b87ae233360d0b51039"
+      },
+      "PilotSlabs": {
+        "source_sha256": "51878ee36a7193ea09dc6d2ee0074e58070735aeebc1761b6d9e646dccbd50cf",
+        "imported_olean_sha256": "92689813da3ff75757e84311bd45f73b1e07f9912c02f9dca36d16bf21ccf6e7"
+      }
+    },
+    "remaining_hypotheses": [
+      "phase vector lies in the indicated one of four root windows and is normalized in the unit cube"
+    ],
+    "source_operator_bound": "NoFourMUBs.KernelAtlas.X.SC175.e0OK_",
+    "operator_module": "KernelAtlas.X.SC175.SigmaOperator",
+    "full_sigma_dominance_required_here": false,
+    "radii": [
+      "tq2.rHbar",
+      "tq2.nbar",
+      "pq.rbar",
+      "pq.rFbar"
+    ]
   }
 }
