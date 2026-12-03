@@ -32,6 +32,8 @@ SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的�
 
 SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35 和公理白名单审计。它直接量化取值于 408 个原标签的两组各六个标签。六轮删除及 864 个独立色类足以排除所有交叉相容的正交六团。原图物理删边仍要证明，144 个相位树分片也须全部完成。[原图六团证书](routes/fourier-seed-enclosures.md)
 
+对 1,042 个实际 Fourier 模式，`SourceFourier.weight` 给出绝对系数总量 5,038,848。`SourceFourier.strict` 已核验从逐模式误差、径向上界、中心和各阶矩证书推出指定种子整个参数椭球上的原判别式严格大于 1/2。取这四个种子仍须逐个提供数值输入并核验匹配相位。[已审计的整椭球消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceFourierBound.lean)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
