@@ -344,5 +344,35 @@
         "KernelAtlas.X.SC175.PilotSlabBars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a"
       }
     }
+  },
+  "four_source_windows": {
+    "seeds": [
+      2346,
+      2569,
+      2598,
+      2634
+    ],
+    "phase_root_windows": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "imported_4_seed_fit_object": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+    "native_operator_and_bars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a",
+    "classification": "For the given source phase representative, one equivalent admissible perturbation works simultaneously for all four windows. Every ray there is rejected or assigned an original label.",
+    "quartet_exclusion": false
   }
 }
