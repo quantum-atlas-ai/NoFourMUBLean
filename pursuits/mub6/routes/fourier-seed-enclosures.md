@@ -74,17 +74,17 @@ Lean 已逐项核准所有独立集、互无偏图的对称性、各轮的标签
 ```sh
 python3 -B pursuits/mub6/experiments/export_sc175_color_cover.py "$upstream" "$output" --standalone
 cd "$output"
-qatlib-env run -- lake build KernelAtlas.X.SC175.ColorCertificate.Six
+qatlib-env run --allow-local-heavy --jobs 1 --lean-threads 1 --memory-budget 2GiB -- lake build KernelAtlas.X.SC175.ColorCertificate.Six
 ```
 
 ### 密集物理分片的有界内核归约
 
 `Cell00_04` 的原始物理谓词 `sub2_0_4` 已在 Lean 4.35 的独立整数检查工程通过，传递公理为 `propext`。生成器从发布的九个文件逐条提取 975 个定义，保留声明名和定义体，采用 `Fin 3 ⊕ Fin 3` 对应的原坐标类型。每个子树证明先检查实际消费的提示词，再将未消费后缀传入下一棵子树。该格共 5,107 个提示词，六份物理子证明与原始打包等式合成同一条 `subL` 检查。完整几何工程对这些算术定义的调用另行构建。
 
-从固定提交生成的 24 份 Lean 源码均与核验工程逐字相同。`Cell00_04.lean` 的源码 SHA-256 为 `0bbb2e8cc9bf7a468a2504d416ba9526206a93b35c4550c691cb488dd125f732`，对象为 `c6a9dbc8c2b88607e3414c2a76c4141508e6208f6f5c2439c1b4fa96c6151281`。[物理分片生成器](../experiments/export_sc175_physical_cell.py) · [原算术声明的提取](../experiments/project_sc175_arithmetic.py)
+物理生成器使用固定上游的 Python 依赖，这次复算使用 NumPy 2.2.6、python-flint 0.9.0。从固定提交生成的 24 份 Lean 源码均与核验工程逐字相同。`Cell00_04.lean` 的源码 SHA-256 为 `0bbb2e8cc9bf7a468a2504d416ba9526206a93b35c4550c691cb488dd125f732`，对象为 `c6a9dbc8c2b88607e3414c2a76c4141508e6208f6f5c2439c1b4fa96c6151281`。[物理分片生成器](../experiments/export_sc175_physical_cell.py) · [原算术声明的提取](../experiments/project_sc175_arithmetic.py)
 
 ```sh
 python3 -B pursuits/mub6/experiments/export_sc175_physical_cell.py "$upstream" "$output" --cell 0 4
 cd "$output"
-qatlib-env run -- lake build KernelAtlas.X.SC175.Subslabs.Cell00_04
+qatlib-env run --allow-local-heavy --jobs 1 --lean-threads 1 --memory-budget 4GiB -- lake build KernelAtlas.X.SC175.Subslabs.Cell00_04
 ```
