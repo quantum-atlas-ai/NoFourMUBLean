@@ -246,5 +246,22 @@
         ]
       }
     }
+  },
+  "compiled_consumers": {
+    "NoFourMUBs.X.SlabTube": {
+      "stage": "native_radii",
+      "theorems": {
+        "NoFourMUBs.X.tube_displacement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "298795f9257a2d53ad856314013ec4fb82813f4d15851a62c06ea6d1919d1895",
+      "olean_sha256": "d86f5221e6cc870f6a554033dc044e173a21d9781a0d59d82be4c2781e420a00",
+      "actual_imports": {
+        "NoFourMUBs.X.Main": "e41be5759483f0adc57959ba47d9f1475e970b6f0951b42b187c1c8179f02e5f"
+      }
+    }
   }
 }

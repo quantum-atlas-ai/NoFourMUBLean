@@ -133,6 +133,14 @@ def prepare(target: Path, native: bool = False, joint: bool = False, split: bool
                 for source in ("PilotSlabs.lean", "PilotSlabBars.lean"):
                     shutil.copy2(HERE / "sc175" / source, root / "kernel_atlas/lean/KernelAtlas/X/SC175")
                 split_sigma(root / "kernel_atlas/lean/KernelAtlas/X/SC175")
+        if not native:
+            direct = HERE / "sc175/direct-geometry"
+            for module in sorted(direct.rglob("*.lean")):
+                target_module = root / module.relative_to(direct)
+                if target_module.exists():
+                    raise FileExistsError(target_module)
+                target_module.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(module, target_module)
         root.rename(target)
 
 
