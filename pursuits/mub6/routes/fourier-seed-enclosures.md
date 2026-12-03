@@ -16,6 +16,12 @@ $$
 
 对 $B=7/40-\lambda r-n$，分别在 $\pi$ 的两个二十位有理端点检验 $B>0$ 和 $\|h(P-\pi k/3)\|_F^2\le B^2$。该平方范数是关于 $\pi$ 的凸二次式。验证器另外检查 $\lambda^2 I-U^\top U$ 的正定证书。97 行的整数置换、绕数、预算及两个精确平方值均可从发布文件重算，未压缩见证的 SHA-256 为 `75655073e5d32002e04da1d793dccc5d638cb9354411a0aa34762d654feebb01`。全部 97 行相对于半径的保守余量均严格大于 $452401543/10^{12}$ 弧度。[见证](../notes/fourier-seed-enclosures.json.gz) · [生成与检查](../experiments/check_fourier_seed_reuse.py)
 
+## 前四个种子的 Lean 中心界
+
+种子 2346、2569、2598、2634 保留发布数据中的相位、切向框架、半径、行列置换和整数绕数。四条具名检查逐条用 Lean 内核验证 Gram 不等式及 π 两个有理端点上的中心预算。对固定的种子和位置，双重去均值后的相位差是 π 的仿射函数。其平方范数的凸性把两个端点的不等式延伸到真实的 π。
+
+`Group00.centers` 对四行中的任意一行给出投影中心的平方范数界，调用它只需一个 `Fin 4` 下标。该定理及每一行的检查都在构建时审计公理。要把这个界用于实际匹配的 Hadamard 矩阵，还须证明其代表满足发布的相位包络，并在置换及绕数变换后调用 SC175。[实数中心界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedReuse.lean) · [四行数据及内核消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
+
 ## 全部种子的独立核验
 
 独立实现直接读取固定上游 Git 提交的证书。用 225 个行列矩形的二阶差分平方和除以 36，重算每个端点的投影范数平方，逐项重现全部 194 个值。四阶 Gram 矩阵的 388 个顺序主子式均为正。对外点使用相同的精确矩形算术，无需浮点优化器。[核验程序](../audit/fourier_seed_enclosures.py)
