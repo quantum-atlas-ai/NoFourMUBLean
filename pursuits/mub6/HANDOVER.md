@@ -76,6 +76,8 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 33 个已核准的 SC175 算术分片已经共同用于连续相位覆盖。统一定理 `Windows33.covered` 在 33 个原始坐标上直接调用整组 `Windows33.checked`。几何定理通过三公理审计，从本地归档重建的几何源码与受测版本逐字相同。[重建入口](sources/no-four-mubs/materialize_sc175_windows.py) · [输入与审计](notes/sc175-geometric-window-replay.json)
 
+四个原种子的仿射框架还可直接投影到 SC175 的 Fourier 切空间。精确有理数复算包含两个 π 端点、四个切向和原法向预算，所得四个整球法向误差上界分别小于 0.01255、0.01476、0.01318、0.01407 弧度。97 行的最大值小于 0.01587，均低于 1/50。这是直接从原数据得到的有理数检验，整球排除另需 Lean 几何与 SC175 证书。[四个拟合、全表摘要与重放口径](notes/fourier-normal-fits.json) · [精确重建](experiments/export_fourier_normal_fits.py)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
