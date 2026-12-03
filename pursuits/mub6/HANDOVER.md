@@ -8,6 +8,17 @@
 
 2026 年 12 月 3 日 22:25（北京时间），PR #1946 关闭归档，未合并。远端保留的 `refs/pull/1946/head` 指向 `b065cb13d27e217358bc14fcf86af7a993485ca5`，原具名远端分支已删除。本地研究分支保留从该提交开始的完整历史。交接归档的 SHA-256 与下文一致，归档内清单列出的 256 份文件已逐一复验。[归档 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
 
+## 12 月 4 日凌晨的本地验收点
+
+截至北京时间 03:37，完整基的最大元定理仍需种子图册、边界转移和 Tao 排除证书，尚未达到最终验收。
+
+| 对象 | Lean 已通过 | 本轮尚待核验 |
+|---|---|---|
+| 四个 Fourier 种子 | 2346、2569、2598、2634 的仿射包络进入 Fourier 半径 7/40。对这四行的直接法向拟合，两个 π 端点、四个方向及 1/50 误差预算已通过内核。[原数据与内核回执](notes/fourier-normal-fits.json) | 对每颗整球排除四组基，再实例化 97 球。 |
+| SC175 | 收录的整数检查覆盖 44/144 个相位窗口，共 105,111 个原提示词。33 个窗口得到连续覆盖，其中 4 个已消去算子和半径前提。408 标签的原图通过了六团排除。[连续覆盖](notes/sc175-geometric-window-replay.json) · [原半径四窗口](notes/sc175-four-continuous-slabs.json) · [原图](notes/sc175-released-graph.json) | 剩余相位窗口和物理边上的内积排除。 |
+| 首球 | 原物理图的 741 行、274,170 对均已接入标签排除。两套树检查按原坐标去重共 81/144 片，其中 32 片为原几何构建的具名回执。[物理图](notes/seed0-physical-graph.json) · [树分片](notes/seed0-arithmetic-replay.json) | 全部树分片进入同一个整球排除定理。 |
+| Tao | M24 末两段原序候选已接到 775,680，封存的完整第 30 批止于 761,856。[末段](notes/tao-original-refinements/m24-final-two-original-ranges.json) · [整批回执](notes/tao-original-refinements/named-local-continuation.json) | 第 31 批的全层物理分类及后续细化。 |
+
 ## 本轮已经复验的进展
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
