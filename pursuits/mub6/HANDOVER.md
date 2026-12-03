@@ -1,0 +1,25 @@
+# MUB(6)=3 研究交接
+
+## 给接手者的 prompt
+
+> 请在用户明确恢复研究后，接续 OQ 的 `pursue/mub6-certified-atlas` 分支和研究 PR #1946。目标是在 Lean 中对六维复空间的任意完整正交基族证明最大数恰为 3。已有三基构造给出下界。请优先打通 97 个 Fourier 包络从原始有理数数据到 SC175 的证明，然后把这种局部排除接入全局覆盖消费者。首球和 Tao 的有限验证从已有具名回执续跑。每次交付都给出真正通过的提交、定理和剩余前提。最终验收要读回无外加证书参数的最大元定理，构建真实消费者并审计公理。后续成果推回 #1946，保留 `working` / Draft，直至完整证明和独立评价就绪。
+
+[研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
+
+## 停下时可以依赖的结果
+
+| 范围 | 已核验的结论 | 待完成 |
+| --- | --- | --- |
+| Fourier 邻域 | 对 2,775 个发布的完整仿射误差包络，精确有理数计算及独立核验确定恰有 97 个完全落入重排后的 $7/40$ 邻域。2,646 个中心已在外，另有 32 个显式包络外点。 | 把 97 行数据在 Lean 中接到 SC175，逐球取得真实 C1，再接入允许复用该排除定理的混合证书。外点未必是 Hadamard 矩阵。[精确证书与复算](routes/fourier-seed-enclosures.md) |
+| 全图谱判别式 | 所有 2,775 个最终有理数端点均在内核证明大于 $1/2$。实际整椭球的四阶 Fourier 算术经独立精确复算，最紧端点在种子 2728。 | 还要在 Lean 中把源 Laurent 系数、实际角度及方向矩逐条接到端点。混合证明中的 C1 匹配相位也有独立义务。[推导](routes/whole-atlas-discriminant.md) |
+| 首球 | 已证 C1 和原着色的连续消费者。物理删边已验 23/35 批、592/741 行、174,936 个无序标签对。最近一次整树构建中有 10 个具名分片通过，源码及对象摘要在快照内；另外 `Slab10_05` 等较早结果见证明记录。 | 整树 144 个分片与全部 741 行尚未组合成无条件的首球排除。 |
+| 球冠与 Tao | 已核 854/2,776 个球面的全方向覆盖。Tao 的 12 等分层已归并，24 等分层具名候选连续覆盖 `[0,294912)`，模板覆盖 `[0,3456)`。 | 球冠命中后进入目标邻球的转移另验。Tao 的 24、48、96 等分层还要完整接合。[覆盖](routes/phase-atlas-polar-neighbors.md) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json) |
+| Fourier 中心法向 | 36 个整数实 Fourier 模的 Gram 分解和去掉四个切向后的实二次型下界已通过内核。 | 原版 `Jac F6phase`、`outNorm` 与矩阵下界的接合待核。[已验 Lean 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalDirections.lean) |
+
+## 恢复顺序
+
+1. **核对现场。** 读当前子仓 `AGENTS.md`，核对 #1946 的远端 head、本地工作树和构建资源。上游 NoFourMUBS 固定提交为 `827b48379bf52fc0272654afe54f682f7eb77036`。本轮已停止相关本地构建及轮询，撤回远端排队的 18867 第 2 次和 18893 第 3 次运行。已成功的历史作业与本机编译缓存均已保留。
+2. **解包候选源码。** [源码快照](formalization/20261203-handover.tar.gz) 的 SHA-256 为 `ab2b6de065615aefd2813f910bcab3a18072b763094fddcfb7c30ca56fbf2ab6`。将其解到新的仓外工作目录，按 `MANIFEST.json` 的逐文件 SHA-256 核对。包中的 `oq/` 对应独立 QA 工作树的根，`joint/` 对应联合 Lake 项目根，`generators/` 包含生成器。按[联合工程说明](formalization/joint/README.md)创建两侧环境，再放入候选源码。新建联合环境时，先用 `oq/` 中的新版 `materialize.py`，执行 `python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --joint .lake/mub6-upstream`。这项配置让当前 OQ 仓提供共享模块，解决旧配置下 `BasisModel`、`TaoOrthogonalityGraphData` 双重定义的问题。候选源码保存在快照中，常规库构建不会把它们当作已验证结果。
+3. **先验一组真实 Fourier 数据。** 在 QA 用仓规规定的 `qatlib-env` 调度定向 Lake 构建。先构建 `QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00`，排除 `FourierSeedReuse.center_bound` 和具名数据的首个错误，再构建同命名空间的 `Whole`。联合工程依次核 `MUB6Joint.FourierEnclosureGeometry`、`MUB6Joint.Mixed.FourierChecked` 和 `MUB6Joint.Mixed.Fourier97`。单独核 `MUB6Joint.Mixed.Greatest` 是否真的把两种局部证明接回任意完整基。上述目标在交接时仍是候选。混合消费者即使编译成功，也仍需填满全部种子、边界、转移和 Tao 字段。
+4. **首球从失败点恢复。** `Slab00_08` 的失败句是 `run_root_11_8 T5_8 suffix1996 = some suffix4622`。该五维格一次消费 2,626 个提示词。修订后的导出器按原 `stepH/kidsH` 的顺序切到下一层的 32 个子格。144 片的 326,422 个词已逐字节复验，聚合摘要仍为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`；33 片的 Lean 证明布局发生变化。先核 `MUB6Joint.Seed0Native.RecursiveBin`，再核 `MUB6Joint.Seed0Native.Slab00_08` 和 `MUB6Joint.Seed0Native.Whole`。包中 `prior-checked/` 保存先前通过但布局有变化的两个分片；`receipts/seed0-slab-proofs.json` 可核对具体版本。物理行从第 23 号批次续验，最终核 `Seed0PairRows.AllRows` 和 `MUB6Joint.CertifiedFirstSeed`。
+5. **其余分支按依赖接续。** Laurent 有序合并引理已通过。1.3 MB 单文件系数表在解释器内存上限处退出，快照中的 `SeedAtlasLaurentStages.Part00` 至 `Part34` 已按单独模块生成，尚待核验。先验 `QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasLaurentTable`，再验 `SeedAtlasSourceFourierBound`、联合工程的 `FourierPilot.Seed2728Physical`。Tao 原序从第 12 号批次续，源归档提交为 `42ef564d192b4b564f0f3aa0f49a6eee445e032d`。恢复球面作业前回读 18867 的历史，下一缺口为第 24 批 `[1210,1260)`。本机暖工作树仍可复用，先确认没有其他作业占用，再启动需要的单个目标。
