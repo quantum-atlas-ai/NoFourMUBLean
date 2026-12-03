@@ -185,5 +185,23 @@
         "MUB6Joint.SideSigns.Seed2634Lower": "adda24d772d92fdde7bd672a1ecea815646668ccf30aa94ab6aefb788c4d1688"
       }
     }
+  },
+  "compiled_consumers": {
+    "MUB6Joint.SideSigns.PilotNative": {
+      "stage": "source_matched_phase",
+      "theorems": {
+        "MUB6Joint.SideSigns.Pilot.matches_in_tube": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "94d1b48d272eaea5bda0cbd9ab060c1beafad62b79b0bffe92cac48e8c9c804c",
+      "olean_sha256": "a488b1625deff95d60afe55f3941fc99ce81a2502e4a1008eb35d6bb2b5b38e1",
+      "actual_imports": {
+        "MUB6Joint.SideSigns.Native": "ea4167327d2cfd971a3812aef8a24c772aa96a592f3baff5d325f3b57a7149e3",
+        "MUB6Joint.SideSigns.Pilot": "5f68477258ae24922c19caf06da906c10d5d9e0fd52344b462e5337eadf35575"
+      }
+    }
   }
 }
