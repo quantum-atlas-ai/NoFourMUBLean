@@ -202,6 +202,22 @@
         "MUB6Joint.SideSigns.Native": "ea4167327d2cfd971a3812aef8a24c772aa96a592f3baff5d325f3b57a7149e3",
         "MUB6Joint.SideSigns.Pilot": "5f68477258ae24922c19caf06da906c10d5d9e0fd52344b462e5337eadf35575"
       }
+    },
+    "MUB6Joint.SideSigns.MatchedCharts": {
+      "stage": "source_matched_phase",
+      "theorems": {
+        "MUB6Joint.SideSigns.Pilot.chart_of_hadamards": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "ed723b0d083b9622981b81f7a2fe32a6437f2f1567e35348b07f0857c98a9f24",
+      "olean_sha256": "6c4c44747b2a462652922da8f111b716e7e7a1cda42a030c6684989297fde8df",
+      "actual_imports": {
+        "MUB6Joint.SideSigns.PilotNative": "a488b1625deff95d60afe55f3941fc99ce81a2502e4a1008eb35d6bb2b5b38e1",
+        "MUB6Joint.Mixed.Group00Charts": "4eeb07c1aa209d11f9559fd5f95e2eb5e2918f8efc04413f0382d98e6da62ec5"
+      }
     }
   }
 }
