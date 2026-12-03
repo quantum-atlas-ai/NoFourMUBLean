@@ -10,14 +10,14 @@
 
 ## 12 月 4 日凌晨的本地验收点
 
-截至北京时间 03:37，完整基的最大元定理仍需种子图册、边界转移和 Tao 排除证书，尚未达到最终验收。
+截至北京时间 04:37，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
 
-| 对象 | Lean 已通过 | 本轮尚待核验 |
+| 对象 | Lean 已通过 | 尚待核验 |
 |---|---|---|
-| 四个 Fourier 种子 | 2346、2569、2598、2634 的仿射包络进入 Fourier 半径 7/40。对这四行的直接法向拟合，两个 π 端点、四个方向及 1/50 误差预算已通过内核。[原数据与内核回执](notes/fourier-normal-fits.json) | 对每颗整球排除四组基，再实例化 97 球。 |
-| SC175 | 收录的整数检查覆盖 44/144 个相位窗口，共 105,111 个原提示词。33 个窗口得到连续覆盖，其中 4 个已消去算子和半径前提。408 标签的原图通过了六团排除。[连续覆盖](notes/sc175-geometric-window-replay.json) · [原半径四窗口](notes/sc175-four-continuous-slabs.json) · [原图](notes/sc175-released-graph.json) | 剩余相位窗口和物理边上的内积排除。 |
-| 首球 | 原物理图的 741 行、274,170 对均已接入标签排除。两套树检查按原坐标去重共 81/144 片，其中 32 片为原几何构建的具名回执。[物理图](notes/seed0-physical-graph.json) · [树分片](notes/seed0-arithmetic-replay.json) | 全部树分片进入同一个整球排除定理。 |
-| Tao | M24 末两段原序候选已接到 775,680，封存的完整第 30 批止于 761,856。[末段](notes/tao-original-refinements/m24-final-two-original-ranges.json) · [整批回执](notes/tao-original-refinements/named-local-continuation.json) | 第 31 批的全层物理分类及后续细化。 |
+| 四个 Fourier 种子 | 四个原种子的整个仿射域已由 `Group00.original_tubes` 证明法向拟合误差不超过 1/50 弧度。真实 SC175 中的 `DirectTube.at_tangent` 已将总范数和切平面距离界换为四项发布半径。[四个原始标号和受测定理](notes/fourier-normal-fits.json) | 对四颗整球排除四组基，再扩展到 97 球。 |
+| SC175 | 已归档的整数检查覆盖 49/144 个相位窗口，共 128,631 个原提示词。33 个窗口已获连续覆盖，其中 4 个已消去半径和算子前提。原始 408 标签图上的六团排除已通过。[连续覆盖](notes/sc175-geometric-window-replay.json) · [四个原半径窗口](notes/sc175-four-continuous-slabs.json) · [原图](notes/sc175-released-graph.json) | 剩余相位窗口和物理边上的内积排除。 |
+| 首球 | 原图的 741 行、274,170 对均已接入标签排除。两套树构建的具名回执去重共 93/144 片，分别有 37 片和 73 片，其中 17 片相同。[原物理图](notes/seed0-physical-graph.json) · [原几何构建](notes/seed0-native-local-continuation.json) · [独立整数构建](notes/seed0-arithmetic-replay.json) | 全部树分片进入同一个整球排除定理。 |
+| Tao | M24 的全部 775,680 个原序候选和 9,611 个物理模板已接入 `All24.physical`。[原序回执与对象摘要](notes/tao-original-refinements/named-local-continuation.json) | 继续 M48、M96 和终止层。 |
 
 ## 本轮已经复验的进展
 
