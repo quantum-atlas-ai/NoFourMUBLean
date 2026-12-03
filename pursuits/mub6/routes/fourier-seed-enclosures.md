@@ -60,3 +60,9 @@ python3 -I -B -O pursuits/mub6/audit/fourier_seed_enclosures.py "$upstream" purs
 ```sh
 python3 -B pursuits/mub6/experiments/export_sc175_hint_parts.py "$upstream" "$output" --cell 0 3
 ```
+
+### SC175 发布图的六轮五着色覆盖
+
+从固定 `Rows2.lean` 的 407 个分支读出 408 行，正交图保留 44,124 个有向邻接位，互无偏图保留 109,600 个。按标签依次构造五色覆盖，每轮只保留上一轮未删去的标签。各轮开始时的大小为 408、182、131、98、57、35，第六轮后为空。合并可复用的色类得到 864 个独立集。
+
+Lean 已逐项核准所有独立集、互无偏图的对称性、各轮的标签和每条覆盖。169 个有限检查模块及其汇总均已编译。汇总定理 `ColorCertificate.source_cover` 使用 `propext`、`Quot.sound`，源码 SHA-256 为 `7e6c25d6c02b00880d165d62650f7106be1d59d370fdcde806fd4ff41e464caf`，编译对象为 `715a9d8897dbd6b8b8e7e33ffd6b097dc30048d70972f2953aac9140b81c8154`。生成器从上游提交 `827b48379b` 的图文件可逐字重建这批已验的 172 份 Lean 输入。原行函数与着色表的 Lean 等式、团排除及物理删边分别验收。[发布图着色生成器](../experiments/export_sc175_color_cover.py) · [有限结论](../sources/no-four-mubs/sc175/color/Whole.lean)
