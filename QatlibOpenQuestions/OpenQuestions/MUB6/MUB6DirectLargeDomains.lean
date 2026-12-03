@@ -1,5 +1,10 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectSemantics
-import Qatlib.Foundations.PureStateMath.Qubit
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectSemantics
+public import Qatlib.Foundations.PureStateMath.Qubit
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.UnbiasedBases.ExclusionCheck

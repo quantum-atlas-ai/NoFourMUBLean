@@ -1,10 +1,15 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator

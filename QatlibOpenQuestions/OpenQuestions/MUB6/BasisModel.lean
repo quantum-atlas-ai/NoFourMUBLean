@@ -1,4 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

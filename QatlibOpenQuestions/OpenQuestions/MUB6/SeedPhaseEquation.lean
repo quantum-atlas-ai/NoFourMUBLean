@@ -1,11 +1,16 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.PhaseTaylor
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.PhaseTaylor
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators

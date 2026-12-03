@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockDisplacement
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Tactic.NormNum
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockDisplacement
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

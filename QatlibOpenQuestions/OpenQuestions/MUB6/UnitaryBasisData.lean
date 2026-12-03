@@ -1,5 +1,10 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData
-import Mathlib.Analysis.CStarAlgebra.Matrix
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

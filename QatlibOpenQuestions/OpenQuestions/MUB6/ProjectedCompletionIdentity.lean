@@ -1,5 +1,10 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
-import Mathlib.Tactic.Abel
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix

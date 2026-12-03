@@ -1,8 +1,13 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators Matrix

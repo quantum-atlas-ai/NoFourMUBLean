@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.BasisModel
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.BasisModel
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

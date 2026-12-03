@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.DirectionSupport
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.NormNum
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.DirectionSupport
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators

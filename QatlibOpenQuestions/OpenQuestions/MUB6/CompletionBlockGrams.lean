@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Lean.Elab.Tactic.Omega
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

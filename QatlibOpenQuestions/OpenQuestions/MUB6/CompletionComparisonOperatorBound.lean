@@ -1,10 +1,15 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.CStarAlgebra.GelfandDuality
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+
+@[expose] public section
+
 open Qatlib.Concepts.ReferenceError.RefTraceError
 
 /-!

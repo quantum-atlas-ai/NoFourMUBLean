@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6RationalPhase
-import Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
-import Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6RationalPhase
+public import Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters
+public import Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
+
+@[expose] public section
+
 open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Certificate
 open Qatlib.Papers.MUBCompletion26.Completion.MUB6DirectCenters

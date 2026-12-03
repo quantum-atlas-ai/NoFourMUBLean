@@ -1,11 +1,16 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCellVelocityBounds
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinateNorm
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianDerivative
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
-import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.TaylorHelpers
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryVelocityNorm
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationNorm
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationContinuous
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCellVelocityBounds
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinateNorm
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianDerivative
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianSecondDerivative
+public import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.TaylorHelpers
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryVelocityNorm
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationNorm
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryAccelerationContinuous
+
+@[expose] public section
+
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

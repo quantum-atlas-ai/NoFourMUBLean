@@ -1,5 +1,10 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisData
-import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixBridge
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisData
+public import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixBridge
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix

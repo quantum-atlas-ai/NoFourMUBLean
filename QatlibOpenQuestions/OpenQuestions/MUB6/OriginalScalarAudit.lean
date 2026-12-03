@@ -1,6 +1,8 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Scalar obligations in the fixed MUB6 rounding manuscript
@@ -15,6 +17,8 @@ archive, blob `ad0b43e3dd96e93a29fa214d348036ccc12f0bba`, from the legacy
 they do not establish IEEE-754 semantics, execute the original source, or
 certify a global four-basis exclusion.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

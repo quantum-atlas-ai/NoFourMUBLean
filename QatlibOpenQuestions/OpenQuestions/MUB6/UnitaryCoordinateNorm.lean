@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinates
-import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryCoordinates
+public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
+
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

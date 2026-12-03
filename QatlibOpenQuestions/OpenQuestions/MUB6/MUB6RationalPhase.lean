@@ -1,5 +1,10 @@
-import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6PhaseEnclosure
-import Mathlib.Data.Rat.Cast.Order
+module
+
+public import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6PhaseEnclosure
+public import Mathlib.Data.Rat.Cast.Order
+
+@[expose] public section
+
 open Qatlib.Concepts.UnbiasedBases.ExclusionCheck
 
 namespace Qatlib.MUB6Phase.Exact

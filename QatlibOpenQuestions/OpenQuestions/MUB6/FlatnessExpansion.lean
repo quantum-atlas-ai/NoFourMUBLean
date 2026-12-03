@@ -1,5 +1,10 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

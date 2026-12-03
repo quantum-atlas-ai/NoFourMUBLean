@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Gauge
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Gauge
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 

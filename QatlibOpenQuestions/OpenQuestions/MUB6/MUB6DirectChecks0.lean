@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectPair
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectPair
+
+@[expose] public section
+
 namespace Qatlib.MUB6Phase.Exact
 
 set_option maxRecDepth 65536

@@ -1,8 +1,13 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectAllChecks
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectLargeDomains
-import Qatlib.Foundations.PureStateMath.Qubit
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectAllChecks
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectLargeDomains
+public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis

@@ -1,8 +1,13 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Data.Real.Sqrt
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 
