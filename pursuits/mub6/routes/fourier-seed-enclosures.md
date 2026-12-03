@@ -22,6 +22,8 @@ $$
 
 `Group00.centers` 对四行中的任意一行给出投影中心的平方范数界，调用它只需一个 `Fin 4` 下标。该定理及每一行的检查都在构建时审计公理。要把这个界用于实际匹配的 Hadamard 矩阵，还须证明其代表满足发布的相位包络，并在置换及绕数变换后调用 SC175。[实数中心界](../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedReuse.lean) · [四行数据及内核消费者](../../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 
+联合定理 `group00_near` 已在 Lean 4.35 通过公理审计。对以上四个种子中的任意一个，给定满足发布半径与法向误差界的 $w,Q,N$，它构造等价相位代表 $Z$ 与整数绕数 $M$，并证明 $\lVert h(Z-P_F+2\pi M)\rVert_F\le7/40$。该定理直接使用四条具体有理数检查。局部四基排除还需在相同工具链完成 SC175 的有限算术重放。匹配 Hadamard 代表进入该包络仍取决于原 C1。[四球包络定理](../formalization/joint/MUB6Joint/Mixed/FourierGroup00Bounds.lean) · [范数与坐标接合](../formalization/joint/MUB6Joint/Mixed/FourierChecked.lean)
+
 ## 全部种子的独立核验
 
 独立实现直接读取固定上游 Git 提交的证书。用 225 个行列矩形的二阶差分平方和除以 36，重算每个端点的投影范数平方，逐项重现全部 194 个值。四阶 Gram 矩阵的 388 个顺序主子式均为正。对外点使用相同的精确矩形算术，无需浮点优化器。[核验程序](../audit/fourier_seed_enclosures.py)
