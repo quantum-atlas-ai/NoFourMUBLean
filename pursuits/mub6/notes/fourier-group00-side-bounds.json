@@ -1,0 +1,38 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "generator": "pursuits/mub6/experiments/export_fourier_side_bounds.py",
+  "scope": "Strict lower bound on the signed 24-mode sine expression across each full source coordinate box.",
+  "seeds": {
+    "2346": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2346Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "3e7851cab94e9441ca36e66d0e4f555d7c7a0faf6abb48a5b7a84f2957223c7d",
+        "olean_sha256": "ad8f6d82ad9392707d6e6a1f56acead736f7210d67418189ac688364161f8cc9",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2346Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "e26bf49a9cdc5098d52b6cf33924ec8c34d16989fed23f4c3093869bd20eb42d",
+        "olean_sha256": "6693f587a3e892e7cb52c5acce466957abcf990a718083172c886eb45ecbeec0",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}
