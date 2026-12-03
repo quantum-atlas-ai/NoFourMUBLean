@@ -60,13 +60,19 @@
 
 在每个种子的原半径与四维框架上，四阶 Fourier–Taylor 展开给出全椭球上的 `seedR > 1/2` 精确算术界。最小下界约 0.52991，在原序 2728。计算计入 1,042 个实模式的舍入误差及五阶余项。全部 2,083 个 Laurent 系数由第二种整系数多项式算法独立核对，六个真实种子的张量还用直接频率求和复算。另一位复核者独立解析原文件，并在 2,775 个椭球上用 Gram 矩阵的张量幂复算全部端点，得到相同的 SHA-256。Lean 已验证源判别式的 Laurent 求值公式、把角度写成中心和框架位移的字符恒等式，以及从四阶矩推导整球下界的定理。2,775 条最终有理数端点的严格比较均通过内核，含第 2,728 条的全表最小性。全体种子的字符、张量与源参数还需在内核接合。这项结果针对 C1 的严格性分量；匹配分支和相位近似误差仍有各自的义务。[公式、结果和复算命令](routes/whole-atlas-discriminant.md)
 
+### Fourier 球的法向 Jacobian 下界
+
+发布证明给出的 Fourier 中心最小正奇异值为 $\sqrt{3}$。为将它填入 Fourier 边界球的 `hσF`，我们在 $6\times6$ 个相位坐标上使用六个一维实 Fourier 波的张量积。每个波可用整数表示，36 个一维投影的分母都整除 144。记 $G=2J^\top J$，其中 $J$ 对 15 个不同的行对取内积的一阶实部和虚部。[逐项复算](experiments/check_fourier_normal_spectrum.py)直接从这些行对构造全部 1,296 个矩阵元，验证 $G$ 的特征值 $0,6,18,24$，重数依次为 $15,4,12,5$。[发布证明中的谱与归一化](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/PhaseCover/theorems/XS_edge_side_orders/XS_transfer_no_sides/reference/W_REPORT.md)
+
+[Lean 矩阵分解](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalSpectrum.lean)逐项证明 $144(G-6I)$ 的秩一展开，再对任意与零模正交的实相位扰动 $v$ 推出 $6\lVert v\rVert_2^2\le v^\top Gv$。[水平空间的零模分解](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalDirections.lean)进一步证明，行和、列和为零时，仅须去掉四个指定的切向波就能应用该下界。接回发布代码的 `outNorm (Jac F6phase ν)` 仍需确认其复相位、行对计数和归一化。这个下界用于 Fourier 球的法向部分，完整的边界图及邻球转移仍有其他字段。
+
 ### 首球 Stage C 的实际边证书
 
 2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 15 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,494)`，合计 121,771 个不同标签对。八批新增的 100 个生产模块逐字节匹配固定验证输入，16 批回执的前驱摘要连续，212 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 15 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch015.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。同一运行的第 16 号批次曾切换到另一台运行机，启动阶段缺少第 15 号批次缓存的成功回执。前 16 批均有各自的具名编译对象和摘要；后续行按新取得的实际回执单独计数。
 
 第 16 号批次随后在本机受监督的 Lean 4.35 构建通过。14 个原序行模块覆盖第 494 至 507 行，批次汇总模块一并成功。15 个实际输出及所有传递项目源均已核对摘要，新增 7,007 个不同标签对。结合远端已验前缀，现有 17/35 批、508/741 行、128,778 个不同标签对。[本机接续回执](notes/seed0-pair-rows-local-continuation.json) · [第 16 号批次汇总](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch016.lean)
 
-第 17 至 21 号批次已在本机通过，覆盖 508 至 577 行。和前面各批取并集后，已验证 **22/35 批、578/741 行、166,753 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
+第 17 至 22 号批次已在本机通过，覆盖 508 至 591 行。和前面各批取并集后，已验证 **23/35 批、592/741 行、174,936 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
 
 ### Tao 特殊点的原格到连续分类
 
