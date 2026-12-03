@@ -277,6 +277,23 @@
       "actual_imports": {
         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515"
       }
+    },
+    "KernelAtlas.X.SC175.DirectTube": {
+      "stage": "native_radii",
+      "theorems": {
+        "NoFourMUBs.KernelAtlas.X.SC175.DirectTube.at_tangent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "fd9775632615e75c447a19e50938fdf17ce4a5874a5d8ce500a0eea3704163aa",
+      "olean_sha256": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f",
+      "actual_imports": {
+        "NoFourMUBs.X.SlabTube": "d86f5221e6cc870f6a554033dc044e173a21d9781a0d59d82be4c2781e420a00",
+        "KernelAtlas.X.StageC": "bb09ae444e1db032b346c1eecea7bdf999b9736b48fba00190046d6566d26155",
+        "KernelAtlas.X.SC175.T2Data": "f62125c47579e8e8a27da384b1dba5f21d8561e774940bd292de94188c16a8f4"
+      }
     }
   }
 }
