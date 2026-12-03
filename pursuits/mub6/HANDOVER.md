@@ -64,6 +64,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 对四个原中心的任意仿射参数框架，Lean 已构造通过两侧原盒的连续六阶复 Hadamard 矩阵族。结论在零点的一个邻域内成立，整颗发布半径内的延拓仍待证明。[定理与审计](notes/fourier-group00-physical-solutions.json)
 
+有理数相位、方向矩和五阶余项已接到真实 Fourier 判别式。定理 `FourierTableChecks.physical` 从同一行的各项精确算术检查，推出整个闭参数球上判别式严格大于 1/2。逐球算术继续按原坐标核验。[定理与前提](notes/fourier-rational-strictness.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
