@@ -28,3 +28,5 @@ python3 -B pursuits/mub6/experiments/check_atlas_strictness.py --seed 2728
 python3 -B pursuits/mub6/experiments/verify_atlas_strictness.py "$upstream"
 python3 -B pursuits/mub6/audit/whole_atlas_discriminant.py pursuits/mub6/sources/no-four-mubs/seed_atlas_certificate.json.gz
 ```
+
+Lean 4.35 已审计有理字符求值器 `FourierPhaseGrid.error`。四个实角分别满足绝对值不超过 4、模式总次数不超过 16 时，发布的 26 项计算、34 位网格与末次 50 位舍入得到的复数和真实字符相差至多 $2^{-29}$。其公理闭包为 `propext`、`Classical.choice`、`Quot.sound`。源码 SHA-256 为 `06d4e01d111a6e9191cf6ea56312050d6cbf80c31d55ac814883216b78504437`，编译对象为 `c4279d85aa1b42aea6fcb7858fece4d29d750b72f442e8cee0e9716f96cc5d54`。[有理求值与误差定理](../formalization/joint/MUB6Joint/FourierPhaseGrid.lean)
