@@ -26,7 +26,7 @@
 
 SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的物理检查。提交 `27e0228fec` 另已核验密集分片 `Cell00_03` 的 12,432 个原始提示词。分段解码等式只用 `propext`。同一分片的物理谓词 `sub2_0_3` 已在 Lean 4.35 的整数检查器通过，12 份子树证明合成原始整片检查，公理为 `propext`。四个 Fourier 球的局部排除还需要完整 SC175 半径定理。[密集分片回执](notes/sc175-cell00-03.json)[解码回执和复现命令](routes/fourier-seed-enclosures.md)
 
-首球整树已有 19 个不同的具名分片通过源码、编译对象及公理闭包复核。Lake 独立回读了这 19 组输入输出摘要。`Slab10_05` 对应仓内保留的 994 词版本，后续整树构建已复用匹配的源码。[逐片回执和生成布局](notes/seed0-native-local-continuation.json)
+首球整树已有 29 个不同的具名分片通过源码、编译对象及公理闭包复核。Lake 独立回读了这 29 组输入输出摘要。`Slab10_05` 对应仓内保留的 994 词版本，后续整树构建已复用匹配的源码。[逐片回执和生成布局](notes/seed0-native-local-continuation.json)
 
 四个发布种子 2346、2569、2598、2634 的原坐标、方阵行列式非零、朝向以及包络下标均已在 Lean 核对。`Pilot.rows_at_fourier` 证明向全图谱写入后能在这四个原位置逐项取回相应证书。`Pilot.greatest` 已通过内核与标准三公理审计，接受这份图谱并推出任意完整复正交基族的最大元 3。调用仍需共同的 SC175 排除、四个原球的匹配代表 C1、其余 2,771 个种子及边球、边界覆盖与转移、Tao 排除。[四个原参数图](formalization/joint/MUB6Joint/Mixed/ChartRows/Group00.lean) · [局部证书的全局调用](formalization/joint/MUB6Joint/Mixed/Group00Coverage.lean)
 
