@@ -79,5 +79,16 @@
   },
   "previously_checked_spheres": 854,
   "distinct_checked_spheres": 858,
-  "released_spheres": 2776
+  "released_spheres": 2776,
+  "indexed_at_source_radii": {
+    "module": "MUB6Joint.Mixed.Group00Caps",
+    "theorem": "MUB6Joint.MixedFourier.PilotCaps.covers",
+    "source_sha256": "0f2ea04cdef717317170cc20a0b961b1228862f87733ae28dabdfc7a974a27e5",
+    "object_sha256": "e9b8a1b427f29e21c78f5b4f63fb30421fe15ad019d768bf9d477bf827a6031a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
 }

@@ -36,7 +36,7 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 此前整片内核归约因内存限制失败的 SC175 `Cell00_04`，已在固定整数检查器上通过真正的 `sub2_0_4`。覆盖全部 5,107 个原提示词，仅依赖 `propext`。这里已经验到物理检查谓词。连续几何的 soundness 和完整 `Radius0175` 仍须在上游工程组合。[具名结果、摘要和复现命令](routes/fourier-seed-enclosures.md)
 
-四个 Fourier 种子的 180 个原球冠已经通过 Lean 的球面方向覆盖检查。种子 2346、2569、2598、2634 分别有 58、55、22、45 个球冠，其 `sphereCovered` 对任意正半径成立。四个定理都只用标准三公理，全部源码符合冻结清单。去重后的球面覆盖为 858/2,776。各球冠命中后转入邻球内部的证明仍需另外接合。[四球回执](notes/fourier-group00-boundary-spheres.json)
+四个 Fourier 种子的 180 个原球冠已经通过 Lean 的球面方向覆盖检查。种子 2346、2569、2598、2634 分别有 58、55、22、45 个球冠，其 `sphereCovered` 对任意正半径成立。四个定理都只用标准三公理，全部源码符合冻结清单。联合定理 `PilotCaps.covers` 已在四个包络各自原有的半径上给出相应球冠。去重后的球面覆盖为 858/2,776。各球冠命中后转入邻球内部的证明仍需另外接合。[四球回执](notes/fourier-group00-boundary-spheres.json)
 
 首球最后一批的 `physicalBatch034 : RowRange 730 11` 由第 730 至 740 行的 11 个具名定理合成。[最后 11 行与原批次的源及对象摘要](notes/seed0-final-pair-batch.json)
 
