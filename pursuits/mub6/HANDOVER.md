@@ -68,6 +68,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个原种子的精确标量余量均容纳中心误差 2⁻¹⁸ 和切向误差 1/1024，半径和最终法向预算分别保持原值。这项结论只涉及误差分配。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
 
+SC175 的统一定理 `Windows33.checked` 已按发布树的前两个根坐标组合 33 个具名物理分片，合计 56,678 个原始提示词，公理闭包为 `propext`。这 33 项给出相应坐标处的 `subL` 检查。另有单独通过的 `Cell07_07`，两者去重为 34/144 片、60,908 个提示词。四个 Fourier 包络的无条件排除仍需 SC175 全域证书。[33 片与实际导入对象](notes/sc175-windows33.json) · [独立 Lean 源码包](formalization/sc175-windows33.tar.gz)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
