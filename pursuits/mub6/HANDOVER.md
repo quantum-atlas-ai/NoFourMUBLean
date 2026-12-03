@@ -80,6 +80,8 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoReleased` 对发布的正交和互无偏两张位表直接给出 `NoTwoCliques`；818 个行表声明与固定源码逐字相同。将连续向量的内积条件转移到这两张位表仍需物理边界。[图定理与内核回执](notes/sc175-released-graph.json)
 
+四个原种子的八项侧块符号已由同一个 Lean 定理 `Pilot.signs` 组合，作用于各自的完整切向和法向误差盒。原几何中的 `original_signature` 将计算用的四相位表达式识别为真实三阶侧块的 `psi`。在给定 Hadamard、定相、原始角块和行列相位关系时，`matched_from_physical` 从两个严格符号推出匹配代表。[原始侧块、八个输入对象与公理审计](notes/fourier-group00-side-bounds.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
