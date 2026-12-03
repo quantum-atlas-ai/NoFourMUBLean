@@ -54,7 +54,7 @@ def release_graph(upstream):
             raise ValueError("unexpected number of adjacency bits")
         if any(not ((graph[j] >> i) & 1) for i, row in enumerate(graph) for j in bits(row)):
             raise ValueError("asymmetric released graph")
-    return orth, cross
+    return source, orth, cross
 
 
 def removal_rounds(orth, cross):
@@ -90,13 +90,30 @@ def lean_table(name, values):
             f"noncomputable def {name} (i : Nat) : Nat := ({name}Table.getD (i/16) #[]).getD (i%16) 0\n\n")
 
 
-def export(upstream, output):
-    orth, cross = release_graph(upstream)
+def standalone_project(output, source):
+    """Import the release's complete row functions in a Lean core project for an independent graph check."""
+    marker = b"set_option maxRecDepth 100000\n"
+    index = source.index(marker)
+    body = source[index:]
+    if b"def " in source[:index] or body.count(b"noncomputable def ") != 818:
+        raise ValueError("unexpected declarations in the published row module")
+    row_source = output / "KernelAtlas/X/SC175/Rows2.lean"
+    row_source.write_bytes('local notation "ℕ" => Nat\nnamespace NoFourMUBs.KernelAtlas.X.SC175\n'.encode() + body)
+    root = Path(__file__).resolve().parents[3]
+    shutil.copy2(root / "lean-toolchain", output / "lean-toolchain")
+    (output / "lakefile.toml").write_text('name = "Mub6ColorReplay"\ndefaultTargets = ["KernelAtlas"]\n'
+                                         '[[lean_lib]]\nname = "KernelAtlas"\n')
+
+
+def export(upstream, output, standalone=False):
+    source, orth, cross = release_graph(upstream)
     ranks, domains, masks, choices = removal_rounds(orth, cross)
     root = output / "KernelAtlas/X/SC175/ColorCertificate"
     root.mkdir(parents=True, exist_ok=False)
     tables = [("orth", orth), ("cross", cross), ("rankValue", ranks), ("domain", domains),
               ("mask", masks), ("choiceIndex", choices)]
+    if standalone:
+        standalone_project(output, source)
     data = HEADER + "".join(lean_table(name, vals) for name, vals in tables)
     (root / "Data.lean").write_text(data + f"def maskCount : Nat := {len(masks)}\n" + END)
     for src in sorted(STORED.glob("*.lean")):
@@ -116,5 +133,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream", type=Path, help="NoFourMUBs Git checkout containing the pinned release")
     parser.add_argument("output", type=Path, help="new destination for the generated KernelAtlas source tree")
+    parser.add_argument("--standalone", action="store_true",
+                        help="also emit the pinned row declarations and a dependency-free Lake entry point")
     args = parser.parse_args()
-    export(args.upstream, args.output)
+    export(args.upstream, args.output, args.standalone)

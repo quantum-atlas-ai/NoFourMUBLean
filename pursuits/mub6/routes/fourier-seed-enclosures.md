@@ -65,4 +65,14 @@ python3 -B pursuits/mub6/experiments/export_sc175_hint_parts.py "$upstream" "$ou
 
 从固定 `Rows2.lean` 的 407 个分支读出 408 行，正交图保留 44,124 个有向邻接位，互无偏图保留 109,600 个。按标签依次构造五色覆盖，每轮只保留上一轮未删去的标签。各轮开始时的大小为 408、182、131、98、57、35，第六轮后为空。合并可复用的色类得到 864 个独立集。
 
-Lean 已逐项核准所有独立集、互无偏图的对称性、各轮的标签和每条覆盖。169 个有限检查模块及其汇总均已编译。汇总定理 `ColorCertificate.source_cover` 使用 `propext`、`Quot.sound`，源码 SHA-256 为 `7e6c25d6c02b00880d165d62650f7106be1d59d370fdcde806fd4ff41e464caf`，编译对象为 `715a9d8897dbd6b8b8e7e33ffd6b097dc30048d70972f2953aac9140b81c8154`。生成器从上游提交 `827b48379b` 的图文件可逐字重建这批已验的 172 份 Lean 输入。原行函数与着色表的 Lean 等式、团排除及物理删边分别验收。[发布图着色生成器](../experiments/export_sc175_color_cover.py) · [有限结论](../sources/no-four-mubs/sc175/color/Whole.lean)
+Lean 已逐项核准所有独立集、互无偏图的对称性、各轮的标签和每条覆盖。169 个有限检查模块及其汇总均已编译。汇总定理 `ColorCertificate.source_cover` 使用 `propext`、`Quot.sound`，源码 SHA-256 为 `7e6c25d6c02b00880d165d62650f7106be1d59d370fdcde806fd4ff41e464caf`，编译对象为 `715a9d8897dbd6b8b8e7e33ffd6b097dc30048d70972f2953aac9140b81c8154`。生成器从上游提交 `827b48379b` 的图文件可逐字重建这批已验的 172 份 Lean 输入。[发布图着色生成器](../experiments/export_sc175_color_cover.py) · [有限结论](../sources/no-four-mubs/sc175/color/Whole.lean)
+
+`ColorCertificate.no_two_six` 已用原版的 `oR2`、`uR2` 行函数证明不存在两个交叉相容的六团。Lean 逐行比对 408 个标签，证明六个基向量的五种颜色必有重复，再按删除轮次排除两团。本项结论没有证书参数，公理为 `propext`、`Classical.choice` 和 `Quot.sound`。源码 SHA-256 是 `9e4690e8048e41c8f4051a7ed13c4ea3d4f0247a15d0bbdfbb3fd5000a919bc2`，对象是 `4f3bbb0a6d8add916c75f24f3b1b1826c9fc9cb8ef5a65bbb29e07b5205069f8`。独立工程保留上游全部 818 条行函数声明的字节，并以 Lean 核准的等式将其接入着色证书。SC175 的物理删边不等式和连续树分片仍须另验。[行函数比对](../sources/no-four-mubs/sc175/color/SourceRows.lean) · [六团排除](../sources/no-four-mubs/sc175/color/Six.lean)
+
+从固定上游重建下列独立目标可复核六团排除。省略 `--standalone` 时生成同一组着色证书模块，可放入已有完整上游工程并使用其原 `Rows2` 模块。
+
+```sh
+python3 -B pursuits/mub6/experiments/export_sc175_color_cover.py "$upstream" "$output" --standalone
+cd "$output"
+qatlib-env run -- lake build KernelAtlas.X.SC175.ColorCertificate.Six
+```

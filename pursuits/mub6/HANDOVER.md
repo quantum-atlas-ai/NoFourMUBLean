@@ -30,6 +30,8 @@ SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的�
 
 交接快照中的全部 35 个 Laurent 系数分片及汇总 `Table.real_modes` 已从冻结源码通过内核。对任意四个实弧度坐标，这个定理把原严格判别式等同于常数加成对 Laurent 模式的实部。审计公理为标准三项。每个真实参数椭球上的误差界和匹配代表仍需各自的证书。[判别式的精确展开](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentTable.lean)
 
+SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35 和公理白名单审计。它直接量化取值于 408 个原标签的两组各六个标签。六轮删除及 864 个独立色类足以排除所有交叉相容的正交六团。原图物理删边仍要证明，144 个相位树分片也须全部完成。[原图六团证书](routes/fourier-seed-enclosures.md)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
