@@ -34,6 +34,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 对 1,042 个实际 Fourier 模式，`SourceFourier.weight` 给出绝对系数总量 5,038,848。`SourceFourier.strict` 已核验从逐模式误差、径向上界、中心和各阶矩证书推出指定种子整个参数椭球上的原判别式严格大于 1/2。取这四个种子仍须逐个提供数值输入并核验匹配相位。[已审计的整椭球消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceFourierBound.lean)
 
+此前整片内核归约因内存限制失败的 SC175 `Cell00_04`，已在固定整数检查器上通过真正的 `sub2_0_4`。覆盖全部 5,107 个原提示词，仅依赖 `propext`。这里已经验到物理检查谓词。连续几何的 soundness 和完整 `Radius0175` 仍须在上游工程组合。[具名结果、摘要和复现命令](routes/fourier-seed-enclosures.md)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |

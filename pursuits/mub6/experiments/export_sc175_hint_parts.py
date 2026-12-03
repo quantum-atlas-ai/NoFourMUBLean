@@ -38,7 +38,7 @@ def released_words(source, a, b, split_text):
     return match[0], width, packed, words
 
 
-def traversal_boundaries(cd, stage, a, b, words):
+def traversal_cuts(cd, stage, a, b, words):
     """Replay the published checker traversal to select suffix offsets for the Lean proof."""
     position = 0
     children = {}
@@ -73,6 +73,12 @@ def traversal_boundaries(cd, stage, a, b, words):
         cuts.append(position)
     if position != len(words) or len(cuts) != 1729:
         raise ValueError("the original tree does not consume the published stream")
+    return cuts, children
+
+
+def traversal_boundaries(cd, stage, a, b, words):
+    """Select exactly the suffixes needed by the proofs of the published tree branches."""
+    cuts, children = traversal_cuts(cd, stage, a, b, words)
     return hint_boundaries(cuts, children, 257)
 
 
