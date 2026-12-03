@@ -72,6 +72,8 @@ SC175 的统一定理 `Windows33.checked` 已按发布树的前两个根坐标�
 
 原密集分片 (0,4) 的 5,107 个提示词已经接入连续几何。Lean 读取独立算术工程中同一个编译对象，在完整几何工程核验了 `Continuous.covered04`。几何定理通过三公理审计，从本地归档重建的几何源码与受测版本逐字相同。[重建入口](sources/no-four-mubs/materialize_sc175_windows.py) · [输入与审计](notes/sc175-geometric-window-replay.json)
 
+SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格。用固定源码逐项做精确有理数复算，36 个 Taylor 条目、算子误差标量和 36 行的行列对角占优不等式均成立。拆分器保留原表与阈值，为 36 个坐标生成独立 Lean 目标。完整奇异值定理以拆分后的内核回执为准。[有理数回执](notes/sc175-sigma-exact-margins.json) · [分片生成器](sources/no-four-mubs/split_sc175_sigma.py)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
