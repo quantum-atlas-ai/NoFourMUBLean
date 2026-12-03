@@ -327,6 +327,22 @@
         "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
         "KernelAtlas.X.SC175.DirectTube": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f"
       }
+    },
+    "MUB6Joint.Mixed.FourPlacedWindows": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.original_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "928c3569eaf7297ffbda083efdef50dd57c4130062682e88bdfbf9da040fb0b6",
+      "olean_sha256": "4bdab4c41b3078f51b16b2d9ded4d65e6048306fab5d7b40b0b132b76a48f800",
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlaced": "414818e6c9a7e2a19017f738504002e0a1274717a722a09e10429eb0049d1a29",
+        "KernelAtlas.X.SC175.PilotSlabBars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a"
+      }
     }
   }
 }
