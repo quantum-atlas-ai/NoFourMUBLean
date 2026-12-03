@@ -1,5 +1,10 @@
-import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem5Aux2
-import Mathlib.Tactic.NormNum
+module
+
+public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem5Aux2
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
 open Qatlib.Papers.QLinearODE17.TaylorAnalysis
 
 set_option autoImplicit false

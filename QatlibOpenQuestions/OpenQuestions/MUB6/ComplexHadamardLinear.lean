@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardTriple
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.ComplexHadamardTriple
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 

@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix

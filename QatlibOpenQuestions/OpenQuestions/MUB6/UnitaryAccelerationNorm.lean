@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
-import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
+public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

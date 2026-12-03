@@ -1,6 +1,11 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.DirectionSupport
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.DirectionSupport
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators Matrix

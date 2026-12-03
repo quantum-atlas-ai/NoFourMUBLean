@@ -1,8 +1,13 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.ComparisonProjectionPythagoras
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
-import QatlibOpenQuestions.OpenQuestions.MUB6.ProjectedCompletionIdentity
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.Abel
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.ComparisonProjectionPythagoras
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockGrams
+public import QatlibOpenQuestions.OpenQuestions.MUB6.ProjectedCompletionIdentity
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
+
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 
 set_option autoImplicit false

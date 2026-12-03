@@ -1,9 +1,14 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverse
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedCenterOperatorNorm
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverse
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedCenterOperatorNorm
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator

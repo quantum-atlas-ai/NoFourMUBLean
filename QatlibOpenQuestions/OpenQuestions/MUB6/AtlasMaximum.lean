@@ -1,4 +1,6 @@
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
+module
+
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
 
 /-!
 oq_supports: mub6
@@ -10,6 +12,8 @@ Transport arbitrary families in both directions, including all relative Gram
 entries, and use the known three-basis construction to identify exactly what
 four-basis exclusion would prove about the maximum.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

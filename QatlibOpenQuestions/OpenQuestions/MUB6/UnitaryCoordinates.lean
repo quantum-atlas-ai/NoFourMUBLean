@@ -1,5 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

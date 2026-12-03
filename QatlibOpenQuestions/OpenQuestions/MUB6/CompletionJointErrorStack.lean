@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionLowerRowsOperatorNorm
-import QatlibOpenQuestions.OpenQuestions.MUB6.FrobeniusOperatorProduct
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionLowerRowsOperatorNorm
+public import QatlibOpenQuestions.OpenQuestions.MUB6.FrobeniusOperatorProduct
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
 

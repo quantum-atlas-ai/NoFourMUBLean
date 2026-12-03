@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.FlatDirectionCertificate
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.FlatDirectionCertificate
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators

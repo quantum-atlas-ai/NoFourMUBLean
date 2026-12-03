@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.FlatnessExpansion
-import QatlibOpenQuestions.OpenQuestions.MUB6.NegativeWeights
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.Linarith
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.FlatnessExpansion
+public import QatlibOpenQuestions.OpenQuestions.MUB6.NegativeWeights
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators

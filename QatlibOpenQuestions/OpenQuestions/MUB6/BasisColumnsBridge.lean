@@ -1,8 +1,13 @@
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
-import Qatlib.Foundations.PureStateMath.Qubit
+module
+
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryBasisBridge
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6Model
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
+public import Qatlib.Foundations.PureStateMath.Qubit
+
+@[expose] public section
+
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 

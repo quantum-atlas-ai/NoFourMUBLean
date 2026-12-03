@@ -1,9 +1,14 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks0
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks1
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks2
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks3
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks4
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks5
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks0
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks1
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks2
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks3
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks4
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectChecks5
+
+@[expose] public section
+
 namespace Qatlib.MUB6Phase.Exact
 
 /-- Every ordered representative a<=b, INCLUDING repeated labels, was actually checked. -/

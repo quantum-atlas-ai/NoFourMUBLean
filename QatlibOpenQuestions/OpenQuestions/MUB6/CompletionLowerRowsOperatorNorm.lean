@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionBlockData
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator

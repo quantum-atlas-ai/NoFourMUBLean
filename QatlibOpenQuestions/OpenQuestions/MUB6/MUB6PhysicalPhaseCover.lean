@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectDomainEndpoint
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Qatlib.Foundations.PureStateMath.Qubit
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.MUB6DirectDomainEndpoint
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath

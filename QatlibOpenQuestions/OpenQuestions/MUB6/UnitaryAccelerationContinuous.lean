@@ -1,8 +1,13 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FunProp
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

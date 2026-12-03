@@ -1,14 +1,19 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverse
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
-import QatlibOpenQuestions.OpenQuestions.MUB6.ColumnFrameKernelComplement
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockData
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverse
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedColumnFrameInverseNorm
+public import QatlibOpenQuestions.OpenQuestions.MUB6.ColumnFrameKernelComplement
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped BigOperators Matrix Matrix.Norms.L2Operator

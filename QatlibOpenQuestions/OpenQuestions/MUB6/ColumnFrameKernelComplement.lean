@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Analysis.Normed.Lp.Matrix
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Subspace
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.Logic.Equiv.Fin.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Analysis.Normed.Lp.Matrix
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Subspace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix

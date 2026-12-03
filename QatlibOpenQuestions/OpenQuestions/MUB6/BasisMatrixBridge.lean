@@ -1,4 +1,9 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.BasisMatrixData
+
+@[expose] public section
+
 set_option autoImplicit false
 
 open scoped Matrix

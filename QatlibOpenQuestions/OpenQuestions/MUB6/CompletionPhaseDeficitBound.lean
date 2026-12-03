@@ -1,12 +1,17 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionDeficit
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockDisplacement
-import QatlibOpenQuestions.OpenQuestions.MUB6.ProjectedCompletionIdentity
-import QatlibOpenQuestions.OpenQuestions.MUB6.SeedOperatorBound
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionOperatorBound
-import QatlibOpenQuestions.OpenQuestions.MUB6.FrobeniusOperatorProduct
-import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionDeficit
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedBlockDisplacement
+public import QatlibOpenQuestions.OpenQuestions.MUB6.ProjectedCompletionIdentity
+public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedOperatorBound
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionOperatorBound
+public import QatlibOpenQuestions.OpenQuestions.MUB6.FrobeniusOperatorProduct
+public import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

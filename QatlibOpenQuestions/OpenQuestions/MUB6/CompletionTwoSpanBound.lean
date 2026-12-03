@@ -1,10 +1,15 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionComparisonPieces
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionJointErrorStack
-import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionPhaseDeficitBound
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionComparisonPieces
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionJointErrorStack
+public import QatlibOpenQuestions.OpenQuestions.MUB6.CompletionPhaseDeficitBound
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+
+@[expose] public section
+
 set_option backward.isDefEq.respectTransparency false
 open Qatlib.Concepts.SketchSpectral.EvenSvtCore
 open Qatlib.Concepts.SpectralSketch.SpectrumPerturb

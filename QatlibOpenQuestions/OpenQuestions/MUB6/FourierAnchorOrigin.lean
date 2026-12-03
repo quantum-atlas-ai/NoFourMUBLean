@@ -1,16 +1,19 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.QuadraticAlgebra.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Lean.Util.CollectAxioms
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public meta import Lean.Elab.Command
+public meta import Lean.Util.CollectAxioms
 
 /-!
 oq_supports: mub6
@@ -20,6 +23,8 @@ At the centre of the published Fourier edge chart the full phase array is
 the ring homomorphism evaluates ζ at exp(iπ/3).
 -/
 
+@[expose] public section
+
 set_option autoImplicit false
 set_option warningAsError true
 open scoped BigOperators Matrix
@@ -28,7 +33,7 @@ namespace Qatlib.MUB.FourierAnchorOrigin
 
 abbrev CycloSix := QuadraticAlgebra ℤ (-1) 1
 
-private def z : CycloSix := QuadraticAlgebra.omega
+def z : CycloSix := QuadraticAlgebra.omega
 
 noncomputable def zeta : ℂ := ⟨1/2, Real.sqrt 3/2⟩
 
@@ -65,7 +70,7 @@ private theorem embed_formula (x : CycloSix) : embed x = (x.re : ℂ) + (x.im : 
 /-- Fourier phase integer array, also used by the 31-row whole-ball checker. -/
 def powers (i j : Fin 6) : Nat := (i.val * j.val) % 6
 
-private def exactFourier (i j : Fin 6) : CycloSix := z ^ powers i j
+def exactFourier (i j : Fin 6) : CycloSix := z ^ powers i j
 
 noncomputable def fourier : Matrix (Fin 6) (Fin 6) ℂ := fun i j => embed (exactFourier i j)
 
@@ -78,8 +83,8 @@ theorem origin_indices :
     [powers 1 3, powers 1 4, powers 1 5, powers 2 3, powers 2 4, powers 2 5] =
       [3, 4, 5, 0, 2, 4] := by decide +kernel
 
-private def lo (i : Fin 3) : Fin 6 := i.castAdd 3
-private def hi (i : Fin 3) : Fin 6 := Fin.natAdd 3 i
+def lo (i : Fin 3) : Fin 6 := i.castAdd 3
+def hi (i : Fin 3) : Fin 6 := Fin.natAdd 3 i
 
 /-- The four blocks, in the row and column order of the edge certificate. -/
 noncomputable def E : Matrix (Fin 3) (Fin 3) ℂ := fun i j => fourier (lo i) (lo j)
@@ -191,8 +196,8 @@ def affineAtOne {R : Type*} [CommRing R] (w : R) : Matrix (Fin 6) (Fin 6) R :=
      1, 1, w^2, w^2, w, w;
      1, -1, w^2, -(w^2), w, -w]
 
-private def rowOrder : Fin 6 → Fin 6 := ![0, 3, 2, 5, 4, 1]
-private def colOrder : Fin 6 → Fin 6 := ![0, 3, 4, 1, 2, 5]
+def rowOrder : Fin 6 → Fin 6 := ![0, 3, 2, 5, 4, 1]
+def colOrder : Fin 6 → Fin 6 := ![0, 3, 4, 1, 2, 5]
 noncomputable def affineRows : Equiv.Perm (Fin 6) :=
   Equiv.ofBijective rowOrder (by decide +kernel)
 noncomputable def affineCols : Equiv.Perm (Fin 6) :=

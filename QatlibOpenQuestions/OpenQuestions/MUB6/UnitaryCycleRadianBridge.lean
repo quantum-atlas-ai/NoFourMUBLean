@@ -1,7 +1,12 @@
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryParameters
-import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryParameters
+public import QatlibOpenQuestions.OpenQuestions.MUB6.UnitaryRadianData
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace QatlibDev.OpenQuestions.MUB6

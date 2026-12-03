@@ -1,11 +1,15 @@
-import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
-import Qatlib.Foundations.PureStateMath.Qubit
+module
+
+public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+public import Qatlib.Foundations.PureStateMath.Qubit
 
 /-!
 oq_implements: mub6
 
 Six-dimensional four-basis reductions; this entry does not assert full exclusion.
 -/
+
+@[expose] public section
 
 open Qatlib.Concepts.UnbiasedBases.ThreeBasis
 open Qatlib.Foundations.PureStateMath
