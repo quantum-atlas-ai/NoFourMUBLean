@@ -1,12 +1,15 @@
 """Calculate outward rational errors of actual seed affine frames relative to the SC175 Fourier plane."""
 
 import argparse
+import ast
 from fractions import Fraction
 import gzip
 import hashlib
 import json
 from math import isqrt
 from pathlib import Path
+import re
+import tarfile
 
 from check_atlas_tangent_norms import read_atlas
 from check_seed_atlas_cap_rows import decode_dyadic
@@ -25,11 +28,25 @@ def dot(left, right):
 
 
 def fixed_axes():
-    sign = [1, -1]*3
-    alpha = [1, -2, 1]*2
-    beta = [1, 1, -2]*2
-    return [[Fraction(a*b, 6) for a in row for b in column]
-            for row, column in [(sign, alpha), (sign, beta), (alpha, sign), (beta, sign)]]
+    """Read all four 6 × 6 generators in the original SC175 integer-table order."""
+    archive = NOTES.parent / "sources/no-four-mubs/nofour-827b4837.tar.gz"
+    member = "kernel_atlas/lean/KernelAtlas/X/SC175/T2Data.lean"
+    with tarfile.open(archive) as source:
+        original = source.extractfile(member).read()
+    if hashlib.sha256(original).hexdigest() != "2a87c45670d1b271f53d5b5f45b8b53995fce7e1889371f8327a176e17adc054":
+        raise ValueError("unexpected released SC175 tangent data")
+    table = original.decode()
+
+    def field(name):
+        matches = re.findall(r"^  " + name + r" := (.+)$", table, flags=re.MULTILINE)
+        if len(matches) != 1:
+            raise ValueError(f"expected one original tangent field {name}")
+        return ast.literal_eval(matches[0])
+
+    offset, denominator, packed = field("OT"), field("DT"), field("TpL")
+    if (offset, denominator, len(packed)) != (2, 6, 144):
+        raise ValueError("unexpected tangent frame layout")
+    return [[Fraction(value-offset, denominator) for value in packed[36*k:36*(k+1)]] for k in range(4)]
 
 
 def residual(matrix, coordinates, axes):
