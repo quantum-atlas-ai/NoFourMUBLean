@@ -15,6 +15,7 @@ from materialize import COMMIT, prepare
 HERE = Path(__file__).resolve().parent
 PURSUIT = HERE.parents[1]
 sys.path.insert(0, str(PURSUIT / "experiments"))
+from export_sc175_color_cover import decode_graph, row_declarations, write_graph
 from project_sc175_arithmetic import GENERIC, declarations
 
 # Geometry imports in the compiled consumer. The arithmetic package owns the other KernelAtlas modules.
@@ -95,7 +96,22 @@ def materialize(destination: Path) -> None:
                 raise FileExistsError(target)
             shutil.copyfile(source, target)
 
+        kernels = geometry / "kernel_atlas/lean"
+        sc175 = kernels / "KernelAtlas/X/SC175"
+        original_rows = (sc175 / "Rows2.lean").read_bytes()
+        write_graph(kernels, decode_graph(original_rows))
+        (sc175 / "RowValues.lean").write_bytes(row_declarations(original_rows))
+        color = sc175 / "ColorCertificate"
+        lookup = color / "SourceRows.lean"
+        lookup_import = "import KernelAtlas.X.SC175.Rows2\n"
+        lookup_source = lookup.read_text()
+        if lookup_source.count(lookup_import) != 1:
+            raise ValueError("unexpected source row table import")
+        lookup.write_text(lookup_source.replace(lookup_import, "import KernelAtlas.X.SC175.RowValues\n"))
+        shutil.copyfile(HERE / "sc175/ReleasedGraph.lean", color / "Released.lean")
         names = ["KernelAtlas." + key for key in GEOMETRY]
+        names.append("KernelAtlas.X.SC175.RowValues")
+        names.extend("KernelAtlas.X.SC175.ColorCertificate." + path.stem for path in sorted(color.glob("*.lean")))
         config = geometry / "lakefile.toml"
         contents = config.read_text().replace('defaultTargets = ["NoFourMUBs.OQ.Global"]',
                                               'defaultTargets = ["SC175Consumer", "SC175Consumer.Windows33"]')

@@ -29,6 +29,11 @@ END = f"end {NAMESPACE}\n"
 def release_graph(upstream):
     """Walk the published binary lookup at the exact bit corresponding to each source label."""
     source = subprocess.check_output(["git", "-C", str(upstream), "show", f"{RELEASE}:{ROWS}"])
+    return decode_graph(source)
+
+
+def decode_graph(source):
+    """Check and decode the row file recovered from the pinned archive or Git tree."""
     if hashlib.sha256(source).hexdigest() != ROWS_SHA:
         raise ValueError("the published row file has a different SHA-256")
     text = source.decode()
@@ -90,15 +95,20 @@ def lean_table(name, values):
             f"noncomputable def {name} (i : Nat) : Nat := ({name}Table.getD (i/16) #[]).getD (i%16) 0\n\n")
 
 
-def standalone_project(output, source):
-    """Import the release's complete row functions in a Lean core project for an independent graph check."""
+def row_declarations(source):
+    """Retain the 818 original row functions, with their original namespace."""
     marker = b"set_option maxRecDepth 100000\n"
     index = source.index(marker)
     body = source[index:]
     if b"def " in source[:index] or body.count(b"noncomputable def ") != 818:
         raise ValueError("unexpected declarations in the published row module")
+    return 'local notation "ℕ" => Nat\nnamespace NoFourMUBs.KernelAtlas.X.SC175\n'.encode() + body
+
+
+def standalone_project(output, source):
+    """Import the release's complete row functions in a Lean core project for an independent graph check."""
     row_source = output / "KernelAtlas/X/SC175/Rows2.lean"
-    row_source.write_bytes('local notation "ℕ" => Nat\nnamespace NoFourMUBs.KernelAtlas.X.SC175\n'.encode() + body)
+    row_source.write_bytes(row_declarations(source))
     root = Path(__file__).resolve().parents[3]
     shutil.copy2(root / "lean-toolchain", output / "lean-toolchain")
     (output / "lakefile.toml").write_text('name = "Mub6ColorReplay"\ndefaultTargets = ["KernelAtlas"]\n'
@@ -106,7 +116,12 @@ def standalone_project(output, source):
 
 
 def export(upstream, output, standalone=False):
-    source, orth, cross = release_graph(upstream)
+    write_graph(output, release_graph(upstream), standalone)
+
+
+def write_graph(output, decoded, standalone=False):
+    """Emit the same graph certificate for either geometric or standalone use."""
+    source, orth, cross = decoded
     ranks, domains, masks, choices = removal_rounds(orth, cross)
     root = output / "KernelAtlas/X/SC175/ColorCertificate"
     root.mkdir(parents=True, exist_ok=False)
