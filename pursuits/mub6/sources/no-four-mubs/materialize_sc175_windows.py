@@ -98,7 +98,7 @@ def materialize(destination: Path) -> None:
         names = ["KernelAtlas." + key for key in GEOMETRY]
         config = geometry / "lakefile.toml"
         contents = config.read_text().replace('defaultTargets = ["NoFourMUBs.OQ.Global"]',
-                                              'defaultTargets = ["SC175Consumer"]')
+                                              'defaultTargets = ["SC175Consumer", "SC175Consumer.Windows33"]')
         old = 'name = "KernelAtlas"\nsrcDir = "kernel_atlas/lean"'
         if contents.count(old) != 1:
             raise ValueError("unexpected original kernel library layout")
