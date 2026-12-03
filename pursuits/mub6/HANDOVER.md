@@ -46,7 +46,7 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 四个原球的整球延拓已接上各自的法向基算子范数上界。Lean 核验了 `enclosure2346`、`enclosure2569`、`enclosure2598` 和 `enclosure2634`，从已验标量收缩条件推出各球的 `BoundedEnclosure` 接口，并对四项检查标准公理白名单。这个接口仍要求真实投影在整球上的 Jacobian 与残差界、中心物理解、二次项以及中心和切向误差。它们还须对这四个原始参数图分别构造。联合模块对象 SHA-256 为 `83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc`。[四个延拓定理](formalization/joint/MUB6Joint/Mixed/Group00FrameBound.lean)
 
-四个 Fourier 种子的全部 19 个同角转移（T0）已核验原始参数图。种子 2346、2569、2598、2634 各有 1、3、5、10 项。四个 `all_valid` 定理证明源与目标朝向一致、两球半径为正、框架列按原绕数对齐，且单位方向落在指定球冠时进入目标内部。将这些结果应用于球面覆盖使用的实际参数和索引，还需对齐两种球冠表示。[19 个源帽、目标球、绕数与 Lean 回执](notes/fourier-group00-same-corner.json)
+四个 Fourier 种子的全部 19 个同角转移（T0）已核验原始参数图。种子 2346、2569、2598、2634 各有 1、3、5、10 项。四个 `all_valid` 定理证明源与目标朝向一致、两球半径为正、框架列按原绕数对齐，且单位方向落在指定球冠时进入目标内部。联合定理 `AffineCaps.interiors` 已将这 19 个原球冠的 `Hits` 条件接到每个源球的真实半径，得到严格的目标内点和精确绕数等式。[19 个源帽、目标球、绕数与 Lean 回执](notes/fourier-group00-same-corner.json)
 
 四个 Fourier 种子的侧块定向检查中，种子 2346、2569 的右侧和下侧已经通过内核。每侧的 24 项有向正弦和在 4 个切向坐标和 9 个法向坐标的整个误差盒上严格大于 `1/20`。两个侧块使用相反的定向。逐种子的物理 Gram 解和 C1 匹配仍要接合。[原始角度导出、内核声明和公理闭包](notes/fourier-group00-side-bounds.json)
 

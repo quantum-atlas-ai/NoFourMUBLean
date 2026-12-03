@@ -339,5 +339,29 @@
         ]
       }
     }
+  },
+  "in_physical_coordinates": {
+    "PhysicalAffineCap": {
+      "source_sha256": "299b5be1e89c1e2e01b3e6aa127bf88635d3905ba695ee03c3285869b0e8f1fd",
+      "olean_sha256": "9a83901456b226a174abf351c86846c742c6864b130397ea56a66764b3934b23",
+      "axioms": {
+        "MUB6Joint.MixedFourier.AffineCaps.physical_interior": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Group00T0": {
+      "source_sha256": "9feb4f6c5bbc5152df702c1d3a24419f0f1227e48f3f6c4afbf532e405ce7461",
+      "olean_sha256": "cfd73814f0a509e51020fbed60758687f9c10b6546bc08d779b705ce39095dd8",
+      "axioms": {
+        "MUB6Joint.MixedFourier.AffineCaps.interiors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
   }
 }
