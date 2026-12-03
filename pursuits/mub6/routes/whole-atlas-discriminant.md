@@ -30,3 +30,7 @@ python3 -B pursuits/mub6/audit/whole_atlas_discriminant.py pursuits/mub6/sources
 ```
 
 Lean 4.35 已审计有理字符求值器 `FourierPhaseGrid.error`。四个实角分别满足绝对值不超过 4、模式总次数不超过 16 时，发布的 26 项计算、34 位网格与末次 50 位舍入得到的复数和真实字符相差至多 $2^{-29}$。其公理闭包为 `propext`、`Classical.choice`、`Quot.sound`。源码 SHA-256 为 `06d4e01d111a6e9191cf6ea56312050d6cbf80c31d55ac814883216b78504437`，编译对象为 `c4279d85aa1b42aea6fcb7858fece4d29d750b72f442e8cee0e9716f96cc5d54`。[有理求值与误差定理](../formalization/joint/MUB6Joint/FourierPhaseGrid.lean)
+
+## 匹配代表的侧块取向
+
+对首行、首列均为 1 的三阶单位相位块，`SideSigns.spectrum` 把 permanent 乘行列式平方、再乘全体分量乘积的共轭所得复数的虚部，精确写为 24 个正弦之和。定理对四个自由弧度坐标的任意实数取值成立。Lean 使用原有 Laurent 有序合并证明共轭差的系数恒等式，公理审计只列出 `propext`、`Classical.choice` 和 `Quot.sound`。本次源码 SHA-256 为 `3dd6aff63e8530d32e6f26ec6fac753d852ad66ddd6f2a12de9a4496166d4ed3`，编译对象为 `2c073e6836f60fbc87d09decedf51cb0ad46690fd56d2ebcf9525959458cfd4c`。四个种子各自两个侧块在整个包络上的符号界仍需逐项核验。[频率表和精确展开](../formalization/joint/MUB6Joint/SideSigns/Spectrum.lean)
