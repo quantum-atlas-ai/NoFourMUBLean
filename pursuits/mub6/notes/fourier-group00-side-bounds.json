@@ -34,5 +34,17 @@
         ]
       }
     }
+  },
+  "physical_signature_2346": {
+    "theorem": "MUB6Joint.SideSigns.physical2346",
+    "source": "pursuits/mub6/formalization/joint/MUB6Joint/SideSigns/Seed2346.lean",
+    "source_sha256": "8d2cfa45195941a3f8bd9d6f6b1f57eb4b7ca3b05eae0b0c1d56beb101089ab4",
+    "olean_sha256": "d831ec56cae0ba77fea29d627e946aa7f85a233310439437966ba5eaf7914181",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement": "The imaginary part of the physical dephased signature exceeds 1/20 on the right and is less than -1/20 below throughout the released tangent/normal box."
   }
 }
