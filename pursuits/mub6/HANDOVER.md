@@ -28,6 +28,8 @@ SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的�
 
 四个发布种子 2346、2569、2598、2634 的原坐标、方阵行列式非零、朝向以及包络下标均已在 Lean 核对。`Pilot.rows_at_fourier` 证明向全图谱写入后能在这四个原位置逐项取回相应证书。`Pilot.greatest` 已通过内核与标准三公理审计，接受这份图谱并推出任意完整复正交基族的最大元 3。调用仍需共同的 SC175 排除、四个原球的匹配代表 C1、其余 2,771 个种子及边球、边界覆盖与转移、Tao 排除。[四个原参数图](formalization/joint/MUB6Joint/Mixed/ChartRows/Group00.lean) · [局部证书的全局调用](formalization/joint/MUB6Joint/Mixed/Group00Coverage.lean)
 
+交接快照中的全部 35 个 Laurent 系数分片及汇总 `Table.real_modes` 已从冻结源码通过内核。对任意四个实弧度坐标，这个定理把原严格判别式等同于常数加成对 Laurent 模式的实部。审计公理为标准三项。每个真实参数椭球上的误差界和匹配代表仍需各自的证书。[判别式的精确展开](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentTable.lean)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
