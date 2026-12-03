@@ -12,9 +12,9 @@
 
 提交 `c57d9f64b1` 的联合定理 `group00_near` 已把上述四个种子的整个仿射包络送入 SC175 的半径 `7/40`。Lean 对每个包络内的真实相位阵构造等价代表及整数绕数，并核准三条标准公理。SC175 的 144 个发布子证书已按原证明声明拆为独立模块。其中 `Cell00_00` 已在 4.35 工具链编译成功。四球的无条件局部排除仍待其余有限证书和上游汇总定理构建。生成器可以从固定来源逐字节复现 Group00。97 个候选见证的全部字段和下标亦与交接快照一致。[几何定理](formalization/joint/MUB6Joint/Mixed/FourierGroup00Bounds.lean) · [有限证明拆分](sources/no-four-mubs/materialize.py) · [有理数见证导出](experiments/export_fourier_seed_enclosures.py)
 
-在 `29d203062a`，Lean 从有理数 Gram 见证推出混合种子证书的列范数与 Frobenius 范数界。`checked_seed` 用原参数图、C1 和公共 Fourier 排除构造真正的 `Mixed.SeedBallCert`。在 `78b03b38cd`，`greatest_of_covers` 的结论已核对为完整复正交基族可达个数的最大元 3。其声明仍有六项输入：2,775 个种子证书、一个边球证书、两类边界覆盖及转移、Fourier 锚点、Tao 排除。两项构造的传递公理均在标准三公理白名单内。[混合种子](formalization/joint/MUB6Joint/Mixed/FourierChart.lean) · [全局消费者的完整声明](formalization/joint/MUB6Joint/Mixed/Greatest.lean)
+在 `29d203062a`，Lean 从有理数 Gram 见证推出混合种子证书的列范数与 Frobenius 范数界。`checked_seed` 用原参数图、C1 和公共 Fourier 排除构造真正的 `Mixed.SeedBallCert`。在 `78b03b38cd`，`greatest_of_covers` 的结论已核对为完整复正交基族可达个数的最大元 3。调用时仍需提供 2,775 个种子证书、一个边球证书、两类边界覆盖及转移、Fourier 锚点、Tao 排除。两项构造的传递公理均在标准三公理白名单内。[混合种子](formalization/joint/MUB6Joint/Mixed/FourierChart.lean) · [全局消费者的完整声明](formalization/joint/MUB6Joint/Mixed/Greatest.lean)
 
-首球物理删边已通过第 26 号批次，连续覆盖 648/741 行和 209,628 个无序标签对。下一批从第 648 行开始。Tao 的 24 等分层已通过第 15 号批次，候选连续覆盖 `[0,393216)`，物理模板覆盖 `[0,4992)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
+首球物理删边已通过第 27 号批次，连续覆盖 662/741 行和 218,791 个无序标签对。下一批从第 662 行开始。Tao 的 24 等分层已通过第 16 号批次，候选连续覆盖 `[0,417792)`，物理模板覆盖 `[0,4992)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
 
 首球的 `MUB6Joint.Seed0Native.Slab00_08.checked` 已通过内核和三公理审计。原第 `(11,8,8)` 个密集格的 32 个子证明按五层 `Option.bind` 的实际中间后缀合成。此分片源码与编译对象的 SHA-256 分别为 `9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825` 和 `6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174`。从冻结来源重新生成的 144 个分片仍包含原来的 326,422 个提示词，聚合 SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。33 个密集分片采用子证明合成，其余 111 份源码与快照逐字相同。整树验收以 `Seed0Native.Whole` 和物理消费定理为准。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_08.lean) · [子证明合成引理](formalization/joint/MUB6Joint/HintSteps.lean)
 

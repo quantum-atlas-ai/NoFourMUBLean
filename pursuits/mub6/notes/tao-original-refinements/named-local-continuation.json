@@ -69,7 +69,9 @@
     "QatlibOpenQuestions/OpenQuestions/MUB6/TaoProfiles/Level24From4608.lean": "964e5cf9236942670fba74c1957fda6c40c7291d7674671096b84948315c6061",
     "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Adapter24From4608.lean": "7a3f59da6cc3659fff17d3ca703fef260ccc9cdac2b4bbc0dba8438df229e8bd",
     "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range24From368640.lean": "c4ba03b03749a0fea085d56b84773ffd46db9dea97807d5aaa4e7a8cc1a160c2",
-    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range24From380928.lean": "b61454908cd264af44bf449f1def049d77947592f1a4901e3b689cbaf862b6f5"
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range24From380928.lean": "b61454908cd264af44bf449f1def049d77947592f1a4901e3b689cbaf862b6f5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range24From393216.lean": "409fde4d2a2efe780bab86415037d00dbfb08836f428ade396068c03654c40aa",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range24From405504.lean": "3df26e0808c1e9584505ae5fbc4bbb27e3b2d851a9865d8f44fd11fbaa5834fe"
   },
   "batches": [
     {
@@ -271,6 +273,26 @@
           "source_sha256": "7a3f59da6cc3659fff17d3ca703fef260ccc9cdac2b4bbc0dba8438df229e8bd",
           "olean_bytes": 157496,
           "olean_sha256": "1f9fdca9913f2791b657a9a29f45cc5636de0fb31f476e1c351a008d920e762e"
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "level": 24,
+      "start": 393216,
+      "stop": 417792,
+      "outputs": [
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From393216",
+          "source_sha256": "409fde4d2a2efe780bab86415037d00dbfb08836f428ade396068c03654c40aa",
+          "olean_bytes": 231320,
+          "olean_sha256": "fe721b0f29192f27178dcce6ef11ce28e254f7c7c6b9ba3228d42c2b479b5617"
+        },
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From405504",
+          "source_sha256": "3df26e0808c1e9584505ae5fbc4bbb27e3b2d851a9865d8f44fd11fbaa5834fe",
+          "olean_bytes": 231320,
+          "olean_sha256": "add3807008ae34b740dc1a9f0031b0435d0362f67462d3a6d98f8251ca2b0c59"
         }
       ]
     }
