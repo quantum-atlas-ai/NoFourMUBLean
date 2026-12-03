@@ -50,6 +50,53 @@
         "KernelAtlas.Bins": "3bbe4b4f99d99e87e6e37f75e01e797fd95ea587bb598f13fa85ef289ac1e730"
       },
       "domain": "Each source window and normalized real phases; the Stage C operator and geometric parameters obey the original published bounds."
+    },
+    "SC175Consumer.Windows33": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.Windows33.covered",
+      "source_sha256": "8bee3de6b24a18ed1815b55b474c7646c3cb0fc6bfdb10b6093410066322e8b3",
+      "olean_sha256": "df717490914c4ad08cec026a7de0565183b37689c78d30eb966a78149caf496a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "arithmetic_module": "KernelAtlas.SC175Replay.Windows33",
+      "actual_imported_olean_sha256": "44c3df9e79864b8cf883f58a019a452af5b965f406da3afb2c9ba6d658408fe3",
+      "numeric_source_modules_in_setup": 187,
+      "geometry_sources_reproduced": {
+        "NoFourMUBs.Transfer": "363fbd6bc5cfddf5076a59a04ff06a8a3e844efc5c6bb2e4e2f2413bf0543a1d",
+        "NoFourMUBs.StageC.Single": "1c2849ef4ad87c6574345bf5f5b693c1bd19435ddd81350a4b88908703eeb252",
+        "NoFourMUBs.StageC.Scalar": "6be2cd0ad465a6f60c9b8cdf0c10d07fe5cb87b4a4f6e78a117eaedfd1251de0",
+        "NoFourMUBs.StageC.Linear": "df3301572159aada5fa22d4b3da297eae56f45a98835fc3b55bd9d8d61daa45b",
+        "NoFourMUBs.StageC.Joint": "31a66a43493e0348fc5d8857320617559f994b8886ec51eb8ba0947613c4e94e",
+        "NoFourMUBs.StageC.Interface": "40c0923ef2cd948d03d607a17db7a025af59a467a68b0f52c18700b8163c1d1b",
+        "NoFourMUBs.StageC.Edge": "72f40c08796ffa54097e382025e454e97ef8d54404ef70dc629f4213ce2e0e17",
+        "NoFourMUBs.StageC.Cover": "751f61ebb01fbe978ef85174e99877a725a96f7f420831e26f55d2b3ebabd6f3",
+        "NoFourMUBs.StageC.Cert": "a5ab2271a0c454b885567a472173830f4508af7f13d289f8b1028000011657ea",
+        "NoFourMUBs.StageC.Bins": "6355b7019f8347af984cc7d39adbd47cac04afe0236af673cf28a46637324b4b",
+        "NoFourMUBs.StageC.Basic": "2d48396f83d587f5bb91e4a36827550068882e8a6718d6ddeb65ae4fec61608c",
+        "NoFourMUBs.StageC.Assembly": "03837b3a90e883f6aefd4c650b8b6cfc2e1909bf639975ba3e1e0d8603e1f5e2",
+        "NoFourMUBs.Skeleton": "9b65acfe3292545bf3388c99d0bf173ea89ca32cd7990945cabc4ceb5373df90",
+        "NoFourMUBs.Record": "12dc06c9237e26d13023e8b2051da9bc746433fef6f43168f8a2fa94fc32c874",
+        "NoFourMUBs.NormalBound": "90368f78c1e8a96f906b20177a177d1e29735cf316ac8e6654ec6f8fec34688f",
+        "NoFourMUBs.Lib.Hadamard": "7e87d7f6d5826777b1231b712f438afa87d9c3a6783a3cb2f3e9fb5a0b158a85",
+        "NoFourMUBs.Invariance": "c9c83779fed6b482d7aec5dd9625db34a767f96dea06f09c91a43d8aa084ca4c",
+        "NoFourMUBs.Horizontal": "ed0219ae53432025dc4edbd8dd365e5e1a21641d0043d42d5ee67d181cf4deee",
+        "NoFourMUBs.Basic": "ddb39cb9288ab32df62a0afdfbb4df1767c3f254641c619777197ac48c0a1a43",
+        "KernelAtlas.X.SC175.T2Data": "c4e03b10bdc6b43c1f8b6c0a1010fb48e6d16132bb58d9cef37cfbe69fde3765",
+        "KernelAtlas.X.SC175.L2Data": "7453498b3e324405ec25dca4be7ec42f28abbb517629113bdf6b327fc33ac43f",
+        "KernelAtlas.X.SC175.Data": "b89d09d4f72475ed428ee199c31b83c460b6f7f409850ffee2c6997c0c237532",
+        "KernelAtlas.Trig": "6081d28f1a54a840195663d619078f0d1ee745ad5d008e9cb27d81d9965ba8a3",
+        "KernelAtlas.Tangent2S": "d67ac47925ba8d119de404e204270c904e927f8c7360650fd49ba5974e387e06",
+        "KernelAtlas.Tangent2L": "7a42ff91c216c5e7a39db8bb50b43cfdbd6bac14e6a6f94b3eefebbb843dbece",
+        "KernelAtlas.Tangent2K": "a90c71a24d84e125e23a7091eb6de070fc8149cbfcd5c11875fe511ceb2b82ed",
+        "KernelAtlas.Tangent2": "4263b8b54939d20723e54a4654bb0cd69adc13bdaafd4c87c160ce8f227441ca",
+        "KernelAtlas.Tangent": "d9b1b551be7ab89807f4f1d178d249f2cf74b80cc024c727c4e5af85e84bae85",
+        "KernelAtlas.Tables": "aa5ceaa0f79c05e884f4e847ec4cce8290f1015f1e591ff7aa7799171aad479a",
+        "KernelAtlas.Labels": "e2da49966cf08b635fb90f446ae0977b140adef3c0641edea8b359ec58751963",
+        "KernelAtlas.Bins": "3bbe4b4f99d99e87e6e37f75e01e797fd95ea587bb598f13fa85ef289ac1e730"
+      },
+      "domain": "Each source window and normalized real phases; the Stage C operator and geometric parameters obey the original published bounds."
     }
   }
 }
