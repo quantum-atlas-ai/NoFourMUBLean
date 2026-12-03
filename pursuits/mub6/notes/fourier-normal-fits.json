@@ -294,6 +294,22 @@
         "KernelAtlas.X.StageC": "bb09ae444e1db032b346c1eecea7bdf999b9736b48fba00190046d6566d26155",
         "KernelAtlas.X.SC175.T2Data": "f62125c47579e8e8a27da384b1dba5f21d8561e774940bd292de94188c16a8f4"
       }
+    },
+    "MUB6Joint.Mixed.SourceTube": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.fitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "9125cd21998f98ea0feb8110bc9e41cf35659fd9880711adfc9321101057aabc",
+      "olean_sha256": "3678eab0ebc4b06383d9fde10242d7d550fea687d5a3ecb02064944bb88f7282",
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourierGroup00Bounds": "0c5f93f3c5621ae95354a62596944f2fd175de9200ad26d758f2f606efcc2200",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Core": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
+      }
     }
   }
 }
