@@ -20,6 +20,10 @@ qatlib-env --project . run -- lake build MUB6Joint
 
 联合锁中的 12 个 Git 包已与两份源锁逐一核对。锁定 Lean 4.35 的具名构建 `MUB6Joint.FirstSeed` 已通过。它实际生成原版 `NoFourMUBs.SeedAtlas.Cert` 及首球适配的编译对象，`first_hC1` 公理闭包通过白名单检查。整体最大数的两个定理仍以全域证书为参数。[当前研究 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
 
+## 分片重放 SC175
+
+在新目录解包时可使用 `materialize.py --joint --split-sc175 <目录>`。程序核对固定发布的十二个原文件，把每个提示定义与其 `by decide +kernel` 证明放入一个可单独构建的模块，再由原模块导入。十二个原文件的声明均可逐字拼回。联合工程中可单验 `KernelAtlas.X.SC175.Subslabs.Cell00_00`，全量入口仍是 `NoFourMUBs.X.Radius0175`。第一个子格已通过具名 Lean 4.35 构建。完整 SC175 排除还需要其余子格、图证书及最终消费者的回执。
+
 ## 混合图谱的局部排除与全局接口
 
 `phase_close` 处理发布包络中的任意相位矩阵。它把中心、切向和法向的范数界合成一个 `7/40` 界，并同时给出 Fourier 代表的行列置换与整数绕数。两重有限求和分别沿其行、列双射换元。[包络几何证明](MUB6Joint/FourierEnclosureGeometry.lean)

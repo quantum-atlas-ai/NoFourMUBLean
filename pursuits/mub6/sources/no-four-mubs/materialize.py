@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tarfile
@@ -26,7 +27,57 @@ def joint_lakefile(config: str) -> str:
     return prefix.rstrip() + "\n"
 
 
-def prepare(target: Path, native: bool = False, joint: bool = False) -> None:
+SC175_DIGEST = "816d8355654affd73c5eebabad3f6bfa6465660f349d07383d5978d6e4464bfc"
+
+
+def split_sc175(root: Path) -> None:
+    """Give the 144 released hint checks independent module targets, preserving their declarations."""
+    base = root / "kernel_atlas/lean/KernelAtlas/X/SC175"
+    slabs = [(base / f"H2Slab{i:02d}.lean").read_bytes() for i in range(12)]
+    digest = hashlib.sha256()
+    for raw in slabs:
+        digest.update(len(raw).to_bytes(8, "big"))
+        digest.update(raw)
+    if digest.hexdigest() != SC175_DIGEST:
+        raise ValueError("SC175 slab sources differ from the pinned release")
+
+    ending = b"end NoFourMUBs.KernelAtlas.X.SC175\n"
+    cells = {}
+    wrappers = {}
+    for i, raw in enumerate(slabs):
+        starts = list(re.finditer(rb"^noncomputable def hs_(\d+)_(\d+) : ", raw, re.M))
+        if [(int(m[1]), int(m[2])) for m in starts] != [(i, j) for j in range(12)]:
+            raise ValueError(f"unexpected hint definitions in slab {i}")
+        header = raw[:starts[0].start()]
+        stop = len(raw) - len(ending)
+        offsets = [m.start() for m in starts] + [stop]
+        imports = []
+        blocks = []
+        for j, (lo, hi) in enumerate(zip(offsets, offsets[1:])):
+            block = raw[lo:hi]
+            proof = (f"theorem sub2_{i}_{j} : subL cfg t2cfg (leafLH labs2 labT2 408) "
+                     f"T1_{i} T2_{j} L3 L4 L5 hs_{i}_{j} = true := by decide +kernel\n").encode()
+            if block.count(proof) != 1 or block.count(b"\ntheorem ") != 1:
+                raise ValueError(f"unexpected proof for SC175 cell {i}, {j}")
+            name = f"Cell{i:02d}_{j:02d}"
+            cells[base / "Subslabs" / (name + ".lean")] = header + block + ending
+            imports.append(f"import KernelAtlas.X.SC175.Subslabs.{name}\n")
+            blocks.append(block)
+        if header + b"".join(blocks) + ending != raw:
+            raise ValueError(f"SC175 slab {i} could not be recovered byte for byte")
+        wrappers[base / f"H2Slab{i:02d}.lean"] = "".join(imports).encode()
+
+    for path, data in cells.items():
+        if path.exists() and path.read_bytes() != data:
+            raise ValueError(f"conflicting SC175 source: {path}")
+    (base / "Subslabs").mkdir(exist_ok=True)
+    for path, data in cells.items():
+        path.write_bytes(data)
+    for path, data in wrappers.items():
+        path.write_bytes(data)
+
+
+def prepare(target: Path, native: bool = False, joint: bool = False, split: bool = False) -> None:
     if native and joint:
         raise ValueError("joint builds use the OQ Lean 4.35 toolchain")
     if target.exists():
@@ -73,6 +124,8 @@ def prepare(target: Path, native: bool = False, joint: bool = False) -> None:
         mathlib = "51e6992efd06126df61a496bebf8f49482a4e129" if native else MATHLIB
         if pins["mathlib"] != mathlib or pins["hadamard6_formal"] != HADAMARD:
             raise ValueError("manifest does not match the research pins")
+        if split:
+            split_sc175(root)
         root.rename(target)
 
 
@@ -82,5 +135,6 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--joint", action="store_true", help="use shared support modules from the OQ checkout")
     modes.add_argument("--native", action="store_true", help="use the upstream compiler and dependency locks")
+    parser.add_argument("--split-sc175", action="store_true", help="compile each original SC175 sub-slab separately")
     args = parser.parse_args()
-    prepare(args.target.resolve(), native=args.native, joint=args.joint)
+    prepare(args.target.resolve(), native=args.native, joint=args.joint, split=args.split_sc175)
