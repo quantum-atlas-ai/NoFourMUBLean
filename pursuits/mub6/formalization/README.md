@@ -27,4 +27,6 @@ qatlib-env run --jobs 1 --lean-threads 1 --no-prepare -- lake --no-build lean .l
 
 ### 两个依赖全量数值作业的下游消费者
 
-[TaoSourceObstruction.lean](TaoSourceObstruction.lean) 读取后三级生成的 `TaoRefinedSuite.Terminal`，将任意六个平坦无偏向量逐个送入真实标签球，再排除正交六元组。[Seed0SourceLabelObstruction.lean](Seed0SourceLabelObstruction.lean) 读取 `Seed0PairRows.AllRows` 与全体着色证明，结论量化每列都在实际种子零标签球中的两组向量。生成模块的确切名字与源 SHA 在对应清单中。两份下游源的完整验收都要求实际导入生成模块，再运行严格公理检查。目前保留为待核接合点。[Tao 56 批](../notes/tao-original-refinements/README.md) · [种子零 35 批](../notes/seed0-physical-row-runs.md) · [具体着色输入](../notes/seed0-physical-coloring-verification.json)
+[首球标签定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SourceLabelObstruction.lean)已在本地导入 `Seed0PairRows.AllRows` 和原着色，通过 Lean 4.35 及三公理审计。它排除两组向量均落在 741 个原标签球中、各自正交且彼此互无偏的情形。可按模块名 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SourceLabelObstruction` 构建。源码、编译对象以及全部项目内导入的摘要见[首球物理图回执](../notes/seed0-physical-graph.json)。
+
+[TaoSourceObstruction.lean](TaoSourceObstruction.lean) 依赖后三层的 `TaoRefinedSuite.Terminal`。其有限分片仍在续验。[Tao 56 批](../notes/tao-original-refinements/README.md) · [种子零 35 批](../notes/seed0-physical-row-runs.md) · [具体着色输入](../notes/seed0-physical-coloring-verification.json)
