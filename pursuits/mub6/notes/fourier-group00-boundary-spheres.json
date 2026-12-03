@@ -90,5 +90,18 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  "global_consumer": {
+    "Group00CapTransfers": {
+      "source_sha256": "1e3decf16b58300a4e5c626d245f0bd9a7afc7fd34937d67ea1ebffb84b21381",
+      "olean_sha256": "37a6b44965eb64fd1dfcc659b595484df80e5d0b7cbb5c6f2973e0d5d161782e",
+      "axioms": {
+        "MUB6Joint.MixedFourier.Pilot.greatest_with_cap_transfers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
   }
 }

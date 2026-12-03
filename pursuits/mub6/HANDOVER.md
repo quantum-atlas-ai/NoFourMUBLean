@@ -52,6 +52,8 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 首球的全部 274,170 对物理检查及五色排除已经在同一定理中接合。对于落入这 741 个原标签的两组正交向量，`no_two_bases_in_actual_labels` 排除了交叉互无偏性。要把这一结论用于整颗首球，还需整树证明其中的全部候选向量进入这些标签。[原标签物理图回执](notes/seed0-physical-graph.json)
 
+四个种子的球面覆盖已直接用于全局定理 `greatest_with_cap_transfers`。该定理仍需各球冠的转移、完整种子与边球证书，以及 Tao 排除。[回执](notes/fourier-group00-boundary-spheres.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
