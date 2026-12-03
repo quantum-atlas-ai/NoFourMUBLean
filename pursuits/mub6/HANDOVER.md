@@ -10,6 +10,8 @@
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 
+提交 `c57d9f64b1` 的联合定理 `group00_near` 已把上述四个种子的整个仿射包络送入 SC175 的半径 `7/40`。Lean 对每个包络内的真实相位阵构造等价代表及整数绕数，并核准三条标准公理。SC175 的 144 个发布子证书已按原证明声明拆为独立模块。其中 `Cell00_00` 已在 4.35 工具链编译成功。四球的无条件局部排除仍待其余有限证书和上游汇总定理构建。生成器可以从固定来源逐字节复现 Group00。97 个候选见证的全部字段和下标亦与交接快照一致。[几何定理](formalization/joint/MUB6Joint/Mixed/FourierGroup00Bounds.lean) · [有限证明拆分](sources/no-four-mubs/materialize.py) · [有理数见证导出](experiments/export_fourier_seed_enclosures.py)
+
 首球物理删边已通过第 24 号批次，连续覆盖 620/741 行和 191,890 个无序标签对。下一批从第 620 行开始。Tao 的 24 等分层已通过第 13 号批次，候选连续覆盖 `[0,344064)`，物理模板覆盖 `[0,4224)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
 
 ## 上一轮交接时的结果
