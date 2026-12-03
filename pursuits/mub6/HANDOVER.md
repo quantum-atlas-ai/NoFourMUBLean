@@ -6,6 +6,8 @@
 
 [研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
 
+2026 年 12 月 3 日 22:25（北京时间），PR #1946 关闭归档，未合并。远端保留的 `refs/pull/1946/head` 指向 `b065cb13d27e217358bc14fcf86af7a993485ca5`，原具名远端分支已删除。本地研究分支保留从该提交开始的完整历史。交接归档的 SHA-256 与下文一致，归档内清单列出的 256 份文件已逐一复验。[归档 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
+
 ## 本轮已经复验的进展
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
