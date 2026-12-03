@@ -8,15 +8,15 @@
   "last_verified_source_intervals": [
     [
       0,
-      99
+      151
     ],
     [
       513,
-      1021
+      1210
     ]
   ],
-  "last_completed_batch": 19,
-  "cloud_records": 607,
+  "last_completed_batch": 23,
+  "cloud_records": 848,
   "local_indices": [
     0,
     1892,
@@ -26,12 +26,12 @@
     2764,
     2772
   ],
-  "unique_spheres": 613,
+  "unique_spheres": 854,
   "released_spheres": 2776,
-  "next_batch": 2,
+  "next_batch": 24,
   "next_source_interval": [
-    99,
-    151
+    1210,
+    1260
   ],
   "requested_memory_mib": 2048,
   "first_supervisor_headroom_mib": 2036,
@@ -66,12 +66,19 @@
     "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository.",
     "first_window_conclusion": "success",
     "first_window_max_process_rss_kib": 1260056,
-    "first_window_elapsed_seconds": 761.61
+    "first_window_elapsed_seconds": 761.61,
+    "failed_window": {
+      "batch": 24,
+      "attempt": 1,
+      "job": 23232,
+      "failure": "Lake dependency preparation for plausible ended with a bad Git pack header before any sphere target ran.",
+      "kernel_results": 0
+    }
   },
   "latest_window_measurement": {
-    "batch": 19,
-    "job": 23226,
-    "max_process_rss_kib": 1259428,
-    "elapsed_seconds": 782.85
+    "batch": 23,
+    "job": 23231,
+    "max_process_rss_kib": 1250912,
+    "elapsed_seconds": 778.92
   }
 }

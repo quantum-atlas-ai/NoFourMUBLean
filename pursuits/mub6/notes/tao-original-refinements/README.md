@@ -2,7 +2,7 @@
 
 ## 2026-12-03 本机续验
 
-原序第 8、9 号批次的四个 M=24 候选分类模块和两个模板适配模块均已在锁定 Lean 4.35 下构建。与前八批合并，M=24 已核候选区间为 `[0,245760)`，模板区间为 `[0,3072)`。本机核对了冻结输入的传递源文件与三个实际 Lean 对象的 SHA-256。第 8 号批次的远端尝试曾在启动时因换机缺失前批缓存回执而中止；本机回执单列。完整三层仍需后续批次。[本机验证回执](named-local-continuation.json) · [冻结验证提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/42ef564d192b4b564f0f3aa0f49a6eee445e032d/.gitea/scripts/refined-inputs.json)
+原序第 8 至 10 号批次的六个 M=24 候选分类模块和两个模板适配模块均已在锁定 Lean 4.35 下构建。与前八批合并，M=24 已核候选区间为 `[0,270336)`，模板区间为 `[0,3072)`。本机核对了冻结输入的传递源文件与三个实际 Lean 对象的 SHA-256。第 8 号批次的远端尝试曾在启动时因换机缺失前批缓存回执而中止；本机回执单列。完整三层仍需后续批次。[本机验证回执](named-local-continuation.json) · [冻结验证提交](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/42ef564d192b4b564f0f3aa0f49a6eee445e032d/.gitea/scripts/refined-inputs.json)
 
 ## 2026-12-02 归并复核
 

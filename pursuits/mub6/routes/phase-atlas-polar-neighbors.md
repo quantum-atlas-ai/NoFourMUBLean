@@ -68,3 +68,5 @@ cmp /tmp/mub6-c2-sources.json.gz pursuits/mub6/notes/phase-atlas-polar-lean-inpu
 首个 runner 当时的 `memory.high` 是 40 GiB，校准前实际余量为 410 MiB。仅对任务自己的独立检出中 17,138 个单链接普通包文件做 clean-page advice 后，受监督器重新测得 6,812 MiB，零个文件错误。第 1 分组当时被派至另一空 checkout，余量仅 896 MiB，未能进入内核；后续恢复可复用同一独占加锁的暖检出，并以合成模块读回全部原始依赖。[原始容量日志](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18561/jobs/22306)
 
 恢复 run 18590 在完全相同的球冠输入上校验旧 49 球的 Gitea 成功状态、原目标和逐球摘要，然后在同一独占暖检出从第 1 组续跑。第 1 组 job 22401 已核验编号 49..98 的 50 个球，验证提交为 `0c782b9bbc1fd290ca84494ddeea06fd768d4585`。已完成批次连续覆盖 0..98，连此前六个不同索引的小样例共 105 球。每个后续分组单独积累通过回执。[恢复作业](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18590) · [第二个回执](../notes/phase-atlas-polar-kernel/18590-22401.json.gz)
+
+2026-12-03 回读同一固定验证提交的五份完整作业日志。第 2 批核过种子 99 至 150，第 20 至 23 批核过种子 1021 至 1209。每条记录都含具名 `sphereCovered`、三条标准公理的输出、相同输入清单中的源文件摘要和成功标记。新增 241 个球面后，远端逐球证据覆盖 848 个球面，结合七个本地实例去重得 854 个。第 24 批在依赖下载时中断，此次未计入。此处的覆盖是球面方向被球冠覆盖；落入邻球内部的转移仍需各自的证明。[逐球核验记录](../notes/phase-atlas-polar-kernel/) · [区间清单](../notes/phase-atlas-polar-resume.json)
