@@ -119,6 +119,37 @@ def lean_slab(a, b, hints):
     ])
 
 
+def hint_boundaries(cuts, subdivisions, split_after):
+    """Find the original hint suffixes used when composing the five-dimensional traversal."""
+    boundaries = set()
+
+    def split_inside(first, last):
+        return subdivisions is not None and last - first >= split_after
+
+    def inner_cuts(depth, first, last):
+        boundaries.update((first, last))
+        if depth == 0 or last - first <= 256:
+            return
+        children = subdivisions[depth, first, last]
+        if len(children) != 33 or children[0] != first + 1 or children[-1] != last or children != sorted(children):
+            raise ValueError("bad binary subtree hint boundaries")
+        for lo, hi in zip(children, children[1:]):
+            inner_cuts(depth - 1, lo, hi)
+
+    def partition(n, start, cells):
+        first, last = cuts[start], cuts[start + cells]
+        if n and (last - first <= 256 or n == 3):
+            boundaries.update((first, last))
+            if n == 3 and split_inside(first, last):
+                inner_cuts(3, first, last)
+            return
+        for j in range(12):
+            partition(n + 1, start + j * (cells // 12), cells // 12)
+
+    partition(0, 0, 12**3)
+    return sorted(boundaries)
+
+
 def lean_slab_parts(a, b, hints, cuts, subdivisions=None, split_after=1536):
     """Compose short source runs for dense bins, checking each run against its actual remaining suffix."""
     name = f"Slab{a:02}_{b:02}"
@@ -150,20 +181,8 @@ def lean_slab_parts(a, b, hints, cuts, subdivisions=None, split_after=1536):
         "",
     ]
 
-    boundaries = set()
-
     def split_inside(first, last):
         return subdivisions is not None and last - first >= split_after
-
-    def inner_cuts(depth, first, last):
-        boundaries.update((first,last))
-        if depth == 0 or last-first <= 256:
-            return
-        children = subdivisions[depth,first,last]
-        if len(children) != 33 or children[0] != first+1 or children[-1] != last or children != sorted(children):
-            raise ValueError("bad binary subtree hint boundaries")
-        for lo,hi in zip(children,children[1:]):
-            inner_cuts(depth-1,lo,hi)
 
     if any(split_inside(lo,hi) for lo,hi in zip(cuts,cuts[1:])):
         lines.insert(0, "import MUB6Joint.HintSteps")
@@ -183,18 +202,7 @@ def lean_slab_parts(a, b, hints, cuts, subdivisions=None, split_after=1536):
             proof.extend("  " + line for line in rest)
         return proof
 
-    def partition(n, start, cells):
-        first, last = cuts[start], cuts[start + cells]
-        if n and (last - first <= 256 or n == 3):
-            boundaries.update((first, last))
-            if n == 3 and split_inside(first,last):
-                inner_cuts(3,first,last)
-            return
-        for j in range(12):
-            partition(n + 1, start + j * (cells // 12), cells // 12)
-
-    partition(0, 0, 12**3)
-    ordered = sorted(boundaries)
+    ordered = hint_boundaries(cuts, subdivisions, split_after)
     lines.append(f"private def suffix{ordered[-1]} : List ℕ := []")
     for start, stop in reversed(list(zip(ordered, ordered[1:]))):
         words = ", ".join(map(str, hints[start:stop]))

@@ -50,3 +50,13 @@ $$
 python3 -B pursuits/mub6/experiments/check_fourier_seed_reuse.py pursuits/mub6/notes/atlas-tangent-norm-bounds.json.gz
 python3 -I -B -O pursuits/mub6/audit/fourier_seed_enclosures.py "$upstream" pursuits/mub6/notes/atlas-tangent-norm-bounds.json.gz pursuits/mub6/notes/fourier-seed-enclosures.json.gz pursuits/mub6/notes/fourier-envelope-outside-directions.json
 ```
+
+### SC175 原始提示词的分段解码
+
+`Cell00_03` 的发布声明将 12,432 个词按基数 $2^{62}$ 打包为一个整数。`Replay00_03.original` 已在 Lean 4.35 证明，按原树的后缀拼出的列表与发布声明 `hs_0_3` 相等，传递公理只有 `propext`。715 个块分为 23 个模块。每块核验低位数字、长度和进位，每个模块把高位接到上一个模块已经核准的整数。读回模块源码 SHA-256 为 `770df259dbdb12d1f9c2055d21934c1724bb6baf0d8a0bb99eb21e6770c8db16`，编译对象为 `147a05d7091bd42e45a3a79faf8cdf52dfce6aa5bd7cd6198358ae37d31d5dcf`。物理分片另须在原 `subL` 上核验 `sub2_0_3`。
+
+从固定上游检出运行下列命令，可以重建已验的 26 份 Lean 输入。将输出的 `KernelAtlas` 放到分片工程的 `kernel_atlas/lean` 中，即可定向构建 `KernelAtlas.X.SC175.HintData.Cell00_03`。[解码引理](../sources/no-four-mubs/sc175/PackedSteps.lean) · [从原版遍历重建分块](../experiments/export_sc175_hint_parts.py)
+
+```sh
+python3 -B pursuits/mub6/experiments/export_sc175_hint_parts.py "$upstream" "$output" --cell 0 3
+```
