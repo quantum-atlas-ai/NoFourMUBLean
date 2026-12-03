@@ -197,5 +197,21 @@
     "entries": 144,
     "offset": 2,
     "denominator": 6
+  },
+  "real_center_and_slope_bounds": {
+    "source_sha256": "1abe3e19ce5eac5f4278d467d9e0675cddb3fbcaa5936bbb340e1287a9d4092f",
+    "olean_sha256": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3",
+    "axioms": {
+      "QatlibOpenQuestions.MUB6.FourierTube.center_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QatlibOpenQuestions.MUB6.FourierTube.slope_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   }
 }
