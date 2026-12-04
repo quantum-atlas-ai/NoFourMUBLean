@@ -1196,6 +1196,45 @@
           "imported_olean_sha256": "5220be365b170e215afb5b1aa7e4d6491fafd505fc26f03f0dd0592507b3cac0"
         }
       }
+    },
+    "MUB6Joint.PilotBox.ActualQuadratic2346": {
+      "theorem": "MUB6Joint.PilotBox.ActualQuadratic2346.corrected",
+      "source_sha256": "223ae38a156c7f86a929d8230d1901f2de3f25a7d8ba2f53c1c0739bf5bc4e77",
+      "olean_sha256": "b79ca3639efeb1eccc103009963441b697b048a2488c5b382b9ba1af130664df",
+      "trace_sha256": "4760d4d56056e604fbe233bf4be18ec7b8960cbd02b3b46b707b49c6b771dc4c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "qatlib_revision": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Actual2346": {
+          "source_sha256": "ea0ccc8d6e8a1ce085b35cdc011defe2d6ffc08d7a132cc4561a6923d61c86a5",
+          "olean_sha256": "4128da52ece0c08a7958b2bd6a68a11ea44fee6cdec6b87e700d1b4277cbc634"
+        },
+        "MUB6Joint.PilotBox.ActualEnvelope": {
+          "source_sha256": "c902ab0d08695979343e05ae62460240520870b4a0919b46dee8a7a5548509b8",
+          "olean_sha256": "e91ee8b23de4285678ba764cbb26f2a7fc196a55ce7340eecc2c964a5fe43751"
+        },
+        "MUB6Joint.PilotBox.PublishedTangent": {
+          "source_sha256": "5dea3a1942badd92c84ee853efa85786160e6c29266a253406c306c655c7945e",
+          "olean_sha256": "0acc0e58490dc5ecf577931cfe6ac9e04d0882488a46e9a679cfea4e6a286f66"
+        },
+        "MUB6Joint.PilotBox.QuadraticScalars": {
+          "source_sha256": "47d10cd2cdf990f7498f1809fa2f4f43aabd152918541a702ef38a9d482e73c0",
+          "olean_sha256": "875dd59071ded612e5d2e87838e226ab9fd371fcf0ed15ab08b9cd57dee391f2"
+        },
+        "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+          "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+          "olean_sha256": "37a170bbf6beee1047d89f93f06750e6232999f6b27bc38a4275e749e16e394c"
+        }
+      },
+      "remaining_analytic_bounds": [
+        "Normal Jacobian contraction across the actual tube",
+        "Projected Gram residual on the actual quadratic predictor"
+      ]
     }
   }
 }
