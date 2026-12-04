@@ -1028,6 +1028,52 @@
           "imported_olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d"
         }
       }
+    },
+    "MUB6Joint.PilotBox.QuadraticPhysical2634": {
+      "source_sha256": "8cc372dd4ce0514629d810adc0dc554d9cfdd8c63d3e35eef2f9b07cad5dab6f",
+      "olean_sha256": "75643d78fa0fb82821a87d97a2be53b76af5b840fab5efd2a2cb6dd7dcf328b3",
+      "trace_sha256": "9f5e02ef2d690f6fdeecfae450b39de48136f340462d7b80788279c6ad1cdf21",
+      "theorem": "MUB6Joint.PilotBox.QuadraticPhysical2634.along",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+          "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+          "imported_olean_sha256": "f241fda759d5547e8a7e6d969ddf0438c821784ffaa43c5ab95c5df26d03b3e1"
+        },
+        "MUB6Joint.PilotBox.FirstOrderGram": {
+          "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+          "imported_olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CenteredSecond2634": {
+      "source_sha256": "e74011c41fec345057c26a2e2ee052235dcacf849bb6e3bf0a623c807a08f7de",
+      "olean_sha256": "a0364f2ed9ccdb6100eeab9978debf30faefa73e3abeade4a98ed38cc83a9557",
+      "trace_sha256": "11d70091d8aea9763bf39a1d171e27c1394c9de58b5c42b1ac4b162780f317af",
+      "theorem": "MUB6Joint.PilotBox.CenteredSecond2634.norm_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
     }
   }
 }
