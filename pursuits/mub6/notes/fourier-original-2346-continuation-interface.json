@@ -1,0 +1,47 @@
+{
+  "scope": "The original seed 2346 and its physically realized center, published parameter chart and radius, corrected tangent and quadratic predictor imply the original closed-ball correction from the two uniform analytic inequalities on this same center.",
+  "outstanding_hypotheses": [
+    "Uniform defect bound for the normal Jacobian on the original parameter ball and normal tube.",
+    "Uniform projected Gram residual bound on the quadratic predictor over the original parameter ball."
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lock": {
+    "Qatlib": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "theorem": "MUB6Joint.PilotBox.ActualDirect2346.corrected",
+  "source_sha256": "ac6dbaab1700e7b6f72e65f6d651f3f7c58ed784f62e13384fa09243ce7dedf3",
+  "olean_sha256": "6f73c9ccc652c95436f8bb8a90babd8d71ddbf1841cba0c1e1f5ed8124650464",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_imports": {
+    "MUB6Joint.PilotBox.Actual2346": {
+      "source_sha256": "ea0ccc8d6e8a1ce085b35cdc011defe2d6ffc08d7a132cc4561a6923d61c86a5",
+      "olean_sha256": "4128da52ece0c08a7958b2bd6a68a11ea44fee6cdec6b87e700d1b4277cbc634"
+    },
+    "MUB6Joint.PilotBox.ActualEnvelope": {
+      "source_sha256": "c902ab0d08695979343e05ae62460240520870b4a0919b46dee8a7a5548509b8",
+      "olean_sha256": "e91ee8b23de4285678ba764cbb26f2a7fc196a55ce7340eecc2c964a5fe43751"
+    },
+    "MUB6Joint.PilotBox.PublishedTangent": {
+      "source_sha256": "5dea3a1942badd92c84ee853efa85786160e6c29266a253406c306c655c7945e",
+      "olean_sha256": "0acc0e58490dc5ecf577931cfe6ac9e04d0882488a46e9a679cfea4e6a286f66"
+    },
+    "MUB6Joint.PilotBox.DirectRateBudget": {
+      "source_sha256": "5c6ba0fb1fae38ad6a2f632c3624358793caf3943f62cc5745286480d5dbf166",
+      "olean_sha256": "3dded09a19c0af6ec7a51f5dc3cf8a812cc2412dcb6b23ea405e91ff0cb11d33"
+    },
+    "MUB6Joint.PilotBox.PhysicalWeights": {
+      "source_sha256": "b758a680c7d4a73e062532031b54b05fafc81e40ea4161e498bf18c38f864d6f",
+      "olean_sha256": "6ae636a12ee3d8f53aedd356420e680b57c64cba080e023dd369e61c0bcaeafa"
+    },
+    "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+      "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+      "olean_sha256": "37a170bbf6beee1047d89f93f06750e6232999f6b27bc38a4275e749e16e394c"
+    }
+  },
+  "local_checkpoint": "386e021e83bd92ea6474a8e6b8fcbf83545d2af448b87f8eec4d2b5eb29c4cf1"
+}

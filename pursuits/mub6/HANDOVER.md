@@ -92,6 +92,8 @@ Lean 已核准把同一参数向量代入三阶和四阶矩阵时，按张量因
 
 `MixedCoefficient.column` 已通过内核及三公理审计。它将实际中心矩阵的混合 Gram 导数按四维切向与法向的有理列展开，得到此前有理数包络中的同一列。种子 2346 的矩阵整体范数及二阶预测残差仍待接合。[列公式与实际导入](notes/fourier-physical-residual-graph.json)
 
+种子 2346 的 `ActualDirect2346.corrected` 已在冻结锁上通过 Lean 内核和三公理审计。该定理核准原发布图、闭球半径、实际 Hadamard 中心和二阶预测式，接受同一中心的整管法向 Jacobian 缺陷界和原闭球投影残差界。两项统一界及其在当前 Qatlib 锁上的整球复验仍待完成。[实测源码、导入对象和公理回执](notes/fourier-original-2346-continuation-interface.json)
+
 ## 12 月 4 日凌晨的本地验收点
 
 截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
