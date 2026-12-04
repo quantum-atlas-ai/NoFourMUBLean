@@ -5,7 +5,7 @@
   "regenerated_lean_modules": 659,
   "generated_sources_sha256": "8d6c96a9c9d292ca1bef5a303d3dae9f824725fab82681331de9f24d26a7ab61",
   "assembly": "MUB6Joint.FirstArithmetic.Whole.integer_checks",
-  "whole_assembly_generates_source_only": true,
+  "whole_assembly_generates_source_only": false,
   "kernel_checked_examples": {
     "Slab00_00": {
       "theorem": "MUB6Joint.Seed0Native.Slab00_00.checked",
@@ -217,6 +217,20 @@
       "lake_source_hash": "b49616d05325c269",
       "lake_cache_object": "1122e179605649cb.olean"
     },
+    "Slab01_03": {
+      "theorem": "MUB6Joint.Seed0Native.Slab01_03.checked",
+      "original_words": 1503,
+      "source_sha256": "5e512bd980f808b12f34718e315dcc5ee5a0aab165dd5baee2a17ffc8754f0a5",
+      "olean_sha256": "79fc0ee60f13a69610b843cf7a00fef721466f4fee12f3b7a5e1ad04f1f45520",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "21e47da14dcbdef7d9774594ccfaae6164509bb82915035e5c965c0f4ba28f93",
+      "lake_source_hash": "625066277cc3cc6f",
+      "lake_cache_object": "3f988f189f7a8710.olean"
+    },
     "Slab01_04": {
       "theorem": "MUB6Joint.Seed0Native.Slab01_04.checked",
       "original_words": 93,
@@ -244,6 +258,20 @@
       "original_stream_sha256": "76fae7ef21e2099639028dc7849ba28497a2576b4e462a763604f1e272b6ef9b",
       "lake_source_hash": "5e7b7564e74b97d1",
       "lake_cache_object": "1fb974a07e7aefa1.olean"
+    },
+    "Slab01_06": {
+      "theorem": "MUB6Joint.Seed0Native.Slab01_06.checked",
+      "original_words": 226,
+      "source_sha256": "fe909f33bfc34ed5640ce26db254d170212c52d67117decaa9d22a1596da42ed",
+      "olean_sha256": "d934e250cb54f0ccd46067683148f7c4bc70b16db858b6c61b6460785da3a9f2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "4c78c302cd093c81c217097d787ea989fcead8f871491fc684cfb2724f817e90",
+      "lake_source_hash": "ca82fa3464c03855",
+      "lake_cache_object": "aed30a900c0acd68.olean"
     },
     "Slab01_07": {
       "theorem": "MUB6Joint.Seed0Native.Slab01_07.checked",
@@ -665,6 +693,20 @@
       "lake_source_hash": "234a50e38d5d244f",
       "lake_cache_object": "b5398377bffc7816.olean"
     },
+    "Slab04_01": {
+      "theorem": "MUB6Joint.Seed0Native.Slab04_01.checked",
+      "original_words": 73,
+      "source_sha256": "31d7ccb0c94e36a61fa2905bf6aef79fa2aec4258fc9bb2aa16e3bc1c34bfa41",
+      "olean_sha256": "467de0285ff39d759badbc6a55944200a259c0eb032c7fdc2b559d926696d158",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "48dcb808a539571641d8ebdb99fa78d0b5a95e0af56b53922df1abcd1dc591f5",
+      "lake_source_hash": "537ee885eb745e62",
+      "lake_cache_object": "16f0dca951563f2d.olean"
+    },
     "Slab04_02": {
       "theorem": "MUB6Joint.Seed0Native.Slab04_02.checked",
       "original_words": 1824,
@@ -832,6 +874,20 @@
       "original_stream_sha256": "91654b8da29d93ff0988cb0c46d22b3bb32c30ff183fd4b0cfd326422ee0c90f",
       "lake_source_hash": "25d07014d3d4c81a",
       "lake_cache_object": "1093b69d0bcacedd.olean"
+    },
+    "Slab05_02": {
+      "theorem": "MUB6Joint.Seed0Native.Slab05_02.checked",
+      "original_words": 73,
+      "source_sha256": "f6aefe077000c8b8439723cab2e17c9a34a17af75f9b5c27809ba5b5c8a6c11e",
+      "olean_sha256": "fc2c6dd0069267c63a1ff4510de4f9d84f0941a1d1c50030137340a42bf3c6c1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "ba1ae421727db1b0a75e0bd7fe8b2cd4bb0f4b9959ce2bf85a1a766888c8fd03",
+      "lake_source_hash": "89933d929eb5ea0a",
+      "lake_cache_object": "8d3ad641b6271a77.olean"
     },
     "Slab05_03": {
       "theorem": "MUB6Joint.Seed0Native.Slab05_03.checked",
@@ -1182,6 +1238,20 @@
       "original_stream_sha256": "00b83731bca6b4cde568556b3d1854389592ab0aabd86bf4aec69b9d1c88dcfd",
       "lake_source_hash": "793935c4bef4bcc3",
       "lake_cache_object": "55127d278b8dd283.olean"
+    },
+    "Slab07_04": {
+      "theorem": "MUB6Joint.Seed0Native.Slab07_04.checked",
+      "original_words": 67,
+      "source_sha256": "721eb6c9810db4f327e5d62ddcef899ccd225506e6b8ffa206aa074d3a88ff92",
+      "olean_sha256": "74e4601f750cb1d821b283034782099a74bd8cfc4d05f16200689433778d259d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "9e14c035b46597a149919a6dca23482d414045d6fa85ef12f0f5f637e8fff535",
+      "lake_source_hash": "a9b5a758a4dfbb66",
+      "lake_cache_object": "13af60de41858003.olean"
     },
     "Slab07_05": {
       "theorem": "MUB6Joint.Seed0Native.Slab07_05.checked",
@@ -1687,6 +1757,20 @@
       "lake_source_hash": "3401d0e600970c37",
       "lake_cache_object": "6454968ed3e2d10d.olean"
     },
+    "Slab10_05": {
+      "theorem": "MUB6Joint.Seed0Native.Slab10_05.checked",
+      "original_words": 994,
+      "source_sha256": "27d61ce4cec14e7d83068776daaadcf0e564f91e9027f8bf53fce8e5b8acd92f",
+      "olean_sha256": "08c470b14c6e6342906510bfcadf402cdb93fb92a970393e9240b2d8e078ce80",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "b61390a281d51f8453878cf0551c1e9c91d461f9fa44d2f0df959c2a40bec492",
+      "lake_source_hash": "6fcb1d791c3a5634",
+      "lake_cache_object": "8eeb1841fdb2c525.olean"
+    },
     "Slab10_06": {
       "theorem": "MUB6Joint.Seed0Native.Slab10_06.checked",
       "original_words": 4333,
@@ -1941,11 +2025,20 @@
     }
   },
   "sc175_regression": "All 975 shared numerical declaration bodies and the published source manifest reproduce byte for byte.",
-  "independent_checked_coordinates": 138,
+  "independent_checked_coordinates": 144,
   "original_coordinates_in_either_build": {
     "native_snapshot": 37,
-    "independent_snapshot": 138,
-    "intersection": 31,
+    "independent_snapshot": 144,
+    "intersection": 37,
     "distinct": 144
+  },
+  "whole_native_check": {
+    "theorem": "MUB6Joint.Seed0Native.integer_checks",
+    "olean_sha256": "30f27fb5de6b85cee66156522a692a45a8f4afd5dae5ddf95b513ade3773feb9",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }
