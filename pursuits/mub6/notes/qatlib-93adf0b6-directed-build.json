@@ -1,0 +1,26 @@
+{
+  "tested_commit": "c96516fe0340d21035b08ad59f9e7902842226d9",
+  "qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "manifest_sha256": "b648da9a478735e820835e5f22ef5adbd8dbb849d2a3ded159e844bb5b196c6d",
+  "targets": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum": {
+      "source_sha256": "2c09a8632a755863733a1a6228770de87936c69e283657fcfe639068a359742d",
+      "olean_sha256": "3f55d7a36e18b52aba5475b3b6dda4717d6eccc46fdedca18636eaa15741e286",
+      "materialized_from_cache": false,
+      "lake_input_hash": "59220d7df02b4c87"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Affine": {
+      "source_sha256": "cd36c2168092597588b9b42ba365212b0e9d57d36055535705ec0867ff5889d3",
+      "olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
+      "materialized_from_cache": true
+    },
+    "QatlibOpenQuestionsTests.MUB6PublishedFourierEdgeRegression": {
+      "source_sha256": "25c5ce9cb4c6cc3ab9d7a4a0f91d3503cf54dd8bb55aa8ef0bd8ba406ffa28cf",
+      "olean_sha256": "ff7b84cb3cb5a942510513101bae9c791c9d7d8c468a668c9ea918372ec61833",
+      "materialized_from_cache": false,
+      "lake_input_hash": "b180e5ea183f1998"
+    }
+  },
+  "scope": "Directed module build. The named transitive audit and fresh replay of the cached affine module run separately."
+}
