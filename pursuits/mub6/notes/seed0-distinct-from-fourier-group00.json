@@ -1,0 +1,24 @@
+{
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "theorem": "QatlibOpenQuestions.MUB6.FourierSeedReuse.Group00.first_not_released",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "indices": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "source_sha256": "a841754205fb1faf99c65887e8bec7833e6cbaa2bcfa74f163e3e319e0de516e",
+  "olean_sha256": "afa05b84ac37fbaef3995516297267ac6c98e899bb889fe6654695e6f80af8e0",
+  "trace_sha256": "1b741476476877841d9342e7dd8d3e08867d0c78e39ebb54411abdee17b180fc",
+  "actual_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+      "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+      "olean_sha256": "e72abe6a4433a86dc65a3251625018ffde7482891bc9305d6c67c8a529556dad"
+    }
+  }
+}

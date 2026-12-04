@@ -80,7 +80,7 @@ Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留
 
 Lean 已核验四个整数检查用参数框架与原发布图一致，并把种子 2346 的切架误差转成其原闭球上的预算。实际直接 Gram 方程沿参数射线与二阶预测式相等，原点二至四阶残差的公式也已核准。实际张量的逐项包络与整球 Jacobian 界继续验证。[原图与 Gram 射线回执](notes/fourier-group00-physical-bridge.json)
 
-首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。整球入口 `CertifiedFirstSeed` 仍在接合。[生成源码、实际导入与公理回执](notes/seed0-terminal-geometry-verified.json)
+首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。`first_not_released` 已在当前锁下证明四个 Group00 原下标均与首球的下标 0 不同。整球入口 `CertifiedFirstSeed` 仍在接合。[终止格回执](notes/seed0-terminal-geometry-verified.json) · [首球下标核验](notes/seed0-distinct-from-fourier-group00.json)
 
 当前锁下，`original_four` 已将 2346、2569、2598、2634 的每个发布仿射包络送入 SC175 的原允许扰动集。`four_on_recovered` 用同一个等价代表把四个原球分别接到 106 个已验原窗口，以原算子和半径分类连续相位。两个定理均已通过内核和三公理审计。四个原球的完整局部排除仍需要其余原窗口和完整 Stage C 实例。[四球、窗口与实际导入回执](notes/fourier-four-enclosures-recovered-windows.json)
 
