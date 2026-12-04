@@ -219,5 +219,27 @@
         "MUB6Joint.Mixed.Group00Charts": "4eeb07c1aa209d11f9559fd5f95e2eb5e2918f8efc04413f0382d98e6da62ec5"
       }
     }
+  },
+  "coupled_physical_signs": {
+    "module": "MUB6Joint.SideSigns.Pilot",
+    "theorem": "MUB6Joint.SideSigns.Pilot.signs",
+    "scope": "Uniform signed 1/20 bound for both dephased complex side signatures in each full four-tangent, nine-normal box.",
+    "inputs": {
+      "MUB6Joint.SideSigns.Seed2346Right": "ad8f6d82ad9392707d6e6a1f56acead736f7210d67418189ac688364161f8cc9",
+      "MUB6Joint.SideSigns.Seed2346Lower": "6693f587a3e892e7cb52c5acce466957abcf990a718083172c886eb45ecbeec0",
+      "MUB6Joint.SideSigns.Seed2569Right": "cd9669ada45b626b23e3da6a1839ef6e2ee36b6ae60f1d45bd7477fa9f4b117c",
+      "MUB6Joint.SideSigns.Seed2569Lower": "8602149721f3c3dcf472c23b97118b2f76926638b21a8c1c926ce83638900b01",
+      "MUB6Joint.SideSigns.Seed2598Right": "611caefb1ff83f38733ae504246aac1a1e9ec9ece08ea944ea5d1eb9f6593f57",
+      "MUB6Joint.SideSigns.Seed2598Lower": "0b3f047ec6b348161fa3c6eb300c602867d521fb82acd4cb963ca114606aa6aa",
+      "MUB6Joint.SideSigns.Seed2634Right": "280132c9d0a34f8e93a8d3a4486813961c51318beb96e37a9d0a7f3aca4513e1",
+      "MUB6Joint.SideSigns.Seed2634Lower": "adda24d772d92fdde7bd672a1ecea815646668ccf30aa94ab6aefb788c4d1688"
+    },
+    "source_sha256": "6eeca6100f5256425df0602dd89a1134e95bd8ab8f0cb82f463eeb9dbdd658bf",
+    "olean_sha256": "2e56344a0a663b75d3e6bb32f2cce60288cf99263c4444e99f9307e48f544681",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }

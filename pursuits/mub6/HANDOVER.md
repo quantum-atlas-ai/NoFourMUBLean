@@ -103,6 +103,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 原版 SC175 的四个连续相位分片已用源记录的四项半径和算子界封闭。定理 `covered_at_bars` 只要求输入相位在对应子区内并满足相位归一化。[几何回执](notes/sc175-four-continuous-slabs.json)
 
+四个原始 Fourier 包络的八个侧向界都已用于复矩阵签名。`Pilot.signs` 在整组四个切向、九个法向坐标的误差盒上，证明水平签名虚部大于 1/20、垂直签名虚部小于 −1/20。[统一定理与八个输入](notes/fourier-group00-side-bounds.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
