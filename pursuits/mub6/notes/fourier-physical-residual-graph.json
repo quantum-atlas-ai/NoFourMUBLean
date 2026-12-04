@@ -1,7 +1,7 @@
 {
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate.",
+  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate. Exact reindexing of cubic and fourth-order matrices on repeated input.",
   "proofs": {
     "MUB6Joint.PilotBox.FirstOrderGram": {
       "theorem": "MUB6Joint.PilotBox.FirstOrderGram.action",
@@ -60,6 +60,25 @@
         "MUB6Joint.PilotBox.JacobianTaylor": {
           "source_sha256": "5b79b71bd1d1a43e12cea3c954b7e69a40a3bfe4f6280bff8435c4bac343baac",
           "olean_sha256": "1fd485920969148dbfbbf029287fc5338f8aff06cfc66e0a25bd417a53f77454"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TensorColumns": {
+      "theorems": [
+        "MUB6Joint.PilotBox.TensorColumns.cube_reindex",
+        "MUB6Joint.PilotBox.TensorColumns.fourth_reindex"
+      ],
+      "source_sha256": "d6f773cc6e9043841ec9ed0cf74e023789d410a8928e1c90039641dd44d15d0d",
+      "olean_sha256": "90b284990ddc5a05558c31fcb8dbbcc3e000fbdda5b415b872161984b8affd06",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
         }
       }
     }
