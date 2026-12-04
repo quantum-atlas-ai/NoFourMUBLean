@@ -1,0 +1,91 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "The four original center snapshots of Group04 enclose all 36 entries of the completed physical matrix at the exact published side balls.",
+  "records": {
+    "2681": {
+      "theorem": "MUB6Joint.PilotBox.PublishedCenters.Seed2681.physical",
+      "source_sha256": "3bd71541e0085eab8aaa093e5246a36252f8502bd9c582f9541195936e334f2f",
+      "olean_sha256": "2ab9cc4fe9c6049aa4a85bea35c04a8480e9fad26ee9f87b86cc527e2cbe33cd",
+      "trace_sha256": "9986d31c65b787c2852f5ac694294a263ad420894b4558310819bb7e96f4123c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2681": {
+          "source_sha256": "eb9226894264056e48a0e22b51c06e6acc0d2958c63ed3c2f5a2cdf75d4cc4d3",
+          "olean_sha256": "e3ff595699e1891fa2597f7f5d071c435359bd40f1fe82d530b0944babe61ba5"
+        },
+        "MUB6Joint.PilotBox.Core": {
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+        }
+      }
+    },
+    "2683": {
+      "theorem": "MUB6Joint.PilotBox.PublishedCenters.Seed2683.physical",
+      "source_sha256": "4b7f4a8da57a8e135e4eeb3c0a63889c9e84b596e5f9e29d7f0bb4ee0939d75d",
+      "olean_sha256": "9198628ffc132ca8b1b72b86c7f4154f40ddb7f561fd88c62e6a2f72e6e99b90",
+      "trace_sha256": "aff9dbb3208742ed75feb88eac1f739357706c12fb5f3c356a66557579c320dc",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2683": {
+          "source_sha256": "705c734e3bb664d965e319d44b6604307e7e83aa5c3d32f9da6644c5615e4bc1",
+          "olean_sha256": "d5fff4fc7b79cbcad1a03c1575d43d2c2426109ee121109233b2b4bc28dc81c4"
+        },
+        "MUB6Joint.PilotBox.Core": {
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+        }
+      }
+    },
+    "2685": {
+      "theorem": "MUB6Joint.PilotBox.PublishedCenters.Seed2685.physical",
+      "source_sha256": "e3028369179760aea7e898d85b1ff424c7ccf53bdf162d9dce4f7d1bcb8982e9",
+      "olean_sha256": "62b23c050516298a087a5a17111dce2f503cafdf4b2d912207e99ee9eca85d07",
+      "trace_sha256": "f60c71b8d2d8c8cac0ea2dd88a8213dde8631ca73263390e76912b2451da7aef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2685": {
+          "source_sha256": "5cb1d8ee191cf13491a20f189b8ed60162f50738b08d251b55c6f4014594c171",
+          "olean_sha256": "163b74f1883eb980d8a42d3a2d6a063729f8aafe05395603d44f25ac9537115e"
+        },
+        "MUB6Joint.PilotBox.Core": {
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+        }
+      }
+    },
+    "2687": {
+      "theorem": "MUB6Joint.PilotBox.PublishedCenters.Seed2687.physical",
+      "source_sha256": "7563b26f63da4458ffd83f1fe42ea247745ed7f34207a0ca9f87852b0a26ea0d",
+      "olean_sha256": "db74a2c8499ceeca2d797b5628cf32a684d2b4509615ba9794c42ba90c74e74a",
+      "trace_sha256": "eef5d47cf4d38a978b973ae31101d8f2244ca7f6e465c379ceb7cf8e78f93583",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2687": {
+          "source_sha256": "017775b9680767c4b24a39a086cc61ce23069387f4d1db62a005977e0462a965",
+          "olean_sha256": "502ae48361794d93ac7cfafd940e61f6f65634765cea61b213b3ae79ac9522c0"
+        },
+        "MUB6Joint.PilotBox.Core": {
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+        }
+      }
+    }
+  }
+}
