@@ -765,6 +765,36 @@
           "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
         }
       }
+    },
+    "MUB6Joint.PilotBox.WeightedBox": {
+      "source_sha256": "cf44fa1b5f0b9045690eb35a9924fd9fc6fb7709f3ba817a294a40fe8e41f0bc",
+      "olean_sha256": "2f1f4b639fa07b303cd55939bfa0104d92d55979c7a66187f5edd186b8436cf4",
+      "trace_sha256": "6b0e2880b5698c16caccd60dbdecfb3141391991eeda5828ea7f5015558b6860",
+      "theorem": "MUB6Joint.PilotBox.WeightedBox.norm_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        },
+        "MUB6Joint.PilotBox.CornerOutputMatrix": {
+          "source_sha256": "2d3e8bc3c8012a1d8b4a6164053ea68ce97043d7ef2e0bfa4794187a288950fe",
+          "imported_olean_sha256": "16ec7a8d301e945699c3dad60bf47e3a4b5556e94b9a268ef7edbfb072db3df5"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CornerOutputMatrix": {
+      "source_sha256": "2d3e8bc3c8012a1d8b4a6164053ea68ce97043d7ef2e0bfa4794187a288950fe",
+      "olean_sha256": "16ec7a8d301e945699c3dad60bf47e3a4b5556e94b9a268ef7edbfb072db3df5",
+      "trace_sha256": "ef77f57c4f28911595c4839e040bba835e8b73744ceb70f155228afde9d5d048",
+      "audited_declarations": [
+        "MUB6Joint.PilotBox.CornerOutputMatrix.real_mul",
+        "MUB6Joint.PilotBox.CornerOutputMatrix.action_mul"
+      ]
     }
   }
 }
