@@ -10,13 +10,13 @@
 
 ## 12 月 4 日的升锁接续
 
-当前工作基线是合入 #2045 后的 OQ `main` 提交 `0ae9801ef65294dc1f704a0d5b1ed4101379952d`。
+当前工作基线是OQ `main` 提交 `f39c18bbb4aa5101396121f337023e7a3cb9fe47`。
 
 本分支最初以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
 新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复。完整基等价定理和四个原始仿射包络已通过具名传递公理审计。`Affine` 的独立源码重验也已通过，所得 Lean 对象与缓存对象逐字节相同。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 79/144 个窗口、337,848 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 92/144 个窗口、470,018 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 已核准第 49 至 52 批，原序候选连续覆盖 `[0,163840)`。第 53 批已接续。[第 45 至 48 批与整层分类回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
 
