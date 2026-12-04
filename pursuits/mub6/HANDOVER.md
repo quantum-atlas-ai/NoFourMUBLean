@@ -16,7 +16,7 @@
 
 新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复。完整基等价定理和四个原始仿射包络已通过具名传递公理审计。`Affine` 的独立源码重验也已通过，所得 Lean 对象与缓存对象逐字节相同。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 98/144 个窗口、546,034 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 55 批，M48 连续覆盖 `[0,535680)`，M96 连续覆盖 `[0,261120)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 99/144 个窗口、557,756 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 55 批，M48 连续覆盖 `[0,535680)`，M96 连续覆盖 `[0,261120)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 已核准第 49 至 54 批，原序候选连续覆盖 `[0,245760)`。第 55 批的余下 15,360 个候选与整层物理分类 `All96.physical` 已通过 Lean 构建。该定理用全部 261,120 个原序候选和 5,631 个物理模板，实际导入的 28 个具名对象已逐项核对，源码内的公理审计通过。第 55 批的完整回执还核对了 M12 的最终物理模板及消费者 `Terminal`。其中 `terminal_flat_vector` 已通过 Lean 构建和模块内公理审计。最终轨道排除定理仍在独立构建和审计。[完整 M96 物理分类与实际导入](notes/tao-original-refinements/m96-complete-physical.json) · [第 45 至 55 批与终止层回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
 
@@ -31,6 +31,8 @@ Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，
 窗口 (1,1) 已在原工程独立重验，原序 626 个提示词和五份实际源码均通过核对。窗口总数按发布坐标去重。[原工程具名回执](notes/sc175-cell01-01.json)
 
 窗口 (9,10) 的 18,506 个和窗口 (10,1) 的 11,447 个发布提示词已分别通过 Lean 内核。两片均核对了原打包声明及实际导入的最后一个物理分段，传递公理只含 `propext`。[窗口 (9,10)](notes/sc175-cell09-10.json) · [窗口 (10,1)](notes/sc175-cell10-01.json)
+
+窗口 (3,2) 的 11,722 个原发布提示词已通过 Lean 内核。回执核对打包声明、原序词流和实际导入的分段对象，`sub2_3_2` 只依赖 `propext`。[具名回执](notes/sc175-cell03-02.json)
 
 窗口 (2,9) 的 11,722 个原始提示词已通过 Lean 内核。回执核对了发布的打包声明、原序提示流和 32 份实际源码，定理 `sub2_2_9` 只依赖 `propext`。[具名回执](notes/sc175-cell02-09.json)
 
