@@ -197,7 +197,7 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 Lean 已从原证书输入验证种子 2346、2569、2598 的 57、52、17 个非同角球冠，共 133 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
 
-2569 的 5 号球冠（目标 2695）与 2634 的 35 号球冠（目标 2678）只重排原左上角的行和列。第二项同时取共轭转置。两项的角相位是原四个种子相位的精确线性变换。用 `export_atlas_transfer_shard.py --linear-t1` 已在 π 的两个有理端点复算转移矩阵及正定分解，随后送验角块识别和侧支定向。[精确复算回执](notes/fourier-group00-linear-t1-replay.json)
+2569 的 5 号球冠（目标 2695）与 2634 的 35 号球冠（目标 2678）沿用原左上角的行列重排。第二项同时取共轭转置。两项的角相位是原四个种子相位的精确线性变换。Lean 已在 π 的两个有理端点核准转移矩阵及正定分解，具名定理通过标准三公理审计。将两项用于真实矩阵角块仍需接合角块识别和侧支定向。[精确复算与内核回执](notes/fourier-group00-linear-t1-replay.json)
 
 四个 Group00 原种子的混合项、三阶和四阶余项以及二阶雅可比项，均可先在 30 个物理 Gram 通道中计算，再施加同一个左逆。精确整数复算逐项核对了 124,320 个投影后的中点和外包络。2346 的分行 Lean 检查和四个原闭球的几何接合已送验。[复算回执](notes/fourier-group00-factored-interval-replay.json)
 

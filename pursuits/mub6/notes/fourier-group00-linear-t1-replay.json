@@ -67,6 +67,30 @@
       "generated_lean": {
         "module": "PilotLinearT1Seed2569",
         "source_sha256": "521917de777746e0622efd70370a0d7298d3226d4a92f67106f0c2fffd8d62c5"
+      },
+      "lean_endpoint_check": {
+        "source_sha256": "521917de777746e0622efd70370a0d7298d3226d4a92f67106f0c2fffd8d62c5",
+        "olean_sha256": "665b54c10250e5678dfdef6aee13d6870e31925ea2202d95f6400c5696595763",
+        "trace_sha256": "1ce3ee07333268515ff191fa36495e410c3ec68d645fce4dd711a5f57433ba68",
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PilotLinearT1Seed2569",
+        "declarations": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.LinearShard2569to2570.all_entries": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.LinearShard2569to2570.all_valid": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransferShards": {
+            "source_sha256": "e2abc0edc1bf3835d2d59fc32bb6d63547be2fdd911fd3e171784a29a77b4222",
+            "olean_sha256": "2eea2c6b379877cbec1b4e4774e27c539c2c1ec4f4ad369b9f309d51c1ef6186"
+          }
+        }
       }
     },
     {
@@ -132,6 +156,30 @@
       "generated_lean": {
         "module": "PilotLinearT1Seed2634",
         "source_sha256": "cc66567bd508a897a2e73235de4b9ac7bf6e4b51b12b8c4c636f783563a4ef78"
+      },
+      "lean_endpoint_check": {
+        "source_sha256": "cc66567bd508a897a2e73235de4b9ac7bf6e4b51b12b8c4c636f783563a4ef78",
+        "olean_sha256": "7f0577dce09975e692d45c755735fbc4095f3c38da633bc73643137417e353a9",
+        "trace_sha256": "f6cdae8eeefcaf84e11d96393fd056531eccc2bf7247123a9cf58af222ee2099",
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PilotLinearT1Seed2634",
+        "declarations": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.LinearShard2634to2635.all_entries": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.LinearShard2634to2635.all_valid": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransferShards": {
+            "source_sha256": "e2abc0edc1bf3835d2d59fc32bb6d63547be2fdd911fd3e171784a29a77b4222",
+            "olean_sha256": "2eea2c6b379877cbec1b4e4774e27c539c2c1ec4f4ad369b9f309d51c1ef6186"
+          }
+        }
       }
     }
   ]
