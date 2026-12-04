@@ -1,0 +1,51 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball.",
+  "proofs": {
+    "MUB6Joint.PilotBox.FirstOrderGram": {
+      "theorem": "MUB6Joint.PilotBox.FirstOrderGram.action",
+      "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+      "olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.TangentDefect": {
+          "source_sha256": "026702de3e2ac96d4b11b4c6431b40b0c6b799cde7ad30cad4b251d2f14444f1",
+          "olean_sha256": "762e36f5d9b409e16b0c92b77c6c2caa983f0048a5f417f1488212c976002c76"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedHigherJets": {
+          "source_sha256": "1e11b4701d5e015ad9568c073b6aaef751983422a9b60660d7c39e75963b78a8",
+          "olean_sha256": "f7897a5cd088782098d91f8c68a63664cdec684240b6b5d348b5ab513e77bb37"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.PhysicalResidual": {
+      "theorem": "MUB6Joint.PilotBox.PhysicalResidual.from_jets",
+      "source_sha256": "4a353603f38ac8763398a47f04127eae66a98b19202b124bf970b0a2e3a53089",
+      "olean_sha256": "3e95b041746b78e5f808013787bad34f77355fbc9b1f590d1dca8110340219e1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.PhysicalRay": {
+          "source_sha256": "c3944622c1f4dfb3fa334c3162abccd972a2a60baf7ed1f15c4e8005654ed656",
+          "olean_sha256": "3d5ba135c0890d51bec14e93552792c926fa7bde225769aac3fc1cdd927d1877"
+        },
+        "MUB6Joint.PilotBox.SmallTaylor": {
+          "source_sha256": "0b58468073c12930954007e6c0f97c1d40e7bd334b9e50478664ef333a465f2e",
+          "olean_sha256": "4bf71a068034f395f89de26ab281679e1295258e938cfa0589e5abf36e34bd85"
+        }
+      }
+    }
+  }
+}
