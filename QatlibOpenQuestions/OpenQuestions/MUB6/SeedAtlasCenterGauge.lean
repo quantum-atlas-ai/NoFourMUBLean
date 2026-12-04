@@ -85,13 +85,14 @@ private theorem cast_hRat (q : Matrix S S ℚ) : NormalBasis.horizontal (lift q)
   simp [NormalBasis.horizontal,hRat,lift,Matrix.map_apply]
 
 /-- Convert entrywise physical phase errors into a centered Frobenius bound. -/
-theorem center_gauge_of_close (h v : Space) (δ target : ℝ) (δ0 : 0≤δ) (small : δ≤1/2)
+theorem matrix_gauge_of_close (H : Matrix S S ℂ) (stored : Matrix S S ℚ)
+    (roundtrip : ∀ i j, |hRat (Matrix.of (dephase stored)) i j-stored i j| ≤ 1/2^40) (δ target : ℝ) (δ0 : 0≤δ) (small : δ≤1/2)
     (target0 : 0≤target) (mass : 2*36*(2*δ)^2+2*36*(1/2^40)^2≤target^2)
-    (close : ∀ i j : S, ‖actualH h v i j-unitPhase (dephase stored i j:ℚ)‖≤δ) :
-    ∃ q : Matrix S S ℝ, (∀ i j, (‖actualH h v i j‖:ℂ)*unitPhase (q i j) = actualH h v i j) ∧
+    (close : ∀ i j : S, ‖H i j-unitPhase (dephase stored i j:ℚ)‖≤δ) :
+    ∃ q : Matrix S S ℝ, (∀ i j, (‖H i j‖:ℂ)*unitPhase (q i j) = H i j) ∧
       Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤target := by
-  let p := lift storedDeph
-  have part (i j : S) : ∃ x, (‖actualH h v i j‖:ℂ)*unitPhase x=actualH h v i j ∧ |x-p i j| ≤ 2*δ :=
+  let p := lift (Matrix.of (dephase stored))
+  have part (i j : S) : ∃ x, (‖H i j‖:ℂ)*unitPhase x=H i j ∧ |x-p i j| ≤ 2*δ :=
     lift_polar _ _ _ small (close i j)
   choose q eq err using part
   let u : Matrix S S ℝ := Matrix.of q
@@ -100,10 +101,10 @@ theorem center_gauge_of_close (h v : Space) (δ target : ℝ) (δ0 : 0≤δ) (sm
   have ds : sqMass (NormalBasis.horizontal p-lift stored) ≤ 36*((1:ℝ)/2^40)^2 := by
     apply box_mass _ _ (by norm_num)
     intro i j
-    have hp : NormalBasis.horizontal p = lift (hRat storedDeph) := cast_hRat storedDeph
+    have hp : NormalBasis.horizontal p = lift (hRat (Matrix.of (dephase stored))) := cast_hRat (Matrix.of (dephase stored))
     rw [hp,Matrix.sub_apply]
-    change |(hRat storedDeph i j:ℝ)-(stored i j:ℝ)|≤1/2^40
-    have t := (Rat.cast_le (K:=ℝ)).mpr (stored_roundtrip i j)
+    change |(hRat (Matrix.of (dephase stored)) i j:ℝ)-(stored i j:ℝ)|≤1/2^40
+    have t := (Rat.cast_le (K:=ℝ)).mpr (roundtrip i j)
     simpa only [Rat.cast_abs,Rat.cast_sub,Rat.cast_div,Rat.cast_one,Rat.cast_pow,Rat.cast_ofNat] using t
   have decomp : NormalBasis.horizontal u-lift stored = NormalBasis.horizontal (u-p) + (NormalBasis.horizontal p-lift stored) := by
     rw [horizontal_sub]; abel
@@ -114,6 +115,14 @@ theorem center_gauge_of_close (h v : Space) (δ target : ℝ) (δ0 : 0≤δ) (sm
   have a := mass_add (NormalBasis.horizontal (u-p)) (NormalBasis.horizontal p-lift stored)
   have b := (horizontal_contraction (u-p)).trans dh
   linarith only [a,b,ds,mass]
+
+/-- Convert entrywise physical phase errors into a centered Frobenius bound. -/
+theorem center_gauge_of_close (h v : Space) (δ target : ℝ) (δ0 : 0≤δ) (small : δ≤1/2)
+    (target0 : 0≤target) (mass : 2*36*(2*δ)^2+2*36*(1/2^40)^2≤target^2)
+    (close : ∀ i j : S, ‖actualH h v i j-unitPhase (dephase stored i j:ℚ)‖≤δ) :
+    ∃ q : Matrix S S ℝ, (∀ i j, (‖actualH h v i j‖:ℂ)*unitPhase (q i j) = actualH h v i j) ∧
+      Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤target :=
+  matrix_gauge_of_close (actualH h v) stored stored_roundtrip δ target δ0 small target0 mass close
 
 /-- The prescribed center admits a polar phase matrix on the stored branch, with an
 explicit Euclidean/Frobenius error small enough for the first source's final budget. -/
