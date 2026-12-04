@@ -1,5 +1,5 @@
 {
-  "scope": "Identify the exact frozen Gram equation weights on the actual physical phase and pass any proved closed-ball correction to the original matched-chart field. The global maximum consumer takes these corrected phases at the original Group00 indices.",
+  "scope": "Identify the exact frozen Gram equation weights on the actual physical phase and pass any proved closed-ball correction to the original matched-chart field. The global maximum consumer takes these corrected phases at the original Group00 indices. The exact quadratic predictor is the direct Gram equation along each parameter ray. The residual jet formulas and the certified seed-2346 tangent on its actual chart are checked independently.",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "proofs": {
     "MUB6Joint.SideSigns.CorrectedCharts": {
@@ -55,6 +55,70 @@
         "seed and edge boundary coverage",
         "Tao orbit exclusion"
       ]
+    },
+    "MUB6Joint.PilotBox.PublishedTangent": {
+      "source_sha256": "5dea3a1942badd92c84ee853efa85786160e6c29266a253406c306c655c7945e",
+      "olean_sha256": "0acc0e58490dc5ecf577931cfe6ac9e04d0882488a46e9a679cfea4e6a286f66",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.Mixed.Group00Charts": "a66d0f43366099c08be541cbc49424e2e58fa7e98ff6df64aa92227b14108aa5",
+        "MUB6Joint.PilotBox.Envelope": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+        "MUB6Joint.PilotBox.TangentArithmetic2346": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+        "MUB6Joint.PilotBox.TangentAdjustment": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.PublishedTangent.sourceFrame": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.PublishedTangent.seed2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.PhysicalRay": {
+      "source_sha256": "c3944622c1f4dfb3fa334c3162abccd972a2a60baf7ed1f15c4e8005654ed656",
+      "olean_sha256": "3d5ba135c0890d51bec14e93552792c926fa7bde225769aac3fc1cdd927d1877",
+      "proof_import_sources_sha256": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedPredictor": "31b7788dac5c71a0c7e2fd470282f4417bf93df34455c00c16c09c32341ace9f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGramVariation": "8a35a8b580e9bff929344a0dfb47de27425eeecce5c417f5dbe465d1ca57a2bc",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedPhaseError": "cd6d0e4c4fbbd9bb42030098e366cc211c09f7d131167d0d999aae2af655adc8",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart": "580fc939ed7e674672a3ca457ee3a7875a18eb22c82e24a4cd5fe2584e58b6d1"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.PhysicalRay.residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.PredictorOriginJets": {
+      "source_sha256": "4c35507ebd2bebb064144a58ed62a29bb738a3cb037af27690b876c2624e86e8",
+      "olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.QuadraticJetMajorant": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectPhaseVariation": "32a68db7e8b0339e279a5dcc4ca78db5f4bb1b20d994812fe2ec24d11e5a96e9"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.PredictorOriginJets.second": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.PredictorOriginJets.third": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.PredictorOriginJets.fourth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   }
 }

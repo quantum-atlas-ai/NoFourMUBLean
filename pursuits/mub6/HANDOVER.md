@@ -68,6 +68,8 @@ Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留
 
 `PhysicalWeights.same_weights` 把直接 Gram 方程的冻结系数识别为同一个物理 Hadamard 中心的复数乘积。`Pilot.from_corrected` 将任一个通过整球校正的原始 Group00 种子送入全局图谱所需的匹配图字段。全局定理 `greatest_of_corrected` 已在原图谱下标调用该匹配图。三条定理均已通过内核和三公理审计，仍需提供四球校正、SC175 局部排除、其余球与边界证书及 Tao 排除。[物理权重、匹配图和全局调用回执](notes/fourier-group00-physical-bridge.json)
 
+Lean 已核验四个整数检查用参数框架与原发布图一致，并把种子 2346 的切架误差转成其原闭球上的预算。实际直接 Gram 方程沿参数射线与二阶预测式相等，原点二至四阶残差的公式也已核准。实际张量的逐项包络与整球 Jacobian 界继续验证。[原图与 Gram 射线回执](notes/fourier-group00-physical-bridge.json)
+
 首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。整球入口 `CertifiedFirstSeed` 仍在接合。[生成源码、实际导入与公理回执](notes/seed0-terminal-geometry-verified.json)
 
 四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
