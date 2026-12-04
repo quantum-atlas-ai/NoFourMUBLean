@@ -84,19 +84,40 @@ def packed_records(bundle, manifest):
             raise ValueError("center archive includes unbound extra entries")
 
 
-def single_record(path, manifest):
-    """Read a retained member of the packed archive without requiring the full archive."""
-    summary = json.loads(gzip.decompress(manifest.read_bytes()))
-    raw = gzip.decompress(path.read_bytes())
+def bound_record(raw, summary, expected):
+    """Return a record whose raw bytes and source identity agree with the full inventory."""
     data = json.loads(raw)
     record = data["record"]
     index = record["seed_index"]
     fingerprint = hashlib.sha256(raw).hexdigest()
-    expected = dict(summary["record_line_sha256"])
     if (data["seed"] != index or record["source_atlas_sha256"] != summary["original_atlas_sha256"]
             or fingerprint != expected.get(index)):
         raise ValueError(f"unbound center payload at {index}")
-    yield record, fingerprint
+    return record, fingerprint
+
+
+def single_record(path, manifest):
+    """Read a retained member of the packed archive without requiring the full archive."""
+    summary = json.loads(gzip.decompress(manifest.read_bytes()))
+    expected = dict(summary["record_line_sha256"])
+    yield bound_record(gzip.decompress(path.read_bytes()), summary, expected)
+
+
+def retained_records(path, manifest):
+    """Read an ordered subset of published center records, each bound to the full inventory."""
+    summary = json.loads(gzip.decompress(manifest.read_bytes()))
+    expected = dict(summary["record_line_sha256"])
+    previous = -1
+    with gzip.open(path, "rb") as stream:
+        for raw in stream:
+            record, digest = bound_record(raw, summary, expected)
+            index = record["seed_index"]
+            if index <= previous:
+                raise ValueError(f"duplicate or unordered center payload at {index}")
+            previous = index
+            yield record, digest
+    if previous == -1:
+        raise ValueError("empty retained center archive")
 
 
 def main():
@@ -105,6 +126,7 @@ def main():
     packed = parser.add_mutually_exclusive_group()
     packed.add_argument("--bundle", type=Path)
     packed.add_argument("--record", type=Path, help="one retained line of the packed center archive")
+    packed.add_argument("--records", type=Path, help="an ordered subset of lines of the packed center archive")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--start",type=int,default=0)
     parser.add_argument("--stop",type=int,default=2775)
@@ -113,15 +135,18 @@ def main():
     args = parser.parse_args()
     if not 0<=args.start<args.stop<=2775:
         parser.error("expected a nonempty half-open source range within 0..2775")
-    if (args.bundle or args.record) and not (args.manifest and (args.output or args.inventory)):
+    packed_input = args.bundle or args.record or args.records
+    if packed_input and not (args.manifest and (args.output or args.inventory)):
         parser.error("bind the packed input with --manifest and supply --output or --inventory")
-    folder=args.output if args.bundle or args.record else (args.output or OUTPUT)
+    folder=args.output if packed_input else (args.output or OUTPUT)
     if folder:
         folder.mkdir(parents=True, exist_ok=True)
     if args.bundle:
         items = packed_records(args.bundle, args.manifest)
     elif args.record:
         items = single_record(args.record, args.manifest)
+    elif args.records:
+        items = retained_records(args.records, args.manifest)
     else:
         items = sample_records(args.archive)
     inventory=[]
@@ -134,14 +159,16 @@ def main():
         if folder:
             (folder/name).write_bytes(raw)
         inventory.append([i,len(raw),sha])
-        if not args.bundle:
+        if not (args.bundle or args.records):
             print(name,sha)
     if args.inventory:
         manifest={"scope":"generated actual Lean inputs, numerical source bound separately",
                   "records":inventory,"total_bytes":sum(r[1] for r in inventory)}
-        if args.bundle:
+        if args.bundle or args.records:
             source=json.loads(gzip.decompress(args.manifest.read_bytes()))
             manifest.update({k: source[k] for k in ("bundle_sha256","original_atlas_sha256","upstream_commit")})
+        if args.records:
+            manifest["retained_input_sha256"] = hashlib.sha256(args.records.read_bytes()).hexdigest()
         raw=(json.dumps(manifest,sort_keys=True,separators=(",",":"))+"\n").encode()
         with args.inventory.open("wb") as out,gzip.GzipFile(filename="",fileobj=out,mode="wb",mtime=0) as archive:
             archive.write(raw)
