@@ -73,7 +73,7 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 原版 SC175 连续定理 `PilotSlabs.covered` 已在 Lean 4.35 通过三公理审计。对第一、第二根坐标为 (0,0)、(0,1)、(0,2)、(0,8) 的四个相位子区，只要算子与半径满足原定理的界，区内每个实相位向量都满足发布的 Stage C 覆盖结论。四个原始物理判定及其导入对象已核对。这些坐标编号的是相位树子区。四个种子球的局部排除仍等完整半径定理。[连续定理](sources/no-four-mubs/sc175/PilotSlabs.lean) · [原始输入与输出](notes/sc175-four-continuous-slabs.json)
 
-首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。112 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
+首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。113 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
 
 四个 Fourier 种子的原始中心闭球已经给出完整的六阶复 Hadamard 矩阵。Lean 核验了每个元素的模为一、左右 Gram 矩阵均为六倍单位阵，以及八个有向侧解在中心邻域的解析性。[十二个定理及输入回执](notes/fourier-group00-physical-solutions.json)
 
