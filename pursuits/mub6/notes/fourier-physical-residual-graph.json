@@ -795,6 +795,71 @@
         "MUB6Joint.PilotBox.CornerOutputMatrix.real_mul",
         "MUB6Joint.PilotBox.CornerOutputMatrix.action_mul"
       ]
+    },
+    "MUB6Joint.PilotBox.TangentArithmetic2569": {
+      "source_sha256": "db3cffa5d617f58d81981508be226f5fc9505eb6bdb76cb1e7f73a3684efec43",
+      "olean_sha256": "1fb56705436812924d7ebc78889bbbed549ab970e9036c5e28dd8cda305d9bb1",
+      "trace_sha256": "392187b652cb2769a74ed2f15b8d59b9f55097eb52de86782c50e2ef1f82e1e7",
+      "audit_mode": "Module run_cmd whitelists all listed declarations",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": {
+          "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+          "imported_olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+        },
+        "MUB6Joint.PilotBox.Seed2569": {
+          "source_sha256": "70198ef49efd457c3ebb56c5789b2222d8fe56a987885986077e87efc66ea152",
+          "imported_olean_sha256": "f6da7e24dc8fcfb9a247801a68a343c5fef10502803677dc33bd671126ee9a46"
+        },
+        "MUB6Joint.PilotBox.Group00FrameData": {
+          "source_sha256": "6317e93909516adeba8b982d4a7721b20267a710bd825530078a87ee932a4fb0",
+          "imported_olean_sha256": "47a60242242eab694e7a1d8fb2cc593a41951c675b2c55aaa3e1b8f8b6a96276"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+          "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+          "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TangentControl2569": {
+      "source_sha256": "579f8482a2516b479fb2efff9fe36df98ed6220e4c18f783841e325d5f0562c2",
+      "olean_sha256": "c4bdc4c7b5c79f826b6d60ed4f8a26b760858dee28d40d7ef59863bad37c1e63",
+      "trace_sha256": "5387649e24a4dfe0207f302c199b04fd396b92d9b5fa0035b1da52aa9a6ae26a",
+      "audited_declarations": {
+        "MUB6Joint.PilotBox.TangentControl2569.correction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2569.phase_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2569.projection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2569.tangent_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentArithmetic2569": {
+          "source_sha256": "db3cffa5d617f58d81981508be226f5fc9505eb6bdb76cb1e7f73a3684efec43",
+          "imported_olean_sha256": "1fb56705436812924d7ebc78889bbbed549ab970e9036c5e28dd8cda305d9bb1"
+        },
+        "MUB6Joint.PilotBox.TangentAdjustment": {
+          "source_sha256": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e",
+          "imported_olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d"
+        }
+      }
     }
   }
 }
