@@ -1,6 +1,6 @@
 {
   "seed": 2346,
-  "scope": "Exact physical center weight intervals, original horizontal chart readings, normalized tangent defect, and the physical frozen-normal Jacobian defect throughout the original center box.",
+  "scope": "Exact physical center weight intervals, original horizontal chart readings, normalized tangent defect, and the physical frozen-normal Jacobian defect throughout the original center box. Real Euclidean operator bounds for the corrected tangent, the rational left projection and the physical tangent residual.",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "proofs": {
     "MUB6Joint.PilotBox.Group00FrameData": {
@@ -84,6 +84,36 @@
         "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.defect_total",
         "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.physical_defect"
       ]
+    },
+    "MUB6Joint.PilotBox.TangentControl2346": {
+      "source_sha256": "af159b24e6000df8823b5aea15156822e2a92c07df75188b64126eb8edf953ee",
+      "olean_sha256": "7cf5d747f6c4b567c6aeebbde78d031045e62dff39ab9e985627f3995142f45a",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentArithmetic2346": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+        "MUB6Joint.PilotBox.TangentAdjustment": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.TangentControl2346.correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.phase_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.tangent_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   }
 }
