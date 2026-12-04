@@ -13,7 +13,14 @@
     "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Affine": {
       "source_sha256": "cd36c2168092597588b9b42ba365212b0e9d57d36055535705ec0867ff5889d3",
       "olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
-      "materialized_from_cache": true
+      "materialized_from_cache": true,
+      "source_replay_commit": "23d322df0b4300756d83cf66f127f0d25fd57c7f",
+      "source_replay_olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
+      "source_replay_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "QatlibOpenQuestionsTests.MUB6PublishedFourierEdgeRegression": {
       "source_sha256": "25c5ce9cb4c6cc3ab9d7a4a0f91d3503cf54dd8bb55aa8ef0bd8ba406ffa28cf",
@@ -22,7 +29,7 @@
       "lake_input_hash": "b180e5ea183f1998"
     }
   },
-  "scope": "Directed new-lock build and transitive audit. Fresh elaboration of the cached affine module is separate.",
+  "scope": "Directed new-lock build, transitive audit, and independent source replay of the cached affine module.",
   "axioms": {
     "QatlibDev.OpenQuestions.MUB6.greatest_complete_iff_no_atlas_quartet": [
       "propext",
@@ -35,5 +42,5 @@
       "Quot.sound"
     ]
   },
-  "complete_basis_statement": "IsGreatest {k | ∃ b, QatlibDev.OpenQuestions.MUB6.BasisMUBFamily b} 3 ↔\n    ¬QatlibDev.OpenQuestions.MUB6.AdmitsMatrixFamily (Fin 3 ⊕ Fin 3) 4"
+  "complete_basis_statement": "IsGreatest {k | \u2203 b, QatlibDev.OpenQuestions.MUB6.BasisMUBFamily b} 3 \u2194\n    \u00acQatlibDev.OpenQuestions.MUB6.AdmitsMatrixFamily (Fin 3 \u2295 Fin 3) 4"
 }
