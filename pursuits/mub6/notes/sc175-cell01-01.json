@@ -1,0 +1,26 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_1",
+  "statement": "subL cfg t2cfg (leafLH labs2 labT2 408) T1_1 T2_1 L3 L4 L5 hs_1_1 = true",
+  "axioms": [
+    "propext"
+  ],
+  "words": 626,
+  "bits_per_word": 62,
+  "published_declaration_sha256": "69b26a4e2b375341eecfe17194b5ad382d527c30357e20f1c4d2c38744fae3e5",
+  "source_sha256": "3db8fb914903defe5e68004cc39d1fb807fb9abcc2b1bb7d1fbd705e99907ecb",
+  "olean_sha256": "8615a91cf96c19cc7227c0f9acc6d93cad4b01ae4dea041ca6cb752568e207ae",
+  "lake_input": "abc2f796a152ade2",
+  "lake_output": "dda85d9229b7941f",
+  "source_files": {
+    "KernelAtlas/X/SC175/Subslabs/Cell01_01.lean": "3db8fb914903defe5e68004cc39d1fb807fb9abcc2b1bb7d1fbd705e99907ecb",
+    "KernelAtlas/X/SC175/HintData/Cell01_01.lean": "1848d12b692d489d2898c5fa17e759232588822728d3c4bca8322e7b3266464a",
+    "KernelAtlas/X/SC175/HintParts/Cell01_01/Base.lean": "b5d333cde3ac0d7e9cba6dc5ea1641884ded417e22f75e96cb1b31e0ca79c07b",
+    "KernelAtlas/X/SC175/HintParts/Cell01_01/Part000.lean": "1fc0f3acc538e23492db814056f3302e52248b67b64fd5c20ca7e58e23f39438",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell01_01/Part000.lean": "e10595fa16f1648f0c29d53ead089b261f06ef55fee91ce04e56279c7aab1f4c"
+  },
+  "actual_imports": {
+    "KernelAtlas.X.SC175.PhysicalParts.Cell01_01.Part000": "83ce516d2c67b54023978dbb16204f10b8b8a1ee06ad5cf3c79f00c224dae6a0"
+  }
+}

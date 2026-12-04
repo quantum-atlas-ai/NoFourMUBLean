@@ -24,6 +24,16 @@ qatlib-env --project . run -- lake build MUB6Joint
 
 在新目录解包时可使用 `materialize.py --joint --split-sc175 <目录>`。程序核对固定发布的十二个原文件，把每个提示定义与其 `by decide +kernel` 证明放入一个可单独构建的模块，再由原模块导入。十二个原文件的声明均可逐字拼回。联合工程中可单验 `KernelAtlas.X.SC175.Subslabs.Cell00_00`，全量入口仍是 `NoFourMUBs.X.Radius0175`。第一个子格已通过具名 Lean 4.35 构建。完整 SC175 排除还需要其余子格、图证书及最终消费者的回执。
 
+## 重放已发布 SC175 物理删边
+
+[升序删边源码归档](../sc175-ordered-edges-source.tar.gz)包含实际核验的 17 个分块以及它们所用的数值定义。归档内的 `MANIFEST.json` 记录源码摘要和上游发布位表。解包到现有的隔离工作目录后，在归档内的 `sc175-pure-edge-arithmetic` 执行定向构建。
+
+```bash
+qatlib-env --project . run -- lake build KernelAtlas.X.SC175.UpperPairs.Rows.All
+```
+
+`edges_checked` 量化全部 408 个原标签的升序对，包括相同标签，合计 83,436 对。[完整声明、公理和实际分块对象](../../notes/sc175-ordered-edges-complete.json)
+
 ## 混合图谱的局部排除与全局接口
 
 `phase_close` 处理发布包络中的任意相位矩阵。它把中心、切向和法向的范数界合成一个 `7/40` 界，并同时给出 Fourier 代表的行列置换与整数绕数。两重有限求和分别沿其行、列双射换元。[包络几何证明](MUB6Joint/FourierEnclosureGeometry.lean)
