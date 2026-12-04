@@ -651,6 +651,20 @@
       "lake_source_hash": "769ab133382c9ca1",
       "lake_cache_object": "18e069e8b40e7d7d.olean"
     },
+    "Slab05_04": {
+      "theorem": "MUB6Joint.Seed0Native.Slab05_04.checked",
+      "original_words": 7768,
+      "source_sha256": "5472a07b122ba4fef61e35b93aa6b0eba01644166f4f2387fdb03894387e774a",
+      "olean_sha256": "70039d1ba46507c1f7a796079e7a288319d7f1987452b34fd7601036eca79f61",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "83888ab520ab30e13bec17a04b5a59d33f9c9f98d5ef60c79fff0894fb20ff66",
+      "lake_source_hash": "dd8b931d7d6d4358",
+      "lake_cache_object": "159f4270c7be58e7.olean"
+    },
     "Slab05_05": {
       "theorem": "MUB6Joint.Seed0Native.Slab05_05.checked",
       "original_words": 629,
@@ -1731,11 +1745,11 @@
     }
   },
   "sc175_regression": "All 975 shared numerical declaration bodies and the published source manifest reproduce byte for byte.",
-  "independent_checked_coordinates": 123,
+  "independent_checked_coordinates": 124,
   "original_coordinates_in_either_build": {
     "native_snapshot": 37,
-    "independent_snapshot": 123,
+    "independent_snapshot": 124,
     "intersection": 17,
-    "distinct": 143
+    "distinct": 144
   }
 }
