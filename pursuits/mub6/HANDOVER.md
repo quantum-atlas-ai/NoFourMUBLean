@@ -82,7 +82,7 @@ Lean 已核验四个整数检查用参数框架与原发布图一致，并把种
 
 首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。整球入口 `CertifiedFirstSeed` 仍在接合。[生成源码、实际导入与公理回执](notes/seed0-terminal-geometry-verified.json)
 
-四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
+当前锁下，`original_four` 已将 2346、2569、2598、2634 的每个发布仿射包络送入 SC175 的原允许扰动集。`four_on_recovered` 用同一个等价代表把四个原球分别接到 106 个已验原窗口，以原算子和半径分类连续相位。两个定理均已通过内核和三公理审计。四个原球的完整局部排除仍需要其余原窗口和完整 Stage C 实例。[四球、窗口与实际导入回执](notes/fourier-four-enclosures-recovered-windows.json)
 
 `PhysicalRayDerivative.normal_action` 已将真实 Gram 映射的法向 Fréchet 导数识别为沿 2346 二次预测曲线使用的线性算子。`SecondBinding2346.bound` 核准真实投影矩阵的逐项区间归属，并从该区间推出二阶残差至多 $(3/65536)\lVert p\rVert^2$。相关定理均通过三公理审计。[法向导数回执](notes/fourier-seed2346-normal-derivative-and-second-box.json) · [真实二阶残差及实际导入](notes/fourier-physical-residual-graph.json)
 

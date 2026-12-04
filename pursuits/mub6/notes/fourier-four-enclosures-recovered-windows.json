@@ -1,0 +1,133 @@
+{
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "original_seed_ids": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "fit_source_sha256": "5a1d0ae0b4f88fc3c2204bb2d7aa842e3804763c3a84d3aa1ea23ab010d2300d",
+  "fit_olean_sha256": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+  "fit_reused_last_local_trace": true,
+  "fit_lake_dependency_hash": "9eae1e7f4e58eaf4",
+  "scope": "Four original affine representatives and continuous classification in 106 original SC175 windows.",
+  "proofs": {
+    "MUB6Joint.Mixed.FourierCoordinatesData": {
+      "source_sha256": "8f218c9237ac756112181e805bade8af5bfaec2957bae9fc2b57c55653ebbdcf",
+      "trace_sha256": "cbf9d81e1e1c771d35617a668df2006e542e47f3a662f7a67607c9458fb15dec",
+      "olean_sha256": "8f94e88ae777afa4e2973c32882c05e5ffe24198c852ca4f4c6e2fa096875ab0",
+      "audited_theorems": {},
+      "actual_imports": {
+        "MUB6Joint.FourierEnclosureGeometry": "fa1ae5bfb92bd0df6029476e5b712ce6c17e31265be76a87e00bef123ff9a1bc",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedReuse": "49711d46daa122ff108690a31edbd913f4741402d1bed2e02249258257e7787c"
+      }
+    },
+    "MUB6Joint.Mixed.FourierNorms": {
+      "source_sha256": "5f621b7fe7eea92343c4fcb4496831a9ef7012cfaf5ba1f4a3bcc020845348a7",
+      "trace_sha256": "fef147a0918b17987fe5c25219bd5812155ab3d72beb9512525c860c737a4930",
+      "olean_sha256": "bc585eac6808926558a3dd9305cf672b947a9df11dcf4e0842ee33601b6bf158",
+      "audited_theorems": {
+        "MUB6Joint.MixedFourier.margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.MixedFourier.tang_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourierCoordinatesData": "8f94e88ae777afa4e2973c32882c05e5ffe24198c852ca4f4c6e2fa096875ab0"
+      }
+    },
+    "MUB6Joint.Mixed.SourceTubeHorizontal": {
+      "source_sha256": "bb7bbd994ad078e44b46d4726a70a40c76ffbfe7a1084fe2fcf303f902a697e3",
+      "trace_sha256": "c33f468cdaf12f38a89ad7544f5a49d6ce5197ca27e40a26ec06fca8342fc145",
+      "olean_sha256": "f25a43051b1daa3813e04e0e10bf5e2929ac9fd06d1b94cdc3251c8de1255d53",
+      "audited_theorems": {},
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourierCoordinatesData": "8f94e88ae777afa4e2973c32882c05e5ffe24198c852ca4f4c6e2fa096875ab0"
+      }
+    },
+    "MUB6Joint.Mixed.SourceTubeLinear": {
+      "source_sha256": "fb8f460e9a920391906d34141df448bf419d21d0de9691775962e5a081bffb40",
+      "trace_sha256": "056bf3370f32ab85f37f32772935cda639cda71bebc8aa62127a198c40f8c827",
+      "olean_sha256": "3ec7d1b588af8f61d1c1f1458741bd010d51cb4008b187fd39e66547d879cad2",
+      "audited_theorems": {},
+      "actual_imports": {
+        "NoFourMUBs.X.Frame": "f4de29402955547a868ee38b923076368e95f22363cf4f0e8ce1d3a27dd45cb6",
+        "MUB6Joint.Mixed.FourierNorms": "bc585eac6808926558a3dd9305cf672b947a9df11dcf4e0842ee33601b6bf158",
+        "MUB6Joint.Mixed.SourceTubeHorizontal": "f25a43051b1daa3813e04e0e10bf5e2929ac9fd06d1b94cdc3251c8de1255d53",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Core": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
+      }
+    },
+    "MUB6Joint.Mixed.SourceTube": {
+      "source_sha256": "e6c6baf58f2ce44bffe592032250286ee139c7ed80524a6d06d3ced0ee62e480",
+      "trace_sha256": "dedd43e1d14b576e30f71e9f18b9e35373143f291cc11a9c2691c429219f2064",
+      "olean_sha256": "86ba6cdd9239031747ff7e92060b19367d03d59ee6c9e7f7365e2b7e2f765fb5",
+      "audited_theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.fitted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.Mixed.SourceTubeLinear": "3ec7d1b588af8f61d1c1f1458741bd010d51cb4008b187fd39e66547d879cad2"
+      }
+    },
+    "MUB6Joint.Mixed.FourPlaced": {
+      "source_sha256": "796729e64132eb88256cac94ce9ed29ee148305b572dd19b3aafcc98ebcf8d8b",
+      "trace_sha256": "40036aa212fbfa575bd4089ed86d93af7558ff598404e86adaab9dac0134151f",
+      "olean_sha256": "a241983b4f53dd5d3eeae163ea7a6b9d2ad29bce5f0f4c53f3befcc415584b89",
+      "audited_theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.original_four": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.Mixed.SourceTube": "86ba6cdd9239031747ff7e92060b19367d03d59ee6c9e7f7365e2b7e2f765fb5",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+        "KernelAtlas.X.SC175.DirectTube": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f"
+      }
+    },
+    "MUB6Joint.Mixed.FourPlacedWindow": {
+      "source_sha256": "b8aaf74c6d07b31d33ab850d1c076d6b4d983a18c001c5c846c8301d6c7787c0",
+      "trace_sha256": "55b74e3880e256eb598a08585bd72ae3aa6ee715e52ed3c3776114afce90ea21",
+      "olean_sha256": "9d14e87ee9eee32682fa438accba0bebb21c7548a37a8dbd6cdc2c765fae8617",
+      "audited_theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.four_on_windows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlaced": "a241983b4f53dd5d3eeae163ea7a6b9d2ad29bce5f0f4c53f3befcc415584b89",
+        "SC175Consumer.WindowAtPublished": "2f811d852fc277032efe7e5a9bf701bcf16ba595b89d19eb1072f4c7a549b915"
+      }
+    },
+    "MUB6Joint.Mixed.FourPlacedRecovered": {
+      "source_sha256": "c624f6170c0ee73f37d3659095d9989d76ca648f656e904341d829add50f1ba7",
+      "trace_sha256": "d76ca5c44c075b3cd329d4dba3872c451548d282eae5191528c0950861beda1c",
+      "olean_sha256": "01b74d2620442be3ddd8631353ab0fbf8b483c0a7a217d651b2a9cd827c2e814",
+      "audited_theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.four_on_recovered": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlacedWindow": "9d14e87ee9eee32682fa438accba0bebb21c7548a37a8dbd6cdc2c765fae8617",
+        "SC175Consumer.RecoveredBars106": "c52f35d13e85ce34e973b90570ffaec65ca717afb942908e2bdc2e4b9582134d"
+      },
+      "original_windows": 106,
+      "original_hint_words": 658297
+    }
+  }
+}
