@@ -173,6 +173,66 @@
           }
         }
       ]
+    },
+    "rectangles_2569": {
+      "scope": "All 36 original complex center entries for seed 2569 lie in checked coordinate boxes of radius 2^-26.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Seed2569",
+          "source_sha256": "70198ef49efd457c3ebb56c5789b2222d8fe56a987885986077e87efc66ea152",
+          "olean_sha256": "f6da7e24dc8fcfb9a247801a68a343c5fef10502803677dc33bd671126ee9a46",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2569.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2569": {
+              "source_sha256": "8b5159885427b2cb167710eba67579279075a8ce00df0d19eb796947fa605f18",
+              "olean_sha256": "a555f5ae8cb8059f05f3c9dd6d77b4a67c5d011c8fe2a82c831f4a2b9a34a74d"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2346": {
+      "scope": "The genuine local physical completion at seed 2346 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2346",
+          "source_sha256": "ea0ccc8d6e8a1ce085b35cdc011defe2d6ffc08d7a132cc4561a6923d61c86a5",
+          "olean_sha256": "eaffbe97834a1979a441e3fb6032127306eb394b4c52d10ef3117e00fd4d6404",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2346": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2346": {
+              "source_sha256": "c0e6b87b1e74ac2507409519d34b75992bb0232a36971f24a3d5b8e5f1fb402d",
+              "olean_sha256": "429ef7014c45b9ef1c4129dac5bfb3ea3345fd8a67b3e0415abdcd05652a1121"
+            },
+            "MUB6Joint.PilotGram.Stored2346": {
+              "source_sha256": "f68aad3c87c3b710208b0234d92190ecfcd3f6692e9aa7d4915873bef15416a7",
+              "olean_sha256": "e6fd6bc0ff48dad8194815914b30bac33390e3828d8bcd3050712f20ebfaf35a"
+            }
+          }
+        }
+      ]
     }
   }
 }

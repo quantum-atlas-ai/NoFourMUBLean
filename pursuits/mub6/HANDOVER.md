@@ -36,9 +36,9 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 新增的连续定理 `NextFive.at_bars` 在 SC175 原发布半径上覆盖 (1,9)、(4,2)、(7,9)、(10,2)、(11,5)。Lean 实际导入这五个窗口的具名物理证明，共 30,135 个原始提示词，并核验同一份 Fourier 中心算子界。定理只接受相位归一化和所在窗口条件。传递公理均在白名单内。[五个窗口、算子和实际导入对象](notes/sc175-next-five-continuous.json)
 
-轻量工程的 `edges_checked` 核验了全部 83,436 个升序标签对。全表实际导入 17 个具名分块，源码归档与受测源码逐项一致。通用汇总引理 `ordered_of_rows` 已通过三公理审计，其数值定义对象也由连续相位树使用。物理根的接合引理 `continue_germ` 也已通过审计，仍接受极分解和球内一致估计作为前提。[全表与可复验源码](notes/sc175-ordered-edges-complete.json) · [物理根接合回执](notes/fourier-group00-side-bounds.json)
+轻量工程的 `edges_checked` 核验了全部 83,436 个升序标签对。全表实际导入 17 个具名分块，源码归档与受测源码逐项一致，独立解包构建通过并恢复了逐字节相同的 Lean 对象。通用汇总引理 `ordered_of_rows` 已通过三公理审计，其数值定义对象也由连续相位树使用。物理根的接合引理 `continue_germ` 也已通过审计，仍接受极分解和球内一致估计作为前提。[全表与可复验源码](notes/sc175-ordered-edges-complete.json) · [物理根接合回执](notes/fourier-group00-side-bounds.json)
 
-矩形包络的通用定理 `PilotBox.encloses` 已通过内核和传递公理审计。它用真实侧块的非零行列式核准右下块的逆矩阵表达，并在给定有理数检查和两侧根球条件下，为全部 36 个物理矩阵条目给出半宽 2⁻²⁶ 的实部和虚部包络。种子 2346 的具名定理 `PilotBox.Seed2346.physical` 已核验原水平、垂直侧根的全部 36 个复矩阵条目。通用定理 `PilotBox.Gauge.center` 已通过三公理审计。给定同一矩阵的矩形和三角函数有理检查，它构造原相位分支上的升维，水平 Frobenius 误差至多 2⁻¹⁸。种子 2346 的 `center_gauge` 已用原始两侧根盒和有理数据给出该误差界，并通过三公理审计。其余三个中心及同一真实相位的法向 Gram 接合继续验收。[声明与实际导入对象](notes/fourier-group00-center-enclosures.json)
+矩形包络的通用定理 `PilotBox.encloses` 已通过内核和传递公理审计。它用真实侧块的非零行列式核准右下块的逆矩阵表达，并在给定有理数检查和两侧根球条件下，为全部 36 个物理矩阵条目给出半宽 2⁻²⁶ 的实部和虚部包络。种子 2346 的具名定理 `PilotBox.Seed2346.physical` 已核验原水平、垂直侧根的全部 36 个复矩阵条目。通用定理 `PilotBox.Gauge.center` 已通过三公理审计。给定同一矩阵的矩形和三角函数有理检查，它构造原相位分支上的升维，水平 Frobenius 误差至多 2⁻¹⁸。种子 2346 的 `center_gauge` 已用原始两侧根盒和有理数据给出该误差界，并通过三公理审计。种子 2346 的 `Actual.seed2346` 已对同一个真实相位矩阵核验冻结法向 Gram 正定、行列式非零及左逆，同时保留原根的局部物理分支。种子 2569 已完成全部 36 项有理矩形检查，连续物理整球仍待验证。[声明与实际导入对象](notes/fourier-group00-center-enclosures.json)
 
 `from_source_gram` 已通过内核与三公理审计。它用同一个物理相位矩阵的 Gram 恒等式、四个角块字符和严格法向误差构造原参数图所需的 `MatchedChart`。回执采用冻结锁；四个原球仍需逐点给出该相位矩阵。[匹配代表的实际输入类型](formalization/joint/MUB6Joint/SideSigns/SourceBridge.lean)
 
