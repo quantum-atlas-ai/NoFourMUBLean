@@ -1,0 +1,31 @@
+{
+  "theorem": "MUB6Joint.CertifiedFirstSeed.excludes",
+  "certified_ball": "MUB6Joint.CertifiedFirstSeed.certified",
+  "source_sha256": "7c99c7cc2501487f779ed99afb3238a42089f126813708e4d6a4484bafd16b83",
+  "olean_sha256": "25026c36087ccf3509d16834694deb7b47a03f8de576173cab0fcac156654bb7",
+  "trace_sha256": "858e476f86ee51271f3af7e34cb15dca7437c06dcd2de825964482352b6274ec",
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "exclusion_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_imports": {
+    "MUB6Joint.FirstBallChecks": {
+      "source_sha256": "47a06dcd335d64e324ce12b3358fb2e734ab30daf1c77f4314b4b4c0f5cf22a9",
+      "imported_olean_sha256": "be856647cc58cae77d9ac60ff32d582c4b24c7a7ca718ab3772fe53cd590ac84"
+    },
+    "MUB6Joint.FirstArithmetic.Whole": {
+      "source_sha256": "21053b76958fa301265d047ec92c930245fd576467452fd752e231dd7bb88cae",
+      "imported_olean_sha256": "30f27fb5de6b85cee66156522a692a45a8f4afd5dae5ddf95b513ade3773feb9"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.AllRows": {
+      "source_sha256": "04bd2799f8a42bb3d2e6b0827093de7a4c624886fcccae28a1e90ab4e55856e0",
+      "imported_olean_sha256": "ff1714dceb5919e16295b434860fdd4d3ee0e2ce62b377fec12bc46fe62178ce"
+    }
+  },
+  "physical_graph_rows": 741,
+  "physical_label_pairs": 274170,
+  "source_preflight_sha256": "7dbd749693c31a9951683bc40fc540bff8a4d8d06ac37f20de84623518f3cbac"
+}

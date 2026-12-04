@@ -898,6 +898,136 @@
       },
       "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
+    },
+    "MUB6Joint.PilotBox.TangentArithmetic2598": {
+      "source_sha256": "d68abb71ba6be8015c2ab84833c93e3dc933fa603ff6d2ec801cbc227054a72d",
+      "olean_sha256": "32a3e5a240b5912ae5e9092d814b1d63a5c276b2c1257676223e2d95201a0467",
+      "trace_sha256": "3423c580324c940510b308e89474143969d2cb5f8bd402be9602b4ccfa7e1c11",
+      "audit_mode": "Arithmetic axioms are included in the checked transitive tangent-control closures.",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": {
+          "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+          "imported_olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+        },
+        "MUB6Joint.PilotBox.Seed2598": {
+          "source_sha256": "7c7f170778c6fe6f4988116ac4ae7f1d9f21491cb8bc456b5a89f62d22a1044f",
+          "imported_olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3"
+        },
+        "MUB6Joint.PilotBox.Group00FrameData": {
+          "source_sha256": "6317e93909516adeba8b982d4a7721b20267a710bd825530078a87ee932a4fb0",
+          "imported_olean_sha256": "47a60242242eab694e7a1d8fb2cc593a41951c675b2c55aaa3e1b8f8b6a96276"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+          "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+          "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TangentControl2598": {
+      "source_sha256": "61b51b9723481c115e16de95b1e271f2379cf4f44344478b794b69d353ac7005",
+      "olean_sha256": "14869c393850ee2de87799ea629304f5d77c7af453e97b76e1a8f2ce0c901e3d",
+      "trace_sha256": "e4e819290538f0cc4afbf047a26aa5e76b52c61dc57a2549071bdfbf73339c2a",
+      "audited_declarations": {
+        "MUB6Joint.PilotBox.TangentControl2598.correction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2598.phase_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2598.projection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2598.tangent_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentArithmetic2598": {
+          "source_sha256": "d68abb71ba6be8015c2ab84833c93e3dc933fa603ff6d2ec801cbc227054a72d",
+          "imported_olean_sha256": "32a3e5a240b5912ae5e9092d814b1d63a5c276b2c1257676223e2d95201a0467"
+        },
+        "MUB6Joint.PilotBox.TangentAdjustment": {
+          "source_sha256": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e",
+          "imported_olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TangentArithmetic2634": {
+      "source_sha256": "a9b3b6086a7c05fc8a5a67b065728a5e5cfc97c75a825b9e1f7413a0fb12861d",
+      "olean_sha256": "c8b370db0e34801529602de9371a542b5a6ae3423fc780ec489d049440432061",
+      "trace_sha256": "978420ad920cdbe251cef7bd85db9802f4c4852603608825c5271d95799a66a6",
+      "audit_mode": "Arithmetic axioms are included in the checked transitive tangent-control closures.",
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": {
+          "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+          "imported_olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+        },
+        "MUB6Joint.PilotBox.Seed2634": {
+          "source_sha256": "cf96d87745b9f00f5952d5100a2dae11ef7c091366155dc79e6a8ce6657122fe",
+          "imported_olean_sha256": "c2cdeee2224006f963a1395bee3a71e55018091fd8a7fcc2f43f495e9a191afa"
+        },
+        "MUB6Joint.PilotBox.Group00FrameData": {
+          "source_sha256": "6317e93909516adeba8b982d4a7721b20267a710bd825530078a87ee932a4fb0",
+          "imported_olean_sha256": "47a60242242eab694e7a1d8fb2cc593a41951c675b2c55aaa3e1b8f8b6a96276"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+          "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+          "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TangentControl2634": {
+      "source_sha256": "ee5f929437b50d281bde7f10638cab9d3fbae79593a93537df9bf43a04fb9fb6",
+      "olean_sha256": "9c6ce195b7e9ec139c835461a28954fd5b1f1bea97578bdcd4e6200f73aee8e7",
+      "trace_sha256": "9c425ecba187a7ee086972e90d58bed5262f737e67371a28824f33f8a4a554ab",
+      "audited_declarations": {
+        "MUB6Joint.PilotBox.TangentControl2634.correction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2634.phase_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2634.projection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2634.tangent_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TangentArithmetic2634": {
+          "source_sha256": "a9b3b6086a7c05fc8a5a67b065728a5e5cfc97c75a825b9e1f7413a0fb12861d",
+          "imported_olean_sha256": "c8b370db0e34801529602de9371a542b5a6ae3423fc780ec489d049440432061"
+        },
+        "MUB6Joint.PilotBox.TangentAdjustment": {
+          "source_sha256": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e",
+          "imported_olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d"
+        }
+      }
     }
   }
 }
