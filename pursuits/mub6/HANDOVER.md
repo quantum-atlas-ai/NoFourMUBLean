@@ -179,6 +179,8 @@ SC175 的统一定理 `Windows33.checked` 已按发布树的前两个根坐标�
 
 SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格。用固定源码逐项做精确有理数复算，36 个 Taylor 条目、算子误差标量和 36 行的行列对角占优不等式均成立。拆分器保留原表与阈值，为 36 个坐标生成独立 Lean 目标。完整奇异值定理以拆分后的内核回执为准。[有理数回执](notes/sc175-sigma-exact-margins.json) · [分片生成器](sources/no-four-mubs/split_sc175_sigma.py)
 
+四个 Group00 原种子的混合项、三阶和四阶余项以及二阶雅可比项，均可先在 30 个物理 Gram 通道中计算，再施加同一个左逆。精确整数复算逐项核对了 124,320 个投影后的中点和外包络。2346 的分行 Lean 检查和四个原闭球的几何接合已送验。[复算回执](notes/fourier-group00-factored-interval-replay.json)
+
 原 SC175 参数表的十组闭合有理数命题已通过 Lean 内核。回执涵盖标量界、发布半径非负、四层参数条件和四列不等式。每组公理闭包均为 `propext`、`Classical.choice` 和 `Quot.sound`。几何层的 `T2ParOK cfg pq t2cfg tq2` 正在接合。[源码](sources/no-four-mubs/sc175/LiteralParams.lean) · [内核回执](notes/sc175-literal-parameters-kernel.json)
 
 33 个已核准的 SC175 算术分片已经共同用于连续相位覆盖。统一定理 `Windows33.covered` 在 33 个原始坐标上直接调用整组 `Windows33.checked`。几何定理通过三公理审计，从本地归档重建的几何源码与受测版本逐字相同。[重建入口](sources/no-four-mubs/materialize_sc175_windows.py) · [输入与审计](notes/sc175-geometric-window-replay.json)
