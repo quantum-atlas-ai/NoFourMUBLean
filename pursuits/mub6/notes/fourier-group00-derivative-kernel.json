@@ -1,5 +1,5 @@
 {
-  "scope": "Generic analytic estimates for projected Gram derivatives along a quadratic predictor, and the exact positive-semidefinite complement bound used for midpoint operator norms. The per-seed whole-ball bounds require separate physical tensor inputs.",
+  "scope": "Generic analytic estimates for projected Gram derivatives along a quadratic predictor, and the exact positive-semidefinite complement bound used for midpoint operator norms. The per-seed whole-ball bounds require separate physical tensor inputs. The ordered product of two Euclidean directions transports any certified projected second Gram coefficient norm to the same bilinear map.",
   "toolchain": "leanprover/lean4:v4.35.0",
   "modules": {
     "MUB6Joint.PilotBox.JacobianTaylor": {
@@ -81,6 +81,21 @@
       "source_imports": {},
       "axiom_checks": {
         "MUB6Joint.PilotBox.SpectralFactor.certified_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.MixedTensor": {
+      "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+      "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3",
+      "source_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedHigherJets": "1e11b4701d5e015ad9568c073b6aaef751983422a9b60660d7c39e75963b78a8",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPublishedProjection": "d042549c635b2cf42f36d4310d768f5432e0af5d3a3352c8158f05a93fc27b90"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.MixedTensor.norm_le": [
           "propext",
           "Classical.choice",
           "Quot.sound"
