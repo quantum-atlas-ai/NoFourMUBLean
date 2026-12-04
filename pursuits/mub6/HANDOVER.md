@@ -33,7 +33,7 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 联合定理 `greatest_from_seed` 已通过内核与三公理审计。给定种子及边球的边界覆盖与转移，覆盖类集是开闭集。一个半径非负的已构造种子给出其中的匹配类。严格种子空间的连通性和 Fourier 类附近匹配点的存在性推出 Fourier 类被覆盖。这个版本免去了单独证明 Fourier 矩阵属于专用边球的义务。实际种子、边球、两类边界转移和 Tao 排除仍需构造。[从真实种子推导 Fourier 锚点](formalization/joint/MUB6Joint/Mixed/SeedAnchor.lean)
 
-首球物理删边已通过第 34 号批次，覆盖 741 行、274,170 个无序标签对。Lean 已在本机核准统一定理 `all_actual_pairs`。Tao 已通过原序第 41 号批次，最新的 48 等分层候选分片为 `[294912,327680)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
+首球物理删边已通过第 34 号批次，覆盖 741 行、274,170 个无序标签对。Lean 已在本机核准统一定理 `all_actual_pairs`。Tao 已通过原序第 42 号批次，最新的 48 等分层候选分片为 `[327680,360448)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
 
 首球的 `MUB6Joint.Seed0Native.Slab00_08.checked` 已通过内核和三公理审计。原第 `(11,8,8)` 个密集格的 32 个子证明按五层 `Option.bind` 的实际中间后缀合成。此分片源码与编译对象的 SHA-256 分别为 `9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825` 和 `6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174`。从冻结来源重新生成的 144 个分片仍包含原来的 326,422 个提示词，聚合 SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。33 个密集分片采用子证明合成，其余 111 份源码与快照逐字相同。整树验收以 `Seed0Native.Whole` 和物理消费定理为准。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_08.lean) · [子证明合成引理](formalization/joint/MUB6Joint/HintSteps.lean)
 
