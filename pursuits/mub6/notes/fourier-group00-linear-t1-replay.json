@@ -1,0 +1,138 @@
+{
+  "scope": "Exact rational replay of the two original linear T1 cap coordinate maps and Gram certificates, using both pi endpoints.",
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "certificate_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "exporter": "pursuits/mub6/experiments/export_atlas_transfer_shard.py",
+  "cases": [
+    {
+      "seed": 2569,
+      "cap": 5,
+      "target": 2695,
+      "operation": "id",
+      "rows": [
+        1,
+        0,
+        2
+      ],
+      "cols": [
+        1,
+        2,
+        0
+      ],
+      "winding": [
+        0,
+        0,
+        -1,
+        0
+      ],
+      "leading_phase_map": [
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        [
+          1,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "endpoints": [
+        {
+          "pi": "157079632679489661923/50000000000000000000",
+          "squared_norm_bound": "18013423641848371/18014398509481984",
+          "minimum_pivot_lower_bound": "3149321789/500000000000000000"
+        },
+        {
+          "pi": "314159265358979323847/100000000000000000000",
+          "squared_norm_bound": "18013423641848371/18014398509481984",
+          "minimum_pivot_lower_bound": "3149321789/500000000000000000"
+        }
+      ],
+      "geometry_sha256": "0106e325fb2f5c4ba0dc862279b87a5a3f0508e61940593cccefccb430d459ac",
+      "generated_lean": {
+        "module": "PilotLinearT1Seed2569",
+        "source_sha256": "521917de777746e0622efd70370a0d7298d3226d4a92f67106f0c2fffd8d62c5"
+      }
+    },
+    {
+      "seed": 2634,
+      "cap": 35,
+      "target": 2678,
+      "operation": "conjT",
+      "rows": [
+        1,
+        0,
+        2
+      ],
+      "cols": [
+        2,
+        1,
+        0
+      ],
+      "winding": [
+        0,
+        0,
+        -1,
+        0
+      ],
+      "leading_phase_map": [
+        [
+          1,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ]
+      ],
+      "endpoints": [
+        {
+          "pi": "157079632679489661923/50000000000000000000",
+          "squared_norm_bound": "9006603307414809/9007199254740992",
+          "minimum_pivot_lower_bound": "33081822149641/500000000000000000"
+        },
+        {
+          "pi": "314159265358979323847/100000000000000000000",
+          "squared_norm_bound": "9006603307414809/9007199254740992",
+          "minimum_pivot_lower_bound": "8270455537407/125000000000000000"
+        }
+      ],
+      "geometry_sha256": "770a4670757b5afa524e94b2cd11b50d0a7c37786f99549425467f08ea51f9f1",
+      "generated_lean": {
+        "module": "PilotLinearT1Seed2634",
+        "source_sha256": "cc66567bd508a897a2e73235de4b9ac7bf6e4b51b12b8c4c636f783563a4ef78"
+      }
+    }
+  ]
+}

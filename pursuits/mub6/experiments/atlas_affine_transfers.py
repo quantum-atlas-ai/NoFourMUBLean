@@ -65,6 +65,33 @@ def read_seed(raw):
             [entries[i:i+4] for i in range(0,16,4)], read_dyadic(raw['r']), raw['o'])
 
 
+def leading_corner_map(transfer):
+    """Read the ordered leading corner as a linear map of its four seed phases."""
+    rows, cols, operation = (transfer[field] for field in ('rows', 'cols', 'g'))
+    if sorted(rows) != [0, 1, 2] or sorted(cols) != [0, 1, 2]:
+        raise ValueError("the corner requires phases outside the leading seed")
+    if operation not in ('id', 'conj', 'T', 'conjT'):
+        raise ValueError("unknown phase transformation")
+    sign = -1 if operation in ('conj', 'conjT') else 1
+    transposed = operation in ('T', 'conjT')
+    phases = [(1, 1), (1, 2), (2, 1), (2, 2)]
+
+    def coeff(i, j, source):
+        index = (cols[j], rows[i]) if transposed else (rows[i], cols[j])
+        return sign * int(index == source)
+
+    return [
+        [coeff(i, j, source) - coeff(i, 0, source) - coeff(0, j, source) + coeff(0, 0, source)
+         for source in phases]
+        for i, j in phases
+    ]
+
+
+def leading_orientation(orientation, operation):
+    """Transport the branch sign under the four allowed matrix operations."""
+    return orientation if operation in ('id', 'conjT') else -orientation
+
+
 def check_one(source, target, target_inv, winding, cap, pi):
     cs, ms, rs, source_orientation = source
     ct, _, rt, target_orientation = target
@@ -195,8 +222,8 @@ def lean_witness(source, target, cap, result, *, location=(0, 0, 11), namespace=
     return "\n".join(out) + "\n"
 
 
-def lean_module(raw, src, idx):
-    """Emit one importable, self-contained T0 certificate plus its real endpoint."""
+def lean_module(raw, src, idx, *, linear_t1=False):
+    """Emit the real endpoint certificate for a T0 or leading-corner T1 cap."""
     library = "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer"
     if not 0 <= src < len(raw['seeds']):
         raise ValueError("source seed out of range")
@@ -205,16 +232,23 @@ def lean_module(raw, src, idx):
         raise ValueError("source cap out of range")
     cap = seed['caps']['caps'][idx]
     edge = seed['transfers'][cap['group_index']]
-    if edge['kind'] != 'T0':
-        raise ValueError("source cap does not have a T0 transfer")
+    kind = 'T1' if linear_t1 else 'T0'
+    if edge['kind'] != kind:
+        raise ValueError(f"source cap does not have a {kind} transfer")
     dst, wind = edge['target'], edge['wind']
     source, target = read_seed(seed), read_seed(raw['seeds'][dst])
+    if linear_t1:
+        original_center, original_frame, radius, orientation = source
+        corner = leading_corner_map(edge)
+        center = [row[0] for row in matmul(corner, [[value] for value in original_center])]
+        source = (center, matmul(corner, original_frame), radius,
+                  leading_orientation(orientation, edge['g']))
     target_inv = inverse(target[1])
     parts = ["module", "", f"public import {library}"]
     if any(wind):
         parts.append("public import Mathlib.Analysis.Real.Pi.Bounds")
     scope = f"{library}.Seed{src}Cap{idx}"
-    parts.extend(["", "/-!", f"# Atlas T0 transfer from seed {src}, cap {idx}, to seed {dst}", "",
+    parts.extend(["", "/-!", f"# Atlas {kind} transfer from seed {src}, cap {idx}, to seed {dst}", "",
                   "oq_supports: mub6", "", "Generated from the pinned atlas by atlas_affine_transfers.py.", "-/",
                   "", "public section", "", f"namespace {scope}", "", "open Finset", ""])
     endpoints = [('Lower', PI_RANGE[0]), ('Upper', PI_RANGE[1])] if any(wind) else [('Exact', None)]
@@ -261,6 +295,29 @@ def lean_module(raw, src, idx):
                       "      piWeight * (∑ i, (Upper.targetMap r i : ℝ) * z i))^2 < 1 :=",
                       "  interpolate_inside _ _ pi_interpolation.1.1 pi_interpolation.1.2",
                       "    (Lower.maps_inside z hunit hone hcap) (Upper.maps_inside z hunit hone hcap)", ""])
+    if linear_t1:
+        endpoint = endpoints[0][0]
+
+        def vec(values):
+            values = [Q(value) for value in values]
+            return "![" + ", ".join(f"({v.numerator}/{v.denominator})" for v in values) + "]"
+
+        def mat(rows):
+            return "![" + ",\n    ".join(vec(row) for row in rows) + "]"
+
+        parts.extend([
+            "/-- Original published angles before the corner is redephased. -/",
+            f"def originalCenter : Fin 4 → ℚ := {vec(original_center)}", "",
+            "/-- Original published parameter frame before the corner is redephased. -/",
+            f"def originalFrame : Fin 4 → Fin 4 → ℚ := {mat(original_frame)}", "",
+            "/-- The exact rephasing map of the original ordered corner. -/",
+            f"def cornerMap : Fin 4 → Fin 4 → ℚ := {mat(corner)}", "",
+            "/-- Both affine coefficients are the exact projections of the original chart. -/",
+            "theorem corner_coeffs :",
+            f"    (∀ i, {endpoint}.sourceCenter i = ∑ k, cornerMap i k * originalCenter k) ∧",
+            f"    (∀ i j, {endpoint}.sourceFrame i j = ∑ k, cornerMap i k * originalFrame k j) := by",
+            "  decide +kernel", "",
+        ])
     parts.append(f"end {scope}")
     return "\n".join(parts)+"\n"
 

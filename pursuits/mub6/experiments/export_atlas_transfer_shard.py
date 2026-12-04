@@ -1,4 +1,4 @@
-"""Emit one Lean module certifying every T0 cap in a half-open seed interval.
+"""Emit a Lean shard of T0 caps or of linear T1 caps over a half-open seed interval.
 
 Use a fresh output file per shard. The JSON manifest binds the SHA-256 of
 the pinned input and output to the ordered (seed, cap, transfer group, target,
@@ -11,19 +11,24 @@ import hashlib
 import json
 from pathlib import Path
 
-from atlas_affine_transfers import ARCHIVE_SHA, lean_module, read_atlas
+from atlas_affine_transfers import ARCHIVE_SHA, leading_orientation, lean_module, read_atlas
 
 LIB = "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer"
 
 
-def keys(raw, start, stop):
+def keys(raw, start, stop, *, linear_t1=False):
     items = []
     for src in range(start, stop):
         seed = raw["seeds"][src]
         for pos, cap in enumerate(seed["caps"]["caps"]):
             group = cap["group_index"]
             transfer = seed["transfers"][group]
-            if transfer["kind"] == "T0":
+            if linear_t1:
+                matched = (transfer["kind"] == "T1" and sorted(transfer["rows"]) == [0, 1, 2]
+                           and sorted(transfer["cols"]) == [0, 1, 2])
+            else:
+                matched = transfer["kind"] == "T0"
+            if matched:
                 items.append([src, pos, group, transfer["target"], transfer["wind"]])
     return items
 
@@ -47,12 +52,13 @@ def geometry_digest(raw, item):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def make_shard(raw, start, stop, output, manifest):
+def make_shard(raw, start, stop, output, manifest, *, linear_t1=False):
     if not 0 <= start < stop <= len(raw["seeds"]):
         raise ValueError("invalid half-open seed range")
-    items = keys(raw, start, stop)
+    items = keys(raw, start, stop, linear_t1=linear_t1)
     scopes = [f"Seed{seed}Cap{cap}" for seed, cap, *_ in items]
-    ns = f"{LIB}.Shard{start}to{stop}"
+    shard = "LinearShard" if linear_t1 else "Shard"
+    ns = f"{LIB}.{shard}{start}to{stop}"
     chunks = [
         "module",
         "",
@@ -64,11 +70,15 @@ def make_shard(raw, start, stop, output, manifest):
         "",
     ]
     for (seed, cap, *_), scope in zip(items, scopes):
-        module = lean_module(raw, seed, cap)
+        module = lean_module(raw, seed, cap, linear_t1=linear_t1)
         chunks.append(module[module.index("namespace " + LIB + "." + scope) :])
     chunks.extend([f"namespace {ns}", "", "open Finset", ""])
     names = []
     for (seed, cap, group, target, winding), scope in zip(items, scopes):
+        ball = raw["seeds"][seed]
+        sign = ball["o"]
+        if linear_t1:
+            sign = leading_orientation(sign, ball["transfers"][group]["g"])
         name = f"row{seed}cap{cap}"
         lo = scope + (".Lower" if any(winding) else ".Exact")
         hi = scope + (".Upper" if any(winding) else ".Exact")
@@ -79,7 +89,7 @@ def make_shard(raw, start, stop, output, manifest):
             [
                 f"noncomputable def {name} : ChartedEntry :=",
                 f"  ⟨{seed}, {cap}, {group}, {target}, {vec}, {lo}.normal,",
-                f"   ⟨{lo}.sourceCenter, {lo}.sourceFrame, {lo}.sourceRadius, {raw['seeds'][seed]['o']}⟩,",
+                f"   ⟨{lo}.sourceCenter, {lo}.sourceFrame, {lo}.sourceRadius, {sign}⟩,",
                 f"   ⟨{lo}.targetCenter, {lo}.targetFrame, {lo}.targetRadius, {raw['seeds'][target]['o']}⟩,",
                 f"   {lo}.targetMap, {hi}.targetMap, {weight}⟩",
                 "",
@@ -154,23 +164,26 @@ def make_shard(raw, start, stop, output, manifest):
         "theorem": ns + ".all_entries",
         "charted_theorem": ns + ".all_valid",
     }
+    if linear_t1:
+        record["kind"] = "linear-T1"
     manifest.write_text(json.dumps(record, separators=(",", ":")) + "\n")
     print(
-        f"T0_SHARD start={start} stop={stop} entries={len(items)} "
+        f"{'LINEAR_T1' if linear_t1 else 'T0'}_SHARD start={start} stop={stop} entries={len(items)} "
         f"winding={sum(any(x[-1]) for x in items)} module_sha256={record['module_sha256']}"
     )
 
 
-def check_partition(raw, paths, start, stop, module_dir):
+def check_partition(raw, paths, start, stop, module_dir, *, linear_t1=False):
     records = sorted((json.loads(p.read_text()) for p in paths), key=lambda r: r["source_seeds"])
-    expected = keys(raw, start, stop)
+    expected = keys(raw, start, stop, linear_t1=linear_t1)
+    kind = "linear-T1" if linear_t1 else "T0"
     items = []
     cursor = start
     for rec in records:
         lo, hi = rec["source_seeds"]
         if rec["source_sha256"] != ARCHIVE_SHA or lo != cursor or not lo < hi <= stop:
             raise ValueError("input mismatch, overlapping ranges or gap")
-        if rec["entries"] != keys(raw, lo, hi):
+        if rec.get("kind", "T0") != kind or rec["entries"] != keys(raw, lo, hi, linear_t1=linear_t1):
             raise ValueError("manifest omits or changes an input record")
         if rec["input_geometry_sha256"] != [geometry_digest(raw, item) for item in rec["entries"]]:
             raise ValueError("bound source or target geometry differs")
@@ -184,7 +197,8 @@ def check_partition(raw, paths, start, stop, module_dir):
         items.extend(rec["entries"])
     if cursor != stop or items != expected:
         raise ValueError("incomplete partition")
-    print(f"T0_PARTITION start={start} stop={stop} entries={len(items)} shards={len(records)}")
+    print(f"{'LINEAR_T1' if linear_t1 else 'T0'}_PARTITION start={start} stop={stop} "
+          f"entries={len(items)} shards={len(records)}")
 
 
 if __name__ == "__main__":
@@ -196,13 +210,17 @@ if __name__ == "__main__":
     p.add_argument("--manifest", type=Path)
     p.add_argument("--check-partition", nargs="+", type=Path)
     p.add_argument("--module-dir", type=Path, help="directory of generated Lean shard modules")
+    p.add_argument("--linear-t1", action="store_true",
+                   help="select T1 caps whose rows and columns both use the leading seed")
     args = p.parse_args()
     atlas = read_atlas(args.certificate)
     if args.check_partition:
         if not args.module_dir:
             p.error("--check-partition needs --module-dir")
-        check_partition(atlas, args.check_partition, args.start, args.stop, args.module_dir)
+        check_partition(atlas, args.check_partition, args.start, args.stop, args.module_dir,
+                        linear_t1=args.linear_t1)
     elif args.module and args.manifest:
-        make_shard(atlas, args.start, args.stop, args.module, args.manifest)
+        make_shard(atlas, args.start, args.stop, args.module, args.manifest,
+                   linear_t1=args.linear_t1)
     else:
         p.error("provide a module and manifest destination or --check-partition")
