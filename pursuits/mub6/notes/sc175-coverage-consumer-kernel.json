@@ -1,0 +1,46 @@
+{
+  "scope": "The original tangent parameter certificate and continuous SC175 coverage at the published radii and operator. Coverage requires the ordered family of original root checks.",
+  "module": "SC175Consumer.CoverFromAuditedParams",
+  "source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/CoverFromAuditedParams.lean",
+  "source_sha256": "5422c5dc4fa1bca082aab30daa10ea77ec14f0670a43c343d4f644692e8255ce",
+  "olean_sha256": "7d25706f3d8b549861935ea116024f5ce10cccd2d5801cba721e53ce67e13189",
+  "lake_dependency_hash": "876ab79c4b4f8752",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "revisions": {
+    "hadamard6_formal": "57b03025ecbe259e474281f49e201ea7cb474e34",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "declarations": {
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.parameter_check": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.covered_at_bars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "actual_imports": {
+    "KernelAtlas.SC175Replay.LabelChecks": {
+      "imported_olean_sha256": "ddbd3fe930d9dc5b4b403c6392d9cf7a57ef09b19b2f36f36b404131cce0a79d"
+    },
+    "KernelAtlas.X.SC175.L2Data": {
+      "imported_olean_sha256": "dddff4061f6e3d99a5ea4dcc6cd7e657b76a21c4c8072e750ca70625b3b4a2ed"
+    },
+    "KernelAtlas.Tangent2L": {
+      "imported_olean_sha256": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+    },
+    "SC175Consumer.NextFive": {
+      "imported_olean_sha256": "1b9cfb64e8e148048525347f1ca1329a0369b956c254cff42b00a7c8067dc064",
+      "canonical_source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/NextFive.lean",
+      "source_sha256": "9f529b12777eeb8cab287c1f522f41aa4461a0e7a31d22496557ce34dcd0d876"
+    },
+    "SC175Consumer.PublishedOperator": {
+      "imported_olean_sha256": "10c0e1d37278375591bdc8733111a4837e44165a8bf9309d4ab5219d374707e2",
+      "canonical_source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/PublishedOperator.lean",
+      "source_sha256": "5fa8fdd70b35bec9757f20b297f5beb0d029440a93da4d588d49c2f3bbb9c904"
+    }
+  }
+}
