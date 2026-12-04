@@ -476,6 +476,117 @@
         }
       },
       "scope": "Operator norm for any real matrix in the stated rational enclosure. The physical tensor entry binding is a separate theorem."
+    },
+    "MUB6Joint.PilotBox.QuadraticPhysical2598": {
+      "source_sha256": "d9bfddcfde696ff0904fe91349520504af66cfb6831d202eaaf03106b2e33b82",
+      "olean_sha256": "4a73467793df6107c92dd5af47f455b4177c0d76153ba754d045673cb92f8a12",
+      "trace_sha256": "0eea08eda1abd725b8e8df09d242942f430ac28e88d810273698fedd58bea4f0",
+      "theorem": "MUB6Joint.PilotBox.QuadraticPhysical2598.along",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+          "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+          "imported_olean_sha256": "f241fda759d5547e8a7e6d969ddf0438c821784ffaa43c5ab95c5df26d03b3e1"
+        },
+        "MUB6Joint.PilotBox.FirstOrderGram": {
+          "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+          "imported_olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CenteredSecond2598": {
+      "source_sha256": "ce68ceb2cf7b5dc634c32cc2d0f6c7ad90b2229170a2ada53e0b8a756a19461a",
+      "olean_sha256": "f4f1f615a1f5eaae5f52f9ae07cf9697e058cb03d58d3b85b75ea32246dbf534",
+      "trace_sha256": "8f3bb1e7a66dd42905b41fb0a9724d0f7fd0fb3480063ccfdcb0aed435f26c70",
+      "theorem": "MUB6Joint.PilotBox.CenteredSecond2598.norm_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.ProjectionChannels": {
+      "source_sha256": "6ed27c1acfe09a25eb8e8924c9d970bd9fd6626de00725be52ab427f0457ab44",
+      "olean_sha256": "5db2c231fb1f082d03ef3c5ec2d81cf1e8f4f0fcebb2966463a3474406f0507f",
+      "trace_sha256": "7f4ad7371c47700ef080e0c2553b068be31e7f67d72a0fa4cd70af1a47527cf4",
+      "theorems": {
+        "MUB6Joint.PilotBox.ProjectionChannels.midpoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.ProjectionChannels.width": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.ProjectedTensorBox": {
+          "source_sha256": "06d72196fa8774b0059d70e219b7ab36e656c80d3ed5d2941b3736c61b65016a",
+          "imported_olean_sha256": "8410fe3654428fe63c013a4312de1dd88dd0dd48c1e92e64cb0bba43f5fcb9d1"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.MixedChannelData2346": {
+      "source_sha256": "ef855f381b12106c36ef4ad4cbb4d8e84dbfd745c83e194e7de1e80cd930b968",
+      "olean_sha256": "96099c0950f016d354ab04eaac77d38f464b2a22cfa24ed512c9f8f29327253f",
+      "trace_sha256": "292740ffbc0f13c2187f08bffad3ef39426dc40fb79cc2eae5e4af788c0f3a11",
+      "theorems": {},
+      "actual_imports": {}
+    },
+    "MUB6Joint.PilotBox.MixedChannelCheck2346": {
+      "source_sha256": "62afd70f4ff160a48a9a20521617f353eb43efc6f2d0e32f5e967b244dcc0873",
+      "olean_sha256": "913926a2e0b766f1cd03e09ef5e5d824c1a032719001f9476d8bacbe30490062",
+      "trace_sha256": "f85aa981f16a387aa99ab706be0a0f0458dfc513fe79834899042aee1e2390bd",
+      "theorems": {
+        "MUB6Joint.PilotBox.MixedChannelCheck2346.mid_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.MixedChannelCheck2346.width_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.MixedChannelData2346": {
+          "source_sha256": "ef855f381b12106c36ef4ad4cbb4d8e84dbfd745c83e194e7de1e80cd930b968",
+          "imported_olean_sha256": "96099c0950f016d354ab04eaac77d38f464b2a22cfa24ed512c9f8f29327253f"
+        },
+        "MUB6Joint.PilotBox.ProjectionChannels": {
+          "source_sha256": "6ed27c1acfe09a25eb8e8924c9d970bd9fd6626de00725be52ab427f0457ab44",
+          "imported_olean_sha256": "5db2c231fb1f082d03ef3c5ec2d81cf1e8f4f0fcebb2966463a3474406f0507f"
+        },
+        "MUB6Joint.PilotBox.MixedCoefficient": {
+          "source_sha256": "e3798c1cb8283bc8e7c2030a029aebcc43b15d0055aea75de64ea47759842fe1",
+          "imported_olean_sha256": "01550d5128f1c122da5b511d5a7a3094919d67370ce91af8fbbb48041aebbe85"
+        },
+        "MUB6Joint.PilotBox.TangentArithmetic2346": {
+          "source_sha256": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+          "imported_olean_sha256": "2b4e36dcc90341dbbd2804abc073418ed36f58bbdda78060fc791391eaff9330"
+        }
+      }
     }
   }
 }
