@@ -66,6 +66,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 当前 Qatlib 锁已核准 `source_graph_in_tube`。在整球 Jacobian 和残差界成立时，真实匹配图在整个原闭球上的校正都留在原法向管内。`chart_predictor_error` 将这部分校正直接转成真实相位相对于二次预测式的误差界。两条声明通过三公理审计。[法向管与余项回执](notes/fourier-source-normal-tube-kernel.json)
 
+`ProjectedFirst.action` 已把真实相位的一阶行乘积读回到投影 Gram 矩阵。种子 2569 的 `QuadraticPhysical2569.along` 已把原图二次相位项读回到实际冻结法向系数。`CenteredSecond2569.norm_le` 给出相应区间内的二阶算子界。三项均通过内核和标准三公理审计。[实际导入与源码回执](notes/fourier-physical-residual-graph.json)
+
 `DirectNormalVariation.norm_le` 已通过内核和公理审计，使用同一个真实 Gram 方程控制从二次预测位置到法向管内任一点的 Jacobian 变化。`PhysicalTensorMap.projection` 也已核准由真实复数行乘积到投影整数张量的公式。将逐球区间常数代入这些定理仍在验证。[导数与张量回执](notes/fourier-group00-derivative-kernel.json)
 
 2346 的第 1 号球冠转向 2711。按原球冠法向、半径和绕数重放精确有理数分箱后，二次预测器在目标归一化坐标中的范数至多为 `15/16`。当前加权法向余项和中心偏差的估计合计约为 `0.06098`，给目标半径余下约 `0.00152`。Lean 分箱重放、系数绑定、真实误差界和角点朝向仍需接合。[精确算术回执](notes/fourier-group00-first-nonlinear-box.json) · [重放脚本](experiments/check_fourier_first_nonlinear_box.py)
@@ -191,7 +193,7 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 四个 Group00 原球冠中的 154 个 T1 和 7 个 T3 已按固定原证书完成 224 位区间重放。从这些结果提取的 168 个有理 Gram 分解已逐项复算，其中每个 T3 分别核对参数界和相位距离界。真实相位的余项界和定向仍须接入 Lean。[重放与精确复算回执](notes/fourier-group00-corner-arithmetic.json)
 
-Lean 已从原证书输入验证种子 2346 的 57 个非线性球冠和种子 2569 的 52 个非线性球冠，共 116 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
+Lean 已从原证书输入验证种子 2346、2569、2598 的 57、52、17 个非同角球冠，共 133 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
 
 2569 的 5 号球冠（目标 2695）与 2634 的 35 号球冠（目标 2678）只重排原左上角的行和列。第二项同时取共轭转置。两项的角相位是原四个种子相位的精确线性变换。用 `export_atlas_transfer_shard.py --linear-t1` 已在 π 的两个有理端点复算转移矩阵及正定分解，随后送验角块识别和侧支定向。[精确复算回执](notes/fourier-group00-linear-t1-replay.json)
 
