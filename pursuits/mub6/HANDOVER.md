@@ -117,6 +117,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 种子 2569 的真实相位升维已在原始存储分支上接合。Lean 证明水平投影与原有理相位矩阵的 Frobenius 距离至多 2⁻¹⁸。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
 
+种子 2634 的两个原始侧盒已推出全部 36 个复矩阵条目的实、虚部二进有理数包络，每个坐标的误差上界为 2⁻²⁶。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
