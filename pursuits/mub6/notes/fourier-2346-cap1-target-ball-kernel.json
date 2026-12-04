@@ -1,0 +1,21 @@
+{
+  "source_seed": 2346,
+  "cap": 1,
+  "target_seed": 2711,
+  "theorem": "MUB6Joint.PilotBox.FirstOriginalCorner2346.target_inside",
+  "scope": "The published first cap implies the target ball inequality for normalized coordinates satisfying the certified residual budget.",
+  "named_check": {
+    "source_sha256": "9b85806dfc22e16bfecb4cb2ad334b5b114e5ad8790cc88051bc1a84ba7ac02d",
+    "olean_sha256": "7a80be6b7d8cc4061733ff73b285ea04edac6eea24a55e2388b5adeb0302f604",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_imported_oleans": {
+    "MUB6Joint.PilotBox.CapGramInput": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part00": "f3345f3613300c1be6edfd135d5fbe0b4891d1b1e82d4c05f14a7404d6c00e9d",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+  }
+}

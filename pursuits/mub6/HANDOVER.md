@@ -18,6 +18,10 @@
 
 第二个普通种子（原图谱索引 1）的 144 个 Stage C 相位窗口已通过独立整数回放，共生成 300,102 个有序提示，其中 118,480 个是标签提示。原切架的分母为 $2^{65}$，切向线性判别中的系数在 64 位尺度下向上舍入为 1，换成 96 位尺度后为 429,496,731。原中心、切架、相位树和半径保持不变。所有窗口均使用原有的 783 个标签中心和向外取整到 $2^{-30}$ 的标签半径。窗口 $(0,0)$ 另用原标签半径验证了全部 203 个剩余箱。已提交 Lean 复验，包括具名窗口检查和切向参数的有理约束。物理删边图、整球 C1 及最终局部排除还需核验。[种子 1 回执](notes/seed1-stagec-preflight.json) · [相位窗口提示](notes/seed1-stagec-96bit-windows.json.gz) · [复现脚本](experiments/replay_seed1_tangent_precision.py)
 
+原图谱索引 1 的发布图已有两轮五染色见证。第一轮从 783 个标签减至 51 个，第二轮剔除其余 51 个。两轮合用 356 个独立色集。复验生成器读取固定发布快照，沿用 SC175 的秩递增证明和有限行校验，已提交 Lean 构建。实际相位内积排除要由物理删边定理给出。[图证书生成器](experiments/export_seed1_stagec_coloring.py)
+
+种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。将分箱结论用于真实加权张量的 `on_cap` 正在复验。[分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
+
 Tao 轨道排除已在新 Qatlib 锁 `70cd56c9` 通过独立 Lean 回读和三公理审计。该审计实际加载的 `TaoExclusion.olean` 与归档的已审计对象逐字节相同。[新锁 Tao 回执](notes/tao-orbit-exclusion-70cd56c9.json)
 
 ## 12 月 4 日的升锁接续
@@ -151,7 +155,7 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 ## 本轮已经复验的进展
 
-原发布球冠检查已完成第 28 批，覆盖原序 `[1210,1450)` 的 240 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,098/2,776 个球面的全方向覆盖。第 29 批从 1450 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
+原发布球冠检查已完成第 29 批，覆盖原序 `[1210,1498)` 的 288 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,146/2,776 个球面的全方向覆盖。第 30 批从 1498 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 

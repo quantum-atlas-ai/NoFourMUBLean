@@ -62,9 +62,11 @@ def decode_graph(source):
     return source, orth, cross
 
 
-def removal_rounds(orth, cross):
+def ranked_cover(orth, cross):
     """Use a colorable cross-neighborhood to remove a label from both possible six-cliques."""
     n = len(orth)
+    if len(cross) != n:
+        raise ValueError("orthogonality and cross graphs have different orders")
     domain = (1 << n) - 1
     domains, ranks, scopes, covers = [], [None] * n, [None] * n, [None] * n
     while domain:
@@ -82,10 +84,15 @@ def removal_rounds(orth, cross):
         domains.append(domain)
         domain = remaining
     masks, choices = merge_classes(orth, scopes, covers)
-    if [d.bit_count() for d in domains] != ROUND_SIZES or len(masks) != 864:
-        raise ValueError("the checked layout of the released graph changed")
     flat_choices = [k for cs in choices for k in itertools.islice(itertools.chain(cs, itertools.repeat(cs[-1])), 5)]
     return ranks, domains, masks, flat_choices
+
+
+def removal_rounds(orth, cross):
+    ranks, domains, masks, choices = ranked_cover(orth, cross)
+    if [d.bit_count() for d in domains] != ROUND_SIZES or len(masks) != 864:
+        raise ValueError("the checked layout of the released graph changed")
+    return ranks, domains, masks, choices
 
 
 def lean_table(name, values):

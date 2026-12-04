@@ -1,0 +1,159 @@
+{
+  "source_seed": 2346,
+  "cap": 1,
+  "target_seed": 2711,
+  "norm_limit": 13806,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "theorem": "MUB6Joint.PilotBox.Cap2346CubicCap.checked",
+  "analytic_consumer": "MUB6Joint.PilotBox.Cap2346CubicCap.on_cap",
+  "checked_theorem_scope": "Boolean subdivision on the published cap's cubic tensor bounds",
+  "checked_certificate": {
+    "source_sha256": "7d38f2793bf8279167245c43d4ab07b2fbe050d7e3d1bc38cda3fdef7621e695",
+    "olean_sha256": "0e79d600d0ba0d5122d79525ceef9cdc51538e6105846f97b8a1e290e0445f62",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_part_imports": {
+    "Part00": {
+      "source_sha256": "119ba01bb0544a96e1b92ba63b566c3563044cc2b8dbe10d4c7dda56b4986e3d",
+      "olean_sha256": "68885084d761d4b21cac0036a800d4ba8207f9db4968eb3765eb1c0b9a515d2b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part01": {
+      "source_sha256": "340a0e506ed9ab0db383dd0686d750891007627f850b2ec9ae09a9499dff68ee",
+      "olean_sha256": "30afea056f5dfe691eac16cd0a3654b7f8af2ec7b942858c95adee3d560a30a7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part02": {
+      "source_sha256": "9efad136e0f5018aa2a4191fe15d217df5282779d16790619f7e67bb357631ed",
+      "olean_sha256": "63d0df0dbcca2d64102440c9e468c4016d1875553c14675f32eb8844a0e0501e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part03": {
+      "source_sha256": "6716b70d1e03428013d6c1199faa627c2f4cc4f24919f4064e98e89703403c1d",
+      "olean_sha256": "12644682f2b27d7242e2c39b91abfa11aec623d85cb62410fa5aeccff25cee70",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part04": {
+      "source_sha256": "f28248c265c082092a4b9cc56b276e06d9b7782c0d026ce27dec3cc4fd9844c3",
+      "olean_sha256": "1cf3baedf812824cc2539376ffa79cf5f8e325589bb41831ac437d521011b0e5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part05": {
+      "source_sha256": "e22c1d1865d7da106ecc42c61ab4a74685da58c3eb10391069396212e98d4582",
+      "olean_sha256": "d87a99eb97dab9f5b440d59b06b2f6923822ef0d2ced475d46bac318249b379c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part06": {
+      "source_sha256": "df64105966f59203a2162c46f832612cb5b8e56dd018b2a6239b0917e3c7bd70",
+      "olean_sha256": "0f43a85f8a1bc7d35b5dbf6df69aa361c1742960e097b8ac60296c7ab3549992",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part07": {
+      "source_sha256": "b63715cdf77a25cf04c931f7ca6ca9cb6beb27642e0877d59bf813dfd9e4e5e5",
+      "olean_sha256": "26aa5f1516dcc66d295a0bd33abf4d80b98df5325bdd84c4970eed0a986d99fa",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part08": {
+      "source_sha256": "4970ea1f9a9d756035e17109e0341acfec856f18e1ad5f463065ac251e8453ec",
+      "olean_sha256": "d661e5452482f8e445c66f9b1addef718d0662455809898e71981c9741485cd8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part09": {
+      "source_sha256": "c8febeb0579b0448a24f5e61d20136cb809e423bb77c143f2dd46fc2c2d6b7aa",
+      "olean_sha256": "bed91c9ec1ba7c811a24ae36b93e958e0a231cf7de6398d2433b4f273e181263",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part10": {
+      "source_sha256": "1c3e951906b9e5159e24a288a252613c1c6540a6a4eecbde0c3123866074460d",
+      "olean_sha256": "eebf52657f212af449de98886077ac2b11b17057d010813905f2e1755f079fe2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part11": {
+      "source_sha256": "e4d170e1146d2481bfd0af1d2cf9cfa64a5129397a4e048a4ed197f6dd25f858",
+      "olean_sha256": "1c5b64de8d05b69a3b8e881dc7a8192841b60ad1a15071298d26132613601516",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part12": {
+      "source_sha256": "715b2f025940cc138ca9997f2ed90f88cbcc78a205a4b39310ef9e324be27a94",
+      "olean_sha256": "b35d8b69dc03ceef07ff9adbe5ba3a9532725df7ef07f2229e9ef62182c32983",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part13": {
+      "source_sha256": "ffdde652708d7a1e17b2cd9fbe708bb3e1db04700075508b6a3b24f25613ade4",
+      "olean_sha256": "3584c8a8225353da7cb6e6fe81e640e44415998ffa4527aa35827125ab4c39b7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Part14": {
+      "source_sha256": "befc501a879a58e471893a79e5aba11f7c90439781a26436290a8685f628d1b0",
+      "olean_sha256": "75af42f2438ce0034e7326c7365012474141c92946a229117281a0f986aee799",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "arithmetic_receipt_sha256": "0d583435c37701ee7da9e047d49b7ac4816f03f8c6bff4d0d3489a172dc24bf3",
+  "physical_consumer_status": "pending Lean verification"
+}
