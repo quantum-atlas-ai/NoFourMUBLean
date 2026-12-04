@@ -12,11 +12,11 @@
 
 本分支以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 76/144 个窗口、308,975 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 129/144 片，37 片原几何构建与 109 片独立整数验证重合 17 片。Tao 的具名回执已接到第 42 批，M48 连续覆盖 `[0,360448)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 77/144 个窗口、315,034 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 129/144 片，37 片原几何构建与 109 片独立整数验证重合 17 片。Tao 的具名回执已接到第 42 批，M48 连续覆盖 `[0,360448)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 本轮归档了五个新窗口。原工程的 (0,5)、(0,7)、(0,10) 共 35,119 个提示词，独立算术工程的 (2,10)、(3,1) 共 12,118 个。五个具名定理均使用原始提示流，公理审计均只含 `propext`。[原工程 (0,5)](notes/sc175-cell00-05.json) · [原工程 (0,7)](notes/sc175-cell00-07.json) · [原工程 (0,10)](notes/sc175-cell00-10.json) · [独立算术 (2,10)](notes/sc175-cell02-10.json) · [独立算术 (3,1)](notes/sc175-cell03-01.json)
 
-(8,10) 也已核对完整类型和 6,059 个发布提示词。物理边的对称性定理 `OrderedPairs.directions` 已通过三条标准公理审计。它用升序标签对的物理检查推出两个方向的排除，覆盖同一标签的情形。原 408 标签图因此只需归约 83,436 对。完整删边回放仍待核验。[窗口 (8,10)](notes/sc175-cell08-10.json) · [边对称性的源码与对象](notes/sc175-physical-edge-symmetry.json)
+(8,10) 和 (9,1) 各有 6,059 个发布提示词，两个定理的完整类型均已核对。物理边的对称性定理 `OrderedPairs.directions` 已通过三条标准公理审计。它用升序标签对的物理检查推出两个方向的排除，覆盖同一标签的情形。原 408 标签图因此只需归约 83,436 对。完整删边回放仍待核验。[窗口 (8,10)](notes/sc175-cell08-10.json) · [窗口 (9,1)](notes/sc175-cell09-01.json) · [边对称性的源码与对象](notes/sc175-physical-edge-symmetry.json)
 
 轻量算术工程已核准标签对 (0,297) 的两个联合乘子。Lean 同时证明两个发布位均为零、两个直接判据均为假，联合正交与互无偏判据均通过。三个具名定理只使用标准三公理。[联合判据的输入、导入和编译对象](notes/sc175-joint-pair00-297.json)
 
