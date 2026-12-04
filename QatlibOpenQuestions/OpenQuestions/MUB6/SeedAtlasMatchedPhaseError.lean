@@ -41,6 +41,24 @@ theorem normal_bound (z : Normal) :
 noncomputable def tangent (u : Directions4) (p : Parameters) : Phase := ∑ j, (p j) • u j
 noncomputable def quadratic (h : Hessian4) (p : Parameters) : Phase := ∑ j, ∑ l, ((p j)*(p l)) • h j l
 
+/-- The change from the quadratic predictor is exactly the normal-frame correction. -/
+theorem chart_correction (q : Phase) (u : Directions4) (h : Hessian4)
+    (p : Parameters) (z : Normal) :
+    chart q u h p z - chart q u h p 0 = normalCombination (fun j => z j) := by
+  change q + tangent u p + (1/2:ℝ) • quadratic h p + normalCombination (fun j => z j) -
+    (q + tangent u p + (1/2:ℝ) • quadratic h p + normalCombination (fun j => (0 : Normal) j)) = _
+  have hzero : normalCombination (fun j => (0 : Normal) j) = 0 := by
+    simp [normalCombination]
+  rw [hzero,add_zero]
+  abel
+
+/-- Bound the physical remainder from the quadratic predictor by the normal-frame operator bound. -/
+theorem chart_predictor_error (q : Phase) (u : Directions4) (h : Hessian4)
+    (p : Parameters) (z : Normal) :
+    ‖flatten (chart q u h p z - chart q u h p 0)‖ ≤ (frameBound:ℝ)*‖z‖ := by
+  rw [chart_correction]
+  exact normal_bound z
+
 private theorem chart_split (q : Phase) (u : Directions4) (h : Hessian4) (p : Parameters) (z : Normal) :
     chart q u h p z - q - tangent u p = (1/2:ℝ) • quadratic h p + normalCombination (fun j => z j) := by
   change q + tangent u p + (1/2:ℝ) • quadratic h p + normalCombination (fun j => z j) - q - tangent u p = _
@@ -102,8 +120,10 @@ theorem phase_error (q storedCenter : Phase) (u storedU : Directions4) (h : Hess
   phase_error_in_bounds WholeBall.Seed0.calibrated WholeBall.Seed0.calibrated_passes rfl q storedCenter u storedU h p z tube h2 center first
 
 #print axioms phase_error
+#print axioms chart_predictor_error
 run_cmd do
-  for a in ← Lean.collectAxioms ``phase_error do
-    unless #[``propext,``Classical.choice,``Quot.sound].contains a do throwError "unexpected axiom {a}"
+  for decl in [``phase_error, ``chart_correction, ``chart_predictor_error] do
+    for a in ← Lean.collectAxioms decl do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains a do throwError "unexpected axiom {a}"
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.MatchedPhaseError

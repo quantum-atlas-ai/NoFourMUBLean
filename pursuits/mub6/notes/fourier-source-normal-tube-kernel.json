@@ -1,0 +1,32 @@
+{
+  "scope": "The genuine phase correction stays in the normal tube, given the uniform contraction and residual estimates, and the quadratic predictor error is the frozen normal-frame correction.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "packages": {
+    "Qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "theorems": {
+    "QatlibOpenQuestions.MUB6.SeedAtlas.MatchedPhaseError.chart_predictor_error": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasMatchedPhaseError.lean",
+      "source_sha256": "366b847c3183220fcfe51e75d334d80ca2af5cb71ae7e57567c6605f8c869ad2",
+      "olean_sha256": "3a659b5e8790891d2d8bc4de8677abed2ec68b29873dcda8843906a03f782b11",
+      "lake_dependency_hash": "5af3ab8385631a58",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "QatlibOpenQuestions.MUB6.SeedAtlas.SourceEnclosure.source_graph_in_tube": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean",
+      "source_sha256": "312a4c7f0e707e653cd18fc01143d461c39bccb8bdd448b84b8f2ee9ece020ae",
+      "olean_sha256": "c63ea5ef8e36a5127adbfadae107aa67fbe9b9cb73b6f38c535f545413cbedb7",
+      "lake_dependency_hash": "136e8b3322a684de",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

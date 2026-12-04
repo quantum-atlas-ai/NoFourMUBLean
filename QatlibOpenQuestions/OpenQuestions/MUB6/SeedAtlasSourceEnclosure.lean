@@ -137,10 +137,29 @@ abbrev BoundedEnclosure (limits : WholeBall.Bounds) (conv : RowConvention) : Pro
 abbrev AnchoredEnclosureContract := BoundedEnclosure WholeBall.Seed0.calibrated
 
 set_option maxHeartbeats 1000000 in
-/-- An outward frame-norm bound suffices for the original physical chart on its closed parameter ball. -/
-theorem enclosure_of_frame_le (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) ≤ (limits.x : ℝ))
-    (conv : RowConvention) : BoundedEnclosure limits conv := by
-  intro w q t m a b B C D storedCenter storedU jac res hc base physical h2 center first
+/-- The genuine matched phase graph stays in its calibrated normal tube on the entire closed source ball. -/
+theorem source_graph_in_tube (limits : WholeBall.Bounds) (ok : limits.passes = true)
+    (conv : RowConvention) (w : Weights) (q : Phase) (t : Fin 4 → ℝ) (m : SeedMatrix)
+    (a : TangentNormal) (b : QuadraticNormal) (B C D : Parameters → M3)
+    (jac : ∀ p ∈ closedBall 0 (limits.r:ℝ), ∀ z ∈ closedBall 0 (limits.tau:ℝ),
+      ‖ContinuousLinearMap.id ℝ Normal -
+        fderiv ℝ (projectionWith conv w (horizontal q) (tangentColumn m a) (quadraticColumn b)) (p,z) ∘L
+          ContinuousLinearMap.inr ℝ Parameters Normal‖ ≤ (limits.rate:ℝ))
+    (res : ∀ p ∈ closedBall 0 (limits.r:ℝ),
+      ‖projectionWith conv w (horizontal q) (tangentColumn m a) (quadraticColumn b) (p,0)‖ ≤
+        (limits.residual:ℝ))
+    (hc : ContinuousAt (fun p => joinBlocks (E (sourceAngles t m p)) (B p) (C p) (D p)) 0)
+    (base : joinBlocks (E (sourceAngles t m 0)) (B 0) (C 0) (D 0) = phaseMatrix6 q)
+    (physical : ∀ᶠ p in 𝓝 0, let v := joinBlocks (E (sourceAngles t m p)) (B p) (C p) (D p)
+      (∀ i j, ‖v i j‖ = 1) ∧ v * vᴴ = (6:ℂ) • (1:CM)) :
+    ∃ f : Parameters → Normal, f 0 = 0 ∧
+      chart (horizontal q) (tangentColumn m a) (quadraticColumn b) 0 (f 0) = horizontal q ∧
+      ContinuousOn f (closedBall 0 (limits.r:ℝ)) ∧ AnalyticOnNhd ℝ f (ball 0 (limits.r:ℝ)) ∧
+      ∀ p ∈ closedBall 0 (limits.r:ℝ),
+        let phase := chart (horizontal q) (tangentColumn m a) (quadraticColumn b) p (f p)
+        f p ∈ ball 0 (limits.tau:ℝ) ∧
+        (∀ i k, ‖phaseMatrix6 phase i k‖ = 1) ∧ gram phase = (6:ℂ) • (1:CM) ∧
+        (∀ i, cis (sourceAngles t m p i) = cis (seedRead i phase)) := by
   let u := tangentColumn m a
   let h := quadraticColumn b
   let P := horizontal q
@@ -170,9 +189,22 @@ theorem enclosure_of_frame_le (limits : WholeBall.Bounds) (ok : limits.passes = 
   refine ⟨f,f0,by rw [f0,pc0],fc,fa,?_⟩
   intro p hp
   obtain ⟨tube,unit,orth⟩ := spec p hp
-  exact ⟨unit,orth,fun i => source_phases t m a b q _ _ _ base p (f p) i,
-    MatchedPhaseError.phase_error_of_frame_le limits ok frameSize P storedCenter u storedU h p (f p)
-      (ball_subset_closedBall tube) (h2 p hp) center (first p hp)⟩
+  exact ⟨tube,unit,orth,fun i => source_phases t m a b q _ _ _ base p (f p) i⟩
+
+set_option maxHeartbeats 1000000 in
+/-- An outward frame-norm bound suffices for the original physical chart on its closed parameter ball. -/
+theorem enclosure_of_frame_le (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) ≤ (limits.x : ℝ))
+    (conv : RowConvention) : BoundedEnclosure limits conv := by
+  intro w q t m a b B C D storedCenter storedU jac res hc base physical h2 center first
+  obtain ⟨f,f0,anchor,fc,fa,spec⟩ :=
+    source_graph_in_tube limits ok conv w q t m a b B C D jac res hc base physical
+  refine ⟨f,f0,anchor,fc,fa,?_⟩
+  intro p hp
+  obtain ⟨tube,unit,orth,read⟩ := spec p hp
+  exact ⟨unit,orth,read,
+    MatchedPhaseError.phase_error_of_frame_le limits ok frameSize (horizontal q) storedCenter
+      (tangentColumn m a) storedU (quadraticColumn b) p (f p) (ball_subset_closedBall tube)
+      (h2 p hp) center (first p hp)⟩
 
 /-- Recover the exact-frame formulation used by the first seed. -/
 theorem enclosure_in_bounds (limits : WholeBall.Bounds) (ok : limits.passes = true) (frameSize : (NormalBasis.frameBound : ℝ) = (limits.x : ℝ))
@@ -239,8 +271,9 @@ theorem calibrated_enclosure :
 end Enclosure
 
 #print axioms calibrated_enclosure
+#print axioms source_graph_in_tube
 run_cmd do
-  for n in [``source_phases,``published_enclosure_anchored,``correction_at_center,``calibrated_enclosure_anchored,``calibrated_enclosure] do
+  for n in [``source_phases,``source_graph_in_tube,``published_enclosure_anchored,``correction_at_center,``calibrated_enclosure_anchored,``calibrated_enclosure] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext,``Classical.choice,``Quot.sound].contains ax do throwError "{n} uses {ax}"
 
