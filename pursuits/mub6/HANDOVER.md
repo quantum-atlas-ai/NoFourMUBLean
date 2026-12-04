@@ -209,7 +209,7 @@ Lean 已核准原几何对象上的 `AuditCover.parameter_check : T2ParOK cfg pq
 
 四个原种子的仿射框架还可直接投影到 SC175 的 Fourier 切空间。精确有理数复算包含两个 π 端点、四个切向和原法向预算，所得四个整球法向误差上界分别小于 0.01255、0.01476、0.01318、0.01407 弧度。97 行的最大值小于 0.01587，均低于 1/50。这是直接从原数据得到的有理数检验，整球排除另需 Lean 几何与 SC175 证书。[四个拟合、全表摘要与重放口径](notes/fourier-normal-fits.json) · [精确重建](experiments/export_fourier_normal_fits.py)
 
-SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoReleased` 对发布的正交和互无偏两张位表直接给出 `NoTwoCliques`；818 个行表声明与固定源码逐字相同。将连续向量的内积条件转移到这两张位表仍需物理边界。[图定理与内核回执](notes/sc175-released-graph.json)
+SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoReleased` 对发布的正交和互无偏两张位表直接给出 `NoTwoCliques`；818 个行表声明与固定源码逐字相同。Lean 已核准 408 个原标签的全部 83,436 个升序对，含对角和正交及互无偏两种检查。`stage_from_ordered` 已通过三公理审计，从升序见证推出双向物理边界，并接受连续覆盖与着色排除来构造 `StageCCert`。原发布参数与完整连续覆盖的实例仍在接合。[图定理与内核回执](notes/sc175-released-graph.json) · [升序对与实际导入回执](notes/sc175-ordered-physical-pairs-and-stage.json)
 
 四个原种子的八项侧块符号已由同一个 Lean 定理 `Pilot.signs` 组合，作用于各自的完整切向和法向误差盒。原几何中的 `original_signature` 将计算用的四相位表达式识别为真实三阶侧块的 `psi`。在给定 Hadamard、定相、原始角块和行列相位关系时，`matched_from_physical` 从两个严格符号推出匹配代表。[原始侧块、八个输入对象与公理审计](notes/fourier-group00-side-bounds.json)
 
