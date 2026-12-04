@@ -182,5 +182,85 @@
         "server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d"
       }
     }
+  },
+  "exact_augmented_jet_replay": {
+    "published_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "release_sources": {
+      "proof/seed_atlas/cert/wholeball.py": "0ed34421ccae9400dcd60cc58e34cc44a46575692748294e02b1de622f70e896",
+      "proof/seed_atlas/cert/edge_wholeball.py": "3ed6addf772f191b57b36537edf25ac95b33c82effc86c80d5b3a95308a52796",
+      "proof/seed_atlas/cert/patches.py": "f6935c9d50bc6974c517cb8781e1944919aa16879f8926a97e553a63d6183e3d"
+    },
+    "radius": "1170935903116329/9007199254740992",
+    "x_radius": "3152519739159347/18014398509481984",
+    "operators": {
+      "linear": "1001/1000",
+      "quadratic": "6/5",
+      "normal": "1001/1000"
+    },
+    "physical_radius_from_normal_correction": {
+      "normal_radius": "1/500",
+      "image_radius": "180351186195670659923069919519834127/1267650600228229401496703205376000000"
+    },
+    "dephased_lift_from_normal_correction": {
+      "normal_radius": "1/500",
+      "dephased_quadratic_operator": "3",
+      "dephased_normal_operator": "6",
+      "center_gap": "1/1000000000000",
+      "frame_gap": "1/100000",
+      "lift_error_upper": "1479637433299134926247286036716133147043/39614081257132168796771975168000000000000",
+      "released_budget": "1080863910568919/18014398509481984",
+      "turns_to_stored_center": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        0,
+        0
+      ]
+    },
+    "arithmetically_checked": {
+      "normal_left_inverse": true,
+      "all_31_linear_equations": true,
+      "all_31_quadratic_equations": true,
+      "first_three_cross_ratio_readouts": true
+    },
+    "original_interval_reference": {
+      "tau_upper": 0.0014706708040942366,
+      "contraction_upper": 0.26008218708542874
+    },
+    "script": "pursuits/mub6/experiments/replay_fourier_edge_jets.py",
+    "witness_sha256": "df7a8fc55a64d6dd870fe96592bb26f3fbba16c677e7330782e09d3eed266e8e",
+    "scope": "Exact rational first and second augmented equations after extracting the indicated square root of three, with the release Arb contraction recorded separately. The physical whole-ball theorem still requires Lean proofs of the analytic germ and continuation estimates."
   }
 }

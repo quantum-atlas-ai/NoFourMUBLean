@@ -229,6 +229,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 真实 Gram 方程的三个整球接口已通过三公理审计。`QuadraticJacobian` 识别原二次预测曲线的法向矩阵及其一、二阶作用，`TubeJacobianRate.norm_le` 将射线导数界与法向差分界组合，`NormalRootSize.chart_size` 从真实投影残差控制校正根的大小。逐球的算子和余量仍须代入。2346 的 `center_gauge_tighter` 另将实际中心的水平相位误差上界收紧至 `1/480000`，供通向 2711 的原球冠转移调用。[声明与实际导入回执](notes/fourier-physical-residual-graph.json)
 
+原边球 F6-012 的 144 个相位框架系数与 16 个参数系数已从固定发布快照导入 Lean。内核核准参数矩阵非奇异、半径次序和框架平方范数界，三条声明均通过公理审计。独立有理数重放还检验了原点全部 31 个增广方程的一阶、二阶等式。原整球解析延拓及其边界转移仍待核验。[源码和回执](notes/fourier-edge-radius.json)
+
 当前 Qatlib 锁已核准 `Cap.normalized_hit`。对任意正半径和有效球冠分母，真实物理球面上命中球冠的点经归一化后满足原有理 Gram 检查使用的单位方向、齐次末坐标和半空间不等式。传递公理闭包为标准三项。[声明和编译对象](notes/fourier-group00-boundary-spheres.json)
 
 ## 上一轮交接时的结果
