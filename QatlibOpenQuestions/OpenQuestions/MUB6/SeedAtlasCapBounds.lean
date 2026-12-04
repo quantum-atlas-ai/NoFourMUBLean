@@ -2,8 +2,11 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Data.Fin.VecNotation
+import Lean.Util.CollectAxioms
 
 /-!
 # Exact spherical-cap checks for the NoFourMUBS phase atlas
@@ -61,6 +64,46 @@ theorem CoversSphere.exists_cap {caps : List Cap} (hc : CoversSphere caps)
   change Real.sqrt (∑ i, w i ^ 2) ^ 2 = r ^ 2 at e
   rw [Real.sq_sqrt hn] at e
   exact (hc r hr w (by simpa [Fin.sum_univ_succ, add_assoc] using e)).exists_mem
+
+/-- A physical boundary hit supplies the homogeneous unit-sphere and cap inequalities
+used by the rational Gram certificate. -/
+theorem Cap.normalized_hit (c : Cap) {r : ℝ} (hr : 0 < r) (hd : 0 < c.den)
+    {w : Fin 4 → ℝ} (hw : ∑ i, w i ^ 2 = r ^ 2) (hit : c.Hits r w) :
+    let z : Fin 5 → ℝ := Fin.snoc (fun i : Fin 4 => w i / r) 1
+    let normal : Fin 5 → ℚ := ![c.a, c.b, c.c, c.d, -(c.num : ℚ) / c.den]
+    (∑ i, (z i) ^ 2 = 2) ∧ z 4 = 1 ∧ 0 ≤ ∑ i, (normal i : ℝ) * z i := by
+  dsimp only
+  have unit : ∑ i : Fin 4, (w i / r) ^ 2 = 1 := by
+    simp_rw [div_pow]
+    rw [← Finset.sum_div, hw, div_self (pow_ne_zero 2 hr.ne')]
+  have den : (0 : ℝ) < c.den := by exact_mod_cast hd
+  have hit' : (c.num : ℝ) * r ≤
+      (c.den : ℝ) * (c.a * w 0 + c.b * w 1 + c.c * w 2 + c.d * w 3) := hit
+  have scaled : (c.num : ℝ) / c.den ≤
+      (c.a * w 0 + c.b * w 1 + c.c * w 2 + c.d * w 3) / r := by
+    exact (div_le_div_iff₀ den hr).2 (by simpa only [mul_comm] using hit')
+  have last : Fin.snoc (α := fun _ : Fin 5 => ℝ) (fun i : Fin 4 => w i / r) 1 (4 : Fin 5) = 1 :=
+    Fin.snoc_last _ _
+  refine ⟨?_, last, ?_⟩
+  · rw [Fin.sum_univ_castSucc]
+    simp only [Fin.snoc_castSucc, unit]
+    change (1 : ℝ) + Fin.snoc (α := fun _ : Fin 5 => ℝ) (fun i : Fin 4 => w i / r) 1 (4 : Fin 5) ^ 2 = 2
+    rw [last]
+    norm_num
+  · rw [Fin.sum_univ_castSucc]
+    rw [Fin.sum_univ_four]
+    change 0 ≤ ((c.a : ℚ) : ℝ) * (w 0 / r) + ((c.b : ℚ) : ℝ) * (w 1 / r) +
+      ((c.c : ℚ) : ℝ) * (w 2 / r) + ((c.d : ℚ) : ℝ) * (w 3 / r) +
+      ((-(c.num : ℚ) / c.den : ℚ) : ℝ) * 1
+    simp only [Rat.cast_neg, Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast, mul_one]
+    simp only [← mul_div_assoc, ← add_div, neg_div]
+    simpa only [sub_eq_add_neg] using sub_nonneg.mpr scaled
+
+#print axioms Cap.normalized_hit
+run_cmd do
+  for ax in ← Lean.collectAxioms ``Cap.normalized_hit do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "unexpected axiom {ax}"
 
 /-- An interval bound on either sign gives a quadratic bound by multiplication. -/
 private theorem sq_le_of_bounds {w u : ℝ} (hl : 0 ≤ u + w) (hu : 0 ≤ u - w) :

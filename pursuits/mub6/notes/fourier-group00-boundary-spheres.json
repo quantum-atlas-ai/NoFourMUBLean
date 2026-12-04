@@ -103,5 +103,22 @@
         ]
       }
     }
+  },
+  "homogeneous_cap_input": {
+    "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Cap.normalized_hit",
+    "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCapBounds.lean",
+    "source_sha256": "1b257c5e4596a25d36ebe9a984425d5050e81c36e4069b04018a14e495655d7b",
+    "trace_sha256": "fda3bae3d2695241f47dfe9a9368de65681c0133d9d9478260251203b4265579",
+    "objects": {
+      "olean": "3471417a1da0038e89d0960e8f713740ceeb850548286649e28ac7341082ba24",
+      "olean.server": "6e5d61a83b41c20c89e01d0e9f01be59eb68897ae11b81ddcb5ad58ec9058b66",
+      "olean.private": "83379ea1cbb1b05cbbd7805a0469215554b8c05a0910fb31ece2bfee73425270"
+    },
+    "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }
