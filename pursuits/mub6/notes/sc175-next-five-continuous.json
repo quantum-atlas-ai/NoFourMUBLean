@@ -1,0 +1,78 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "cells": {
+    "Cell01_09": {
+      "words": 6041,
+      "olean_sha256": "0c875241c5fbb1d483586bd48b4aee174581aa189468f7a34948f5d17963c887"
+    },
+    "Cell04_02": {
+      "words": 6041,
+      "olean_sha256": "ebdf41bf9f1528dbe0b18a710318a5ac997f472b4f789916d8cb54758d2e4574"
+    },
+    "Cell07_09": {
+      "words": 6041,
+      "olean_sha256": "2ffdb66b63748b5b93a6ffae2d7da71799b3ace60276e1393a177e060b675c10"
+    },
+    "Cell10_02": {
+      "words": 6041,
+      "olean_sha256": "444d940c1babaf13e9f5368fd6f0af5057a966aaa3f66520c501373425daf704"
+    },
+    "Cell11_05": {
+      "words": 5971,
+      "olean_sha256": "b10b78a5fb0b758e49855ee5886874be171d385758325a676bc3c622af7b3cdc"
+    }
+  },
+  "original_hint_words": 30135,
+  "declarations": {
+    "geometry": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.NextFive.covered",
+      "source_sha256": "9f529b12777eeb8cab287c1f522f41aa4461a0e7a31d22496557ce34dcd0d876",
+      "olean_sha256": "1b9cfb64e8e148048525347f1ca1329a0369b956c254cff42b00a7c8067dc064",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "SC175Consumer.NextFive"
+    },
+    "operator": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.SourceOperator.source_op",
+      "source_sha256": "5fa8fdd70b35bec9757f20b297f5beb0d029440a93da4d588d49c2f3bbb9c904",
+      "olean_sha256": "10c0e1d37278375591bdc8733111a4837e44165a8bf9309d4ab5219d374707e2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "SC175Consumer.PublishedOperator"
+    },
+    "at_published_radii": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.NextFive.at_bars",
+      "source_sha256": "8619e2ed1a28de393e5b6cf3b9298b7b26c894b4caff3834c5d84a063f763b7b",
+      "olean_sha256": "5ba613c6d04b01d01372cd5e3e4051333fd3995741cf7c5a3f9367ccb0c849ef",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "SC175Consumer.NextFiveAtBars"
+    },
+    "physical_aggregate": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.NextFive.checked",
+      "source_sha256": "0180b0ddb3df2c00eb7b9601df445ae06f2d7044b074530fdedf2451e90fa72a",
+      "olean_sha256": "a32ea0dc37c0fcd4dae67834be11b8fe691e4bde70bdb150c64517bbb7f118ef",
+      "axioms": [
+        "propext"
+      ],
+      "module": "KernelAtlas.SC175Replay.NextFive"
+    }
+  },
+  "retained_sources": {
+    "KernelAtlas.SC175Replay.NextFive": "formalization/sc175-next-five/arithmetic/KernelAtlas/SC175Replay/NextFive.lean",
+    "SC175Consumer.NextFive": "formalization/sc175-next-five/geometry/SC175Consumer/NextFive.lean",
+    "SC175Consumer.PublishedOperator": "formalization/sc175-next-five/geometry/SC175Consumer/PublishedOperator.lean",
+    "SC175Consumer.NextFiveAtBars": "formalization/sc175-next-five/geometry/SC175Consumer/NextFiveAtBars.lean"
+  },
+  "at_bars_hypotheses": "The input ray uses the indicated released phase window, has zero phase at j0, and lies in the unit cube."
+}
