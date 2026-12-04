@@ -1,0 +1,481 @@
+{
+  "scope": "Original 2346 physical cap consumers and the first exact projected cubic row.",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "non_same_corner_caps": 57,
+  "physical_gram_declarations": 64,
+  "cap_shards": {
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part00": {
+      "source_sha256": "0581fd33d368d293f5cbdf1d34e414043ec7570ec42a0a6159bd692ec5799c37",
+      "olean_sha256": "8b04d3171cd638845dbfce252b39fe896219c275b95f0a8b4564f2128f1ff906",
+      "trace_sha256": "a1e856bd9d297a57d9d22c349c3b2d9a3025bac86dfacdca64c6bc358f080c2d",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap000.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap000.Parameter.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap001.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap002.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap003.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part00": {
+          "source_sha256": "9d63eec2e35c34ac8b295c3cdd28518f03be2a06ae5077f3261f2273e8d3041c",
+          "olean_sha256": "f3345f3613300c1be6edfd135d5fbe0b4891d1b1e82d4c05f14a7404d6c00e9d"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part01": {
+      "source_sha256": "9241244bcb4db769d6d25bc83b538b93b01d978f141abe171992fb926838d06b",
+      "olean_sha256": "b6e2f7682f78f5b7940ade72877d160111e39505ae0c7f057008ef2ff8a46975",
+      "trace_sha256": "0e0e2a7090aec322db237b79d79cb37209f708dd453fd76e8e8df5a24266d358",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap004.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap005.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap006.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap007.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part01": {
+          "source_sha256": "908c27a2be69dd472da30a7d548508484732307db1f823ca88ecd1a0ddaae917",
+          "olean_sha256": "790b312e408e2a9cb302b9f174f321ff7778082fe05bd57253b0a20bd03778de"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part02": {
+      "source_sha256": "0a8f047eee15b9be347419dce07163717f74452b20b0b7f23d84441b07d04fde",
+      "olean_sha256": "c7cc445030698df105d3d1b5ab6fdb8c1c6ec151a8044230f9dded025a16bce6",
+      "trace_sha256": "6c77e6bc1af875d4e2a4d2e735556aaca2178d2e7818dd5d7602b73b6e546bb4",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap008.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap009.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap010.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap012.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part02": {
+          "source_sha256": "65d099cd5bbebeda0c3a02270c53c97a9b26d8a7f1527c2b252ae370b2970ca1",
+          "olean_sha256": "4f76a1a6bef65db791867093131430b8805a95782dd1719d8a1660925ad04e08"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part03": {
+      "source_sha256": "cbd873d9735971b8a508e08c04443587421a46e8c60b8d038c332f8e19e75950",
+      "olean_sha256": "68c470299ce32e00e8ef19e7bb93e207538819ebf830afe40739f3b2a672fa24",
+      "trace_sha256": "1d6ee4b9914a01d082ac7013ab6c6784901fea4161e2f89db6539dd8162fb1d0",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap013.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap014.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap015.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap016.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part03": {
+          "source_sha256": "4867bed283d535aa1d6532f947cb1ee2344cbd97e98e0e6a05d6d6d9773cfe5b",
+          "olean_sha256": "a571ee51ea2dedba903773948db766d2bcad28cae95e2ec19266c3991887666f"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part04": {
+      "source_sha256": "3a38ddebbfe47c9ad232593f155533f231260c1f47c474c489f063caf6e180db",
+      "olean_sha256": "544481c1c7b6f0a9ec4b146bb65cc8e7fa76cfc84807a15e227210f8285ac9ac",
+      "trace_sha256": "c6aa44c32fb42a06ab0dde61bad8aa4a0a33b05e3f4d3fb79e06f041ba925493",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap017.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap018.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap019.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap020.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part04": {
+          "source_sha256": "e6a86e82672686bc8cf6652e12b3f7d816bb308ab09f8ec9bb6aeb957ec095ad",
+          "olean_sha256": "a2407fc115af020b970fd2435bb61fb22314e561d74bf2e5223f763be80c0ec8"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part05": {
+      "source_sha256": "c2940d6c70a6011c0d07fc67cd45262469594e1209333028f462658a62f0bdc3",
+      "olean_sha256": "68458fe75cfb1446d49efffd71dc40c07bcfcd807d10e4931eea542f0e0fc9d2",
+      "trace_sha256": "e596cb2178d2b097ac31309fe825ce17e4c43cdcb8fb4df2167c606f26be5738",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap021.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap022.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap023.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap024.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part05": {
+          "source_sha256": "de9344adeeb6a7ed13d7178d05efdd4c84426599370ba62b6f77bd50bf725eef",
+          "olean_sha256": "b533d30843a67b51ad90881732b7d5e7bc7572ef8b21cafed626b6499c023d2b"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part06": {
+      "source_sha256": "8fdb368fa3f52973ede60d3febb730eaf70c42f6eb0fcb9c4ecda62c9ac1e5c8",
+      "olean_sha256": "31ae97546ed0283f343f3b5ef8fc6d6c0ad5c1fad90c5e5da91d3620347b0ba7",
+      "trace_sha256": "11e480a60d11230cd3567d428364b972277ffe84fd0cbde6bef4c5c528c2baf6",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap025.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap026.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap027.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap027.Parameter.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap028.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part06": {
+          "source_sha256": "40c35baa34429ff7c7c7de22a935cf8f8b621b24faca20123f014481104df926",
+          "olean_sha256": "319c302b17b620b7ad0dd740289b5e27e4138d5312ded2eef0756a94c7977400"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part07": {
+      "source_sha256": "bf6fb1e27fee60d8f7e7c75ad0e334752f18e6a1116a28400f1bf3c4723bb000",
+      "olean_sha256": "911bd4b99c9ea9a81182fa2dcd6c3ffd808a967521ad6db6939d76137cf154b1",
+      "trace_sha256": "07a663ae997ee38a99d382b64b9bdfc833a0b961d2f5983b39f0e341004afe01",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap029.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap030.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap030.Parameter.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap031.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap031.Parameter.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap032.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap032.Parameter.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part07": {
+          "source_sha256": "22cc96efb3e8ee61b58e4afae3b9503ccd2ea9b1f921d719fa5c634c31b5de8f",
+          "olean_sha256": "323ad52f857dc30de1e261dee689aa683e98ecc2d5cab74f4212faf594df1054"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part08": {
+      "source_sha256": "0c7e5d8b7f01f322e0a06e3cd724e9e066183b67d52145925f1e1e7904517549",
+      "olean_sha256": "fa1c61d19c169fb63238c6efaec990e2eeabede7f0ff62193097cc5665c56781",
+      "trace_sha256": "dc8e3994984fc0cb288dc0f686d8cf00eacce375cfc9d8de57e1df4b9825c793",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap033.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap034.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap035.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap036.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap036.Parameter.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part08": {
+          "source_sha256": "14a619c4491000ccb3ff9965e88e344bdbb3b5efbcf3f372d1fd6cd0f06bc579",
+          "olean_sha256": "f59115e230f45c92adf702223d146f7d50894b07ef604bce2600004f5b88e786"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part09": {
+      "source_sha256": "08af111499940426cc7e0cc5080136a21d3148fdd0cca11c4b7f691de2a4a1dd",
+      "olean_sha256": "f5717aa458106177769e80c0c4ced198115beeb17ff889d1508c0671c1c3b7af",
+      "trace_sha256": "95ee2071dbeb637605a7df98d4feab211caa7b148b7f4b0a4cb7b96ed12b9e98",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap037.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap038.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap039.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap040.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part09": {
+          "source_sha256": "8cbbd2d2afd5cadc7bf3b65fbb81a19b01fd57cbc9f34a1750c8d05a9e437605",
+          "olean_sha256": "8ce67d6c80bff4830d12192010ad28703b3fcf38c9d80ccd5f98e104088cc7fa"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part10": {
+      "source_sha256": "a449b52e6340a36b8f012e06d22b7d49f111be168cce562003df26beb73a251f",
+      "olean_sha256": "03e2889f810b50200ce169145e510b287d2e83ff1c0c7f15a2ea72fd8f3c0df7",
+      "trace_sha256": "054f34e4167c9a9db7f80ea223c9515251821424c85e96560b9e9959b8004060",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap041.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap042.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap043.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap044.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part10": {
+          "source_sha256": "8992eaa34d35d66a2fd71f57cfa907da48bb0944d1a0113f81d27dfefc610631",
+          "olean_sha256": "325f89c25a17ec41178e47ba3be1de57d029ee51a9462f79e80efd0b0f8a64bd"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part11": {
+      "source_sha256": "61eb3dfa9b6f6628ac31ca3bbbe7327ce7d8eab5b6942970f1ed6e71b17e985d",
+      "olean_sha256": "79df1ed8206946f7e2c5b3b16059a0c0b1eccd3ea0d33e8706fa0f02d1f6f681",
+      "trace_sha256": "6657c6c7de28b46703357bd058fb988322b91847f336fb2b48a2b4e9884887af",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap045.Distance.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap045.Parameter.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap046.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap047.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap048.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part11": {
+          "source_sha256": "8b5fa052ab61151f70e1a3439b0a7b818bb5eb43eef64cdd1a4a89ce0a3935e4",
+          "olean_sha256": "c21783960db207451f3a018f106615ca2b8a814663cd3a6705189427bb5b479e"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part12": {
+      "source_sha256": "f48c555dc9a9a6984f64df2e9e32f792254ea656c9a70e02aec711decf77a99b",
+      "olean_sha256": "5e8fb18fb59e53c62b1b2c56b4edb1ea6c0a97ec6db97dd0862a545e55863214",
+      "trace_sha256": "972cea60ce16e0bcd0c8ba732735ff528a7f7fabf1a761bedf95e0c051994a01",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap049.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap050.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap051.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap052.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part12": {
+          "source_sha256": "8c4760b9b83d2251844744b1f11e3b34793076e14dc69773cae373358aab305b",
+          "olean_sha256": "a18980f76a24d755e8caaa581396251fead19e63ca5d7882076276c930e99342"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part13": {
+      "source_sha256": "db771092a0f3249bf67aba8d2974e251cb5be34154c29cb258cdfff2ef24042a",
+      "olean_sha256": "88a51acf0a0736701bda5708696d204818545dd478ed9f83465926356b7d66e1",
+      "trace_sha256": "4b3dc6280fa076a1cdef4e74c76096c731ced478768b7c82a7bc45831399b3b3",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap053.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap054.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap055.Target.norm_lt_one",
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap056.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part13": {
+          "source_sha256": "79a86369a8473c9245236ad633dff0ad963c66226f8c832c96e30e2acb19c321",
+          "olean_sha256": "b4cc592576071110d56ccc933470d4fb482446060fcd2b169856a6f731e20401"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Part14": {
+      "source_sha256": "0188eeb9bd5182cbad4b7f2f00444dba3d98c08738dcdd5da71bc6490f4bbb05",
+      "olean_sha256": "7173039916064d8b55d7cf162d2ea4dc87a38a1dac17efef80ede0af48b99b8b",
+      "trace_sha256": "bbd6a630b90aaa5b1434963a405b6aad57caf36e2bd875d165f38c4aed2683fd",
+      "declarations": [
+        "MUB6Joint.PilotBox.BoundaryGram.Seed2346.Cap057.Target.norm_lt_one"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports": {
+        "MUB6Joint.PilotBox.CapGramInput": {
+          "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+          "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part14": {
+          "source_sha256": "292c55006e6c907389c1e09da8c3fc2d4229c1a2d7ba2c7df8d1d39c696e4be5",
+          "olean_sha256": "cf5df6f5df14b836c6962b42407ebb389e26588614d5776c7fcc12cf340ee6c2"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
+    }
+  },
+  "projected_cubic_row_zero": {
+    "source_sha256": "01b15c21c5f13f47bcb5c2d2fe1f2f5c275db01390b378e02e01f5f3d48ac55d",
+    "olean_sha256": "14ccf339ecebb50efba7b5ac0bcf039d5fac2625fd87db7aaefdbaa355319de8",
+    "trace_sha256": "b0fae455b5642463b425aa24070e338b39bd7e64a9002f004211f3074860b22b",
+    "declaration": "MUB6Joint.PilotBox.FactoredExactCubic2346.projected00",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "columns_checked": 64,
+    "actual_imports": {
+      "MUB6Joint.PilotBox.FactoredExactCubic2346.Data": {
+        "source_sha256": "9a527662c38b734a1a7a5876dcef77b72d68873e1fb704fde40906d4d09f2085",
+        "olean_sha256": "22c1940bcd01220f103267e7e5b55da56ccc0927ba610f916440ef8255de262e"
+      }
+    }
+  }
+}
