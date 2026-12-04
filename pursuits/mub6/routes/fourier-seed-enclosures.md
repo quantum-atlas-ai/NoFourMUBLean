@@ -91,4 +91,4 @@ qatlib-env run --allow-local-heavy --jobs 1 --lean-threads 1 --memory-budget 4Gi
 
 原始短分片回执现有 23 片。每个已收录的具名 `sub2` 定理均在固定的 `subL` 物理检查器上使用发布的整片 `decide +kernel` 通过，公理均为 `propext`。使用上述生成器的 `--direct` 和相应的 `--cell A B` 参数可逐字节重建其输入。[逐片声明、词数、检查点和源码及对象哈希](../notes/sc175-short-physical-cells.json)
 
-分段归约的具名回执现有 65 片。每片核验原发布 `subL` 物理谓词，传递公理均为 `propext`。表中记录的源码集合按路径排序，将路径与文件 SHA-256 组成紧凑 JSON 对象后计算 SHA-256。Lake 另行重算根模块的源码与对象指纹。[逐片词数、生成选项和编译摘要](../notes/sc175-segmented-physical-cells.json)
+分段归约的具名回执现有 70 片。每片核验原发布 `subL` 物理谓词，传递公理均为 `propext`。表中记录的源码集合按路径排序，将路径与文件 SHA-256 组成紧凑 JSON 对象后计算 SHA-256。Lake 另行重算根模块的源码与对象指纹。[逐片词数、生成选项和编译摘要](../notes/sc175-segmented-physical-cells.json)
