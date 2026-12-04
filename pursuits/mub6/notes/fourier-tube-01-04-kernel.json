@@ -1,0 +1,168 @@
+{
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "scope": "Original rational Fourier fits. The checked total includes the published normal error and implies the uniform real residual bound via whole_tube.",
+  "groups": {
+    "Group01": {
+      "source_sha256": "74f6dd9fe0d197075d688c34eb872cabfaa1315195a58bac90412734465dd8fd",
+      "olean_sha256": "7b2b60406022b8507602fc1230d4339daca4719941956bdd7f99f41ff177443b",
+      "trace_sha256": "a128d135a176b70e4015424aaa88c77a0f7a238de0ab5e0d8ae87b42d0048a08",
+      "actual_enclosure_olean_sha256": "3513d84ae4a3ea6bf8fce332e390bff87b52f4dde470ee37a366d83765b1e3d5",
+      "checks": {
+        "2649": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group01.valid2649",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2656": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group01.valid2656",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2657": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group01.valid2657",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2662": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group01.valid2662",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    "Group02": {
+      "source_sha256": "15474c83aaf3b086af131ee8203a74ca0bdd14156d6d270f9266a6384d871ca4",
+      "olean_sha256": "9496dbb973aa97d3fda1cbf0bc1a22229471c2bef452f08c6ae3c3dc8e836a95",
+      "trace_sha256": "4ae403e20956ea4a938b37364646aad4e72318a24b10adcde5073672c3e8085f",
+      "actual_enclosure_olean_sha256": "fdae022f4fd8f557d8a4c2278f2dcb977a518b637e9ef910590842cebf881838",
+      "checks": {
+        "2666": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group02.valid2666",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2669": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group02.valid2669",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2670": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group02.valid2670",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2671": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group02.valid2671",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    "Group03": {
+      "source_sha256": "c688aca356a29768dd9c9c46646f84c1eb47a2c862d44eb1375ca88d0b9a242f",
+      "olean_sha256": "22caeff2968e47668cb4bf799891face9609636b044e5429b895266bccd52de2",
+      "trace_sha256": "b7cfeb128b8a6b96d6c0dbf01ca6b0d8968c94b188e8273c016973b5be3429c5",
+      "actual_enclosure_olean_sha256": "f52487fdea5eaa2d8257ee261bfaa8ccf1aa843504e22d6d9ff3015de0619769",
+      "checks": {
+        "2677": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group03.valid2677",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2678": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group03.valid2678",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2679": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group03.valid2679",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2680": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group03.valid2680",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    "Group04": {
+      "source_sha256": "b6503d3cda85a7c516a6431d4ae547c5024650547a8e31e3172ae87c3569ac18",
+      "olean_sha256": "51877574451df40e721b6fe3fe7ac21e79eb74571127ef60df5d85f23a401784",
+      "trace_sha256": "2570ab42dd90414178a7105429e1253783d294cd3e6baf51cde93167191c6fee",
+      "actual_enclosure_olean_sha256": "c16bf760dbb5d3ff66508044563331f6890e647c766b81b0e359e86466a338a8",
+      "checks": {
+        "2681": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group04.valid2681",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2683": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group04.valid2683",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2685": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group04.valid2685",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "2687": {
+          "declaration": "QatlibOpenQuestions.MUB6.FourierTube.Group04.valid2687",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  },
+  "source_fits_sha256": "23613c38aa88e67120d47c8160e85ae6bc1149412c41fe7a15b62cd6f415dbc3"
+}
