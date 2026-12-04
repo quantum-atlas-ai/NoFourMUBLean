@@ -1,0 +1,28 @@
+{
+  "source_seed": 0,
+  "scope": "Install the physical first ball at original index zero, keep successor positions, and anchor the maximum theorem with it.",
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "source_sha256": "2090f4a3f5ce86fc7801452a897f658819028139475057d43aee76f28f01ed03",
+  "olean_sha256": "636084985c71b5540bebb769456f24dfdec4964d87287ad9141ac5a79310b5a3",
+  "trace_sha256": "fc86608e2f21b19f73819bf7264aefbc306971e6fdda65e04bf40a3b96535104",
+  "actual_imported_first_ball_olean_sha256": "25026c36087ccf3509d16834694deb7b47a03f8de576173cab0fcac156654bb7",
+  "theorems": {
+    "MUB6Joint.MixedFirst.rows_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MUB6Joint.MixedFirst.greatest_from_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remaining_fields": [
+    "original 2774 successor certificates",
+    "edge ball",
+    "seed and edge boundary covers",
+    "Tao exclusion"
+  ]
+}
