@@ -587,6 +587,31 @@
           "imported_olean_sha256": "2b4e36dcc90341dbbd2804abc073418ed36f58bbdda78060fc791391eaff9330"
         }
       }
+    },
+    "MUB6Joint.PilotBox.CubicPredictor": {
+      "source_sha256": "4643167e7be72c291619fb724db8e6200a439fe0a4ed539579fba062f9facd56",
+      "olean_sha256": "e221539a6828e7d96f8385328e2fba1ade04a1e38c7c898b0095d019f411619c",
+      "trace_sha256": "81efe1709aa8d0013d5406e8258875d3211ed53515f4874fd3d788391db055f2",
+      "theorem": "MUB6Joint.PilotBox.CubicPredictor.action",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.TensorColumns": {
+          "source_sha256": "d6f773cc6e9043841ec9ed0cf74e023789d410a8928e1c90039641dd44d15d0d",
+          "imported_olean_sha256": "90b284990ddc5a05558c31fcb8dbbcc3e000fbdda5b415b872161984b8affd06"
+        },
+        "MUB6Joint.PilotBox.PhysicalTensorGrid": {
+          "source_sha256": "44c614584f477b8e3f9932a2c211915f6c6b565e3debcf8b123074e41147b35b",
+          "imported_olean_sha256": "5dfaafc46d2dcad2207c5c46f7e61f6a07bccce5d2a8ae0c6120dffefcc69dbe"
+        },
+        "MUB6Joint.PilotBox.PredictorOriginJets": {
+          "source_sha256": "4c35507ebd2bebb064144a58ed62a29bb738a3cb037af27690b876c2624e86e8",
+          "imported_olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892"
+        }
+      }
     }
   }
 }

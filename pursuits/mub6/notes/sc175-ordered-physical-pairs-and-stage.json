@@ -250,5 +250,28 @@
   "shared_decision": {
     "retained_source": "pursuits/mub6/formalization/sc175-next-five/geometry/KernelAtlas/X/SC175/UpperPairs/Decision.lean",
     "source_sha256": "8b3b2e146b8274cdd636385f409ec4e9967f6837c9eddf37dd6a0b7a78640da5"
+  },
+  "coloring_on_original_label_count": {
+    "source_sha256": "6739643181af688b97494dd1c06ae5654e0075121743686a6be88e5bef06628b",
+    "olean_sha256": "ed549f6dd26bf735cb132b4038c09b2c283d07cce4c14a97b89dff43ac9ad3eb",
+    "trace_sha256": "e738dd1c718caaccf05d58ac864debb8f1ca06ecfe969959bb1fb95fad224b42",
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ColorCertificate.noTwoReleased",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_imports": {
+      "KernelAtlas.X.SC175.ColorCertificate.Six": "5f12df4d25938955c50b658ab88648a48c77cfb9d64ecf0aa0be6fa8426e2cdc",
+      "SC175Consumer.GenericReleasedGraph": "146eb64758bf3437a5c3c2e9d1a416c3b90af211cdec8c05e5e799f316cfd78e",
+      "KernelAtlas.SC175Replay.LabelSizes": "e99d8c07035af74bedf2abadd31331414070ea4827eddc3552e5de0d11cc6a66"
+    },
+    "retained_source": "pursuits/mub6/formalization/sc175-next-five/geometry/KernelAtlas/X/SC175/ColorCertificate/Released.lean"
+  },
+  "finite_index_transport": {
+    "source_sha256": "459a73c8951dbf7b253bef433f86c22f11ba41155f17a2429f4dea56387a84f3",
+    "olean_sha256": "146eb64758bf3437a5c3c2e9d1a416c3b90af211cdec8c05e5e799f316cfd78e",
+    "trace_sha256": "fcd228234eecfd56d2a8cbaeac47471556a22d08071c7bbd0eeb4eea3d36999f",
+    "retained_source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/GenericReleasedGraph.lean"
   }
 }
