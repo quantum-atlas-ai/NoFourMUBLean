@@ -298,6 +298,20 @@ def calc_one(index, row, atlas, x, xd, previous=None):
     residual += b_norm*10*base**5/120
     phase_margin = budget - (gap + r * slope_gap + q_displacement/2 + x_norm * tau)
     margin = tau * (1-rate) - residual
+
+    # On a unit parameter ray, the existing fifth-jet formula uses the
+    # instantaneous speed U + t Q and the constant acceleration Q.
+    speed = u_norm + r * phase_quad
+    ray_fifth = b_norm * (70 * speed**3 * phase_quad + 10 * speed**5
+                          + 75 * phase_quad**2 * speed)
+    ray_residual = first*r + second*r**2/2 + third*r**3/6 + fourth*r**4/24
+    ray_residual += ray_fifth * r**5 / 120
+    # Taylor expansion of the normal differential along the same ray.
+    jacobian_third = b_norm*x_norm*(7*speed**3 + 15*speed*phase_quad)
+    ray_rate = Q(1, 2048) + mixed*r + ja2*r**2/2 + jacobian_third*r**3/6
+    ray_rate += (normal + b_norm*5*x_norm**2*base)*tau + b_norm*5*x_norm**3*tau**2/2
+    ray_margin = tau * (1-ray_rate) - ray_residual
+    assert 0 <= ray_rate < 1 and ray_margin > 0, (index, ray_margin)
     assert 0 <= rate < 1 and margin > 0 and phase_margin > 0, (index, margin, phase_margin)
     print(index, "jets", float(first), float(second), float(third), float(fourth), "a2",float(ja2),"quadratic", float(z_norm),
           "rate", float(rate), "tau",float(tau),"margin",float(margin), flush=True)
@@ -314,6 +328,11 @@ def calc_one(index, row, atlas, x, xd, previous=None):
         "normal_quadratic_norm_upper": str(z_norm),
         "rate_upper": str(rate), "residual_upper": str(residual), "tau": str(tau),
         "projected_self_mapping_margin": str(margin), "phase_margin": str(phase_margin),
+        "ray_fifth_derivative_upper": str(ray_fifth),
+        "ray_residual_upper": str(ray_residual),
+        "ray_jacobian_third_derivative_upper": str(jacobian_third),
+        "ray_rate_upper": str(ray_rate),
+        "ray_self_mapping_margin": str(ray_margin),
     }
 
 

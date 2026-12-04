@@ -579,6 +579,70 @@
           }
         }
       ]
+    },
+    "actual_gram_2598": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2598 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2598",
+          "source_sha256": "0015d05eaf76e5a499cf24bcc5d13c1be9072101ad094eba5924ea2e2edfd6e7",
+          "olean_sha256": "a4b857569fccf52f74cb4678ffdd3f498cbbddd86a1ef3cf4127d5ba8ddaf6a8",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2598": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2598": {
+              "source_sha256": "ec4ec01f3143167ccf7791fb0e383a2c94d0f68ed30d2362a15940f1d29e9097",
+              "olean_sha256": "aa4293b92976b5f39bb855d4382e0e9f062ad5e4fa1d5a44acc077ebeb7741c8"
+            },
+            "MUB6Joint.PilotGram.Stored2598": {
+              "source_sha256": "23073578305614d4cc1d6cafdaa15626907310618033ad7333ea8206c80903df",
+              "olean_sha256": "cc70713a3e9316f47091a9944bb7279025710cbdb873f306b3ffee09bb448854"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2634": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2634 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2634",
+          "source_sha256": "a6f9e4573568b13318aa8a3bd75722ac76b2a9a9bf27ef30098acd2f3482506a",
+          "olean_sha256": "c29fa877d672acf40cf82625a045e8f2749a20ca5078356b739f1550d2ea1ba3",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2634": {
+              "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+              "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397"
+            },
+            "MUB6Joint.PilotGram.Stored2634": {
+              "source_sha256": "6f2c48352a7c28658085e4e57a4f94e498b5e7574e28f687b47e3863fba0626e",
+              "olean_sha256": "3d391bdd41489a21cf7482065a025c8bd6b4aea3aba1dcd6a1d0b0a49cbe4f29"
+            }
+          }
+        }
+      ]
     }
   }
 }

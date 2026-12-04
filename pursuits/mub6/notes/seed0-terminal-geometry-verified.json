@@ -1,0 +1,60 @@
+{
+  "source_upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "scope": "Every published retained terminal bin is physically covered by its original graph label with radius below one tenth.",
+  "labels": 741,
+  "retained_terminal_bins": 21277,
+  "kernel_toolchain": "leanprover/lean4:v4.35.0",
+  "pins": {
+    "Qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "Physlib": "af04d60bcd7618af849ff511e0a19d77f709937e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "hadamard6_formal": "57b03025ecbe259e474281f49e201ea7cb474e34"
+  },
+  "catalog_input_sha256": "32c299471d913e8acee3c56cea4bfc4c093443a1de3d83e53cba3c9abf7d2072",
+  "generated_catalog_sha256": "c533e066505e7d311b99c532568a6d86a38ba3160565918b2b70371ca49a7ef1",
+  "module_system": "Legacy module headers for compatibility with the shared arithmetic import.",
+  "objects": {
+    "Seed0TerminalCatalog": {
+      "source_sha256": "50c1b3f2c970135df18028a96fbfc54b9311f10420f8458df017701a03ae4d3a",
+      "olean_sha256": "d7bfcaddabfe74a4589f0ec6999527aea85881dc6679b330292510077151da2b",
+      "direct_dependencies": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PhaseLabels": {
+          "source_sha256": "e5a7f787a052c987fda5ea54b7ec26ca699525e7af3feab8f145fc09774f7e43",
+          "actual_import_olean_sha256": "9cfbd2e2b8c211f710cd3144ca8f1d60083a7bf9b066fb279ae33c24394203d5"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.StageCTerminalLabels": {
+          "source_sha256": "1e4fdcf5a9028378748691febae0fbb96241b6422ca1c1684a0d172d9b3115e9",
+          "actual_import_olean_sha256": "40dca0d0e85ef72ba3a55deed1eea003b0cef30cac952366ea2998d26ffcc11a"
+        }
+      }
+    },
+    "FirstTerminal": {
+      "source_sha256": "ab28116395701749913e5773143cb941eeb2db783cfbb0a61bee7e674f7133b2",
+      "olean_sha256": "6bd5e88f74c9186288157727a85d7c366f25e70d4e24aca65840d2d533516307",
+      "direct_dependencies": {
+        "MUB6Joint.LeafGeometry": {
+          "source_sha256": "750c5207414e2fbd66ee9b5946761961490cab6a83581828eb4de2f8ef61c74d",
+          "actual_import_olean_sha256": "0e11241aa2798f68859ceb97aa3b144b6a62d7d43c55a4808b4327808abd39e7"
+        },
+        "MUB6Joint.Seed0TerminalCatalog": {
+          "source_sha256": "50c1b3f2c970135df18028a96fbfc54b9311f10420f8458df017701a03ae4d3a",
+          "actual_import_olean_sha256": "d7bfcaddabfe74a4589f0ec6999527aea85881dc6679b330292510077151da2b"
+        }
+      }
+    }
+  },
+  "theorem": "MUB6Joint.FirstTerminal.covered",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
