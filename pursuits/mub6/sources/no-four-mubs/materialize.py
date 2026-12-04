@@ -130,8 +130,9 @@ def prepare(target: Path, native: bool = False, joint: bool = False, split: bool
         if split:
             split_sc175(root)
             if not native:
-                for source in ("PilotSlabs.lean", "PilotSlabBars.lean"):
+                for source in ("PilotSlabs.lean", "PilotSlabBars.lean", "PilotPlacement.lean"):
                     shutil.copy2(HERE / "sc175" / source, root / "kernel_atlas/lean/KernelAtlas/X/SC175")
+                shutil.copy2(HERE / "sc175/SlabDisplacement.lean", root / "lean/NoFourMUBs/X")
                 split_sigma(root / "kernel_atlas/lean/KernelAtlas/X/SC175")
         if not native:
             direct = HERE / "sc175/direct-geometry"

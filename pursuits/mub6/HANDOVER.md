@@ -18,7 +18,7 @@
 
 当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 79/144 个窗口、337,848 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
-Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 的第 49 批已通过内核，原序候选连续覆盖 `[0,40960)`。第 50 批已接续。[第 45 至 48 批与整层分类回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
+Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 已核准第 49 至 52 批，原序候选连续覆盖 `[0,163840)`。第 53 批已接续。[第 45 至 48 批与整层分类回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
 
 本轮归档了五个新窗口。原工程的 (0,5)、(0,7)、(0,10) 共 35,119 个提示词，独立算术工程的 (2,10)、(3,1) 共 12,118 个。五个具名定理均使用原始提示流，公理审计均只含 `propext`。[原工程 (0,5)](notes/sc175-cell00-05.json) · [原工程 (0,7)](notes/sc175-cell00-07.json) · [原工程 (0,10)](notes/sc175-cell00-10.json) · [独立算术 (2,10)](notes/sc175-cell02-10.json) · [独立算术 (3,1)](notes/sc175-cell03-01.json)
 
@@ -134,6 +134,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 原版 SC175 的四个连续相位分片已用源记录的四项半径和算子界封闭。定理 `covered_at_bars` 只要求输入相位在对应子区内并满足相位归一化。[几何回执](notes/sc175-four-continuous-slabs.json)
 
 四个原 Fourier 种子 2346、2569、2598、2634 的冻结法向 Jacobian 已通过 Lean 4.35。`Group00.centers` 给出四个中心的 Gram 正定、行列式非零和规范左逆；`Group00.neighborhood` 将同样结论推广到每个相位分量扰动至多 $2^{-17}$ 的盒。内核构建与三公理审计已通过，四份种子源码可从归档输入逐字节重建。[源码和公理审计](notes/fourier-group00-physical-jacobians.json)
+
+四个原 Fourier 包络已接入真实 SC175 相位分类。`group00_admissible` 从包络中的 Hadamard 构造一个等价代表和满足原发布界的扰动。`group00_windows` 用同一代表分类 (0,0)、(0,1)、(0,2)、(0,8) 中的归一化相位，给出物理排除或原图标签。两条定理通过三公理审计。剩余窗口和连续物理删边仍须接入四基排除。[实际导入对象与回执](notes/fourier-group00-stagec-physical-windows.json)
 
 ## 上一轮交接时的结果
 
