@@ -22,5 +22,18 @@
       "lake_input_hash": "b180e5ea183f1998"
     }
   },
-  "scope": "Directed module build. The named transitive audit and fresh replay of the cached affine module run separately."
+  "scope": "Directed new-lock build and transitive audit. Fresh elaboration of the cached affine module is separate.",
+  "axioms": {
+    "QatlibDev.OpenQuestions.MUB6.greatest_complete_iff_no_atlas_quartet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.FourierTube.Group00.original_tubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "complete_basis_statement": "IsGreatest {k | ∃ b, QatlibDev.OpenQuestions.MUB6.BasisMUBFamily b} 3 ↔\n    ¬QatlibDev.OpenQuestions.MUB6.AdmitsMatrixFamily (Fin 3 ⊕ Fin 3) 4"
 }

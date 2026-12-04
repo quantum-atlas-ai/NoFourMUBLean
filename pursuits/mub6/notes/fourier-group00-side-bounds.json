@@ -218,6 +218,19 @@
         "MUB6Joint.SideSigns.PilotNative": "a488b1625deff95d60afe55f3941fc99ce81a2502e4a1008eb35d6bb2b5b38e1",
         "MUB6Joint.Mixed.Group00Charts": "4eeb07c1aa209d11f9559fd5f95e2eb5e2918f8efc04413f0382d98e6da62ec5"
       }
+    },
+    "MUB6Joint.PilotBox.Envelope": {
+      "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+      "lake_source_hash": "d46c38a54a0befa1",
+      "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94",
+      "theorems": {
+        "MUB6Joint.PilotBox.Envelope.continue_germ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "scope": "The germ continuation still takes uniform estimates and a certified polar lift."
     }
   }
 }

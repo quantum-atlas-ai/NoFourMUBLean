@@ -1,0 +1,32 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "checked_rows": {
+    "000": {
+      "source_sha256": "77283714bb4c6cd3725e4d150accee9995e9b1cec29a3a6aa91eb8d572e563b9",
+      "lake_source_hash": "a4ffff924920bc51",
+      "olean_sha256": "5a7b00c348d3c5274f3c3b0ac9af3bd3f4954bb7256290621c8f5f29b3c0398a"
+    },
+    "407": {
+      "source_sha256": "d10bf5495932812caca952ec02a28aecbfad9d1b259c81b987aecb3bda615233",
+      "lake_source_hash": "097c427d5eb5d2d7",
+      "olean_sha256": "7dd7e9bd7ed635607a2b8dbf58c1c1ad29c059d22e3d68555ddbf795fa733769"
+    }
+  },
+  "checked_pairs": 409,
+  "pairs_required": 83436,
+  "shared_arithmetic": {
+    "KernelAtlas.SC175Replay.Data": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+    "KernelAtlas.SC175Replay.Numerics": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+  },
+  "row_assembly": {
+    "source_sha256": "27c42b2c424e3df3797a3a70c5850d47dbcf2830f9c5a219d254ffd8a18b9ce5",
+    "lake_source_hash": "57c4c7262c3f918e",
+    "olean_sha256": "a055fc6832fc1ea521a20d7d5a7cfc5c6a0104746ef61b6b3efee9e166dd16b2",
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.ordered_of_rows",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

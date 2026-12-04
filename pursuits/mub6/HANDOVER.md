@@ -12,7 +12,7 @@
 
 本分支以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
-新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复，独立源码重验与具名公理读回已接续。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
+新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复。完整基等价定理和四个原始仿射包络已通过具名传递公理审计，`Affine` 的独立源码重验仍在排队。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
 当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 77/144 个窗口、315,034 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 129/144 片，37 片原几何构建与 109 片独立整数验证重合 17 片。Tao 的具名回执已接到第 43 批，M48 连续覆盖 `[0,393216)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
@@ -21,6 +21,8 @@
 (8,10) 和 (9,1) 各有 6,059 个发布提示词，两个定理的完整类型均已核对。物理边的对称性定理 `OrderedPairs.directions` 已通过三条标准公理审计。它用升序标签对的物理检查推出两个方向的排除，覆盖同一标签的情形。原 408 标签图因此只需归约 83,436 对。完整删边回放仍待核验。[窗口 (8,10)](notes/sc175-cell08-10.json) · [窗口 (9,1)](notes/sc175-cell09-01.json) · [边对称性的源码与对象](notes/sc175-physical-edge-symmetry.json)
 
 轻量算术工程已核准标签对 (0,297) 的两个联合乘子。Lean 同时证明两个发布位均为零、两个直接判据均为假，联合正交与互无偏判据均通过。三个具名定理只使用标准三公理。[联合判据的输入、导入和编译对象](notes/sc175-joint-pair00-297.json)
+
+升序删边的首尾行已在轻量工程通过，合计 409 个原始标签对。通用汇总引理 `ordered_of_rows` 已通过三公理审计，实际导入的数值定义对象与连续相位树一致。物理根的接合引理 `continue_germ` 也已通过审计，仍接受极分解和球内一致估计作为前提。[升序删边对象](notes/sc175-ordered-row-ends.json) · [物理根接合回执](notes/fourier-group00-side-bounds.json)
 
 四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
 
