@@ -1,0 +1,69 @@
+{
+  "scope": "Exact rational Gram identities for all original Group00 T1 and T3 caps, using the pinned upstream 224-bit interval replay to bound affine-coefficient rounding and residual budgets. The Lean proof that actual matched phase remainders meet these budgets is separate.",
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "compressed_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "precision_bits": 224,
+  "totals": {
+    "source_caps": 180,
+    "T3": 7,
+    "rational_gram_certificates": 168,
+    "T1": 154,
+    "T0": 19
+  },
+  "rational_replay": "pursuits/mub6/experiments/replay_group00_corner_bounds.py",
+  "inputs": {
+    "2346": {
+      "counts": {
+        "source_caps": 58,
+        "T3": 7,
+        "rational_gram_certificates": 64,
+        "T1": 50,
+        "T0": 1
+      },
+      "source_data_sha256": "cc268af721dde9c64196069b3334463748c15db81eccd841fce1dc2a67e3038f",
+      "min_upstream_target_margin_lower": 1.0497718963518583e-06,
+      "min_upstream_t1_orientation_margin_lower": 0.6159860639769212,
+      "min_upstream_t3_distance_margin_lower": 0.018098833824932846,
+      "max_normalized_rational_error_budget": "59138991/400000000"
+    },
+    "2569": {
+      "counts": {
+        "source_caps": 55,
+        "T0": 3,
+        "T1": 52,
+        "rational_gram_certificates": 52
+      },
+      "source_data_sha256": "005421f7481dbe3bd525ffb3a9599c640d46a6e7d18ffdac555458c64bbe12c6",
+      "min_upstream_target_margin_lower": 4.0322863627004746e-07,
+      "min_upstream_t1_orientation_margin_lower": 0.4821103955298398,
+      "min_upstream_t3_distance_margin_lower": null,
+      "max_normalized_rational_error_budget": "9971907/78125000"
+    },
+    "2598": {
+      "counts": {
+        "source_caps": 22,
+        "T0": 5,
+        "T1": 17,
+        "rational_gram_certificates": 17
+      },
+      "source_data_sha256": "a9ebb001e2442a88e93b0e03a8dba3cc410f1e8f96ea7ddb898709b38b31f9db",
+      "min_upstream_target_margin_lower": 2.9219043060328185e-07,
+      "min_upstream_t1_orientation_margin_lower": 0.8170059713271973,
+      "min_upstream_t3_distance_margin_lower": null,
+      "max_normalized_rational_error_budget": "87046083/1000000000"
+    },
+    "2634": {
+      "counts": {
+        "source_caps": 45,
+        "T0": 10,
+        "T1": 35,
+        "rational_gram_certificates": 35
+      },
+      "source_data_sha256": "67d28a7fdc93dd7fd9817ec310dfb14a62d4b005255581066f85b44d997cf217",
+      "min_upstream_target_margin_lower": 1.0755389802149118e-06,
+      "min_upstream_t1_orientation_margin_lower": 0.5675006140462245,
+      "min_upstream_t3_distance_margin_lower": null,
+      "max_normalized_rational_error_budget": "1563400359/10000000000"
+    }
+  }
+}
