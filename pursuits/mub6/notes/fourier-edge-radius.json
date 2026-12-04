@@ -88,5 +88,48 @@
       "NoFourMUBs.OQ.FourierRadius",
       "NoFourMUBs.OQ.FourierAnchorAtZero"
     ]
+  },
+  "origin_readout": {
+    "scope": "Exact arithmetic replay of the four F6-012 readout derivatives in the released tangent frame",
+    "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "signed_gradient": [
+      -24,
+      12,
+      12,
+      -6
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        -24,
+        12,
+        24,
+        -12
+      ]
+    ],
+    "determinant": -48,
+    "upstream_source_sha256": {
+      "proof/seed_atlas/FORMAT.md": "9b17a3967c20516f73b959d43769d5831190f159ec8e345d258bf5d5270d9cbf",
+      "proof/seed_atlas/cert/wholeball.py": "0ed34421ccae9400dcd60cc58e34cc44a46575692748294e02b1de622f70e896",
+      "proof/seed_atlas/cert/edge_wholeball.py": "3ed6addf772f191b57b36537edf25ac95b33c82effc86c80d5b3a95308a52796",
+      "lean/NoFourMUBs/X/Frame.lean": "ce9f796fa3afb65a3b1962c49110eb02e854689587cf380cb43edcf583ecb842"
+    }
   }
 }
