@@ -10,7 +10,7 @@
 
 ## 12 月 5 日的升锁接续
 
-本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁的定向构建已另行启动。正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
+本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁下已回读并审计 `greatest_complete_iff_no_atlas_quartet`。该等价定理将完整互无偏正交基组数以 3 为最大元的陈述归结为排除四个矩阵基。[完整基等价定理回执](notes/complete-basis-equivalence-70cd56c9.json)正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
 
 首球的整球排除已通过 Lean 内核与标准三公理审计，包含 741 行的 274,170 个物理标签对，以及原首球的 144 片算术树。全局图谱在第零位置读取该证书的定理仍待重验。种子 2569、2634 的真实二阶投影 Gram 残差已在原中心包络内核准，上界均为 $(3/65536)\lVert p\rVert^2$。种子 2346 的 1 号原球冠已核验其正半径归一化方向满足同一个整数球冠不等式。种子 2569、2598、2634 的 52、17、35 个原始边界球冠均有 Lean 定理，在实际输出满足各自残差预算时将其送入目标单位球。[首球回执](notes/seed0-certified-first-ball-kernel.json) · [真实 Gram 回执](notes/fourier-physical-residual-graph.json) · [边界球冠回执](notes/fourier-group00-additional-boundary-gram-consumers.json)
 
@@ -26,7 +26,7 @@
 
 原图谱索引 1 的单条发布见证逐字节重现了原有的 `Record0001.lean`。在 Qatlib 锁 `70cd56c9` 下，Lean 内核核准了水平正向与垂直负向的两侧唯一根。`SeedOnePhysicalCenter.physical` 直接读取这份根对象，证明在原角坐标处两侧补全为所有元素均为单位模、行列正交的复 Hadamard 矩阵，且通过三公理审计。相位提升、冻结法向 Gram 和解析侧分支仍需接合。[发布见证记录](notes/seed1-original-center-sides.json.gz) · [两侧根内核构建](notes/seed1-original-center-roots-kernel.json) · [物理中心回执](notes/seed1-original-physical-center-kernel.json) · [Lean 源生成器](experiments/export_atlas_center_records.py)
 
-种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。将分箱结论用于真实加权张量的 `on_cap` 正在复验。[分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
+种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。Lean 还从二阶预测残差、中心差和加权法向残差的三项界推出了发布目标球的严格内点条件。最后一项界仍需接入真实加权张量和 `on_cap`。[严格内点回执](notes/fourier-2346-cap1-interior-kernel.json)[分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
 
 Tao 轨道排除已在新 Qatlib 锁 `70cd56c9` 通过独立 Lean 回读和三公理审计。该审计实际加载的 `TaoExclusion.olean` 与归档的已审计对象逐字节相同。[新锁 Tao 回执](notes/tao-orbit-exclusion-70cd56c9.json)
 

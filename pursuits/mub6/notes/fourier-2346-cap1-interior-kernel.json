@@ -1,0 +1,26 @@
+{
+  "source_seed": 2346,
+  "source_cap": 1,
+  "target_seed": 2711,
+  "scope": "At a positive source radius on the actual cap, the three individual norm budgets imply open unit-target membership.",
+  "expected_hypothesis_bounds": {
+    "predictor_error": "3/50",
+    "center_gap": "1913/480000",
+    "weighted_normal": "21450745506647/375000000000000"
+  },
+  "theorem": "MUB6Joint.PilotBox.Cap2346AffineResidual.target_inside",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "source_sha256": "f7bc94f2920e477a406c04838bfb3b62a072fa0ca0e44b012b1e5ca63b021a2c",
+  "olean_sha256": "834966c57ddc8cb820255ce00ef04671362c3453166802cd552c260c6a985894",
+  "trace_sha256": "bf0caf297a2ef244196172cc972419efa2d40440e6836e89ac4c98ec947b5032",
+  "actual_import_olean_sha256": {
+    "MUB6Joint.PilotBox.FirstOriginalCorner2346": "7a80be6b7d8cc4061733ff73b285ea04edac6eea24a55e2388b5adeb0302f604",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.AffinePrediction": "53c313a6ee8e09a4fd85c50370614727700b9edfffd7425c019472fe9197e693"
+  }
+}
