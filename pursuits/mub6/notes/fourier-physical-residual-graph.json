@@ -612,6 +612,25 @@
           "imported_olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892"
         }
       }
+    },
+    "MUB6Joint.PilotBox.ProjectedCubic2346": {
+      "source_sha256": "4a83d924ea562402f615d33b2088c2c60e974e00b925f1134b06a49bb64f4657",
+      "olean_sha256": "6a00e39d4f7e7a7fe9f458a5b8aae3a6b52056d2761447e399e7018a669bf9ff",
+      "trace_sha256": "a990959fe5dcfe386e09699abdd2c32c553e0adf49113d79cf5181ebe52f4f86",
+      "theorem": "MUB6Joint.PilotBox.ProjectedCubic2346.operator_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.SpectralBox": {
+          "source_sha256": "38b752bdc9dc4db2acce9c2e7421b4c2a3a98130a65fd8d8d610a93a2564b874",
+          "imported_olean_sha256": "b66ab391b30b48bd8e36323b0fdc71be6109a5bbe6e1dfbf2fc804db10eec5e3"
+        }
+      },
+      "exact_operator_bound": "12968429/32768",
+      "scope": "Exact spectral norm bound for every real matrix in the rational box, used by the original cubic-jet binding."
     }
   }
 }

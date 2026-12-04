@@ -102,7 +102,7 @@ Lean 已核准把同一参数向量代入三阶和四阶矩阵时，按张量因
 
 对实际种子 2346，`CenterJets2346.jac_origin` 和 `CenterJets2346.residual_origin` 已用发布的有理数区间核验中心法向缺陷界 ‖v‖/2048 与预测残差一阶界 ‖p‖/65536。`TubeOperator.defect` 已核准如何将预测点上的界与法向位移界合成整管算子界。三项定理均通过内核与三公理审计。[源码和回执](notes/fourier-physical-residual-graph.json)
 
-`MixedCoefficient.column` 将实际中心矩阵的混合 Gram 导数按四维切向与法向的有理列展开。`MixedChannelCheck2346.mid_eq` 与 `width_eq` 已逐项核准左逆投影前 30 个 Gram 通道的中点与外包络。2346 的混合导数、三阶与四阶残差的有理数矩阵区间均已有算子范数定理。把真实导数接到这三项投影后区间仍待核验。上述具名定理均通过三公理审计。[源码、实际导入与公理回执](notes/fourier-physical-residual-graph.json)
+`MixedCoefficient.column` 将实际中心矩阵的混合 Gram 导数按四维切向与法向的有理列展开。`MixedChannelCheck2346.mid_eq` 与 `width_eq` 已逐项核准左逆投影前 30 个 Gram 通道的中点与外包络。2346 的混合导数、三阶与四阶残差的有理数矩阵区间均已有算子范数定理。其中 `ProjectedCubic2346.operator_bound` 已核准三阶区间上的谱范数上界 $12968429/32768$。真实导数与投影后区间的对应仍待核验。上述具名定理均通过三公理审计。[源码、实际导入与公理回执](notes/fourier-physical-residual-graph.json)
 
 种子 2346 的 `ActualDirect2346.corrected` 已在冻结锁上通过 Lean 内核和三公理审计。该定理核准原发布图、闭球半径、实际 Hadamard 中心和二阶预测式，接受同一中心的整管法向 Jacobian 缺陷界和原闭球投影残差界。两项统一界及其在当前 Qatlib 锁上的整球复验仍待完成。[实测源码、导入对象和公理回执](notes/fourier-original-2346-continuation-interface.json)
 
