@@ -87,6 +87,7 @@ def materialize(destination: Path) -> None:
         numbers.mkdir(parents=True)
         with tarfile.open(archive) as bundle:
             bundle.extractall(numbers, filter="data")
+        shutil.copyfile(HERE / "sc175/LabelSizes.lean", numbers / "KernelAtlas/SC175Replay/LabelSizes.lean")
         prepare(geometry, joint=True)
         share_declarations(geometry, numbers)
         for source in (HERE / "sc175/window-geometry").rglob("*.lean"):

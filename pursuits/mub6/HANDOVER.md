@@ -207,7 +207,7 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 ## 当前本地接续入口
 
-SC175 轻量重放中的 408 个标签与固定发布源码逐字节一致。全表最大的半径分子为 54,144,546，分母为 1,073,741,824。核对所得整数余量为 532,296,364，足以验证 Stage C 所需的十倍半径严格小于 1。标签数量和半径引理已接到图着色与 Stage C 的候选源码，Lean 构建仍在续验。[原标签与整数复算回执](notes/sc175-released-graph.json)
+SC175 轻量重放中的 408 个标签与固定发布源码逐字节一致。全表最大的半径分子为 54,144,546，分母为 1,073,741,824。核对所得整数余量为 532,296,364。Lean 已在图着色使用的同一个标签对象上核准标签数量，以及 Stage C 所需的每个标签的十倍半径严格小于 1。两条定理均无公理依赖。图着色与 Stage C 的整体验证仍在续跑。[原标签与内核回执](notes/sc175-released-graph.json)
 
 SC175 当前先核验全部升序物理边和 144 个原始根窗口。在同一个 Lake 依赖闭包中，由 模块 `AllRootChecks` 的 `ReplayRoots.all_roots` 的原根检查经 `CoverReplay.all_at_bars` 提供连续覆盖，再由 `SC175Consumer.StageUpper` 合成原发布半径的 Stage C 排除。四球定理是 `MUB6Joint.MixedFourier.SourceTube.four_exclude`。这项验收通过后，`Direct97` 和 `DirectCoverage` 分别接入 97 个原包络和完整基的全局消费者。原工程的 `NoFourMUBs.X.Radius0175` 保留为备选。全局回执须保留尚待实例化的参数，最终对无证书前提的完整正交基最大元定理执行传递公理审计。
 

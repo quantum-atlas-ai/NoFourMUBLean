@@ -33,5 +33,17 @@
     "common_radius_denominator": 1073741824,
     "integer_margin": 532296364,
     "method": "Byte-for-byte match to the published list, followed by exact integer comparison of the label radii."
+  },
+  "released_label_kernel": {
+    "module": "KernelAtlas.SC175Replay.LabelSizes",
+    "theorems": [
+      "NoFourMUBs.KernelAtlas.X.SC175.ReplayLabelSizes.count",
+      "NoFourMUBs.KernelAtlas.X.SC175.ReplayLabelSizes.small"
+    ],
+    "source_sha256": "cc45627aed3318a3c0293d8cb5d61139f800f6add924274a8724ff373ecf9511",
+    "olean_sha256": "e99d8c07035af74bedf2abadd31331414070ea4827eddc3552e5de0d11cc6a66",
+    "data_source_sha256": "c9756ccc2925c0fa80e57c7f7b648c3d55a843631fb392380791fe8fbd7743ba",
+    "data_olean_sha256": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+    "axioms": []
   }
 }
