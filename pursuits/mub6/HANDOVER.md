@@ -76,6 +76,8 @@ Lean 已核验四个整数检查用参数框架与原发布图一致，并把种
 
 `PhysicalRayDerivative.normal_action` 已将真实 Gram 映射的法向 Fréchet 导数识别为沿 2346 二次预测曲线使用的线性算子。Lean 还核准了谱分解推出的通用欧氏算子界，以及 2346 二阶项在其有理数矩阵区间上的界 $(3/65536)\lVert p\rVert^2$。二阶估计仍需核准真实投影矩阵的逐项区间归属。四项验证的传递公理均在白名单内。[法向导数和二阶区间回执](notes/fourier-seed2346-normal-derivative-and-second-box.json)
 
+种子 2346 的 `QuadraticPhysical2346.along` 已核准原图的二次相位项与整数系数网格逐项一致。将真实 Hadamard 中心的复数权重投影到二阶区间的验证仍在运行。[二次相位源码](formalization/joint/MUB6Joint/PilotBox/QuadraticPhysical2346.lean) · [实际导入回执](notes/fourier-seed2346-normal-derivative-and-second-box.json)
+
 `FirstOrderGram.action` 已把整数相位列对应的矩阵认定为真实一阶投影 Gram 导数。`PhysicalResidual.from_jets` 从同一物理映射的一至五阶射线导数界推出发布的参数闭球上的残差界。`NormalTaylor.increment` 核准沿法向坐标变动时的二阶余项界。三个声明均已通过 Lean 内核和三公理审计。[矩阵识别与整球残差回执](notes/fourier-physical-residual-graph.json)
 
 从原相位基的整数列重新计算后，四个 Group00 种子的五组高阶矩阵区间均与原有理证书逐项一致。核对覆盖三阶和四阶残差、混合法向导数、法向二阶导数和二阶法向作用。真实 Gram 导数到这些矩阵的 Lean 等式仍在逐项接合。[有理复验程序](experiments/check_fourier_native_jet_boxes.py) · [输入与区间摘要](notes/fourier-group00-native-jet-boxes.json)

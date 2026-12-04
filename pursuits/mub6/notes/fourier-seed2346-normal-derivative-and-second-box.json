@@ -83,6 +83,35 @@
           "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
         }
       }
+    },
+    "MUB6Joint.PilotBox.QuadraticPhysical2346": {
+      "theorem": "MUB6Joint.PilotBox.QuadraticPhysical2346.along",
+      "source_sha256": "11c2ff9c0ec6dd2b9b7d8c11a827ff2c4cdf4c6adbb4e081765ce3306f72e96c",
+      "olean_sha256": "e53e40aa406f777072d970af59c46dbac8bb4c96e75dd42281fe59f54a24dded",
+      "lake_dependency_hash": "0a776fae50d4fcff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "additional_whitelist_checks": [
+        "MUB6Joint.PilotBox.QuadraticPhysical2346.entries",
+        "MUB6Joint.PilotBox.QuadraticPhysical2346.phase_column"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+          "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+          "olean_sha256": "f241fda759d5547e8a7e6d969ddf0438c821784ffaa43c5ab95c5df26d03b3e1"
+        },
+        "MUB6Joint.PilotBox.FirstOrderGram": {
+          "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+          "olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
     }
   }
 }
