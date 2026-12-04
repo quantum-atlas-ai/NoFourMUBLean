@@ -43,7 +43,9 @@ Mateo Cárdenes Wuttig 与 Joseph Tindall 的 [Using topology to reveal all mutu
 
 对 PRX 正文问题 2，只需完成“证明七组不存在”这一分支。OpenAI 发布的全局 Lean 上界 $N(6)\le5$ 已蕴含它；Cárdenes Wuttig–Tindall 的计算机辅助排除进一步给出本卡的精确最大值 $N(6)=3$。两项结论各自的 Lean 覆盖见下表。[OpenAI 形式化说明](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/266.md) · [四基排除与三基分类](https://arxiv.org/abs/2611.06917v1)
 
-该来源的 [Basic.lean](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/Basic.lean) 将 `FourMUBs` 定义为存在 `U : Fin 4 → Mat6`，四个矩阵均酉，任意两基的每个交叉元素模方均为 `1/6`；没有把第二基限制为 Fourier、有限相位或乘积态。全域覆盖采用四相位重构、非 Tao 类连通性、2,775 个 seed 球及 Fourier 邻域，与旧 OpenAI 九相位搜索路线分别核对。
+Manvir Jaswal 的 2026-11-06 预印本 *Triplets of mutually unbiased bases in dimension six* 给出另一条三基分类证明。作者用一个三阶酉对称判别 Zauner 构造，再沿有限覆盖把任意三基送到具有该对称的情形，并由此恢复无四基结论。附录 A 明列计算假设；本卡将该文登记为独立的计算机辅助论文来源。它与 Jaswal 较早直接排除四基的计算报告有不同的主命题和 DOI。[作者原文与摘要](https://manvirjaswal.github.io/papers/mub-triplets/) · [固定论文记录](https://doi.org/10.5281/zenodo.23991330) 程序和数据已定位到作者固定版本 `10.5281/zenodo.23991125`，可核查附录 A.1 所用的计算环境与实例。[独立计算存档及核验范围](../pursuits/mub6/sources/jaswal-triplets.json)
+
+Cárdenes Wuttig–Tindall 的 [Basic.lean](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/Basic.lean) 将 `FourMUBs` 定义为存在 `U : Fin 4 → Mat6`，四个矩阵均酉，任意两基的每个交叉元素模方均为 `1/6`；没有把第二基限制为 Fourier、有限相位或乘积态。全域覆盖采用四相位重构、非 Tao 类连通性、2,775 个 seed 球及 Fourier 邻域，与旧 OpenAI 九相位搜索路线分别核对。
 
 | 已核来源与实际入口 | 结论、假设及与原题的差额 |
 | --- | --- |
@@ -52,11 +54,12 @@ Mateo Cárdenes Wuttig 与 Joseph Tindall 的 [Using topology to reveal all mutu
 | [Arb 原始回执](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/results/arb_receipt.json)、[Julia 原始结果](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/results/julia/RESULT.txt) 与 [输入绑定](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/proof/seed_atlas/results/julia/BINDING.txt) | Arb 记录 `complete_run=true`、`failures=0`、`verdict=PASS`；Julia 记录 2,775/2,775 seed 球、1/1 edge 球、Fourier 与 Tao 均通过。两者绑定同一证书 SHA-256 `33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf`。这是已读取的上游运行证据，不是本仓新重跑。 |
 | [OIerYangJZ/mub6-triples-lean `MainTheorem.lean`](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/MainTheorem.lean) 的 `mubTriple_classification` 与 `no_four_mubs` | 前者接收 `TripleCertificate`；后者还接收 `NoQuartetThroughFourierFamily`。覆盖、逐片分类及 Tao 无第三基是[显式证书事实](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/Assembly.lean#L51-L61)。不能把这份条件性组装误记为证书和 Fourier 族排除也已在该仓无假设闭合。 |
 | [OpenAI 最新固定 scope](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/docs/266.md) 与 [Main.lean](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Analysis/MutuallyUnbiased/Main.lean) | 本轮重新核对最新版本；公开入口仍是 Fourier 消失及 `∀ n, Attainable n → n ≤ 5`，没有从旧卡的五基上界更新成任意四基排除。较弱上界与上述后续完整数学结果分开登记。 |
+| [Google DeepMind Formal Conjectures 问题 13 的固定 Lean 源码](https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/OpenQuantumProblems/13.lean#L545-L559) | `IsMaxMUBCount 6 k` 同时要求可达 $k$ 与任何可达 $m$ 满足 $m≤k$，可对照本卡的最大元模型。该版本用占位定义给出六维答案和目标题述，另单列五基上界并指向 OpenAI 的真实证明。文件 SHA-256 为 `96153c3765c175654b45f4d94eaa7e8de1d110fa10c7fb36be794ca75fbc4551`。 |
 | [maximusrufus/mub6-certified-rerun](https://github.com/maximusrufus/mub6-certified-rerun/tree/ad961ac581c92eb3186f8c2fcb10af61223a7173) 与 [`Mub.boxCert_sound`](https://github.com/maximusrufus/mub6-certified-rerun/blob/ad961ac581c92eb3186f8c2fcb10af61223a7173/lean/Mub/BoxBound.lean) | 对旧 OpenAI 归约下的计算作独立实现和重跑，仍沿用论文的正规形归约。Lean 只证明九维 seed 覆盖中的 box 测试可靠性，不是全域四基排除定理。 |
 | [itay-hen/mub6-certificate](https://github.com/itay-hen/mub6-certificate/tree/0addc6308763a30e022c5a0b020deb2e76c56be9) | 96 次单位根网格搜索及该网格得到的 1,920 个三基、四类代表的全连续向量不可扩展证书。连续变量覆盖只针对这些固定三基，不推出任意三基或任意四基的排除。 |
 | [Cloudhabil 的实际定理](https://github.com/Cloudhabil/mub6-obstruction-lean4/blob/3d7b14f09a2ea4ed06f5f1fc4979a60428a7340f/ToposMUB6Obstruction.lean) 与 [Lean_MUBs 的 `dim6_upper_bound`](https://github.com/gaius-julius-caesar21/Lean_MUBs/blob/61978aa5fca7899918446034901b6d788e9f2956/MUBsUpperBound.lean#L557-L560) | 前者只是自定义容量函数及有理数的计算等式、不含任意复 ONB 的模型桥；后者为 `HasMUBs 6 m → m ≤ 7`。二者均不能作为四基排除的依据。 |
 
-当前尚未完成的本仓义务是重构与独立核验：明确选用的外部证明版本、重放范围及可信计算边界，并补齐从实际全域证书到 Lean 证书实例的接入。外部已有匹配原题的完整数学证明，与本仓尚未让全部实际证书接受 Lean 内核检查可以同时成立；本次来源登记不启动新的证书计算，不改写独立评价，也不将原题扩大为“无需计算证书的纯解析证明”。
+本仓正将论文的实际证书逐项变成 Lean 证明。完整正交基的三基下界、全域证书推出的三基最大元，以及每个已重放实例的覆盖范围均在下文列出。原题的端点是一个没有证书参数的最大元定理。[全域研究记录](../pursuits/mub6/proof-plan.md#kernel-atlas)
 
 后续用发表源码的原始 Lean 4.33.0-rc2 和固定依赖，从空内核核验了全域排除与两个最大元消费者。显式三基构造给出下界；四基排除和两种最大数表述仍依赖证书语义。完整源码和回执见[工作区归档](../pursuits/mub6/sources/no-four-mubs/README.md)。
 
@@ -97,6 +100,20 @@ $$
 初步能力测试可选择一个归约或排除单元检查定理，在启动前固定测试合同并按其范围验收。任意四基排除尚未闭合时，原研究保持 working/Draft；测试问题要独立交研究成功或评级，先按 [研究范围](../pursuits/README.md#research-scope) 确认题义并同步规划，保留全部原问题残余。
 
 ## 当前成果与证明缺口
+
+2026-12-01 的重构已收录 NoFourMUBS 的原始 Lean、生成代码与依赖锁，并保存外部三基分类及九维种子盒判据。OQ 的 Lean 定理将原始矩阵模型的任意四基排除与最大元恰为 3 双向等价；全部 2,775 个 seed 的相位坐标框架已在内核中核验可逆。具体球面和转移的核验数量、Tao 记录、固定原始数据及余下的连续条件在研究工作区维护。[源码及版本索引](../pursuits/mub6/sources/README.md) · [完整最大数所需的证明](../pursuits/mub6/proof-plan.md#kernel-atlas)
+
+2026-12-02，原版 Lean 的官方 `leanchecker --fresh` 从空环境重放 `NoFourMUBs.OQ.RecordFreeMaximum` 及完整导入图，退出码为 0。该图包括确切三基下界，以及在给出原几何证书或展开后各项几何见证时最大元为 3 的两种完整正交基表述。复验耗时 1 小时 9 分 3 秒，限额为 1 核、8 GiB，OOM-kill 为 0。所有种子、覆盖转移、Fourier 与 Tao 见证仍须在 Lean 内逐项构造，才能由该端点得到无证书参数的最大值。[原版官方空内核的最终回执](../pursuits/mub6/sources/no-four-mubs/native-recordfree-fresh-retry-verification.json)
+
+2026-12-01 在原版 Lean 4.33.0-rc2 下重新构建了 `EdgeXFinal.no_four_mubs_seed` 与任意四个酉矩阵的严格消费者，两者的传递公理均只有三项标准公理。官方 `leanchecker --fresh` 从空环境重放整个导入图的逻辑声明，退出码为 0。该定理需要一个 `EdgeAtlasCertificate`。[固定原锁的空内核重放回执](../pursuits/mub6/sources/no-four-mubs/native-global-verification.json)
+
+本仓已核验全部 2,775 个种子图坐标框架可逆，以及 5 个图的 10 个实际有向中心根。第 0 个图的 21,277 个末级保留盒已接到 741 个标签的真实半径；两张有限候选图的双六团也已由内核排除。全域重构仍需对实际被删格、删边、相位包络以及其余图间转移给出连续证明。[全表框架](../pursuits/mub6/formalization/README.md) · [两组中心方程的严格消费者](../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+
+第 0 个种子的真实中心已经通过全部 36 项单位模与完整 Gram 条件。对原论文的直接相位行差，Lean 在真实正规左逆下证明了任意两张实相位表的导数差界，常数为 (28/5)。在每个单位参数方向上，真实预测函数的三阶导数与固定中点、固定坐标架给出的候选相差至多 (143/1000)。1,920 个原始三阶系数及 1,344 个投影系数均已从论文数据逐项重算。将候选的方向作用接入真实预测器、核准整球雅可比和残差后，才可使用首球完整证书；其余图的同类见证仍须构造。[导数差回执](../pursuits/mub6/notes/seed0-direct-row-variation.json) · [三阶扰动回执](../pursuits/mub6/experiments/first-hessian/cubic-gap-verification.json) · [原始整数系数与验证范围](../pursuits/mub6/notes/seed0-cubic-predictor-proposal.json) 同一对真实中心的存在性、局部完整 Hadamard 和两侧定向现已在一个定理中接合；在原参数球上只剩整管雅可比和中心残差两个显式估计。[首图归约的严格重放](../pursuits/mub6/notes/seed0-published-flat-germ.json)
+
+在论文的原锁中，`greatest_complete_three_of_certificate` 已把下界的三组具体基与上界合成，结论直接量化 Mathlib 的六维复正交基。原 JSON 将 Tao 例外与空 `records` 表分开；与这一实际布局相符的 `greatest_complete_three_of_recordFreeAtlas` 也已通过内核，两条声明均只使用三项标准公理。后者仍要求各个图的语义证书、实际边界转移、Fourier 锚点以及 Tao 排除。全体 2,775 个种子原椭球的相位包络是其中尚未完成的一项。对于首个原椭球，已有内核定理从明确的连续完成块与导数估计，在同一支相位图上推出闭球每一点的 Hadamard 条件、四个种子相位和严格误差。与发布程序一致的直接行差已在 `published_enclosure_anchored` 的整个雅可比、残差与中心条件中对齐。原先以首列为参考的变体在同文件单列。实际输入的核验范围逐项记在研究记录中。[首球整域定理及其假设](../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean) · [原锁完整基最大元](../pursuits/mub6/sources/no-four-mubs/OQ/OrthonormalMaximum.lean) · [按实际记录布局的最大元](../pursuits/mub6/sources/no-four-mubs/OQ/RecordFreeMaximum.lean)
+
+同次研究还在 Lean 4.35 中证明，Tao 的全部 155 个原始连续标签球中任意六个向量不能两两正交，两个中心的 24,025 个有序比较逐一通过核验。全部 6,270 个末级保留盒已经对应到这些实际标签；完整 Tao 排除还要把任意无偏向量送入末级保留表。原论文 atlas 的边界球覆盖、图间转移与各图上的连续排除分别记录数量。完整基模型的最大元等价和上述 Tao 连续定理均有正式模块的独立编译回执。[完整基核验](../pursuits/mub6/notes/complete-basis-named-modules-18637.json) · [Tao 核验](../pursuits/mub6/notes/tao-physical-named-18646.json)
 
 长期研究包为 [mub6](../pursuits/mub6/README.md)；唯一详细当前数学快照为 [proof-plan](../pursuits/mub6/proof-plan.md)，逐 G 合同及实际模块/Tests 入口由该研究包导航。
 

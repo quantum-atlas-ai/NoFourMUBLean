@@ -7,7 +7,15 @@
 
 ## 当前研究
 
-归并阶段采用[固定 Lean 原件、全域证书数据与原锁内核重放回执](sources/no-four-mubs/README.md)。原锁空内核已验证任意完整复正交基的两个条件性最大元定理。完整 atlas 实例、Tao 排除及各球覆盖仍是全域重构的义务。[采用范围与续研入口](consolidation.md)
+[接手 prompt 与 2026-12-03 源码快照](HANDOVER.md)
+
+2026-12-03 起，[当前研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) 接续 [#1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 的原合同及全部提交。主线已采用 [2,775 个坐标框架与切向证书](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1943)、[四个极端中心的八侧根](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1944)、[首球 256 格的严格性与符号判据](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1945) 和 [Tao 的 12 等分层连续分类](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1933)。Tao 的 24、48、96 等分层及首球的完整物理排除仍待完成。
+
+首球的新核验从真实相位的三阶导数出发。逐列求导给出 $z(-3uh-iu^3)$，其中 $u$、$h$ 是沿同一方向的一、二阶相位导数。[Lean 的实部与虚部恒等式](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCubicRow.lean)已在 4.35 内核通过。独立脚本逐一比较 256 个整数方向的 21 个投影坐标，重算全部 5,376 项；两式在每个变量上的次数至多为三，四点逐坐标插值足以确定多项式。可在仓根运行 `python3 -B pursuits/mub6/experiments/check_first_cubic_identity.py .`。[整数复算源码](experiments/check_first_cubic_identity.py)
+
+原版 Lean、完整证书输入及两份空内核重放回执已通过 [#1807](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1807) 纳入主线。当前研究继续按[阶段归并记录](consolidation.md)所载未完成的全域证书和具名构建范围组织。
+
+2026-12-01 恢复全域核验证明。现有证明的固定源码、证书输入、独立重放方法及尚待填入的 Lean 字段，集中在[全域证书重构](proof-plan.md#kernel-atlas)。既有的精确三基和完整正交基模型继续作为最大数结论的下界及消费者。[研究 PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766)
 
 编号 0 的原椭球相位包络补充了中心相位证书、有理二次预测和正规解的解析延拓。实际两侧签名与 `SeedBallCert.hC1` 的完整接合仍待验证。[数学推导](notes/atlas-field-pilot-20261201.md) · [来源 PR #1787](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1787)
 

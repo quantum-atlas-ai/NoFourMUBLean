@@ -1,0 +1,26 @@
+{
+  "proposal_gzip_sha256": "eab010d5a006c0df3d51d0846e08d0e5df8db4c95644828e5eef16f8d57c5e1a",
+  "source_sha256": "674cce4c26bd711018e610dc1395720426e03be307a1b08292c8cdf6aece6421",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "qatlib_commit": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "command": ["qatlib-env", "run", "--jobs", "1", "--lean-threads", "1", "--no-prepare", "--", "lake", "--no-build", "lean", "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstHessianBound.lean"],
+  "exit_code": 0,
+  "allow_local_heavy": false,
+  "warning_as_error": true,
+  "target_modules": 1,
+  "cold_modules": 0,
+  "stage_start_utc": "2026-12-01T18:09:03Z",
+  "stage_finish_utc": "2026-12-01T18:11:19Z",
+  "systemd_cpu_seconds": 24.719,
+  "supervisor_log_sha256": "1ca483db745483cc3ce1fe309a659c5596ba729325163a9a621093293f599c0e",
+  "supervisor_checkpoint": "d377e32e2821cb7cfd1f46115b5ad3a35bb3b37a72f0d858aac73c8f0349b906",
+  "strict_axiom_audit": {
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.gram_defect": ["propext", "Classical.choice", "Quot.sound"],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.operator_bound": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "spectral_norm_upper": [13129, 10000],
+  "gram_tests": 256,
+  "largest_absolute_integer_defect": 4076464282,
+  "integer_defect_denominator": 18446744073709551616
+}

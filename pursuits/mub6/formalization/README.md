@@ -15,3 +15,18 @@ qatlib-env run --no-prepare --jobs 1 --lean-threads 1 --stage-timeout 720 --modu
 [切向范数精确阈值表](../notes/atlas-tangent-norm-bounds.json.gz)覆盖每个种子的六个物理列和全矩阵。整数镜像全部 19,425 个 Gram 间隙已逐个复核。首十二个种子的 84 个实际不等式另由 Lean 端到端检查，实向量上的结论使用同一有理阈值。 [批量整数重算](../experiments/check_atlas_tangent_norms.py) · [通用 Lean 定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/TangentGramBounds.lean) · [首十二个种子的严格消费者](../../../verification/QatlibOpenQuestionsTests/MUB6AtlasTangentFramesRegression.lean)
 
 以上证书对应 [#1766 固定来源](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/cd5db8fd2e8320ae4b9f67730938f47196cea39f)。每个种子的连续解图存在性、图间转移及排除下游仍需各自的原条件。
+
+## 冷工作区的单文件内核复核
+
+正常的模块验收使用 `qatlib-env run -- lake build QatlibOpenQuestionsTests.MUB6AtlasMaximumRegression` 等具名目标。如果本机只有已锁定的 Qatlib 与 Mathlib 缓存，也可将指定消费者及其 OQ 源依赖按 import 顺序写入一个临时 Lean 文件，保留每份源文件的 SHA-256、数学声明和公理白名单，再用同一工具链直接核验。它给出这些声明的内核回执；各原模块独立 import 的构建结果另外记录。
+
+```bash
+python3 -B pursuits/mub6/formalization/assemble_kernel_check.py .lake/MUB6CompleteBasisCheck.lean verification/QatlibOpenQuestionsTests/MUB6AtlasMaximumRegression.lean
+qatlib-env run --jobs 1 --lean-threads 1 --no-prepare -- lake --no-build lean .lake/MUB6CompleteBasisCheck.lean
+```
+
+### 两个依赖全量数值作业的下游消费者
+
+[首球标签定理](../../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0SourceLabelObstruction.lean)已在本地导入 `Seed0PairRows.AllRows` 和原着色，通过 Lean 4.35 及三公理审计。它排除两组向量均落在 741 个原标签球中、各自正交且彼此互无偏的情形。可按模块名 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SourceLabelObstruction` 构建。源码、编译对象以及全部项目内导入的摘要见[首球物理图回执](../notes/seed0-physical-graph.json)。
+
+[TaoSourceObstruction.lean](TaoSourceObstruction.lean) 依赖后三层的 `TaoRefinedSuite.Terminal`。其有限分片仍在续验。[Tao 56 批](../notes/tao-original-refinements/README.md) · [种子零 35 批](../notes/seed0-physical-row-runs.md) · [具体着色输入](../notes/seed0-physical-coloring-verification.json)

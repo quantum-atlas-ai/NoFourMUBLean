@@ -1,0 +1,378 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "method": "Exact rational checks at both published pi endpoints in the original Fourier frame. Center and four directional residuals use outward bounds. The total adds the full source normal budget and absolute-coordinate tangent contributions.",
+  "kernel_status": "The rational computation here is independent of the Lean replay. Kernel receipts are recorded separately as available.",
+  "fourier_normal_limit": "1/50",
+  "fits_sha256": "23613c38aa88e67120d47c8160e85ae6bc1149412c41fe7a15b62cd6f415dbc3",
+  "group00": [
+    {
+      "seed": 2346,
+      "base": [
+        "57759/1048576",
+        "93/262144",
+        "8133/131072",
+        "-8905/1048576"
+      ],
+      "slope": [
+        [
+          "363281/524288",
+          "-12877/524288",
+          "1687/65536",
+          "30063/1048576"
+        ],
+        [
+          "358063/1048576",
+          "83111/131072",
+          "-57295/131072",
+          "12917/1048576"
+        ],
+        [
+          "-7089/32768",
+          "-207363/524288",
+          "-4939/32768",
+          "138429/262144"
+        ],
+        [
+          "-4767/32768",
+          "-340725/1048576",
+          "-704081/1048576",
+          "-651045/1048576"
+        ]
+      ],
+      "base_bound": "1059/250000",
+      "slope_bounds": [
+        "5507/100000",
+        "49759/1000000",
+        "12081/250000",
+        "11517/250000"
+      ],
+      "whole_bound": "3614838114243044278519/288230376151711744000000"
+    },
+    {
+      "seed": 2569,
+      "base": [
+        "87931/1048576",
+        "42221/1048576",
+        "74227/1048576",
+        "85177/1048576"
+      ],
+      "slope": [
+        [
+          "-17/131072",
+          "737783/1048576",
+          "-33507/1048576",
+          "15807/524288"
+        ],
+        [
+          "6353/524288",
+          "62717/1048576",
+          "457923/1048576",
+          "-196667/524288"
+        ],
+        [
+          "-5777/1048576",
+          "-4341/1048576",
+          "90103/131072",
+          "379027/524288"
+        ],
+        [
+          "26699/32768",
+          "426453/1048576",
+          "-4493/1048576",
+          "8053/1048576"
+        ]
+      ],
+      "base_bound": "1609/250000",
+      "slope_bounds": [
+        "12507/200000",
+        "14837/250000",
+        "14771/250000",
+        "15729/250000"
+      ],
+      "whole_bound": "4253107858147285493889/288230376151711744000000"
+    },
+    {
+      "seed": 2598,
+      "base": [
+        "62225/1048576",
+        "4545/1048576",
+        "22307/262144",
+        "2793/1048576"
+      ],
+      "slope": [
+        [
+          "180071/262144",
+          "-35503/1048576",
+          "37375/1048576",
+          "38701/1048576"
+        ],
+        [
+          "368479/1048576",
+          "331957/524288",
+          "-230905/524288",
+          "5879/1048576"
+        ],
+        [
+          "228877/1048576",
+          "102125/262144",
+          "19621/131072",
+          "-278509/524288"
+        ],
+        [
+          "-75173/524288",
+          "-173681/524288",
+          "-701493/1048576",
+          "-647763/1048576"
+        ]
+      ],
+      "base_bound": "1389/250000",
+      "slope_bounds": [
+        "17409/250000",
+        "57497/1000000",
+        "27423/500000",
+        "50963/1000000"
+      ],
+      "whole_bound": "1899351709555587922017/144115188075855872000000"
+    },
+    {
+      "seed": 2634,
+      "base": [
+        "-48265/524288",
+        "-4977/131072",
+        "-24035/524288",
+        "14565/1048576"
+      ],
+      "slope": [
+        [
+          "37571/1048576",
+          "-16823/1048576",
+          "-733149/1048576",
+          "5191/524288"
+        ],
+        [
+          "-380803/1048576",
+          "471201/1048576",
+          "-20469/524288",
+          "8385/1048576"
+        ],
+        [
+          "764843/1048576",
+          "89169/131072",
+          "20867/1048576",
+          "18495/1048576"
+        ],
+        [
+          "3183/262144",
+          "4911/262144",
+          "-436177/1048576",
+          "-854019/1048576"
+        ]
+      ],
+      "base_bound": "251/50000",
+      "slope_bounds": [
+        "12659/200000",
+        "11627/250000",
+        "11237/250000",
+        "4097/62500"
+      ],
+      "whole_bound": "810886092592846005617/57646075230342348800000"
+    }
+  ],
+  "count": 97,
+  "largest": {
+    "seed": 2666,
+    "base_bound": "3187/500000",
+    "slope_bounds": [
+      "16007/250000",
+      "7169/125000",
+      "28021/500000",
+      "66803/1000000"
+    ],
+    "whole_bound": "4573760872195169949131/288230376151711744000000"
+  },
+  "frame_source": {
+    "module": "KernelAtlas.X.SC175.T2Data",
+    "source_sha256": "2a87c45670d1b271f53d5b5f45b8b53995fce7e1889371f8327a176e17adc054",
+    "entries": 144,
+    "offset": 2,
+    "denominator": 6
+  },
+  "real_center_and_slope_bounds": {
+    "source_sha256": "1abe3e19ce5eac5f4278d467d9e0675cddb3fbcaa5936bbb340e1287a9d4092f",
+    "olean_sha256": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3",
+    "axioms": {
+      "QatlibOpenQuestions.MUB6.FourierTube.center_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QatlibOpenQuestions.MUB6.FourierTube.slope_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean_numeric": {
+    "Core": {
+      "source_sha256": "1abe3e19ce5eac5f4278d467d9e0675cddb3fbcaa5936bbb340e1287a9d4092f",
+      "olean_sha256": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
+    },
+    "Group00": {
+      "source_sha256": "5a1d0ae0b4f88fc3c2204bb2d7aa842e3804763c3a84d3aa1ea23ab010d2300d",
+      "olean_sha256": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+      "imported_source_seeds_olean_sha256": "e72abe6a4433a86dc65a3251625018ffde7482891bc9305d6c67c8a529556dad",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.valid2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "compiled_consumers": {
+    "NoFourMUBs.X.SlabTube": {
+      "stage": "native_radii",
+      "theorems": {
+        "NoFourMUBs.X.tube_displacement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "298795f9257a2d53ad856314013ec4fb82813f4d15851a62c06ea6d1919d1895",
+      "olean_sha256": "d86f5221e6cc870f6a554033dc044e173a21d9781a0d59d82be4c2781e420a00",
+      "actual_imports": {
+        "NoFourMUBs.X.Main": "e41be5759483f0adc57959ba47d9f1475e970b6f0951b42b187c1c8179f02e5f"
+      }
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Affine": {
+      "stage": "original_normal_fit",
+      "theorems": {
+        "QatlibOpenQuestions.MUB6.FourierTube.Group00.original_tubes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "cd36c2168092597588b9b42ba365212b0e9d57d36055535705ec0867ff5889d3",
+      "olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515"
+      }
+    },
+    "KernelAtlas.X.SC175.DirectTube": {
+      "stage": "native_radii",
+      "theorems": {
+        "NoFourMUBs.KernelAtlas.X.SC175.DirectTube.at_tangent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "fd9775632615e75c447a19e50938fdf17ce4a5874a5d8ce500a0eea3704163aa",
+      "olean_sha256": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f",
+      "actual_imports": {
+        "NoFourMUBs.X.SlabTube": "d86f5221e6cc870f6a554033dc044e173a21d9781a0d59d82be4c2781e420a00",
+        "KernelAtlas.X.StageC": "bb09ae444e1db032b346c1eecea7bdf999b9736b48fba00190046d6566d26155",
+        "KernelAtlas.X.SC175.T2Data": "f62125c47579e8e8a27da384b1dba5f21d8561e774940bd292de94188c16a8f4"
+      }
+    },
+    "MUB6Joint.Mixed.SourceTube": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.fitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "9125cd21998f98ea0feb8110bc9e41cf35659fd9880711adfc9321101057aabc",
+      "olean_sha256": "3678eab0ebc4b06383d9fde10242d7d550fea687d5a3ecb02064944bb88f7282",
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourierGroup00Bounds": "0c5f93f3c5621ae95354a62596944f2fd175de9200ad26d758f2f606efcc2200",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Core": "2b6ad4ff10828370e4a10f74c06ce1d824f5930edf95ad4270d064bb9b15daa3"
+      }
+    },
+    "MUB6Joint.Mixed.FourPlaced": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.original_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "796729e64132eb88256cac94ce9ed29ee148305b572dd19b3aafcc98ebcf8d8b",
+      "olean_sha256": "414818e6c9a7e2a19017f738504002e0a1274717a722a09e10429eb0049d1a29",
+      "actual_imports": {
+        "MUB6Joint.Mixed.SourceTube": "3678eab0ebc4b06383d9fde10242d7d550fea687d5a3ecb02064944bb88f7282",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Group00": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+        "KernelAtlas.X.SC175.DirectTube": "29346ff215a292eb6b771fab21b83a4461c937af49d7e18f749a6a6d2edbc45f"
+      }
+    },
+    "MUB6Joint.Mixed.FourPlacedWindows": {
+      "stage": "matrix_fit",
+      "theorems": {
+        "MUB6Joint.MixedFourier.SourceTube.original_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "928c3569eaf7297ffbda083efdef50dd57c4130062682e88bdfbf9da040fb0b6",
+      "olean_sha256": "4bdab4c41b3078f51b16b2d9ded4d65e6048306fab5d7b40b0b132b76a48f800",
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlaced": "414818e6c9a7e2a19017f738504002e0a1274717a722a09e10429eb0049d1a29",
+        "KernelAtlas.X.SC175.PilotSlabBars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a"
+      }
+    }
+  },
+  "four_source_windows": {
+    "seeds": [
+      2346,
+      2569,
+      2598,
+      2634
+    ],
+    "phase_root_windows": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "imported_4_seed_fit_object": "1a5712a60fbace762b653a78ccd5e36396fe68e53aee857c02273b586cb5f515",
+    "native_operator_and_bars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a",
+    "classification": "For the given source phase representative, one equivalent admissible perturbation works simultaneously for all four windows. Every ray there is rejected or assigned an original label.",
+    "quartet_exclusion": false
+  }
+}

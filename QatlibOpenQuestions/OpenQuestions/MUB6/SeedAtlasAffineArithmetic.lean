@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Rat.BigOperators
+import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -38,8 +39,7 @@ theorem Form.const_mem (z : ℤ) (u : I → ℝ) : (Form.const z).Mem u z := by
 
 theorem Form.linear_bound (a : Form) (u : I → ℝ) (hu : ∀ j, |u j| ≤ 1) : |a.lin u|≤(a.l1:ℝ) := by
   unfold Form.lin Form.l1
-  rw [Rat.cast_sum]
-  push_cast
+  simp only [Rat.cast_sum, Rat.cast_abs]
   apply (Finset.abs_sum_le_sum_abs _ _).trans
   apply Finset.sum_le_sum
   intro j _

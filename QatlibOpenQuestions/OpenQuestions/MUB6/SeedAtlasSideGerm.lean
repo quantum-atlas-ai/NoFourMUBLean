@@ -105,7 +105,8 @@ def tight (c : Side) : Side := {c with epsDen := c.epsDen*2}
 private theorem tight_radius (c : Side) : (tight c).ε = c.ε/2 := by
   simp [tight,Side.ε,div_eq_mul_inv,_root_.mul_inv_rev,mul_comm]
 
-private theorem germ_in_tube (c : Side) (hc : c.check=true) (ht : (tight c).check=true)
+/-- The unique side solution through the strict interior of a checked source box varies analytically. -/
+theorem germ_in_tube (c : Side) (hc : c.check=true) (ht : (tight c).check=true)
     (θ : Parameter) (p : Space) (f : ∀ k, (c.f k).Contains (c.df*equations θ p k))
     (j : ∀ z∈closedBall p c.ε, ∀ k t, (c.j k t).Contains (c.dj*derivativeEntries z k t)) :
     ∃ s : Parameter→Space, AnalyticAt ℝ s θ ∧ s θ∈ball p c.ε ∧ equations θ (s θ)=0 ∧

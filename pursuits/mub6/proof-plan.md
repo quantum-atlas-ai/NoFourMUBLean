@@ -1,5 +1,7 @@
 # MUB6：当前数学状态、已证转换与残余题
 
+2026-12-03 的[接手 prompt 和源码快照](HANDOVER.md)记录已验范围、未完成的构建与恢复入口。
+
 ## 1. 原始命题与成果类型
 
 对任意 `B : Fin 4 → Fin 6 → QState (Fin 6)`，原模型 `Qatlib.MUB.IsFamily B` 要求每组是完整正交归一基，且每对不同基的全部 36 个平方重叠都恰为 `1/6`。终点是 `¬ Qatlib.MUB.FourBasesExist`，再结合精确三基存在性给出 `N(6)=3`。不限制第二基为 Fourier/Karlsson 族、候选为乘积态、相位为离散集合，也不容许浮点容差。
@@ -7,6 +9,143 @@
 本研究是已发表完整证明主张的独立核验与形式化，不是已认证的首次数学解决。OpenAI 固定预印本声称在指定机器算术、编译器及完整计算条件下完成全局排除；公开 Lean 的 Fourier/五基端点范围更弱。两者不矛盾，较弱 Lean 也不推翻原论文。**本包尚未闭合任意四基上界，缺 Lean 或缺公开执行包也不认证该数学问题仍无人解决。**
 
 题目与完整合同分别见 [题目卡](../../questions/mub6.md) 和 [card](card.md)。本页是唯一详细当前数学快照；路线文件保留各桥的推导，不作为另一份进度数据库。
+
+<a id="kernel-atlas"></a>
+### 首球连续叶的整数单列筛
+
+对一个格的五个自由坐标，固定前三个数字的四项复数和与后两个数字的两项和可以跨格复用。把发布的舍入中心 `Pc` 取到最近的 $1/576$ 周期，用已验的 576 阶相位表作整列求和。若存在真实连续无偏向量，则整数和的模除以 $10^8$ 后与 $\sqrt6$ 相差至多 $2\pi(5a+\sqrt6\,r_{\rm col})+33/1000$。其中 $a$ 是格半宽；最后一项一次性计入六个中心坐标量化误差和查表误差。严格越出外包整数带的格整片排除，等号保留。[核验判据](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCCyclicColumn.lean) · [完整上游连续叶结论](formalization/joint/MUB6Joint/CyclicColumn.lean)
+
+[逐项整数重算及原程序对照](experiments/check_seed0_cyclic_columns.py)重现原细分摘要 `e7aa1b9cf4c8ae04`。按原程序每一级真正访问的格计数，结果如下。同一格不会在该级重复计数；统计中的各级已经使用原程序的上一层幸存集合。
+
+| 细分数 | 访问格 | 单列整数筛排除 | 原程序最终保留 |
+| --- | ---: | ---: | ---: |
+| 12 | 248,832 | 177,521 | 8,634 |
+| 24 | 276,288 | 187,140 | 6,413 |
+| 48 | 205,216 | 73,694 | 7,224 |
+| 96 | 231,168 | 16,705 | 21,277 |
+
+四级重放中的 455,060 个整数标记全部落在原程序同级单向量筛的排除集内。[四级连续排除定理](formalization/joint/MUB6Joint/Seed0Levels.lean)把每一级的真标记送入作者的 `LeafRej`，对整片闭格及全部容许扰动成立。第一级的 177,521 还通过了 Lean 内核的完整枚举。其余三级的上述计数来自固定输入的独立程序重放。[逐叶结论](formalization/joint/MUB6Joint/FirstLeafCases.lean)把四级整数排除和原保留表的连续标签结论写成作者要求的析取，只对两者均未覆盖的叶子保留排除前提。
+
+[位打包定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCPackedColumns.lean)用 $2^{64}$ 进制的每一位存放一个后缀的平方模，证明位 62 的标记与普通整数筛逐项相等。[统计定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PackedCounts.lean)对同一个 `rejectedAt` 给出总数。锁定 Lean 4.35、每个 Lean 进程单线程，打包版完整计数模块用时 111 秒；同机逐格核验的 12 个分片构建用时合计 1,341 秒。这里记录具名模块耗时，未计依赖构建、排队和缓存恢复。两次独立核验的完整计数均只用三条标准公理。
+
+### 首球的完整整数叶树候选
+
+在第 0 个种子上，[有见证的叶树重放](experiments/check_seed0_hinted_cover.py)使用作者的直接、标量与切向整数检查器。中心采用发布记录的 36 个精确弧度有理数，144 个切向系数在共同分母 $2^{62}$ 下精确表示。四个半径覆盖原记录；法向、列与全矩阵半径还包含换心所需的 $8.95\times10^{-17}$ 周期。64 位中心表给出残差 $73/2^{40}$。由原版 `E0K.opnorm_sound`，[真实中心算子范数定理](formalization/joint/MUB6Joint/HintNorm.lean)在 Lean 中对每个复向量证明 $\|Qz\|_2\le(1+10^{-9})\|z\|_2$。
+
+这棵树四级分别访问 248,832、262,272、212,160、278,592 个格，计 1,001,856 个。每个被排除的格都能在整数比较中重放。进入末端处理的 26,001 格中，21,090 格也出现在原程序保留表，另有 4,664 格能进入现有 741 个标签。233 格使用[额外切向见证](notes/seed0-extra-tangent-hints.json)。最后 14 格继续细分，13 格各分为 32 片，第 14 格的一个孩子再分为 32 片。479 个子格均找到含有整个连续扰动球的标签。10 个父格使用了多个标签，因此正面覆盖命题必须在子格上表述。两棵树采用的整数判据和访问集合不同，计数各自独立。
+
+144 个分片按源序写出方向、终端地址、标签与细分见证，合计摘要为 `e3e6e322509778b7306dc7f0d8c1811abd3ba471d122c2c0f82792f08cf5feb7`。原始整数镜像、额外 233 个方向的整数比较及 479 个子格的有理数覆盖均已独立复算。Lean 内核现已验证这 14 处实际细分。[闭子格覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0RefinedCover.lean)对每个父格内的任意实点找到子格，核过 479 个具体标签半径；[连续几何定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/StageCRefinedLabels.lean)给出整数绕数、公共相位和整个子格扰动球的范数界。[作者接口下的保留叶定理](formalization/joint/MUB6Joint/FirstTerminal.lean)对原保留表的 21,277 个地址给出实际图标签，对每个容许的实扰动直接证明原版 `InLabel`，并验证全部 741 个标签半径小于 1/10。[4,664 个附加末格的具体归属](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintedLabels.lean)已由同一内核逐项验证。[原版连续消费者](formalization/joint/MUB6Joint/RefinedTerminal.lean)进一步把这 4,664 个格和 14 个细分父格接入 `InLabel`。每个细分父格中的实点先选子格，再获得该子格上对全部容许扰动成立的标签结论。原检查器的首球相位表、中心相位与五个坐标树已用锁定 4.35 编译通过，具名数据模块分片构建耗时 78 秒。这棵整数树在原始弧度中心计算，最终可用 `FirstBall.of_stage` 连接。首球的 `StageCCert` 仍需要在同一个 Lean 类型中绑定中心、四个半径、已核验的算子范数、完整方向流与全部图边。[复算入口](formalization/joint/README.md#seed-hints)
+
+[单流导出与复验](experiments/export_seed0_native_hints.py)将附加方向插回源递归实际消费的位置，每个末端标签带原图索引或 14 个细分父格之一的索引。144 个分片共有 326,422 个提示词，SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。独立回放直接沿固定的上游递归检查每个词、地址和标签。访问分解是 675,434 个直接排除、108,970 个标量排除、167,919 个原切向排除、233 个附加切向排除、23,532 个继续向下的内部格、25,754 个普通末格和 14 个需额外细分的末格。[标签索引与细分索引的可靠性](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0HintOwner.lean)已由 Lean 内核证明。
+
+[切向筛的连续分片定理](formalization/joint/MUB6Joint/FirstHintedSlab.lean)已将一整个分片接入作者的 `subL_sound`。第一、第二个自由相位分别在 $[11/12,1]$ 与 $[1/6,1/4]$，其余三个自由相位取遍 $[0,1]$。对每个归一化实点，Lean 给出一个覆盖它的闭格，并证明该格对具体外半径内的所有容许扰动成立原版 `LeafRej`。此片遍历首层 1,728 格、第二层 544 格，读取 53 个提示词，其中 29 个一般切向排除、7 个标量排除，17 个继续细分，最终无需标签。四级标量和切向参数比较 `T2ParOK`、有限遍历及连续消费者均通过锁定 Lean 4.35 的公理审计。
+
+[完整连续叶覆盖的归约](formalization/joint/MUB6Joint/HintCover.lean)已把首球全部相位的叶覆盖化为恰好 144 条具体整数检查。给定这 144 条成功的回放，原版 `topL_sound` 对任意归一化相位向量都给出覆盖它的闭格；该格为全扰动排除格，或其整个相位扰动球都落在某个原图标签中。[终端处理](formalization/joint/MUB6Joint/HintOwners.lean)在同一证明内处理普通标签和需细分的父格。这条全称归约和单分片版已经通过内核。[混合分片 (10,5)](formalization/joint/MUB6Joint/Seed0Native/Slab10_05.lean) 的 994 个提示也已在内核按源序重放，含 37 个普通终端标签、2 个细分父格与 2 个附加切向排除。[混合分片的连续定理](formalization/joint/MUB6Joint/FirstMixedSlab.lean)对第一、二个自由相位分别位于 $[5/6,11/12]$ 与 $[5/12,1/2]$ 的所有实点给出了上述排除或标签结论；其余三维取遍 $[0,1]$。两个实际分片的连续结论均已通过 Lean。
+
+[分片 (0,6) 的整数证明](formalization/joint/MUB6Joint/Seed0Native/Slab00_06.lean)进一步覆盖了一个含 3,557 个提示词的密集分片。按原遍历顺序切分，在每个边界保留实际剩余的提示列表，分别证明局部调用恰好返回下一个列表，再依次组合成原版 `subL = true`。同一证明在联合工程的 `SplitFixed.checked` 下用时 430 秒，公理闭包仅含三条标准公理。导出器逐字核对全部 144 个分片的输入后生成全量 Lean 证明源，全量回放另计。
+
+[同一输入上的首球定理](formalization/joint/MUB6Joint/HintBinding.lean)已在联合工程内核通过。它逐项识别整数叶树的 36 个弧度中心与 144 个切向系数，并验证四个外半径支配首球的实际扰动半径。因此，在该叶树的具体输入上给出原版 `StageCCert` 后即可构造对应的 `SeedBallCert`。每一个较小扰动的列界和全矩阵界都随之传入排除证明。该构造器的公理闭包只有三条标准公理；全体分片与图边的有限核验仍需完成。
+
+[首球的原版证书构造](formalization/joint/MUB6Joint/HintedBall.lean)已在联合工程内核通过。给定这 144 个分片的整数检查、741 行的物理删边证明及源图着色，`HintedBall.original` 直接产出 `NoFourMUBs.SeedAtlas.SeedBallCert`。其中已构造原版 `StageCCert` 的连续树、逐叶分类、标签半径、两种物理边与无双团字段。该定理的输入中已没有待构造的 `StageCCert`。[实际四基排除的首球定理](formalization/joint/MUB6Joint/FirstBallChecks.lean)已在联合工程中直接使用原着色。给定全部分片和物理行的两项有限核验，任一位于发布椭球、满足原匹配条件的 Hadamard 矩阵都不能扩展为四基。其公理闭包只有三条标准公理。
+
+### 其余种子的精确输入网格
+
+[全图谱分母检查](experiments/check_atlas_dyadic_grid.py)从固定的发布证书解析全部 2,775 个种子。99,900 个弧度中心系数都能精确写在 $2^{-68}$ 网格上；399,600 个切向框架系数都能精确写在 $2^{-70}$ 网格上。中心有 29 个种子的 30 项、框架有 2,123 个种子的 4,167 项需要超过 60 个二进制小数位。后续可以让检查器共享分母 $2^{70}$，保留每个发布系数的原值，或按种子使用最小精确分母以缩短整数。这个结论只涉及有限输入的表示；每个种子的几何界与排除证书仍须各自提供。
+
+### 2,775 个中心的统一算子范数判据
+
+在所有发布种子上，36 个弧度系数都满足 $|P_{ji}|\le4$。取 Taylor 展开的前 26 项，实、虚分量舍入到 $2^{-34}$，每个相位的复误差由 $2\,4^{26}/26!+2^{-34}\le 3/2^{35}$ 控制。[全种子检查器](experiments/check_atlas_center_norms.py)以整数计算舍入结果和每个 $6\times6$ Gram 矩阵；在作者的 `e0OK` 判据中，所有种子均可使用同一个 $e_0=2^{-27}$。因此所需的算子常数可统一取 $1+10^{-9}$。这里使用的残差界比首球专用的 $73/2^{40}$ 宽。
+
+26 项的整数 Horner 求值与作者 `kbins.cis_round` 正向有理数递推在全部 99,900 个相位上逐项重放，原序相位表及其 Gram 平方和的共同摘要为 `7c7934b82b0e939bb26538a79b55ba376707b9becda09024e67c6ba78b815f89`。压缩表中 Gram 平方和最大的种子是 410。以上是全量精确算术复核；[第 410 个中心的具名 Lean 定理](formalization/joint/MUB6Joint/CenterNorm/Seed0410.lean)已在内核直接调用作者的 `opnorm_sound`，对每个复向量证明同一个算子界，公理审计通过。111 组中的第 16 组已在内核逐个验证种子 400 至 424 的全部 25 条中心残差，耗时 142 秒，其余组另计。这个常数只用于中心算子，一整球的 C1 相位包络另需证明。
+
+### 全部 2,775 个椭球的严格性判据
+
+在每个种子的原半径与四维框架上，四阶 Fourier–Taylor 展开给出全椭球上的 `seedR > 1/2` 精确算术界。最小下界约 0.52991，在原序 2728。计算计入 1,042 个实模式的舍入误差及五阶余项。全部 2,083 个 Laurent 系数由第二种整系数多项式算法独立核对，六个真实种子的张量还用直接频率求和复算。另一位复核者独立解析原文件，并在 2,775 个椭球上用 Gram 矩阵的张量幂复算全部端点，得到相同的 SHA-256。Lean 已验证源判别式的 Laurent 求值公式、把角度写成中心和框架位移的字符恒等式，以及从四阶矩推导整球下界的定理。2,775 条最终有理数端点的严格比较均通过内核，含第 2,728 条的全表最小性。全体种子的字符、张量与源参数还需在内核接合。这项结果针对 C1 的严格性分量；匹配分支和相位近似误差仍有各自的义务。[公式、结果和复算命令](routes/whole-atlas-discriminant.md)
+
+### 用 Fourier 邻域代替部分逐球排除
+
+固定发布相位中心、切向和法向预算后，精确算术及独立核验确定，2,775 个整仿射包络中恰有 97 个可借助行列置换、重新定相和整数绕数落入 SC175 的 $7/40$ 邻域。其余 2,646 个中心已在邻域外；另有 32 个中心可达，但完整包络中有明确外点。对入选种子，接通 C1 和允许替换局部排除证书的全局接口后，可共用已有的 Fourier 四基排除。[包含证书、外点和接合条件](routes/fourier-seed-enclosures.md)
+
+### Fourier 球的法向 Jacobian 下界
+
+发布证明给出的 Fourier 中心最小正奇异值为 $\sqrt{3}$。为将它填入 Fourier 边界球的 `hσF`，我们在 $6\times6$ 个相位坐标上使用六个一维实 Fourier 波的张量积。每个波可用整数表示，36 个一维投影的分母都整除 144。记 $G=2J^\top J$，其中 $J$ 对 15 个不同的行对取内积的一阶实部和虚部。[逐项复算](experiments/check_fourier_normal_spectrum.py)直接从这些行对构造全部 1,296 个矩阵元，验证 $G$ 的特征值 $0,6,18,24$，重数依次为 $15,4,12,5$。[发布证明中的谱与归一化](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/PhaseCover/theorems/XS_edge_side_orders/XS_transfer_no_sides/reference/W_REPORT.md)
+
+[Lean 矩阵分解](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalSpectrum.lean)逐项证明 $144(G-6I)$ 的秩一展开，再对任意与零模正交的实相位扰动 $v$ 推出 $6\lVert v\rVert_2^2\le v^\top Gv$。[水平空间的零模分解](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalDirections.lean)进一步证明，行和、列和为零时，仅须去掉四个指定的切向波就能应用该下界。接回发布代码的 `outNorm (Jac F6phase ν)` 仍需确认其复相位、行对计数和归一化。这个下界用于 Fourier 球的法向部分，完整的边界图及邻球转移仍有其他字段。
+
+### 首球 Stage C 的实际边证书
+
+2026-12-03 从原 [构建 #18891](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18891) 取回第 8 至 15 批的具名内核回执，接在 #1941 的前八批之后。原序前缀现为 `[0,494)`，合计 121,771 个不同标签对。八批新增的 100 个生产模块逐字节匹配固定验证输入，16 批回执的前驱摘要连续，212 个项目输入与研究树逐个 SHA-256 一致。[前缀及对象摘要](notes/seed0-pair-rows-named-prefix-18891.json) · [第 15 批真实消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch015.lean)。[原始图接口](formalization/joint/MUB6Joint/GraphEdges.lean)已将每个核过的物理标签对送入原版 `EdgeOExcl` 和 `EdgeUExcl`，并将五色障碍送入 `NoTwoCliques`。剩余行与完整连续叶树的拼接仍是阶段 C 的独立义务。同一运行的第 16 号批次曾切换到另一台运行机，启动阶段缺少第 15 号批次缓存的成功回执。前 16 批均有各自的具名编译对象和摘要；后续行按新取得的实际回执单独计数。
+
+第 16 号批次随后在本机受监督的 Lean 4.35 构建通过。14 个原序行模块覆盖第 494 至 507 行，批次汇总模块一并成功。15 个实际输出及所有传递项目源均已核对摘要，新增 7,007 个不同标签对。结合远端已验前缀，现有 17/35 批、508/741 行、128,778 个不同标签对。[本机接续回执](notes/seed0-pair-rows-local-continuation.json) · [第 16 号批次汇总](../../QatlibOpenQuestions/OpenQuestions/MUB6/Seed0PairRows/Batch016.lean)
+
+第 17 至 22 号批次已在本机通过，覆盖 508 至 591 行。和前面各批取并集后，已验证 **23/35 批、592/741 行、174,936 个不同标签对**。[本机批次记录](notes/seed0-pair-rows-local-continuation.json)
+
+### Tao 特殊点的原格到连续分类
+
+原图谱的完整记录数组为空，Tao 另有独立记录。按这一布局，需要把 Tao 的真实列向量分类接到四基排除。24 等分层的原序第 8 至 11 号批次已在本机续验，新增 98,304 个候选与 1,152 个模板索引。连续已验范围分别达 294,912 个候选与 3,456 个模板索引。48、96 等分的全量连续分类仍待接合。[Tao 续验与冻结输入](notes/tao-original-refinements/README.md)
+
+### 首球两侧的复根与证书输入
+
+在原始首球的每个参数上，[两侧根定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasMatchedRadicals.lean)由同一个物理相位代表实现右根 $2T_B=\chi-i\sqrt R$ 和下根 $2T_C=\chi+i\sqrt R$，同时保持发布的相位误差界。证明从实际侧块的 Gram 方程推出实部，将虚部平方与判别式相连，再用两侧符号选根。[独立消费者](../../verification/QatlibOpenQuestionsTests/MUB6ReleasedMatchedRoots.lean)按两个等式的完整类型核验，Lean 4.35 公理闭包仅含三条标准公理。
+
+[输入核对程序](experiments/export_first_hc1_input_check.py)从固定 SHA-256 的原证书直接读第 0 条记录，校验正向、四维和水平规范。生成的 Lean 等式逐项核对 4 个种子坐标、16 个框架系数、36 个中心相位、144 个切向系数、半径与相位误差容限，202 个有理数全部通过内核。切向数组的源顺序为矩阵行、矩阵列、参数。
+
+### 原始首球的 C1 字段
+
+[首球适配](formalization/joint/MUB6Joint/FirstSeed.lean)直接用上述两个复根等式构造发布定义的 `MatchedO`，给出 `RepO` 中的单位行列相位，并证明重编号前后的 Frobenius 误差相同。用[字段提取程序](sources/no-four-mubs/first_hc1_projection.py)从固定上游归档读取 `SeedBallCert.hC1` 字段原文及相关定义后，同一份适配在 Lean 4.35 上编译通过。末端定理 `released_field` 对原椭球内全部参数成立，整数绕数矩阵取零，公理仅有 `propext`、`Classical.choice`、`Quot.sound`。该检查覆盖原始第 0 条记录的 C1 字段，整条 `SeedBallCert` 还需要 Stage C。在[联合工程](formalization/joint/README.md)直接导入完整上游 `NoFourMUBs.SeedAtlas.Cert` 的具名构建也已通过。Lake 报告 9,245 个任务（含缓存），实际编译了上游 `Cert` 与 `MUB6Joint.FirstSeed`，`first_hC1` 的公理闭包仍为上述三项。
+
+### 从同一组发布输入回到首球排除
+
+[首球构造器](formalization/joint/MUB6Joint/FirstBall.lean)把唯一剩余的参数写成原始第 0 次 Stage C 计算使用的 `StageCCert`。坐标框架可逆，四维切向在六个物理列和全矩阵的实际范数均受发布阈值控制。原程序将中心逐项舍入为 `Pc`；[换心误差证明](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRoundedCenter.lean)用 π 的二十位有理夹逼，给出 $\|P/(2\pi)-P_c\|_F\le 8.95\times10^{-17}$。[四个半径的核验](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRecordFrame.lean)表明原程序向外舍入的法向、列与全矩阵半径都能吸收该误差。变换后的扰动保持总相位相同，故每个连续叶排除和两种删边都可在相同的物理矩阵上使用。输入重放已覆盖 202 个 C1 有理数以及记录的 36 个舍入中心项、两个范数阈值和四个半径，合计 244 项。完整联合目标 `MUB6Joint.FirstBall` 在 Lean 4.35 通过，Lake 报告 9,248 个任务（含缓存）。`of_stage` 与 `excludes_released` 仅依赖三条标准公理。首球连续 Stage C 实例仍未构造。
+
+### 2026-12-03 首球的完整物理相位见证
+
+[首球定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalWitness.lean)量化原半径内全部四个实参数，给出严格性 $R>19$ 及同一个实际相位矩阵。其去相位代表逐项单位模，满足 $HH^{†}=6I$、指定左上块和右正下负的方向条件；单位行、列相位把它还原成原矩阵，相对发布中心与切架的 Frobenius 误差严格小于发布容差，整数绕数可取零。证明用同一法向管中的唯一性识别中心附近的物理解，再把三十个实 Gram 条件解析延拓到闭球。[物理延拓](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstPhysicalEnvelope.lean) · [独立量词与公理检查](../../verification/QatlibOpenQuestionsTests/MUB6FirstPhysicalWitness.lean)
+
+三份严格消费者在锁定 Lean 4.35 的同一次具名构建中通过。该定理采用 OQ 的 `Fin 6` 坐标。上节原字段检查还核验了转到 `Fin 3 ⊕ Fin 3` 的矩阵重编号。首球的逐图 Stage C 与全域证书各有独立义务。
+
+### 2026-12-03 首球整域的实际 21 维法向解支
+
+[完整实例](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstTubeInstance.lean)从发布的水平和垂直根管中取得物理中心，在第 0 个种子发布的整个四维参数球上构造 21 维法向方程的解。解在闭球上连续、在内部实解析，法向范数严格小于 7/2500。径向 Taylor 余项与一致雅可比界使用了同一个中心和同一个法向管。[严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedZeroNormalGraph.lean)直接指定原始参数半径、法向半径和实际方程，并核查实际定理的公理闭包。随后利用唯一性识别原始物理解，再把全部 Gram 方程、侧签名及相位误差延拓到整球，得到了前述 C1 字段。
+
+### 2026-12-03 首球的真实三阶导数与径向余项
+
+[真实三阶导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicPhysical.lean)将固定中点预测与 21×64 表在同一四维方向上的作用严格等同。结合谱界 3 和实际中心扰动界 143/1000，得到发布双侧根管内物理中心在任意单位方向上的三阶导数范数至多 3143/1000。[径向 Taylor 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstRayResidual.lean)由此控制原参数半径内的整段射线，另使用四、五阶导数界与中心行正交。上述模块均已在原生 Lean 4.35 具名构建中通过。下节保留首球 C1 闭合之前的分阶段记录。
+
+### 2026-12-01 至 12-02 的全域证书重构
+
+第 0 个种子的三阶系数已从论文原始中点和两阶坐标架逐项核准。30×64 个未投影系数与 21×64 个经原左逆投影的系数，以及两张整数表之间的 216 倍尺度关系，在两次独立的 Lean 4.35 内核重放均通过。21×64 实矩阵已有算子范数上界 3；还须把该有序张量在同一实际物理方向上的作用与中心预测的三阶导数对齐。[原始系数和投影](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstCubicSource.lean) · [精确输入与验证范围](notes/seed0-cubic-predictor-proposal.json)
+
+在每个单位方向 (p) 上，原正规左逆、真实中心及真实坐标架给出的三阶导数与论文中点候选之差至多 (143/1000)。把同一候选逐行写成已核 (21×64) 矩阵作用于 (p⊗p⊗p)，即可由三角不等式推出 (3+143/1000=3.143<3.2)。此处还须识别三项二阶混合量与一个纯三阶量的行差、复数实虚两通道和原投影；变换必须在同一方向和相同的坐标顺序内完成。原始行导数的差估计已得到 (28/5)，接入整个正规映射还须识别其 Fréchet 导数和原点恒等作用。候选更大法向管的自映射和相位裕量与原 (0.406) 收缩率分别保存。[真实三阶与中点扰动](experiments/first-hessian/cubic-gap-verification.json) · [行导数和全管剩余接口](notes/seed0-direct-row-variation.json) · [具名接续与精确源清单](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18973) 同一对真实中心已被直接代入定向图，Lean 核准只用该图原参数下的一致雅可比与一致残差，就得到原预算、正确参数读数和两侧定向。[严格定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFirstGermEnclosure.lean) · [实际回执](notes/seed0-published-flat-germ.json)。
+
+冻结的最终判据是：六维复空间的完整、两两互无偏的正交基组数集合以 $3$ 为最大元，最终 Lean 定理没有证书参数，公理只允许 `propext`、`Classical.choice`、`Quot.sound`。已有的 `three_complete_bases_exist` 给出可达下界。Cárdenes Wuttig–Tindall 的 `EdgeXFinal.no_four_mubs_seed` 需要实际的 `EdgeAtlasCertificate`。原版 Lean 4.33.0-rc2 本地单作业重建成功，原定理与四酉矩阵消费者都只使用上述三条标准公理。其官方 `leanchecker --fresh` 已从空环境重放全部导入逻辑声明并返回 0。原锁下直接表述完整复正交基最大元的 `greatest_complete_three_of_certificate` 也已通过严格公理审计。[原版空内核回执](sources/no-four-mubs/native-global-verification.json) · [精确三基](../../QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean) · [固定的上游证明、构建环境与消费者](sources/no-four-mubs/README.md) 2026-12-02 对完整正交基最大元的原锁消费者 `RecordFreeMaximum` 也已从官方空内核环境重放整个导入图，真实退出 0，4,143 秒、1 核/8 GiB。它包含三基下界与两种条件性最大元，证书中的物理几何依赖仍在定理类型中。[最终空核回执](sources/no-four-mubs/native-recordfree-fresh-retry-verification.json)
+
+以下是 12 月 1–2 日的阶段记录。此后首球的原始 `hC1` 字段已闭合，全域仍有 2,774 个种子需要各自的包络证明。原程序对这批输入采用了整球区间法，其回执 `c1_boxes` 全为 0。内核要在这些实际数学输入上重建各图整椭球的相位误差证明。第 0 个种子的中心唯一根、一个严格子球、全原椭球上的判别式 $R>19$ 各有内核回执；其闭中心域的相位中心误差已核到 $1/7500$，切向架误差已核到 $1/4000$，保守标量判据也已通过。对真正的 21 维投影残差，Lean 已把沿线五阶导数界接到带有完整阶乘的 Taylor 界，并从统一正规导数与残差界导出连续到闭球边界的解析解支。按发布式 $V M_\theta+X Z_1$、$X Z_2$ 参数化，并给定两组统一估计、局部分块完成和列出的中心与切架误差时，Lean 已在同一支相位图上证明整个闭球的 Hadamard 恒等式、四个真实种子相位及严格包络。在原 0 号参数、原半径和原四向切架上，同一支相位的规范化矩阵已通过双侧方程及 $R>19$ 接到两侧定向，给出正、负签名和全零绕数。[同一支解上的定向包络](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean) 论文程序对扰动使用直接行差。整球锚点现有这一约定下的独立严格端点 `SourceEnclosure.published_enclosure_anchored`：源正规方程等于物理 Gram 乘以固定的中心相位，投影残差及整个导数采用同一约定。原先相对于首列的版本保留自己的估计。首球实际张量、整段导数估计和底块单位模仍须实例化。[首球逐项证明与余量](routes/seed-zero-full-radius-strictness.md) · [同一物理图的严格包络](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceEnclosure.lean) · [固定输入的具名复核与接续](notes/first-physical-enclosure-named.json)
+
+第 0 个种子已另行在发布程序的直接行差坐标中严格验证。对每一对水平与垂直中心管内的参数，真实切架的算子范数不超过 1.000222。用同一个法架和真实左逆，将 480 个二阶行残差的原序、真实中心权重及每个实方向的误差接合后，得到原闭球上 $\|XZ_2[p,p]\|_F\le 1.319 r^2$。同一直接投影的闭球图已使用这些真实矩阵给出两侧符号与严格误差。对原指定两侧根，四个 Laurent 缺陷恒等式已在同一 Lean 4.35 环境中推出强制右下块全部九项单位模，得到中心邻域所需的完整物理 Gram。原球上还须证明两个统一界，分别控制法向雅可比与投影残差。[指定局部完成的全部单位模与 Gram](../../QatlibOpenQuestions/OpenQuestions/MUB6/PublishedFlat/Physical.lean)[真实切架](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueTangentSize.lean) · [真实二阶项](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrueSourceQuadratic.lean) · [原行差的定向闭球图](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSignedEnclosure.lean)
+
+Tao 筛的五级共 27,854 个不同数值模板已全部由内核检查，M=12 的 248,832 个原始编号已由十个具名模块验证，后三级 1,541,310 个拒绝格到模板的对应正在分批重放。全部 6,270 个末格与实际 155 个标签的对应已通过独立具名模块；从四级连续分类推出规范 Tao 无正交六元组的消费者也已通过。[末格与规范消费者](notes/tao-terminal-original-lookup.json) · [后三级具名重放](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18850)。[第二层实际输入](notes/tao-m12-named-kernels-18656.json) · [整球研究记录](routes/phase-atlas-cap-coverage.md) · [五级模板回执](notes/tao-template-kernel-18649.json)
+
+目前 M=24 已按源顺序具名核验 [0,98304)，前 1,152 个物理模板和对应坐标均有回执。种子 0 阶段 C 已归并 [0,219)，对实际 23,871 个标号对同时给出物理结论，其中核准 21,842 个正交删边和 12,410 个无偏删边。[逐批完整原生回执](notes/tao-seed0-named-receipts.jsonl.gz) · [已完成的原序范围](notes/tao-seed0-kernel-progress.json)
+
+| 证明义务 | 已有证据与剩余工作 |
+| --- | --- |
+| 每个 seed 的坐标框架可逆（`hMth`） | 在 Lean 4.35 内核中逐一检查了原始顺序的 **2,775/2,775 个** $4\times4$ 框架。每个二进制有理数精确转为整数除以二的幂，余子式展开证明行列式非零，再运输到实矩阵的 `IsUnit Mth.det`。这是每个 seed 的一个完整字段。[可直接重放的生成证明及哈希](formalization/README.md) |
+| 切向列范数和 Frobenius 范数（`hcol`、`hfrob`） | 已按原阈值对所有 2,775 个种子的 19,425 个 Gram 矩阵完成独立整数检验。对任意实切向量的通用 Lean 证明以及第 0 至 11 个 seed 的全部 84 项具体核验均通过。[阈值、消元证明与数据生成](formalization/README.md) |
+| 球面上的每个方向至少落在一个球冠中（`hcover`） | 2,775 个 seed 球与 1 个 Fourier 球共 117,391 个球冠，已将分割树存入工作区。独立程序以整数逐叶核对全部 2,776 个球面。截至远端 job 23231，已有 848 个发布球面的全方向覆盖通过具名 Lean 核验，区间为 `[0,151)` 和 `[513,1210)`。并入本地逐球回执后共有 854/2,776 个不同球面。具体球、通用凸性证明、反射式检查器的范围与运行方法见[球面覆盖记录](routes/phase-atlas-cap-coverage.md)。另一份较短的精确证书利用极点及其四条邻边，已经逐项复核全部 550,347 个极点，并把核验器与一个真实球的实数全称命题接通。[极点法与核内实例](routes/phase-atlas-polar-neighbors.md) |
+| 命中球冠后确实进入目标图的内部（`htransfer`） | 13,519 个同角度转移（T0）全部通过有理数矩阵检验，其中 87 个有非零绕数。连续索引 1120 至 1134 的 44 条和第 0 个 seed 的第一个球冠均通过连续全称 Lean 证明，另有区间 $[1135,1145)$ 的 50 条在远端以独立 Lean 模块通过，累计 95 个不同的 T0，包含非零绕数。对第 0 球的第 8 个球冠和第 2346 球的第 0 个球冠，原 Arb 检验分别通过一次 T1 和一次 T3 转移。三个实际 Gram 证书和 T1 的两个方向裕量在 Lean 成立；非线性完成的全帽余项与图坐标仍须证明。[实际 T1 与 T3](notes/first-corner-transfers-20261201.md)[同角度转移与实际见证](notes/atlas-affine-transfers-20261201.md) |
+| 第 0 个 seed 的阶段 C 末层 | 已原样重放四级筛选，并在 Lean 中为全部 741 个标签及 21,277 个实际保留格证明半径和连续位移界。整个归一相位域的网格覆盖、父格排除继承和 741 个标签上的双团排除也已通过。对实际标签 13 和 330 已由内核证明全相位球上不可能互无偏。原图进一步的联合删边还可用较大的二阶支撑图避开，四轮着色覆盖已重建。仍需把其余实际删格和删边接入连续语义。[精确范围与重放](notes/seed0-stagec-geometry.md) |
+| 每个图上的四基排除 | `SeedBallCert` 要求对图上的连续参数给出相位包络、列范数与 Frobenius 范数界，以及阶段 C 证书。还需为真实数据构造相应证明，并处理 Fourier 图的逆映射、锚点和 Tao 的单独记录。原文件的 `records=[]` 和单列的 `tao` 对象必须按各自含义导入，空记录族无法见证 `C.tao`。[上游 seed 证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/Cert.lean) · [全域证书字段](https://github.com/JoeyT1994/NoFourMUBS/blob/827b48379bf52fc0272654afe54f682f7eb77036/lean/NoFourMUBs/SeedAtlas/EdgeXAtlas.lean) |
+
+[`greatest_three_iff_no_atlas_quartet`](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasMaximum.lean) 在 OQ 的 Lean 4.35 锁下已通过：右侧是上游两个 `Fin 3` 区块上的任意四个酉矩阵及所有相对 Gram 元素条件，左侧是六维完整列基的确切最大数。证明双向保持矩阵坐标，复用公开库的三基构造，并把任意四组以上的家族限制到四组。同一严格消费者还核验了 [`greatest_complete_iff_no_atlas_quartet`](../../QatlibOpenQuestions/OpenQuestions/MUB6/CompleteAtlasMaximum.lean)，它直接以 Mathlib 的复正交基为对象，给出同一个双向等价。两个方向与精确三基下界也已在独立工作区按正式模块名称构建，严格消费者使用 OQ 的 Lean 4.35 与固定 Qatlib。[远端命名模块回执](notes/complete-basis-named-modules-18637.json)
+
+Tao 记录另有两项已核结果。对上游 cubic 指数表形成的整数 Gram 矩阵 $B=2J^\top J$，设 $P$ 为零行和、零列和子空间的正交投影。Lean 验证 $D=4B-36P$ 满足 $D^\top D=60D$，并由此证明对所有该子空间的实向量 $x$ 有 $x^\top Bx\ge9\|x\|^2$。这里的 $J$ 取十五对行 Gram 方程，条目与水平投影的整数恒等式由内核计算。接入上游 `Jac P ν` 的复指数和 Frobenius 范数定义还需要解析表示桥。另一路从上游 Arb 程序复原 155 个标签、70 条可能正交边并在 Lean 核实三着色：该图的团至多有 3 个顶点。沿这张 70 边图，须把每对正交向量送到指定边。另一条已核路线直接处理同一批连续标签的 2,607 边整数上界图，省去了逐条恢复 70 边的前提。两条路线都需要证成任意无偏向量的完整标签覆盖。[Gram 证书](../../QatlibOpenQuestions/OpenQuestions/MUB6/AtlasTaoGram.lean) · [Tao 图源、构造与核验](experiments/tao-clique/README.md)
+
+对 Tao 筛的五级网格，所有中点都可写成 $2πk/576$。Lean 用 64 项有理 Taylor 多项式和 π 的双边界证明每个复指数的绝对误差至多 $10^{-18}$，并从任意连续相位到中点的距离推出第一种删盒规则。第一层在 7,776 个闭盒中排除 264 个不同的实际盒。对每个盒核对一列真实 Tao 指数，再证明每个实际无偏点必落入其余 7,512 盒之一；保留列表的顺序与原作者第一层的 SHA-256 一致。取整筛与 Arb 原程序的五份保留序列哈希逐层吻合。后四层各一个具体二阶拒绝格另已通过 Lean；6,270 个实际末格也已全部接到 155 个源标签的连续半径。155 个实际连续标签球中任意六个向量不能两两正交，由 24,025 个中心比较与一阶扰动界得到。全部 6,270 个末格也已送入同一批连续标签。剩下的 Tao 全域覆盖需要完整的删盒核验证书。[连续六向量排除](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelledBasis.lean)[Tao 相位筛的解析证明](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean) · [第一层的完整连续覆盖](../../QatlibOpenQuestions/OpenQuestions/MUB6/TaoCoarseLevel.lean)
+
+对 seed 0 的实际水平、垂直两组边方程，Lean 已从源文件的四个种子相位、六个中心坐标和同一个半径 $2^{-100}$ 各自证明球内存在唯一零点。证明从有理角度计算三角函数的严格误差，在中心验证 12 个残差分量，在整个闭球内验证 72 个 Jacobian 分量，再用原近逆和闭球收缩定理得到零点。严格消费者逐项审计三条标准公理。原始 224 位 Arb 程序曾单独重放 seed 0 的整个 C1 检验。这个无假设的局部根定理解决了该种子的两侧中心求解；同一对闭球上，两个三阶完成块的行列式均非零；水平签名的虚部严格在 $(8.69,8.70)$，垂直签名的虚部严格在 $(-8.70,-8.69)$。另有按实际相位极值选取的 4 个 seed 通过相同核验，累计 5 个 seed、10 个有向侧根。现已恢复全部 5,550 组中心输入并逐一完成外部区间检验。对首中心的同一对真实根，全部 36 个完成矩阵元素及 21 个法向方向上的 Jacobian Gram 矩阵亦已核验。其左逆在原中心成立。在 seed 0，Lean 又证明实际 $M_θ$ 参数的非零子球 $‖w‖_2≤2^{-113}$ 中双侧有向根持续存在。第 0 个种子的原半径约 0.1 的整个椭球已有连续严格性定理 `full_source_ellipsoid`，256 个有理格上均有 $R>19$，完整 Hadamard 的相位偏差仍须证明。[整椭球严格性](routes/seed-zero-full-radius-strictness.md)[原始精确数据](notes/no-four-mubs-seed0-center-sides.json.gz) · [六条方程与 Fréchet 导数](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedSideContraction.lean) · [全闭球定向与行列式](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasOrientedCentersRegression.lean) · [无假设唯一根的严格消费者](../../verification/QatlibOpenQuestionsTests/MUB6SeedAtlasExactCentersRegression.lean)
+
+独立登记的三基分类、OpenAI 的五基上界和九维种子判据分别保留在[来源清单](sources/README.md)。将无前提的全域排除应用于同一完整基模型才可交付精确最大数。原 [PR #1766](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1766) 的提交历史已归入[当前研究 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)，后续验证在同一条 PR 接续。
 
 ## 2. 已解决部分及精确作用
 

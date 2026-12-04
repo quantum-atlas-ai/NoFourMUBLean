@@ -93,21 +93,34 @@ theorem left_mul_det_ne_zero {b : Matrix N K ℚ} {m : Matrix K N ℚ} (hb : goo
   simp only [Real.norm_eq_abs]
   linarith only [h,hdiag]
 
-/-- For every rectangular Jacobian in the stated entry box, the exact positive Gram and
-its unique canonical Gram left inverse satisfy the source's identities. -/
-theorem gram_inverse {b : Matrix N K ℚ} {m : Matrix K N ℚ} (hb : good b m)
-    (a : Matrix K N ℝ) (ha : ∀ k j, |lift m k j-a k j| ≤ 1/256) :
+/-- An invertible preconditioned matrix gives the rectangular Jacobian full column rank. -/
+theorem gram_of_preconditioner (b : Matrix N K ℝ) (a : Matrix K N ℝ)
+    (hdet : (b*a).det ≠ 0) :
     (aᵀ*a).PosDef ∧ (aᵀ*a).det ≠ 0 ∧ ((aᵀ*a)⁻¹*aᵀ)*a=1 := by
-  have hunit : IsUnit (lift b*a) := (lift b*a).isUnit_iff_isUnit_det.mpr
-    (isUnit_iff_ne_zero.mpr (left_mul_det_ne_zero hb a ha))
+  have hunit : IsUnit (b*a) := (b*a).isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hdet)
   have hinj : Function.Injective a.mulVec := by
     intro x y e
     apply (Matrix.mulVec_injective_iff_isUnit.mpr hunit)
-    simpa only [← Matrix.mulVec_mulVec] using congrArg (lift b).mulVec e
+    simpa only [← Matrix.mulVec_mulVec] using congrArg b.mulVec e
   have pos : (aᵀ*a).PosDef := by
     simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using Matrix.PosDef.conjTranspose_mul_self a hinj
   have u := Matrix.mulVec_injective_iff_isUnit.mp pos.mulVec_injective
   have ud := (aᵀ*a).isUnit_iff_isUnit_det.mp u
   exact ⟨pos,isUnit_iff_ne_zero.mp ud, by rw [Matrix.mul_assoc,Matrix.nonsing_inv_mul _ ud]⟩
+
+/-- For every rectangular Jacobian in the stated entry box, the exact positive Gram and
+its unique canonical Gram left inverse satisfy the source's identities. -/
+theorem gram_inverse {b : Matrix N K ℚ} {m : Matrix K N ℚ} (hb : good b m)
+    (a : Matrix K N ℝ) (ha : ∀ k j, |lift m k j-a k j| ≤ 1/256) :
+    (aᵀ*a).PosDef ∧ (aᵀ*a).det ≠ 0 ∧ ((aᵀ*a)⁻¹*aᵀ)*a=1 :=
+  gram_of_preconditioner (lift b) a (left_mul_det_ne_zero hb a ha)
+
+/-- Rescaling the rectangular matrix and the left preconditioner reciprocally preserves the Gram conclusion. -/
+theorem gram_scaled {b : Matrix N K ℚ} {m : Matrix K N ℚ} (hb : good b m) (s : ℝ)
+    (a : Matrix K N ℝ) (ha : ∀ k j, |lift m k j-s*a k j| ≤ 1/256) :
+    (aᵀ*a).PosDef ∧ (aᵀ*a).det ≠ 0 ∧ ((aᵀ*a)⁻¹*aᵀ)*a=1 := by
+  apply gram_of_preconditioner (s • lift b)
+  rw [Matrix.smul_mul, ← Matrix.mul_smul]
+  exact left_mul_det_ne_zero hb (s • a) ha
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram
