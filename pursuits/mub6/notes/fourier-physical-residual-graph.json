@@ -879,6 +879,25 @@
       },
       "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "lean_toolchain": "leanprover/lean4:v4.35.0"
+    },
+    "MUB6Joint.PilotBox.CapGramInput": {
+      "source_sha256": "57416bec5ad1110b224a3b7f70cdb7ca685e4236b26a3665e6624ac22c365f18",
+      "olean_sha256": "e819d91d7da9104a0799f480d12fcadd1a6886a4bb73f96b7af3e8465078f6f1",
+      "trace_sha256": "12465f2d297a1df711dbfd7fe57fac364c71d315bd44ebe25c7220f66648c22b",
+      "theorem": "MUB6Joint.PilotBox.CapGramInput.inside",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCapBounds": {
+          "source_sha256": "1b257c5e4596a25d36ebe9a984425d5050e81c36e4069b04018a14e495655d7b",
+          "imported_olean_sha256": "896f0977c064422b52664c58232d465c9914fa637de96de6611912af7133276a"
+        }
+      },
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0"
     }
   }
 }
