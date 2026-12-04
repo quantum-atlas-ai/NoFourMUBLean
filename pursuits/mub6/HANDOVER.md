@@ -58,7 +58,7 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
 
-`PhysicalWeights.same_weights` 把直接 Gram 方程的冻结系数识别为同一个物理 Hadamard 中心的复数乘积。`Pilot.from_corrected` 将任一个通过整球校正的原始 Group00 种子送入全局图谱所需的匹配图字段。两条接合定理已通过内核和三公理审计。[物理权重和匹配图回执](notes/fourier-group00-physical-bridge.json)
+`PhysicalWeights.same_weights` 把直接 Gram 方程的冻结系数识别为同一个物理 Hadamard 中心的复数乘积。`Pilot.from_corrected` 将任一个通过整球校正的原始 Group00 种子送入全局图谱所需的匹配图字段。全局定理 `greatest_of_corrected` 已在原图谱下标调用该匹配图。三条定理均已通过内核和三公理审计，仍需提供四球校正、SC175 局部排除、其余球与边界证书及 Tao 排除。[物理权重、匹配图和全局调用回执](notes/fourier-group00-physical-bridge.json)
 
 首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。整球入口 `CertifiedFirstSeed` 仍在接合。[生成源码、实际导入与公理回执](notes/seed0-terminal-geometry-verified.json)
 

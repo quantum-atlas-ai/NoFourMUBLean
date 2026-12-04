@@ -1,5 +1,5 @@
 {
-  "scope": "Identify the exact frozen Gram equation weights on the actual physical phase and pass any proved closed-ball correction to the original matched-chart field.",
+  "scope": "Identify the exact frozen Gram equation weights on the actual physical phase and pass any proved closed-ball correction to the original matched-chart field. The global maximum consumer takes these corrected phases at the original Group00 indices.",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "proofs": {
     "MUB6Joint.SideSigns.CorrectedCharts": {
@@ -28,6 +28,32 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
+      ]
+    },
+    "MUB6Joint.Mixed.CorrectedCoverage": {
+      "theorem": "MUB6Joint.MixedFourier.Pilot.greatest_of_corrected",
+      "source_sha256": "3be49e3c00f47576285abb72ad8a0b24cafef9d9661d25949b490d58005c83c9",
+      "olean_sha256": "1195962014da0ab00dcdd67f81719a73696c2c52cdc6cadf64fd4edecc4b8cef",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.Mixed.Group00Coverage": "23a4b6820605d8b47497297fae2983b274b78a6b9f353b1fee3cd82f3c7c2991",
+        "MUB6Joint.SideSigns.CorrectedCharts": "a6cca8ca5d4504deea1dc917ea4473f67dfff6a55a6fa04f421aa81197f32383"
+      },
+      "proof_import_objects_sha256": {
+        "MUB6Joint.Mixed.Group00Coverage": "f72c18316455aa5677f13754b3fb591d03e94e55d1245c1b160d0e9754b335a8",
+        "MUB6Joint.SideSigns.CorrectedCharts": "01e1b950ef3e30a26238ed748dd34a2d15057443b5a78833edc374151a1231e5"
+      },
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "remaining_premises": [
+        "SC175 neighborhood exclusion",
+        "corrected phases on the four closed Group00 balls",
+        "other seed certificates",
+        "edge certificate",
+        "seed and edge boundary coverage",
+        "Tao orbit exclusion"
       ]
     }
   }
