@@ -131,5 +131,56 @@
       "proof/seed_atlas/cert/edge_wholeball.py": "3ed6addf772f191b57b36537edf25ac95b33c82effc86c80d5b3a95308a52796",
       "lean/NoFourMUBs/X/Frame.lean": "ce9f796fa3afb65a3b1962c49110eb02e854689587cf380cb43edcf583ecb842"
     }
+  },
+  "original_chart_kernel": {
+    "published_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "source_sha256": "adae23c1b5361664e2254c06345cb68c3ea489e8f70d3cc868017edd253e8c5f",
+    "frame_entries": 144,
+    "parameter_entries": 16,
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeData",
+    "declarations": {
+      "QatlibOpenQuestions.MUB6.FourierEdgeData.parameters_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QatlibOpenQuestions.MUB6.FourierEdgeData.radii": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QatlibOpenQuestions.MUB6.FourierEdgeData.frame_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "artifacts": {
+      ".olean": "757a00b5bf4f85f5b55e272cee5b354577528d404a5271bf28b9e9466e10abb0",
+      ".olean.server": "5e25a244986e0cf402beefec3e5839c7f3288f9f859dc487d3237784de23b032",
+      ".olean.private": "45ab50ee4fbfcf073eb19808b60e6591ce880a93bffe2f62972e2a60afd80586"
+    },
+    "trace_sha256": "a9c5d52fe17b7b6aa4ef225fbdfff008cf6e055e408dafacb5f754c0fd4cfd5b",
+    "direct_import_artifacts": {
+      "Mathlib.Algebra.BigOperators.Fin": {
+        ".olean": "c981adb10acbd63fa7dd043acfe5a7d97325b1b0e12cfb8b497286020068493a",
+        "server": "0e3f1fb4652e7ee1291f678bcdf8598ad3b42fd3fe0ccaa8b6b42aec11b64ceb"
+      },
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic": {
+        ".olean": "ac0b587d767f6a4d283b504a4426f813dc24a747acd927585ec11b47fc3d071b",
+        "server": "fa5c38fc7b4b20fbda690f6b1093490f84b5d54f5bb14ccd57dbb6033dedfc38"
+      },
+      "Mathlib.Analysis.Real.Sqrt": {
+        ".olean": "dccf40c23b01c4af18501fcf9c482b9529bc558de2cbed92e9ab9eba7492a52f",
+        "server": "363564f6c40f6c815f8efb08a45f52f177ae14d81f536327646e1a6f94a72581"
+      },
+      "Mathlib.Tactic.NormNum": {
+        ".olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+        "server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d"
+      }
+    }
   }
 }
