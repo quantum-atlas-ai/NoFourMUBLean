@@ -273,5 +273,72 @@
     "olean_sha256": "146eb64758bf3437a5c3c2e9d1a416c3b90af211cdec8c05e5e799f316cfd78e",
     "trace_sha256": "fcd228234eecfd56d2a8cbaeac47471556a22d08071c7bbd0eeb4eea3d36999f",
     "retained_source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/GenericReleasedGraph.lean"
+  },
+  "at_published_radii": {
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.stage_from_cover",
+    "source_sha256": "9616257c3ef4a23d5a6b11922ad9e8a504b722180c533a4de531d7627d9123d2",
+    "olean_sha256": "2c4bdebae4ffb1fcba82346e05eb93e29507515a5a6fe5382b59d244764fe8d6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "trace_sha256": "58bad22d70c907d2460b5787d3596e8975b455e3550ee2a960f2260780d4be9a",
+    "remaining_inputs": [
+      "T2ParOK cfg pq t2cfg tq2",
+      "continuous coverage at the four original published radii"
+    ],
+    "actual_imports": {
+      "KernelAtlas.X.SC175.UpperPairs.Stage": "f446854424731c0474f7b636af900c2b9f8e4b571a8fba3c8c24d0de217ea99b",
+      "KernelAtlas.X.SC175.UpperPairs.Rows.All": "0bed2ba5dd9017daa9c6fe72c7ca8de0944649f7600d5f27e58665b3c1dd7017",
+      "KernelAtlas.X.SC175.ColorCertificate.Released": "ed549f6dd26bf735cb132b4038c09b2c283d07cce4c14a97b89dff43ac9ad3eb",
+      "KernelAtlas.SC175Replay.LabelSizes": "e99d8c07035af74bedf2abadd31331414070ea4827eddc3552e5de0d11cc6a66",
+      "SC175Consumer.PublishedOperator": "ea9899da6041f65bd36600cfef7e4180e4f49b4dc078a90dd35f42c5b4b80ab3",
+      "KernelAtlas.X.SC175.L2Data": "dddff4061f6e3d99a5ea4dcc6cd7e657b76a21c4c8072e750ca70625b3b4a2ed"
+    },
+    "audited_operator": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayWindows.SourceOperator.source_op",
+      "source_sha256": "5fa8fdd70b35bec9757f20b297f5beb0d029440a93da4d588d49c2f3bbb9c904",
+      "olean_sha256": "ea9899da6041f65bd36600cfef7e4180e4f49b4dc078a90dd35f42c5b4b80ab3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "retained_source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/StageFromCheckedCover.lean",
+    "cover_replay": {
+      "source": "pursuits/mub6/formalization/sc175-next-five/geometry/SC175Consumer/CoverFromAuditedParams.lean",
+      "declarations": {
+        "parameter_check": {
+          "theorem": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.parameter_check",
+          "source_sha256": "5422c5dc4fa1bca082aab30daa10ea77ec14f0670a43c343d4f644692e8255ce",
+          "olean_sha256": "7d25706f3d8b549861935ea116024f5ce10cccd2d5801cba721e53ce67e13189",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "covered_at_bars": {
+          "theorem": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.covered_at_bars",
+          "source_sha256": "5422c5dc4fa1bca082aab30daa10ea77ec14f0670a43c343d4f644692e8255ce",
+          "olean_sha256": "7d25706f3d8b549861935ea116024f5ce10cccd2d5801cba721e53ce67e13189",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_imports": {
+        "SC175Consumer.NextFive": "1b9cfb64e8e148048525347f1ca1329a0369b956c254cff42b00a7c8067dc064",
+        "SC175Consumer.PublishedOperator": "ea9899da6041f65bd36600cfef7e4180e4f49b4dc078a90dd35f42c5b4b80ab3",
+        "KernelAtlas.X.SC175.L2Data": "dddff4061f6e3d99a5ea4dcc6cd7e657b76a21c4c8072e750ca70625b3b4a2ed",
+        "KernelAtlas.Tangent2L": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19",
+        "KernelAtlas.SC175Replay.LabelChecks": "ddbd3fe930d9dc5b4b403c6392d9cf7a57ef09b19b2f36f36b404131cce0a79d"
+      },
+      "remaining_input": "original root checks over L1 and L2"
+    }
   }
 }

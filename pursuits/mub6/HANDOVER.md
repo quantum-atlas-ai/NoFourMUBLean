@@ -225,6 +225,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 四个原 Fourier 包络已接入真实 SC175 相位分类。`group00_admissible` 从包络中的 Hadamard 构造一个等价代表和满足原发布界的扰动。`group00_windows` 用同一代表分类 (0,0)、(0,1)、(0,2)、(0,8) 中的归一化相位，给出物理排除或原图标签。两条定理通过三公理审计。剩余窗口和连续物理删边仍须接入四基排除。[实际导入对象与回执](notes/fourier-group00-stagec-physical-windows.json)
 
+显式参数版 `stage_from_cover` 已在 Lean 4.35 通过内核和三公理审计。它用原发布半径、408 个标签及全部 83,436 对物理检查构造 Stage C 证书。实际导入的有序物理边、原图着色和标签尺寸对象与既有回执一致。同一构建环境中的 `parameter_check` 已提供精确切向参数，`covered_at_bars` 已证明由全部原根分片推出发布半径上的连续覆盖。接成无参数的 SC175 证书仍需全部 144 个原根分片。[源码与实际导入回执](notes/sc175-ordered-physical-pairs-and-stage.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
