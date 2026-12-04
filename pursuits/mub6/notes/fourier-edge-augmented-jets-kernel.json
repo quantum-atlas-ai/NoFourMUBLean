@@ -452,5 +452,23 @@
         }
       }
     }
+  },
+  "continuous_parameter_map": {
+    "theorem": "MUB6Joint.FourierEdgeParameterMap.source_value",
+    "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source_sha256": "ac4e66dd974a7cd82d67bf5035636c40ce28d4ffcc1937216cc6830a88c5f7bc",
+    "olean_sha256": "9cebfd3c421cd2cd96af61ebb68c68c885f7ca29d31c3c95a00e368608a2fec5",
+    "trace_sha256": "fc4e52d38bac2af794f7df7cc2ed373c9e8c037cedc77c6ef4a4653f066d81f8",
+    "actual_import": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeData",
+      "source_sha256": "adae23c1b5361664e2254c06345cb68c3ea489e8f70d3cc868017edd253e8c5f",
+      "olean_sha256": "757a00b5bf4f85f5b55e272cee5b354577528d404a5271bf28b9e9466e10abb0"
+    },
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   }
 }
