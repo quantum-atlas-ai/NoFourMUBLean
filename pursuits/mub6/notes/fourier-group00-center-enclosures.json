@@ -519,6 +519,66 @@
           }
         }
       ]
+    },
+    "actual_gram_2569": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2569 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2569",
+          "source_sha256": "8b43e94de1b1a454670a6c63f88b6bf76dbedfe849907e5944c5ef85edc55108",
+          "olean_sha256": "68f5ff123eeb5ffc71857aa315db765f3ecf65eae29739bce1e0bed335ec1f78",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2569": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2569": {
+              "source_sha256": "c9086467fced3f7682082f20d33cf1e387502f7aee0bec84fb29c4d40a97f312",
+              "olean_sha256": "63222646bece6e9ea0e46a235bf501cd495e94751f0b0eb4885e9f9a96ec1447"
+            },
+            "MUB6Joint.PilotGram.Stored2569": {
+              "source_sha256": "4b01f6838ea3bd3ed2ba0c4e4fd0ddd23e07dd8f1c2732c4aa737eab95ca9307",
+              "olean_sha256": "8392638b4a8130eca94cd994d20b8f4ecc9a033acc67fcca66ecb4dc3faae2eb"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation_2634": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The original signed physical germ and genuine center lift at seed 2634 discharge the local premises of the full-radius continuation; the four uniform analytic estimates remain hypotheses.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope2634",
+          "source_sha256": "4da0f88f754ab340dc26a003346e85d6249100750653c0943a13a97af3de98fa",
+          "olean_sha256": "002ed8870f490d439e7d166f94a2b2200e4219a4791be726c4f1fa12898f20db",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.seed2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Envelope": {
+              "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+              "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94"
+            },
+            "MUB6Joint.PilotBox.Gauge2634": {
+              "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+              "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397"
+            }
+          }
+        }
+      ]
     }
   }
 }

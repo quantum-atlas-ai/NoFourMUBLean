@@ -16,7 +16,7 @@
 
 新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复。完整基等价定理和四个原始仿射包络已通过具名传递公理审计。`Affine` 的独立源码重验也已通过，所得 Lean 对象与缓存对象逐字节相同。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 95/144 个窗口、504,359 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 97/144 个窗口、534,312 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 已核准第 49 至 54 批，原序候选连续覆盖 `[0,245760)`。第 55 批的余下 15,360 个候选与整层物理分类 `All96.physical` 已通过 Lean 构建。该定理用全部 261,120 个原序候选和 5,631 个物理模板，实际导入的 28 个具名对象已逐项核对，源码内的公理审计通过。终止层消费者 `Terminal` 继续验收。[完整 M96 物理分类与实际导入](notes/tao-original-refinements/m96-complete-physical.json)[第 45 至 48 批与整层分类回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
 
@@ -30,6 +30,8 @@ Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，
 
 窗口 (1,1) 已在原工程独立重验，原序 626 个提示词和五份实际源码均通过核对。窗口总数按发布坐标去重。[原工程具名回执](notes/sc175-cell01-01.json)
 
+窗口 (9,10) 的 18,506 个和窗口 (10,1) 的 11,447 个发布提示词已分别通过 Lean 内核。两片均核对了原打包声明及实际导入的最后一个物理分段，传递公理只含 `propext`。[窗口 (9,10)](notes/sc175-cell09-10.json) · [窗口 (10,1)](notes/sc175-cell10-01.json)
+
 窗口 (7,10) 的 11,447 个发布提示词已通过整片内核验证，公理闭包只含 `propext`。回执核对了原打包词流以及实际导入的最后一个物理分段。[窗口 (7,10) 的原词流、源码与对象](notes/sc175-cell07-10.json)
 
 窗口 (4,1) 的 11,447 个发布提示词已通过整片内核验证，公理闭包只含 `propext`。[窗口 (4,1) 的实际导入和源码绑定](notes/sc175-cell04-01.json)
@@ -42,11 +44,11 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 轻量工程的 `edges_checked` 核验了全部 83,436 个升序标签对。全表实际导入 17 个具名分块，源码归档与受测源码逐项一致，独立解包构建通过并恢复了逐字节相同的 Lean 对象。通用汇总引理 `ordered_of_rows` 已通过三公理审计，其数值定义对象也由连续相位树使用。物理根的接合引理 `continue_germ` 也已通过审计，仍接受极分解和球内一致估计作为前提。[全表与可复验源码](notes/sc175-ordered-edges-complete.json) · [物理根接合回执](notes/fourier-group00-side-bounds.json)
 
-矩形包络的通用定理 `PilotBox.encloses` 已通过内核和传递公理审计。它用真实侧块的非零行列式核准右下块的逆矩阵表达，并在给定有理数检查和两侧根球条件下，为全部 36 个物理矩阵条目给出半宽 2⁻²⁶ 的实部和虚部包络。种子 2346 的具名定理 `PilotBox.Seed2346.physical` 已核验原水平、垂直侧根的全部 36 个复矩阵条目。通用定理 `PilotBox.Gauge.center` 已通过三公理审计。给定同一矩阵的矩形和三角函数有理检查，它构造原相位分支上的升维，水平 Frobenius 误差至多 2⁻¹⁸。种子 2346 的 `center_gauge` 已用原始两侧根盒和有理数据给出该误差界，并通过三公理审计。种子 2346 的 `Actual.seed2346` 已对同一个真实相位矩阵核验冻结法向 Gram 正定、行列式非零及左逆，同时保留原根的局部物理分支。四个中心的 36 项复矩阵条目均已通过原有理矩形检查。四个中心均有原相位分支上的有界相位升维。整球仍待验证。[声明与实际导入对象](notes/fourier-group00-center-enclosures.json)
+矩形包络的通用定理 `PilotBox.encloses` 已通过内核和传递公理审计。它用真实侧块的非零行列式核准右下块的逆矩阵表达，并在给定有理数检查和两侧根球条件下，为全部 36 个物理矩阵条目给出半宽 2⁻²⁶ 的实部和虚部包络。种子 2346 的具名定理 `PilotBox.Seed2346.physical` 已核验原水平、垂直侧根的全部 36 个复矩阵条目。通用定理 `PilotBox.Gauge.center` 已通过三公理审计。给定同一矩阵的矩形和三角函数有理检查，它构造原相位分支上的升维，水平 Frobenius 误差至多 2⁻¹⁸。种子 2346 的 `center_gauge` 已用原始两侧根盒和有理数据给出该误差界，并通过三公理审计。种子 2346 和 2569 的具名 `Actual` 定理分别对同一个真实相位矩阵核验冻结法向 Gram 正定、行列式非零及左逆，同时保留原根的局部物理分支。四个中心的 36 项复矩阵条目均已通过原有理矩形检查。四个中心均有原相位分支上的有界相位升维。整球仍待验证。[声明与实际导入对象](notes/fourier-group00-center-enclosures.json)
 
 `from_source_gram` 已通过内核与三公理审计。它用同一个物理相位矩阵的 Gram 恒等式、四个角块字符和严格法向误差构造原参数图所需的 `MatchedChart`。回执采用冻结锁；四个原球仍需逐点给出该相位矩阵。[匹配代表的实际输入类型](formalization/joint/MUB6Joint/SideSigns/SourceBridge.lean)
 
-种子 2346、2569、2598 的原始有向侧根、实际相位和定量中心误差已接到原发布闭球的条件修正。定理仍须填入一致 Jacobian、残差、二阶项和切架差四项估计。[具名连续化回执](notes/fourier-group00-center-enclosures.json)
+种子 2346、2569、2598、2634 的原始有向侧根、实际相位和定量中心误差已接到原发布闭球的条件修正。定理仍须填入一致 Jacobian、残差、二阶项和切架差四项估计。[具名连续化回执](notes/fourier-group00-center-enclosures.json)
 
 四个 Group00 切架的有理数回放已通过。先修正发布切架，使四个角坐标与原参数图完全相等，再取水平部分。修正量的 Frobenius 范数至多 2⁻³⁰。对整个复数中心包络，修正后切架的上三角 Gram 导数残差至多 2⁻²⁰。法向导数矩阵 `A` 的有理左近似逆 `B` 满足 `‖B‖_F ≤ 16` 与 `‖I−BA‖_F ≤ 1/2048`。这些数值界给出 2⁻¹⁵ 的条件切架误差，低于整球分配的 2⁻¹⁰。回放采用 Lean 的实部、虚部行序，使用 Python 标准库的精确分数。整球定理仍须接入 Lean 内核中的矩形导数界及相位坐标转换。[复验程序](experiments/check_fourier_group00_tangent.py) · [四组有理数回执](notes/fourier-group00-tangent-residuals.json)
 
