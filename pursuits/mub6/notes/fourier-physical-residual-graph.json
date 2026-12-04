@@ -631,6 +631,140 @@
       },
       "exact_operator_bound": "12968429/32768",
       "scope": "Exact spectral norm bound for every real matrix in the rational box, used by the original cubic-jet binding."
+    },
+    "MUB6Joint.PilotBox.NormalRootSize": {
+      "source_sha256": "b76bf98317d5e1456f5025a47ffdd7fd86121ef03afd08434d02736e0bd4172b",
+      "olean_sha256": "98614c1f7e81ebf4371a269fe946408a96766afa0b3b3215c857cf3e541eb0e1",
+      "trace_sha256": "dae1cbe6a0cd402ae3561f7cd4b2c56ea898ff7e6b4e3c9a3dc716247b69a8c0",
+      "theorems": {
+        "MUB6Joint.PilotBox.NormalRootSize.chart_size": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart": {
+          "source_sha256": "580fc939ed7e674672a3ca457ee3a7875a18eb22c82e24a4cd5fe2584e58b6d1",
+          "imported_olean_sha256": "21b55df2affc64634141108dee7c063162ff42d03f8a7aa41902d0b481016420"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TubeJacobianRate": {
+      "source_sha256": "ad47654c4929c29b46548e2d93078240a3ff0570bde77ab4889fece7dde129e1",
+      "olean_sha256": "2638f9fe324c855d49c251ad6ad0e6089e0aae33103b5fb583b8f9e7a7a16549",
+      "trace_sha256": "f050a29a9ceb11a3755ae1cf9c7cfb2d2d4f01918761a333650fd2734108e521",
+      "theorems": {
+        "MUB6Joint.PilotBox.TubeJacobianRate.norm_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.PredictorBudget": {
+          "source_sha256": "b6fb2bb4a580c64912579a53c64883054f690d51af2b41b17da980097134c5e3",
+          "imported_olean_sha256": "59406dab387a69e717e55810e1883cc2a558ad25cf7351a15924cd35156666a0"
+        },
+        "MUB6Joint.PilotBox.DirectNormalVariation": {
+          "source_sha256": "e54a6e40cd27503e1d56220e0eb6cec8bcb1f3c5a06ddbe85ee494570c8f46ef",
+          "imported_olean_sha256": "e27b8357039b8e8535ac613aaef454b2b2a94276d8a8618dd2f3fa544d21f285"
+        },
+        "MUB6Joint.PilotBox.TubeOperator": {
+          "source_sha256": "7518e1d62434d803338d8658e9d02122bd483b5125eaec2483d136bdb6f4c805",
+          "imported_olean_sha256": "18fcc7d183a1d56b25695a7054f2d876052877686d9ce7d7100984bdee52a24b"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.QuadraticJacobian": {
+      "source_sha256": "aa6e422b212a726fc6cb19fa29808aa1a5c1ebb01e5e76a4c806811717120c82",
+      "olean_sha256": "391d58c6958fb539fdce719637f2d3720741f76cd47e9711d081f696a9e2c5c3",
+      "trace_sha256": "887dfba5514947ac93d2cbae728c3171eeebe83ad5725274be057eeb4d895a14",
+      "theorems": {
+        "MUB6Joint.PilotBox.QuadraticJacobian.normal_columns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.QuadraticJacobian.first_action": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.QuadraticJacobian.second_action": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.PhysicalTensorGrid": {
+          "source_sha256": "44c614584f477b8e3f9932a2c211915f6c6b565e3debcf8b123074e41147b35b",
+          "imported_olean_sha256": "5dfaafc46d2dcad2207c5c46f7e61f6a07bccce5d2a8ae0c6120dffefcc69dbe"
+        },
+        "MUB6Joint.PilotBox.TensorEnclosures": {
+          "source_sha256": "6b5ed5461d9ff49141682c6ad857af29609842ac44f0d2c13d9f53b33afe52d6",
+          "imported_olean_sha256": "c4d2a8a5314a751c8b0d17b66fa378c9003d44f3907b5b051771b763f3ef3511"
+        },
+        "MUB6Joint.PilotBox.RaySecond": {
+          "source_sha256": "4a04549e99a54e9a2b9b7316fb2f1cb8c98bd445264577f3c3884bf11b4dc458",
+          "imported_olean_sha256": "2a5c8b3a46e5b003dc169bd761f993c86685b2d698344b6599f0a61ed9a8b447"
+        },
+        "MUB6Joint.PilotBox.RayCoefficients": {
+          "source_sha256": "3bebd34beac0f20b8e83c51845393c1cd62b1950496aeec6873204dfb9672424",
+          "imported_olean_sha256": "e1c53f9a55b29edb316aa35c3164755017dbf32b9cddcd9919fb9dcb24bfbcf9"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "imported_olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.Gauge": {
+      "source_sha256": "52c81e7c361b3620c3d7751e2046937f8807be2cad148f15780197d3a875f4b7",
+      "olean_sha256": "697331100029e0524067ba2e74b5af1b5be3d22b7f6796833201210103bd40cf",
+      "trace_sha256": "5c69bff78ce8c677d82b434873f5ca4ca193373bca14436e437395208136838e",
+      "theorem": "MUB6Joint.PilotBox.Gauge.center_tighter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Core": {
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "imported_olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge": {
+          "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+          "imported_olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.Gauge2346": {
+      "source_sha256": "146f0f9175395739a390c5bb96ffa82938175a5ed56e533c19582b19e6478232",
+      "olean_sha256": "3220ac74e2dc30c739fd020235cf7d4a6ef973645ff6b1837534cdb7826b9cc0",
+      "trace_sha256": "36dce4889563dcc490d64d12b929b98ff92124c08f84aa0779f40c35e335be49",
+      "theorem": "MUB6Joint.PilotBox.Seed2346.center_gauge_tighter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Gauge": {
+          "source_sha256": "52c81e7c361b3620c3d7751e2046937f8807be2cad148f15780197d3a875f4b7",
+          "imported_olean_sha256": "697331100029e0524067ba2e74b5af1b5be3d22b7f6796833201210103bd40cf"
+        },
+        "MUB6Joint.PilotBox.Seed2346": {
+          "source_sha256": "52ac9226f60fe84428dba686d906c8e857cd96d57f7ebfbc91b54f68b6c14f98",
+          "imported_olean_sha256": "06a6ae75654d3f4af98dc9aac5c9e7758eca8bbe63a47592a98c380a69afc89d"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+          "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+          "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+        }
+      }
     }
   }
 }

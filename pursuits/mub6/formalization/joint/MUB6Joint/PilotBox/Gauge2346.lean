@@ -58,9 +58,21 @@ theorem center_gauge (h v : Space) (hh : h ∈ closedBall (rationalPoint horizon
       Real.sqrt (sqMass (NormalBasis.horizontal q-lift Group00.seed2346.phases)) ≤ 1/2^18 :=
   Gauge.center gauges _ (physical h v hh hv)
 
+/-- The original physical center of 2346 has a sharper horizontal lift error
+suitable for the weighted transfer to seed 2711. -/
+theorem center_gauge_tighter (h v : Space)
+    (hh : h ∈ closedBall (rationalPoint horizontalCenter) horizontal.ε)
+    (hv : v ∈ closedBall (rationalPoint verticalCenter) vertical.ε) :
+    let H := whole (rationalPoint horizontalTheta) h v
+    ∃ q : Matrix S S ℝ, (∀ i j, (‖H i j‖:ℂ)*unitPhase (q i j)=H i j) ∧
+      Real.sqrt (sqMass (NormalBasis.horizontal q-lift Group00.seed2346.phases)) ≤ 1/480000 :=
+  Gauge.center_tighter gauges _ (physical h v hh hv)
+
+#print axioms center_gauge_tighter
 #print axioms center_gauge
 run_cmd do
-  for ax in ← Lean.collectAxioms ``center_gauge do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"
+  for decl in [``center_gauge, ``center_gauge_tighter] do
+    for ax in ← Lean.collectAxioms decl do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"
 
 end MUB6Joint.PilotBox.Seed2346

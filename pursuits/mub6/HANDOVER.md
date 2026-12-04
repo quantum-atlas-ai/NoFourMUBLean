@@ -227,6 +227,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 显式参数版 `stage_from_cover` 已在 Lean 4.35 通过内核和三公理审计。它用原发布半径、408 个标签及全部 83,436 对物理检查构造 Stage C 证书。实际导入的有序物理边、原图着色和标签尺寸对象与既有回执一致。同一构建环境中的 `parameter_check` 已提供精确切向参数，`covered_at_bars` 已证明由全部原根分片推出发布半径上的连续覆盖。接成无参数的 SC175 证书仍需全部 144 个原根分片。[源码与实际导入回执](notes/sc175-ordered-physical-pairs-and-stage.json)
 
+真实 Gram 方程的三个整球接口已通过三公理审计。`QuadraticJacobian` 识别原二次预测曲线的法向矩阵及其一、二阶作用，`TubeJacobianRate.norm_le` 将射线导数界与法向差分界组合，`NormalRootSize.chart_size` 从真实投影残差控制校正根的大小。逐球的算子和余量仍须代入。2346 的 `center_gauge_tighter` 另将实际中心的水平相位误差上界收紧至 `1/480000`，供通向 2711 的原球冠转移调用。[声明与实际导入回执](notes/fourier-physical-residual-graph.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |

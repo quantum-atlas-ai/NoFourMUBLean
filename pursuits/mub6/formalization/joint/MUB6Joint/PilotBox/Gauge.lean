@@ -96,5 +96,15 @@ theorem center (c : Checks s stored data) (H : Matrix S S ℂ)
   matrix_gauge_of_close H stored c.roundtrip (1/2^23) (1/2^18)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (entry_close c H memH)
 
+/-- The same checked entrywise error gives a sharper horizontal bound by
+substituting the actual scalar mass into the gauge inequality. -/
+theorem center_tighter (c : Checks s stored data) (H : Matrix S S ℂ)
+    (memH : ∀ i j, (box s (1/2^26) i j).Mem (H i j)) :
+    ∃ q : Matrix S S ℝ, (∀ i j, (‖H i j‖:ℂ)*unitPhase (q i j)=H i j) ∧
+      Real.sqrt (sqMass (NormalBasis.horizontal q-lift stored))≤1/480000 :=
+  matrix_gauge_of_close H stored c.roundtrip (1/2^23) (1/480000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (entry_close c H memH)
+
+#print axioms center_tighter
 #print axioms center
 end MUB6Joint.PilotBox.Gauge
