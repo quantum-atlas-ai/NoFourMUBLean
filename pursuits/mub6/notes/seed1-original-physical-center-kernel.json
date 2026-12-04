@@ -1,0 +1,25 @@
+{
+  "source_seed": 1,
+  "scope": "The two original sides at the released center complete a flat six-by-six Hadamard with the specified original corner and signs.",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.SeedOnePhysicalCenter.physical",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "afb2d5721e29270c3c214800b07c9f91cd4c5bcaadc67cf660d84f501f43a6e6",
+  "olean_sha256": "4c846547666d7be2d68cd46f40bf0a4fc6359998d4f237c966118299af914d79",
+  "trace_sha256": "9dc1c594ef12b45149b1031c65abccd811fbbb30c350f58e0998ab5c78e251cc",
+  "actual_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record0001": {
+      "actual_olean_sha256": "16c9a34d4a622bf4ae768293a0f8fca3fba81489b4fc02c99b98bf6596f1cba3",
+      "source_sha256": "bff26c9f817be480150c740b9a11afb01872eeef26f7edcf13a85fcce78781e2"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+      "actual_olean_sha256": "8e3af054c8d64d5653a3027803399c1ebf106f3a4811dfe95d47540afe620c56",
+      "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d"
+    }
+  }
+}

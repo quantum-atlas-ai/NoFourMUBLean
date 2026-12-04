@@ -24,7 +24,7 @@
 
 原图谱索引 1 的整球严格收缩、残差和相位误差预算已由 `WholeBall.Seed1.source_passes` 在 Qatlib 锁 `70cd56c9` 下通过内核和三公理审计。该结论还要接到实际 Gram 雅可比、真实余项和匹配代表上，才能给出这个种子的 C1 证书。[原标量证明回执](notes/seed1-wholeball-scalars-kernel.json)
 
-原图谱索引 1 的单条发布见证逐字节重现了原有的 `Record0001.lean`。在 Qatlib 锁 `70cd56c9` 下，Lean 内核核准了水平正向与垂直负向的两侧唯一根。真实 Hadamard 补全、相位提升、冻结法向 Gram 和解析侧分支使用同一份中心输入复验。[发布见证记录](notes/seed1-original-center-sides.json.gz) · [两侧根内核构建](notes/seed1-original-center-roots-kernel.json) · [Lean 源生成器](experiments/export_atlas_center_records.py)
+原图谱索引 1 的单条发布见证逐字节重现了原有的 `Record0001.lean`。在 Qatlib 锁 `70cd56c9` 下，Lean 内核核准了水平正向与垂直负向的两侧唯一根。`SeedOnePhysicalCenter.physical` 直接读取这份根对象，证明在原角坐标处两侧补全为所有元素均为单位模、行列正交的复 Hadamard 矩阵，且通过三公理审计。相位提升、冻结法向 Gram 和解析侧分支仍需接合。[发布见证记录](notes/seed1-original-center-sides.json.gz) · [两侧根内核构建](notes/seed1-original-center-roots-kernel.json) · [物理中心回执](notes/seed1-original-physical-center-kernel.json) · [Lean 源生成器](experiments/export_atlas_center_records.py)
 
 种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。将分箱结论用于真实加权张量的 `on_cap` 正在复验。[分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
 
