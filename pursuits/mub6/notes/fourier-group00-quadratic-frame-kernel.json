@@ -1,0 +1,56 @@
+{
+  "scope": "Closed-ball quadratic phase bounds from the four exact rational frames. The continuation takes the same physical germ and phase lift used to check the Gram coefficients. The remaining uniform Jacobian and projected residual estimates are separate obligations.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "proofs": {
+    "MUB6Joint.PilotBox.QuadraticFrameData": {
+      "source_sha256": "05c8124d50367a027a26a5657551ad352b95bee43235d345dc328c48acc5d09f",
+      "olean_sha256": "aaa1b8af562c22194cae934dcd5a522ea3a6853e240ec593eed1204dd269e44b",
+      "proof_import_sources_sha256": {},
+      "axiom_checks": {}
+    },
+    "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+      "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+      "olean_sha256": "f241fda759d5547e8a7e6d969ddf0438c821784ffaa43c5ab95c5df26d03b3e1",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.QuadraticFrameData": "05c8124d50367a027a26a5657551ad352b95bee43235d345dc328c48acc5d09f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasHessianTensorTransport": "54dfd3ea2b2033c952da2ef437f7475e709b993bab83a6aa5a071dde548eab80"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.ActualEnvelope": {
+      "source_sha256": "c902ab0d08695979343e05ae62460240520870b4a0919b46dee8a7a5548509b8",
+      "olean_sha256": "e91ee8b23de4285678ba764cbb26f2a7fc196a55ce7340eecc2c964a5fe43751",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.Envelope": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.Envelope.continue_actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}
