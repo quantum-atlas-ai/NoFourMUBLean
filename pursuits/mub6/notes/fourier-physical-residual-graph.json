@@ -1235,6 +1235,97 @@
         "Normal Jacobian contraction across the actual tube",
         "Projected Gram residual on the actual quadratic predictor"
       ]
+    },
+    "MUB6Joint.PilotBox.SecondBinding2569": {
+      "source_sha256": "ddc85fe39104c3c10fe844f5ad1932207587e9169f9ddca1a365262e86d2feab",
+      "olean_sha256": "2acc2c08075f985aed4526d67ca500f75b3348bae771fb05d773d12a788cbdf3",
+      "trace_sha256": "1d38ebf83e40e12d4840326cdf45e7758e6089dba2847c9bd6c8b224786a6a6c",
+      "theorem": "MUB6Joint.PilotBox.SecondBinding2569.bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticPhysical2569": {
+          "source_sha256": "a96b6076cfe61b633f873fa65b81e475949f7c54ed8df944154863651ef1de57",
+          "imported_olean_sha256": "f75c00a8dbc6b3259fd9bdc723ffd9a717ab4ad90e9918bf6bc3842cf331f73c"
+        },
+        "MUB6Joint.PilotBox.CenteredSecond2569": {
+          "source_sha256": "9c857578bb273ff27f04e953b4dcef6ef080f7fc50fa2f3a5be32c613724e266",
+          "imported_olean_sha256": "fee1b3fa990f85cef0f63461ee973ce0efddc2d9305bb0174d69d3259f98444f"
+        },
+        "MUB6Joint.PilotBox.ProjectedFirst": {
+          "source_sha256": "f156f82b479994ce639227cce3aea2185020379b7b661310b60a329b6122f8a2",
+          "imported_olean_sha256": "0b5aec065471f98dea2e9a0d5bcba6cdf961f6cba5a963faf39e17caf91bd44c"
+        },
+        "MUB6Joint.PilotBox.MixedCoefficient": {
+          "source_sha256": "e3798c1cb8283bc8e7c2030a029aebcc43b15d0055aea75de64ea47759842fe1",
+          "imported_olean_sha256": "01550d5128f1c122da5b511d5a7a3094919d67370ce91af8fbbb48041aebbe85"
+        },
+        "MUB6Joint.PilotBox.TangentControl2569": {
+          "source_sha256": "579f8482a2516b479fb2efff9fe36df98ed6220e4c18f783841e325d5f0562c2",
+          "imported_olean_sha256": "c4bdc4c7b5c79f826b6d60ed4f8a26b760858dee28d40d7ef59863bad37c1e63"
+        },
+        "MUB6Joint.PilotBox.PredictorOriginJets": {
+          "source_sha256": "4c35507ebd2bebb064144a58ed62a29bb738a3cb037af27690b876c2624e86e8",
+          "imported_olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.SecondBinding2634": {
+      "source_sha256": "c226538d5e2bee57092f4be5dd146841b3fe86ef36ceb695616298591628c6e9",
+      "olean_sha256": "a2db00d3afc6f71a1f4be5c9f0912ab77b8762c6044951dcafd5839477ff4cc4",
+      "trace_sha256": "32ecd316347cf4199a241aa3835eec7e4f0c0cd36d8b0201c1822855b4f64f7d",
+      "theorem": "MUB6Joint.PilotBox.SecondBinding2634.bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticPhysical2634": {
+          "source_sha256": "8cc372dd4ce0514629d810adc0dc554d9cfdd8c63d3e35eef2f9b07cad5dab6f",
+          "imported_olean_sha256": "75643d78fa0fb82821a87d97a2be53b76af5b840fab5efd2a2cb6dd7dcf328b3"
+        },
+        "MUB6Joint.PilotBox.CenteredSecond2634": {
+          "source_sha256": "e74011c41fec345057c26a2e2ee052235dcacf849bb6e3bf0a623c807a08f7de",
+          "imported_olean_sha256": "a0364f2ed9ccdb6100eeab9978debf30faefa73e3abeade4a98ed38cc83a9557"
+        },
+        "MUB6Joint.PilotBox.ProjectedFirst": {
+          "source_sha256": "f156f82b479994ce639227cce3aea2185020379b7b661310b60a329b6122f8a2",
+          "imported_olean_sha256": "0b5aec065471f98dea2e9a0d5bcba6cdf961f6cba5a963faf39e17caf91bd44c"
+        },
+        "MUB6Joint.PilotBox.MixedCoefficient": {
+          "source_sha256": "e3798c1cb8283bc8e7c2030a029aebcc43b15d0055aea75de64ea47759842fe1",
+          "imported_olean_sha256": "01550d5128f1c122da5b511d5a7a3094919d67370ce91af8fbbb48041aebbe85"
+        },
+        "MUB6Joint.PilotBox.TangentControl2634": {
+          "source_sha256": "ee5f929437b50d281bde7f10638cab9d3fbae79593a93537df9bf43a04fb9fb6",
+          "imported_olean_sha256": "9c6ce195b7e9ec139c835461a28954fd5b1f1bea97578bdcd4e6200f73aee8e7"
+        },
+        "MUB6Joint.PilotBox.PredictorOriginJets": {
+          "source_sha256": "4c35507ebd2bebb064144a58ed62a29bb738a3cb037af27690b876c2624e86e8",
+          "imported_olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.Direction": {
+      "source_sha256": "af1ca04ebc8d5a71102d213853eb89f08123b188903fa23508421204cdfda9ac",
+      "olean_sha256": "72158ee0b52fbb03e27bf65d7a320c8424b6d3f7b7ec8ef0806551e4f6ab1edd",
+      "trace_sha256": "2a3f8036bbd3518b79395570177c6a8d4e6d83a022c56b00a08228b57e716153",
+      "theorem": "MUB6Joint.PilotBox.Cap2346AffineResidual.normalized_direction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Tables": {
+          "source_sha256": "eef6022eee801ec14a5008db46f6d73efaf16d9e53d4e5557abc280fcef0ecb5",
+          "imported_olean_sha256": "7eaf821e07720abd3e19f297d6d0e75db1deee6f3c20b44e4bf3159d502902c9"
+        }
+      }
     }
   }
 }

@@ -12,7 +12,7 @@
 
 本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁的定向构建已另行启动。正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
 
-首球的整球排除已通过 Lean 内核与标准三公理审计，包含 741 行的 274,170 个物理标签对，以及原首球的 144 片算术树。全局图谱在第零位置读取该证书的定理仍待重验。种子 2634 的二阶真实 Gram 项和包络也已通过内核核对。种子 2569、2598、2634 的 52、17、35 个原始边界球冠均有 Lean 定理，在实际输出满足各自残差预算时将其送入目标单位球。[首球回执](notes/seed0-certified-first-ball-kernel.json) · [真实 Gram 回执](notes/fourier-physical-residual-graph.json) · [边界球冠回执](notes/fourier-group00-additional-boundary-gram-consumers.json)
+首球的整球排除已通过 Lean 内核与标准三公理审计，包含 741 行的 274,170 个物理标签对，以及原首球的 144 片算术树。全局图谱在第零位置读取该证书的定理仍待重验。种子 2569、2634 的真实二阶投影 Gram 残差已在原中心包络内核准，上界均为 $(3/65536)\lVert p\rVert^2$。种子 2346 的 1 号原球冠已核验其正半径归一化方向满足同一个整数球冠不等式。种子 2569、2598、2634 的 52、17、35 个原始边界球冠均有 Lean 定理，在实际输出满足各自残差预算时将其送入目标单位球。[首球回执](notes/seed0-certified-first-ball-kernel.json) · [真实 Gram 回执](notes/fourier-physical-residual-graph.json) · [边界球冠回执](notes/fourier-group00-additional-boundary-gram-consumers.json)
 
 四个原 Fourier 球的有理包络已通过 `four_exclude_of_roots` 接到真实 SC175 物理删边图与原发布半径。该定理已通过三公理审计，仍需提供全部 144 个根窗口的原始整数检查。同一 Lean 构建已证明 `atlas_at_pilot` 在 2346、2569、2598、2634 读取各自的局部排除，且已核验最大元消费者 `greatest_from_roots`。匹配相位、其余证书与边界覆盖仍是该消费者的前提。[四球局部排除回执](notes/fourier-group00-exclusions-from-root-checks.json)
 
