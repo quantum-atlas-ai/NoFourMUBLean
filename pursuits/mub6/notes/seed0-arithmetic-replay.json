@@ -7,6 +7,34 @@
   "assembly": "MUB6Joint.FirstArithmetic.Whole.integer_checks",
   "whole_assembly_generates_source_only": true,
   "kernel_checked_examples": {
+    "Slab00_00": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_00.checked",
+      "original_words": 4617,
+      "source_sha256": "1ae7489c330a003826cd4eaa490f309d31af97acff93b3db8280dd3b1f164b66",
+      "olean_sha256": "b11d092de5b94b32694dfd70733d3526758d632a215ac39fcf4161fea3e40cdb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "37df4ea78d9d1026de3e646143b0914b950808562dd45e08d0d85c10e9456c85",
+      "lake_source_hash": "0ed6cf401ab446ba",
+      "lake_cache_object": "86976f0dd1839503.olean"
+    },
+    "Slab00_01": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_01.checked",
+      "original_words": 3137,
+      "source_sha256": "554b451b658808b17509f9002d373277e060a77b1dcb8d3b74b973c1f9d91748",
+      "olean_sha256": "4a49b4f13ced701edc457a2fbe9fde592ff6f866578bed3c529a06aa66ba695c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "a82e74265f6f7cafda14e0ce6aa5930a67a2eaf26cec601b85cfefdd1edb7e52",
+      "lake_source_hash": "6e0204762f34aefc",
+      "lake_cache_object": "59d3caca5fc139f0.olean"
+    },
     "Slab00_02": {
       "theorem": "MUB6Joint.Seed0Native.Slab00_02.checked",
       "original_words": 1587,
@@ -35,6 +63,132 @@
       "lake_source_hash": "40d9ae6c3d732728",
       "lake_cache_object": "b2ef859e8608575f.olean"
     },
+    "Slab00_04": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_04.checked",
+      "original_words": 1873,
+      "source_sha256": "699f79ee0caa6c53382954b453f006ce565bd38fe2466a61e6b0afd15a875f8c",
+      "olean_sha256": "028e15554184437098d973dccffb4d13935a51a8861c1d6bc85d4ae2f64a8978",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "f445a2a7245f2a61092de7a3817f176a7f02b63c315fdc89299a717f6bf88977",
+      "lake_source_hash": "da0a8e35e0d15b66",
+      "lake_cache_object": "6085c6f4a1999ddb.olean"
+    },
+    "Slab00_05": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_05.checked",
+      "original_words": 4876,
+      "source_sha256": "704f37d3520a53fb7cd40d08128b9c8a2c4c4864bbbb41eb15e18cc283959a7b",
+      "olean_sha256": "fafa054be482520e0540b56a143595314532fa670794a28ff17a27da4cdb42d3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "ae2e26806f05550c3bb73d509a5454833e594bb5ff723c34ed236d59b31628be",
+      "lake_source_hash": "f2d4cf994b564e88",
+      "lake_cache_object": "204a1751214afe6b.olean"
+    },
+    "Slab00_06": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_06.checked",
+      "original_words": 3557,
+      "source_sha256": "e682f6de74829f12ed87cedb742f13d03ec473e05da34b542605c7a85ef3daf4",
+      "olean_sha256": "8bc280d65b9a1dcc13f635ac394d0d630dd9361073c083343395cdebcada99bf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "99bf2427bc0d48edba7a9e8c5ffb831fc8173ed810fc8f98acbc97acbac67722",
+      "lake_source_hash": "2e66c59c3a900d17",
+      "lake_cache_object": "b88b74492d9210a8.olean"
+    },
+    "Slab00_07": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_07.checked",
+      "original_words": 763,
+      "source_sha256": "fc29ea3cea12363a71d853ee0557d4197bcbd364e63cc13cc09db456db086970",
+      "olean_sha256": "3e4e4088189d962bf6b3e11be401251eb164bd9b7721d68d6832bb6dcb32610b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "725e1fa3f860ca53771ab9d54e32b0ae9884941ba9dc3bd1d5c896f6a433692f",
+      "lake_source_hash": "f99f19c64abc0162",
+      "lake_cache_object": "9d95872a28bafa9d.olean"
+    },
+    "Slab00_08": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_08.checked",
+      "original_words": 4689,
+      "source_sha256": "cef476afe2044864be20104b1ee2dbc09211d57705178bb0c081772abed18590",
+      "olean_sha256": "32cbbe46588443d21c34896d0ee07e2e1d83b8ed5316639e3843a86624a36b40",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "fd0b9915068ca4a7e68b9ab506027dd17ec18a07ee0ce969d16cd0debe900ab5",
+      "lake_source_hash": "8b281028329bd082",
+      "lake_cache_object": "22c9b9150bf019c4.olean"
+    },
+    "Slab00_09": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_09.checked",
+      "original_words": 888,
+      "source_sha256": "746e7f961c37d1811c75a804303d10bbed0fc8b22edcfddeffbaa744cc71e36f",
+      "olean_sha256": "3322ad04230de2466e814798ff315fcfe7343aa280cd401e27f68c430cb8ccfb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "67b94c6cdd6a0ee0021ed4a8cfde7ff0a5cf4f8f4c6284cc9b6ef84f04bc0ae5",
+      "lake_source_hash": "97f36328d169b8d1",
+      "lake_cache_object": "2156ad22ce87733f.olean"
+    },
+    "Slab00_10": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_10.checked",
+      "original_words": 2044,
+      "source_sha256": "da2f6c4bd7ac35709739659da97af2eb095c381c21f66134090525c9a11572e4",
+      "olean_sha256": "12afcc0d9fb4a24db64a11f19dabde8efded554da4e2ea9c9699eae69e81c154",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "c6a8cb3cbc6c6235d8a3cb001661b80c22fd61c908ba8c8e0f47391036653480",
+      "lake_source_hash": "9f6ce7c1ce48ef32",
+      "lake_cache_object": "a697aa931d57b255.olean"
+    },
+    "Slab00_11": {
+      "theorem": "MUB6Joint.Seed0Native.Slab00_11.checked",
+      "original_words": 6416,
+      "source_sha256": "b75bb0f511643a7c3bb88f687c252e8b4dda4b15d2a6ded24fc949aed701b494",
+      "olean_sha256": "97131b66553418f26330b724146428122f625ad8f2eae7b6e153fda2ae7e0ab7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "bcacc688e083e7aba7d77891ea235aa4fbd5b14641779ea987d85ef35baea9b0",
+      "lake_source_hash": "533472b0a20a1cfa",
+      "lake_cache_object": "5bfc7d306c646b1e.olean"
+    },
+    "Slab01_00": {
+      "theorem": "MUB6Joint.Seed0Native.Slab01_00.checked",
+      "original_words": 487,
+      "source_sha256": "e1e4b470720f4bf575867046d727b0e1a344778bfc4efe632e3e3ad4a4ca1a41",
+      "olean_sha256": "369c9454e83579070607d2dbcbc718fd6da987761c17fc5e22f0e1867353b8ad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "ab3064fe79b18fd53f007b37d30578a13005b6378ff4585f74c6e687cedb7238",
+      "lake_source_hash": "841a5ee5523e2ff6",
+      "lake_cache_object": "1d4bbdb60f1dfc42.olean"
+    },
     "Slab01_01": {
       "theorem": "MUB6Joint.Seed0Native.Slab01_01.checked",
       "original_words": 1860,
@@ -62,6 +216,20 @@
       "original_stream_sha256": "3a3f17bdafc1dd991d88a5897435cee83bb923bf0ca2b951a03a53ff7bbfd7e6",
       "lake_source_hash": "b49616d05325c269",
       "lake_cache_object": "1122e179605649cb.olean"
+    },
+    "Slab01_04": {
+      "theorem": "MUB6Joint.Seed0Native.Slab01_04.checked",
+      "original_words": 93,
+      "source_sha256": "3f41e538dc96585de3bdcc3fe8a3d77be4c4f936074675ec8bc19841b7994256",
+      "olean_sha256": "f3b5fda79bc40ab4b9b21a2786d19832a6d1910136132e37bb386e7a19e0a03c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_stream_sha256": "d979589ddf427ab20dbc08c10c87dd4d5da2984c10944fa1d703f97a3fe46225",
+      "lake_source_hash": "30cc934249024db6",
+      "lake_cache_object": "a4d2af3e02ce7394.olean"
     },
     "Slab01_05": {
       "theorem": "MUB6Joint.Seed0Native.Slab01_05.checked",
@@ -1773,11 +1941,11 @@
     }
   },
   "sc175_regression": "All 975 shared numerical declaration bodies and the published source manifest reproduce byte for byte.",
-  "independent_checked_coordinates": 126,
+  "independent_checked_coordinates": 138,
   "original_coordinates_in_either_build": {
     "native_snapshot": 37,
-    "independent_snapshot": 126,
-    "intersection": 19,
+    "independent_snapshot": 138,
+    "intersection": 31,
     "distinct": 144
   }
 }
