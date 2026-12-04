@@ -16,6 +16,8 @@
 
 当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 79/144 个窗口、337,848 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 134/144 片，37 片原几何构建与 114 片独立整数验证重合 17 片。Tao 的具名回执已接到第 43 批，M48 连续覆盖 `[0,393216)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
+Tao 第 44 批的两份原序候选分类已通过内核及传递公理白名单审计，M48 候选编号连续核验至 `425984`。含物理适配的完整批次目前归档到第 43 批。[第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
+
 本轮归档了五个新窗口。原工程的 (0,5)、(0,7)、(0,10) 共 35,119 个提示词，独立算术工程的 (2,10)、(3,1) 共 12,118 个。五个具名定理均使用原始提示流，公理审计均只含 `propext`。[原工程 (0,5)](notes/sc175-cell00-05.json) · [原工程 (0,7)](notes/sc175-cell00-07.json) · [原工程 (0,10)](notes/sc175-cell00-10.json) · [独立算术 (2,10)](notes/sc175-cell02-10.json) · [独立算术 (3,1)](notes/sc175-cell03-01.json)
 
 (8,10) 和 (9,1) 各有 6,059 个发布提示词，两个定理的完整类型均已核对。物理边的对称性定理 `OrderedPairs.directions` 已通过三条标准公理审计。它用升序标签对的物理检查推出两个方向的排除，覆盖同一标签的情形。原 408 标签图因此只需归约 83,436 对。完整删边回放仍待核验。[窗口 (8,10)](notes/sc175-cell08-10.json) · [窗口 (9,1)](notes/sc175-cell09-01.json) · [边对称性的源码与对象](notes/sc175-physical-edge-symmetry.json)
