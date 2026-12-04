@@ -1,7 +1,7 @@
 {
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate. Exact reindexing of cubic and fourth-order matrices on repeated input. The mixed Gram tensor for the first derivative of the normal action along the physical predictor. Exact unit-modulus weights and the zero constant term at a genuine Hadamard center. Rational enclosure of sums of signed and reindexed physical tensors. Four checked scalar budgets with the revised normal-variation term and the original radii and phase allowances.",
+  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate. Exact reindexing of cubic and fourth-order matrices on repeated input. The mixed Gram tensor for the first derivative of the normal action along the physical predictor. Exact unit-modulus weights and the zero constant term at a genuine Hadamard center. Rational enclosure of sums of signed and reindexed physical tensors. Four checked scalar budgets with the revised normal-variation term and the original radii and phase allowances. Checked zeroth normal defect and first predictor residual of the actual center in seed 2346. Operator norm assembly of predictor-ray and normal-displacement bounds.",
   "proofs": {
     "MUB6Joint.PilotBox.FirstOrderGram": {
       "theorem": "MUB6Joint.PilotBox.FirstOrderGram.action",
@@ -157,6 +157,53 @@
         "MUB6Joint.PilotBox.QuadraticScalars": {
           "source_sha256": "47d10cd2cdf990f7498f1809fa2f4f43aabd152918541a702ef38a9d482e73c0",
           "olean_sha256": "f956608273ad2c22ca020b76b8ef5caa90423cda05d0d137aff0039b90f6e6e8"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CenterJets2346": {
+      "theorems": [
+        "MUB6Joint.PilotBox.CenterJets2346.jac_origin",
+        "MUB6Joint.PilotBox.CenterJets2346.residual_origin"
+      ],
+      "source_sha256": "bdfa2971cc7da7b76526ea60419de1c9c959ca52bef5adccbf32502914c3275c",
+      "olean_sha256": "40c2f12f0e5978e79115c31215660d0504c35ac30f63c007aa37010e930bdcf2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.FirstOrderGram": {
+          "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+          "olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
+        },
+        "MUB6Joint.PilotBox.QuadraticRayJacobian": {
+          "source_sha256": "3786ffaabb2edb61bb1c18284e3d0be0922fc8759339b66efabd01ed9953b960",
+          "olean_sha256": "03863137ecbcfcb55ddd622808069ede3e549c54cd429b84b15504a1cbc0ace0"
+        },
+        "MUB6Joint.PilotBox.TangentControl2346": {
+          "source_sha256": "af159b24e6000df8823b5aea15156822e2a92c07df75188b64126eb8edf953ee",
+          "olean_sha256": "7cf5d747f6c4b567c6aeebbde78d031045e62dff39ab9e985627f3995142f45a"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.TubeOperator": {
+      "theorem": "MUB6Joint.PilotBox.TubeOperator.defect",
+      "source_sha256": "7518e1d62434d803338d8658e9d02122bd483b5125eaec2483d136bdb6f4c805",
+      "olean_sha256": "18fcc7d183a1d56b25695a7054f2d876052877686d9ce7d7100984bdee52a24b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart": {
+          "source_sha256": "580fc939ed7e674672a3ca457ee3a7875a18eb22c82e24a4cd5fe2584e58b6d1",
+          "olean_sha256": "21b55df2affc64634141108dee7c063162ff42d03f8a7aa41902d0b481016420"
         }
       }
     },

@@ -88,6 +88,8 @@ Lean 已核准把同一参数向量代入三阶和四阶矩阵时，按张量因
 
 `ProjectedTensorBox.entry_mem` 和 `TensorEnclosures.checked_entry` 已核准带符号、重排后的各项张量求和仍服从逐项有理数包络。`DirectRateBudget` 已在四个原种子的发布半径和相位误差预算上通过修订后的标量收缩检查。真实法向变化界及各预测系数的逐种子绑定继续核验。[内核与公理回执](notes/fourier-physical-residual-graph.json)
 
+对实际种子 2346，`CenterJets2346.jac_origin` 和 `CenterJets2346.residual_origin` 已用发布的有理数区间核验中心法向缺陷界 ‖v‖/2048 与预测残差一阶界 ‖p‖/65536。`TubeOperator.defect` 已核准如何将预测点上的界与法向位移界合成整管算子界。三项定理均通过内核与三公理审计。[源码和回执](notes/fourier-physical-residual-graph.json)
+
 ## 12 月 4 日凌晨的本地验收点
 
 截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
