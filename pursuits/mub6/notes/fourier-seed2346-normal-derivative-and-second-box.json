@@ -1,0 +1,88 @@
+{
+  "seed": 2346,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Physical normal derivative along the predictor ray, operator norm from a verified spectral factor, and the exact centered arithmetic bound on the second projected coefficient given entrywise enclosure of its physical matrix.",
+  "proofs": {
+    "MUB6Joint.PilotBox.PhysicalRayDerivative": {
+      "theorem": "MUB6Joint.PilotBox.PhysicalRayDerivative.normal_action",
+      "source_sha256": "03b02d6d84fb529775bc18ed476c5e0cb2b4ae39dad72c73bc45bfc658aea661",
+      "olean_sha256": "b497d12f8ef0022d38995016e5e7051157211527e44ce2488860f381fa0d927a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.PhysicalRay": {
+          "source_sha256": "c3944622c1f4dfb3fa334c3162abccd972a2a60baf7ed1f15c4e8005654ed656",
+          "olean_sha256": "3d5ba135c0890d51bec14e93552792c926fa7bde225769aac3fc1cdd927d1877"
+        },
+        "MUB6Joint.PilotBox.QuadraticRayJacobian": {
+          "source_sha256": "3786ffaabb2edb61bb1c18284e3d0be0922fc8759339b66efabd01ed9953b960",
+          "olean_sha256": "03863137ecbcfcb55ddd622808069ede3e549c54cd429b84b15504a1cbc0ace0"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.SpectralBox": {
+      "theorem": "MUB6Joint.PilotBox.SpectralBox.operator_le",
+      "source_sha256": "38b752bdc9dc4db2acce9c2e7421b4c2a3a98130a65fd8d8d610a93a2564b874",
+      "olean_sha256": "b66ab391b30b48bd8e36323b0fdc71be6109a5bbe6e1dfbf2fc804db10eec5e3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.SpectralFactor": {
+          "source_sha256": "5d32030d0cbeeee6bef2801b26f25c01931ed8880ec275196cb161326e94f0f2",
+          "olean_sha256": "746fa58c646f9c10a1aa673a6ad0231dc6472772dad6055ab88da7e7074a71ea"
+        },
+        "MUB6Joint.PilotBox.TangentMatrixBounds": {
+          "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+          "olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CenteredBoxNorm": {
+      "theorem": "MUB6Joint.PilotBox.CenteredBoxNorm.norm_le",
+      "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+      "olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": {
+          "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+          "olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.CenteredSecond2346": {
+      "theorem": "MUB6Joint.PilotBox.CenteredSecond2346.norm_le",
+      "source_sha256": "bbf45e5e1e76be5f699822ba7cd90defd669bb72be2c3834655b0d6569e409ab",
+      "olean_sha256": "b5ab20d4d61471725835a4894fb2c8d00dad9a7d88fa72ff203a2b173c1c1d2f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      }
+    }
+  }
+}
