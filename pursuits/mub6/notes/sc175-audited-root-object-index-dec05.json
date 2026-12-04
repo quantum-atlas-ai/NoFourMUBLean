@@ -1,12 +1,18 @@
 {
+  "continuous_extensions": {
+    "Cell08_03": {
+      "file": "pursuits/mub6/notes/sc175-cell08-03-continuous.json",
+      "sha256": "c7859c1f307a9eda208dddf244545579f36d4cb4e1cd593fb5f2c8a440914f00"
+    }
+  },
   "continuous_receipt": {
     "file": "pursuits/mub6/notes/sc175-106-continuous-original-bars.json",
     "sha256": "5739df062b91107742ea0f88073f14ddd7864d9ba98cd0749dfd57df93dd8a87"
   },
   "counts": {
-    "audited_root_coordinates": 121,
-    "audited_words": 860944,
-    "roots_available_to_current_assembly": 118,
+    "audited_root_coordinates": 122,
+    "audited_words": 873951,
+    "roots_available_to_current_assembly": 119,
     "roots_consumed_by_current_continuous_cover": 106
   },
   "current_assembly": {
@@ -72,6 +78,13 @@
       "source_sha256": "fc50f20042fa5890881e667396b659e7ca8f45573107ce94e2af2c060042e9b3",
       "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_10",
       "words": 9525
+    },
+    "Cell01_00": {
+      "olean_sha256": "a29bd1784d478c94f3162d75a3fc8784ccd495f04b436ed8dc15a197c76f939d",
+      "owner": "primary",
+      "source_sha256": "0f4196d3e20e85dc08fa12923005fcb331926fc15420f47c4afda1fa21c2a061",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_0",
+      "words": 13007
     },
     "Cell01_01": {
       "olean_sha256": "805ae78f0b697fb6a4df1d6ee85c3b10f20d32a8581fef993539e090873338ca",
