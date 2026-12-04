@@ -198,6 +198,51 @@
           }
         }
       ]
+    },
+    "rectangles_2598": {
+      "scope": "enclose all 36 actual complex center entries of Fourier seed 2598",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Core",
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf",
+          "audits": {
+            "MUB6Joint.PilotBox.encloses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+              "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d",
+              "olean_sha256": "1f34cf6136777f3c36db59ddd8126f1981dd7d1d193af03910c582278292f658"
+            }
+          }
+        },
+        {
+          "module": "MUB6Joint.PilotBox.Seed2598",
+          "source_sha256": "7c7f170778c6fe6f4988116ac4ae7f1d9f21491cb8bc456b5a89f62d22a1044f",
+          "olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2598.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2598": {
+              "source_sha256": "4611f63c6ff8fc00a7c41f972dd749e840c66c8fcf1f2afb2deaf5a7d2f30c91",
+              "olean_sha256": "d79e5d0ada3267dc0e95812eb4e9da292ba338b24a9a827adf09acef504c34f4"
+            }
+          }
+        }
+      ]
     }
   }
 }
