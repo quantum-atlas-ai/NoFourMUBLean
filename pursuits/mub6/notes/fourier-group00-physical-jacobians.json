@@ -1,0 +1,79 @@
+{
+  "seeds": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "coordinate_radius": "1/131072",
+  "source_angle_traces_per_seed": 76,
+  "jacobian_rows": 30,
+  "jacobian_columns": 21,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "matched_research_source_sha256": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedReuse.lean": "397cc9bebde210f25c2b2c59a6681a2e64470755cdaa159d1da8d5a5f71d7a1b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TangentGramBounds.lean": "898bbd594446f442e95c10e3ed70dd68ac79e9781b641d2e51e8172202b061e8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransfer.lean": "97cdcfbfe6cb8ae51f1125005f92006281bd19d83431fef6010e876ff85d0f2a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasStoredJacobianGeometry.lean": "1949199d33337c350b3df14c3f1e7edf61856feaf1cda6bdb492606572d0212c",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFrozenBasis.lean": "816a698ec6fa15a9563834fe742df6fad0bf95c2de3fc2e50b7475a8db0fcfdd",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasFrozenBasisData.lean": "294c5735c14ec2c7e9a4ce0768f9e0afc66fe8c872b6c398e429e780ebc01092",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasStoredJacobian.lean": "072c8cc65d29f95ff8b7bc503de4767669635ec691863220951a6e952df0f54a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalGram.lean": "97e62f671554b1379e9330f6563aa91e3037cd303f86f1b4a728f2df18117e54",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasTrigTrace.lean": "cfd9705774687c2a80289dbe73ef57d8b9d9b061e2382fb0cf29a2fc0011635b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasRowPairs.lean": "be0468eb1e238e49bac756cd9316a9e2bddb61ea0c74292e3af413f506bc9a68"
+  },
+  "modules": {
+    "Stored2346": {
+      "theorem": "MUB6Joint.PilotGram.Stored2346.physical_gram",
+      "source_sha256": "f68aad3c87c3b710208b0234d92190ecfcd3f6692e9aa7d4915873bef15416a7",
+      "object_sha256": "e6fd6bc0ff48dad8194815914b30bac33390e3828d8bcd3050712f20ebfaf35a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Stored2569": {
+      "theorem": "MUB6Joint.PilotGram.Stored2569.physical_gram",
+      "source_sha256": "4b01f6838ea3bd3ed2ba0c4e4fd0ddd23e07dd8f1c2732c4aa737eab95ca9307",
+      "object_sha256": "8392638b4a8130eca94cd994d20b8f4ecc9a033acc67fcca66ecb4dc3faae2eb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Stored2598": {
+      "theorem": "MUB6Joint.PilotGram.Stored2598.physical_gram",
+      "source_sha256": "23073578305614d4cc1d6cafdaa15626907310618033ad7333ea8206c80903df",
+      "object_sha256": "cc70713a3e9316f47091a9944bb7279025710cbdb873f306b3ffee09bb448854",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Stored2634": {
+      "theorem": "MUB6Joint.PilotGram.Stored2634.physical_gram",
+      "source_sha256": "6f2c48352a7c28658085e4e57a4f94e498b5e7574e28f687b47e3863fba0626e",
+      "object_sha256": "3d391bdd41489a21cf7482065a025c8bd6b4aea3aba1dcd6a1d0b0a49cbe4f29",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Group00": {
+      "theorem": "MUB6Joint.PilotGram.Group00.centers",
+      "source_sha256": "32c8ec2bcc977867878792797824440c9cde0eb1b400efd47559b95627f1d07e",
+      "object_sha256": "a7c63a5d5404a1b0c852cb5fd4289269ef461f3ca50b02b829a97de579a0f7b5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

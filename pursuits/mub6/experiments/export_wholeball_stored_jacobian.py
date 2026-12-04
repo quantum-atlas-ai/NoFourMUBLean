@@ -12,8 +12,12 @@ SCALE = 2**16
 D = 2**84
 
 
-def data():
-    raw = load_cert(ATLAS)["seeds"][0]
+def data(raw=None, *, jacobian_scale=1, left_denominator=64):
+    """Return a dyadic left preconditioner for the rescaled physical Jacobian."""
+    if raw is None:
+        raw = load_cert(ATLAS)["seeds"][0]
+    if jacobian_scale <= 0 or left_denominator <= 0:
+        raise ValueError("the Jacobian scale and preconditioner denominator must be positive")
     p = [F.from_float(float.fromhex(x)) for x in raw["P"]]
     pairs = list(combinations(range(6),2))
     angles = [[p[6*i+k]-p[6*i]-p[6*l+k]+p[6*l] for k in range(6)] for i,l in pairs]
@@ -37,10 +41,10 @@ def data():
     mt = list(zip(*scaled))
     gram = [[sum(x*y for x,y in zip(a,b)) for b in mt] for a in mt]
     inv = invert(gram)
-    left = [[round(64*sum(x*y for x,y in zip(a,b))) for b in scaled] for a in inv]
-    defect = [sum(abs(F(i==j)-sum(F(x,64)*y for x,y in zip(lcol,mcol))) for j,mcol in enumerate(mt))
+    left = [[round(F(left_denominator, jacobian_scale)*sum(x*y for x,y in zip(a,b))) for b in scaled] for a in inv]
+    defect = [sum(abs(F(i==j)-sum(F(x,left_denominator)*jacobian_scale*y for x,y in zip(lcol,mcol))) for j,mcol in enumerate(mt))
               for i,lcol in enumerate(left)]
-    if max(defect)>=F(1,3) or max(sum(map(abs,r)) for r in left)>320:
+    if max(defect)>=F(1,3) or max(sum(map(abs,r)) for r in left)>5*left_denominator:
         raise ValueError("preconditioner does not meet the robust Gershgorin test")
     return p,pairs,angles,unique,traces,bare,left
 

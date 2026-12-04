@@ -133,6 +133,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 原版 SC175 的四个连续相位分片已用源记录的四项半径和算子界封闭。定理 `covered_at_bars` 只要求输入相位在对应子区内并满足相位归一化。[几何回执](notes/sc175-four-continuous-slabs.json)
 
+四个原 Fourier 种子 2346、2569、2598、2634 的冻结法向 Jacobian 已通过 Lean 4.35。`Group00.centers` 给出四个中心的 Gram 正定、行列式非零和规范左逆；`Group00.neighborhood` 将同样结论推广到每个相位分量扰动至多 $2^{-17}$ 的盒。内核构建与三公理审计已通过，四份种子源码可从归档输入逐字节重建。[源码和公理审计](notes/fourier-group00-physical-jacobians.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
