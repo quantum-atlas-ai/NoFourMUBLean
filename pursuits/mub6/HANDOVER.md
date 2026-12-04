@@ -107,6 +107,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 种子 2346 的两个原始侧盒已推出全部 36 个复矩阵条目的实、虚部二进有理数包络，每个坐标的误差上界为 2⁻²⁶。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
 
+四个 Fourier 包络已接入同一输入矩阵的 SC175 相位分类。`group00_admissible` 为每个包络中的 Hadamard 构造等价代表及满足四项原界的扰动。`group00_windows` 对四个已验相位子区中的每个归一化相位，给出该代表上的排除或一个原始标签。两个定理均不要求调用者提供证书，整球的 quartet 排除仍需剩余分片及物理边检查。[定理与回执](notes/fourier-group00-stagec-physical-windows.json)
+
 ## 上一轮交接时的结果
 
 | 范围 | 已核验的结论 | 待完成 |
