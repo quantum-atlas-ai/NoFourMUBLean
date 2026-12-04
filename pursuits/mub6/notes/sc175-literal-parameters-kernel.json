@@ -1,0 +1,66 @@
+{
+  "source_sha256": "22a53e2258eecbb351daa49055c08a578b516882724e33b4ee1b903e5495c8fe",
+  "olean_sha256": "a6de02782dbb3b9a71a292e9f7f9490f49e234e4616fa797aff2cf7950dadf0b",
+  "axioms": {
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.scalar_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.nonnegative_bar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.level0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.level1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.level2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.level3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.col0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.col1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.col2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.AuditLiteral.col3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "scope": "The ten closed rational statements for the original SC175 parameter table. These are the scalar bounds, the nonnegative published radius, the four level checks and the four column inequalities.",
+  "pinned_source": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "module": "KernelAtlas.SC175Replay.LiteralParams",
+  "retained_source": "pursuits/mub6/sources/no-four-mubs/sc175/LiteralParams.lean",
+  "replay_module_path": "KernelAtlas/SC175Replay/LiteralParams.lean",
+  "exact_rational_cross_check_sha256": "a782b07f0d439aeeab6aa7846b5fae21d27008e5f5317ded0073b2b728205708",
+  "checkpoints": [
+    "935fb012b696f7de9fa89fd8466402f32d2d361772e6777e57173bce86020359"
+  ]
+}
