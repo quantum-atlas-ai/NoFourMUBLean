@@ -20,5 +20,81 @@
     "MUB6Joint/PilotBox/MixedChannelData2346.lean": "ef855f381b12106c36ef4ad4cbb4d8e84dbfd745c83e194e7de1e80cd930b968"
   },
   "arithmetic": "exact rational",
-  "lean_proof_replay": false
+  "lean_proof_replay": false,
+  "kernel_original_coefficients": {
+    "scope": "The original physical predictor before subtracting the published affine target predictor.",
+    "checks": {
+      "winding_endpoints": 8,
+      "linear": 16,
+      "quadratic": 40,
+      "inverse_entries": 16
+    },
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "modules": {
+      "MUB6Joint.PilotBox.Cap2346Subdiv.Origin": {
+        "source_sha256": "5b1f049b5891f4cb12552d4a21acc24202251b8b10a1a29806672ff570dc4ce1",
+        "olean_sha256": "ee453deb671ac0967d58d2dae2e3ce23be9f158a206c80d215382df69ad595eb",
+        "trace_sha256": "fa911603f3ced76852cca04b20c38052f53b6f4207ab5da1e77a180cc0a38bc7",
+        "declarations": [
+          "MUB6Joint.PilotBox.Cap2346Subdiv.origin_fits",
+          "MUB6Joint.PilotBox.Cap2346Subdiv.target_inverse"
+        ],
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Data": {
+            "source_sha256": "a9800af0275a29f325f56150dd77e953efa47c3c3151a123806d39917c7c595b",
+            "imported_olean_sha256": "436093d0e8937debbef2dfeb6e392709ac46ccdd6d4d49b73da0cb65154a60b8"
+          },
+          "MUB6Joint.PilotBox.Cap2346Output": {
+            "source_sha256": "925ccae94c055205f2f3b42c776b5ca1ebb015fb56a09f48aecdab28e0011481",
+            "imported_olean_sha256": "719ec6a7f9b50b17d666e42d301ee731a046c50e48626b1ddd30c5f2b97d5042"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+            "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+            "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+          }
+        }
+      },
+      "MUB6Joint.PilotBox.Cap2346Subdiv.Linear": {
+        "source_sha256": "d6f10c5383e69bd0fa18ceeddc94139f29b435e7e8dc5393a1f9c6d2f393bfd8",
+        "olean_sha256": "87ceedeeb9db4f21debb099bd5e90b2ff184b24bd2ba8b147e94503a85f3e8c8",
+        "trace_sha256": "0df7fdf1dadfd3e97a74c0644f9d120c62f7a8aa8daadf2c66e99d9eba204771",
+        "declarations": [
+          "MUB6Joint.PilotBox.Cap2346Subdiv.linear_fits"
+        ],
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Origin": {
+            "source_sha256": "5b1f049b5891f4cb12552d4a21acc24202251b8b10a1a29806672ff570dc4ce1",
+            "imported_olean_sha256": "ee453deb671ac0967d58d2dae2e3ce23be9f158a206c80d215382df69ad595eb"
+          },
+          "MUB6Joint.PilotBox.TangentControl2346": {
+            "source_sha256": "af159b24e6000df8823b5aea15156822e2a92c07df75188b64126eb8edf953ee",
+            "imported_olean_sha256": "7cf5d747f6c4b567c6aeebbde78d031045e62dff39ab9e985627f3995142f45a"
+          },
+          "MUB6Joint.PilotBox.MixedChannelCheck2346": {
+            "source_sha256": "62afd70f4ff160a48a9a20521617f353eb43efc6f2d0e32f5e967b244dcc0873",
+            "imported_olean_sha256": "913926a2e0b766f1cd03e09ef5e5d824c1a032719001f9476d8bacbe30490062"
+          }
+        }
+      },
+      "MUB6Joint.PilotBox.Cap2346Subdiv.Hessian": {
+        "source_sha256": "f640cc560e4e1fefb824bf281bb55fab07388d9c7e7c147e7c6c1fd4dab5d557",
+        "olean_sha256": "bc38bed5aceefcb994f3538e356256c8556162d53692a021916880c7cc91dd24",
+        "trace_sha256": "9f1db56835ff4650edec3a43ec4c629d2978722213f3a45699fda4b0d913c84b",
+        "declarations": [
+          "MUB6Joint.PilotBox.Cap2346Subdiv.second_fits"
+        ],
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Origin": {
+            "source_sha256": "5b1f049b5891f4cb12552d4a21acc24202251b8b10a1a29806672ff570dc4ce1",
+            "imported_olean_sha256": "ee453deb671ac0967d58d2dae2e3ce23be9f158a206c80d215382df69ad595eb"
+          },
+          "MUB6Joint.PilotBox.PackedQuadratic2346": {
+            "source_sha256": "65889d1116afbbeeb54b17be70ee15594642df7c6ef0dc6a03818bce3e6cf3f6",
+            "imported_olean_sha256": "5e6983786d2629931fbbd2928b39e1f6f8cbb76bfc4a6c5753f5a7067b4c6928"
+          }
+        }
+      }
+    }
+  }
 }
