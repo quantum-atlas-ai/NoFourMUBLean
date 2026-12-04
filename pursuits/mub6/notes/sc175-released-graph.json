@@ -22,5 +22,16 @@
   "portable_target": "KernelAtlas.X.SC175.ColorCertificate.Released",
   "materializer": "pursuits/mub6/sources/no-four-mubs/materialize_sc175_windows.py",
   "reproduced_graph_modules": 177,
-  "graph_source_manifest_sha256": "b53f945149dffdab87e5179943d8e174a3499553b16c5adcb1a135b76bfd927f"
+  "graph_source_manifest_sha256": "b53f945149dffdab87e5179943d8e174a3499553b16c5adcb1a135b76bfd927f",
+  "released_label_preflight": {
+    "source_revision": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "frozen_source": "kernel_atlas/lean/KernelAtlas/X/SC175/L2Data.lean",
+    "source_module_sha256": "c9756ccc2925c0fa80e57c7f7b648c3d55a843631fb392380791fe8fbd7743ba",
+    "published_label_list_sha256": "2eab40baacb4c4b96942fdc4d18a8dcf2340a54987f5cb5e5f7636482b2d463c",
+    "published_labels": 408,
+    "maximum_radius_numerator": 54144546,
+    "common_radius_denominator": 1073741824,
+    "integer_margin": 532296364,
+    "method": "Byte-for-byte match to the published list, followed by exact integer comparison of the label radii."
+  }
 }
