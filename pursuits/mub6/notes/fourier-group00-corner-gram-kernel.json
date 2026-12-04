@@ -1,0 +1,321 @@
+{
+  "scope": "Lean checks of the original caps and exact rational affine predictors. The named conclusion is valid for any residual meeting its rational budget.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "arithmetic_replay": "pursuits/mub6/experiments/replay_group00_corner_bounds.py",
+  "lean_shard_generator": "pursuits/mub6/experiments/export_group00_corner_bounds_lean.py",
+  "verified_seeds": {
+    "2346": {
+      "replay_input_sha256": "cc268af721dde9c64196069b3334463748c15db81eccd841fce1dc2a67e3038f",
+      "root_source_sha256": "5ab5ccd32511a223a1c9e47b447edb08fe6a9a0f03248d28cd9d2ff6d18af19f",
+      "root_olean_sha256": "0211d1efc0d29f7cd77de6fd80fed5e3103ca02912ecaa1d4f17a3287ced53b4",
+      "checked_caps": 57,
+      "checked_bounds": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "Part00": {
+          "source_sha256": "9d63eec2e35c34ac8b295c3cdd28518f03be2a06ae5077f3261f2273e8d3041c",
+          "imported_olean_sha256": "f3345f3613300c1be6edfd135d5fbe0b4891d1b1e82d4c05f14a7404d6c00e9d",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap000.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap000.Distance.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap001.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap002.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap003.Target.perturbed_inside"
+          ]
+        },
+        "Part01": {
+          "source_sha256": "908c27a2be69dd472da30a7d548508484732307db1f823ca88ecd1a0ddaae917",
+          "imported_olean_sha256": "790b312e408e2a9cb302b9f174f321ff7778082fe05bd57253b0a20bd03778de",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap004.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap005.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap006.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap007.Target.perturbed_inside"
+          ]
+        },
+        "Part02": {
+          "source_sha256": "65d099cd5bbebeda0c3a02270c53c97a9b26d8a7f1527c2b252ae370b2970ca1",
+          "imported_olean_sha256": "4f76a1a6bef65db791867093131430b8805a95782dd1719d8a1660925ad04e08",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap008.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap009.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap010.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap012.Target.perturbed_inside"
+          ]
+        },
+        "Part03": {
+          "source_sha256": "4867bed283d535aa1d6532f947cb1ee2344cbd97e98e0e6a05d6d6d9773cfe5b",
+          "imported_olean_sha256": "a571ee51ea2dedba903773948db766d2bcad28cae95e2ec19266c3991887666f",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap013.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap014.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap015.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap016.Target.perturbed_inside"
+          ]
+        },
+        "Part04": {
+          "source_sha256": "e6a86e82672686bc8cf6652e12b3f7d816bb308ab09f8ec9bb6aeb957ec095ad",
+          "imported_olean_sha256": "a2407fc115af020b970fd2435bb61fb22314e561d74bf2e5223f763be80c0ec8",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap017.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap018.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap019.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap020.Target.perturbed_inside"
+          ]
+        },
+        "Part05": {
+          "source_sha256": "de9344adeeb6a7ed13d7178d05efdd4c84426599370ba62b6f77bd50bf725eef",
+          "imported_olean_sha256": "b533d30843a67b51ad90881732b7d5e7bc7572ef8b21cafed626b6499c023d2b",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap021.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap022.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap023.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap024.Target.perturbed_inside"
+          ]
+        },
+        "Part06": {
+          "source_sha256": "40c35baa34429ff7c7c7de22a935cf8f8b621b24faca20123f014481104df926",
+          "imported_olean_sha256": "319c302b17b620b7ad0dd740289b5e27e4138d5312ded2eef0756a94c7977400",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap025.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap026.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap027.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap027.Distance.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap028.Target.perturbed_inside"
+          ]
+        },
+        "Part07": {
+          "source_sha256": "22cc96efb3e8ee61b58e4afae3b9503ccd2ea9b1f921d719fa5c634c31b5de8f",
+          "imported_olean_sha256": "323ad52f857dc30de1e261dee689aa683e98ecc2d5cab74f4212faf594df1054",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap029.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap030.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap030.Distance.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap031.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap031.Distance.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap032.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap032.Distance.perturbed_inside"
+          ]
+        },
+        "Part08": {
+          "source_sha256": "14a619c4491000ccb3ff9965e88e344bdbb3b5efbcf3f372d1fd6cd0f06bc579",
+          "imported_olean_sha256": "f59115e230f45c92adf702223d146f7d50894b07ef604bce2600004f5b88e786",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap033.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap034.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap035.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap036.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap036.Distance.perturbed_inside"
+          ]
+        },
+        "Part09": {
+          "source_sha256": "8cbbd2d2afd5cadc7bf3b65fbb81a19b01fd57cbc9f34a1750c8d05a9e437605",
+          "imported_olean_sha256": "8ce67d6c80bff4830d12192010ad28703b3fcf38c9d80ccd5f98e104088cc7fa",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap037.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap038.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap039.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap040.Target.perturbed_inside"
+          ]
+        },
+        "Part10": {
+          "source_sha256": "8992eaa34d35d66a2fd71f57cfa907da48bb0944d1a0113f81d27dfefc610631",
+          "imported_olean_sha256": "325f89c25a17ec41178e47ba3be1de57d029ee51a9462f79e80efd0b0f8a64bd",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap041.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap042.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap043.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap044.Target.perturbed_inside"
+          ]
+        },
+        "Part11": {
+          "source_sha256": "8b5fa052ab61151f70e1a3439b0a7b818bb5eb43eef64cdd1a4a89ce0a3935e4",
+          "imported_olean_sha256": "c21783960db207451f3a018f106615ca2b8a814663cd3a6705189427bb5b479e",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap045.Parameter.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap045.Distance.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap046.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap047.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap048.Target.perturbed_inside"
+          ]
+        },
+        "Part12": {
+          "source_sha256": "8c4760b9b83d2251844744b1f11e3b34793076e14dc69773cae373358aab305b",
+          "imported_olean_sha256": "a18980f76a24d755e8caaa581396251fead19e63ca5d7882076276c930e99342",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap049.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap050.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap051.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap052.Target.perturbed_inside"
+          ]
+        },
+        "Part13": {
+          "source_sha256": "79a86369a8473c9245236ad633dff0ad963c66226f8c832c96e30e2acb19c321",
+          "imported_olean_sha256": "b4cc592576071110d56ccc933470d4fb482446060fcd2b169856a6f731e20401",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap053.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap054.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap055.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap056.Target.perturbed_inside"
+          ]
+        },
+        "Part14": {
+          "source_sha256": "292c55006e6c907389c1e09da8c3fc2d4229c1a2d7ba2c7df8d1d39c696e4be5",
+          "imported_olean_sha256": "cf5df6f5df14b836c6962b42407ebb389e26588614d5776c7fcc12cf340ee6c2",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Cap057.Target.perturbed_inside"
+          ]
+        }
+      }
+    },
+    "2569": {
+      "replay_input_sha256": "005421f7481dbe3bd525ffb3a9599c640d46a6e7d18ffdac555458c64bbe12c6",
+      "root_source_sha256": "c51cdb2b4a43b694f3cc8e9501bd6e18e8fb26f4e66d7c299df33681e8dcad59",
+      "root_olean_sha256": "6a9c2721efdf4556acbc9e126ad8825dddb48e77fe5e808182670080e9264db7",
+      "checked_caps": 52,
+      "checked_bounds": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "Part00": {
+          "source_sha256": "c9e4c6d321d56c9fd3bde085e6b26578ca221afe1bf27f9c8e39a7be6b3435ad",
+          "imported_olean_sha256": "2a7be0494aa2d5f5c634ea9292ad69ba585def8b6d70f25cea54e1f4da150307",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap002.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap004.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap005.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap006.Target.perturbed_inside"
+          ]
+        },
+        "Part01": {
+          "source_sha256": "6d0f4934ef3a664881b3cb26985c91fc0df7ec06bea3e94dcf3f69c1a6523be2",
+          "imported_olean_sha256": "451bc3fe44f1fac119c2adf44e835c005d28dd54d876c9ed32c7ea55715fa23b",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap007.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap008.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap009.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap010.Target.perturbed_inside"
+          ]
+        },
+        "Part02": {
+          "source_sha256": "76e35aaf45923040575d7378dbdea113a7186082de67eebdb4cdd761fcbfbf1a",
+          "imported_olean_sha256": "b8f356c22b79189ed39e4aa93d372bc0e500a832cd666877479b1345d7b82c65",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap011.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap012.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap013.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap014.Target.perturbed_inside"
+          ]
+        },
+        "Part03": {
+          "source_sha256": "8a1829f493f9258e1abf714f468606d7321d7ec3c083a563cbdbc520474f42ee",
+          "imported_olean_sha256": "ff33a9e3e88e27249d9be69a6b81fa8134455ddb8962e9a719006ac8478fa933",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap015.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap016.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap017.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap018.Target.perturbed_inside"
+          ]
+        },
+        "Part04": {
+          "source_sha256": "8fdea22a1d74e4b9e55eb54b5334809fdbed5ce0ea7da70246f8874abbe0ece7",
+          "imported_olean_sha256": "3b2091394301b43274a1b2f48ece50431d096b76de55e6dd7f5de355a898d9f1",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap019.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap020.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap021.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap022.Target.perturbed_inside"
+          ]
+        },
+        "Part05": {
+          "source_sha256": "9900a1a727d7e78ee334acb03e0b5b74d273be75b06367a22f796f5603ac5f44",
+          "imported_olean_sha256": "a29db6332b4df7cecced92b2d9597b3199e920b1a9dde1843208c19cb370a242",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap023.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap024.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap025.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap026.Target.perturbed_inside"
+          ]
+        },
+        "Part06": {
+          "source_sha256": "0d44b48a9c6b87d87d69fad38e870aa46f7b4d4c4a58890b4bd04f313552ca6f",
+          "imported_olean_sha256": "18e73ae0771617443a70bb674f2cf958b887ae369992a8e4986cc03ea48dd569",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap027.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap028.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap029.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap030.Target.perturbed_inside"
+          ]
+        },
+        "Part07": {
+          "source_sha256": "542af9f2ac358d24f1f82a8063daeffd8cdc85421ec51dbd428fb3731d36e613",
+          "imported_olean_sha256": "5ce48975d8ae5c9f6dd68318fd70fdf6f99443c9449d171a1930639bf2035533",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap031.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap032.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap033.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap034.Target.perturbed_inside"
+          ]
+        },
+        "Part08": {
+          "source_sha256": "733fc58bc0e9d3875bf49facff213fb6ed79bed0a8b37d9bb241b292c22973e8",
+          "imported_olean_sha256": "b89ea9708e7f43bcd574eb26ce2f2c435d5b6a5268483e004e5f59367eab4fd2",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap035.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap036.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap037.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap038.Target.perturbed_inside"
+          ]
+        },
+        "Part09": {
+          "source_sha256": "f782c37a5cc76e0d3740e32de4676fee0cf0a47e317d4dd9f9be5f8ef95b3b0c",
+          "imported_olean_sha256": "7119eea221864e185b03ea064ebaf34e5746d4c794cbe6c4730711e2bd82c88d",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap039.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap040.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap041.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap042.Target.perturbed_inside"
+          ]
+        },
+        "Part10": {
+          "source_sha256": "fff1073dae87222c1c2a685a99c7c813ec17ee64359dbf4c7235616f0d64a701",
+          "imported_olean_sha256": "f53037b0f939db4bd8ffc81d9f98546128e33072d29970c705b3e8e86dca2e69",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap043.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap044.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap045.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap046.Target.perturbed_inside"
+          ]
+        },
+        "Part11": {
+          "source_sha256": "2d26aa2dc256a3021f672cb25fddf4bcbe9c198c612315cc00753b3063b68a25",
+          "imported_olean_sha256": "d436f51f61b46de25d033a145b16a7fa3fbf16af0aec641aa3f06778cbfc465a",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap047.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap048.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap049.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap050.Target.perturbed_inside"
+          ]
+        },
+        "Part12": {
+          "source_sha256": "41e5bdbaaf25ff340ee6e84b41afc293b9b92fb6a398afc5e1a046891e83591e",
+          "imported_olean_sha256": "16ff7c03bbe0c6e5b4ab36e6d469cf915ec7cb552f8e8fed8dd8c9f212c2b374",
+          "audited_declarations": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap051.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap052.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap053.Target.perturbed_inside",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2569.Cap054.Target.perturbed_inside"
+          ]
+        }
+      }
+    }
+  }
+}

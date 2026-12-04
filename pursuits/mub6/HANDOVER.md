@@ -183,6 +183,8 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 四个 Group00 原球冠中的 154 个 T1 和 7 个 T3 已按固定原证书完成 224 位区间重放。从这些结果提取的 168 个有理 Gram 分解已逐项复算，其中每个 T3 分别核对参数界和相位距离界。真实相位的余项界和定向仍须接入 Lean。[重放与精确复算回执](notes/fourier-group00-corner-arithmetic.json)
 
+Lean 已从原证书输入验证种子 2346 的 57 个非线性球冠和种子 2569 的 52 个非线性球冠，共 116 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
+
 四个 Group00 原种子的混合项、三阶和四阶余项以及二阶雅可比项，均可先在 30 个物理 Gram 通道中计算，再施加同一个左逆。精确整数复算逐项核对了 124,320 个投影后的中点和外包络。2346 的分行 Lean 检查和四个原闭球的几何接合已送验。[复算回执](notes/fourier-group00-factored-interval-replay.json)
 
 原 SC175 参数表的十组闭合有理数命题已通过 Lean 内核。回执涵盖标量界、发布半径非负、四层参数条件和四列不等式。每组公理闭包均为 `propext`、`Classical.choice` 和 `Quot.sound`。几何层的 `T2ParOK cfg pq t2cfg tq2` 正在接合。[源码](sources/no-four-mubs/sc175/LiteralParams.lean) · [内核回执](notes/sc175-literal-parameters-kernel.json)
