@@ -84,6 +84,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 2346 的第 1 个球冠通向 2711。已直接从待编译的 Lean 源码数值复算 8 个常数端点、16 个一次系数、40 个二次系数，并逐项核对原球冠的仿射预测和二次相位网格。实系数夹逼与物理预测差的 Lean 接合正在构建。 [源码数值与算术回执](notes/fourier-2346-cap1-lean-coefficient-inputs.json)
 
+按已入 Lean 的三阶矩阵重算时，原 (13806) 的范数预算无法由整张加权矩阵的 Frobenius 界给出。对真实发布球冠改用四个三次多项式的有理数分箱后，1,621 个节点足以在命中球冠的单位方向上证明同一个 (13806) 上界。该证书使用 `ProjectedCubic2346` 和 `Cap2346Output` 的实际数值，仍待 Lean 回放与物理余项接合。 [精确算术回执](notes/fourier-2346-cap1-weighted-cubic.json) · [复算程序](experiments/check_fourier_cap_weighted_cubic.py)
+
 种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
 
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
@@ -240,6 +242,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 显式参数版 `stage_from_cover` 已在 Lean 4.35 通过内核和三公理审计。它用原发布半径、408 个标签及全部 83,436 对物理检查构造 Stage C 证书。实际导入的有序物理边、原图着色和标签尺寸对象与既有回执一致。同一构建环境中的 `parameter_check` 已提供精确切向参数，`covered_at_bars` 已证明由全部原根分片推出发布半径上的连续覆盖。接成无参数的 SC175 证书仍需全部 144 个原根分片。[源码与实际导入回执](notes/sc175-ordered-physical-pairs-and-stage.json)
 
 真实 Gram 方程的三个整球接口已通过三公理审计。`QuadraticJacobian` 识别原二次预测曲线的法向矩阵及其一、二阶作用，`TubeJacobianRate.norm_le` 将射线导数界与法向差分界组合，`NormalRootSize.chart_size` 从真实投影残差控制校正根的大小。逐球的算子和余量仍须代入。2346 的 `center_gauge_tighter` 另将实际中心的水平相位误差上界收紧至 `1/480000`，供通向 2711 的原球冠转移调用。[声明与实际导入回执](notes/fourier-physical-residual-graph.json)
+
+原边球 F6-012 的 31 条增广方程已在 `70cd56c9` 锁下通过精确的一阶和二阶系数检查。两个汇总定理和全部 62 条分行结论通过三公理审计，实际导入对象已逐项核对。真实 Gram 余项与整球连续覆盖仍待接合。 [具名定理和导入对象回执](notes/fourier-edge-augmented-jets-kernel.json)
 
 原边球 F6-012 的 144 个相位框架系数与 16 个参数系数已从固定发布快照导入 Lean。内核核准参数矩阵非奇异、半径次序和框架平方范数界，三条声明均通过公理审计。独立有理数重放还检验了原点全部 31 个增广方程的一阶、二阶等式。原整球解析延拓及其边界转移仍待核验。[源码和回执](notes/fourier-edge-radius.json)
 

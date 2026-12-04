@@ -1,0 +1,413 @@
+{
+  "source": "F6-012",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "linear_rows": 31,
+  "quadratic_rows": 31,
+  "actual_root_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Data": "3dccf2541fc58dc6b9fcc3bf80e4acb9b9ce8bde96918869a1fab0f9b6f70612",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part00": "d3aedecadbdaa9aa137b52f1037a21a8a7e141cdf79b40f4810c398fde20ff8c",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part01": "e9e9e7776d6e24ca2211043915d419c934034ade52e8eb1a256d82494148d2d0",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part02": "ad52f6c3a55c23a4df8879bf240a7542476a6fe95d353c3ef9e411b728d15fe3",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part03": "de9696f27350055873bfb226e3ce77ac61c2920cf121a040b9633941d76c53d3",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part04": "e4044b9d968efa55554edb4639befae34f719ba996a8da00ea0270b3c5583e90",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part05": "2c51a33402a133340d32a43c41856ba7be0d8ef94d900d2623e7e87b87544d28",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part06": "26f6619c03d87828ca952aa8189f500b8f06b3c098bfe4999429aff57849a017",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeJets.Part07": "8796c91fc35017c7a1321fd3d30475b2fe001202df9f35eeb2b85405b456687c"
+  },
+  "published_edge_data": {
+    "source_sha256": "adae23c1b5361664e2254c06345cb68c3ea489e8f70d3cc868017edd253e8c5f",
+    "imported_olean_sha256": "757a00b5bf4f85f5b55e272cee5b354577528d404a5271bf28b9e9466e10abb0"
+  },
+  "modules": {
+    "All": {
+      "source_sha256": "7d3ece14ac7452d4889511c105486867a903b0ac2d4962fc586bdd51974e501b",
+      "olean_sha256": "b2c9d3449b23c5eed67d1ad385d681e64de84f2333b488ba97bd84b69781cd45",
+      "trace_sha256": "5a3aa55d70f6d2dc281caf894e7f834d30ca019b8ac292dc26e83e46d68796f5",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.second": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Data": {
+      "source_sha256": "c16bd9b31c764d1714d4ea2108a6a34f5cf81a1f93d8990291841a4583028c70",
+      "olean_sha256": "3dccf2541fc58dc6b9fcc3bf80e4acb9b9ce8bde96918869a1fab0f9b6f70612",
+      "trace_sha256": "f3a33161e2d158421d6768240c33aa0ca9aea737426bc430108910ee49bf0404",
+      "axioms": {}
+    },
+    "Part00": {
+      "source_sha256": "cf94b05be50e559ff0ef231aaba4c8ee2b442b258e4dd0f662be620435e47cd3",
+      "olean_sha256": "d3aedecadbdaa9aa137b52f1037a21a8a7e141cdf79b40f4810c398fde20ff8c",
+      "trace_sha256": "55d91e707cf9a7b31b34e5eab00fee6ebefb2e569079449542bd035318886127",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin00": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad00": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin01": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad01": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin02": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad02": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin03": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad03": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part01": {
+      "source_sha256": "a9a2504e1e324ccc6b127bf0db57be0530f8cda84f1f80f0364b81f9ebb8885e",
+      "olean_sha256": "e9e9e7776d6e24ca2211043915d419c934034ade52e8eb1a256d82494148d2d0",
+      "trace_sha256": "65b84fddaedede8192fa054f28486ca35e826e5bdd3050e69874b22bd808f2fd",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin04": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad04": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin05": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad05": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin06": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad06": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin07": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad07": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part02": {
+      "source_sha256": "49efe5dd3a336ace860f30a24df6f0e2a6e16b3fdb35ba1060e21cf8deb00181",
+      "olean_sha256": "ad52f6c3a55c23a4df8879bf240a7542476a6fe95d353c3ef9e411b728d15fe3",
+      "trace_sha256": "bf1e1053f55b6028bf72307603595e30377a12ab57183002145cc321f0268316",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin08": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad08": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin09": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad09": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part03": {
+      "source_sha256": "bbe19d7f6d728a1d6eb3b3e72babc81c7c5dc000fac8db3b5c0db7ff972fb117",
+      "olean_sha256": "de9696f27350055873bfb226e3ce77ac61c2920cf121a040b9633941d76c53d3",
+      "trace_sha256": "734d44a6745590fd3b1bbf0b14e47a32163c71ac5b664ccfc809352256aac8d2",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin14": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad14": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin15": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad15": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part04": {
+      "source_sha256": "14e408e6ea2714b0cf99eaadc82925ecd677dc46a69b0a3ee7bfe322dfb39a94",
+      "olean_sha256": "e4044b9d968efa55554edb4639befae34f719ba996a8da00ea0270b3c5583e90",
+      "trace_sha256": "6fa7786888b0b50f65c4f04ce2d44ccf7a16f550c858125ee7035fceb7b6b3d9",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin16": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad16": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin17": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad17": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin18": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad18": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin19": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad19": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part05": {
+      "source_sha256": "ae1be8be8c3aad6d3ce51cd5dafde92eac9d83bf000f8f8df006ff6968f9c022",
+      "olean_sha256": "2c51a33402a133340d32a43c41856ba7be0d8ef94d900d2623e7e87b87544d28",
+      "trace_sha256": "67853a3a713b121e6cdb76c13bf80505541000be901f172b55d6d305a3a43b3b",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin20": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad20": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin21": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad21": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin22": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad22": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin23": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad23": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part06": {
+      "source_sha256": "0edf20d29350ad491012a7a4fa905626467192a155957577a08e075ea8f2c47e",
+      "olean_sha256": "26f6619c03d87828ca952aa8189f500b8f06b3c098bfe4999429aff57849a017",
+      "trace_sha256": "5c46323a20e3702bfd36abce8d097697fde1c468747b3a42716061f318f44112",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin24": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad24": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin25": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad25": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin26": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad26": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin27": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad27": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "Part07": {
+      "source_sha256": "7aaf3d660a3ab75739d45c05282739fd2471df2061fdfb96ba1962cca060ebb4",
+      "olean_sha256": "8796c91fc35017c7a1321fd3d30475b2fe001202df9f35eeb2b85405b456687c",
+      "trace_sha256": "8bd70c49db5ee55abcb598a2c07a89b80e023b2587ea1cb41be1218231f8512a",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin28": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad28": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin29": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad29": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.lin30": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeJets.quad30": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  }
+}
