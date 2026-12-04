@@ -12,7 +12,7 @@
 
 本分支以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
-截至该研究提交，SC175 的三套整数回执按发布坐标去重为 64/144 个窗口、208,001 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 117/144 片，37 片原几何构建与 97 片独立整数验证重合 17 片。Tao 的具名回执已接到第 40 批，M48 连续覆盖 `[0,294912)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的三套整数回执按发布坐标去重为 64/144 个窗口、208,001 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 123/144 片，37 片原几何构建与 103 片独立整数验证重合 17 片。Tao 的具名回执已接到第 40 批，M48 连续覆盖 `[0,294912)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
 
@@ -81,7 +81,7 @@ SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35
 
 原版 SC175 连续定理 `PilotSlabs.covered` 已在 Lean 4.35 通过三公理审计。对第一、第二根坐标为 (0,0)、(0,1)、(0,2)、(0,8) 的四个相位子区，只要算子与半径满足原定理的界，区内每个实相位向量都满足发布的 Stage C 覆盖结论。四个原始物理判定及其导入对象已核对。这些坐标编号的是相位树子区。四个种子球的局部排除仍等完整半径定理。[连续定理](sources/no-four-mubs/sc175/PilotSlabs.lean) · [原始输入与输出](notes/sc175-four-continuous-slabs.json)
 
-首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。97 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
+首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。103 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
 
 四个 Fourier 种子的原始中心闭球已经给出完整的六阶复 Hadamard 矩阵。Lean 核验了每个元素的模为一、左右 Gram 矩阵均为六倍单位阵，以及八个有向侧解在中心邻域的解析性。[十二个定理及输入回执](notes/fourier-group00-physical-solutions.json)
 
