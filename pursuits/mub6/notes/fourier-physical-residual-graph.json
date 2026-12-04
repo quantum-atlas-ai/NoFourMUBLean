@@ -1,7 +1,7 @@
 {
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate. Exact reindexing of cubic and fourth-order matrices on repeated input. The mixed Gram tensor for the first derivative of the normal action along the physical predictor. Exact unit-modulus weights and the zero constant term at a genuine Hadamard center. Rational enclosure of sums of signed and reindexed physical tensors. Four checked scalar budgets with the revised normal-variation term and the original radii and phase allowances. Checked zeroth normal defect and first predictor residual of the actual center in seed 2346. Operator norm assembly of predictor-ray and normal-displacement bounds.",
+  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate. Exact reindexing of cubic and fourth-order matrices on repeated input. The mixed Gram tensor for the first derivative of the normal action along the physical predictor. Exact unit-modulus weights and the zero constant term at a genuine Hadamard center. Rational enclosure of sums of signed and reindexed physical tensors. Four checked scalar budgets with the revised normal-variation term and the original radii and phase allowances. Checked zeroth normal defect and first predictor residual of the actual center in seed 2346. Operator norm assembly of predictor-ray and normal-displacement bounds. Exact mixed Gram derivative columns in the physical projected tensor.",
   "proofs": {
     "MUB6Joint.PilotBox.FirstOrderGram": {
       "theorem": "MUB6Joint.PilotBox.FirstOrderGram.action",
@@ -204,6 +204,26 @@
         "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart": {
           "source_sha256": "580fc939ed7e674672a3ca457ee3a7875a18eb22c82e24a4cd5fe2584e58b6d1",
           "olean_sha256": "21b55df2affc64634141108dee7c063162ff42d03f8a7aa41902d0b481016420"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.MixedCoefficient": {
+      "theorem": "MUB6Joint.PilotBox.MixedCoefficient.column",
+      "source_sha256": "e3798c1cb8283bc8e7c2030a029aebcc43b15d0055aea75de64ea47759842fe1",
+      "olean_sha256": "01550d5128f1c122da5b511d5a7a3094919d67370ce91af8fbbb48041aebbe85",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.ProjectedTensorBox": {
+          "source_sha256": "06d72196fa8774b0059d70e219b7ab36e656c80d3ed5d2941b3736c61b65016a",
+          "olean_sha256": "8410fe3654428fe63c013a4312de1dd88dd0dd48c1e92e64cb0bba43f5fcb9d1"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
         }
       }
     },
