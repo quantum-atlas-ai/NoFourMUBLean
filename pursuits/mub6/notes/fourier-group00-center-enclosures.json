@@ -39,6 +39,30 @@
           }
         }
       ]
+    },
+    "rectangle_soundness": {
+      "scope": "Enclose every physical block entry, including the inverse-defined block, with the given rational checks and side-root ball membership.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Core",
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf",
+          "audits": {
+            "MUB6Joint.PilotBox.encloses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+              "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d",
+              "olean_sha256": "1f34cf6136777f3c36db59ddd8126f1981dd7d1d193af03910c582278292f658"
+            }
+          }
+        }
+      ]
     }
   }
 }
