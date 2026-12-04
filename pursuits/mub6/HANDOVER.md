@@ -84,6 +84,10 @@ Lean 已核准把同一参数向量代入三阶和四阶矩阵时，按张量因
 
 `RayCoefficients.first_at_zero` 已通过内核及三公理审计。它把实际 Gram 映射的法向作用沿二阶预测曲线的一阶变化，精确写成物理中心的混合 Gram 张量。下一步对原种子 2346 的这个张量应用逐项有理数包络。[公式、导入对象和公理回执](notes/fourier-physical-residual-graph.json)
 
+`PhysicalTaylorOrigin` 已在 Lean 中核准同一个去相位 Hadamard 中心的冻结系数、单位模界与零阶投影 Gram 残差。原闭球推导可以直接使用真实中心的矩阵 Gram 等式消去预测残差的常数项。[三个定理的源码与审计](notes/fourier-physical-residual-graph.json)
+
+`ProjectedTensorBox.entry_mem` 和 `TensorEnclosures.checked_entry` 已核准带符号、重排后的各项张量求和仍服从逐项有理数包络。`DirectRateBudget` 已在四个原种子的发布半径和相位误差预算上通过修订后的标量收缩检查。真实法向变化界及各预测系数的逐种子绑定继续核验。[内核与公理回执](notes/fourier-physical-residual-graph.json)
+
 ## 12 月 4 日凌晨的本地验收点
 
 截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
