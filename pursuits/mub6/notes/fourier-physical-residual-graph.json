@@ -1,7 +1,7 @@
 {
   "lean_toolchain": "leanprover/lean4:v4.35.0",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball.",
+  "scope": "Exact first projected Gram derivative in the integer chart columns, and the transfer of verified ray derivative bounds to the original closed parameter ball. Second-order remainder control for changes of the normal derivative along a normal coordinate.",
   "proofs": {
     "MUB6Joint.PilotBox.FirstOrderGram": {
       "theorem": "MUB6Joint.PilotBox.FirstOrderGram.action",
@@ -44,6 +44,22 @@
         "MUB6Joint.PilotBox.SmallTaylor": {
           "source_sha256": "0b58468073c12930954007e6c0f97c1d40e7bd334b9e50478664ef333a465f2e",
           "olean_sha256": "4bf71a068034f395f89de26ab281679e1295258e938cfa0589e5abf36e34bd85"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.NormalTaylor": {
+      "theorem": "MUB6Joint.PilotBox.NormalTaylor.increment",
+      "source_sha256": "ff9983c51a60cbeca1ae50c4d356ccd063da56a5422ebbc9e0385ad0ef48c7c7",
+      "olean_sha256": "5c4e46def0070f1d52073b808cc3a5bf5d99a943a6d840003a5705bafe49eacf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "proof_imports": {
+        "MUB6Joint.PilotBox.JacobianTaylor": {
+          "source_sha256": "5b79b71bd1d1a43e12cea3c954b7e69a40a3bfe4f6280bff8435c4bac343baac",
+          "olean_sha256": "1fd485920969148dbfbbf029287fc5338f8aff06cfc66e0a25bd417a53f77454"
         }
       }
     }
