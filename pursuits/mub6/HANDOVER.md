@@ -94,7 +94,7 @@ Lean 已核验四个整数检查用参数框架与原发布图一致，并把种
 
 首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。`first_not_released` 已在当前锁下证明四个 Group00 原下标均与首球的下标 0 不同。整球入口 `CertifiedFirstSeed` 仍在接合。[终止格回执](notes/seed0-terminal-geometry-verified.json) · [首球下标核验](notes/seed0-distinct-from-fourier-group00.json)
 
-首球物理图已在 `93adf0b6` 锁下重验原序前 726 行，覆盖 263,175 个无序标签对。406 个实际编译对象的源码、原分支对应源码和公理回执已逐项核对。其余行和消费完整物理图的整球定理继续构建。[当前锁的逐行回执](notes/seed0-current-lock-physical-prefix.json.gz)
+首球物理图已在 `93adf0b6` 锁下重验原序前 733 行，覆盖 268,278 个无序标签对。413 个实际编译对象的源码、原分支对应源码和公理回执已逐项核对。其余行和消费完整物理图的整球定理继续构建。[当前锁的逐行回执](notes/seed0-current-lock-physical-prefix.json.gz)
 
 当前锁下，`original_four` 已将 2346、2569、2598、2634 的每个发布仿射包络送入 SC175 的原允许扰动集。`four_on_recovered` 用同一个等价代表把四个原球分别接到 106 个已验原窗口，以原算子和半径分类连续相位。两个定理均已通过内核和三公理审计。四个原球的完整局部排除仍需要其余原窗口和完整 Stage C 实例。[四球、窗口与实际导入回执](notes/fourier-four-enclosures-recovered-windows.json)
 
@@ -242,6 +242,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 真实 Gram 方程的三个整球接口已通过三公理审计。`QuadraticJacobian` 识别原二次预测曲线的法向矩阵及其一、二阶作用，`TubeJacobianRate.norm_le` 将射线导数界与法向差分界组合，`NormalRootSize.chart_size` 从真实投影残差控制校正根的大小。逐球的算子和余量仍须代入。2346 的 `center_gauge_tighter` 另将实际中心的水平相位误差上界收紧至 `1/480000`，供通向 2711 的原球冠转移调用。[声明与实际导入回执](notes/fourier-physical-residual-graph.json)
 
 原边球 F6-012 的 144 个相位框架系数与 16 个参数系数已从固定发布快照导入 Lean。内核核准参数矩阵非奇异、半径次序和框架平方范数界，三条声明均通过公理审计。独立有理数重放还检验了原点全部 31 个增广方程的一阶、二阶等式。原整球解析延拓及其边界转移仍待核验。[源码和回执](notes/fourier-edge-radius.json)
+
+2346 第 1 个球冠的真实相位读出、冻结法向校正读出及原 Gram 投影后的加权映射均已通过独立工程的 Lean 内核和公理审计。同一球冠的右侧和下侧朝向也已在原仿射管上核准。目标球的物理余项与原轨道转移仍待接合。 [源码与编译对象回执](notes/fourier-2346-cap1-physical-readout-and-sides.json)
 
 种子 2346 的 57 个非同角球冠已全部接到原有理 Gram 证书，覆盖 64 条具名结论。内核已核准实际球冠命中、原半径与归一化输入的绑定，逐球冠仍需代入物理余项界。三阶 Gram 系数拆分后，投影矩阵第 0 行的 64 列也已通过内核和公理审计，投影前的物理通道仍在重放。 [具名定理与对象回执](notes/fourier-2346-boundary-gram-consumers.json)
 

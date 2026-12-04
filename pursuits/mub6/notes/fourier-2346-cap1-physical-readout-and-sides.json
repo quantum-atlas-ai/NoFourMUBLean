@@ -1,0 +1,130 @@
+{
+  "scope": "Published 2346 cap 1 target readout and its two phase-side signs on the source tube.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "proofs": {
+    "MUB6Joint.PilotBox.Cap2346Output": {
+      "source_sha256": "925ccae94c055205f2f3b42c776b5ca1ebb015fb56a09f48aecdab28e0011481",
+      "olean_sha256": "719ec6a7f9b50b17d666e42d301ee731a046c50e48626b1ddd30c5f2b97d5042",
+      "trace_sha256": "3ba610b742d69dd5f464335c33a774dbe3fbcb48c2f75b96cde2a2cf042ae68b",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346Output.target_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.Cap2346Output.normal_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.Cap2346Output.projected_action": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CornerOutputMatrix": {
+          "source_sha256": "2d3e8bc3c8012a1d8b4a6164053ea68ce97043d7ef2e0bfa4794187a288950fe",
+          "imported_olean_sha256": "16ec7a8d301e945699c3dad60bf47e3a4b5556e94b9a268ef7edbfb072db3df5"
+        },
+        "MUB6Joint.PilotBox.TangentDefect": {
+          "source_sha256": "026702de3e2ac96d4b11b4c6431b40b0c6b799cde7ad30cad4b251d2f14444f1",
+          "imported_olean_sha256": "762e36f5d9b409e16b0c92b77c6c2caa983f0048a5f417f1488212c976002c76"
+        },
+        "MUB6Joint.PilotBox.TangentArithmetic2346": {
+          "source_sha256": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+          "imported_olean_sha256": "2b4e36dcc90341dbbd2804abc073418ed36f58bbdda78060fc791391eaff9330"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedPhaseError": {
+          "source_sha256": "cd6d0e4c4fbbd9bb42030098e366cc211c09f7d131167d0d999aae2af655adc8",
+          "imported_olean_sha256": "80f78384149767aef1dc75059886e2b08337910d43b68b96946f206a1fd102fe",
+          "checkout_source_sha256": "366b847c3183220fcfe51e75d334d80ca2af5cb71ae7e57567c6605f8c869ad2"
+        }
+      }
+    },
+    "MUB6Joint.SideSigns.Cap2346Sides": {
+      "source_sha256": "0bd6fbc23986323baa43af44f5af4c72b739024b6e2b68d2c6a64ef1ff682cd0",
+      "olean_sha256": "96c2466e68b316a4c738cf84c8dcb7ca3cfef5d60e8f658d268c3dc55966b8a7",
+      "trace_sha256": "ab10a1202e648f0929e6b0d7ab557193138e7c623cebe4b7e626e9589edc228a",
+      "axioms": {},
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+          "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+          "imported_olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+        }
+      }
+    },
+    "MUB6Joint.SideSigns.Cap2346Lower": {
+      "source_sha256": "12c86c6bbaaac11a8149a062f3bdd3789b613316222725ec9a948fca8bfac026",
+      "olean_sha256": "1802b898414fe0fbee4a448745bf9374d9481630bc14aa40eb34537a712935ad",
+      "trace_sha256": "286373fb3a195a1463e0bec8e4113df66946efb0794a082b6807e364a1d26f96",
+      "axioms": {
+        "MUB6Joint.SideSigns.Cap2346Lower.bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.SideSigns.Bounds": {
+          "source_sha256": "6e36c71770465757e4e3f52626b1c5a4423986d048427fed6696b72e5a965365",
+          "imported_olean_sha256": "0453de969a579d865764254aa7a180c007f711557e9e7cd21f8a554c67f93a94"
+        },
+        "MUB6Joint.SideSigns.Cap2346Sides": {
+          "source_sha256": "0bd6fbc23986323baa43af44f5af4c72b739024b6e2b68d2c6a64ef1ff682cd0",
+          "imported_olean_sha256": "96c2466e68b316a4c738cf84c8dcb7ca3cfef5d60e8f658d268c3dc55966b8a7"
+        }
+      }
+    },
+    "MUB6Joint.SideSigns.Cap2346Right": {
+      "source_sha256": "73a59fa3f18ef48d74313e494b59ad2bdd59c0771aa84c3752f356db4a59a071",
+      "olean_sha256": "b42243b8ca422f07f103eddcba9f5f998c2bb698b4fbc3b8195264a06b34413c",
+      "trace_sha256": "1cf5254fe63bfcc4fe4d3541de16aa82ba8bcf6fd383e46e0c4444b2bd455bd8",
+      "axioms": {
+        "MUB6Joint.SideSigns.Cap2346Right.bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.SideSigns.Bounds": {
+          "source_sha256": "6e36c71770465757e4e3f52626b1c5a4423986d048427fed6696b72e5a965365",
+          "imported_olean_sha256": "0453de969a579d865764254aa7a180c007f711557e9e7cd21f8a554c67f93a94"
+        },
+        "MUB6Joint.SideSigns.Cap2346Sides": {
+          "source_sha256": "0bd6fbc23986323baa43af44f5af4c72b739024b6e2b68d2c6a64ef1ff682cd0",
+          "imported_olean_sha256": "96c2466e68b316a4c738cf84c8dcb7ca3cfef5d60e8f658d268c3dc55966b8a7"
+        }
+      }
+    },
+    "MUB6Joint.SideSigns.Cap2346PhaseSides": {
+      "source_sha256": "76565b981e297e0c4f25e13211dcee417c168ef31adb46aa82ea3b889cc3672a",
+      "olean_sha256": "5192aa8c80d7a4619fe12cfc1ef184291b6e61a2f061140ae6e21b1a13ee5a95",
+      "trace_sha256": "789db4dd482cce6e596d7f399450a48b3214701ce82ac33bc9d31d6b99a8d1d5",
+      "axioms": {
+        "MUB6Joint.SideSigns.Cap2346Sides.signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.SideSigns.Cap2346Right": {
+          "source_sha256": "73a59fa3f18ef48d74313e494b59ad2bdd59c0771aa84c3752f356db4a59a071",
+          "imported_olean_sha256": "b42243b8ca422f07f103eddcba9f5f998c2bb698b4fbc3b8195264a06b34413c"
+        },
+        "MUB6Joint.SideSigns.Cap2346Lower": {
+          "source_sha256": "12c86c6bbaaac11a8149a062f3bdd3789b613316222725ec9a948fca8bfac026",
+          "imported_olean_sha256": "1802b898414fe0fbee4a448745bf9374d9481630bc14aa40eb34537a712935ad"
+        },
+        "MUB6Joint.SideSigns.Physical": {
+          "source_sha256": "213ba75e285d7a86ab3b067635934f427666907b9d392973869525c627c4d303",
+          "imported_olean_sha256": "a8ba92449b8c81644e4b3432c0ba5850dbc7f0c9b7db967489704c862224f4a0"
+        }
+      }
+    }
+  }
+}
