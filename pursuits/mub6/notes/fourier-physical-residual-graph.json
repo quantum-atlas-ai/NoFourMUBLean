@@ -1074,6 +1074,60 @@
           "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
         }
       }
+    },
+    "MUB6Joint.PilotBox.SecondBinding2598": {
+      "source_sha256": "e5447fba5e8a3dc99ea0fe046eca4d8d77711cfcec42a04ce1b958f50fd60d0b",
+      "olean_sha256": "abacccbd5a8d9a8cc0405803a26bf626de2edaabd4ea9da85400d82afd2a580d",
+      "trace_sha256": "8985c0764b4c1e7c878bc73779a4a88cc63cce10d857dd496516e684036d737d",
+      "theorem": "MUB6Joint.PilotBox.SecondBinding2598.bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticPhysical2598": {
+          "source_sha256": "d9bfddcfde696ff0904fe91349520504af66cfb6831d202eaaf03106b2e33b82",
+          "imported_olean_sha256": "4a73467793df6107c92dd5af47f455b4177c0d76153ba754d045673cb92f8a12"
+        },
+        "MUB6Joint.PilotBox.CenteredSecond2598": {
+          "source_sha256": "ce68ceb2cf7b5dc634c32cc2d0f6c7ad90b2229170a2ada53e0b8a756a19461a",
+          "imported_olean_sha256": "f4f1f615a1f5eaae5f52f9ae07cf9697e058cb03d58d3b85b75ea32246dbf534"
+        },
+        "MUB6Joint.PilotBox.ProjectedFirst": {
+          "source_sha256": "f156f82b479994ce639227cce3aea2185020379b7b661310b60a329b6122f8a2",
+          "imported_olean_sha256": "0b5aec065471f98dea2e9a0d5bcba6cdf961f6cba5a963faf39e17caf91bd44c"
+        },
+        "MUB6Joint.PilotBox.MixedCoefficient": {
+          "source_sha256": "e3798c1cb8283bc8e7c2030a029aebcc43b15d0055aea75de64ea47759842fe1",
+          "imported_olean_sha256": "01550d5128f1c122da5b511d5a7a3094919d67370ce91af8fbbb48041aebbe85"
+        },
+        "MUB6Joint.PilotBox.TangentControl2598": {
+          "source_sha256": "61b51b9723481c115e16de95b1e271f2379cf4f44344478b794b69d353ac7005",
+          "imported_olean_sha256": "14869c393850ee2de87799ea629304f5d77c7af453e97b76e1a8f2ce0c901e3d"
+        },
+        "MUB6Joint.PilotBox.PredictorOriginJets": {
+          "source_sha256": "4c35507ebd2bebb064144a58ed62a29bb738a3cb037af27690b876c2624e86e8",
+          "imported_olean_sha256": "fa2484f60392abf590294c1bc40dbbc4b26d27e806da592f8ff4710692537892"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.WeightedNormal": {
+      "source_sha256": "49920d72abf4e3dc79deda02899852bf2b81fbfc04c0b3a08d0b581dd48d9244",
+      "olean_sha256": "a1b59610447f0b7cb688699d3f8348f772ca3caca7704f2df6b7de04eba2efaa",
+      "trace_sha256": "2cee24d1f20192567c35253e4a04acb1f60e0b45512c18b27aebbb11ce6722c2",
+      "theorem": "MUB6Joint.PilotBox.WeightedNormal.fixed_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.NormalTaylor": {
+          "source_sha256": "ff9983c51a60cbeca1ae50c4d356ccd063da56a5422ebbc9e0385ad0ef48c7c7",
+          "imported_olean_sha256": "5c4e46def0070f1d52073b808cc3a5bf5d99a943a6d840003a5705bafe49eacf"
+        }
+      }
     }
   }
 }
