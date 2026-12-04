@@ -1,0 +1,47 @@
+{
+  "source_sha256": "86ad37a461c1256bda33715db5a3b292fdc826b1c5124a1671ebf670be18e1f0",
+  "olean_sha256": "b5ad439448b6633df9aabf1744e465980f0764d1c14820295de14cd7a9467144",
+  "trace_sha256": "17ab42755cc6df43c3ae8ff324427bf8ffb3d788356c392c37411b6788c30104",
+  "actual_imports": {
+    "MUB6Joint.PilotBox.Cap2346GramFactor": {
+      "source_sha256": "0dc6b1b442ac989f1550372812921adc17cb3e9a8687f1bd841c70c7ed20d8f8",
+      "olean_sha256": "9cba56fcfa446e9caed113c62d75b75ecdb2fa61a3796173bd03c6d50c20b6da"
+    },
+    "MUB6Joint.PilotBox.WeightedGramJets": {
+      "source_sha256": "b2e36f3213e0d856c715552ebe245a40d3e979f98b7bd032a23db19ddd2a309a",
+      "olean_sha256": "4940950e583101a7f75236d76d7a9a6fdb3e390d64c6cd132fdb1585b6ee2ad4"
+    },
+    "MUB6Joint.PilotBox.QuadraticJetMajorant": {
+      "source_sha256": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d",
+      "olean_sha256": "16c2ed2291f2dd05c30f51233ef2ccec020b6190641f2a1db4ebd11142eed072"
+    }
+  },
+  "axioms": {
+    "MUB6Joint.PilotBox.Cap2346WeightedJets.weighted_jet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MUB6Joint.PilotBox.Cap2346WeightedJets.third_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MUB6Joint.PilotBox.Cap2346WeightedJets.correction_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "source_seed": 2346,
+  "source_cap": 1,
+  "target_seed": 2711,
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "The actual frozen Gram projection in the normal third derivative gives a uniform 3386 times the radius cubed bound. Three lower-order bounds and the exact Gram equation then imply the published normal-correction allowance.",
+  "bounds": {
+    "third_derivative_factor": 3386,
+    "normal_solution_radius": "59/50000",
+    "certified_weighted_normal_limit": "21450745506647/375000000000000"
+  }
+}

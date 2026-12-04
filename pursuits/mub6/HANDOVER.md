@@ -32,9 +32,9 @@
 
 原图谱索引 1 的整球严格收缩、残差和相位误差预算已由 `WholeBall.Seed1.source_passes` 在 Qatlib 锁 `70cd56c9` 下通过内核和三公理审计。该结论还要接到实际 Gram 雅可比、真实余项和匹配代表上，才能给出这个种子的 C1 证书。[原标量证明回执](notes/seed1-wholeball-scalars-kernel.json)
 
-原图谱索引 1 的单条发布见证逐字节重现了原有的 `Record0001.lean`。在 Qatlib 锁 `70cd56c9` 下，Lean 内核核准了水平正向与垂直负向的两侧唯一根。`SeedOnePhysicalCenter.physical` 直接读取这份根对象，证明在原角坐标处两侧补全为所有元素均为单位模、行列正交的复 Hadamard 矩阵，且通过三公理审计。相位提升、冻结法向 Gram 和解析侧分支仍需接合。[发布见证记录](notes/seed1-original-center-sides.json.gz) · [两侧根内核构建](notes/seed1-original-center-roots-kernel.json) · [物理中心回执](notes/seed1-original-physical-center-kernel.json) · [Lean 源生成器](experiments/export_atlas_center_records.py)
+原图谱索引 1 的单条发布见证逐字节重现了原有的 `Record0001.lean`。在 Qatlib 锁 `70cd56c9` 下，Lean 内核核准了水平正向与垂直负向的两侧唯一根。`SeedOnePhysicalCenter.physical` 直接读取这份根对象，证明在原角坐标处两侧补全为所有元素均为单位模、行列正交的复 Hadamard 矩阵，且通过三公理审计。`SeedOneGerm.physical_germ` 也已核准两侧根所在的解析分支可在原参数域的中心附近补全成物理 Hadamard 矩阵，同样通过三公理审计。相位提升和冻结法向 Gram 仍需接合。[解析中心分支回执](notes/seed1-original-physical-germ-kernel.json)[发布见证记录](notes/seed1-original-center-sides.json.gz) · [两侧根内核构建](notes/seed1-original-center-roots-kernel.json) · [物理中心回执](notes/seed1-original-physical-center-kernel.json) · [Lean 源生成器](experiments/export_atlas_center_records.py)
 
-种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。Lean 还从二阶预测残差、中心差和加权法向残差的三项界推出了发布目标球的严格内点条件。最后一项界仍需接入真实加权张量和 `on_cap`。[严格内点回执](notes/fourier-2346-cap1-interior-kernel.json) · [分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
+种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。Lean 还从二阶预测残差、中心差和加权法向残差的三项界推出了发布目标球的严格内点条件。实际冻结投影下的法向三阶导数已核准为 $3386\tau^3$ 上界。结合三个低阶界，`correction_bound` 给出最后一项加权法向残差预算。把实际低阶导数和 `on_cap` 接到同一物理解仍待完成。[加权法向导数回执](notes/fourier-2346-cap1-weighted-jets-kernel.json)[严格内点回执](notes/fourier-2346-cap1-interior-kernel.json) · [分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
 
 Tao 轨道排除已在新 Qatlib 锁 `70cd56c9` 通过独立 Lean 回读和三公理审计。该审计实际加载的 `TaoExclusion.olean` 与归档的已审计对象逐字节相同。[新锁 Tao 回执](notes/tao-orbit-exclusion-70cd56c9.json)
 
@@ -169,7 +169,7 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 ## 本轮已经复验的进展
 
-原发布球冠检查已完成第 30 批，覆盖原序 `[1210,1551)` 的 341 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,199/2,776 个球面的全方向覆盖。第 31 批从 1551 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
+原发布球冠检查已完成第 31 批，覆盖原序 `[1210,1589)` 的 379 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,237/2,776 个球面的全方向覆盖。第 32 批从 1589 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 
