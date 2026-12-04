@@ -426,6 +426,75 @@
           }
         }
       ]
+    },
+    "polar_2634": {
+      "scope": "bind the actual physical polar lift to the stored horizontal phases at seed 2634",
+      "objects": [
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge",
+          "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+          "olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28",
+          "audits": {},
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterPhaseLift": {
+              "source_sha256": "d0efbe1a720ac90919c38ad92d46d628577cafef253fcb1a3e242e4d8a1a6f47",
+              "olean_sha256": "510a4319a3d91cf25d2fe33726d3ce0f9a043175e9a52d13d53ef81be88301ff"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasWholeBallScalarData": {
+              "source_sha256": "4d776ad24c6e57f2d7be409c2bd2fd4363adcfb27720e7ba80521fa5908bed9f",
+              "olean_sha256": "a18ad13a7abbc729a5f4fba49e3256386aaf2614788767bc8c82d678374928bb"
+            }
+          }
+        },
+        {
+          "module": "MUB6Joint.PilotBox.Gauge",
+          "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+          "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460",
+          "audits": {
+            "MUB6Joint.PilotBox.Gauge.center": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge": {
+              "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+              "olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28"
+            }
+          }
+        },
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2634",
+          "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+          "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2634.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2634": {
+              "source_sha256": "cf96d87745b9f00f5952d5100a2dae11ef7c091366155dc79e6a8ce6657122fe",
+              "olean_sha256": "c2cdeee2224006f963a1395bee3a71e55018091fd8a7fcc2f43f495e9a191afa"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+            }
+          }
+        }
+      ]
     }
   }
 }
