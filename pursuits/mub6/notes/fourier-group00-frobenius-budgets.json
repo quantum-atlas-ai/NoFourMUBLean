@@ -1,0 +1,53 @@
+{
+  "scope": "The original four seeds satisfy the contraction and phase-error scalar conditions at their original parameter radius, normal tube and normal error budget, with the Frobenius jet bounds. Physical tensor interval and closed-ball consumer checks remain separate.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "theorems": [
+    "MUB6Joint.PilotBox.FrobeniusBudget.checked2346",
+    "MUB6Joint.PilotBox.FrobeniusBudget.checked2569",
+    "MUB6Joint.PilotBox.FrobeniusBudget.checked2598",
+    "MUB6Joint.PilotBox.FrobeniusBudget.checked2634"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "caeaf88204cf0d089a141f6e0b98f4618eedd3819445f0e1a61e16cf7712ba5b",
+  "olean_sha256": "5ddade013e0c74fd3f3967fae5abac19460e8d98add84d95f4acf812d034a668",
+  "imports": {
+    "MUB6Joint.PilotBox.QuadraticNumeric": {
+      "source_sha256": "a9baaf80cafadda400818bb9ef3bb314fa54bf4c714edb28699f31e0d9d0c1c8",
+      "olean_sha256": "6184a9697e0f0e6309af0b4bb6742cecdc444d1d23a6ecc34cb9fb22be339da7"
+    }
+  },
+  "checkpoints": [
+    "bf32f960a7d51eda124bf9bdb8236beb4e17dbee9489e7009d8716a1c5e4fd70"
+  ],
+  "input_caps": {
+    "2346": {
+      "cubic_residual": "6490425/16384",
+      "quartic_residual": "10069105/32768",
+      "mixed_derivative": "1387377/65536",
+      "quadratic_derivative": "1681855/8192"
+    },
+    "2569": {
+      "cubic_residual": "9931601/32768",
+      "quartic_residual": "15397607/65536",
+      "mixed_derivative": "608041/32768",
+      "quadratic_derivative": "10317379/65536"
+    },
+    "2598": {
+      "cubic_residual": "16195375/65536",
+      "quartic_residual": "196793/1024",
+      "mixed_derivative": "1098777/65536",
+      "quadratic_derivative": "8427647/65536"
+    },
+    "2634": {
+      "cubic_residual": "27836545/65536",
+      "quartic_residual": "24042005/65536",
+      "mixed_derivative": "732797/32768",
+      "quadratic_derivative": "1695811/8192"
+    }
+  }
+}

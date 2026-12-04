@@ -94,6 +94,8 @@ Lean 已核准把同一参数向量代入三阶和四阶矩阵时，按张量因
 
 种子 2346 的 `ActualDirect2346.corrected` 已在冻结锁上通过 Lean 内核和三公理审计。该定理核准原发布图、闭球半径、实际 Hadamard 中心和二阶预测式，接受同一中心的整管法向 Jacobian 缺陷界和原闭球投影残差界。两项统一界及其在当前 Qatlib 锁上的整球复验仍待完成。[实测源码、导入对象和公理回执](notes/fourier-original-2346-continuation-interface.json)
 
+`FrobeniusBudget` 的四个具名定理已通过 Lean 内核和三公理审计。四个原种子的原参数半径、法向管半径及相位误差预算都可采用更容易复验的 Frobenius 范数上界。实际 Gram 张量的区间归属和整球延拓仍在接合。[定理、输入上界和实际导入对象](notes/fourier-group00-frobenius-budgets.json)
+
 ## 12 月 4 日凌晨的本地验收点
 
 截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
