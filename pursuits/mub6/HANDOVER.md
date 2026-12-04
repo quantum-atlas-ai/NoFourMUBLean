@@ -127,7 +127,7 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 ## 本轮已经复验的进展
 
-原发布球冠检查已完成第 27 批，覆盖原序 `[1210,1408)` 的 198 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,056/2,776 个球面的全方向覆盖。第 28 批从 1408 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
+原发布球冠检查已完成第 28 批，覆盖原序 `[1210,1450)` 的 240 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,098/2,776 个球面的全方向覆盖。第 29 批从 1450 继续。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
 
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 
