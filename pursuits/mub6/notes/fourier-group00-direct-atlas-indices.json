@@ -1,0 +1,32 @@
+{
+  "scope": "The direct global atlas uses the same source indices as the original Group00 enclosure records. Each index selects a unique source row.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "index_order": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Group00PublishedIndices.lean",
+  "source_sha256": "338c5df68464f1181541963b6441b55f263fed509ba357846627bf39fbbaed43",
+  "olean_sha256": "6ac50cb1851ae801cad91db5f0e2cd90a02f4b71fdfd1c61eaee300cb915e20b",
+  "actual_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+      "olean_sha256": "e72abe6a4433a86dc65a3251625018ffde7482891bc9305d6c67c8a529556dad",
+      "lake_olean": "aaac1a852e5caca3.olean",
+      "lake_dependency_hash": "b7b956900493f90d"
+    }
+  },
+  "audited_declarations": [
+    "MUB6Joint.MixedFourier.SourceTube.published_ids",
+    "MUB6Joint.MixedFourier.SourceTube.published_inj"
+  ],
+  "printed_axioms": {
+    "MUB6Joint.MixedFourier.SourceTube.published_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
