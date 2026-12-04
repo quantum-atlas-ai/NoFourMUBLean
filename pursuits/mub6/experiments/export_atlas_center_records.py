@@ -84,10 +84,27 @@ def packed_records(bundle, manifest):
             raise ValueError("center archive includes unbound extra entries")
 
 
+def single_record(path, manifest):
+    """Read a retained member of the packed archive without requiring the full archive."""
+    summary = json.loads(gzip.decompress(manifest.read_bytes()))
+    raw = gzip.decompress(path.read_bytes())
+    data = json.loads(raw)
+    record = data["record"]
+    index = record["seed_index"]
+    fingerprint = hashlib.sha256(raw).hexdigest()
+    expected = dict(summary["record_line_sha256"])
+    if (data["seed"] != index or record["source_atlas_sha256"] != summary["original_atlas_sha256"]
+            or fingerprint != expected.get(index)):
+        raise ValueError(f"unbound center payload at {index}")
+    yield record, fingerprint
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
-    parser.add_argument("--bundle", type=Path)
+    packed = parser.add_mutually_exclusive_group()
+    packed.add_argument("--bundle", type=Path)
+    packed.add_argument("--record", type=Path, help="one retained line of the packed center archive")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--start",type=int,default=0)
     parser.add_argument("--stop",type=int,default=2775)
@@ -96,12 +113,17 @@ def main():
     args = parser.parse_args()
     if not 0<=args.start<args.stop<=2775:
         parser.error("expected a nonempty half-open source range within 0..2775")
-    if args.bundle and not (args.manifest and (args.output or args.inventory)):
-        parser.error("--bundle requires --manifest and an --output directory or --inventory file")
-    folder=args.output if args.bundle else (args.output or OUTPUT)
+    if (args.bundle or args.record) and not (args.manifest and (args.output or args.inventory)):
+        parser.error("bind the packed input with --manifest and supply --output or --inventory")
+    folder=args.output if args.bundle or args.record else (args.output or OUTPUT)
     if folder:
         folder.mkdir(parents=True, exist_ok=True)
-    items=packed_records(args.bundle,args.manifest) if args.bundle else sample_records(args.archive)
+    if args.bundle:
+        items = packed_records(args.bundle, args.manifest)
+    elif args.record:
+        items = single_record(args.record, args.manifest)
+    else:
+        items = sample_records(args.archive)
     inventory=[]
     for record,digest in items:
         i=record["seed_index"]
