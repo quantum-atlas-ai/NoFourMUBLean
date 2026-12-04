@@ -68,6 +68,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 `ProjectedFirst.action` 已把真实相位的一阶行乘积读回到投影 Gram 矩阵。种子 2569 的 `QuadraticPhysical2569.along` 已把原图二次相位项读回到实际冻结法向系数。`CenteredSecond2569.norm_le` 给出相应区间内的二阶算子界。三项均通过内核和标准三公理审计。[实际导入与源码回执](notes/fourier-physical-residual-graph.json)
 
+种子 2346 的 `SecondBinding2346.bound` 已在实际复矩阵中心的整个有理包络上证明二阶投影 Gram 残差至多 `(3/65536) * ‖p‖²`。`PhysicalTensorGrid` 将三、四阶整数系数解释为同一相位图的真实行差乘积。`PredictorBudget` 已核准如何用逐阶算子界推出整球残差和法向射线界。上述声明通过标准三公理审计。[实际导入与源码回执](notes/fourier-physical-residual-graph.json)
+
 `DirectNormalVariation.norm_le` 已通过内核和公理审计，使用同一个真实 Gram 方程控制从二次预测位置到法向管内任一点的 Jacobian 变化。`PhysicalTensorMap.projection` 也已核准由真实复数行乘积到投影整数张量的公式。将逐球区间常数代入这些定理仍在验证。[导数与张量回执](notes/fourier-group00-derivative-kernel.json)
 
 2346 的第 1 号球冠转向 2711。按原球冠法向、半径和绕数重放精确有理数分箱后，二次预测器在目标归一化坐标中的范数至多为 `15/16`。当前加权法向余项和中心偏差的估计合计约为 `0.06098`，给目标半径余下约 `0.00152`。Lean 分箱重放、系数绑定、真实误差界和角点朝向仍需接合。[精确算术回执](notes/fourier-group00-first-nonlinear-box.json) · [重放脚本](experiments/check_fourier_first_nonlinear_box.py)
