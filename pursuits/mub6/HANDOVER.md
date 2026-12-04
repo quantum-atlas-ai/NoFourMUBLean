@@ -195,7 +195,7 @@ SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格�
 
 四个 Group00 原球冠中的 154 个 T1 和 7 个 T3 已按固定原证书完成 224 位区间重放。从这些结果提取的 168 个有理 Gram 分解已逐项复算，其中每个 T3 分别核对参数界和相位距离界。真实相位的余项界和定向仍须接入 Lean。[重放与精确复算回执](notes/fourier-group00-corner-arithmetic.json)
 
-Lean 已从原证书输入验证种子 2346、2569、2598 的 57、52、17 个非同角球冠，共 133 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
+Lean 已从原证书输入验证种子 2346、2569、2598、2634 的 57、52、17、35 个非同角球冠，覆盖 Group00 全部 161 个此类球冠，共 168 条具名的有理 Gram 界。每条界适用于任何满足对应有理预算的余项，公理审计仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Lean 回执](notes/fourier-group00-corner-gram-kernel.json) · [分片生成器](experiments/export_group00_corner_bounds_lean.py)
 
 2569 的 5 号球冠（目标 2695）与 2634 的 35 号球冠（目标 2678）沿用原左上角的行列重排。第二项同时取共轭转置。两项的角相位是原四个种子相位的精确线性变换。Lean 已在 π 的两个有理端点核准转移矩阵及正定分解，具名定理通过标准三公理审计。将两项用于真实矩阵角块仍需接合角块识别和侧支定向。[精确复算与内核回执](notes/fourier-group00-linear-t1-replay.json)
 
