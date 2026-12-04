@@ -419,6 +419,63 @@
           "imported_olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
         }
       }
+    },
+    "MUB6Joint.PilotBox.FrobeniusMixed2346": {
+      "source_sha256": "1d122226a1fb7194da5d48ca312e68f9c5349115cec45a5c3373972019c956de",
+      "olean_sha256": "6eb1de85accc7aebf6cfd422b2bf6f6d2a68d88c7eade8d13fc5a467e140e864",
+      "trace_sha256": "98c69617d603b8109243ed3ea0e9cd91ecae3e07325e136c785c78e05f6a4dff",
+      "theorem": "MUB6Joint.PilotBox.FrobeniusMixed2346.operator_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact_operator_bound": "1387377/65536",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        }
+      },
+      "scope": "Operator norm for any real matrix in the stated rational enclosure. The physical tensor entry binding is a separate theorem."
+    },
+    "MUB6Joint.PilotBox.FrobeniusCubic2346": {
+      "source_sha256": "c860a3616a4d4f573912dd08096ec0db3d885809d619deb6ebcc7a6a42bc4ec1",
+      "olean_sha256": "bc9b6c43675a6aae46ec0981b8ca44de54726ef42d6ef052f604438b9a261a7f",
+      "trace_sha256": "b478e961f03ed1277e2d7f3e20ac50fb2ee2a91c756d073c1b6a208aee86742d",
+      "theorem": "MUB6Joint.PilotBox.FrobeniusCubic2346.operator_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact_operator_bound": "6490425/16384",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        }
+      },
+      "scope": "Operator norm for any real matrix in the stated rational enclosure. The physical tensor entry binding is a separate theorem."
+    },
+    "MUB6Joint.PilotBox.FrobeniusQuartic2346": {
+      "source_sha256": "062415bdebe4fbbc6fcdb36506cb308227443f09fd64b96b409432821a7d7705",
+      "olean_sha256": "ff714559ff0c3b767ef7fa8dda0c6caa272c5d47333131d135ef31e078929728",
+      "trace_sha256": "ee94cb2e1c402272cf42975802480f6306cc7c3d3cea56559b5dd84465f35636",
+      "theorem": "MUB6Joint.PilotBox.FrobeniusQuartic2346.operator_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact_operator_bound": "10069105/32768",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.CenteredBoxNorm": {
+          "source_sha256": "5227454982635b435b3d7d45c55f5a50645a5fbc370db9934f504e7b29df4f07",
+          "imported_olean_sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        }
+      },
+      "scope": "Operator norm for any real matrix in the stated rational enclosure. The physical tensor entry binding is a separate theorem."
     }
   }
 }
