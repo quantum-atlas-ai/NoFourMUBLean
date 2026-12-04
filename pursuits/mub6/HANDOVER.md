@@ -78,6 +78,8 @@ Lean 已核验四个整数检查用参数框架与原发布图一致，并把种
 
 `FirstOrderGram.action` 已把整数相位列对应的矩阵认定为真实一阶投影 Gram 导数。`PhysicalResidual.from_jets` 从同一物理映射的一至五阶射线导数界推出发布的参数闭球上的残差界。`NormalTaylor.increment` 核准沿法向坐标变动时的二阶余项界。三个声明均已通过 Lean 内核和三公理审计。[矩阵识别与整球残差回执](notes/fourier-physical-residual-graph.json)
 
+从原相位基的整数列重新计算后，四个 Group00 种子的五组高阶矩阵区间均与原有理证书逐项一致。核对覆盖三阶和四阶残差、混合法向导数、法向二阶导数和二阶法向作用。真实 Gram 导数到这些矩阵的 Lean 等式仍在逐项接合。[有理复验程序](experiments/check_fourier_native_jet_boxes.py) · [输入与区间摘要](notes/fourier-group00-native-jet-boxes.json)
+
 ## 12 月 4 日凌晨的本地验收点
 
 截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
