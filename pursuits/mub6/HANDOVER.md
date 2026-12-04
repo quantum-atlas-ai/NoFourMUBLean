@@ -16,7 +16,7 @@
 
 新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复。完整基等价定理和四个原始仿射包络已通过具名传递公理审计。`Affine` 的独立源码重验也已通过，所得 Lean 对象与缓存对象逐字节相同。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 92/144 个窗口、470,018 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 93/144 个窗口、481,465 个原提示词。38 个窗口已经接到连续覆盖，其中 9 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 144/144 片，37 片原几何构建与 144 片独立整数验证重合 37 片。Tao 的具名回执已接到第 48 批，M48 连续覆盖 `[0,535680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，接成全部 535,680 个候选的物理分类 `All48.physical`。这项分类的回执使用冻结的 Qatlib 锁 `4e8ad0ff0c86d3f869146d488f93ab1a3eec961f`，具名定理已通过标准三公理白名单审计。M96 已核准第 49 至 53 批，原序候选连续覆盖 `[0,204800)`。第 54 批已接续。[第 45 至 48 批与整层分类回执](notes/tao-original-refinements/named-local-continuation.json) · [第 44 批两个候选段的核验对象](notes/tao-original-refinements/m48-batch44-candidate-ranges.json)
 
@@ -27,6 +27,8 @@ Tao 第 45 至 48 批已通过 Lean 内核，覆盖 M48 剩余的原序候选，
 轻量算术工程已核准标签对 (0,297) 的两个联合乘子。Lean 同时证明两个发布位均为零、两个直接判据均为假，联合正交与互无偏判据均通过。三个具名定理只使用标准三公理。[联合判据的输入、导入和编译对象](notes/sc175-joint-pair00-297.json)
 
 新归档的 SC175 窗口 (5,1) 已在内核验过 9,525 个原始提示词，并核准只依赖 `propext`。[具名物理定理及源码与对象摘要](notes/sc175-cell05-01.json)
+
+窗口 (1,10) 已核验全部 11,447 个原始提示词，传递公理只含 `propext`。回执核对了原打包声明、整段提示流以及实际导入的分段证明。[窗口 (1,10) 的源码和编译对象](notes/sc175-cell01-10.json)
 
 SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 `sub2_0_11` 合成按原序分段的物理检查，传递公理只含 `propext`。[原声明、编译对象与实际导入](notes/sc175-cell00-11.json)
 
@@ -151,7 +153,7 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 ## 当前本地接续入口
 
-SC175 的当前目标是 `NoFourMUBs.X.Radius0175`。得到完整半径定理后，依次构建 `MUB6Joint.Mixed.FourierGroup00`、`MUB6Joint.Mixed.Fourier97` 和 `MUB6Joint.Mixed.FourierCoverage`。四球和 97 球的验收分别读回 `group00_excludes` 与 `released_excludes` 的完整类型。全局消费者的回执须保留尚待实例化的参数。最终验收使用无证书前提的完整正交基最大元定理和传递公理审计。
+SC175 当前先核验全部升序物理边和 144 个原始根窗口。在同一个 Lake 依赖闭包中，由 模块 `AllRootChecks` 的 `ReplayRoots.all_roots` 的原根检查经 `CoverReplay.all_at_bars` 提供连续覆盖，再由 `SC175Consumer.StageUpper` 合成原发布半径的 Stage C 排除。四球定理是 `MUB6Joint.MixedFourier.SourceTube.four_exclude`。这项验收通过后，`Direct97` 和 `DirectCoverage` 分别接入 97 个原包络和完整基的全局消费者。原工程的 `NoFourMUBs.X.Radius0175` 保留为备选。全局回执须保留尚待实例化的参数，最终对无证书前提的完整正交基最大元定理执行传递公理审计。
 
 首球标签图可直接构建 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SourceLabelObstruction`。相位树从[具名分片回执](notes/seed0-native-local-continuation.json)继续，终点是 `MUB6Joint.CertifiedFirstSeed`。Tao 按[原序回执](notes/tao-original-refinements/named-local-continuation.json)中最后一个完整批次续验。现有作业使用本机共享池。
 
