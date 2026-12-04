@@ -1,0 +1,71 @@
+{
+  "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "original_seed_indices": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "assumption": "A successful original SC175 integer hint stream for every published pair of root cells.",
+  "modules": {
+    "SC175Consumer.QuartetFromCover": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.quartet_of_cover",
+      "source_sha256": "6e196f1560a27134a602cdc40f2c9fbedd497497c6c94b2c8d2d7ee03090599c",
+      "olean_sha256": "df1bd74b3f24c9dc726ff85c9aa8f24eeb874f6b49d7fa2695c4e836eaf3a74e",
+      "trace_sha256": "a8306bf8206606db3f5ccef0d98d179aa67a816b3815c7aed78bdb680c2aeb0f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_imports": {
+        "SC175Consumer.StageFromCheckedCover": {
+          "source_sha256": "9616257c3ef4a23d5a6b11922ad9e8a504b722180c533a4de531d7627d9123d2",
+          "olean_sha256": "2c4bdebae4ffb1fcba82346e05eb93e29507515a5a6fe5382b59d244764fe8d6"
+        }
+      }
+    },
+    "MUB6Joint.Mixed.FourPlacedFromCover": {
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_exclude_from_cover",
+      "source_sha256": "6c392f6ce7ce5b46d6d4c5ae8e3ecf03e81863da30a2ea4b18a42f52cdf06ab8",
+      "olean_sha256": "c8affbecbd869ab6ae56773fc7e0875d5b8153593a7f5fde1081fb80f4750565",
+      "trace_sha256": "c01b3eb81ee403c682df02faea05a3008e5e8d1330fd545109e6ae1e05893abe",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlacedTransfer": {
+          "source_sha256": "e98fd4e5b15d27574479c3da62c5aa1529fbe024dcaa45017b686595aea0005a",
+          "olean_sha256": "d34f384aa1f0d73572d6d94e82188955effb8833c7a18df4a2f3cbde96d21517"
+        },
+        "SC175Consumer.QuartetFromCover": {
+          "source_sha256": "6e196f1560a27134a602cdc40f2c9fbedd497497c6c94b2c8d2d7ee03090599c",
+          "olean_sha256": "df1bd74b3f24c9dc726ff85c9aa8f24eeb874f6b49d7fa2695c4e836eaf3a74e"
+        }
+      }
+    },
+    "MUB6Joint.Mixed.FourPlacedFromRootChecks": {
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_exclude_of_roots",
+      "source_sha256": "84a2b7ac0ea07c46f3fca6f2bf55cd9889e7625c49b8724124923a4c748484dc",
+      "olean_sha256": "bd5ad246baad36419bf9296e2dbaee59b5483948ab945135f885039ffb6117b1",
+      "trace_sha256": "0bb867fd2ada3a357fe3d94a86292b6a8711836ee331b304befb76cb04a102b8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_imports": {
+        "MUB6Joint.Mixed.FourPlacedFromCover": {
+          "source_sha256": "6c392f6ce7ce5b46d6d4c5ae8e3ecf03e81863da30a2ea4b18a42f52cdf06ab8",
+          "olean_sha256": "c8affbecbd869ab6ae56773fc7e0875d5b8153593a7f5fde1081fb80f4750565"
+        },
+        "SC175Consumer.CoverFromAuditedParams": {
+          "source_sha256": "5422c5dc4fa1bca082aab30daa10ea77ec14f0670a43c343d4f644692e8255ce",
+          "olean_sha256": "7d25706f3d8b549861935ea116024f5ce10cccd2d5801cba721e53ce67e13189"
+        }
+      }
+    }
+  }
+}
