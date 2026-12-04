@@ -67,5 +67,60 @@
         }
       }
     }
+  },
+  "atlas_consumer": {
+    "source_sha256": "c3ed73dd3085f2926bc0219a13917c82970aa2c399c8f436ff70ec1bfe3331b6",
+    "olean_sha256": "a8cf43017a6b01994e406e28b136aa1990fe2e96408eb3effce3bdc638e0aa85",
+    "trace_sha256": "134d76a3a0ad9fde9af5aedca528568461f6192256ebc92fb0d1a3c42c7d207a",
+    "theorems": {
+      "MUB6Joint.MixedFourier.SourceTube.original_affine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MUB6Joint.MixedFourier.SourceTube.atlas_at_pilot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MUB6Joint.MixedFourier.SourceTube.greatest_from_roots": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "actual_imports": {
+      "MUB6Joint.Mixed.AffineCertificate": {
+        "source_sha256": "d83a583b0939ce04b4dd31aa23ef610d80e4458b73db841e8a866d5d7c605d01",
+        "olean_sha256": "5fe997ae969bf9ae7d30e7e914504642a409bfeb51e53286dc56173bdb572ded"
+      },
+      "MUB6Joint.Mixed.FourPlacedFromRootChecks": {
+        "source_sha256": "84a2b7ac0ea07c46f3fca6f2bf55cd9889e7625c49b8724124923a4c748484dc",
+        "olean_sha256": "bd5ad246baad36419bf9296e2dbaee59b5483948ab945135f885039ffb6117b1"
+      },
+      "MUB6Joint.Mixed.Group00Charts": {
+        "source_sha256": "a66d0f43366099c08be541cbc49424e2e58fa7e98ff6df64aa92227b14108aa5",
+        "olean_sha256": "41dafb248781e73e78e3ce3f1b0d197d5148e6bc6d0e28165eef05db8ec5ca6e"
+      },
+      "MUB6Joint.Mixed.Group00PublishedIndices": {
+        "source_sha256": "338c5df68464f1181541963b6441b55f263fed509ba357846627bf39fbbaed43",
+        "olean_sha256": "6ac50cb1851ae801cad91db5f0e2cd90a02f4b71fdfd1c61eaee300cb915e20b"
+      },
+      "MUB6Joint.Mixed.FourierRows": {
+        "source_sha256": "56c645facc7546199f21d8a2f150c166bf047b6a5696a34f4036f40a9416b163",
+        "olean_sha256": "204b9d03a8fab1eb5ba5962ccf93548a0834e2bba8e5273d6068d401d0c078eb"
+      },
+      "MUB6Joint.Mixed.SeedAnchor": {
+        "source_sha256": "b2303f72f8131fd3907d59ec702439ec19884059c3199b89d7211095b2e64bd1",
+        "olean_sha256": "77203b9d2e2b0733793885a01bdc38b839e16f722c6fe9b2e2eee8397cc5a5f0"
+      }
+    },
+    "premises": [
+      "All original SC175 root checks",
+      "The four original matched charts",
+      "Remaining atlas rows and edge ball",
+      "Seed and edge boundary covers",
+      "Tao orbit exclusion"
+    ]
   }
 }

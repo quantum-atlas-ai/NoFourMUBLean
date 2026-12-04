@@ -14,7 +14,9 @@
 
 首球的整球排除已通过 Lean 内核与标准三公理审计，包含 741 行的 274,170 个物理标签对，以及原首球的 144 片算术树。全局图谱在第零位置读取该证书的定理仍待重验。种子 2634 的二阶真实 Gram 项和包络也已通过内核核对。种子 2569、2598、2634 的 52、17、35 个原始边界球冠均有 Lean 定理，在实际输出满足各自残差预算时将其送入目标单位球。[首球回执](notes/seed0-certified-first-ball-kernel.json) · [真实 Gram 回执](notes/fourier-physical-residual-graph.json) · [边界球冠回执](notes/fourier-group00-additional-boundary-gram-consumers.json)
 
-四个原 Fourier 球的有理包络已通过 `four_exclude_of_roots` 接到真实 SC175 物理删边图与原发布半径。该定理已通过三公理审计，仍需提供全部 144 个根窗口的原始整数检查。实际图谱接入另行核验。[四球局部排除回执](notes/fourier-group00-exclusions-from-root-checks.json)
+四个原 Fourier 球的有理包络已通过 `four_exclude_of_roots` 接到真实 SC175 物理删边图与原发布半径。该定理已通过三公理审计，仍需提供全部 144 个根窗口的原始整数检查。同一 Lean 构建已证明 `atlas_at_pilot` 在 2346、2569、2598、2634 读取各自的局部排除，且已核验最大元消费者 `greatest_from_roots`。匹配相位、其余证书与边界覆盖仍是该消费者的前提。[四球局部排除回执](notes/fourier-group00-exclusions-from-root-checks.json)
+
+Tao 轨道排除已在新 Qatlib 锁 `70cd56c9` 通过独立 Lean 回读和三公理审计。该审计实际加载的 `TaoExclusion.olean` 与归档的已审计对象逐字节相同。[新锁 Tao 回执](notes/tao-orbit-exclusion-70cd56c9.json)
 
 ## 12 月 4 日的升锁接续
 

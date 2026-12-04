@@ -1,0 +1,31 @@
+{
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "theorem": "MUB6Joint.tao_excludes_at_lock",
+  "source_sha256": "a55c7bbbc6495673928649117d3d6d287dd9598c113f7134ae147970e0fb0084",
+  "olean_sha256": "24b33d2d69d8e6c564e6c15551af38f06e3607628ed8faf826065256482fbacf",
+  "trace_sha256": "437c10f807468d0c5980a1ac9cd1a3fec26becf1e35adfe25540a4cb7d272585",
+  "actual_import": {
+    "module": "MUB6Joint.TaoExclusion",
+    "source_sha256": "7195780ad6c26461fa1bca34a5aa505354e21eee1ba71eee4b9e9447ab317ed6",
+    "olean_sha256": "2b3fdfd5c5ad55842ba25bca5753cc7bbb2d9092fe9fd8a26bb9c872d3a43b19"
+  },
+  "verified_previous_classifier_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.All24": {
+      "source_sha256": "5cf06d113654a25c8f98f85a6cc122455653b144fcc6681bd40f5c56e632304a",
+      "olean_sha256": "92c19b93ea2938642e6e210b7f8077e275577e0e8477685721fe73e3b5fbbe36"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.All48": {
+      "source_sha256": "e75c412fd0651da3191936909d9c12d7294f489a4c07ecd6438be879bcf23ef8",
+      "olean_sha256": "8a24f04167e47e71b164bb5ae2601612d631f65e00bfb0d7c3b676c84d94878f"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.All96": {
+      "source_sha256": "3a2d0739ec9eacd620735033204ddb93bfe0fd313e890f29e95d9f16983bfbd9",
+      "olean_sha256": "d6224f2955f4540753b8c9d6cb3a2fbccc3412c809bbd4c586b141e5eb3f9ebe"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
