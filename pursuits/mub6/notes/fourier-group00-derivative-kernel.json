@@ -101,6 +101,72 @@
           "Quot.sound"
         ]
       }
+    },
+    "MUB6Joint.PilotBox.DirectNormalVariation": {
+      "source_sha256": "e54a6e40cd27503e1d56220e0eb6cec8bcb1f3c5a06ddbe85ee494570c8f46ef",
+      "olean_sha256": "e27b8357039b8e8535ac613aaef454b2b2a94276d8a8618dd2f3fa544d21f285",
+      "lake_dependency_hash": "fc3e4ea1ee30598b",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticJetMajorant": {
+          "source_sha256": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d",
+          "imported_olean_sha256": "16c2ed2291f2dd05c30f51233ef2ccec020b6190641f2a1db4ebd11142eed072"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "imported_olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        }
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.DirectNormalVariation.norm_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.PhysicalTensorChannel": {
+      "source_sha256": "fafde8bd61c213a6f9d7bc90d5fcc3e45d69a58431d7b7c86eb35917ac4d3c33",
+      "olean_sha256": "537b3fd6ffef9791efe4acf10c28b7f1801dc90d092c7232e3eb3cea76430fa1",
+      "lake_dependency_hash": "1e9519c1f1329e96",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.ProjectedTensorBox": {
+          "source_sha256": "06d72196fa8774b0059d70e219b7ab36e656c80d3ed5d2941b3736c61b65016a",
+          "imported_olean_sha256": "8410fe3654428fe63c013a4312de1dd88dd0dd48c1e92e64cb0bba43f5fcb9d1"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedHigherJets": {
+          "source_sha256": "1e11b4701d5e015ad9568c073b6aaef751983422a9b60660d7c39e75963b78a8",
+          "imported_olean_sha256": "f7897a5cd088782098d91f8c68a63664cdec684240b6b5d348b5ab513e77bb37"
+        }
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.PhysicalTensorChannel.packed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.PhysicalTensorMap": {
+      "source_sha256": "34a833a3997373d7d086563c78c89cb04521f4ce42ce81f10ab599890bfb8af1",
+      "olean_sha256": "cc7047e644d869351f51428e2539749fa8d2eb4732598d69adaea73d085d5102",
+      "lake_dependency_hash": "1aa4d68e11dab221",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.PhysicalTensorChannel": {
+          "source_sha256": "fafde8bd61c213a6f9d7bc90d5fcc3e45d69a58431d7b7c86eb35917ac4d3c33",
+          "imported_olean_sha256": "537b3fd6ffef9791efe4acf10c28b7f1801dc90d092c7232e3eb3cea76430fa1"
+        },
+        "MUB6Joint.PilotBox.MixedTensor": {
+          "source_sha256": "0ceed2af584c75139734f768766906455fdd0fb22e5971e64efb869c6d981cdc",
+          "imported_olean_sha256": "7235b6f7015d0373d65ed9a2accc1cd3f267ff9f18f640ac591ef69c72349ef3"
+        }
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.PhysicalTensorMap.projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   }
 }
