@@ -14,7 +14,7 @@
 
 新 Qatlib 锁下的定向构建已通过 `CompleteAtlasMaximum`、`FourierTube.Affine` 和 `MUB6PublishedFourierEdgeRegression`。其中 `Affine` 从缓存恢复，独立源码重验与具名公理读回已接续。完整基模型的等价定理仍以四组矩阵基排除为另一侧命题。[新锁构建与三个对象摘要](notes/qatlib-93adf0b6-directed-build.json)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 77/144 个窗口、315,034 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 129/144 片，37 片原几何构建与 109 片独立整数验证重合 17 片。Tao 的具名回执已接到第 42 批，M48 连续覆盖 `[0,360448)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 77/144 个窗口、315,034 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 129/144 片，37 片原几何构建与 109 片独立整数验证重合 17 片。Tao 的具名回执已接到第 43 批，M48 连续覆盖 `[0,393216)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
 
 本轮归档了五个新窗口。原工程的 (0,5)、(0,7)、(0,10) 共 35,119 个提示词，独立算术工程的 (2,10)、(3,1) 共 12,118 个。五个具名定理均使用原始提示流，公理审计均只含 `propext`。[原工程 (0,5)](notes/sc175-cell00-05.json) · [原工程 (0,7)](notes/sc175-cell00-07.json) · [原工程 (0,10)](notes/sc175-cell00-10.json) · [独立算术 (2,10)](notes/sc175-cell02-10.json) · [独立算术 (3,1)](notes/sc175-cell03-01.json)
 
@@ -49,7 +49,7 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 联合定理 `greatest_from_seed` 已通过内核与三公理审计。给定种子及边球的边界覆盖与转移，覆盖类集是开闭集。一个半径非负的已构造种子给出其中的匹配类。严格种子空间的连通性和 Fourier 类附近匹配点的存在性推出 Fourier 类被覆盖。这个版本免去了单独证明 Fourier 矩阵属于专用边球的义务。实际种子、边球、两类边界转移和 Tao 排除仍需构造。[从真实种子推导 Fourier 锚点](formalization/joint/MUB6Joint/Mixed/SeedAnchor.lean)
 
-首球物理删边已通过第 34 号批次，覆盖 741 行、274,170 个无序标签对。Lean 已在本机核准统一定理 `all_actual_pairs`。Tao 已通过原序第 42 号批次，最新的 48 等分层候选分片为 `[327680,360448)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
+首球物理删边已通过第 34 号批次，覆盖 741 行、274,170 个无序标签对。Lean 已在本机核准统一定理 `all_actual_pairs`。Tao 已通过原序第 43 号批次，最新的 48 等分层候选分片为 `[360448,393216)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
 
 首球的 `MUB6Joint.Seed0Native.Slab00_08.checked` 已通过内核和三公理审计。原第 `(11,8,8)` 个密集格的 32 个子证明按五层 `Option.bind` 的实际中间后缀合成。此分片源码与编译对象的 SHA-256 分别为 `9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825` 和 `6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174`。从冻结来源重新生成的 144 个分片仍包含原来的 326,422 个提示词，聚合 SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。33 个密集分片采用子证明合成，其余 111 份源码与快照逐字相同。整树验收以 `Seed0Native.Whole` 和物理消费定理为准。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_08.lean) · [子证明合成引理](formalization/joint/MUB6Joint/HintSteps.lean)
 
