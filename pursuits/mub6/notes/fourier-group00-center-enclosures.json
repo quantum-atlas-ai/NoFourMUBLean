@@ -109,6 +109,36 @@
         }
       ],
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "matrix_phase_gauge": {
+      "scope": "Convert exact rational center boxes and checked trigonometric bounds to a lift on the stored horizontal phase branch, with Frobenius error at most 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge",
+          "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+          "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460",
+          "audits": {
+            "MUB6Joint.PilotBox.Gauge.center": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge": {
+              "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+              "olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28",
+              "server_sha256": "8c28d6d6d0fcf301d9309c487e9ed4938bc21543ad101ef15bebdb32bc2de45e",
+              "private_sha256": "4928b0f7892ab379e1be6c3438a41aa7bfc1449af48595de507045c2ceff8275"
+            },
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            }
+          }
+        }
+      ]
     }
   }
 }
