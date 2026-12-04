@@ -1128,6 +1128,48 @@
           "imported_olean_sha256": "5c4e46def0070f1d52073b808cc3a5bf5d99a943a6d840003a5705bafe49eacf"
         }
       }
+    },
+    "MUB6Joint.PilotBox.WeightedPhaseChart": {
+      "source_sha256": "03d89c2d9f1c3c2ab250653ad9d541ee11369e0553f2438f2c988a4506ae150c",
+      "olean_sha256": "ee7b5b07b09ac41d33fc913fa0b8c69f05d6f39e6adde78ccdc85c2fc94538a5",
+      "trace_sha256": "76c1532cc2b0d846c96f4f720fbddf202fc5f4b984213eb6f1fea40bbabfa633",
+      "theorem": "MUB6Joint.PilotBox.WeightedNormal.chart_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.WeightedNormal": {
+          "source_sha256": "49920d72abf4e3dc79deda02899852bf2b81fbfc04c0b3a08d0b581dd48d9244",
+          "imported_olean_sha256": "a1b59610447f0b7cb688699d3f8348f772ca3caca7704f2df6b7de04eba2efaa"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedChart": {
+          "source_sha256": "580fc939ed7e674672a3ca457ee3a7875a18eb22c82e24a4cd5fe2584e58b6d1",
+          "imported_olean_sha256": "21b55df2affc64634141108dee7c063162ff42d03f8a7aa41902d0b481016420"
+        }
+      }
+    },
+    "MUB6Joint.PilotBox.SecondOnOriginal2598": {
+      "source_sha256": "5abecdaa9c70bc9fa79467dc874d49c21af5a13bcd2827ac03c8eb88bdba26f9",
+      "olean_sha256": "1d659c0fd0900557a056279d7e1f07ff82274738e2728b36191d201e4e47abcf",
+      "trace_sha256": "5157b6df678f8d8b0ee2584fabf58375882d300782a9fa2f491d78e07abac686",
+      "theorem": "MUB6Joint.PilotBox.SecondBinding2598.at_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.SecondBinding2598": {
+          "source_sha256": "e5447fba5e8a3dc99ea0fe046eca4d8d77711cfcec42a04ce1b958f50fd60d0b",
+          "imported_olean_sha256": "abacccbd5a8d9a8cc0405803a26bf626de2edaabd4ea9da85400d82afd2a580d"
+        },
+        "MUB6Joint.PilotBox.Seed2598": {
+          "source_sha256": "7c7f170778c6fe6f4988116ac4ae7f1d9f21491cb8bc456b5a89f62d22a1044f",
+          "imported_olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3"
+        }
+      }
     }
   }
 }

@@ -409,5 +409,48 @@
         ]
       }
     }
+  },
+  "additional_physical_inputs": {
+    "FourierEdgeGram": {
+      "source_sha256": "8f687388decc56dc8af5339822c0d85f1f39cce8c1ca2f3bbfca3bedea8ea603",
+      "olean_sha256": "ea2ca034a4831fdfc27e26e30399c7605482a41d64075f2b98fafcc0912283bc",
+      "trace_sha256": "66edb79af682056f96a64a6551cf726f9b87847be11dcf00bf278b4e8cf9055e",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeGram.coefficient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierNormalSpectrum": {
+          "source_sha256": "6a07ebc1ea3d77b1ce0c65722397bcd93474790160b6f10511ff386679bc0b9a",
+          "olean_sha256": "82f71ee3806888f6caacf983b3df8e4712d8757020bc2712b733ab896a1b2c80"
+        }
+      }
+    },
+    "FourierEdgeBudgets": {
+      "source_sha256": "31dd7d1c383c2251e6d3571b5cc13172693671617632e50400c5ccf8355f4ec4",
+      "olean_sha256": "95ff8ca556b8d87a255778fb2f9abc745b861afd97fb7cf7c8862ce642d3fd75",
+      "trace_sha256": "044498724a08c487474bc935a1df3e90b6903b386cf8a7c076b6857007a73871",
+      "axioms": {
+        "QatlibOpenQuestions.MUB6.FourierEdgeBudgets.real_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QatlibOpenQuestions.MUB6.FourierEdgeBudgets.real_lift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierEdgeData": {
+          "source_sha256": "adae23c1b5361664e2254c06345cb68c3ea489e8f70d3cc868017edd253e8c5f",
+          "olean_sha256": "757a00b5bf4f85f5b55e272cee5b354577528d404a5271bf28b9e9466e10abb0"
+        }
+      }
+    }
   }
 }
