@@ -1,0 +1,34 @@
+{
+  "scope": "Identify the exact frozen Gram equation weights on the actual physical phase and pass any proved closed-ball correction to the original matched-chart field.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "proofs": {
+    "MUB6Joint.SideSigns.CorrectedCharts": {
+      "theorem": "MUB6Joint.SideSigns.Pilot.from_corrected",
+      "source_sha256": "a6cca8ca5d4504deea1dc917ea4473f67dfff6a55a6fa04f421aa81197f32383",
+      "olean_sha256": "01e1b950ef3e30a26238ed748dd34a2d15057443b5a78833edc374151a1231e5",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.SideSigns.SourceBridge": "1cbcccec8c459a0b2310834dca3e024aba36d5e1a49ab31cb488ab038eb08762",
+        "MUB6Joint.PilotBox.Envelope": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5"
+      },
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "MUB6Joint.PilotBox.PhysicalWeights": {
+      "theorem": "MUB6Joint.PilotBox.PhysicalWeights.same_weights",
+      "source_sha256": "b758a680c7d4a73e062532031b54b05fafc81e40ea4161e498bf18c38f864d6f",
+      "olean_sha256": "8eb43ab95995e41e66995dbfaa165091160530acc3760cea21fda6ea723ff5f4",
+      "proof_import_sources_sha256": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.PublishedFlat.SourceGerm": "f3a0e5665fefb1e1ea3d2ee246afd33c324ef71d3180221005015287290b11af",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPublishedProjection": "d042549c635b2cf42f36d4310d768f5432e0af5d3a3352c8158f05a93fc27b90"
+      },
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}
