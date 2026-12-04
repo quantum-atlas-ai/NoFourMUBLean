@@ -1,0 +1,79 @@
+{
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "scope": "The next sixteen original rational phase enclosures pass the Gram and both rational pi endpoint tests. The real projected center bounds and each checked entry are axiom audited.",
+  "groups": {
+    "Group01": {
+      "indices": [
+        2649,
+        2656,
+        2657,
+        2662
+      ],
+      "theorem": "QatlibOpenQuestions.MUB6.FourierSeedReuse.Group01.centers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "e194b9ae5f2bcfeba258c89ef7a666b182bf00902b57ed613decc9d993e826ee",
+      "olean_sha256": "3513d84ae4a3ea6bf8fce332e390bff87b52f4dde470ee37a366d83765b1e3d5",
+      "trace_sha256": "45e16f2dce55329137c84e1897f73136d897d61f44bd9dc7f141a6d0b9e9ca2d",
+      "actual_enclosure_checker_olean_sha256": "49711d46daa122ff108690a31edbd913f4741402d1bed2e02249258257e7787c"
+    },
+    "Group02": {
+      "indices": [
+        2666,
+        2669,
+        2670,
+        2671
+      ],
+      "theorem": "QatlibOpenQuestions.MUB6.FourierSeedReuse.Group02.centers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "8876f53297c898243fedf240d643cd1c4319b16ca83faedbcaabe57d72a3be74",
+      "olean_sha256": "fdae022f4fd8f557d8a4c2278f2dcb977a518b637e9ef910590842cebf881838",
+      "trace_sha256": "41d881773f5799fe3cedafb4e5ba6065572010f37b59f82367e313138d9135d2",
+      "actual_enclosure_checker_olean_sha256": "49711d46daa122ff108690a31edbd913f4741402d1bed2e02249258257e7787c"
+    },
+    "Group03": {
+      "indices": [
+        2677,
+        2678,
+        2679,
+        2680
+      ],
+      "theorem": "QatlibOpenQuestions.MUB6.FourierSeedReuse.Group03.centers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "6d5d63dd6d7cb108ced15cb9911bbf527030dd6b50127f9cc7bb923e3537f189",
+      "olean_sha256": "f52487fdea5eaa2d8257ee261bfaa8ccf1aa843504e22d6d9ff3015de0619769",
+      "trace_sha256": "c6f285e95c39bc50ad66743486d9c83c5554f6a4ec6de9226e4d4df34ec419a2",
+      "actual_enclosure_checker_olean_sha256": "49711d46daa122ff108690a31edbd913f4741402d1bed2e02249258257e7787c"
+    },
+    "Group04": {
+      "indices": [
+        2681,
+        2683,
+        2685,
+        2687
+      ],
+      "theorem": "QatlibOpenQuestions.MUB6.FourierSeedReuse.Group04.centers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+      "olean_sha256": "c16bf760dbb5d3ff66508044563331f6890e647c766b81b0e359e86466a338a8",
+      "trace_sha256": "ad94fb9240f24dd7cc218be286cbb3644388ce3d59ead5fcf2ffc269f63ff9d2",
+      "actual_enclosure_checker_olean_sha256": "49711d46daa122ff108690a31edbd913f4741402d1bed2e02249258257e7787c"
+    }
+  }
+}
