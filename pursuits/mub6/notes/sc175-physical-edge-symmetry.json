@@ -1,0 +1,17 @@
+{
+  "theorem": "NoFourMUBs.StageC.OrderedPairs.directions",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "a6948722e11cee32d4effb83e35627c5733ad65e2615dc79a419ea8ef5f452de",
+  "olean_sha256": "9c73cabc7fa7daa26f95344e8e984743e43e9448f9a2593db5a420e63c976a52",
+  "lake_input": "8059aa822f2b1195",
+  "lake_output": "e1315b5211324131",
+  "interface_olean_sha256": "fc12ac4cf9823fd4def377cd0eff3c239eb5a8b6017a5f48fa72b526674c45d8",
+  "label_count": 408,
+  "ordered_pairs_including_diagonal": 83436,
+  "scope": "The symmetry theorem lifts verified physical exclusions to both orientations. The 83,436 decisions and whole SC175 certificate are separate verification goals."
+}
