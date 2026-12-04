@@ -860,6 +860,25 @@
           "imported_olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d"
         }
       }
+    },
+    "MUB6Joint.PilotBox.PackedQuadratic2346": {
+      "source_sha256": "65889d1116afbbeeb54b17be70ee15594642df7c6ef0dc6a03818bce3e6cf3f6",
+      "olean_sha256": "5e6983786d2629931fbbd2928b39e1f6f8cbb76bfc4a6c5753f5a7067b4c6928",
+      "trace_sha256": "2525ac23c304796ae3f391c58974303f2935fdc83f1be29901d7366e3292689a",
+      "theorem": "MUB6Joint.PilotBox.PackedQuadratic2346.grid_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual_imports": {
+        "MUB6Joint.PilotBox.QuadraticPhysical2346": {
+          "source_sha256": "11c2ff9c0ec6dd2b9b7d8c11a827ff2c4cdf4c6adbb4e081765ce3306f72e96c",
+          "imported_olean_sha256": "e53e40aa406f777072d970af59c46dbac8bb4c96e75dd42281fe59f54a24dded"
+        }
+      },
+      "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean_toolchain": "leanprover/lean4:v4.35.0"
     }
   }
 }

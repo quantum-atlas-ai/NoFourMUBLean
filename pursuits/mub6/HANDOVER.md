@@ -78,6 +78,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 对同一个原始球冠，精确有理数分箱将物理二次预测与原发布仿射预测的差控制在目标归一化范数 `3/50` 内。按原 Gram 余项预算计入中心和法向校正的候选界，剩余余量为 `162604201951/125000000000000`。分箱按 Lean 使用的整数公式独立复算，内核重放和真实校正界仍待接合。[分箱数据与余量](notes/fourier-group00-first-cap-affine-residual.json)
 
+种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
+
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
 
 `PhysicalWeights.same_weights` 把直接 Gram 方程的冻结系数识别为同一个物理 Hadamard 中心的复数乘积。`Pilot.from_corrected` 将任一个通过整球校正的原始 Group00 种子送入全局图谱所需的匹配图字段。全局定理 `greatest_of_corrected` 已在原图谱下标调用该匹配图。三条定理均已通过内核和三公理审计，仍需提供四球校正、SC175 局部排除、其余球与边界证书及 Tao 排除。[物理权重、匹配图和全局调用回执](notes/fourier-group00-physical-bridge.json)
