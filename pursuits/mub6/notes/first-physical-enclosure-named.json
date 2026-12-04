@@ -62,5 +62,32 @@
       "QatlibOpenQuestionsTests.MUB6PublishedFlatGermRegression",
       "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
     ]
+  },
+  "current_qatlib_replay": {
+    "qatlib_revision": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "checked_modules": {
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicSource": {
+        "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubicData.projected_coefficients",
+        "source_sha256": "85dc7ebc53c338ca49dbb2e555693041924e9f924c680c44ffed7340b712c030",
+        "olean_sha256": "49d37a33bb56bdfadc0342969cbe01e5a012d7aa746b418b16f912fac5a0cc0a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualNorm": {
+        "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.QuadraticProposal.residual_norm",
+        "source_sha256": "8c342dc2de4c71b4383ce6cb3b4b47e9a22c9b8f9b939279db0f3cf25518dd3e",
+        "olean_sha256": "690664fef27d9596acb8f4eb47f54599754693e38205492674daf4d82380fcdb",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "scope": "The exact source coefficient and residual norm modules used by the first seed. The full first-seed consumer is a separate build."
   }
 }

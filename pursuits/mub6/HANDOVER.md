@@ -161,6 +161,8 @@ Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两
 
 SC175 当前先核验全部升序物理边和 144 个原始根窗口。在同一个 Lake 依赖闭包中，由 模块 `AllRootChecks` 的 `ReplayRoots.all_roots` 的原根检查经 `CoverReplay.all_at_bars` 提供连续覆盖，再由 `SC175Consumer.StageUpper` 合成原发布半径的 Stage C 排除。四球定理是 `MUB6Joint.MixedFourier.SourceTube.four_exclude`。这项验收通过后，`Direct97` 和 `DirectCoverage` 分别接入 97 个原包络和完整基的全局消费者。原工程的 `NoFourMUBs.X.Radius0175` 保留为备选。全局回执须保留尚待实例化的参数，最终对无证书前提的完整正交基最大元定理执行传递公理审计。
 
+首球的真实三阶系数和二阶建议值的残差范数已在当前 Qatlib 锁下重新通过内核和传递公理审计。[新锁下的源码和对象绑定](notes/first-physical-enclosure-named.json)
+
 首球标签图可直接构建 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SourceLabelObstruction`。相位树从[具名分片回执](notes/seed0-native-local-continuation.json)继续，终点是 `MUB6Joint.CertifiedFirstSeed`。Tao 按[原序回执](notes/tao-original-refinements/named-local-continuation.json)中最后一个完整批次续验。现有作业使用本机共享池。
 
 ## 12 月 3 日封存源码快照时的恢复顺序
