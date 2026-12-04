@@ -8,9 +8,13 @@
 
 2026 年 12 月 3 日 22:25（北京时间），PR #1946 关闭归档，未合并。远端保留的 `refs/pull/1946/head` 指向 `b065cb13d27e217358bc14fcf86af7a993485ca5`，原具名远端分支已删除。本地研究分支保留从该提交开始的完整历史。交接归档的 SHA-256 与下文一致，归档内清单列出的 256 份文件已逐一复验。[归档 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
 
+## 12 月 5 日的升锁接续
+
+本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁的定向构建已另行启动。正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
+
 ## 12 月 4 日的升锁接续
 
-当前工作基线是OQ `main` 提交 `f39c18bbb4aa5101396121f337023e7a3cb9fe47`。
+本节记录的工作基线是 OQ `main` 提交 `f39c18bbb4aa5101396121f337023e7a3cb9fe47`。
 
 本分支最初以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
@@ -78,6 +82,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 对同一个原始球冠，精确有理数分箱将物理二次预测与原发布仿射预测的差控制在目标归一化范数 `3/50` 内。按原 Gram 余项预算计入中心和法向校正的候选界，剩余余量为 `162604201951/125000000000000`。分箱按 Lean 使用的整数公式独立复算，内核重放和真实校正界仍待接合。[分箱数据与余量](notes/fourier-group00-first-cap-affine-residual.json)
 
+2346 的第 1 个球冠通向 2711。已直接从待编译的 Lean 源码数值复算 8 个常数端点、16 个一次系数、40 个二次系数，并逐项核对原球冠的仿射预测和二次相位网格。实系数夹逼与物理预测差的 Lean 接合正在构建。 [源码数值与算术回执](notes/fourier-2346-cap1-lean-coefficient-inputs.json)
+
 种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
 
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
@@ -88,7 +94,7 @@ Lean 已核验四个整数检查用参数框架与原发布图一致，并把种
 
 首球的 `FirstTerminal.covered` 已通过内核和三公理审计。它从同一次构建实际导入的终止目录读取 21,277 个原保留格，并将每个格上的连续相位扰动接到原物理图的 741 个标签。`first_not_released` 已在当前锁下证明四个 Group00 原下标均与首球的下标 0 不同。整球入口 `CertifiedFirstSeed` 仍在接合。[终止格回执](notes/seed0-terminal-geometry-verified.json) · [首球下标核验](notes/seed0-distinct-from-fourier-group00.json)
 
-首球物理图已在当前锁下重验原序前 720 行，覆盖 258,840 个无序标签对。400 个实际编译对象的源码、原分支对应源码和公理回执已逐项核对。其余行和消费完整物理图的整球定理继续构建。[当前锁的逐行回执](notes/seed0-current-lock-physical-prefix.json.gz)
+首球物理图已在 `93adf0b6` 锁下重验原序前 726 行，覆盖 263,175 个无序标签对。406 个实际编译对象的源码、原分支对应源码和公理回执已逐项核对。其余行和消费完整物理图的整球定理继续构建。[当前锁的逐行回执](notes/seed0-current-lock-physical-prefix.json.gz)
 
 当前锁下，`original_four` 已将 2346、2569、2598、2634 的每个发布仿射包络送入 SC175 的原允许扰动集。`four_on_recovered` 用同一个等价代表把四个原球分别接到 106 个已验原窗口，以原算子和半径分类连续相位。两个定理均已通过内核和三公理审计。四个原球的完整局部排除仍需要其余原窗口和完整 Stage C 实例。[四球、窗口与实际导入回执](notes/fourier-four-enclosures-recovered-windows.json)
 
