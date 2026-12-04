@@ -936,5 +936,18 @@
       208088471631
     ]
   },
-  "scope": "Pinned upstream candidate reproduction and independent rational diagnostics. The Lean stage, physical edge soundness and original C1 fields have no acceptance receipt for this seed."
+  "scope": "Pinned upstream candidate reproduction and independent rational diagnostics. The Lean stage, physical edge soundness and original C1 fields have no acceptance receipt for this seed.",
+  "additional_exact_tangent_checks": {
+    "file": "seed1-stagec-extra-tangent-hints.json",
+    "sha256": "3fc1d6d951714a65859821e3d67fc1723ea15adcf08358bf2ed265109fcf6a88",
+    "checked_directions": 104,
+    "covered_descendants": 105,
+    "remaining": 785,
+    "kernel_receipt": "pending"
+  },
+  "source_pruning_diagnostic": {
+    "single_phase_tests": 0,
+    "tangent_tests": 785,
+    "scope": "Comparison with the original source predicates on the remaining packed addresses"
+  }
 }
