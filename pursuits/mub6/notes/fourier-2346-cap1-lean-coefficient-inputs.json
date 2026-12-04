@@ -20,7 +20,7 @@
     "MUB6Joint/PilotBox/MixedChannelData2346.lean": "ef855f381b12106c36ef4ad4cbb4d8e84dbfd745c83e194e7de1e80cd930b968"
   },
   "arithmetic": "exact rational",
-  "lean_proof_replay": false,
+  "lean_proof_replay": true,
   "kernel_original_coefficients": {
     "scope": "The original physical predictor before subtracting the published affine target predictor.",
     "checks": {
@@ -92,6 +92,193 @@
           "MUB6Joint.PilotBox.PackedQuadratic2346": {
             "source_sha256": "65889d1116afbbeeb54b17be70ee15594642df7c6ef0dc6a03818bce3e6cf3f6",
             "imported_olean_sha256": "5e6983786d2629931fbbd2928b39e1f6f8cbb76bfc4a6c5753f5a7067b4c6928"
+          }
+        }
+      }
+    },
+    "audit": {
+      "source_sha256": "99eb7e204cbc6afd034f711f9aeb9ccf9af0935517906e311c784191c10c653d",
+      "olean_sha256": "dc5d6c2822f17d3445fdf3bca02b457942c01ff6a2b3fa4a98ce9ffd1b79211a",
+      "trace_sha256": "3d5ef54de1c258197c04e01506cf0882da9eeb9e9276f8381b2713f2505d965c",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346Subdiv.origin_fits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.Cap2346Subdiv.target_inverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.Cap2346Subdiv.linear_fits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "MUB6Joint.PilotBox.Cap2346Subdiv.second_fits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346Subdiv.Linear": {
+          "source_sha256": "d6f10c5383e69bd0fa18ceeddc94139f29b435e7e8dc5393a1f9c6d2f393bfd8",
+          "imported_olean_sha256": "87ceedeeb9db4f21debb099bd5e90b2ff184b24bd2ba8b147e94503a85f3e8c8"
+        },
+        "MUB6Joint.PilotBox.Cap2346Subdiv.Hessian": {
+          "source_sha256": "f640cc560e4e1fefb824bf281bb55fab07388d9c7e7c147e7c6c1fd4dab5d557",
+          "imported_olean_sha256": "bc38bed5aceefcb994f3538e356256c8556162d53692a021916880c7cc91dd24"
+        }
+      }
+    }
+  },
+  "kernel_affine_subtracted_coefficients": {
+    "scope": "The coefficients of the physical quadratic predictor minus the original Cap001 affine predictor.",
+    "modules": {
+      "MUB6Joint.PilotBox.CapPolynomialPhase": {
+        "source_sha256": "ef3ed0b07f6761a5495cceb1846917ec11ab690c778c09abf164653c2a67f004",
+        "olean_sha256": "d6840ac7a222f19c2e952813f7b795163cfea350ce9135d4a39bb0b3cac8e5b7",
+        "trace_sha256": "8ba5c66538a2f63d2bd3a5a56f28d12f9749c2eff1f818834709987a20f93e17",
+        "axioms": {
+          "MUB6Joint.PilotBox.CapPolynomialPhase.evaluate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.CapPolynomialPhase.target_difference": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.CapPolynomialPhase.scaled_eval": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "MUB6Joint.PilotBox.CapBoxQuadratic": {
+            "source_sha256": "cbe3f207afad9d7f63d4f5f54ea811c5a9a10339ade02654b4863a0bafa251dc",
+            "imported_olean_sha256": "b14e0a7acf0a6d6ee2ee440b84023e98ee497db6cc3db69aed922dadad9316e8"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedPhaseError": {
+            "source_sha256": "cd6d0e4c4fbbd9bb42030098e366cc211c09f7d131167d0d999aae2af655adc8",
+            "imported_olean_sha256": "80f78384149767aef1dc75059886e2b08337910d43b68b96946f206a1fd102fe",
+            "canonical_source_sha256": "366b847c3183220fcfe51e75d334d80ca2af5cb71ae7e57567c6605f8c869ad2",
+            "canonical_extension": [
+              "chart_correction",
+              "chart_predictor_error"
+            ]
+          }
+        }
+      },
+      "MUB6Joint.PilotBox.Cap2346Subdiv.Readback": {
+        "source_sha256": "038f81156c00733927c6eee8691abec83fb36b6118a6f4ea10b44dbd3bb9fbf5",
+        "olean_sha256": "50ad94b7cdd95e8601cc0f9b3b7cbcb74fa6c616a8e6ff273a641891a5dc1112",
+        "trace_sha256": "83845c1101d049347fbe96c8b741812e8200f17b8ffcb94dcb3d3001598f043c",
+        "axioms": {
+          "MUB6Joint.PilotBox.Cap2346Subdiv.constant_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346Subdiv.linear_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346Subdiv.second_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Linear": {
+            "source_sha256": "d6f10c5383e69bd0fa18ceeddc94139f29b435e7e8dc5393a1f9c6d2f393bfd8",
+            "imported_olean_sha256": "87ceedeeb9db4f21debb099bd5e90b2ff184b24bd2ba8b147e94503a85f3e8c8"
+          },
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Hessian": {
+            "source_sha256": "f640cc560e4e1fefb824bf281bb55fab07388d9c7e7c147e7c6c1fd4dab5d557",
+            "imported_olean_sha256": "bc38bed5aceefcb994f3538e356256c8556162d53692a021916880c7cc91dd24"
+          },
+          "MUB6Joint.PilotBox.CapPolynomialPhase": {
+            "source_sha256": "ef3ed0b07f6761a5495cceb1846917ec11ab690c778c09abf164653c2a67f004",
+            "imported_olean_sha256": "d6840ac7a222f19c2e952813f7b795163cfea350ce9135d4a39bb0b3cac8e5b7"
+          }
+        }
+      },
+      "MUB6Joint.PilotBox.Cap2346AffineResidual.Coefficients": {
+        "source_sha256": "f6d65797a977cdc0f01a494d7bda32c07d47964017eb5a0231841a6dce0b5d5a",
+        "olean_sha256": "850cea531e33f778215c299accc1c19897967392c5b2ddebdb1630e593431ba3",
+        "trace_sha256": "e85e55ae907238aac8579b1bcc54cf4a3c81fcb502f7a36d1c7fa26b25bdca0f",
+        "axioms": {
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.constant_fits": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.tangent_fits": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.quadratic_fits": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.Data": {
+            "source_sha256": "7a9fdeb25ab4bd8b7e539b0df89e10cbc72bd7a26cb35ff6fe38d1aaa42c0395",
+            "imported_olean_sha256": "e1c0aa815f6b59bb74ce1ccfb9f103885a0df4b79dfe845f23ec04e4edfbfcfa"
+          },
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Linear": {
+            "source_sha256": "d6f10c5383e69bd0fa18ceeddc94139f29b435e7e8dc5393a1f9c6d2f393bfd8",
+            "imported_olean_sha256": "87ceedeeb9db4f21debb099bd5e90b2ff184b24bd2ba8b147e94503a85f3e8c8"
+          },
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Hessian": {
+            "source_sha256": "f640cc560e4e1fefb824bf281bb55fab07388d9c7e7c147e7c6c1fd4dab5d557",
+            "imported_olean_sha256": "bc38bed5aceefcb994f3538e356256c8556162d53692a021916880c7cc91dd24"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.Group00CornerBounds.Seed2346.Part00": {
+            "source_sha256": "9d63eec2e35c34ac8b295c3cdd28518f03be2a06ae5077f3261f2273e8d3041c",
+            "imported_olean_sha256": "f3345f3613300c1be6edfd135d5fbe0b4891d1b1e82d4c05f14a7404d6c00e9d"
+          }
+        }
+      },
+      "MUB6Joint.PilotBox.Cap2346AffineResidual.PhysicalCoefficients": {
+        "source_sha256": "10ede5b0b11e1561b3df84c7f073e7f91ac1d220a442ec1c62f6734ed4e018d4",
+        "olean_sha256": "635fe5abcc3d0dd8e7d13517a46f8393d05c85684d7131b77d27d2b71a40a5f6",
+        "trace_sha256": "b7769991be3b8cedbf1f70d2cb809267cf48ade6f830f9f241649f5bf3d959ad",
+        "axioms": {
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.physical_const": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.physical_linear": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.physical_quad": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_imports": {
+          "MUB6Joint.PilotBox.Cap2346AffineResidual.Coefficients": {
+            "source_sha256": "f6d65797a977cdc0f01a494d7bda32c07d47964017eb5a0231841a6dce0b5d5a",
+            "imported_olean_sha256": "850cea531e33f778215c299accc1c19897967392c5b2ddebdb1630e593431ba3"
+          },
+          "MUB6Joint.PilotBox.Cap2346Subdiv.Readback": {
+            "source_sha256": "038f81156c00733927c6eee8691abec83fb36b6118a6f4ea10b44dbd3bb9fbf5",
+            "imported_olean_sha256": "50ad94b7cdd95e8601cc0f9b3b7cbcb74fa6c616a8e6ff273a641891a5dc1112"
           }
         }
       }

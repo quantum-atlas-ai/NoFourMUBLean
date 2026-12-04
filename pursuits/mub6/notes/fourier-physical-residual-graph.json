@@ -1170,6 +1170,32 @@
           "imported_olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3"
         }
       }
+    },
+    "MUB6Joint.PilotBox.WeightedGramJets": {
+      "source_sha256": "b2e36f3213e0d856c715552ebe245a40d3e979f98b7bd032a23db19ddd2a309a",
+      "olean_sha256": "4940950e583101a7f75236d76d7a9a6fdb3e390d64c6cd132fdb1585b6ee2ad4",
+      "trace_sha256": "68117721c3c6441ed9d63fe6aa4e56b5e50f7fb23ab5b914e2665fb3419b679f",
+      "axioms": {
+        "MUB6Joint.PilotBox.WeightedNormal.from_normal_jets": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotBox.WeightedPhaseChart": {
+          "source_sha256": "03d89c2d9f1c3c2ab250653ad9d541ee11369e0553f2438f2c988a4506ae150c",
+          "imported_olean_sha256": "ee7b5b07b09ac41d33fc913fa0b8c69f05d6f39e6adde78ccdc85c2fc94538a5"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative": {
+          "source_sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356",
+          "imported_olean_sha256": "1c498033212ee857a1d78a534560b0ad053520d100ea5b3e327308afb607d9dc"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasProjectedPredictor": {
+          "source_sha256": "31b7788dac5c71a0c7e2fd470282f4417bf93df34455c00c16c09c32341ace9f",
+          "imported_olean_sha256": "5220be365b170e215afb5b1aa7e4d6491fafd505fc26f03f0dd0592507b3cac0"
+        }
+      }
     }
   }
 }
