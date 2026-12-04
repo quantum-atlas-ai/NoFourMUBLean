@@ -139,6 +139,40 @@
           }
         }
       ]
+    },
+    "polar_2346": {
+      "scope": "The completed physical matrix through the original two seed 2346 side boxes has a real phase lift on the stored branch within horizontal Frobenius distance 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2346",
+          "source_sha256": "c0e6b87b1e74ac2507409519d34b75992bb0232a36971f24a3d5b8e5f1fb402d",
+          "olean_sha256": "429ef7014c45b9ef1c4129dac5bfb3ea3345fd8a67b3e0415abdcd05652a1121",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2346.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2346": {
+              "source_sha256": "52ac9226f60fe84428dba686d906c8e857cd96d57f7ebfbc91b54f68b6c14f98",
+              "olean_sha256": "06a6ae75654d3f4af98dc9aac5c9e7758eca8bbe63a47592a98c380a69afc89d"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+              "server_sha256": "00166f2e9229f594891e046521f34e61ae681bed346336d81a67b048acd74146",
+              "private_sha256": "99422dca6ef6776ceb90e485645a1003f674b064c99d5d062f1b012e9b1f42ec"
+            }
+          }
+        }
+      ]
     }
   }
 }
