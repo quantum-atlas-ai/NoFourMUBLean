@@ -1,0 +1,38 @@
+{
+  "seed": 1,
+  "evidence": "independent exact integer/rational replay, pending Lean verification",
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "source_geometry_sha256": "397d2222eca5342b49af4aa9106956455a31424fe2f4b456546030f3992ec48a",
+  "source_label_centers": 783,
+  "ranked_round_sizes": [
+    783,
+    63
+  ],
+  "independent_masks": 458,
+  "tangent_scale": 96,
+  "tangent_data_sha256": "7e9a97f94cf34d0f8fb305ae438b45f550fc36146af8081a9e69dce832712a19",
+  "label_data_sha256": "7cbf375f983785bee02684e953341d401a8b897cc574eacb366de14cd7ac8dc0",
+  "base_data_sha256": "413696c5f5d44b04c5f262135f46f463d85bb091d7d91a3917d2be26603a92ff",
+  "counts": {
+    "orth": {
+      "joint": 13523,
+      "unresolved_kept": 111,
+      "required_exclusions": 264395,
+      "direct": 250872
+    },
+    "cross": {
+      "joint": 30716,
+      "unresolved_kept": 92,
+      "required_exclusions": 124929,
+      "direct": 94213
+    }
+  },
+  "graph_and_witnesses": {
+    "file": "seed1-stagec-physical-graph.json.gz",
+    "sha256": "b3fb84719ccf1970cd1a2f173663059b7d4c968c93f119646557cfd1cdf79cbb"
+  },
+  "published_graph_joint_counts_for_comparison": {
+    "orth": 15314,
+    "cross": 52427
+  }
+}

@@ -20,6 +20,8 @@
 
 原图谱索引 1 的发布图已有两轮五染色见证。第一轮从 783 个标签减至 51 个，第二轮剔除其余 51 个。两轮合用 356 个独立色集。复验生成器读取固定发布快照，沿用 SC175 的秩递增证明和有限行校验，已提交 Lean 构建。实际相位内积排除要由物理删边定理给出。[图证书生成器](experiments/export_seed1_stagec_coloring.py)
 
+使用原来的 783 个标签中心和同一组向外取整的半径，物理删边在独立整数回放中取得 345,085 项直接判别及 44,239 项联合判别。把尚缺联合见证的 203 项关系保留为允许边后，两轮五染色仍足以排除两组相容的六团，现用 458 个独立色集。已生成 Lean 的逐行物理判别、两组六团排除和 Stage C 接合模块。整图的 Lean 构建仍待完成。[物理图与回放回执](notes/seed1-stagec-physical-graph-preflight.json) · [Lean 编译输入生成器](experiments/export_seed1_stagec_pairs.py)
+
 种子 2346 的 1 号发布球冠已通过全部 1,621 个三次分箱节点的具名 Lean 检查 `Cap2346CubicCap.checked`，实际导入的 15 个子树对象已逐一核对。Lean 还核准 `FirstOriginalCorner2346.target_inside`，它把满足发布残差预算的归一化坐标送入目标球 2711。这两个定理的传递公理都在白名单内。将分箱结论用于真实加权张量的 `on_cap` 正在复验。[分箱树回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [目标球回执](notes/fourier-2346-cap1-target-ball-kernel.json)
 
 Tao 轨道排除已在新 Qatlib 锁 `70cd56c9` 通过独立 Lean 回读和三公理审计。该审计实际加载的 `TaoExclusion.olean` 与归档的已审计对象逐字节相同。[新锁 Tao 回执](notes/tao-orbit-exclusion-70cd56c9.json)

@@ -15,8 +15,8 @@ PURSUIT = Path(__file__).resolve().parents[1]
 GEOMETRY = PURSUIT / "notes/seed1-stagec-geometry.json.gz"
 SHA256 = "397d2222eca5342b49af4aa9106956455a31424fe2f4b456546030f3992ec48a"
 PREFIX = "KernelAtlas.Seed1Check.ColorCertificate"
+PHYSICAL_PREFIX = "KernelAtlas.Seed1Check.PhysicalColor"
 SOURCE_PREFIX = "KernelAtlas.X.SC175.ColorCertificate"
-NAMESPACE = f"NoFourMUBs.{PREFIX}"
 
 
 def source_graph():
@@ -30,8 +30,19 @@ def source_graph():
     return orth, cross
 
 
-def adapted(name, order, rounds):
-    template = (STORED / f"{name}.lean").read_text().replace(SOURCE_PREFIX, PREFIX)
+def physical_graph():
+    notes = PURSUIT / "notes"
+    receipt = json.loads((notes / "seed1-stagec-physical-graph-preflight.json").read_bytes())
+    evidence = receipt["graph_and_witnesses"]
+    raw = (notes / evidence["file"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != evidence["sha256"]:
+        raise ValueError("unexpected physical graph archive")
+    data = json.loads(gzip.decompress(raw))
+    return data["graph"], data["ascending_pair_joint_hints"], receipt
+
+
+def adapted(name, order, rounds, prefix):
+    template = (STORED / f"{name}.lean").read_text().replace(SOURCE_PREFIX, prefix)
     template = template.replace("408", str(order))
     return re.sub(r"< 6(?=\b)", f"< {rounds}", template)
 
@@ -59,30 +70,39 @@ def combined(predicate, chunks):
     return "\n".join(lines)
 
 
-def export(output):
-    orth, cross = source_graph()
-    ranks, domains, masks, choices = ranked_cover(orth, cross)
+def export(output, physical=False, standalone=True):
+    if physical:
+        graph, _, _ = physical_graph()
+        orth, cross, domains, masks = ([int(x, 16) for x in graph[k]]
+                                       for k in ("orth", "cross", "domains", "masks"))
+        ranks, choices = graph["ranks"], graph["choices"]
+    else:
+        orth, cross = source_graph()
+        ranks, domains, masks, choices = ranked_cover(orth, cross)
+    prefix = PHYSICAL_PREFIX if physical else PREFIX
+    namespace = f"NoFourMUBs.{prefix}"
     order, rounds = len(orth), len(domains)
-    dest = output / PREFIX.replace(".", "/")
+    dest = output / prefix.replace(".", "/")
     dest.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(PURSUIT.parents[1] / "lean-toolchain", output / "lean-toolchain")
-    (output / "lakefile.toml").write_text('name = "Mub6Seed1Color"\n[[lean_lib]]\nname = "KernelAtlas"\n')
-    manifest = {"version": "1.3.0", "packagesDir": ".lake/packages", "packages": [],
-                "name": "Mub6Seed1Color", "lakeDir": ".lake", "fixedToolchain": False}
-    (output / "lake-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    if standalone:
+        shutil.copy2(PURSUIT.parents[1] / "lean-toolchain", output / "lean-toolchain")
+        (output / "lakefile.toml").write_text('name = "Mub6Seed1Color"\n[[lean_lib]]\nname = "KernelAtlas"\n')
+        manifest = {"version": "1.3.0", "packagesDir": ".lake/packages", "packages": [],
+                    "name": "Mub6Seed1Color", "lakeDir": ".lake", "fixedToolchain": False}
+        (output / "lake-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     header = f"""set_option autoImplicit false
 set_option warningAsError true
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-namespace {NAMESPACE}
+namespace {namespace}
 """
-    end = f"\nend {NAMESPACE}\n"
+    end = f"\nend {namespace}\n"
     tables = zip(("orth", "cross", "rankValue", "domain", "mask", "choiceIndex"),
                  (orth, cross, ranks, domains, masks, choices), strict=True)
     data = "".join(lean_table(name, entries) for name, entries in tables)
     (dest / "Data.lean").write_text(header + data + f"def maskCount : Nat := {len(masks)}\n" + end)
-    (dest / "Checks.lean").write_text(adapted("Checks", order, rounds))
-    (dest / "Pigeon.lean").write_text(adapted("Pigeon", order, rounds))
+    (dest / "Checks.lean").write_text(adapted("Checks", order, rounds, prefix))
+    (dest / "Pigeon.lean").write_text(adapted("Pigeon", order, rounds, prefix))
     checks = [("Masks", "maskRow", len(masks), 8), ("Sym", "symRow", order, 16),
               ("Covers", "subsetCheck", order, 64), ("Domains", "domainRow", rounds, 2)]
     summaries = []
@@ -91,16 +111,16 @@ namespace {NAMESPACE}
         chunks = [(start, min(stride, count-start)) for start in range(0, count, stride)]
         for start, length in chunks:
             tag = f"{name}{start:04d}"
-            imports.append(f"import {PREFIX}.{tag}\n")
+            imports.append(f"import {prefix}.{tag}\n")
             body = f"theorem check{tag} : rowsPass {check} {start} {length} = true := by decide +kernel\n"
-            (dest / f"{tag}.lean").write_text(f"import {PREFIX}.Checks\n\n" + header + body + end)
+            (dest / f"{tag}.lean").write_text(f"import {prefix}.Checks\n\n" + header + body + end)
         summaries.append(combined(name, chunks))
-    proof = adapted("Whole", order, rounds)
+    proof = adapted("Whole", order, rounds, prefix)
     generic = proof[proof.index("import Lean.Elab.Command") : proof.index("private theorem allMasks")]
     consumer = proof[proof.index("theorem independent") :]
     whole = "".join(imports) + generic + "\n\n".join(summaries) + "\n\n" + consumer
     (dest / "Whole.lean").write_text(whole)
-    proof = adapted("Six", order, rounds).replace(f"import {PREFIX}.SourceRows\n", "")
+    proof = adapted("Six", order, rounds, prefix).replace(f"import {prefix}.SourceRows\n", "")
     original = proof.index("/-- The actual")
     advance = proof.index("  have raise", original)
     proof = proof[:original] + f"""/-- The published seed 1 graph excludes two compatible orthogonal six-cliques. -/
@@ -118,4 +138,6 @@ theorem no_two_six : ¬ ∃ A B : Fin 6 → Fin {order},
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    print(json.dumps(export(parser.parse_args().output), sort_keys=True))
+    parser.add_argument("--physical", action="store_true", help="read the graph used by the physical edge replay")
+    args = parser.parse_args()
+    print(json.dumps(export(args.output, args.physical), sort_keys=True))
