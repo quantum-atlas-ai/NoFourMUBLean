@@ -1,0 +1,91 @@
+{
+  "scope": "Generic analytic estimates for projected Gram derivatives along a quadratic predictor, and the exact positive-semidefinite complement bound used for midpoint operator norms. The per-seed whole-ball bounds require separate physical tensor inputs.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": {
+    "MUB6Joint.PilotBox.JacobianTaylor": {
+      "source_sha256": "5b79b71bd1d1a43e12cea3c954b7e69a40a3bfe4f6280bff8435c4bac343baac",
+      "olean_sha256": "1fd485920969148dbfbbf029287fc5338f8aff06cfc66e0a25bd417a53f77454",
+      "source_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPredictorRemainder": "e3219ea8cec19a4bc7954c7e5c84dc66b12714af0f965e6850bef3d4cc79237c"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.JacobianTaylor.ray_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.SmallTaylor": {
+      "source_sha256": "0b58468073c12930954007e6c0f97c1d40e7bd334b9e50478664ef333a465f2e",
+      "olean_sha256": "4bf71a068034f395f89de26ab281679e1295258e938cfa0589e5abf36e34bd85",
+      "source_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPredictorRemainder": "e3219ea8cec19a4bc7954c7e5c84dc66b12714af0f965e6850bef3d4cc79237c"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.SmallTaylor.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.QuadraticJetMajorant": {
+      "source_sha256": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d",
+      "olean_sha256": "16c2ed2291f2dd05c30f51233ef2ccec020b6190641f2a1db4ebd11142eed072",
+      "source_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalPredictorJets": "90daa09b845097a00368e08ed4687d1f63e90764957bd589fde93d55a29fa2e4"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticJetMajorant.fifth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.QuadraticRayJacobian": {
+      "source_sha256": "3786ffaabb2edb61bb1c18284e3d0be0922fc8759339b66efabd01ed9953b960",
+      "olean_sha256": "03863137ecbcfcb55ddd622808069ede3e549c54cd429b84b15504a1cbc0ace0",
+      "source_imports": {
+        "MUB6Joint.PilotBox.JacobianTaylor": "5b79b71bd1d1a43e12cea3c954b7e69a40a3bfe4f6280bff8435c4bac343baac",
+        "MUB6Joint.PilotBox.QuadraticJetMajorant": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticRayJacobian.third_formula": {
+          "upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "method": "in-module Lean.collectAxioms"
+        },
+        "MUB6Joint.PilotBox.QuadraticRayJacobian.third_bound": {
+          "upper_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "method": "in-module Lean.collectAxioms"
+        },
+        "MUB6Joint.PilotBox.QuadraticRayJacobian.ray_defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.SpectralFactor": {
+      "source_sha256": "5d32030d0cbeeee6bef2801b26f25c01931ed8880ec275196cb161326e94f0f2",
+      "olean_sha256": "746fa58c646f9c10a1aa673a6ad0231dc6472772dad6055ab88da7e7074a71ea",
+      "source_imports": {},
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.SpectralFactor.certified_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}
