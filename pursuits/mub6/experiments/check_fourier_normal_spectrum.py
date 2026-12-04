@@ -29,7 +29,44 @@ def doubled_gram(p, q):
     )
 
 
+def relative_coefficients(a, b, p):
+    """Return the numerators of the real and sqrt(3)-scaled imaginary coefficients over four."""
+    i, j = p
+    sign = (a == i) - (b == i)
+    u, v = (a * j) % 6, (b * j) % 6
+    ca, cb = COSINE[u], COSINE[v]
+    sa, sb = WAVES[2][u], WAVES[2][v]
+    return sign * (ca * cb + 3 * sa * sb), sign * (sa * cb - ca * sb)
+
+
+def ordered_gram_numerator(p, q):
+    """Use all ordered physical row pairs, as the published outNorm does before division by two."""
+    total = 0
+    for a, b in PIXELS:
+        rp, ip = relative_coefficients(a, b, p)
+        rq, iq = relative_coefficients(a, b, q)
+        total += rp * rq + 3 * ip * iq
+    return total
+
+
+def verify_released_frame():
+    """Identify the four zero modes with the generators from NoFourMUBs.X.Frame."""
+    sigma = (1, -1, 1, -1, 1, -1)
+    alpha = (1, -2, 1, 1, -2, 1)
+    beta = (1, 1, -2, 1, 1, -2)
+    for i, j in PIXELS:
+        v0, v1 = sigma[i] * alpha[j], sigma[i] * beta[j]
+        v2, v3 = alpha[i] * sigma[j], beta[i] * sigma[j]
+        released = (v2 + v3, v3 - v2, v0 + v1, v1 - v0)
+        modes = tuple(scale * WAVES[a][i] * WAVES[b][j] for a, b, scale in (
+            (3, 5, 1), (4, 5, 3), (5, 3, 1), (5, 4, 3),
+        ))
+        if released != modes:
+            raise ValueError(f"incorrect change of tangent frame at {(i, j)}")
+
+
 def verify():
+    verify_released_frame()
     modes = []
     for a, b in PIXELS:
         v = [WAVES[a][i] * WAVES[b][j] for i, j in PIXELS]
@@ -52,6 +89,7 @@ def verify():
             diagonalized = sum(scale * lam * v[p] * v[q] for scale, lam, v in modes)
             if (
                 closed != direct
+                or ordered_gram_numerator((i, j), (k, ell)) != 16 * direct
                 or identity != 144 * (p == q)
                 or diagonalized != 144 * direct
             ):
