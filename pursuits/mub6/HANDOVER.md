@@ -105,6 +105,8 @@ Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认
 
 ## 本轮已经复验的进展
 
+原发布球冠检查从第 24 批续验至第 26 批，覆盖原序 `[1210,1353)` 的 143 个球面。各球面的 `sphereCovered` 均已在冻结 Qatlib 锁 `4e8ad0ff` 下通过内核和三公理审计。含此前 854 个历史球面与四个原 Fourier 球面，按球号去重共核准 1,001/2,776 个球面的全方向覆盖。各球冠的邻球转移仍需接合。[续验回执](notes/phase-atlas-polar-local-continuation.json)
+
 在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
 
 提交 `c57d9f64b1` 的联合定理 `group00_near` 已把上述四个种子的整个仿射包络送入 SC175 的半径 `7/40`。Lean 对每个包络内的真实相位阵构造等价代表及整数绕数，并核准三条标准公理。SC175 的 144 个发布子证书已按原证明声明拆为独立模块。其中 `Cell00_00` 已在 4.35 工具链编译成功。四球的无条件局部排除仍待其余有限证书和上游汇总定理构建。生成器可以从固定来源逐字节复现 Group00。97 个候选见证的全部字段和下标亦与交接快照一致。[几何定理](formalization/joint/MUB6Joint/Mixed/FourierGroup00Bounds.lean) · [有限证明拆分](sources/no-four-mubs/materialize.py) · [有理数见证导出](experiments/export_fourier_seed_enclosures.py)
