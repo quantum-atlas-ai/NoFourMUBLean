@@ -12,7 +12,9 @@
 
 本分支以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
 
-当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 70/144 个窗口、255,679 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 123/144 片，37 片原几何构建与 103 片独立整数验证重合 17 片。Tao 的具名回执已接到第 41 批，M48 连续覆盖 `[0,327680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+当前已并入的历史回执中，SC175 的整数回执按发布坐标去重为 75/144 个窗口、302,916 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 123/144 片，37 片原几何构建与 103 片独立整数验证重合 17 片。Tao 的具名回执已接到第 41 批，M48 连续覆盖 `[0,327680)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [原工程的 17,543 词窗口](notes/sc175-cell00-09.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+
+本轮归档了五个新窗口。原工程的 (0,5)、(0,7)、(0,10) 共 35,119 个提示词，独立算术工程的 (2,10)、(3,1) 共 12,118 个。五个具名定理均使用原始提示流，公理审计均只含 `propext`。[原工程 (0,5)](notes/sc175-cell00-05.json) · [原工程 (0,7)](notes/sc175-cell00-07.json) · [原工程 (0,10)](notes/sc175-cell00-10.json) · [独立算术 (2,10)](notes/sc175-cell02-10.json) · [独立算术 (3,1)](notes/sc175-cell03-01.json)
 
 四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
 
