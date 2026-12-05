@@ -1,0 +1,33 @@
+{
+  "scope": "The direct quadratic continuation inequalities pass at the published chart radii and normal budgets using the proven projection norm 16 and defect bound 1/2048.",
+  "theorems": [
+    "MUB6Joint.PilotBox.Group04DirectRate.original2681",
+    "MUB6Joint.PilotBox.Group04DirectRate.original2683",
+    "MUB6Joint.PilotBox.Group04DirectRate.original2685",
+    "MUB6Joint.PilotBox.Group04DirectRate.original2687"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "b47cac4f9d4c74870d74c59f1c3fea5a4c5f67261fe95583c0d5f3efe3066eb4",
+  "trace_sha256": "db8526147e9079df5a9cf993cd96d56f9a95ea855d0612d0104edb647770d9cb",
+  "olean_sha256": "8966f7a30a45dd2b454339bc4e5146f8daa2a87901bf68e811ca8afa2c2a5b64",
+  "imports": {
+    "MUB6Joint.PilotBox.DirectRateBudget": {
+      "source_sha256": "5c6ba0fb1fae38ad6a2f632c3624358793caf3943f62cc5745286480d5dbf166",
+      "olean_sha256": "f3907abd35ce5b8a06d2010506cca3e0926e7bbfc74101e1ab2bf8bf5dfe14f8"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+      "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+      "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d"
+    }
+  },
+  "arithmetic_inputs": {
+    "fourier-group04-quadratic-replay.json": "fac6a4b9bb3c433bc72bc2071633453a089ecd548545e9acb56937dea554dc5e",
+    "fourier-97-wholeball-scalar-witnesses.json.gz": "9dc163e5d363c0e25046cee7973b0b78eb8021777ad1c16b13a548a933edf678"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+}

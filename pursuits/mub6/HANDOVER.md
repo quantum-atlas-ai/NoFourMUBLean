@@ -116,6 +116,8 @@ Group04 的 2681、2683、2685、2687 四个原样本已通过同样的整球二
 
 Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切架校正、相位范数、左投影和真实中心矩形上的切向 Gram 残差。四份算术模块也核准了各自物理中心矩形上的法向缺陷界。实际导入的中心矩形对象与此前独立内核回执逐字节一致，传递公理通过白名单审计。[切架、法向缺陷和实际导入回执](notes/fourier-group04-physical-tangent-kernel.json)
 
+同一批 Group04 原样本的 `Group04DirectRate.original2681` 等四条定理已通过 Lean 内核和三公理审计。直接法向估计采用已经核准的投影范数 16 和缺陷界 1/2048。各自的原半径与原误差预算下均通过收缩自映射与相位误差的标量检查。实际二至四阶 Gram 张量与这些标量仍需接合。[直接整球标量回执](notes/fourier-group04-direct-quadratic-scalar-kernel.json)
+
 `FourierEdgeReadout.deriv_inj` 已由 Lean 核验并通过标准三公理审计。如果可微相位图的局部坐标读出等于给定的单射线性参数映射，则其相位导数为单射。发布边图的实际坐标读出和该引理的接合正在构建。[内核回执](notes/fourier-edge-injective-derivative-kernel.json)
 
 四个原种子的二阶相位框架算子界已通过 Lean 和三公理审计。原整球延拓现在可以直接接收用于核验实际 Gram 系数的同一个 Hadamard 族与相位提升，仍需整球 Jacobian 和投影残差估计。[二阶框架与实际相位延拓回执](notes/fourier-group00-quadratic-frame-kernel.json)
