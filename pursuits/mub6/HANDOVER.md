@@ -112,7 +112,7 @@ Group04 的 2681、2683、2685、2687 四个原样本已通过同样的整球二
 
 97 个发布 Fourier 样本全部通过物理中心矩形上的精确切架和法向左逆复算。切架校正、切向 Gram 残差和法向恒等缺陷分别满足原界 2⁻³⁰、2⁻²⁰ 和 1/2048。每个左逆候选均通过精确谱界验证。73 个上界至多为 16，其余 24 个采用逐样本上界，最大为种子 2728 的 91525/4096。这些回执提供后续 Lean 证明的输入。[复验程序](experiments/check_fourier_original_tangents.py) · [97 条原样本见证](notes/fourier-97-physical-tangent-inputs.json.gz)
 
-Group04 的原样本 2681 和 2683 已在 Lean 中核验切架校正、相位范数、左投影和真实中心矩形上的切向 Gram 残差。两份算术模块也核准了同一物理中心矩形上的法向缺陷界。实际导入的中心矩形对象与此前两份独立内核回执逐字节一致，传递公理通过白名单审计。[切架、法向缺陷和实际导入回执](notes/fourier-group04-physical-tangent-kernel.json)
+Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切架校正、相位范数、左投影和真实中心矩形上的切向 Gram 残差。四份算术模块也核准了各自物理中心矩形上的法向缺陷界。实际导入的中心矩形对象与此前独立内核回执逐字节一致，传递公理通过白名单审计。[切架、法向缺陷和实际导入回执](notes/fourier-group04-physical-tangent-kernel.json)
 
 `FourierEdgeReadout.deriv_inj` 已由 Lean 核验并通过标准三公理审计。如果可微相位图的局部坐标读出等于给定的单射线性参数映射，则其相位导数为单射。发布边图的实际坐标读出和该引理的接合正在构建。[内核回执](notes/fourier-edge-injective-derivative-kernel.json)
 

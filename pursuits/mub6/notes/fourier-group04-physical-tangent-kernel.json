@@ -98,6 +98,102 @@
           }
         }
       }
+    },
+    "2685": {
+      "arithmetic": {
+        "source_sha256": "5ed88967766c3017dbf774e8fa007722c371765e1785a5da96d1f90a89a98f32",
+        "olean_sha256": "b5174d46878ed37deecdce82008ab2871d71ed06612157f76276f5e49773c264",
+        "trace_sha256": "581e77cd0424562ce599ce445b6f873424245327f9ab166f47376a9f6e7f5010",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentArithmetic.Seed2685.physical_defect"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "audit": "Whitelist checked in the source during elaboration.",
+        "imports": {
+          "MUB6Joint.PilotBox.PublishedCenters.Seed2685": {
+            "source_sha256": "e3028369179760aea7e898d85b1ff424c7ccf53bdf162d9dce4f7d1bcb8982e9",
+            "olean_sha256": "62b23c050516298a087a5a17111dce2f503cafdf4b2d912207e99ee9eca85d07"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+            "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+            "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d"
+          }
+        }
+      },
+      "physical_bounds": {
+        "source_sha256": "86bb58877cab65a3c1cae3cf7aec36257d006d4359163604ebd1777b03fea41a",
+        "olean_sha256": "3e6bd25b3ba40ef51b0b06b97c3aedd3c9cdfb3cc7349f4bbd09d769b943204b",
+        "trace_sha256": "c2c0b34f027453e2bbb77ffa8d709404d70ce113a11c0899341a4a2a70e79238",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentControl2685.correction",
+          "MUB6Joint.PilotBox.TangentControl2685.phase_norm",
+          "MUB6Joint.PilotBox.TangentControl2685.projection",
+          "MUB6Joint.PilotBox.TangentControl2685.tangent_residual"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "imports": {
+          "MUB6Joint.PilotBox.TangentArithmetic2685": {
+            "source_sha256": "5ed88967766c3017dbf774e8fa007722c371765e1785a5da96d1f90a89a98f32",
+            "olean_sha256": "b5174d46878ed37deecdce82008ab2871d71ed06612157f76276f5e49773c264"
+          }
+        }
+      }
+    },
+    "2687": {
+      "arithmetic": {
+        "source_sha256": "6ede93c3523a24f5027df89868157ff8cffa2403ee185d9daf8b27e95ed4ab85",
+        "olean_sha256": "d0c235fdfebad4a740514f001a4df985bb920d3a1b67f3170a198f34047201e1",
+        "trace_sha256": "c1757a57d96a8e20e9847a8f1b275f293b09b9b93dd0e45a70188a98eedcd36c",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentArithmetic.Seed2687.physical_defect"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "audit": "Whitelist checked in the source during elaboration.",
+        "imports": {
+          "MUB6Joint.PilotBox.PublishedCenters.Seed2687": {
+            "source_sha256": "7563b26f63da4458ffd83f1fe42ea247745ed7f34207a0ca9f87852b0a26ea0d",
+            "olean_sha256": "db74a2c8499ceeca2d797b5628cf32a684d2b4509615ba9794c42ba90c74e74a"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+            "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+            "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d"
+          }
+        }
+      },
+      "physical_bounds": {
+        "source_sha256": "d269b398369adfea189703bccfc3099463b2164cbf35bef89e5488f0632e088a",
+        "olean_sha256": "47688cc4900178e5c66bb8bbdaff140afc5ad424c72988ffd533cea4868d1595",
+        "trace_sha256": "538eaaaf3e7c2d1a691e039e446b801d5c002baaa54e0d01ab21488b78426d51",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentControl2687.correction",
+          "MUB6Joint.PilotBox.TangentControl2687.phase_norm",
+          "MUB6Joint.PilotBox.TangentControl2687.projection",
+          "MUB6Joint.PilotBox.TangentControl2687.tangent_residual"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "imports": {
+          "MUB6Joint.PilotBox.TangentArithmetic2687": {
+            "source_sha256": "6ede93c3523a24f5027df89868157ff8cffa2403ee185d9daf8b27e95ed4ab85",
+            "olean_sha256": "d0c235fdfebad4a740514f001a4df985bb920d3a1b67f3170a198f34047201e1"
+          }
+        }
+      }
     }
   }
 }
