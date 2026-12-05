@@ -1,0 +1,19 @@
+{
+  "statement": "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.IntegerGram.gram",
+  "source_sha256": "95f1ddea4b944e1cddaae834cd788b38bf2002351c9ec6877fea202630a4ba5a",
+  "trace_sha256": "0f323443042bfd72cc5b2b9b35bd2278f3d33a16842363e0c7c33c63362a95f1",
+  "olean_sha256": "022ab2403c6e8f0489aa945d55a2765abf94dfcc60c811096084ffa1b0c717dd",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_rational_certificate_olean_sha256": "50642ed1209584d547482b150916b3978f733e715dc41e71d0e6dc12b98998dc",
+  "rational_certificate_trace_synthetic": true,
+  "checked_out_rational_certificate_source_sha256": "97cdcfbfe6cb8ae51f1125005f92006281bd19d83431fef6010e876ff85d0f2a",
+  "revisions": {
+    "Qatlib": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}

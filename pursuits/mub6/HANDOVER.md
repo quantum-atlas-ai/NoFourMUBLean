@@ -12,6 +12,8 @@
 
 ## 12 月 5 日的升锁接续
 
+`IntegerGram.gram` 已在 Qatlib 锁 `70cd56c9` 下通过内核与三公理审计。它证明统一分母后的整数恒等式可填入原有的有理 `GramCheck`，供逐球冠重放使用。回执记录实际导入的有理证书模块对象及其 Lake 缓存来源。种子 1 的原球冠实例仍在构建。[整数 Gram 可靠性回执](notes/atlas-integer-cap-gram-kernel.json)
+
 本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁下已回读并审计 `greatest_complete_iff_no_atlas_quartet`。该等价定理将完整互无偏正交基组数以 3 为最大元的陈述归结为排除四个矩阵基。[完整基等价定理回执](notes/complete-basis-equivalence-70cd56c9.json)
 
 正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
