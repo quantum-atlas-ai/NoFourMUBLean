@@ -150,6 +150,8 @@ Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切
 
 种子 2346 的原球冠 Cap001 使用目标 2711 的精确读出矩阵。导出的张量以列存储，每列含 21 个投影坐标。按此维度重算得到五个整方向加权 Frobenius 上界，依次为 `17172`、`16434`、`1180`、`2200`、`9890`。在原后验法向半径 `59/50000` 和解析输入成立时，修正后的有理数预算保留严格余量 `185089064451/125000000000000`。这份回执记录外部精确算术，五个张量与物理导数的 Lean 接合仍待完成。[维度检查脚本](experiments/check_cap2346_weighted_tensor_columns.py) · [输入散列与有理数回执](notes/fourier-2346-cap1-weighted-tensor-columns.json)
 
+2346 的首个球冠可直接使用法向半径 $59/50000$ 的收缩图。按该法向半径重新计算 Jacobian 变动界，原参数半径和相位预算下的自映射余量为正，超过 $4.46\times10^{-6}$。旧法向半径对应的较大收缩率在这个小球上给出的余量为负。已生成保留法向管结论的实际相位图接合，Lean 复验正在续跑。[精确复算回执](notes/fourier-2346-cap1-small-normal-tube-preflight.json) · [复算程序](experiments/check_fourier_2346_small_normal_tube.py)
+
 种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
 
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
