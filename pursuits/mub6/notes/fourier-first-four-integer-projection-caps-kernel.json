@@ -1,0 +1,67 @@
+{
+  "scope": "Integer Frobenius operator bounds for the four original left projections beyond norm sixteen.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "geometry_mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "batch_artifacts": {
+    "source_sha256": "47bd6d0991ee6e22e500a0af30e0fb3764dc4f2bfbd42e8b51f509b2236f5b39",
+    "olean_sha256": "01fcf980fa2b664d73a2c32f07bb83a60c8a78773e5385ae47791a18dd9dea2b",
+    "trace_sha256": "614a7b06f0f7007a8ca37062d0746828bae29cdb41503d30b11112100a43cd84"
+  },
+  "statement_projections": {
+    "2669": {
+      "projection_cap": 20,
+      "theorem": "MUB6Joint.PilotBox.PublishedInverses.Batch00.projection2669",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_numerator_sha256": "8d29a3f2317fd19477b51449237b5f314dded2dc9417eb8d2aaeacb9835898eb"
+    },
+    "2688": {
+      "projection_cap": 17,
+      "theorem": "MUB6Joint.PilotBox.PublishedInverses.Batch00.projection2688",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_numerator_sha256": "ba48b66e5d6f76eff3f3cc4447df8b38dd76c9c0198c505d0180cbf1d6bd1cce"
+    },
+    "2689": {
+      "projection_cap": 19,
+      "theorem": "MUB6Joint.PilotBox.PublishedInverses.Batch00.projection2689",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_numerator_sha256": "9df12e1ea3d77fa6b7f73b4510bfe87eddbef7d3cb142ce0a9fda5ef8122a87d"
+    },
+    "2690": {
+      "projection_cap": 17,
+      "theorem": "MUB6Joint.PilotBox.PublishedInverses.Batch00.projection2690",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_numerator_sha256": "89100c618e11b5f3e8abd71efb4a5946cfe0a8018313ddcdfa36ae0d73b12c47"
+    }
+  },
+  "actual_imports": {
+    "MUB6Joint.PilotBox.TangentProjectionCap": "0a59e17bf3824e0940404bcddf36a71171f7745dadbf04a3f863f86d0ca59283",
+    "MUB6Joint.PilotBox.TangentMatrixBounds": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14"
+  },
+  "common_bound": {
+    "statement": "MUB6Joint.PilotBox.TangentProjectionCap.norm_le",
+    "source_sha256": "29c75985fe2e00c0718919c6f3b505c919ecba5c7a7f4facb8e9196792da1790",
+    "trace_sha256": "88ec345810bbac462c94595ab02ac22855c258d548154c3891fbee0d16c766e9",
+    "olean_sha256": "0a59e17bf3824e0940404bcddf36a71171f7745dadbf04a3f863f86d0ca59283",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
