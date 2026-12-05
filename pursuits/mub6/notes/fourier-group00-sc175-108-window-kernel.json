@@ -1,0 +1,51 @@
+{
+  "scope": "The four original affine Fourier enclosures classify all 108 recovered continuous SC175 windows at the original radii.",
+  "windows": 108,
+  "total_hint_words": 683995,
+  "new_coordinate": [
+    9,
+    8
+  ],
+  "seeds": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "geometry": {
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.Extended108.recovered_at_bars",
+    "source_sha256": "33d4d8afdcd78a3c869178d7c13487dab79834b9e630b5282139724cf3aeac2f",
+    "olean_sha256": "b6849f5e4f5731a47b9e3d88e85fa8f24e58619c1285bbdfa37c8cb4aefe3ccd",
+    "trace_sha256": "02d546ea4b78f22f0f1d1c4528fff7239bab0787c97506ca57adfe2b6dca3966",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_olean_imports": {
+      "SC175Consumer.RecoveredBars107": "6eea5b159d4b6853b2fea27c5f0a63ddd5feb46af4368cd60549f07e1c398ff3",
+      "SC175Consumer.AuditedBars0908": "ca0823303e08ab4b1f615cc8f8be99c17a88cfc6658a9e25e4ff1b861a0689fc",
+      "SC175Consumer.WindowAtPublished": "2f811d852fc277032efe7e5a9bf701bcf16ba595b89d19eb1072f4c7a549b915"
+    }
+  },
+  "classification": {
+    "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_108",
+    "source_sha256": "d93712f382da69c908483e722a55de94bec26f4024f5f566ec4a54f9b07bedd7",
+    "olean_sha256": "6eb12f5481a8ad98ded952da9a5a4278a315fac74e956d92ad431106e15c69b0",
+    "trace_sha256": "adf44a5aa5300d3bf4b9d892c9811930db4ea47ae94196a8d46a36dbfa9d5d2a",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_olean_imports": {
+      "SC175Consumer.RecoveredBars108": "b6849f5e4f5731a47b9e3d88e85fa8f24e58619c1285bbdfa37c8cb4aefe3ccd",
+      "SC175Consumer.RecoveredBars107": "6eea5b159d4b6853b2fea27c5f0a63ddd5feb46af4368cd60549f07e1c398ff3",
+      "SC175Consumer.AuditedBars0908": "ca0823303e08ab4b1f615cc8f8be99c17a88cfc6658a9e25e4ff1b861a0689fc",
+      "MUB6Joint.Mixed.FourPlacedWindow": "9d14e87ee9eee32682fa438accba0bebb21c7548a37a8dbd6cdc2c765fae8617"
+    }
+  }
+}
