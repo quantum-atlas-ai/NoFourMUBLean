@@ -44,13 +44,21 @@ def check_centers(source):
     return records
 
 
-def check_one(index, tables, raw, scalar, norm_bounds, inverse, normal, previous=None):
-    center = [[(Fraction(a, CENTER_SCALE), Fraction(b, CENTER_SCALE))
+def center_grid(tables):
+    return [[(Fraction(a, CENTER_SCALE), Fraction(b, CENTER_SCALE))
                for a, b in zip(real, imag, strict=True)]
               for real, imag in zip(tables["re"], tables["im"], strict=True)]
-    normal_denom, normal_columns, deltas = normal
+
+
+def normal_jacobian(center, normal_columns):
     mid_cols, rad_cols = zip(*(gram_derivative(col, center) for col in normal_columns), strict=True)
-    mids, radii = list(zip(*mid_cols, strict=True)), list(zip(*rad_cols, strict=True))
+    return list(zip(*mid_cols, strict=True)), list(zip(*rad_cols, strict=True))
+
+
+def check_one(index, tables, raw, scalar, norm_bounds, inverse, normal, previous=None):
+    center = center_grid(tables)
+    normal_denom, normal_columns, deltas = normal
+    mids, radii = normal_jacobian(center, normal_columns)
     if inverse is None:
         inverse = propose_inverse(mids)
     upper = spectral_upper(inverse, PROPOSAL_SCALE, 2**12)

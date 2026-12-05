@@ -110,6 +110,10 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 Group04 的 2681、2683、2685、2687 四个原样本已通过同样的整球二阶预测精确有理数复算。程序逐项对照原半径和法向预算，验证冻结法向 Jacobian 的候选左逆与谱上界，再用真实中心矩形核对导数系数。四个样本的射线收缩自映射余量均为正，最小约 1.44×10⁻⁵。实际导数张量和整球预测的 Lean 接合仍待完成。[复验程序](experiments/check_fourier_original_quadratics.py) · [四个原样本的系数与余量](notes/fourier-group04-quadratic-replay.json)
 
+97 个发布 Fourier 样本全部通过物理中心矩形上的精确切架和法向左逆复算。切架校正、切向 Gram 残差和法向恒等缺陷分别满足原界 2⁻³⁰、2⁻²⁰ 和 1/2048。每个左逆候选均通过精确谱界验证。73 个上界至多为 16，其余 24 个采用逐样本上界，最大为种子 2728 的 91525/4096。这些回执提供后续 Lean 证明的输入。[复验程序](experiments/check_fourier_original_tangents.py) · [97 条原样本见证](notes/fourier-97-physical-tangent-inputs.json.gz)
+
+`FourierEdgeReadout.deriv_inj` 已由 Lean 核验并通过标准三公理审计。如果可微相位图的局部坐标读出等于给定的单射线性参数映射，则其相位导数为单射。发布边图的实际坐标读出和该引理的接合正在构建。[内核回执](notes/fourier-edge-injective-derivative-kernel.json)
+
 四个原种子的二阶相位框架算子界已通过 Lean 和三公理审计。原整球延拓现在可以直接接收用于核验实际 Gram 系数的同一个 Hadamard 族与相位提升，仍需整球 Jacobian 和投影残差估计。[二阶框架与实际相位延拓回执](notes/fourier-group00-quadratic-frame-kernel.json)
 
 当前 Qatlib 锁已核准 `source_graph_in_tube`。在整球 Jacobian 和残差界成立时，真实匹配图在整个原闭球上的校正都留在原法向管内。`chart_predictor_error` 将这部分校正直接转成真实相位相对于二次预测式的误差界。两条声明通过三公理审计。[法向管与余项回执](notes/fourier-source-normal-tube-kernel.json)

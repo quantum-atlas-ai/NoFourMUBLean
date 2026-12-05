@@ -1,0 +1,17 @@
+{
+  "theorem": "MUB6Joint.FourierEdgeReadout.deriv_inj",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "revisions": {
+    "Qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "A differentiable phase chart is injective on tangent directions if its local readout equals an injective linear parameter map.",
+  "source_sha256": "9b743518b9f6d2524cb01eea3253e5aa089c2bc5a6fc9128859851321c2deb0f",
+  "olean_sha256": "aabca5ee355ec428dc0f35b51f7e9c1a30c3f255e2f387eebbd125a5552a7299",
+  "trace_sha256": "dd1ca8829b4d08b49f137bdb594ded38f1723a207b4f20c74b9f41ac33260316",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
