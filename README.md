@@ -40,7 +40,7 @@ IsGreatest {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} 3
 ## 本地入口
 
 ```sh
-git clone git@github.com:quantum-atlas-ai/NoFourMUBLean.git
+git clone --single-branch git@github.com:quantum-atlas-ai/NoFourMUBLean.git
 cd NoFourMUBLean
 lake build QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum
 ```
@@ -50,6 +50,7 @@ lake build QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum
 从已归档的联合算术工程续跑时，在主工作树中执行
 
 ```sh
+git fetch origin archive/replay-20261205:refs/remotes/origin/archive/replay-20261205
 git worktree add --detach ../NoFourMUBLean-replay origin/archive/replay-20261205
 python3 scripts/prepare_replay.py ../NoFourMUBLean-replay
 cd .replay/work/sc175-upper-four-source-joint-70cd56c9
