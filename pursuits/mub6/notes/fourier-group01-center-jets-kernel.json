@@ -1,0 +1,68 @@
+{
+  "scope": "Original Group01 center bounds on the projected normal coefficient of order zero and predictor residual of order one, using the actual Euclidean projection.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "shared_source_sha256": "7848e7c862c883b0afe0491d300bdec5fcea0626d86054aa8f3d3f503402030a",
+  "records": {
+    "2649": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2649.center_jets",
+      "source_sha256": "ac6982cc17a868aafe78363e68318291e22ad033a3d53314060ae87f15e551ed",
+      "trace_sha256": "42f3e3150d95151b33e639dbeab9c4860871b1a1918ca3028f8b36f6052d4df6",
+      "olean_sha256": "09beae86a126b8d5bc18ab4f2e6b030642631fd4da26163a2d76445fb6203f2c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_olean_imports": {
+        "MUB6Joint.PilotBox.CenterProjectionJets": "4921f4d3320de37066762edcb95d466b572544fa68be7d0f7203e055a9bbcc40",
+        "MUB6Joint.PilotBox.PublishedCenters.Linear2649": "1094046fa2884e80d83249ec060ecab6ce337e0c4eb21ebb0a983cca5a6db039"
+      }
+    },
+    "2656": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2656.center_jets",
+      "source_sha256": "ff0372838440ee618030326830a964ca0cac12d298ee3334b99a82dea147cb1a",
+      "trace_sha256": "fd371ef24e9e7dc2538d1972d4f75b1df1edd543a133231c2c7fab1ee6e8b20b",
+      "olean_sha256": "b199acd33192317da8231a53a18391b2c7ba5066da9e05d69be91b442882f23f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_olean_imports": {
+        "MUB6Joint.PilotBox.CenterProjectionJets": "4921f4d3320de37066762edcb95d466b572544fa68be7d0f7203e055a9bbcc40",
+        "MUB6Joint.PilotBox.PublishedCenters.Linear2656": "6ba47161bd3156e5fb35c0a6f5b54b00d3bf5fdd59f25593380e4bd7dd941c57"
+      }
+    },
+    "2657": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2657.center_jets",
+      "source_sha256": "76f47e43715f1316cfcab71253bbb39626593c1850de436722b31eb744a19526",
+      "trace_sha256": "f59a1602098d7eb88b3e1077b5daa35fe08ec6911ecd4b3efa55c0c27b784bbe",
+      "olean_sha256": "131ae8e65ab620e2afca2d0a94d9bbe6d1cf8d2b7f640376561536692f391b4c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_olean_imports": {
+        "MUB6Joint.PilotBox.CenterProjectionJets": "4921f4d3320de37066762edcb95d466b572544fa68be7d0f7203e055a9bbcc40",
+        "MUB6Joint.PilotBox.PublishedCenters.Linear2657": "0f9ceaf19a21738f564c9c4266b2c0353186fe30323ded34f9f3d2907a1bf625"
+      }
+    },
+    "2662": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2662.center_jets",
+      "source_sha256": "61d8e748579a10b69a7d0ef3b66d2219db36b35491cc9f87736193e49ba1c87d",
+      "trace_sha256": "6e0ecac768438b0782510ed3907e80201e16c7cbd1f7c8e528c8cad59bca4466",
+      "olean_sha256": "70c004c900addb4e44e570aa9cd58c57c085e69bf4c1ecef4c95594af55f2ed2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_olean_imports": {
+        "MUB6Joint.PilotBox.CenterProjectionJets": "4921f4d3320de37066762edcb95d466b572544fa68be7d0f7203e055a9bbcc40",
+        "MUB6Joint.PilotBox.PublishedCenters.Linear2662": "c7153621a513cff1b65c3a214c9f61b95b6d5492efac927c45c452b249b2b07d"
+      }
+    }
+  }
+}
