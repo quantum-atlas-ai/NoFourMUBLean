@@ -1,0 +1,39 @@
+{
+ "scope": "seed 1 (original atlas index 1) physical Stage C graph snapshot and kernel status",
+ "snapshot": {
+  "path": "pursuits/mub6/formalization/seed1-physical-20261205",
+  "lean_files": 947,
+  "aggregate_sha256": "a6a63d7d796d4bab17f7845a140fa23067bd979f2ddca75649b44e42082c5dc2",
+  "hash_matched_to_warm_tree": 945,
+  "new_sources": [
+   "sc175-upper-shared-geometry/KernelAtlas/Seed1Check/PhysicalPairs/Stage.lean",
+   "sc175-upper-shared-geometry/KernelAtlas/Seed1Check/PhysicalPairs/Exclusion.lean"
+  ]
+ },
+ "kernel_status": {
+  "physical_color_oleans": 126,
+  "physical_pairs_oleans": 144,
+  "blocks_built": 6,
+  "rows_built": 136,
+  "blocks_total": 33,
+  "rows_total": 783,
+  "named_color_theorems": {
+   "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalColor.source_cover": [
+    "propext",
+    "Quot.sound"
+   ],
+   "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalColor.no_two_six": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ },
+ "logs": [
+  "seed1-ranked-physical-graph-light-six.log",
+  "seed1-physical-pairs-light-block648.log",
+  "seed1-physical-pairs-light-block696.log",
+  "seed1-physical-pairs-light-block720.log"
+ ],
+ "remaining": "PhysicalPairs still needs the remaining 27 of 33 blocks and 647 of 783 rows, then All/Whole/Stage assembly and axiom audit"
+}

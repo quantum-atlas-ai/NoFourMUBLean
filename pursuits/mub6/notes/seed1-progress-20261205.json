@@ -1,0 +1,94 @@
+{
+ "scope": "seed 1 PhysicalPairs build-out progress receipt (live warm-tree inventory, 2026-12-05 18:12 CST)",
+ "snapshot_receipt": "pursuits/mub6/notes/seed1-physical-20261205.json",
+ "supersedes_kernel_status_of": "seed1-physical-20261205.json (its kernel_status block is snapshot-time values: blocks_built 6, rows_built 136)",
+ "warm_trees": {
+  "arithmetic": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-pure-edge-arithmetic",
+  "geometry": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry",
+  "qatlib_env": "/home/agony/.qatlas-lean-lib/tmp/oq-frame-hybrid-qml-generalization-tools/bin/qatlib-env"
+ },
+ "kernel_status": {
+  "rows_total": 783,
+  "row_oleans": 190,
+  "row_olean_ranges": ["000", "580-585", "600-782"],
+  "rows_missing": 593,
+  "rows_missing_ranges": ["001-579", "586-599"],
+  "blocks_total": 33,
+  "block_oleans": 8,
+  "block_oleans_present": ["Block600", "Block624", "Block648", "Block672", "Block696", "Block720", "Block744", "Block768"],
+  "block_exit_gates_zero": ["seed1-physical-pairs-light-block600..block768 (8 jobs, .exit=0)"],
+  "blocks_missing": ["Block000", "Block024", "Block048", "Block072", "Block096", "Block120", "Block144", "Block168", "Block192", "Block216", "Block240", "Block264", "Block288", "Block312", "Block336", "Block360", "Block384", "Block408", "Block432", "Block456", "Block480", "Block504", "Block528", "Block552", "Block576"],
+  "block_in_progress": "Block576 (rows being compiled inside the block build; ~44s/row as of 18:12)"
+ },
+ "drivers": [
+  {
+   "pid": 2099878,
+   "script": "continue_seed1_light_checked_rows_dec05.py",
+   "status": "active",
+   "owns": "all 33 BlockNNN targets in arithmetic tree (reverse order Block768 -> Block000) plus final KernelAtlas.Seed1Check.PhysicalPairs.Stage in geometry; also built Row782, Row000, PhysicalColor.Six up front",
+   "current_child": "qatlib-env 4098447 -> lake build KernelAtlas.Seed1Check.PhysicalPairs.Rows.Block576 (lake PID 4102029)",
+   "log_current_job": "seed1-physical-pairs-light-block576.log"
+  },
+  {
+   "pid": 2216418,
+   "script": "continue_all_seed1_96bit_windows_dec05.py",
+   "status": "active",
+   "owns": "MUB6Joint.SecondArithmetic.Precision96.WindowNNNN targets (different project family, no PhysicalPairs overlap)",
+   "current_child": "qatlib-env 4107810 -> lake build MUB6Joint.SecondArithmetic.Precision96.Window0409"
+  }
+ ],
+ "stage_exclusion": {
+  "targets": ["KernelAtlas.Seed1Check.PhysicalPairs.Stage", "KernelAtlas.Seed1Check.PhysicalPairs.Exclusion"],
+  "project": "sc175-upper-shared-geometry (geometry tree)",
+  "builder_pid": 3766475,
+  "command": "qatlib-env --project . run --no-prepare --allow-local-heavy --jobs 1 --lean-threads 1 -- lake build <Stage> <Exclusion> (QATLIB_POOL_WAIT_TIMEOUT=172800)",
+  "status": "running but pool-waiting: no lake/lean children, process in hrtimer_nanosleep polling loop since LOCAL_ADMISSION at 16:34; no Stage/Exclusion olean produced yet",
+  "admission_summary": {
+   "record": "LOCAL_ADMISSION",
+   "mode": "cloud",
+   "cold_or_rebuild_modules": 9616,
+   "reverse_invalidated_modules": 339,
+   "unresolved_imports": 168,
+   "reasons": ["cold_limit (9616 > 15)", "reverse_limit (339 > 15)", "dependency_lock_mismatch (Mub6LightReplay, Mub6Sc175EdgesArithmetic)", "unresolved_imports (168, incl. KernelAtlas.Seed1Check.PhysicalPairs.Rows.All and PhysicalColor.Six)"],
+   "estimated_seconds_range": [48080, 576960],
+   "note": "G tree closure is essentially cold; build is admitted only via local-heavy/cloud routing and is waiting on pool capacity alongside 3 other live lake builds"
+  },
+  "stage_olean": false,
+  "exclusion_olean": false,
+  "log": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/seed1-physical-usg-stage-exclusion.log",
+  "log_mtime": "2026-12-05 16:34:01 +0800",
+  "retries": 0
+ },
+ "axioms": {
+  "provenance": "known from prior audit (not re-run this session; Stage/Exclusion axiom audit pending their oleans)",
+  "named_color_theorems": {
+   "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalColor.source_cover": ["propext", "Quot.sound"],
+   "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalColor.no_two_six": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "stage_axioms": "pending (Stage.olean not built)",
+  "exclusion_axioms": "pending (Exclusion.olean not built)"
+ },
+ "snapshot_diff": {
+  "snapshot_path": "pursuits/mub6/formalization/seed1-physical-20261205",
+  "lean_files": 947,
+  "byte_identical_to_warm_tree": 947,
+  "differing": 0,
+  "missing_in_warm_tree": 0,
+  "new_sources_since_snapshot": [],
+  "new_sources_copied_to_snapshot": [],
+  "conclusion": "no source drift; no copy needed"
+ },
+ "gap_fill_actions": {
+  "performed": [],
+  "reason": "driver PID 2099878 actively compiling Block576 and owns all Block targets; per instructions no competing lake build was started"
+ },
+ "logs": [
+  "seed1-physical-pairs-light-block576.log (live)",
+  "seed1-physical-pairs-light-block600.log ... block768.log (exit=0)",
+  "seed1-physical-usg-stage-exclusion.log (live, pool-waiting)",
+  "seed1-ranked-physical-graph-light-six.log",
+  "seed1-physical-pairs-light-row000.log",
+  "seed1-physical-pairs-light-row782.log"
+ ],
+ "remaining": "25 of 33 blocks (Block000..Block576) and 593 of 783 rows outstanding under driver 2099878; Stage/Exclusion still unbuilt (pool-waiting since 16:34). No module is claimed complete without its olean or exit=0 gate."
+}

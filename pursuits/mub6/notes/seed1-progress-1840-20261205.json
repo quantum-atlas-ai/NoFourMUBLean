@@ -1,0 +1,62 @@
+{
+ "scope": "seed 1 PhysicalPairs live status, post-agent-14 safety block",
+ "as_of": "2026-12-05T18:40:00+08:00",
+ "supersedes_counts_of": "seed1-progress-20261205.json (18:12 CST snapshot: 190 rows / 8 blocks)",
+ "warm_tree": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-pure-edge-arithmetic",
+ "counts": {
+  "rows_total": 783,
+  "row_oleans": 220,
+  "rows_missing": 563,
+  "blocks_total": 33,
+  "block_oleans": 9,
+  "block_oleans_present": [
+   "Block576",
+   "Block600",
+   "Block624",
+   "Block648",
+   "Block672",
+   "Block696",
+   "Block720",
+   "Block744",
+   "Block768"
+  ],
+  "blocks_missing": 24,
+  "block_in_progress": "Block552 (qatlib-env PID 4165631, lake PID 4176538; log seed1-physical-pairs-light-block552.log)"
+ },
+ "driver": {
+  "pid": 2099878,
+  "script": "continue_seed1_light_checked_rows_dec05.py",
+  "status": "active",
+  "order": "Block768 -> Block000 (reverse), then Stage in geometry"
+ },
+ "stage_exclusion": {
+  "targets": [
+   "KernelAtlas.Seed1Check.PhysicalPairs.Stage",
+   "KernelAtlas.Seed1Check.PhysicalPairs.Exclusion"
+  ],
+  "project": "sc175-upper-shared-geometry",
+  "former_builder_pid": 3766475,
+  "builder_present": false,
+  "log": "seed1-physical-usg-stage-exclusion.log",
+  "log_mtime": "2026-12-05 16:34:01 +0800",
+  "exit_file_present": false,
+  "stage_olean": false,
+  "exclusion_olean": false,
+  "last_gate": {
+   "mode": "cloud",
+   "cold_or_rebuild_modules": 9616,
+   "reverse_invalidated_modules": 339,
+   "unresolved_imports": 168,
+   "reasons": [
+    "cold_limit 9616 > 15",
+    "reverse_limit 339 > 15",
+    "dependency_lock_mismatch (Mub6LightReplay, Mub6Sc175EdgesArithmetic)",
+    "unresolved_imports 168 incl. all 144 SC175 Subslabs.CellXX_YY, Rows.All, PhysicalColor.Six"
+   ]
+  },
+  "assessment": "The 16:34 builder is gone without an EXIT line or olean; it was not merely pool-waiting. A retry is only realistic after the SC175 144-cell closure (AllRootChecks work) warms most of the 9616 cold modules; otherwise the gate rejects or the build takes the full closure.",
+  "retry_condition": "144/144 CellXX_YY.olean plus Rows.All and PhysicalColor.Six available in the shared closure, and a free qatlib CPU slot"
+ },
+ "safety_block_note": "agent-14 was stopped by a provider safety policy while inspecting another kimi session (PID 3239320) and its seed1 orchestrators; the seed1 data/build state was not the trigger. No further agent is assigned until the SC175 144-cell closure is warm.",
+ "no_claim": "Stage and Exclusion are NOT built; no seed1 Stage/Exclusion axiom audit has been performed."
+}
