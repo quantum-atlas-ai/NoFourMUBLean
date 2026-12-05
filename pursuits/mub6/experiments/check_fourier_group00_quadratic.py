@@ -36,14 +36,18 @@ def integer_frame(index, atlas):
     return scaled_columns([col for col, _ in adjustments])
 
 
-def integer_weight(index):
-    center = released.read_centers(released.JOINT / "PilotBox" / f"Seed{index}.lean")
+def integer_weight(index, center=None):
+    if center is None:
+        center = released.read_centers(released.JOINT / "PilotBox" / f"Seed{index}.lean")
+    assert len(center) == 6 and all(len(row) == 6 for row in center)
+    grid = [[(a * CENTER_SCALE, b * CENTER_SCALE) for a, b in row] for row in center]
+    assert all(a.denominator == b.denominator == 1 for row in grid for a, b in row)
     mids, widths = [], []
     for imag in (False, True):
         for i, j in PAIRS:
             values, errors = [], []
-            for (ar, ai), (br, bi) in zip(center[i], center[j]):
-                a, b, c, d = [int(x * CENTER_SCALE) for x in (ar, ai, br, bi)]
+            for (ar, ai), (br, bi) in zip(grid[i], grid[j], strict=True):
+                a, b, c, d = map(int, (ar, ai, br, bi))
                 values.append(a * c + b * d if imag else a * d - b * c)
                 errors.append(2**18 * (abs(a) + abs(b) + abs(c) + abs(d)) + 2**37)
             mids.append(values)
@@ -211,9 +215,24 @@ def add_quartic(q2, u2q, u4, q_scale, mixed_scale, u_scale):
     return plus(found, den, c, u_scale)
 
 
-def calc_one(index, row, atlas, x, xd, previous=None):
+def group00_ball(index):
+    path = released.JOINT / "Mixed/WholeBallBudgets" / f"Seed{index}.lean"
+    text = path.read_text()
+
+    def parse(name):
+        match = re.search(rf"^  {name} := \((\d+)/(\d+)\)", text, re.M)
+        return Q(*map(int, match.groups()))
+
+    witness = (released.MUB6 / "FourierSeedEnclosures/Group00.lean").read_text().split(
+        f"def seed{index} : Witness where\n", 1)[1]
+    frame_d, *frame_nums = released.read_numbers(witness.split("  frame := ⟨",1)[1].split("\n  radius :=",1)[0])
+    return parse("r"), parse("budget"), Q(frame_nums[-1], frame_d), released.sha(path)
+
+
+def calc_one(index, row, atlas, x, xd, previous=None, *, center=None, ball=None,
+             inverse_bound=16, inverse_defect=Q(1, 2048)):
     ud, adjusted = integer_frame(index, atlas)
-    w, e = integer_weight(index)
+    w, e = integer_weight(index, center)
     b = row["left_inverse_numerators"]
     u = delta_columns(adjusted)
     common = WEIGHT_SCALE * PROJECTION_SCALE
@@ -263,15 +282,8 @@ def calc_one(index, row, atlas, x, xd, previous=None):
     x_norm = 1 + Q(1, 10**10)
     phase_quad = z_norm * x_norm
 
-    path = released.JOINT / "Mixed/WholeBallBudgets" / f"Seed{index}.lean"
-    text = path.read_text()
-    def parse(k):
-        return Q(*map(int, re.search(rf"^  {k} := \((\d+)/(\d+)\)", text, re.M).groups()))
-    r, budget = parse("r"), parse("budget")
-    witness = (released.MUB6 / "FourierSeedEnclosures/Group00.lean").read_text().split(
-        f"def seed{index} : Witness where\n", 1)[1]
-    frame_d, *frame_nums = released.read_numbers(witness.split("  frame := ⟨",1)[1].split("\n  radius :=",1)[0])
-    assert Q(frame_nums[-1],frame_d) + Q(1,2**30) <= 1 + Q(1,10**8)
+    r, budget, frame_norm, source_hash = group00_ball(index) if ball is None else ball
+    assert frame_norm + Q(1,2**30) <= 1 + Q(1,10**8)
     u_norm = 1 + Q(1,10**8)
     gap, slope_gap = Q(1, 2**18), Q(1, 2**30)
     tau_max = (budget - gap - r * slope_gap - phase_quad*r**2/2) / x_norm
@@ -279,10 +291,10 @@ def calc_one(index, row, atlas, x, xd, previous=None):
     assert tau > 0
     u_displacement, q_displacement = u_norm * r, phase_quad * r**2
     base = u_displacement + q_displacement/2
-    b_norm = 16
+    b_norm = inverse_bound
     # Expand the normal derivative at the quadratic predictor to second order
     # in p. The remaining terms use the global third and fourth Gram bounds.
-    rate = Q(1,2048) + mixed*r + ja2*r**2/2
+    rate = inverse_defect + mixed*r + ja2*r**2/2
     rate += b_norm*5*x_norm*(u_displacement*q_displacement/2 + q_displacement**2/8)
     rate += b_norm*7*x_norm*base**3/6
     rate += normal*tau + b_norm*5*x_norm**2*base*tau + b_norm*5*x_norm**3*tau**2/2
@@ -308,7 +320,7 @@ def calc_one(index, row, atlas, x, xd, previous=None):
     ray_residual += ray_fifth * r**5 / 120
     # Taylor expansion of the normal differential along the same ray.
     jacobian_third = b_norm*x_norm*(7*speed**3 + 15*speed*phase_quad)
-    ray_rate = Q(1, 2048) + mixed*r + ja2*r**2/2 + jacobian_third*r**3/6
+    ray_rate = inverse_defect + mixed*r + ja2*r**2/2 + jacobian_third*r**3/6
     ray_rate += (normal + b_norm*5*x_norm**2*base)*tau + b_norm*5*x_norm**3*tau**2/2
     ray_margin = tau * (1-ray_rate) - ray_residual
     assert 0 <= ray_rate < 1 and ray_margin > 0, (index, ray_margin)
@@ -316,7 +328,7 @@ def calc_one(index, row, atlas, x, xd, previous=None):
     print(index, "jets", float(first), float(second), float(third), float(fourth), "a2",float(ja2),"quadratic", float(z_norm),
           "rate", float(rate), "tau",float(tau),"margin",float(margin), flush=True)
     return {
-        "source_budgets_sha256": released.sha(path),
+        "source_budgets_sha256": source_hash,
         "quadratic_denominator": QUADRATIC_SCALE,
         "quadratic_numerators": z,
         "midpoint_spectral_bounds": {

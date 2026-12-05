@@ -134,7 +134,7 @@ def propose_inverse(matrix):
     return [[round(value * PROPOSAL_SCALE) for value in row[size:]] for row in augmented]
 
 
-def check_inverse(numerators, mids, radii):
+def inverse_errors(numerators, mids, radii):
     assert len(numerators) == 21
     assert all(len(row) == 30 and all(type(x) is int for x in row) for row in numerators)
     inverse = [[Fraction(x, PROPOSAL_SCALE) for x in row] for row in numerators]
@@ -145,6 +145,11 @@ def check_inverse(numerators, mids, radii):
             center = sum(weight * value for weight, value in zip(row, mid))
             width = sum(abs(weight) * value for weight, value in zip(row, rad))
             defect_sq += (abs(int(i == j) - center) + width)**2
+    return inverse_sq, defect_sq
+
+
+def check_inverse(numerators, mids, radii):
+    inverse_sq, defect_sq = inverse_errors(numerators, mids, radii)
     assert inverse_sq <= INVERSE_LIMIT**2
     assert defect_sq <= DEFECT_LIMIT**2
     return inverse_sq, defect_sq

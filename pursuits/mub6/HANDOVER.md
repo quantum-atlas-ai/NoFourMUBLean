@@ -108,6 +108,8 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 四个原种子的二阶校正已用精确有理数重放。校正沿用原闭球半径、相位误差预算、冻结法向基和直接行差坐标。有理包络控制一至四阶的投影残差、法向 Jacobian 和校正大小。沿原相位增量展开时，四个收缩自映射余量均为正，最小约 1.84×10⁻⁵。采用现有 Lean 五阶余项公式和法向导数的三阶射线估计时，四个余量仍为正，最小约 1.68×10⁻⁵。回执使用此前核验的物理中心包络和相位升维。Lean 已逐个核准四组标量预算，并验证半径和最终法向误差分配与发布记录相同。实际导数张量的整球估计仍在接合。[精确复验程序](experiments/check_fourier_group00_quadratic.py) · [四组系数及余量](notes/fourier-group00-quadratic-replay.json)
 
+Group04 的 2681、2683、2685、2687 四个原样本已通过同样的整球二阶预测精确有理数复算。程序逐项对照原半径和法向预算，验证冻结法向 Jacobian 的候选左逆与谱上界，再用真实中心矩形核对导数系数。四个样本的射线收缩自映射余量均为正，最小约 1.44×10⁻⁵。实际导数张量和整球预测的 Lean 接合仍待完成。[复验程序](experiments/check_fourier_original_quadratics.py) · [四个原样本的系数与余量](notes/fourier-group04-quadratic-replay.json)
+
 四个原种子的二阶相位框架算子界已通过 Lean 和三公理审计。原整球延拓现在可以直接接收用于核验实际 Gram 系数的同一个 Hadamard 族与相位提升，仍需整球 Jacobian 和投影残差估计。[二阶框架与实际相位延拓回执](notes/fourier-group00-quadratic-frame-kernel.json)
 
 当前 Qatlib 锁已核准 `source_graph_in_tube`。在整球 Jacobian 和残差界成立时，真实匹配图在整个原闭球上的校正都留在原法向管内。`chart_predictor_error` 将这部分校正直接转成真实相位相对于二次预测式的误差界。两条声明通过三公理审计。[法向管与余项回执](notes/fourier-source-normal-tube-kernel.json)
