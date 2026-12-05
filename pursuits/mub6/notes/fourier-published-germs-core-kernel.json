@@ -1,0 +1,39 @@
+{
+  "scope": "Generic local analytic side completion and physical Hadamard germ in any affine source frame.",
+  "source": "QatlibOpenQuestions/OpenQuestions/MUB6/PublishedGerms/Core.lean",
+  "source_sha256": "266876ef5b103c59ff50863b3c38efbdd4ae953c03b8d8b4ecb60c2c00d8525b",
+  "trace_sha256": "221b07e5d69069a1b0309cd18289a202bcb61db6388f8f7ff29da0402311685d",
+  "olean_sha256": "0876ce338f2e123457097fea536feb6a4aa30fc27f930bd9143a7c85de6851c1",
+  "theorem_axioms": {
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedGerms.checked_germ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PublishedGerms.join_germs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_imports": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasOrientedRootFromChecks": {
+      "source_sha256": "7b77945809721c0a7954dffdcc2d17a27b8e6e9c535113fd3ef1ff1a888e3e59",
+      "olean_sha256": "dc12502e155567556818b18ddbf1fafda0f067cd3483950a3f824a342f36ee72"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSideGerm": {
+      "source_sha256": "1ec8c2dbb7a0cb3f7701ab8d356fc5b140f5c71b29fbf1efb65856d8ff051d84",
+      "olean_sha256": "bf53f4221ca72c9991e017f4a1666a3c1a4f4ea8dc12b79b4d0ef5b527bc38d8"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+      "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d",
+      "olean_sha256": "8e3af054c8d64d5653a3027803399c1ebf106f3a4811dfe95d47540afe620c56"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceEnclosure": {
+      "source_sha256": "312a4c7f0e707e653cd18fc01143d461c39bccb8bdd448b84b8f2ee9ece020ae",
+      "olean_sha256": "c63ea5ef8e36a5127adbfadae107aa67fbe9b9cb73b6f38c535f545413cbedb7"
+    }
+  },
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}
