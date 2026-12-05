@@ -1,0 +1,67 @@
+{
+  "scope": "Original cap 1 of 2346, reconstruction of the wound corner and entry into the actual 2711 parameter ball",
+  "source_seed": 2346,
+  "source_cap": 1,
+  "target_seed": 2711,
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "verified_modules": {
+    "MUB6Joint/PilotBox/Cap2346Subdiv/TargetReadout": {
+      "declarations": {
+        "target_readout": {
+          "statement": "MUB6Joint.PilotBox.Cap2346Subdiv.target_readout",
+          "source_sha256": "314a999c5bd2608dd306d407f843e60c1fc1e4819a67386799be552d38e01a12",
+          "trace_sha256": "13d40f3b5f296fe2b299d7357eca81fd327a6e11870a411f5933e0fcb460ebed",
+          "olean_sha256": "02660db52f475828e565e1a313bcaee9bc1b2c33a2187b0daf002a2dec5b6d9f",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {
+        "MUB6Joint.PilotBox.Cap2346Subdiv.Readback": {
+          "source_sha256": "038f81156c00733927c6eee8691abec83fb36b6118a6f4ea10b44dbd3bb9fbf5",
+          "olean_sha256": "50ad94b7cdd95e8601cc0f9b3b7cbcb74fa6c616a8e6ff273a641891a5dc1112"
+        }
+      }
+    },
+    "MUB6Joint/PilotBox/Cap2346Subdiv/TargetChart2711": {
+      "declarations": {
+        "parameter_inside": {
+          "statement": "MUB6Joint.PilotBox.Cap2346Subdiv.parameter_inside",
+          "source_sha256": "0ca6e73b40e13ae0bcb612eb6aa7a364f808436ce835d67edc2ce61655de40fa",
+          "trace_sha256": "ae25cf3ff8cd2dec6e5a3971ea5146fffb43128cef539c255332af53fdda2776",
+          "olean_sha256": "33b46800377c965de2cae9a2dc1a79f8bfc114c05bd3185407f696ec361a64fd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "parameter_readout": {
+          "statement": "MUB6Joint.PilotBox.Cap2346Subdiv.parameter_readout",
+          "source_sha256": "0ca6e73b40e13ae0bcb612eb6aa7a364f808436ce835d67edc2ce61655de40fa",
+          "trace_sha256": "ae25cf3ff8cd2dec6e5a3971ea5146fffb43128cef539c255332af53fdda2776",
+          "olean_sha256": "33b46800377c965de2cae9a2dc1a79f8bfc114c05bd3185407f696ec361a64fd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {
+        "MUB6Joint.PilotBox.Cap2346Subdiv.TargetReadout": {
+          "source_sha256": "314a999c5bd2608dd306d407f843e60c1fc1e4819a67386799be552d38e01a12",
+          "olean_sha256": "02660db52f475828e565e1a313bcaee9bc1b2c33a2187b0daf002a2dec5b6d9f"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group08": {
+          "source_sha256": "8021c3b49c24bfabd9d1e772b3af6bad389ec860b4fe2a57ac0a71efd6272dd8",
+          "olean_sha256": "3bc0bc10f2d82e7363d4972f48ec856439bc36d5454d9c524eec4ac7871ab572"
+        }
+      }
+    }
+  }
+}

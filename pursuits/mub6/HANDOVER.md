@@ -152,6 +152,8 @@ Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切
 
 种子 2346 的原球冠 Cap001 使用目标 2711 的精确读出矩阵。导出的张量以列存储，每列含 21 个投影坐标。按此维度重算得到五个整方向加权 Frobenius 上界，依次为 `17172`、`16434`、`1180`、`2200`、`9890`。在原后验法向半径 `59/50000` 和解析输入成立时，修正后的有理数预算保留严格余量 `185089064451/125000000000000`。这份回执记录外部精确算术，五个张量与物理导数的 Lean 接合仍待完成。[维度检查脚本](experiments/check_cap2346_weighted_tensor_columns.py) · [输入散列与有理数回执](notes/fourier-2346-cap1-weighted-tensor-columns.json)
 
+种子 2346 的球冠 1 已在 Lean 中接到真实目标 2711 的参数球。`target_readout` 核对发布角点与整数绕数，`parameter_readout` 读回原目标参数，`parameter_inside` 把目标归一化单位球不等式转成原发布半径下的严格内点。三条定理均通过公理审计，实际物理相位的单位球不等式和全局边界接合继续验证。[目标坐标源码与内核回执](notes/fourier-2346-cap1-target-2711-readout-kernel.json)
+
 2346 的首个球冠可直接使用法向半径 $59/50000$ 的收缩图。按该法向半径重新计算 Jacobian 变动界，原参数半径和相位预算下的自映射余量为正，超过 $4.46\times10^{-6}$。旧法向半径对应的较大收缩率在这个小球上给出的余量为负。具名定理 `Cap2346SmallBudget.accepted` 已通过 Lean 内核和三公理审计，核准了相同发布参数半径和相位预算。保留该法向管结论的真实相位图接合仍在复验。[内核回执](notes/fourier-2346-cap1-small-normal-tube-kernel.json) [精确复算回执](notes/fourier-2346-cap1-small-normal-tube-preflight.json) · [复算程序](experiments/check_fourier_2346_small_normal_tube.py)
 
 种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
