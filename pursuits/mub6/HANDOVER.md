@@ -22,7 +22,7 @@
 
 97 个发布 Fourier 球的整球收缩、残差和相位误差预算已从原源码复算，并逐条用精确分数核查严格不等式。25 个 Lean 分组均已生成，逐组核验按原下标绑定半径与误差预算。最紧的自映射不等式在种子 2727，左侧与允许校正半径的比值至多 `9999744715/10000000000`。相位图与实际导数界仍需逐球接合。[精确复算回执](notes/fourier-97-wholeball-scalar-replay.json) · [97 条发布标量见证](notes/fourier-97-wholeball-scalar-witnesses.json.gz) · [Lean 源生成器](experiments/export_fourier_wholeball_scalar_rows.py)
 
-97 个 Fourier 原样本已逐个用左投影的最小整数 Frobenius 上界复算整球标量。原半径与相位预算下，所有自映射余量均严格为正，最小值在 2744，超过 $8.78\times10^{-6}$。种子 2649 用上界 16 时自映射余量为负，按其原整数矩阵核验所得上界 11 时余量超过 $1.32\times10^{-4}$。已逐字节核对 25 个 Lean 分组的复现输出，内核检查按 Group00、Group01 续跑。[精确复算回执](notes/fourier-97-direct-scalar-caps-preflight.json) · [93 个样本的高阶输入](notes/fourier-93-direct-jet-scalar-inputs.json) · [Lean 生成器](experiments/export_fourier_direct_scalar_caps.py)
+97 个 Fourier 原样本已逐个用左投影的最小整数 Frobenius 上界复算整球标量。原半径与相位预算下，所有自映射余量均严格为正，最小值在 2744，超过 $8.78\times10^{-6}$。种子 2649 用上界 16 时自映射余量为负，按其原整数矩阵核验所得上界 11 时余量超过 $1.32\times10^{-4}$。97 个整数投影上界与各自的物理切向 Gram 残差上界相乘后均至多为 $1/65536$，正好是整球标量入口使用的一阶余项界。对应的真实中心矩阵与一阶射线系数已按原下标接合，Lean 复验由 Group01 起续跑。已逐字节核对 25 个 Lean 分组的复现输出，内核检查按 Group00、Group01 续跑。[精确复算回执](notes/fourier-97-direct-scalar-caps-preflight.json) · [93 个样本的高阶输入](notes/fourier-93-direct-jet-scalar-inputs.json) · [Lean 生成器](experiments/export_fourier_direct_scalar_caps.py)
 
 首批四个投影算子上界已通过实际整数矩阵的 Lean 核验及三公理审计。种子 2669 的上界为 20、2688 的上界为 17、2689 的上界为 19、2690 的上界为 17。四个结论使用原发布近似左逆，已核对导入的通用范数定理和逐项整数分子。[内核回执](notes/fourier-first-four-integer-projection-caps-kernel.json)
 

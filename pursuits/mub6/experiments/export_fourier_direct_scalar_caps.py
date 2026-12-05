@@ -40,6 +40,10 @@ def stage_entry(i, group, jet):
     r, budget = scalar[i]["r"], scalar[i]["budget"]
     z, tau = Q(jet["normal_quadratic_norm_upper"]), Q(jet["tau"])
     first, second, third, fourth = map(Q, jet["projected_jet_norm_upper"])
+    assert first == Q(1, 65536)
+    tangent_den = max(16, cap) * 65536
+    assert Q(indices["tangent_residual_squared"]) * tangent_den**2 <= 1
+    assert Q(cap, tangent_den) <= first
     mixed, _, jac = map(Q, jet["mixed_and_normal_hessian_upper"])
     x = 1 + Q(1, 10**10)
     curve = x*z
@@ -85,8 +89,11 @@ theorem atPub{i} : (QuadraticScalars.ofDirect entry{i}).passes = true ∧
 
 #print axioms atPub{i}
 """
-    return lean, {"integer_projection_cap": cap, "self_mapping_margin": str(margin),
-                  "phase_margin": str(phase)}
+    return lean, {
+        "integer_projection_cap": cap, "physical_tangent_residual_upper": str(Q(1, tangent_den)),
+        "projected_first_jet_upper": str(first), "self_mapping_margin": str(margin),
+        "phase_margin": str(phase),
+    }
 
 
 def generate(destination):
