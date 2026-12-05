@@ -1,0 +1,121 @@
+{
+  "scope": "Positive-definite frozen normal Gram and explicit left inverse on the four Group04 phase-center boxes.",
+  "phase_box_half_width": "1/131072",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "geometry_mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "preflight_sha256": "d4bc45b58a2e7398400fb1b454b4b3c8f1cde43b8a6c897e2ec6b05dac3cb598",
+  "seeds": {
+    "2681": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2681.frozen_gram",
+      "source_sha256": "a3017d981ccbcbd47fcb2759a24b6eba5480889fed366ad4b0f82ff26e125fa2",
+      "trace_sha256": "6d4cc0952b44c59ffbc5e20541bd13212fce83b9129fb6371dc3e6f804d8e8ff",
+      "olean_sha256": "6c792fdf8f860da8c69a2c9179e0262969a19614a9003f78705fc97d7cdcc4af",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_arithmetic_summary": {
+        "seed": 2681,
+        "angle_count": 76,
+        "preconditioner_defect": "5324807/402653184",
+        "left_row_sum": "34493/16384",
+        "witness_sha256": "d8813cfc1d8fea4d4eec6c571d2b788714f0dd7008e039731b564fe3173b675e"
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotGram.Physical": {
+          "olean_sha256": "24e735124bacac5cde2603b0c3a57680599c97b6054a57f2d16e4c644012fc5b",
+          "source_sha256": "019646d6fa2a63bf6b9a002d60ad2178862c1532908de6a999945b1a462339f3"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+          "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d",
+          "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b"
+        }
+      }
+    },
+    "2683": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2683.frozen_gram",
+      "source_sha256": "fb2645afb6ac20ab04d0a05a4f0e166fdcd805c7159b2d1ec79518bb500986cf",
+      "trace_sha256": "2d3a20817e1db565fe0e07d2225ae3e0a088949f616a081cdc93027e8827a28c",
+      "olean_sha256": "7907218bfed131fcb410c92085f1ba4c6f9edcfcc9eebf56db0a3d8bd9d9c8d2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_arithmetic_summary": {
+        "seed": 2683,
+        "angle_count": 76,
+        "preconditioner_defect": "700823/50331648",
+        "left_row_sum": "8361/4096",
+        "witness_sha256": "f57002083f0675336518cb2697cea430a42e242b1a356bf92d273f703740b4ac"
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotGram.Physical": {
+          "olean_sha256": "24e735124bacac5cde2603b0c3a57680599c97b6054a57f2d16e4c644012fc5b",
+          "source_sha256": "019646d6fa2a63bf6b9a002d60ad2178862c1532908de6a999945b1a462339f3"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+          "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d",
+          "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b"
+        }
+      }
+    },
+    "2685": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2685.frozen_gram",
+      "source_sha256": "e0a7e42c7d32e474eae0bf4d9d3c558277cb482876f53f444628177020ee61db",
+      "trace_sha256": "7642bef2469bc3ee27d53de7774ecd2b4dc8ccf3ca4c530a2eb284d57eb25b9e",
+      "olean_sha256": "b5a2da43e73a4ddb1506fbb6cf404bdd655eed2b435bcda06b9290d3719b8df7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_arithmetic_summary": {
+        "seed": 2685,
+        "angle_count": 76,
+        "preconditioner_defect": "5629439/402653184",
+        "left_row_sum": "2661/1024",
+        "witness_sha256": "218cb20f4077cf350d9c7b819515df88a402777b0d3127d0799bf4b41f3b5eba"
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotGram.Physical": {
+          "olean_sha256": "24e735124bacac5cde2603b0c3a57680599c97b6054a57f2d16e4c644012fc5b",
+          "source_sha256": "019646d6fa2a63bf6b9a002d60ad2178862c1532908de6a999945b1a462339f3"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+          "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d",
+          "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b"
+        }
+      }
+    },
+    "2687": {
+      "statement": "MUB6Joint.PilotBox.PublishedCenters.Seed2687.frozen_gram",
+      "source_sha256": "39798eaecd6548a67a15ab1c574cab019f2e1d1fc967d32ca8830fb11596f9ef",
+      "trace_sha256": "bb20ee357d981b9245da25ac0f952f384bf4fdff5ae44cf85cc28cdf68cd86ee",
+      "olean_sha256": "b6a63c3b486ae562d3521cbd891ef4aa1e85a3f991326527dc43ff0bf952c0db",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "original_arithmetic_summary": {
+        "seed": 2687,
+        "angle_count": 76,
+        "preconditioner_defect": "5914625/402653184",
+        "left_row_sum": "23291/8192",
+        "witness_sha256": "dd2cd30580bc37d091aef14331ac76847bd7296ea0be1089adff402b83d8aa26"
+      },
+      "actual_imports": {
+        "MUB6Joint.PilotGram.Physical": {
+          "olean_sha256": "24e735124bacac5cde2603b0c3a57680599c97b6054a57f2d16e4c644012fc5b",
+          "source_sha256": "019646d6fa2a63bf6b9a002d60ad2178862c1532908de6a999945b1a462339f3"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+          "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d",
+          "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b"
+        }
+      }
+    }
+  }
+}
