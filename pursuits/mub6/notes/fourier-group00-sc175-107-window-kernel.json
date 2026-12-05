@@ -1,0 +1,51 @@
+{
+  "scope": "One representative of each of the four original affine Fourier enclosures is classified on all 107 recovered continuous SC175 windows at their original radii.",
+  "windows": 107,
+  "total_hint_words": 671146,
+  "new_coordinate": [
+    8,
+    3
+  ],
+  "seeds": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "geometry": {
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.Extended107.recovered_at_bars",
+    "source_sha256": "f91dcfa063a9c91f6c709d5813186b2c6731b98115de726e23b9589030f4a367",
+    "olean_sha256": "6eea5b159d4b6853b2fea27c5f0a63ddd5feb46af4368cd60549f07e1c398ff3",
+    "trace_sha256": "179c2089c63d010f6b253929e29c4f4a0b39baefe8ae1d302fd2f95da78f369e",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_olean_imports": {
+      "SC175Consumer.RecoveredBars106": "c52f35d13e85ce34e973b90570ffaec65ca717afb942908e2bdc2e4b9582134d",
+      "SC175Consumer.AuditedBars0803": "63cb25647b3a64ff9d18ddb127c0ce9cd60156aba9b13bd3380a7408ee8276d2",
+      "SC175Consumer.WindowAtPublished": "2f811d852fc277032efe7e5a9bf701bcf16ba595b89d19eb1072f4c7a549b915"
+    }
+  },
+  "classification": {
+    "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_107",
+    "source_sha256": "1281ad95b98449221e2605ca7490a778fc68b5dbe1a3233a308e34f62d2af72b",
+    "olean_sha256": "f366be6c3bca26dd0ecd82d14350cf92d65c8deab53827281a2f8f82859c28c2",
+    "trace_sha256": "5417c952e5aa6873c35da05d95101309643463aee39ded8600d883e60f7f4c41",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actual_olean_imports": {
+      "SC175Consumer.RecoveredBars107": "6eea5b159d4b6853b2fea27c5f0a63ddd5feb46af4368cd60549f07e1c398ff3",
+      "SC175Consumer.AuditedBars0803": "63cb25647b3a64ff9d18ddb127c0ce9cd60156aba9b13bd3380a7408ee8276d2",
+      "SC175Consumer.RecoveredBars106": "c52f35d13e85ce34e973b90570ffaec65ca717afb942908e2bdc2e4b9582134d",
+      "MUB6Joint.Mixed.FourPlacedWindow": "9d14e87ee9eee32682fa438accba0bebb21c7548a37a8dbd6cdc2c765fae8617"
+    }
+  }
+}
