@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "cap2346-wholeball-partial-receipt",
+  "generated_at": "2026-12-05T18:35:20+0800",
+  "status": "blocked_pool_full",
+  "target": {
+    "project": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa",
+    "source": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/MUB6Joint/PilotBox/Cap2346AffineResidual/WholeBall.lean",
+    "theorem": "MUB6Joint.PilotBox.Cap2346AffineResidual.whole_ball_transfer",
+    "olean": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346AffineResidual/WholeBall.olean",
+    "olean_present": false,
+    "imports": [
+      "MUB6Joint.PilotBox.Cap2346AffineResidual.OriginalTransfer",
+      "MUB6Joint.PilotBox.Cap2346Subdiv.TargetChart2711",
+      "Lean.Util.CollectAxioms"
+    ]
+  },
+  "paths": {
+    "work_root": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03",
+    "project": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa",
+    "qatlib_env": "/home/agony/.qatlas-lean-lib/tmp/oq-frame-hybrid-qml-generalization-tools/bin/qatlib-env",
+    "repo": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean",
+    "receipt": "pursuits/mub6/notes/cap2346-wholeball-20261205.json"
+  },
+  "diagnosis_adopted": {
+    "summary": "WholeBall source and theorem exist, but no olean. 168 Chunks passed the three-axiom audit. WholeBall forward closure has 179 project modules without olean; 6 stale. QJacChannelData2346 is ~2.6 MB.",
+    "chunk_audit": {
+      "reported_passed": 168,
+      "local_chunk_files": 169,
+      "chunk_range": "Chunk000..Chunk168",
+      "all_chunk_oleans_present": true,
+      "chunks_in_wholeball_forward_closure": 0,
+      "note": "Prior audit count adopted as-is; local count is 169 files, all with oleans. Chunk files are not imports of WholeBall, so they do not block this target."
+    },
+    "cold_modules_count": 179,
+    "cold_modules_source": "2346-wholeball-closure.json (recomputed from import graph and .olean presence; matches the 179 figure exactly)",
+    "largest_cold": [
+      {
+        "module": "MUB6Joint.PilotBox.QJacChannelData2346",
+        "bytes": 2656407
+      },
+      {
+        "module": "MUB6Joint.PilotBox.FrobeniusRowDataQJac2346",
+        "bytes": 1310652
+      },
+      {
+        "module": "MUB6Joint.PilotBox.FrobeniusRowDataCubic2346",
+        "bytes": 261000
+      }
+    ],
+    "stale": {
+      "count": 6,
+      "list": null,
+      "note": "Adopted from the previous diagnosis. A source-mtime vs olean-mtime scan found 0 stale; the 6 are presumably Lake trace/depHash stale and will surface during the build. Not re-diagnosed here."
+    },
+    "qatlib_plan": {
+      "file": "2346-wholeball-plan.json",
+      "closure_package_modules": 5962,
+      "cold_or_rebuild_modules": 5805,
+      "warm_modules": 157,
+      "reverse_invalidated_modules": 2593,
+      "note": "These gate numbers are inflated by qatlib-env's reverse-closure accounting; they are NOT the per-target compile list. The actual forward cold list is the 179 above."
+    }
+  },
+  "cold_modules": [
+    "MUB6Joint.PilotBox.Cap2346ActualHessian",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.CenterDisplacement",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.Complete",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.OriginalTransfer",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.PhysicalPrediction",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.PhysicalTransfer",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.PredictorResidual",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.RealBound",
+    "MUB6Joint.PilotBox.Cap2346AffineResidual.WholeBall",
+    "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors",
+    "MUB6Joint.PilotBox.Cap2346HessianAtPredictor",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Bound",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel01",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel02",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel03",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel04",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel05",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel06",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel07",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel08",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel09",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel10",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel11",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel12",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel13",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel14",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel15",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel16",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel17",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel18",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel19",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel20",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel21",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel22",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel23",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel24",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel25",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel26",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel27",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel28",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel29",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.EntryBinding",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Physical",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection00",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection01",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection02",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection03",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection04",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection05",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection06",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection07",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection08",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection09",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection10",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection11",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection12",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection13",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection14",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection15",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection16",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection17",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection18",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection19",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection20",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block6",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Data",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row0Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row1Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row2Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedCubic.Row3Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed.Data",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedMixed.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedOnBall",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Data",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row0Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row0Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row0Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row1Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row1Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row1Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row2Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row2Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row2Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row3Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row3Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQJac.Row3Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Data",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row0Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row0Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row0Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row1Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row1Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row1Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row2Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row2Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row2Block3",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row3Block1",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row3Block2",
+    "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Row3Block3",
+    "MUB6Joint.PilotBox.FrobeniusRowDataCubic2346",
+    "MUB6Joint.PilotBox.FrobeniusRowDataQJac2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitOperatorCubic2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitOperatorQJac2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitOperatorQuartic2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part00",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part01",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part02",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part03",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part04",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part05",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsCubic2346Part06",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part00",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part01",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part02",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part03",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part04",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part05",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346Part06",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part00",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part01",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part02",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part03",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part04",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part05",
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQuartic2346Part06",
+    "MUB6Joint.PilotBox.QJacChannelData2346",
+    "MUB6Joint.PilotBox.SplitCubicBinding2346",
+    "MUB6Joint.PilotBox.SplitJacobianBinding2346",
+    "MUB6Joint.PilotBox.SplitMixedBinding2346",
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346"
+  ],
+  "old_realbound_loop": {
+    "path": "/tmp/build-realbound-retry.sh",
+    "pid": 3792629,
+    "state": "T (stopped, SIGSTOP)",
+    "started": "2026-12-05 16:38:04",
+    "stopped_at": "2026-12-05 18:08:51",
+    "target": "MUB6Joint.PilotBox.Cap2346AffineResidual.RealBound",
+    "attempts": 16,
+    "last_log": "group00-2346-cap-published-affine-residual-bounded-retry-16.log",
+    "last_exit": 1,
+    "failure": "task_memory_exceeded limit_mib=1 requested_mib=2048",
+    "do_not_resume": true,
+    "why_failed": [
+      "--memory-budget 16384 is parsed as 16384 BYTES by qatlib-env (config.memory_bytes keeps integers as bytes); budget.py then computes task_mib=ceil(16384/1048576)=1, while the 2048 MiB process floor makes peak=2048 -> task_memory_exceeded limit_mib=1.",
+      "No --max-cold-modules/--max-reverse-modules override: gate defaults are 15/15, while RealBound showed 5655 cold and 2311 reverse-invalidated -> cold_limit/reverse_limit.",
+      "No --no-prepare: each attempt repeated workspace preparation.",
+      "Its ledger snapshot used auto pool 48 CPU / 48397 MiB, exceeding the active 4 CPU / 24576 MiB hard limits -> '本机资源硬上限拒绝准入' on some attempts."
+    ],
+    "note": "This loop targets RealBound, not WholeBall. Even a fixed RealBound build would not produce the WholeBall olean."
+  },
+  "pool_snapshot": {
+    "at": "2026-12-05T18:36:29+0800",
+    "budget_mib": 24576,
+    "budget_cpu": 4,
+    "used_mib": 14336,
+    "used_cpu": 4,
+    "free_mib": 10240,
+    "free_cpu": 0,
+    "leases": [
+      {
+        "pid": 3659078,
+        "memory_mib": 4096,
+        "cpu": 1,
+        "owner": ".../sc175-light-qa"
+      },
+      {
+        "pid": 4165631,
+        "memory_mib": 4096,
+        "cpu": 1,
+        "owner": ".../sc175-pure-edge-arithmetic"
+      },
+      {
+        "pid": 4173131,
+        "memory_mib": 2048,
+        "cpu": 1,
+        "owner": ".../oq-mub6-kernel-20261201"
+      },
+      {
+        "pid": 29622,
+        "memory_mib": 4096,
+        "cpu": 1,
+        "owner": ".../oq-mub6-70cd56c9"
+      }
+    ],
+    "queue_request": {
+      "memory_mib": 8192,
+      "cpu": 1,
+      "admissible": false
+    },
+    "verdict": "Memory headroom is now 10240 MiB, but CPU is 0/4 free, so an 8 GiB/1 CPU lease is still inadmissible. Pool leases churn every few minutes; always re-check before starting."
+  },
+  "same_project_builds": {
+    "active_lean_lake_in_project": [],
+    "waiting_qatlib_env_in_project": [
+      {
+        "pid": 4097,
+        "target": "MUB6Joint.PilotBox.PublishedCenters.LinearJets2726 ..."
+      },
+      {
+        "pid": 8063,
+        "target": "MUB6Joint.PilotBox.DirectScalarCaps.Group22"
+      }
+    ],
+    "note": "No lake/lean process currently runs in $G, but two qatlib-env drivers are already waiting for pool admission in $G; whichever wins the next slot will occupy the project first."
+  },
+  "blocking_pids": {
+    "leases_to_finish": [
+      3659078,
+      4165631,
+      4173131,
+      29622
+    ],
+    "waiters_ahead_in_other_projects": [
+      4177092,
+      4182056,
+      4185984
+    ],
+    "same_project_waiters": [
+      4097,
+      8063
+    ],
+    "rule": "Wait for any lease to end; do not kill. Re-check pool status and project-busy before starting.",
+    "note": "Lease PIDs churn every few minutes (4177661 and 4182056 already ended between rechecks). Wait for any current holder to end, then re-check: memory headroom is sufficient, but CPU must drop below 4/4."
+  },
+  "queue": {
+    "script": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.sh",
+    "module_list": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.txt",
+    "meta": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.meta.json",
+    "logs": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue-logs",
+    "progress": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-progress.json",
+    "ledger": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.jsonl",
+    "count": 179,
+    "first_target": "MUB6Joint.PilotBox.QJacChannelData2346",
+    "last_target": "MUB6Joint.PilotBox.Cap2346AffineResidual.WholeBall",
+    "order_rule": "forward cold closure, dependencies before users, QJacChannelData2346 first, WholeBall last; verified 0 dependency-order violations",
+    "flags": [
+      "--no-prepare",
+      "--allow-local-heavy",
+      "--jobs 1",
+      "--lean-threads 1",
+      "--memory-budget 8GiB",
+      "--local-pool-cpu 4",
+      "--local-pool-mib 24576",
+      "--module-timeout 21600",
+      "--stage-timeout 604800",
+      "--max-cold-modules 6000",
+      "--max-reverse-modules 6000"
+    ],
+    "behavior": "one lake target per invocation; skips modules already in the done file; waits for project idle; waits up to 6h for pool admission (QATLIB_POOL_WAIT_TIMEOUT=21600); records every attempt as JSONL and updates progress JSON after each module; stops on a hard compile error and is resumable.",
+    "tested": [
+      "bash -n: OK",
+      "--dry-run: 179 cold, 0 completed",
+      "topological check: 0 violations"
+    ]
+  },
+  "next_commands": [
+    "cd /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa",
+    "/home/agony/.qatlas-lean-lib/tmp/oq-frame-hybrid-qml-generalization-tools/bin/qatlib-env pool status",
+    "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.sh --limit 1    # starts only QJacChannelData2346 when a slot is free",
+    "nohup /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.sh >/dev/null 2>&1 &    # full resumable queue; it writes 2346-wholeball-queue-run.log itself",
+    "tail -f /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue-run.log",
+    "cd /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa && lake env lean /tmp/wholeball_axioms.lean    # after olean: import WholeBall; #print axioms whole_ball_transfer"
+  ],
+  "risks": [
+    {
+      "risk": "qatlib-env plan for WholeBall reports unresolved imports MUB6Joint.Mixed.Group00Charts and MUB6Joint.SideSigns.Native (plus <missing Git HEAD> because $G has no .git).",
+      "evidence": "2346-wholeball-plan.json unresolved_imports; neither module is reachable in the true forward import closure from WholeBall (Python BFS) and neither is in the 179 queue.",
+      "impact": "Per-module builds should be unaffected, but the final WholeBall gate may refuse until these are restored. Sibling copies exist at sc175-upper-four-source-joint/MUB6Joint/{Mixed/Group00Charts.lean,SideSigns/Native.lean}.",
+      "action": "If the final target is refused, restore those two files from the sibling workspace (verify imports first), then re-run the queue."
+    },
+    {
+      "risk": "8 GiB may be insufficient for QJacChannelData2346 (2.66 MB source of literals).",
+      "action": "On OOM/memory kill, raise --memory-budget to 12GiB and wait for a larger pool gap; record the attempt."
+    },
+    {
+      "risk": "Global pool is saturated by other drivers; the queue may spend hours waiting.",
+      "action": "Queue waits instead of preempting; re-check pool status before assuming progress."
+    }
+  ],
+  "not_done": [
+    "No WholeBall build was started this round: pool has 0 free CPU and two same-project qatlib-env waiters are already queued.",
+    "No module was built; no olean was produced.",
+    "No git commit.",
+    "The 6 stale modules were not individually enumerated (Lake trace-based, to be observed during the build)."
+  ],
+  "verification_commands_after_success": [
+    "test -f /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346AffineResidual/WholeBall.olean",
+    "grep -c '\"success\": true' /home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/2346-wholeball-queue.jsonl"
+  ],
+  "last_rechecked_at": "2026-12-05T18:36:29+0800"
+}
