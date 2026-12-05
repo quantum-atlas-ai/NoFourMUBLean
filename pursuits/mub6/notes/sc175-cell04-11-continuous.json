@@ -1,0 +1,24 @@
+{
+  "statement": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.At0411.recovered_at_bars",
+  "source_sha256": "5c2ccd3e6355835a80c9ea30b68974cbf5615aa33c26af4dd6cb8af729def55e",
+  "trace_sha256": "945f9fe513b2cf96a208ad13e1eb139317dac25fc9e9c045efbd3db4c6f24a8f",
+  "olean_sha256": "f231674fc57d75b5186d9d5e30a7967816224c4ea38ab71871d433bc3407b4cb",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "window_geometry_olean_sha256": "2f811d852fc277032efe7e5a9bf701bcf16ba595b89d19eb1072f4c7a549b915",
+  "original_roots": {
+    "Cell04_11": {
+      "source_sha256": "cca459c1c2f29cf2f6fcb7ae8de014086986a23bc6380927862b3c8bc55f4e64",
+      "imported_olean_sha256": "ea9cb1f580d0f74b78920d3dfa41a2a33f61d1fbe38d21d2a6ec72e8483035d8"
+    }
+  },
+  "root_coordinate": [
+    4,
+    11
+  ],
+  "original_hint_words": 13007,
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}
