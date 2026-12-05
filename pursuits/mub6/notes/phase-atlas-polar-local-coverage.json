@@ -1,0 +1,322 @@
+{
+  "scope": "Whole-sphere direction coverage by the released polar caps",
+  "inventory_sha256": "4496525af10d62a46ac335887164c60edb18c6ab659d341f1ad4c81771fa79ab",
+  "theorem_pattern": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.{record}.sphereCovered",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "as_of_local_batch": 47,
+  "released_spheres": 2776,
+  "verified_distinct_spheres": 1979,
+  "verified_seed_intervals_half_open": [
+    [
+      0,
+      151
+    ],
+    [
+      513,
+      2332
+    ],
+    [
+      2346,
+      2347
+    ],
+    [
+      2569,
+      2570
+    ],
+    [
+      2598,
+      2599
+    ],
+    [
+      2634,
+      2635
+    ],
+    [
+      2747,
+      2748
+    ],
+    [
+      2762,
+      2765
+    ],
+    [
+      2772,
+      2773
+    ]
+  ],
+  "verified_boundary_edge": false,
+  "batches": [
+    {
+      "batch": 24,
+      "source_interval": [
+        1210,
+        1260
+      ],
+      "records": 50,
+      "new_distinct": 50,
+      "all_distinct_after": 908
+    },
+    {
+      "batch": 25,
+      "source_interval": [
+        1260,
+        1305
+      ],
+      "records": 45,
+      "new_distinct": 45,
+      "all_distinct_after": 953
+    },
+    {
+      "batch": 26,
+      "source_interval": [
+        1305,
+        1353
+      ],
+      "records": 48,
+      "new_distinct": 48,
+      "all_distinct_after": 1001
+    },
+    {
+      "batch": 27,
+      "source_interval": [
+        1353,
+        1408
+      ],
+      "records": 55,
+      "new_distinct": 55,
+      "all_distinct_after": 1056
+    },
+    {
+      "batch": 28,
+      "source_interval": [
+        1408,
+        1450
+      ],
+      "records": 42,
+      "new_distinct": 42,
+      "all_distinct_after": 1098
+    },
+    {
+      "batch": 29,
+      "source_interval": [
+        1450,
+        1498
+      ],
+      "records": 48,
+      "new_distinct": 48,
+      "all_distinct_after": 1146
+    },
+    {
+      "batch": 30,
+      "source_interval": [
+        1498,
+        1551
+      ],
+      "records": 53,
+      "new_distinct": 53,
+      "all_distinct_after": 1199
+    },
+    {
+      "batch": 31,
+      "source_interval": [
+        1551,
+        1589
+      ],
+      "records": 38,
+      "new_distinct": 38,
+      "all_distinct_after": 1237
+    },
+    {
+      "batch": 32,
+      "source_interval": [
+        1589,
+        1629
+      ],
+      "records": 40,
+      "new_distinct": 40,
+      "all_distinct_after": 1277
+    },
+    {
+      "batch": 33,
+      "source_interval": [
+        1629,
+        1676
+      ],
+      "records": 47,
+      "new_distinct": 47,
+      "all_distinct_after": 1324
+    },
+    {
+      "batch": 34,
+      "source_interval": [
+        1676,
+        1731
+      ],
+      "records": 55,
+      "new_distinct": 55,
+      "all_distinct_after": 1379
+    },
+    {
+      "batch": 35,
+      "source_interval": [
+        1731,
+        1777
+      ],
+      "records": 46,
+      "new_distinct": 46,
+      "all_distinct_after": 1425
+    },
+    {
+      "batch": 36,
+      "source_interval": [
+        1777,
+        1821
+      ],
+      "records": 44,
+      "new_distinct": 44,
+      "all_distinct_after": 1469
+    },
+    {
+      "batch": 37,
+      "source_interval": [
+        1821,
+        1885
+      ],
+      "records": 64,
+      "new_distinct": 64,
+      "all_distinct_after": 1533
+    },
+    {
+      "batch": 38,
+      "source_interval": [
+        1885,
+        1897
+      ],
+      "records": 12,
+      "new_distinct": 11,
+      "all_distinct_after": 1544
+    },
+    {
+      "batch": 39,
+      "source_interval": [
+        1897,
+        1932
+      ],
+      "records": 35,
+      "new_distinct": 35,
+      "all_distinct_after": 1579
+    },
+    {
+      "batch": 40,
+      "source_interval": [
+        1932,
+        1978
+      ],
+      "records": 46,
+      "new_distinct": 46,
+      "all_distinct_after": 1625
+    },
+    {
+      "batch": 41,
+      "source_interval": [
+        1978,
+        2024
+      ],
+      "records": 46,
+      "new_distinct": 46,
+      "all_distinct_after": 1671
+    },
+    {
+      "batch": 42,
+      "source_interval": [
+        2024,
+        2072
+      ],
+      "records": 48,
+      "new_distinct": 48,
+      "all_distinct_after": 1719
+    },
+    {
+      "batch": 43,
+      "source_interval": [
+        2072,
+        2131
+      ],
+      "records": 59,
+      "new_distinct": 59,
+      "all_distinct_after": 1778
+    },
+    {
+      "batch": 44,
+      "source_interval": [
+        2131,
+        2183
+      ],
+      "records": 52,
+      "new_distinct": 52,
+      "all_distinct_after": 1830
+    },
+    {
+      "batch": 45,
+      "source_interval": [
+        2183,
+        2239
+      ],
+      "records": 56,
+      "new_distinct": 56,
+      "all_distinct_after": 1886
+    },
+    {
+      "batch": 46,
+      "source_interval": [
+        2239,
+        2284
+      ],
+      "records": 45,
+      "new_distinct": 45,
+      "all_distinct_after": 1931
+    },
+    {
+      "batch": 47,
+      "source_interval": [
+        2284,
+        2332
+      ],
+      "records": 48,
+      "new_distinct": 48,
+      "all_distinct_after": 1979
+    }
+  ],
+  "sources": {
+    "remote_kernel_intervals": [
+      [
+        0,
+        151
+      ],
+      [
+        513,
+        1210
+      ]
+    ],
+    "local_indices": [
+      0,
+      1892,
+      2747,
+      2762,
+      2763,
+      2764,
+      2772
+    ],
+    "named_kernel_ids": [
+      2346,
+      2569,
+      2598,
+      2634
+    ],
+    "batch_receipts": "polar-local-batchNN-receipt.json"
+  }
+}
