@@ -1,0 +1,486 @@
+{
+  "source_repository": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question",
+  "source_checkout": "665055510ce3d64a1fa127a115589ee3efdd4354",
+  "pathspec": [
+    "pursuits/mub6",
+    "QatlibOpenQuestions/Papers/MUB6SeedRerun26",
+    "QuantumAlgorithmOpenQuestion/Papers/MUB6SeedRerun26",
+    ":(exclude)pursuits/mub6/attachments/PR603-convergence-tail.tar.gz",
+    ":(exclude)pursuits/mub6/attachments/PR631-preserved-research-materials.tar.gz",
+    "questions/mub6.md",
+    "docs/open-questions/S4-OPEN-MUB6.md",
+    "QatlibOpenQuestions/OpenQuestions/MUB6",
+    "QatlibOpenQuestions/OpenQuestions/MUB6.lean",
+    "QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6",
+    "QuantumAlgorithmOpenQuestion/OpenQuestions/MUB6.lean",
+    "QatlibDev/OpenQuestions/MUB6",
+    "QatlibDev/OpenQuestions/MUB6.lean",
+    "QatlibOpenQuestions/OpenQuestions/OrderedSearch/TiSdpBridge/ComplexBoxExclusion.lean",
+    "QatlibOpenQuestions/OpenQuestions/OrderedSearch/TiSdpBridge/RationalBoxCover.lean",
+    ":(glob,icase)verification/**/MUB6*.lean",
+    ":(glob,icase)docs/assessments/**/*mub6*",
+    ":(glob,exclude)**/*.log",
+    ":(glob,exclude)**/.env*",
+    ":(glob,exclude)**/.lake/**",
+    ":(glob,exclude)**/__pycache__/**",
+    ":(glob,exclude)**/*.pem",
+    ":(glob,exclude)**/*.key"
+  ],
+  "branches": {
+    "archive/oq-remote/pursue/mub6-fourier-sc175-20261204": {
+      "source_ref": "refs/remotes/origin/pursue/mub6-fourier-sc175-20261204",
+      "source_commit": "4ff8f81abb40675c66f1c6d85b1a467a8be3197d",
+      "filtered_commit": "589fa62cea85986a9eef99a1c752e55bf1e2150d"
+    },
+    "archive/oq-remote/pursue/mub6-kernel-atlas": {
+      "source_ref": "refs/remotes/origin/pursue/mub6-kernel-atlas",
+      "source_commit": "cd5db8fd2e8320ae4b9f67730938f47196cea39f",
+      "filtered_commit": "6abb91a5dc95b22e1a35fbe251b990e7beb7973c"
+    },
+    "archive/oq-remote/verify/ame46-and-mub6-paper-closure": {
+      "source_ref": "refs/remotes/origin/verify/ame46-and-mub6-paper-closure",
+      "source_commit": "2343399da6ca00899df0dc24e12f84fc45840c62",
+      "filtered_commit": "85fe45ef3a330c156b909f3edbf6a877da4a592b"
+    },
+    "archive/oq-remote/verify/mub6-c2-kernel-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-c2-kernel-20261201",
+      "source_commit": "44efd655b69eaa46b728ceba5eac488ddf483f9d",
+      "filtered_commit": "4268a83cdd4dafa8554a1d0ad5e0b569726bdbb6"
+    },
+    "archive/oq-remote/verify/mub6-cubic-source-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-cubic-source-20261202",
+      "source_commit": "3cc553db9c0f91c3a6c2aa81935485a9e2d4c938",
+      "filtered_commit": "e06938f161805659ecf155a6940158625eaf404b"
+    },
+    "archive/oq-remote/verify/mub6-first-physical-germ-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-first-physical-germ-20261202",
+      "source_commit": "1fd5f9aa50f7b152794778a6fbb7db5942e3a1e8",
+      "filtered_commit": "bc3db5bfc2da4969351a55085b52728a1a2d3565"
+    },
+    "archive/oq-remote/verify/mub6-fourier-origin-radius-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-fourier-origin-radius-20261202",
+      "source_commit": "4ef76436e85f9c3ab3b2405bc1e60f3b002bb08e",
+      "filtered_commit": "c84c65e559b63ee5cc513d9ed7177ec69d0b779d"
+    },
+    "archive/oq-remote/verify/mub6-oq-kernel-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-oq-kernel-20261201",
+      "source_commit": "caf6a64d5ad2e84a98b52d180f28206d17feb36d",
+      "filtered_commit": "59e4e60636eae7873c278d1b4ba95624823ed8c4"
+    },
+    "archive/oq-remote/verify/mub6-read-18656-18694-objects-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-read-18656-18694-objects-20261202",
+      "source_commit": "9e9e07e159afe51d36f661bd0274f879fe1683fa",
+      "filtered_commit": "ad8d821cbcf125b870980b907a01d1ebb5456c6f"
+    },
+    "archive/oq-remote/verify/mub6-seed0-physical-colors-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-seed0-physical-colors-20261201",
+      "source_commit": "f4a8026455b28ba7c066c8fef2146cf49e8cf9c3",
+      "filtered_commit": "4f572f54f339c0a779bff97b37aee9d3c0b417f0"
+    },
+    "archive/oq-remote/verify/mub6-seed0-physical-rows-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-seed0-physical-rows-20261201",
+      "source_commit": "820132c2d5f7563a389eb419599eeb37575122b6",
+      "filtered_commit": "c616e164b00edda2140a1ffedb374fa30fd10a3d"
+    },
+    "archive/oq-remote/verify/mub6-seed0-raw-symmetry-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-seed0-raw-symmetry-20261202",
+      "source_commit": "69cceab8c34481eb7e9da3cfce9bd3b9a3c80b94",
+      "filtered_commit": "d4ee6b3f3df2e97fda38a321b237675f1051c18f"
+    },
+    "archive/oq-remote/verify/mub6-seed0-support-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-seed0-support-20261201",
+      "source_commit": "399013cb492b09738a76e4cdf0a3480db2479710",
+      "filtered_commit": "a0147d29b56dd65842675a8fae79196dd7a0b684"
+    },
+    "archive/oq-remote/verify/mub6-specified-flatness-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-specified-flatness-20261201",
+      "source_commit": "debf3ee1d87b260081b8d14b580dff287034ca2f",
+      "filtered_commit": "3c4829f5e8109ad0e19a5449ec89bd5c0b0c9830"
+    },
+    "archive/oq-remote/verify/mub6-t0-kernel-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-t0-kernel-20261201",
+      "source_commit": "9f562d3bd035e183e285bd6a61153c5173cf49db",
+      "filtered_commit": "6bfea2111c13f45741a3ce4f3d6dfffe882e228a"
+    },
+    "archive/oq-remote/verify/mub6-tao-m12-physical-warm-20261202": {
+      "source_ref": "refs/remotes/origin/verify/mub6-tao-m12-physical-warm-20261202",
+      "source_commit": "433c7ec45cd2ebbdde2f90670fbe7d19c37a843e",
+      "filtered_commit": "ce7d286846ad9e4d23a42533d8ae5c41047b0bd3"
+    },
+    "archive/oq-remote/verify/mub6-tao-m12-sources-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-tao-m12-sources-20261201",
+      "source_commit": "4f3bd687088fd4e1f1ea989ad81867c541992623",
+      "filtered_commit": "5d0f59a8906456fe264086f99cf7132aac240672"
+    },
+    "archive/oq-remote/verify/mub6-tao-profiles-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-tao-profiles-20261201",
+      "source_commit": "7ecff95b82be717bfc11c28df5efce4957153322",
+      "filtered_commit": "72ba6e7c16d914896245290323ebf3c6341c71fc"
+    },
+    "archive/oq-remote/verify/mub6-tao-refinements-20261201": {
+      "source_ref": "refs/remotes/origin/verify/mub6-tao-refinements-20261201",
+      "source_commit": "42ef564d192b4b564f0f3aa0f49a6eee445e032d",
+      "filtered_commit": "27a68ba49e3b3be23147beca7c6a2a7b1244569b"
+    },
+    "archive/oq-remote/verify/oq-mub6-actual-flat-germ-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-actual-flat-germ-20261202",
+      "source_commit": "fa2d23bde9b2d9ba8fcae76bfceea8ed72bc4949",
+      "filtered_commit": "792d9dac609151f423e148e30f4d8b9665587e25"
+    },
+    "archive/oq-remote/verify/oq-mub6-actual-flat-germ-circle-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-actual-flat-germ-circle-20261202",
+      "source_commit": "ad023e2861d501870a78b962c204f7255c1cbe48",
+      "filtered_commit": "deaf0e21eba682bfa955590955f793f5ad7e0d51"
+    },
+    "archive/oq-remote/verify/oq-mub6-affine-corner-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-affine-corner-20261202",
+      "source_commit": "d17b74d54fed274e4847b604b999ccf0880125bf",
+      "filtered_commit": "77ec335b18369efe05afa5deb5d376d13788d642"
+    },
+    "archive/oq-remote/verify/oq-mub6-atlas-tangent-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-atlas-tangent-1766-20261202",
+      "source_commit": "a7444a8fe5b4d0d58e7c9047f8b0e7ba532ce8f7",
+      "filtered_commit": "358214ba611dadf8c405fd65883f14f52d9604bb"
+    },
+    "archive/oq-remote/verify/oq-mub6-exact-oriented-centers-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-exact-oriented-centers-1766-20261202",
+      "source_commit": "cf7f5c876142818b61b3215598360089fad49be2",
+      "filtered_commit": "9aa0aa776052eb4d715a07d8a31f2fe0e21ac29d"
+    },
+    "archive/oq-remote/verify/oq-mub6-fourier-1766": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-fourier-1766",
+      "source_commit": "d70145a5e669544b4cc11b0971f80608dee12902",
+      "filtered_commit": "5254e848cc3d6563f5d09ef98a02af5837348c1f"
+    },
+    "archive/oq-remote/verify/oq-mub6-m12-physical-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-m12-physical-1766-20261202",
+      "source_commit": "5eb5c8c3a025824a2ed6d1d2c5ff02b027bc20eb",
+      "filtered_commit": "6877252e27970e5c6affdd3886e6283a241b20e3"
+    },
+    "archive/oq-remote/verify/oq-mub6-m12-physical-1766-20261202-long": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-m12-physical-1766-20261202-long",
+      "source_commit": "2abb08dd3c851f53cf1269522e5cb8b137ab8303",
+      "filtered_commit": "66806bee8d0eb9e20a9c91b5fba250dd4fdeb3a3"
+    },
+    "archive/oq-remote/verify/oq-mub6-physical-derivatives-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-physical-derivatives-1766-20261202",
+      "source_commit": "08cfb646f4c65f2c054986ef1e3ba84fe00f8d21",
+      "filtered_commit": "d404e8e21d1e771348437e838afb142736b4003b"
+    },
+    "archive/oq-remote/verify/oq-mub6-physical-derivatives-1766-20261202-retry1": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-physical-derivatives-1766-20261202-retry1",
+      "source_commit": "fd9e3b46b47dd5a979f50fa678d693b0c92f58f1",
+      "filtered_commit": "98a58930c52319806729ffbf11af2e848d83f501"
+    },
+    "archive/oq-remote/verify/oq-mub6-physical-derivatives-1766-20261202-retry2": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-physical-derivatives-1766-20261202-retry2",
+      "source_commit": "98df5185e7214819de22c8766fc8e25a3ccd1455",
+      "filtered_commit": "98a58930c52319806729ffbf11af2e848d83f501"
+    },
+    "archive/oq-remote/verify/oq-mub6-physical-derivatives-1766-20261202-retry3": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-physical-derivatives-1766-20261202-retry3",
+      "source_commit": "8fa687e113ae9788cef559388f3052d82e5a82ec",
+      "filtered_commit": "ecb0b388825efb28505dc69f5171d6e496be0795"
+    },
+    "archive/oq-remote/verify/oq-mub6-root-cap-pilots-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-root-cap-pilots-20261202",
+      "source_commit": "3424ac911eb9eab207570423b4718fe08e36001e",
+      "filtered_commit": "7e92609def422bfe47a1a13ae67bad4aaaa5797c"
+    },
+    "archive/oq-remote/verify/oq-mub6-seed0-published-ellipsoid-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-seed0-published-ellipsoid-1766-20261202",
+      "source_commit": "e15fb8e2293b4421c7acc84b2fb400957514f4dd",
+      "filtered_commit": "74ddb90fb67388f7168da0a32094f0a602b262e8"
+    },
+    "archive/oq-remote/verify/oq-mub6-seed0-stagec-graph-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-seed0-stagec-graph-20261202",
+      "source_commit": "2f05300f40d5b11cde3b8c3d666bf0e4f32d603f",
+      "filtered_commit": "de88bee6e47d7d569bd7496e75c20a6df3ef1e54"
+    },
+    "archive/oq-remote/verify/oq-mub6-tao-gram-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-tao-gram-20261202",
+      "source_commit": "0d67a08fe64eb700d3bc1882fd87fa2f22c5374c",
+      "filtered_commit": "095cdb2bedec46f84a95c7a171fc199c7392c94e"
+    },
+    "archive/oq-remote/verify/oq-mub6-tao-gram-exact-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-tao-gram-exact-20261202",
+      "source_commit": "69caf8ac0821005eb2af3c1fc876d1c44f8b4cc3",
+      "filtered_commit": "6db805cac6af9e213d9c1655df7a62a3b7207d95"
+    },
+    "archive/oq-remote/verify/oq-mub6-tao-sieve-1766-20261202": {
+      "source_ref": "refs/remotes/origin/verify/oq-mub6-tao-sieve-1766-20261202",
+      "source_commit": "352957c17f5b54c4b89add1ea46f0507f9d3e9f1",
+      "filtered_commit": "39ede52d420ead5df7ecdf214cd520d8c65a7e0f"
+    },
+    "archive/oq/consolidate/mub6-atlas-frames-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-atlas-frames-1766",
+      "source_commit": "36b26fb860779466efae3b5b67de7c7663121c62",
+      "filtered_commit": "75fcb3779c7138c84a58e09ddc731106ff5a4071"
+    },
+    "archive/oq/consolidate/mub6-atlas-source-archive-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-atlas-source-archive-1766",
+      "source_commit": "5d6b164e27d23624c7f62e55294c18fc2b0e18fa",
+      "filtered_commit": "506649e3e28a57037c1eee8293076f7bc1f12752"
+    },
+    "archive/oq/consolidate/mub6-atlas-transfer-and-predictors-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-atlas-transfer-and-predictors-1766",
+      "source_commit": "3ba7bd21f61ffb44d61c88c425fb545703acfbbf",
+      "filtered_commit": "ee48c03aae4a44dea14474e69851c1dbd551af51"
+    },
+    "archive/oq/consolidate/mub6-checked-intake": {
+      "source_ref": "refs/heads/consolidate/mub6-checked-intake",
+      "source_commit": "cce4cd10fe05755045681b1ef08bb0ba950a0a20",
+      "filtered_commit": "fae12287bc7ffd9d48563f358eec1d4506656847"
+    },
+    "archive/oq/consolidate/mub6-exact-oriented-centers-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-exact-oriented-centers-1766",
+      "source_commit": "86a17413a0008721eb26bb56d4b07b9a6ee16572",
+      "filtered_commit": "9aa0aa776052eb4d715a07d8a31f2fe0e21ac29d"
+    },
+    "archive/oq/consolidate/mub6-fourier-origin-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-fourier-origin-1766",
+      "source_commit": "dd1a491bea1e16eee7d85d6bbf4c045a9659403e",
+      "filtered_commit": "5254e848cc3d6563f5d09ef98a02af5837348c1f"
+    },
+    "archive/oq/consolidate/mub6-local-root-and-cap-certificates-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-local-root-and-cap-certificates-1766",
+      "source_commit": "a1f7cdbfa6081c995e331e34132a98f6c938fdb6",
+      "filtered_commit": "df0e263578d923465fffee364d9d4e263b06f5f0"
+    },
+    "archive/oq/consolidate/mub6-m12-physical-closure-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-m12-physical-closure-1766",
+      "source_commit": "03a9a3e92b9bc6090190a273cee40d37f9e0897b",
+      "filtered_commit": "66806bee8d0eb9e20a9c91b5fba250dd4fdeb3a3"
+    },
+    "archive/oq/consolidate/mub6-maximum-and-box": {
+      "source_ref": "refs/heads/consolidate/mub6-maximum-and-box",
+      "source_commit": "4255b88e56ffd37c8d0f7fd56bcebab1bae6bb3a",
+      "filtered_commit": "8abbc9c014daec1a1d78383efa53510a4856c66a"
+    },
+    "archive/oq/consolidate/mub6-physical-derivative-certificates-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-physical-derivative-certificates-1766",
+      "source_commit": "0567d6ea8545d9fb0512378f833e8301d00b2f33",
+      "filtered_commit": "ecb0b388825efb28505dc69f5171d6e496be0795"
+    },
+    "archive/oq/consolidate/mub6-published-flat-germs-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-published-flat-germs-1766",
+      "source_commit": "ad85b5c6f27ed6350dda479aa49c3479e5292886",
+      "filtered_commit": "deaf0e21eba682bfa955590955f793f5ad7e0d51"
+    },
+    "archive/oq/consolidate/mub6-seed-zero-envelope-1787": {
+      "source_ref": "refs/heads/consolidate/mub6-seed-zero-envelope-1787",
+      "source_commit": "54b367baf787f82481252e8791740981be4322d1",
+      "filtered_commit": "a237015973d082c5b37d4e983e8711e73a1c729c"
+    },
+    "archive/oq/consolidate/mub6-seed0-physical-row-prefix-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-seed0-physical-row-prefix-1766",
+      "source_commit": "c35c424c724aec4cc39367df31e94b72aca587fe",
+      "filtered_commit": "2532e76f7422836d3cd2f0e31e9d2a48b529e540"
+    },
+    "archive/oq/consolidate/mub6-seed0-published-ellipsoid-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-seed0-published-ellipsoid-1766",
+      "source_commit": "56a9cd35660844623bcd205db8647aa760e1195c",
+      "filtered_commit": "74ddb90fb67388f7168da0a32094f0a602b262e8"
+    },
+    "archive/oq/consolidate/mub6-seed0-stagec-graph-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-seed0-stagec-graph-1766",
+      "source_commit": "750c65ac67f6c8b34441cab081e43e728dccdfda",
+      "filtered_commit": "de88bee6e47d7d569bd7496e75c20a6df3ef1e54"
+    },
+    "archive/oq/consolidate/mub6-seed0-support-coloring-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-seed0-support-coloring-1766",
+      "source_commit": "004c91046653a6bfcd675e27d0149e7d3c83e2c1",
+      "filtered_commit": "0a5a64118dbc838d206ff88450a40cb55047978c"
+    },
+    "archive/oq/consolidate/mub6-tao-gram-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-tao-gram-1766",
+      "source_commit": "a4de022cc55e7c6b4abdd307d98d5b7a88e058fd",
+      "filtered_commit": "6db805cac6af9e213d9c1655df7a62a3b7207d95"
+    },
+    "archive/oq/consolidate/mub6-tao-m12-full-originals-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-tao-m12-full-originals-1766",
+      "source_commit": "4b9a07b391ae39ee976194f01dd2e97d84dff791",
+      "filtered_commit": "8a5096358892fe9f7b982e4764e2a362fdf43ab7"
+    },
+    "archive/oq/consolidate/mub6-tao-refinement-transport-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-tao-refinement-transport-1766",
+      "source_commit": "d6eaa017f764722141cc78256b800dfec104ba7f",
+      "filtered_commit": "12cf9c7965917db70e12e37a428ad6f8e9af8790"
+    },
+    "archive/oq/consolidate/mub6-tao-sieve-replay-1766": {
+      "source_ref": "refs/heads/consolidate/mub6-tao-sieve-replay-1766",
+      "source_commit": "10be6860a3eca5205cd11cec757620b3d1ffedac",
+      "filtered_commit": "ffd382c8597165672edf5482a845a52f8dc745a2"
+    },
+    "archive/oq/local/mub6-affine-transfer-t0": {
+      "source_ref": "refs/heads/local/mub6-affine-transfer-t0",
+      "source_commit": "443b7fe3bb93d326acae1697072604254aeaacd7",
+      "filtered_commit": "af386c837554e5e091071db45df8f831509e4883"
+    },
+    "archive/oq/local/mub6-atlas-20261201": {
+      "source_ref": "refs/heads/local/mub6-atlas-20261201",
+      "source_commit": "dc64771bcb8f937678b26e7db533f32ab61fc901",
+      "filtered_commit": "90a0ad03100c6d53f6d1b412fa20b6cb5f37e25f"
+    },
+    "archive/oq/local/mub6-certified-cubic-20261202": {
+      "source_ref": "refs/heads/local/mub6-certified-cubic-20261202",
+      "source_commit": "a72844cad1ba14858ad65982b67f00a4c46cff4a",
+      "filtered_commit": "3d6ba0a53466dbfeb5699082dab6bf9371a07db3"
+    },
+    "archive/oq/local/mub6-seed0-row-pack-20261201": {
+      "source_ref": "refs/heads/local/mub6-seed0-row-pack-20261201",
+      "source_commit": "a01ec618167b5fd6a5026238e3c4b93856fe449f",
+      "filtered_commit": "d63a7a138a168fc34c9f3b9c5616d0ba7d78805f"
+    },
+    "archive/oq/local/mub6-tao-m12-20261201": {
+      "source_ref": "refs/heads/local/mub6-tao-m12-20261201",
+      "source_commit": "db519653c821d818efdd02ee126dd107e216ec3d",
+      "filtered_commit": "4cea79cee528ff3a30b0d2c0635261b37ab9ffb4"
+    },
+    "archive/oq/local/mub6-tao-retained-cover-20261201": {
+      "source_ref": "refs/heads/local/mub6-tao-retained-cover-20261201",
+      "source_commit": "327a77331c56d4d5d8a27e15ce83d97ed6ba3db4",
+      "filtered_commit": "6c99fb3bab7d20406f899a4c6f021a3c8bcb94c8"
+    },
+    "archive/oq/local/mub6-tao-terminal-receipts-20261202": {
+      "source_ref": "refs/heads/local/mub6-tao-terminal-receipts-20261202",
+      "source_commit": "deb61a6b892a4ed39b0632c12bbf6156d7f6c00c",
+      "filtered_commit": "66d68b741f482735b0921cd1373bf1a39af982a3"
+    },
+    "archive/oq/local/mub6-tao-wide-graph-20261201": {
+      "source_ref": "refs/heads/local/mub6-tao-wide-graph-20261201",
+      "source_commit": "6992cb378d874a0757f7b5dd8d075390a8303a4f",
+      "filtered_commit": "8d4ca31b1b329048e6ba4d6aa43285401bf62178"
+    },
+    "archive/oq/local/mub6-upstream-library": {
+      "source_ref": "refs/heads/local/mub6-upstream-library",
+      "source_commit": "5865d6e886e563c9dcca32beafc69a17b0176213",
+      "filtered_commit": "73dd9c7c45ca691995a595eb6854aeae52505f23"
+    },
+    "archive/oq/pursue/mub6-certified-atlas": {
+      "source_ref": "refs/heads/pursue/mub6-certified-atlas",
+      "source_commit": "ec2462b47c99225e45071f647eead898f17005c6",
+      "filtered_commit": "087ba8c098f38d68b94c29d5247c3312ee2274ef"
+    },
+    "archive/oq/pursue/mub6-fourier-sc175-20261204": {
+      "source_ref": "refs/heads/pursue/mub6-fourier-sc175-20261204",
+      "source_commit": "665055510ce3d64a1fa127a115589ee3efdd4354",
+      "filtered_commit": "a57d12a72d524d21626a510c4ddb4b5da851df50"
+    },
+    "archive/oq/pursue/mub6-kernel-atlas": {
+      "source_ref": "refs/heads/pursue/mub6-kernel-atlas",
+      "source_commit": "cd5db8fd2e8320ae4b9f67730938f47196cea39f",
+      "filtered_commit": "6abb91a5dc95b22e1a35fbe251b990e7beb7973c"
+    },
+    "archive/oq/verify/ame46-and-mub6-paper-closure": {
+      "source_ref": "refs/heads/verify/ame46-and-mub6-paper-closure",
+      "source_commit": "2343399da6ca00899df0dc24e12f84fc45840c62",
+      "filtered_commit": "85fe45ef3a330c156b909f3edbf6a877da4a592b"
+    },
+    "archive/oq/verify/mub6-c2-kernel-20261201": {
+      "source_ref": "refs/heads/verify/mub6-c2-kernel-20261201",
+      "source_commit": "44efd655b69eaa46b728ceba5eac488ddf483f9d",
+      "filtered_commit": "4268a83cdd4dafa8554a1d0ad5e0b569726bdbb6"
+    },
+    "archive/oq/verify/mub6-cubic-source-20261202": {
+      "source_ref": "refs/heads/verify/mub6-cubic-source-20261202",
+      "source_commit": "3cc553db9c0f91c3a6c2aa81935485a9e2d4c938",
+      "filtered_commit": "e06938f161805659ecf155a6940158625eaf404b"
+    },
+    "archive/oq/verify/mub6-first-physical-germ-20261202": {
+      "source_ref": "refs/heads/verify/mub6-first-physical-germ-20261202",
+      "source_commit": "1fd5f9aa50f7b152794778a6fbb7db5942e3a1e8",
+      "filtered_commit": "bc3db5bfc2da4969351a55085b52728a1a2d3565"
+    },
+    "archive/oq/verify/mub6-fourier-origin-radius-20261202": {
+      "source_ref": "refs/heads/verify/mub6-fourier-origin-radius-20261202",
+      "source_commit": "4ef76436e85f9c3ab3b2405bc1e60f3b002bb08e",
+      "filtered_commit": "c84c65e559b63ee5cc513d9ed7177ec69d0b779d"
+    },
+    "archive/oq/verify/mub6-oq-kernel-20261201": {
+      "source_ref": "refs/heads/verify/mub6-oq-kernel-20261201",
+      "source_commit": "caf6a64d5ad2e84a98b52d180f28206d17feb36d",
+      "filtered_commit": "59e4e60636eae7873c278d1b4ba95624823ed8c4"
+    },
+    "archive/oq/verify/mub6-read-18656-18694-objects-20261202": {
+      "source_ref": "refs/heads/verify/mub6-read-18656-18694-objects-20261202",
+      "source_commit": "9e9e07e159afe51d36f661bd0274f879fe1683fa",
+      "filtered_commit": "ad8d821cbcf125b870980b907a01d1ebb5456c6f"
+    },
+    "archive/oq/verify/mub6-seed0-physical-colors-20261201": {
+      "source_ref": "refs/heads/verify/mub6-seed0-physical-colors-20261201",
+      "source_commit": "f4a8026455b28ba7c066c8fef2146cf49e8cf9c3",
+      "filtered_commit": "4f572f54f339c0a779bff97b37aee9d3c0b417f0"
+    },
+    "archive/oq/verify/mub6-seed0-physical-rows-20261201": {
+      "source_ref": "refs/heads/verify/mub6-seed0-physical-rows-20261201",
+      "source_commit": "820132c2d5f7563a389eb419599eeb37575122b6",
+      "filtered_commit": "c616e164b00edda2140a1ffedb374fa30fd10a3d"
+    },
+    "archive/oq/verify/mub6-seed0-raw-symmetry-20261202": {
+      "source_ref": "refs/heads/verify/mub6-seed0-raw-symmetry-20261202",
+      "source_commit": "69cceab8c34481eb7e9da3cfce9bd3b9a3c80b94",
+      "filtered_commit": "d4ee6b3f3df2e97fda38a321b237675f1051c18f"
+    },
+    "archive/oq/verify/mub6-seed0-support-20261201": {
+      "source_ref": "refs/heads/verify/mub6-seed0-support-20261201",
+      "source_commit": "399013cb492b09738a76e4cdf0a3480db2479710",
+      "filtered_commit": "a0147d29b56dd65842675a8fae79196dd7a0b684"
+    },
+    "archive/oq/verify/mub6-source-kernel-20261201": {
+      "source_ref": "refs/heads/verify/mub6-source-kernel-20261201",
+      "source_commit": "aec15aaac86e560da8406f353679c17da6490119",
+      "filtered_commit": "3a0092e29fe68883ec3cba8be8dcbdbf4e45d5be"
+    },
+    "archive/oq/verify/mub6-specified-flatness-20261201": {
+      "source_ref": "refs/heads/verify/mub6-specified-flatness-20261201",
+      "source_commit": "debf3ee1d87b260081b8d14b580dff287034ca2f",
+      "filtered_commit": "3c4829f5e8109ad0e19a5449ec89bd5c0b0c9830"
+    },
+    "archive/oq/verify/mub6-t0-kernel-20261201": {
+      "source_ref": "refs/heads/verify/mub6-t0-kernel-20261201",
+      "source_commit": "9f562d3bd035e183e285bd6a61153c5173cf49db",
+      "filtered_commit": "6bfea2111c13f45741a3ce4f3d6dfffe882e228a"
+    },
+    "archive/oq/verify/mub6-tao-m12-physical-warm-20261202": {
+      "source_ref": "refs/heads/verify/mub6-tao-m12-physical-warm-20261202",
+      "source_commit": "433c7ec45cd2ebbdde2f90670fbe7d19c37a843e",
+      "filtered_commit": "ce7d286846ad9e4d23a42533d8ae5c41047b0bd3"
+    },
+    "archive/oq/verify/mub6-tao-m12-sources-20261201": {
+      "source_ref": "refs/heads/verify/mub6-tao-m12-sources-20261201",
+      "source_commit": "4f3bd687088fd4e1f1ea989ad81867c541992623",
+      "filtered_commit": "5d0f59a8906456fe264086f99cf7132aac240672"
+    },
+    "archive/oq/verify/mub6-tao-profiles-20261201": {
+      "source_ref": "refs/heads/verify/mub6-tao-profiles-20261201",
+      "source_commit": "7ecff95b82be717bfc11c28df5efce4957153322",
+      "filtered_commit": "72ba6e7c16d914896245290323ebf3c6341c71fc"
+    },
+    "archive/oq/verify/mub6-tao-refinements-20261201": {
+      "source_ref": "refs/heads/verify/mub6-tao-refinements-20261201",
+      "source_commit": "42ef564d192b4b564f0f3aa0f49a6eee445e032d",
+      "filtered_commit": "27a68ba49e3b3be23147beca7c6a2a7b1244569b"
+    },
+    "archive/oq/verify/oq-mub6-fourier-1766": {
+      "source_ref": "refs/heads/verify/oq-mub6-fourier-1766",
+      "source_commit": "d70145a5e669544b4cc11b0971f80608dee12902",
+      "filtered_commit": "5254e848cc3d6563f5d09ef98a02af5837348c1f"
+    },
+    "archive/pr-1946": {
+      "source_ref": "b065cb13d27e217358bc14fcf86af7a993485ca5",
+      "source_commit": "b065cb13d27e217358bc14fcf86af7a993485ca5",
+      "filtered_commit": "704428b6f88ef271fded50fcc1c3faa5b74a4d3a"
+    },
+    "archive/pr-2054-remote": {
+      "source_ref": "refs/remotes/origin/pursue/mub6-fourier-sc175-20261204",
+      "source_commit": "4ff8f81abb40675c66f1c6d85b1a467a8be3197d",
+      "filtered_commit": "589fa62cea85986a9eef99a1c752e55bf1e2150d"
+    },
+    "main": {
+      "source_ref": "HEAD",
+      "source_commit": "665055510ce3d64a1fa127a115589ee3efdd4354",
+      "filtered_commit": "a57d12a72d524d21626a510c4ddb4b5da851df50"
+    }
+  }
+}

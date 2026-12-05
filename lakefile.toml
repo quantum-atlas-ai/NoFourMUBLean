@@ -1,0 +1,29 @@
+name = "QatlibOpenQuestions"
+defaultTargets = ["QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum"]
+enableArtifactCache = true
+restoreAllArtifacts = false
+platformIndependent = true
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "Qatlib"
+git = "https://github.com/quantum-atlas-ai/qatlib.git"
+rev = "70cd56c9acc34b252bae8bc44fa8ed7329d655c2"
+
+[[lean_lib]]
+name = "QatlibOpenQuestions"
+globs = [
+  "QatlibOpenQuestions.OpenQuestions.MUB6",
+  "QatlibOpenQuestions.OpenQuestions.MUB6.+",
+  "QatlibOpenQuestions.OpenQuestions.OrderedSearch.TiSdpBridge.+",
+  "QatlibOpenQuestions.Papers.MUB6SeedRerun26.+"
+]
+
+[[lean_lib]]
+name = "QatlibOpenQuestionsTests"
+srcDir = "verification"
+globs = ["QatlibOpenQuestionsTests.+"]
+leanOptions = { warningAsError = true }
