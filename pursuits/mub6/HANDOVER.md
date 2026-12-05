@@ -156,7 +156,7 @@ Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切
 
 种子 2346 的 `PackedQuadratic2346.grid_eq` 已将预计算的 576 项整数网格与真实二次相位预测网格逐项接合，并通过内核和标准公理审计。三阶计算可复用这份已核验网格。[源码与实际导入回执](notes/fourier-physical-residual-graph.json)
 
-种子 2346 的三阶 Gram 区间中点和宽度已按原算式核验全部 30 个物理通道及前 4 个左逆投影行，每行 64 项。共 34 条 Lean 定理均通过三公理审计，并实际导入同一份区间数据对象。余下 17 个投影行及整球残差接合继续构建。[具名行、源码与实际导入](notes/fourier-2346-cubic-physical-channel-kernel.json)
+种子 2346 的三阶 Gram 区间中点和宽度已按原算式核验全部 30 个物理通道和 21 个左逆投影行，每行 64 项。Lean 已核准三阶残差区间与整方向范数界，并逐行回读其实际导入对象。[三阶残差、源码与实际导入](notes/fourier-2346-cubic-physical-channel-kernel.json)
 
 Group00 的通用导数界已通过 Lean 和三公理审计。五阶余项保留实际不为零的一、二阶缺陷，法向 Jacobian 沿同一二阶预测曲线使用三阶余项。带正半定补因子的有理矩阵谱界也已通过。逐种子的物理张量和整球收缩仍在接合。[通用估计的源码、导入与对象回执](notes/fourier-group00-derivative-kernel.json)
 
