@@ -1,0 +1,23 @@
+{
+  "scope": "The same original center matrix satisfies both the projected tangent residual bound 1/65536 and normal left-inverse defect 1/2048.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "records": {
+    "2681": {
+      "theorem": "MUB6Joint.PilotBox.PublishedCenters.Seed2681.center_gram_linear",
+      "source_sha256": "536a3e47249ddc7872be44e3ae6ee6e5d0b824678dd94db01cbf62dfb1e2bcb6",
+      "trace_sha256": "0f876a118c48cce54238e20ff47b3609374116761e8c0ff2117f77ce232ea67f",
+      "olean_sha256": "751ccee8e3f07fe5b742ae962deb634c4a3357bfe329c1a9478a703d016af25f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_oleans": {
+        "MUB6Joint.PilotBox.PublishedCenters.Seed2681": "2ab9cc4fe9c6049aa4a85bea35c04a8480e9fad26ee9f87b86cc527e2cbe33cd",
+        "MUB6Joint.PilotBox.TangentControl2681": "e689c41961b766db83cd6719d9ba2f72f9c1c7439b26ae0a9bc6b1e6e992bd3d",
+        "MUB6Joint.PilotBox.TangentArithmetic2681": "140c628e5b570a5933ff42e53c9fc0f3e5e974524f807a2742b113d4433e1837"
+      }
+    }
+  }
+}
