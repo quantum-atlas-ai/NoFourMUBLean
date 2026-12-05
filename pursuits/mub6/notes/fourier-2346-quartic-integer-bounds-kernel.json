@@ -1,0 +1,132 @@
+{
+  "scope": "The 2346 quartic projected interval's original integer spectral certificate",
+  "row_bound": 21,
+  "gram_defect_entries": 441,
+  "deviation_numerator": 39,
+  "deviation_denominator": 65536,
+  "proofs": {
+    "mass_checked": {
+      "statement": "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.mass_checked",
+      "source_sha256": "c45be5217e94a404ac756067c38918c4c7d99bb0688acbcade48ce98f963e1bd",
+      "trace_sha256": "7a13941251d763c2b402bfcfaa51c83be689b0c49a9b0723f4df0ca5ecb6403a",
+      "olean_sha256": "37f52a2b71f535d52a7bf8e2cfebd4c0c6caf1a518d4209c77b2e94d2fd657d4",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "row00": {
+      "statement": "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row00",
+      "source_sha256": "c45be5217e94a404ac756067c38918c4c7d99bb0688acbcade48ce98f963e1bd",
+      "trace_sha256": "7a13941251d763c2b402bfcfaa51c83be689b0c49a9b0723f4df0ca5ecb6403a",
+      "olean_sha256": "37f52a2b71f535d52a7bf8e2cfebd4c0c6caf1a518d4209c77b2e94d2fd657d4",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "row_axiom_guard_checked": [
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row00",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row01",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row02",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row03",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row04",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row05",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row06",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row07",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row08",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row09",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row10",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row11",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row12",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row13",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row14",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row15",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row16",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row17",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row18",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row19",
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel.row20"
+  ],
+  "source_files": {
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernel.lean",
+      "source_sha256": "c45be5217e94a404ac756067c38918c4c7d99bb0688acbcade48ce98f963e1bd"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows18": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows18.lean",
+      "source_sha256": "2aaec8f29ed5d8f3ffa38327c54f1960f20c27b81620f88347e5dff2cb205e6f"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelData.lean",
+      "source_sha256": "c7c7297c2364905313b97e1a2b67d445fc01da78e13b2ad3c22c8c4165bcf638"
+    },
+    "MUB6Joint.PilotBox.IntegerSpectralLists": {
+      "path": "MUB6Joint/PilotBox/IntegerSpectralLists.lean",
+      "source_sha256": "e1d0e4ddc258425713562d0424641103df8c6fa379decd932abd3791a4b5f725"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows15": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows15.lean",
+      "source_sha256": "0462315fd63adf475120205a9cb23ec20a27a4c93c382656975478145384efff"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows12": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows12.lean",
+      "source_sha256": "1e9b333022ae44af34bba274889fe72ae6ba91e7f932536f2d6c7f2250684f13"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows09": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows09.lean",
+      "source_sha256": "0015a194373378d7a49d8c6e475365005df1c5490f7654697916f4036d85f458"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows06": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows06.lean",
+      "source_sha256": "8c4b313358fe906acad7e5de47635d056af16c525cb9a54fa9d7e35427e425dc"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows03": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows03.lean",
+      "source_sha256": "e65d9289c8bc9d00c33f7369bb575ec994dcdccbdf839133f0d70a7158c099b4"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows00": {
+      "path": "MUB6Joint/PilotBox/ProjectedQuartic2346LinearKernelRows00.lean",
+      "source_sha256": "2644fc0568e1667e54120eeb48cf8e9093189a8d1aeb0421bca704b787339d3d"
+    }
+  },
+  "actual_dependency_objects": {
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernel": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows00": "9629536097365ebd4c7586c890314e27f9321232b3dc7005a0629659ef22da0e",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows03": "97c82621e08901a849ed1adbd15f17abb34009c6b19702fec2656a3571b30c33",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows06": "e35467c445d3575705c753cb373f50985272e60d2f43069ee4824c26b0b550a6",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows09": "02b9a1b3dc084589f72871ec66d49a137c0337758411391f2fad7a536e56a956",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows12": "e08417876bfd09c2479db3672bb1f1d031308ef21b320c32d9aa9251789c8649",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows15": "2cea3af5723f08a485c93a1b7b22b7a213bc586d561d1769a91a27c3c4af9a31",
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows18": "0d285ba1a95e76a431b80539a8a78cb31bcfa5efbe340ea28828545ad80feed7"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows18": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": {
+      "MUB6Joint.PilotBox.IntegerSpectralLists": "4580c713c80ed0c7b10be04720cfb5cdda6575b3bfe4e6559e60f682a088f748"
+    },
+    "MUB6Joint.PilotBox.IntegerSpectralLists": {},
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows15": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows12": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows09": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows06": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows03": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    },
+    "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelRows00": {
+      "MUB6Joint.PilotBox.ProjectedQuartic2346LinearKernelData": "d490de1a0d039f35a85439fc2dd96705f1105a17da1ead1cbe64131573d2e416"
+    }
+  },
+  "replay_archive_commit": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}
