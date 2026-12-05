@@ -1,0 +1,103 @@
+{
+  "scope": "The original Group04 chart tangent and frozen normal defect on the certified physical center rectangle.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "records": {
+    "2681": {
+      "arithmetic": {
+        "source_sha256": "f65f6b1401e8503525941bf6bf432effb6e4c24f7f610f9853157eebccf0e6fb",
+        "olean_sha256": "140c628e5b570a5933ff42e53c9fc0f3e5e974524f807a2742b113d4433e1837",
+        "trace_sha256": "2da1a24729c3261d66b99fcda56f774b691ad6cb921e68785a8fadec67b3f35d",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentArithmetic.Seed2681.physical_defect"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "audit": "Whitelist checked in the source during elaboration.",
+        "imports": {
+          "MUB6Joint.PilotBox.PublishedCenters.Seed2681": {
+            "source_sha256": "3bd71541e0085eab8aaa093e5246a36252f8502bd9c582f9541195936e334f2f",
+            "olean_sha256": "2ab9cc4fe9c6049aa4a85bea35c04a8480e9fad26ee9f87b86cc527e2cbe33cd"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+            "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+            "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d"
+          }
+        }
+      },
+      "physical_bounds": {
+        "source_sha256": "887d756a9b5109093607dd4c8c209c16673b138a4a9800a7d3b6a4e319f60382",
+        "olean_sha256": "e689c41961b766db83cd6719d9ba2f72f9c1c7439b26ae0a9bc6b1e6e992bd3d",
+        "trace_sha256": "43144fb89a95eb774c9929166e9c3eb9288d97f588133137fd68bedacf090688",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentControl2681.correction",
+          "MUB6Joint.PilotBox.TangentControl2681.phase_norm",
+          "MUB6Joint.PilotBox.TangentControl2681.projection",
+          "MUB6Joint.PilotBox.TangentControl2681.tangent_residual"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "imports": {
+          "MUB6Joint.PilotBox.TangentArithmetic2681": {
+            "source_sha256": "f65f6b1401e8503525941bf6bf432effb6e4c24f7f610f9853157eebccf0e6fb",
+            "olean_sha256": "140c628e5b570a5933ff42e53c9fc0f3e5e974524f807a2742b113d4433e1837"
+          }
+        }
+      }
+    },
+    "2683": {
+      "arithmetic": {
+        "source_sha256": "86b807b221aadce55c93816f72d80f43c7d2e304a30ee1d5f6ebeee06bfeeac3",
+        "olean_sha256": "5321e76f3b13dc8ca1682a64849397a1d57d9130808ec3b7e65b88b1463df966",
+        "trace_sha256": "f331315bfb257bd029ba0b2d809196972ee48888f03dc8991d48565fb5c47073",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentArithmetic.Seed2683.physical_defect"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "audit": "Whitelist checked in the source during elaboration.",
+        "imports": {
+          "MUB6Joint.PilotBox.PublishedCenters.Seed2683": {
+            "source_sha256": "4b7f4a8da57a8e135e4eeb3c0a63889c9e84b596e5f9e29d7f0bb4ee0939d75d",
+            "olean_sha256": "9198628ffc132ca8b1b72b86c7f4154f40ddb7f561fd88c62e6a2f72e6e99b90"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group04": {
+            "source_sha256": "9eb40f0a773acf5604c35b2fffce44f390bf76127f76a2170b438418f478ca5b",
+            "olean_sha256": "84a0d76d1af031879cf99dfdfda3bc377139f58006bb086dd92c8af24adae25d"
+          }
+        }
+      },
+      "physical_bounds": {
+        "source_sha256": "776597e800b0273263145802724bb54bd86194fcfec08e3f76d63a2746172528",
+        "olean_sha256": "10e82629f7421e14bb5e3ff139f97e5b1631df93486c25518d6ff7c0fc1eb734",
+        "trace_sha256": "c4589dc3d74d04983f36654d52d900acb2951f4e68f83deb1635ce219baa97c7",
+        "audited_theorems": [
+          "MUB6Joint.PilotBox.TangentControl2683.correction",
+          "MUB6Joint.PilotBox.TangentControl2683.phase_norm",
+          "MUB6Joint.PilotBox.TangentControl2683.projection",
+          "MUB6Joint.PilotBox.TangentControl2683.tangent_residual"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "imports": {
+          "MUB6Joint.PilotBox.TangentArithmetic2683": {
+            "source_sha256": "86b807b221aadce55c93816f72d80f43c7d2e304a30ee1d5f6ebeee06bfeeac3",
+            "olean_sha256": "5321e76f3b13dc8ca1682a64849397a1d57d9130808ec3b7e65b88b1463df966"
+          }
+        }
+      }
+    }
+  }
+}
