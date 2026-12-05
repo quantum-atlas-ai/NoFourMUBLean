@@ -1,0 +1,124 @@
+{
+  "scope": "Variation of the target-weighted normal Gram Hessian under a phase displacement for cap 1 of seed 2346",
+  "linear_factor": 3385,
+  "verified": {
+    "Cap2346HessianShift": {
+      "declarations": {
+        "variation": {
+          "statement": "MUB6Joint.PilotBox.Cap2346HessianShift.variation",
+          "source_sha256": "da01ed14614481484a90ecf3d7db443641ed5b38ad3017ed384907fce8b9f4f4",
+          "trace_sha256": "c049cc7b22d9d2280b70378bcaa7cc1c921e51dd129e7e2b784d266d0f58624c",
+          "olean_sha256": "07c5fb8528ee7292d784ebe29b5ae303203cf04971720c81c78aefb7de51ab99",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {
+        "MUB6Joint.PilotBox.Cap2346WeightedJets": {
+          "source_sha256": "86ad37a461c1256bda33715db5a3b292fdc826b1c5124a1671ebf670be18e1f0",
+          "olean_sha256": "b5ad439448b6633df9aabf1744e465980f0764d1c14820295de14cd7a9467144"
+        },
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectPhaseVariation": {
+          "source_sha256": "32a68db7e8b0339e279a5dcc4ca78db5f4bb1b20d994812fe2ec24d11e5a96e9",
+          "olean_sha256": "05957b7544e0601b02dff394eddf8bf88375cbebd064b1698df8de72d692adc3"
+        }
+      }
+    },
+    "Cap2346WeightedJets": {
+      "declarations": {
+        "correction_bound": {
+          "statement": "MUB6Joint.PilotBox.Cap2346WeightedJets.correction_bound",
+          "source_sha256": "86ad37a461c1256bda33715db5a3b292fdc826b1c5124a1671ebf670be18e1f0",
+          "trace_sha256": "17ab42755cc6df43c3ae8ff324427bf8ffb3d788356c392c37411b6788c30104",
+          "olean_sha256": "b5ad439448b6633df9aabf1744e465980f0764d1c14820295de14cd7a9467144",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "weighted_jet": {
+          "statement": "MUB6Joint.PilotBox.Cap2346WeightedJets.weighted_jet",
+          "source_sha256": "86ad37a461c1256bda33715db5a3b292fdc826b1c5124a1671ebf670be18e1f0",
+          "trace_sha256": "17ab42755cc6df43c3ae8ff324427bf8ffb3d788356c392c37411b6788c30104",
+          "olean_sha256": "b5ad439448b6633df9aabf1744e465980f0764d1c14820295de14cd7a9467144",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "third_bound": {
+          "statement": "MUB6Joint.PilotBox.Cap2346WeightedJets.third_bound",
+          "source_sha256": "86ad37a461c1256bda33715db5a3b292fdc826b1c5124a1671ebf670be18e1f0",
+          "trace_sha256": "17ab42755cc6df43c3ae8ff324427bf8ffb3d788356c392c37411b6788c30104",
+          "olean_sha256": "b5ad439448b6633df9aabf1744e465980f0764d1c14820295de14cd7a9467144",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {
+        "MUB6Joint.PilotBox.Cap2346GramFactor": {
+          "source_sha256": "0dc6b1b442ac989f1550372812921adc17cb3e9a8687f1bd841c70c7ed20d8f8",
+          "olean_sha256": "9cba56fcfa446e9caed113c62d75b75ecdb2fa61a3796173bd03c6d50c20b6da"
+        },
+        "MUB6Joint.PilotBox.WeightedGramJets": {
+          "source_sha256": "b2e36f3213e0d856c715552ebe245a40d3e979f98b7bd032a23db19ddd2a309a",
+          "olean_sha256": "4940950e583101a7f75236d76d7a9a6fdb3e390d64c6cd132fdb1585b6ee2ad4"
+        },
+        "MUB6Joint.PilotBox.QuadraticJetMajorant": {
+          "source_sha256": "ca7097c7a3af92993c46dd5eba0625bb6609e534ef905046685a8dbe73c17d6d",
+          "olean_sha256": "16c2ed2291f2dd05c30f51233ef2ccec020b6190641f2a1db4ebd11142eed072"
+        }
+      }
+    },
+    "Cap2346GramFactor": {
+      "declarations": {
+        "norm_le": {
+          "statement": "MUB6Joint.PilotBox.Cap2346GramFactor.norm_le",
+          "source_sha256": "0dc6b1b442ac989f1550372812921adc17cb3e9a8687f1bd841c70c7ed20d8f8",
+          "trace_sha256": "3558b3b5a3a288bce4ff37abeda8f8b3639b5fcd4e946ce2d90b74b165002813",
+          "olean_sha256": "9cba56fcfa446e9caed113c62d75b75ecdb2fa61a3796173bd03c6d50c20b6da",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {
+        "MUB6Joint.PilotBox.TransposeGramBound": {
+          "source_sha256": "ab6c58111449c0229e8e47b0a88c9795092a9b04813867723dbc34ac1165c592",
+          "olean_sha256": "d047104836d2fc4aea1a869bbc0f135238e431d5b722cdc56a22d77f1a8e475b"
+        },
+        "MUB6Joint.PilotBox.Cap2346Output": {
+          "source_sha256": "925ccae94c055205f2f3b42c776b5ca1ebb015fb56a09f48aecdab28e0011481",
+          "olean_sha256": "719ec6a7f9b50b17d666e42d301ee731a046c50e48626b1ddd30c5f2b97d5042"
+        }
+      }
+    },
+    "TransposeGramBound": {
+      "declarations": {
+        "factor": {
+          "statement": "MUB6Joint.PilotBox.TransposeGramBound.factor",
+          "source_sha256": "ab6c58111449c0229e8e47b0a88c9795092a9b04813867723dbc34ac1165c592",
+          "trace_sha256": "3f2a8f7eef2afdf5cb3dc6bfa4b5b7ebe2908a3502c43e50511bf33fbf834602",
+          "olean_sha256": "d047104836d2fc4aea1a869bbc0f135238e431d5b722cdc56a22d77f1a8e475b",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "actual_module_imports": {}
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}
