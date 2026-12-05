@@ -22,6 +22,8 @@
 
 四个原 Fourier 球的有理包络已通过 `four_exclude_of_roots` 接到真实 SC175 物理删边图与原发布半径。该定理已通过三公理审计，仍需提供全部 144 个根窗口的原始整数检查。同一 Lean 构建已证明 `atlas_at_pilot` 在 2346、2569、2598、2634 读取各自的局部排除，且已核验最大元消费者 `greatest_from_roots`。匹配相位、其余证书与边界覆盖仍是该消费者的前提。[四球局部排除回执](notes/fourier-group00-exclusions-from-root-checks.json)
 
+Group00 四个原种子的整数左投影上界分别为 16、14、13、16，均已通过 Lean 内核和公理检查。四条标量收缩定理保留各自的发布半径及相位误差预算。系数矩阵与真实延拓投影的 Lean 接合仍在验证。[四个具名条目及实际导入](notes/fourier-group00-direct-scalar-budgets-kernel.json)
+
 97 个发布 Fourier 球的整球收缩、残差和相位误差预算已从原源码复算，并逐条用精确分数核查严格不等式。25 个 Lean 分组均已生成，逐组核验按原下标绑定半径与误差预算。最紧的自映射不等式在种子 2727，左侧与允许校正半径的比值至多 `9999744715/10000000000`。相位图与实际导数界仍需逐球接合。[精确复算回执](notes/fourier-97-wholeball-scalar-replay.json) · [97 条发布标量见证](notes/fourier-97-wholeball-scalar-witnesses.json.gz) · [Lean 源生成器](experiments/export_fourier_wholeball_scalar_rows.py)
 
 97 个 Fourier 原样本已逐个用左投影的最小整数 Frobenius 上界复算整球标量。原半径与相位预算下，所有自映射余量均严格为正，最小值在 2744，超过 $8.78\times10^{-6}$。种子 2649 用上界 16 时自映射余量为负，按其原整数矩阵核验所得上界 11 时余量超过 $1.32\times10^{-4}$。97 个整数投影上界与各自的物理切向 Gram 残差上界相乘后均至多为 $1/65536$，正好是整球标量入口使用的一阶余项界。对应的真实中心矩阵与一阶射线系数已按原下标接合，Lean 复验由 Group01 起续跑。已逐字节核对 25 个 Lean 分组的复现输出，内核检查按 Group00、Group01 续跑。[精确复算回执](notes/fourier-97-direct-scalar-caps-preflight.json) · [93 个样本的高阶输入](notes/fourier-93-direct-jet-scalar-inputs.json) · [Lean 生成器](experiments/export_fourier_direct_scalar_caps.py)

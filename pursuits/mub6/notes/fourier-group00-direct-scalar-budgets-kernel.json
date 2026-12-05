@@ -1,0 +1,86 @@
+{
+  "scope": "Direct scalar budgets and integer projection bounds at the four original Group00 radii",
+  "entries": {
+    "2346": {
+      "projection_bound": 16,
+      "operator_theorem": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.project2346",
+      "operator_axiom_guard_accepted": true,
+      "published_budget": {
+        "statement": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.atPub2346",
+        "source_sha256": "15aad623222d5717783c01eb2ae99ff64383bd6ae582035531b56cb299fba5fe",
+        "trace_sha256": "deb9fc1c2db4f175f32ae05c4143be94f3c3574b448a57f27cfc4ce52caf2302",
+        "olean_sha256": "38f4b11103ff8cc974e610b6bdda21ab52bc53416fd494c3935b84eb34471324",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2569": {
+      "projection_bound": 14,
+      "operator_theorem": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.project2569",
+      "operator_axiom_guard_accepted": true,
+      "published_budget": {
+        "statement": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.atPub2569",
+        "source_sha256": "15aad623222d5717783c01eb2ae99ff64383bd6ae582035531b56cb299fba5fe",
+        "trace_sha256": "deb9fc1c2db4f175f32ae05c4143be94f3c3574b448a57f27cfc4ce52caf2302",
+        "olean_sha256": "38f4b11103ff8cc974e610b6bdda21ab52bc53416fd494c3935b84eb34471324",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2598": {
+      "projection_bound": 13,
+      "operator_theorem": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.project2598",
+      "operator_axiom_guard_accepted": true,
+      "published_budget": {
+        "statement": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.atPub2598",
+        "source_sha256": "15aad623222d5717783c01eb2ae99ff64383bd6ae582035531b56cb299fba5fe",
+        "trace_sha256": "deb9fc1c2db4f175f32ae05c4143be94f3c3574b448a57f27cfc4ce52caf2302",
+        "olean_sha256": "38f4b11103ff8cc974e610b6bdda21ab52bc53416fd494c3935b84eb34471324",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2634": {
+      "projection_bound": 16,
+      "operator_theorem": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.project2634",
+      "operator_axiom_guard_accepted": true,
+      "published_budget": {
+        "statement": "MUB6Joint.PilotBox.DirectScalarCaps.Group00.atPub2634",
+        "source_sha256": "15aad623222d5717783c01eb2ae99ff64383bd6ae582035531b56cb299fba5fe",
+        "trace_sha256": "deb9fc1c2db4f175f32ae05c4143be94f3c3574b448a57f27cfc4ce52caf2302",
+        "olean_sha256": "38f4b11103ff8cc974e610b6bdda21ab52bc53416fd494c3935b84eb34471324",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "shared_actual_imports": {
+    "MUB6Joint.PilotBox.QuadraticScalars": {
+      "source_sha256": "47d10cd2cdf990f7498f1809fa2f4f43aabd152918541a702ef38a9d482e73c0",
+      "olean_sha256": "f956608273ad2c22ca020b76b8ef5caa90423cda05d0d137aff0039b90f6e6e8"
+    },
+    "MUB6Joint.PilotBox.TangentProjectionCap": {
+      "source_sha256": "29c75985fe2e00c0718919c6f3b505c919ecba5c7a7f4facb8e9196792da1790",
+      "olean_sha256": "0a59e17bf3824e0940404bcddf36a71171f7745dadbf04a3f863f86d0ca59283"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+      "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+      "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237"
+    }
+  },
+  "replay_archive_commit": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+}
