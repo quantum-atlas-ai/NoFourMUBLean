@@ -1,0 +1,994 @@
+{
+  "scope": "Archived sources for the 25 published FourierSeedEnclosures groups (97 seeds), each assembled into a conditional SC175 local exclusion at the released radii",
+  "archived_from": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9",
+  "archived_on": "2026-12-05",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "file_count": 50,
+  "counts": {
+    "chart_rows_sources": 25,
+    "from_checked_roots_sources": 25,
+    "from_checked_roots_oleans": 25
+  },
+  "source_sha256_match": {
+    "matched": 50,
+    "mismatched": 0
+  },
+  "olean_location": "oleans are not committed; paths and SHA-256 are those of the archived build tree above",
+  "axioms_note": "ChartRows files carry run_cmd checks that reject any axiom outside [propext, Classical.choice, Quot.sound]; those checks ran in the successful FromCheckedRoots builds. FromCheckedRoots axioms are the audited per-theorem closures.",
+  "replaced_files": [],
+  "files": [
+    {
+      "path": "ChartRows/Group00.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group00",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group00",
+      "sha256": "b3b0c7e3794b262d99210d0242bce6afb3f571f9d5c8b153e1c1793f534421fd",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group00.olean",
+      "olean_sha256": "22940e13a1af72fe6797d590ec1289f7cb2a8998638af7c459a71adfba3c5d74",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group00.same_entries"
+      ],
+      "previous_sha256": "b3b0c7e3794b262d99210d0242bce6afb3f571f9d5c8b153e1c1793f534421fd",
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group00FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group00FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube",
+      "sha256": "c3ed73dd3085f2926bc0219a13917c82970aa2c399c8f436ff70ec1bfe3331b6",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group00FromCheckedRoots.olean",
+      "olean_sha256": "a8cf43017a6b01994e406e28b136aa1990fe2e96408eb3effce3bdc638e0aa85",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.original_affine",
+        "MUB6Joint.MixedFourier.SourceTube.atlas_at_pilot",
+        "MUB6Joint.MixedFourier.SourceTube.greatest_from_roots"
+      ],
+      "seeds": [
+        2346,
+        2569,
+        2598,
+        2634
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": "c3ed73dd3085f2926bc0219a13917c82970aa2c399c8f436ff70ec1bfe3331b6",
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group01.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group01",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group01",
+      "sha256": "73e1dc2e1cd9ed30294b13e414aea5eb82d7e50359929009b533fdf671f31b27",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group01.olean",
+      "olean_sha256": "4225366bfb8ecfffcfdae35706042742660dc7dfe335c1007981e5a6448c482f",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group01.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group01FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group01FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group01Placed",
+      "sha256": "338d4e9b70d3c033a04ff3eb6d480b87a9669e53dbc191820bc87e4d159879ad",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group01FromCheckedRoots.olean",
+      "olean_sha256": "006670111d849cc7fc65da8ba28edd5bdbbc1e6c697918b2d2d42619f456060a",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group01Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group01Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group01Placed.chart_excludes"
+      ],
+      "seeds": [
+        2649,
+        2656,
+        2657,
+        2662
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group02.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group02",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group02",
+      "sha256": "a367192a5f38dcedcc4759855566af0d5da5c64d93f19ffc0091934625378508",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group02.olean",
+      "olean_sha256": "040452051e312c4c4008146620b88d0cf3786c99072ae88a3a44c94c7532621e",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group02.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group02FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group02FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group02Placed",
+      "sha256": "80e8bd9cc6be66388fbd91577d488e17aaa95f7fd53adc0d812783f2272ec4f1",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group02FromCheckedRoots.olean",
+      "olean_sha256": "94b427afa38201f07c2347319413ebf99c6be43c402db7eb942bae2c7b6f991d",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group02Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group02Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group02Placed.chart_excludes"
+      ],
+      "seeds": [
+        2666,
+        2669,
+        2670,
+        2671
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group03.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group03",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group03",
+      "sha256": "8fb3b0d3f2241f6b63c31efc81468db70299a6faf9e6e0593e09770c82cc00e4",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group03.olean",
+      "olean_sha256": "8d8ddaf1e1998f7693bd4cbbd6c9fd59a05d0455af8b6c3d97b77c76d2c1aee3",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group03.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group03FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group03FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group03Placed",
+      "sha256": "252641b1349d610aa3ffe37b9649b3e2fde83246d723ff8b38c1ecf991e5fcfc",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group03FromCheckedRoots.olean",
+      "olean_sha256": "fc387b98c3ce37cc5fd79c75f9db76d28ccd675060968134d97c5fae436237c2",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group03Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group03Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group03Placed.chart_excludes"
+      ],
+      "seeds": [
+        2677,
+        2678,
+        2679,
+        2680
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group04.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group04",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group04",
+      "sha256": "7d0a799a8375a4821e833d3c1f89538e5eb39a63b96a0c9a513bf4efc25acc8c",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group04.olean",
+      "olean_sha256": "51fca7998bbddfa5e3e6823d453b7068bf9cd296306caa4ff11bae88621cf4c9",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group04.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group04FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group04FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group04Placed",
+      "sha256": "1bb541bd5fda1e3f2c089ca10db36ec88c6f4153792c03f94bf48a42bb39fd64",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group04FromCheckedRoots.olean",
+      "olean_sha256": "a202103209b8061ae5886f8210decc4b536e1f03be598b5d97db3a7ddb14fddb",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group04Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group04Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group04Placed.chart_excludes"
+      ],
+      "seeds": [
+        2681,
+        2683,
+        2685,
+        2687
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group05.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group05",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group05",
+      "sha256": "1cfd6542c2deb39b5aa60a9b79ffb131d25717df19092b1f41e4bd9c7ce3f607",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group05.olean",
+      "olean_sha256": "2be9048542069ed761241f2f5201bc4684db5957a6f8a527311c9f61b7725383",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group05.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group05FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group05FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group05Placed",
+      "sha256": "603575735e3cb4cc0864c375daeee6f6ebef0f050e608d35a038bb45b4538855",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group05FromCheckedRoots.olean",
+      "olean_sha256": "57007746ceb2f48b0dfebe5305400e3da7a0d7ad2d1d1d31e5fa98e73e873cb0",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group05Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group05Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group05Placed.chart_excludes"
+      ],
+      "seeds": [
+        2688,
+        2689,
+        2690,
+        2692
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group06.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group06",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group06",
+      "sha256": "8735e8db195926841c58475630144ad6b9d1e69ffc60e6b249bd9315ed3b70fe",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group06.olean",
+      "olean_sha256": "0662888543883813cabc64a6b3d370667199a217a74534e274e30f1624eb0b55",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group06.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group06FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group06FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group06Placed",
+      "sha256": "3d7c30bf8d0316c058cf56f50e1ecf126c171d940b65b9cb4f38f6a91cb39e32",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group06FromCheckedRoots.olean",
+      "olean_sha256": "a0449f963aea65a31eca7b34192481042bab79fb518ea9ad862ecc3b1ace02b0",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group06Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group06Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group06Placed.chart_excludes"
+      ],
+      "seeds": [
+        2693,
+        2697,
+        2700,
+        2701
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group07.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group07",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group07",
+      "sha256": "94143da3dd375b17fc06ea32d215763141bafd4de6d99b863700a3a94c80bc75",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group07.olean",
+      "olean_sha256": "8a44c317ce332dfdc34418a1a10ebc9b8d9f02344de4dfa593c9debcbc63e6c2",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group07.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group07FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group07FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group07Placed",
+      "sha256": "82c91efa2f6c71c932a3857430bd0aeff48d9c2887ff358c830ffe4c6a99fe6f",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group07FromCheckedRoots.olean",
+      "olean_sha256": "db3b6a5adfdc2f2852fe31911349442dfcfc8d85f6d7e73062f2b333fbd724e6",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group07Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group07Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group07Placed.chart_excludes"
+      ],
+      "seeds": [
+        2702,
+        2703,
+        2706,
+        2708
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group08.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group08",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group08",
+      "sha256": "5b777ec8e57b3db86ae18dca213616295c9cf97570deffc15b3afb21363b94cc",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group08.olean",
+      "olean_sha256": "861d92bf76e1d531ac8289bb8257dd6b45da0cfdf5937d02167016ced8ce9321",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group08.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group08FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group08FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group08Placed",
+      "sha256": "e7acc4bb6f9598ca2acb7609597b0a71ae45f6003f396298d45e549e45761472",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group08FromCheckedRoots.olean",
+      "olean_sha256": "336a16f28fc1b0a0737131053d2b69a6dfeb9f49c39ca5945c277a4438ed96f2",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group08Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group08Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group08Placed.chart_excludes"
+      ],
+      "seeds": [
+        2709,
+        2711,
+        2712,
+        2713
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group09.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group09",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group09",
+      "sha256": "a420d71845064bc204429beac760523f6474aaf4a2b890c86a06ee1c514721e7",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group09.olean",
+      "olean_sha256": "b6e4fc7e4543316323a72ed4edc89d0723bacde2480b5c865256217081e37487",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group09.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group09FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group09FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group09Placed",
+      "sha256": "4784cbcf672724d81648509e8c02251f9430d00020ba1341f279bfc831018bab",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group09FromCheckedRoots.olean",
+      "olean_sha256": "bb5dd46f1388b6076c9f73bd78278daf3ce9bab4eed3244ae8831f7779e53674",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group09Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group09Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group09Placed.chart_excludes"
+      ],
+      "seeds": [
+        2714,
+        2715,
+        2716,
+        2717
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group10.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group10",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group10",
+      "sha256": "f98d552bc46a0086d8883b658daaa001e78ba8b2874162ff29b44b3fd08b8a4b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group10.olean",
+      "olean_sha256": "ea09a09683b3c776293dbff86f3f66ce8db3a5dcda67b818d378706da6e80fd3",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group10.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group10FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group10FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group10Placed",
+      "sha256": "50ee53f1ba1ea26309b1fb6c04aaadba2c0b5277ac2786db7ffa995e247601ea",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group10FromCheckedRoots.olean",
+      "olean_sha256": "4d81598d368228e03ee4f829757153f72ae0eea925c27e7afd0408f1131f273b",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group10Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group10Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group10Placed.chart_excludes"
+      ],
+      "seeds": [
+        2718,
+        2719,
+        2720,
+        2721
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group11.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group11",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group11",
+      "sha256": "e41aa37e3fb12a58817b8d561386a4ce2bb1200ad3c3a35436ed731a91eccad2",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group11.olean",
+      "olean_sha256": "94b878043efa53c7bd65fb4791205b263b74fc79ca19d3a49a64f7b03a4e1490",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group11.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group11FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group11FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group11Placed",
+      "sha256": "ec610baea29db3bc44422e4df8306db9ea9bb24c665d6dedc69db86f1c86fecc",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group11FromCheckedRoots.olean",
+      "olean_sha256": "da070f698ce452fc0c4d4c77eccee36cfd1845147d95e939aebe9f126e69621c",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group11Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group11Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group11Placed.chart_excludes"
+      ],
+      "seeds": [
+        2722,
+        2723,
+        2724,
+        2725
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group12.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group12",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group12",
+      "sha256": "8d90a8c160e4e6ff497c4508c1af3810e6740d77d1743523d7f7601026255f0d",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group12.olean",
+      "olean_sha256": "b643871a6522d8b581c55ee7983ef72660ad79d56b8dd482cb3706c3a4c21517",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group12.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group12FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group12FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group12Placed",
+      "sha256": "85454f6b8b73097a8e6db0fdcae66772349a1e47cd77aa6e864dc7c0fdaa3d40",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group12FromCheckedRoots.olean",
+      "olean_sha256": "6a174e92755d3093df193a1e0bfb52c95373300a1edcf51c5291ae7f8f74ac8f",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group12Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group12Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group12Placed.chart_excludes"
+      ],
+      "seeds": [
+        2726,
+        2727,
+        2728,
+        2729
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group13.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group13",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group13",
+      "sha256": "4bed20129118d3195caa76a6e927c409fd43f3f2a8bcb9853552c138fd79c745",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group13.olean",
+      "olean_sha256": "e051ffc8db7dfcd0c297a7a8a44fcdd40c921a89129299fb77636641640ed2d4",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group13.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group13FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group13FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group13Placed",
+      "sha256": "bac6dc8f3bcd3b2ac19d8d9963ec21f954827eafbb519201a0eb89f0a40d3ca8",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group13FromCheckedRoots.olean",
+      "olean_sha256": "6b75138b06d8efe95f9b1e4381c982cbf119807308c0dabff4a71294ff8c3f52",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group13Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group13Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group13Placed.chart_excludes"
+      ],
+      "seeds": [
+        2730,
+        2731,
+        2732,
+        2733
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group14.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group14",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group14",
+      "sha256": "4406f504d9ed3e8c0615e636faea1abed3cc71c218f9a1fddef735c312a32fee",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group14.olean",
+      "olean_sha256": "65a301b9167fc8a0188f828d725d1e3eab33d791ba83bf611b43a3529bab8bd0",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group14.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group14FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group14FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group14Placed",
+      "sha256": "d36f0139ac6a71e3ccbc8f69571c8e6f3eb61088a2ab9568ac512f888f18e987",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group14FromCheckedRoots.olean",
+      "olean_sha256": "8abb5ea72ab30f5f1cf0ab822049b930ed39c4b13822eb5b339da18cba5b4094",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group14Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group14Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group14Placed.chart_excludes"
+      ],
+      "seeds": [
+        2734,
+        2735,
+        2736,
+        2737
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group15.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group15",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group15",
+      "sha256": "58ea49562efabeba9ea4801f65b9611f5da4d7101ad63a52daf3fe555332d32e",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group15.olean",
+      "olean_sha256": "fa1c14179df079cb639d06f6f788a8d0f4e15f227ebae211375d186036839cd4",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group15.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group15FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group15FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group15Placed",
+      "sha256": "8eb07ca617fe967c572d960b23db67a48f7abcfe9f14c56356730d784cb61ab6",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group15FromCheckedRoots.olean",
+      "olean_sha256": "d5286fdfbeb8c3656f43ed06d6ba010b4325c43919862f8097263efbfcbfa804",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group15Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group15Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group15Placed.chart_excludes"
+      ],
+      "seeds": [
+        2738,
+        2739,
+        2740,
+        2741
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group16.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group16",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group16",
+      "sha256": "002d0d97f83c35c0ca5c4e1ce4ae28c9b2d8503acb6af9ebefc0d0f7d0f1d6f2",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group16.olean",
+      "olean_sha256": "1d2f930757efa48a1a1d9821895f2d37655968fdc7d9ae60393b2b676998ad1b",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group16.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group16FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group16FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group16Placed",
+      "sha256": "e23022d8001216396ab3ccc0cb3523ed7cbd11c3d95265100d92dc754131d46d",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group16FromCheckedRoots.olean",
+      "olean_sha256": "249ec7aed0636a831d041a11128a1d37535fcf4d5a68892a8d3fbb5e6e37ef20",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group16Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group16Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group16Placed.chart_excludes"
+      ],
+      "seeds": [
+        2742,
+        2743,
+        2744,
+        2745
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group17.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group17",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group17",
+      "sha256": "b8812bf5d524117727ea7fbfa8dade335538ddab830d5dad5adcdc636d69dcaf",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group17.olean",
+      "olean_sha256": "72b0ceafda07de6bda46e686b853743538695a8895c162d6f365ebf614d8b0b4",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group17.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group17FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group17FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group17Placed",
+      "sha256": "ac9aa5ef37d62f53c61827e1b95ee97bdeb2c747e2e80946be0d2347b4fe118b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group17FromCheckedRoots.olean",
+      "olean_sha256": "e4744ce7764cae1b30d514b5578faad16796f4288860e598a8a34ab9ad7b1cb4",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group17Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group17Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group17Placed.chart_excludes"
+      ],
+      "seeds": [
+        2746,
+        2747,
+        2748,
+        2749
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group18.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group18",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group18",
+      "sha256": "ef8ce492706d9b08e4fcd51897425f311d01730538e20d53b115979ca32355b0",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group18.olean",
+      "olean_sha256": "503bc3295ffa5a89798b54d8fa86513efe5bb9e210ab6508b21bdc3acedcc756",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group18.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group18FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group18FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group18Placed",
+      "sha256": "1452565fb4cdcd31e61cb3ab82660509d90d47c144375eb62ac38e17a9f126b8",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group18FromCheckedRoots.olean",
+      "olean_sha256": "5aced7c2d74c1dad54c18020e00449e7ddbadf34986c5488555ab4e564546ed4",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group18Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group18Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group18Placed.chart_excludes"
+      ],
+      "seeds": [
+        2750,
+        2751,
+        2752,
+        2753
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group19.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group19",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group19",
+      "sha256": "0190342d098555227ea811efd25952b055f6a6e4f24a1ed9738d5bf2dcf59dd2",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group19.olean",
+      "olean_sha256": "b8e59ccf47715308c96ee7c60b89b6227555d3c34d94e51f288d0b6338c2da92",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group19.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group19FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group19FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group19Placed",
+      "sha256": "1b982d26ff3a9bf022ecda78926fe84706456d900543420f9164505d2c8856a6",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group19FromCheckedRoots.olean",
+      "olean_sha256": "afc8e57e95d14756aea90fc518a90692a104ee22d37cefb17484e8e9a6eb2d0f",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group19Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group19Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group19Placed.chart_excludes"
+      ],
+      "seeds": [
+        2754,
+        2755,
+        2756,
+        2757
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group20.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group20",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group20",
+      "sha256": "c54776e582b3d79500d7b3c3f9bf27025a127f14e49fd75a08f5551986d73782",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group20.olean",
+      "olean_sha256": "167578691c3a5845597beaa2e79551b49b7d9c27aede958cf77ca5cfc2d192fb",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group20.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group20FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group20FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group20Placed",
+      "sha256": "778b2a9adc1ddc8a0b9d434afe5fed53d6f30e7dd9d16e4a57f5b15762bf573d",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group20FromCheckedRoots.olean",
+      "olean_sha256": "bcde7af0cbe0d3005940811be74b6639eaecdbc2d98581f3bc14ef8ddb92182b",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group20Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group20Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group20Placed.chart_excludes"
+      ],
+      "seeds": [
+        2758,
+        2759,
+        2760,
+        2761
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group21.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group21",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group21",
+      "sha256": "de5405358da2754ccf00bdfc643e7162ba2426a76223ecda64619c476282e3a0",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group21.olean",
+      "olean_sha256": "c6ad671a418732b7966a2f07873925769ba422d82e89902e0504463dd19dacec",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group21.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group21FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group21FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group21Placed",
+      "sha256": "155b312f3d33b6b7d8b480c17a07ffd0f7b22f769a55825c7e14a1130a18580b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group21FromCheckedRoots.olean",
+      "olean_sha256": "b3978b70b8055f0bc3db1fdeae4863c1a466b0b76cb02e89348902a6b12238d8",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group21Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group21Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group21Placed.chart_excludes"
+      ],
+      "seeds": [
+        2762,
+        2763,
+        2764,
+        2765
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group22.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group22",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group22",
+      "sha256": "8b16bd1730cdf59561e2c3665b36b259b377b9f14449df9d0507b71624f8bac9",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group22.olean",
+      "olean_sha256": "d491171a1d751318ccc3c52cc658cb75ac169a4ff86d55e988e1eed4c9d6cd01",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group22.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group22FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group22FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group22Placed",
+      "sha256": "ff52d2a568e6ebf99a805b1798249dc3c684c6f24db57628226913dc98eb97bc",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group22FromCheckedRoots.olean",
+      "olean_sha256": "9b6dc6d2a0ad442c7cc25d5826eed95bb2265a8893502ffbb2986350c267c77d",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group22Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group22Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group22Placed.chart_excludes"
+      ],
+      "seeds": [
+        2766,
+        2767,
+        2768,
+        2769
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group23.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group23",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group23",
+      "sha256": "2bdf06fe718c97bfe1ae116596698a3e616b91a910cc2a76322a1516000f3954",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group23.olean",
+      "olean_sha256": "41ce4f8e11d3089a91cc5bf9746dee707f6369cf3de17a54b61ba1f19037cc34",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group23.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group23FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group23FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group23Placed",
+      "sha256": "be9fb86c3024a28b416f72ac78059f6aeaefdd59b0fdf07f0de03e4281598466",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group23FromCheckedRoots.olean",
+      "olean_sha256": "09eddfd266f599fa5d8240eed477eb13f71ab676c7b437ce3666741f456c0167",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group23Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group23Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group23Placed.chart_excludes"
+      ],
+      "seeds": [
+        2770,
+        2771,
+        2772,
+        2773
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "ChartRows/Group24.lean",
+      "module": "MUB6Joint.Mixed.ChartRows.Group24",
+      "namespace": "MUB6Joint.MixedFourier.ChartRows.Group24",
+      "sha256": "597b66c757d410dccb23abc16a5e392b28fa04a9295e9ff6820ec04a0cef7880",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/ChartRows/Group24.olean",
+      "olean_sha256": "04e0a01a29ef724749c51e05fe9c748b9b4ed7574044ae65f12c1df31267a073",
+      "theorems": [
+        "MUB6Joint.MixedFourier.ChartRows.Group24.same_entries"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    },
+    {
+      "path": "Group24FromCheckedRoots.lean",
+      "module": "MUB6Joint.Mixed.Group24FromCheckedRoots",
+      "namespace": "MUB6Joint.MixedFourier.SourceTube.Group24Placed",
+      "sha256": "6697516aa0a3fa8b39f9374826532a5bc0dfeb0bef7df50b82c34788aa82e94a",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/Group24FromCheckedRoots.olean",
+      "olean_sha256": "ab6d4243d85635d27cff919febe62f39a6dafef4700940dd7f80408cb5220f85",
+      "theorems": [
+        "MUB6Joint.MixedFourier.SourceTube.Group24Placed.placed",
+        "MUB6Joint.MixedFourier.SourceTube.Group24Placed.excludes",
+        "MUB6Joint.MixedFourier.SourceTube.Group24Placed.chart_excludes"
+      ],
+      "seeds": [
+        2774
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "previous_sha256": null,
+      "replaced_sha256": null
+    }
+  ]
+}
