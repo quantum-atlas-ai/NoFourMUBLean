@@ -1,0 +1,236 @@
+{
+  "scope": "Joint MUB6Joint.Mixed.FourPlaced109..121: a representative of each original affine enclosure classifies all normalized rays in the 109..121 checked SC175 windows, continuously at the released radii",
+  "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_N",
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "build_log": {
+    "path": "sc175-four-placed-serial-dec05.log",
+    "sha256": "15058fc277c68562cf788dc4f5f358390732be2cc4f5445d993341b36789fa50",
+    "result": "Build completed successfully (11892 jobs)"
+  },
+  "grep_sorryAx": {
+    "pattern": "sorryAx",
+    "matches": 0
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_source": "per-theorem `depends on axioms` lines parsed from the build log; all 13 present",
+  "missing_axiom_lines": [],
+  "module_count": 13,
+  "modules": [
+    {
+      "n": 109,
+      "module": "MUB6Joint.Mixed.FourPlaced109",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_109",
+      "source": "MUB6Joint/Mixed/FourPlaced109.lean",
+      "source_sha256": "e44b7c8672c437fbb3b4c663fb5a88fc85069cee021728e04ffee0a3ff2e448b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced109.olean",
+      "olean_sha256": "a21fae8bf6dc4aca4d07258a1ce621a80347098f46efc5a2067c88dc14c3d585",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 809,
+      "archived_source_sha256": "e44b7c8672c437fbb3b4c663fb5a88fc85069cee021728e04ffee0a3ff2e448b"
+    },
+    {
+      "n": 110,
+      "module": "MUB6Joint.Mixed.FourPlaced110",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_110",
+      "source": "MUB6Joint/Mixed/FourPlaced110.lean",
+      "source_sha256": "d597b2511dc2fa1407bbc4c773dcc8a88d045dc85a71627539669839666b6b22",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced110.olean",
+      "olean_sha256": "26b60c0009337debec245c776ce4af3f83d02d3aba014e74fac8dd336615ffb2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 1632,
+      "archived_source_sha256": "d597b2511dc2fa1407bbc4c773dcc8a88d045dc85a71627539669839666b6b22"
+    },
+    {
+      "n": 111,
+      "module": "MUB6Joint.Mixed.FourPlaced111",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_111",
+      "source": "MUB6Joint/Mixed/FourPlaced111.lean",
+      "source_sha256": "f631f9606a07702ce7dc908d151aaabac1485a8c8869b828f6feffa5e42ec10d",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced111.olean",
+      "olean_sha256": "6465728ec09c15b68fa8ef982029f2b89d806715013119a9851897e07d1f5623",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 2463,
+      "archived_source_sha256": "f631f9606a07702ce7dc908d151aaabac1485a8c8869b828f6feffa5e42ec10d"
+    },
+    {
+      "n": 112,
+      "module": "MUB6Joint.Mixed.FourPlaced112",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_112",
+      "source": "MUB6Joint/Mixed/FourPlaced112.lean",
+      "source_sha256": "3e39f2ae805138920bde02ffb8938703f973683bd9ad226343e6a378be134cda",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced112.olean",
+      "olean_sha256": "2e609c2264013411a175715fa9d78de4e02695a2e36370f4482a393347a86776",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 3302,
+      "archived_source_sha256": "3e39f2ae805138920bde02ffb8938703f973683bd9ad226343e6a378be134cda"
+    },
+    {
+      "n": 113,
+      "module": "MUB6Joint.Mixed.FourPlaced113",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_113",
+      "source": "MUB6Joint/Mixed/FourPlaced113.lean",
+      "source_sha256": "b16c569a9711a4bcda5f7378696edf0e89053b59d0d1cd948342a36d30ac2cae",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced113.olean",
+      "olean_sha256": "9803997daa025a59395c3b769cc54b50fc5adfbc6be976037d1c93b1c83d4294",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 4154,
+      "archived_source_sha256": "b16c569a9711a4bcda5f7378696edf0e89053b59d0d1cd948342a36d30ac2cae"
+    },
+    {
+      "n": 114,
+      "module": "MUB6Joint.Mixed.FourPlaced114",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_114",
+      "source": "MUB6Joint/Mixed/FourPlaced114.lean",
+      "source_sha256": "bac605de3348330b449af2e8221ed7b924011499eea7d3afaba5115b5f0cb12a",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced114.olean",
+      "olean_sha256": "d8a6663973072c450bf677e2c630186741df47eee1b2cc4c918e8f551f0a5a90",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 5019,
+      "archived_source_sha256": "bac605de3348330b449af2e8221ed7b924011499eea7d3afaba5115b5f0cb12a"
+    },
+    {
+      "n": 115,
+      "module": "MUB6Joint.Mixed.FourPlaced115",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_115",
+      "source": "MUB6Joint/Mixed/FourPlaced115.lean",
+      "source_sha256": "48659382ade7332b1c20a4958bb649f887f798e2c8cf0a4f80c062d7f8c597cf",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced115.olean",
+      "olean_sha256": "d72942b60707447500b273726cbf7736f2b200909692a7e942d6972fdb92514e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 5897,
+      "archived_source_sha256": "48659382ade7332b1c20a4958bb649f887f798e2c8cf0a4f80c062d7f8c597cf"
+    },
+    {
+      "n": 116,
+      "module": "MUB6Joint.Mixed.FourPlaced116",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_116",
+      "source": "MUB6Joint/Mixed/FourPlaced116.lean",
+      "source_sha256": "5285643bd6e430545625f003f5d4d6b445b5f7a6146664bb414b64bbaee5e133",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced116.olean",
+      "olean_sha256": "87ea011051b48400202b61378d117989c4a1db34e5c14d5942f1f73192308b22",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 6788,
+      "archived_source_sha256": "5285643bd6e430545625f003f5d4d6b445b5f7a6146664bb414b64bbaee5e133"
+    },
+    {
+      "n": 117,
+      "module": "MUB6Joint.Mixed.FourPlaced117",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_117",
+      "source": "MUB6Joint/Mixed/FourPlaced117.lean",
+      "source_sha256": "9e44fbd26ca267d9fe52d8f560f86bbd5a16a8db4ae9ba7cc58f1aec7f83bf6c",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced117.olean",
+      "olean_sha256": "aa63851d5fde2a659bec0bd5fefd476dcff227c2267683b348ae5a3a572b1bad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 7692,
+      "archived_source_sha256": "9e44fbd26ca267d9fe52d8f560f86bbd5a16a8db4ae9ba7cc58f1aec7f83bf6c"
+    },
+    {
+      "n": 118,
+      "module": "MUB6Joint.Mixed.FourPlaced118",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_118",
+      "source": "MUB6Joint/Mixed/FourPlaced118.lean",
+      "source_sha256": "2106ee20cbe9619f7bab1be1934e1cd99170f823c754ae9e6abd1ec9806a1d2c",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced118.olean",
+      "olean_sha256": "f83f1e1d3a38f227d0db235898ddf8dc4997a98269c0be957eeb5446676a7e7f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 8604,
+      "archived_source_sha256": "2106ee20cbe9619f7bab1be1934e1cd99170f823c754ae9e6abd1ec9806a1d2c"
+    },
+    {
+      "n": 119,
+      "module": "MUB6Joint.Mixed.FourPlaced119",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_119",
+      "source": "MUB6Joint/Mixed/FourPlaced119.lean",
+      "source_sha256": "929db4eb4a22ab6785178ba26909b459a9dbd5a8f186df403a492c7be84c42bb",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced119.olean",
+      "olean_sha256": "4058004932078853c2cea285379968b71b35788978cfbb1bc6c0bc6004aab0bc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 9529,
+      "archived_source_sha256": "929db4eb4a22ab6785178ba26909b459a9dbd5a8f186df403a492c7be84c42bb"
+    },
+    {
+      "n": 120,
+      "module": "MUB6Joint.Mixed.FourPlaced120",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_120",
+      "source": "MUB6Joint/Mixed/FourPlaced120.lean",
+      "source_sha256": "3a869ba6b5a98882a76fd03b3a02563fea899429b3377f7c5aec869bb09d818b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced120.olean",
+      "olean_sha256": "cb22d429049bc893d54b9ba9b0e6d9212683ba0b72c48ad6084bf152c1922eb8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 10467,
+      "archived_source_sha256": "3a869ba6b5a98882a76fd03b3a02563fea899429b3377f7c5aec869bb09d818b"
+    },
+    {
+      "n": 121,
+      "module": "MUB6Joint.Mixed.FourPlaced121",
+      "theorem": "MUB6Joint.MixedFourier.SourceTube.four_on_121",
+      "source": "MUB6Joint/Mixed/FourPlaced121.lean",
+      "source_sha256": "adc1bd0d4218e88d0f868f358ac85b25a084a582a3d46861dd75a87eef2fa05b",
+      "olean_path": ".lake/build/lib/lean/MUB6Joint/Mixed/FourPlaced121.olean",
+      "olean_sha256": "0df6ea7ae4571843f8d82c7b21545f9d0937c533e2d30371672136cb2a24390c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_log_line": 11418,
+      "archived_source_sha256": "adc1bd0d4218e88d0f868f358ac85b25a084a582a3d46861dd75a87eef2fa05b"
+    }
+  ],
+  "archive": "pursuits/mub6/formalization/sc175-cover-20261205/MUB6Joint/Mixed",
+  "archive_manifest_sha256": "ba67a8e782562d72511a49ff97f0f30b08279743fdde79c3e050f2a71ff70216",
+  "note": "Resolves the `remaining` item recorded in sc175-continuous-121-20261205.json; that receipt is left unchanged."
+}

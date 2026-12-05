@@ -1,0 +1,212 @@
+{
+ "statement": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.Extended121.recovered_at_bars",
+ "scope": "121 of the original 144 SC175 phase windows, continuous at the published radii",
+ "base_continuous_windows": 110,
+ "continuous_windows": 121,
+ "new_continuous_windows": 11,
+ "windows_110_to_121": [
+  {
+   "n": 110,
+   "count": 110,
+   "last_coordinate": [
+    7,
+    0
+   ],
+   "source": "SC175Consumer/RecoveredBars110.lean",
+   "source_sha256": "818f30df499dcb26d612e2eb977f55726a1dd1f497cb752eb3603e2bc2f9f915",
+   "olean_sha256": "f1e7794bdf36a5be45cd27e98bd2cc722baeb304964c2cb1f48138a3a64fed44",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 111,
+   "count": 111,
+   "last_coordinate": [
+    4,
+    5
+   ],
+   "source": "SC175Consumer/RecoveredBars111.lean",
+   "source_sha256": "96ec440cd88a6cf3b58485b2c3f15baab48acf54aa6b0e610991a59bf988422e",
+   "olean_sha256": "ee22634ff479db2e2ab3a663a8f8e639a9b79acdb9491f0df50a724f1f5a51df",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 112,
+   "count": 112,
+   "last_coordinate": [
+    1,
+    6
+   ],
+   "source": "SC175Consumer/RecoveredBars112.lean",
+   "source_sha256": "04a95058a82d673707c4f7150cb91c2e385f41ebb6733fdce11856077a249c66",
+   "olean_sha256": "84f67c28295110880a28a93aed60c4dfcc543977eecc4833838b7dbd4e82ea77",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 113,
+   "count": 113,
+   "last_coordinate": [
+    1,
+    0
+   ],
+   "source": "SC175Consumer/RecoveredBars113.lean",
+   "source_sha256": "749d8191784eca99a3e24708bf574767bda4e7e1129e104edab2cfa278367349",
+   "olean_sha256": "79cfb076f5c53287881a2883347eca9ecf443e80adf9ee4bed544537e31c661c",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 114,
+   "count": 114,
+   "last_coordinate": [
+    3,
+    4
+   ],
+   "source": "SC175Consumer/RecoveredBars114.lean",
+   "source_sha256": "98e9c686682955b11a57bf2a7a99a356249c11613cd651dc6deada726df435ef",
+   "olean_sha256": "330f8445e7015e0879eb842668a1e920629bde109ed0a31df00903043476bd65",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 115,
+   "count": 115,
+   "last_coordinate": [
+    3,
+    8
+   ],
+   "source": "SC175Consumer/RecoveredBars115.lean",
+   "source_sha256": "6e069d962194e4e1020bd71ebd2489b24dd82edc8b83aa1143cf510b5bdcccd6",
+   "olean_sha256": "c4cacfdc4f1b66c4104777b47248cfac3287405a6e315bda59949ff7116af4f8",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 116,
+   "count": 116,
+   "last_coordinate": [
+    9,
+    4
+   ],
+   "source": "SC175Consumer/RecoveredBars116.lean",
+   "source_sha256": "ba565ae806e45f637a0f2fb78b36e318b45c374e36a3de860d46ce063d9a3622",
+   "olean_sha256": "0c9e20e73e91f1bb03438557b03dc5c6465f2e2c61e085e233be01310af0ea0e",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 117,
+   "count": 117,
+   "last_coordinate": [
+    0,
+    7
+   ],
+   "source": "SC175Consumer/RecoveredBars117.lean",
+   "source_sha256": "302996c31955946a40fcf671545f25b8e836735f0772bc96dd2f6a162fa51fce",
+   "olean_sha256": "4206fede8fc9e87c0c94af9b0939c33f2528b36ab50504565f7a7f861afd28db",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 118,
+   "count": 118,
+   "last_coordinate": [
+    7,
+    6
+   ],
+   "source": "SC175Consumer/RecoveredBars118.lean",
+   "source_sha256": "db2718983496a0c4af539305c7580de37da1c02abf0dc121447242e680df559e",
+   "olean_sha256": "1faa80608ea57c28ffaa107008e345216080e100685d1f26e595f26dc062d85c",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 119,
+   "count": 119,
+   "last_coordinate": [
+    5,
+    8
+   ],
+   "source": "SC175Consumer/RecoveredBars119.lean",
+   "source_sha256": "8ab8dc6d143f5a2ebc7ed32176a1c0b0964c028a5a7b48c52a22b1d1d5a5318a",
+   "olean_sha256": "efc59810d96832073a1bf771e264ac205d82d4254b075c5e9f2b5cd80e5b443d",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 120,
+   "count": 120,
+   "last_coordinate": [
+    6,
+    3
+   ],
+   "source": "SC175Consumer/RecoveredBars120.lean",
+   "source_sha256": "4c8932673d71e8992abda60a77a81140dc556a398be4de9b7893a116cd46f7b9",
+   "olean_sha256": "836c262004f98061b1741f29bdc2fdadd0c60a67747313747d9da0acadd66fd0",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "n": 121,
+   "count": 121,
+   "last_coordinate": [
+    11,
+    8
+   ],
+   "source": "SC175Consumer/RecoveredBars121.lean",
+   "source_sha256": "c87d60de0aaacc1c3494b83ccf0b62b869201e17164acd385e90814b3f528d52",
+   "olean_sha256": "374a15de94b41edd5dccf9a045ee66b492ef0eae0afce69c1756c3e212d64710",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "build_log": {
+  "path": "sc175-109-to-121-geometry-overlay-build3-dec05.log",
+  "sha256": "e1c0bf37ac674c41fb18c8b0cbc927ff41d182641b281222240474841c616371"
+ },
+ "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+ "lean_toolchain": "leanprover/lean4:v4.35.0",
+ "checks": [
+  "all Extended110..121 recovered_at_bars report only propext, Classical.choice, Quot.sound",
+  "geometry overlay build completed successfully (11839 jobs)"
+ ],
+ "remaining": "none for this receipt: MUB6Joint.Mixed.FourPlaced109..121 were subsequently built serially; see sc175-four-placed-109-121-20261205.json"
+}
