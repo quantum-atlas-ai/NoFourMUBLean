@@ -26,8 +26,8 @@
     "sha256": "5739df062b91107742ea0f88073f14ddd7864d9ba98cd0749dfd57df93dd8a87"
   },
   "counts": {
-    "audited_root_coordinates": 125,
-    "audited_words": 917918,
+    "audited_root_coordinates": 126,
+    "audited_words": 935871,
     "roots_available_to_current_assembly": 122,
     "roots_consumed_by_current_continuous_cover": 108
   },
@@ -917,6 +917,15 @@
       "words": 13289
     }
   },
-  "scope": "Original SC175 root proof objects. Each audited theorem itself depends on propext. The three native root objects have a different import closure and still require a same-environment import before contributing to the global phase cover.",
-  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036"
+  "scope": "Original SC175 root proof objects. Each audited theorem itself depends on propext. The three native root objects have a different import closure and still require a same-environment import before contributing to the global phase cover. The isolated tail object has its arithmetic audit and archived sources; its continuous consumer remains a separate check.",
+  "source_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "isolated_tail": {
+    "Cell01_06": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_6",
+      "source_sha256": "75d1c325c5a097e61fa482a34f7ff74a48abeb7926b8d320d9c0eed1e884075e",
+      "olean_sha256": "1b6e4577d1eedc55adad37da12bb6c9e0bfaeddf5174a22c93f783861986a528",
+      "words": 17953,
+      "receipt": "sc175-cell01-06.json"
+    }
+  }
 }
