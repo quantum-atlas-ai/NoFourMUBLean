@@ -122,6 +122,8 @@ Group04 的四个原样本 2681、2683、2685、2687 均已在 Lean 中核验切
 
 种子 2681 的 `center_gram_linear` 已把法向缺陷界及投影后的切向 Gram 残差界接到同一个发布中心矩阵。该矩阵由原水平、垂直侧球补全，其法向缺陷至多为 1/2048，投影切向残差至多为 1/65536。内核回执核对了实际导入的中心包络和切架对象，并通过三公理审计。[中心线性界回执](notes/fourier-group04-center-linear-kernel.json)
 
+2346 首个球冠指向 2711 的原有序角已通过新锁下的定向检查。`native_signed` 在源仿射包络内证明确实重定相后的右侧签名虚部大于 1/20，下侧签名虚部小于 −1/20。该定理已通过三公理审计，目标参数严格内点与绕数等式仍需接合。[原有序角定向回执](notes/fourier-2346-cap1-native-corner-orientation-kernel.json)
+
 `FourierEdgeReadout.deriv_inj` 已由 Lean 核验并通过标准三公理审计。如果可微相位图的局部坐标读出等于给定的单射线性参数映射，则其相位导数为单射。发布边图的实际坐标读出和该引理的接合正在构建。[内核回执](notes/fourier-edge-injective-derivative-kernel.json)
 
 四个原种子的二阶相位框架算子界已通过 Lean 和三公理审计。原整球延拓现在可以直接接收用于核验实际 Gram 系数的同一个 Hadamard 族与相位提升，仍需整球 Jacobian 和投影残差估计。[二阶框架与实际相位延拓回执](notes/fourier-group00-quadratic-frame-kernel.json)

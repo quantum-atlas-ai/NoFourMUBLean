@@ -1,0 +1,31 @@
+{
+  "scope": "Strict signs of the actual redephased native right and lower blocks of the published target corner for the first cap of seed 2346, towards seed 2711.",
+  "source_seed": 2346,
+  "cap": 1,
+  "target_seed": 2711,
+  "theorem": "MUB6Joint.SideSigns.Cap2346Sides.native_signed",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "30a26d18ef1ee5212e22dd9b0a8f3fff2c6c976a790539e0cb8617556d32240e",
+  "trace_sha256": "4a03d5cd278a97c37685ca9951579722fdfa8212b8e659ed2fa6a5722761dc2a",
+  "olean_sha256": "1905f658d8c285ceabab0c4bc09af0effb95baf27ad27c0e2340d6b40185995b",
+  "actual_imports": {
+    "MUB6Joint.SideSigns.SignatureRead": {
+      "source_sha256": "a3f044d368836eaeb5f6b8a12e8ea7436653b9527c1be42df001048b58cfbe27",
+      "olean_sha256": "303bb330cc1724cc6f0a961e742394b90bc538c50ed64ae743175170fc03f6d0"
+    },
+    "MUB6Joint.Mixed.CornerSides": {
+      "source_sha256": "62c5bec4d1a38cbee02d66ebd7cdd9defbddb7f3c723e6ad36a1f5c4f9b50fc8",
+      "olean_sha256": "0be33366377dc7b51fe6b0d65e3203319ab08c917f65c1f2297a9f31cec9108d"
+    },
+    "MUB6Joint.SideSigns.Cap2346PhaseSides": {
+      "source_sha256": "76565b981e297e0c4f25e13211dcee417c168ef31adb46aa82ea3b889cc3672a",
+      "olean_sha256": "b7e0d2adfba38b8da05db2f2a90783f95b8c54f8aca1dec4745628565b4f6ad2"
+    }
+  },
+  "qatlib_revision": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}
