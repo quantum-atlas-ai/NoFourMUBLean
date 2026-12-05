@@ -1,0 +1,63 @@
+{
+  "run_id": 18893,
+  "gitea_job_id": 23398,
+  "worker_slot": 3,
+  "digest": "b0c22f8db67049e59b2894d50a5b1b0f0353d95888e0a1e89b2987eec08d4eda",
+  "receipt": {
+    "job": 5,
+    "level": 24,
+    "outputs": [
+      {
+        "elapsed_s": 27.012,
+        "first_success": "2026-12-01T23:06:47.662167+00:00",
+        "memory_mib": 2048,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange5",
+        "object_bytes": 557240,
+        "olean_ref": {
+          "path": "artifacts/9e46a822e72cd120.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "c7d99e3d80b2b8a78ecad46bfd1997baa87581a6c8313f9791f1efcd77763245",
+        "peak_rss_kib": 829016,
+        "prior_artifact_bound": false,
+        "source_sha256": "1c4af4ab1a494fdbb9f15bd8ada0f799510252d1f46f902cb8135524645337e7"
+      },
+      {
+        "elapsed_s": 212.667,
+        "first_success": "2026-12-01T23:10:33.147929+00:00",
+        "memory_mib": 2176,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From122880",
+        "object_bytes": 231320,
+        "olean_ref": {
+          "path": "artifacts/2573d507a671444d.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "11354079462dca337f077b93871162ccac2ebf9eba278faa277196adb2c05c87",
+        "peak_rss_kib": 1587832,
+        "prior_artifact_bound": false,
+        "source_sha256": "0cc56cb71ae7a6fe6b5a0d72f638f9ffa99d73c62ddb99f9a50ec58d7073308f"
+      },
+      {
+        "elapsed_s": 207.835,
+        "first_success": "2026-12-01T23:14:11.675713+00:00",
+        "memory_mib": 2176,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From135168",
+        "object_bytes": 231320,
+        "olean_ref": {
+          "path": "artifacts/586310b94c15f394.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "23ff83b2b1706c757d799fc7df0f8a93265bde1fe4a013904adfdbc0f7bec95c",
+        "peak_rss_kib": 1654528,
+        "prior_artifact_bound": false,
+        "source_sha256": "0c5c87eabeab88a459cec1f14b4a82a3d61fdbe914fe4f6aacbe19c2a2b73963"
+      }
+    ],
+    "previous_sha256": "a96ecea674a784116fee364495fbf27ce58088d0cff41936c86c28e9516b2ed6",
+    "run": "18893",
+    "scientific_head": "9bf7007019f7f04e240bf857d6f6f31698057d06",
+    "start": 122880,
+    "stop": 147456,
+    "verification": "57a2ff8ab53c0c345fd9305c7910d7643c4c0403b5403647ec7b9a454cc000a9"
+  }
+}

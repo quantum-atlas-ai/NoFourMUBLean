@@ -1,0 +1,18 @@
+{
+  "run": 18637,
+  "job": 22575,
+  "log_sha256": "21d9ff31da7e7dee34c2ad8d54a7efad0b087dd3a7bf9a7f03a31a5f34d6924c",
+  "scientific_head": "f369496ffc95b18cc343844f896042b4def6bee8",
+  "checked": [
+    "QatlibOpenQuestionsTests.MUB6AtlasMaximumRegression",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.StageCGrid",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TaoTerminalGeometry"
+  ],
+  "verifier_head": "bc1d1bb86ba79fececbc2458d1539d9ad04d1697",
+  "limit_GiB": 4,
+  "jobs": 1,
+  "lean": "v4.35.0",
+  "incomplete": {
+    "TaoLinearEdgePhysical": "TaoLinearEdge imported insufficient Mathlib for Finset.sum_div. End-to-end rerun uses finite sum distribution over multiplication by the inverse."
+  }
+}

@@ -1,0 +1,7 @@
+name = "Mub6LightReplay"
+defaultTargets = ["KernelAtlas"]
+[[lean_lib]]
+name = "KernelAtlas"
+
+roots = ["KernelAtlas.SC175Replay.Data", "KernelAtlas.SC175Replay.Numerics"]
+globs = ["KernelAtlas.SC175Replay.Data", "KernelAtlas.SC175Replay.Numerics"]

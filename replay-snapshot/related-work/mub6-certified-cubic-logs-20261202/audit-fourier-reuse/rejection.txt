@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-logs-20261202/audit-fourier-reuse/check_fourier_envelope_partition.py", line 242, in main
+    gaps.append((negative(neg[idx],v,g,u,r,n),idx))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-logs-20261202/audit-fourier-reuse/check_fourier_envelope_partition.py", line 186, in negative
+    check(type(d) is int and d>0 and len(z)==4 and all(type(t) is int for t in z)
+  File "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-logs-20261202/audit-fourier-reuse/check_fourier_envelope_partition.py", line 64, in check
+    raise ValueError(message)
+ValueError: inadmissible direction
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-logs-20261202/audit-fourier-reuse/check_fourier_envelope_partition.py", line 256, in <module>
+    main()
+  File "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-logs-20261202/audit-fourier-reuse/check_fourier_envelope_partition.py", line 246, in main
+    raise ValueError(f"seed {idx}: {err}") from err
+ValueError: seed 2248: inadmissible direction

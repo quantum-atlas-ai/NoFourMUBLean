@@ -1,0 +1,14 @@
+{
+  "label": "g28-root-seam-fix",
+  "head": "44929f65eef0af40607f6a0a60d728238ab52494",
+  "message": "fixup! MUB6: certify closed root coverage with verified contractions and both split branches",
+  "files": [
+    ["PhaseCoverConsumerProbe.lean", "MUB6Research/MUB6PhaseCoverConsumer.lean"],
+    ["RootCoverRegressionProbe.lean", "MUB6Research/Tests/MUB6RootCoverRegression.lean"]
+  ],
+  "replace": ["MUB6Research/MUB6PhaseCoverConsumer.lean", "MUB6Research/Tests/MUB6RootCoverRegression.lean"],
+  "imports": {"RootCoverProbe": "MUB6RootCover", "PhaseCoverConsumerProbe": "MUB6PhaseCoverConsumer"},
+  "edits": [["TASK/task-pursue-mub6-581/routes/root-preserving-cover.md",
+    "The physical consumer uses a rational root[-4,4]^5 containing the entire\nclosed principal phase cube[-pi,pi]^5,",
+    "The physical consumer uses the dyadic root[-q,q]^5 with\nq=55267482437723/17592186044416, proven to contain the entire closed\nprincipal phase cube[-pi,pi]^5,"]]
+}

@@ -1,0 +1,61 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "command": [
+    "qatlib-env",
+    "run",
+    "--jobs",
+    "1",
+    "--lean-threads",
+    "1",
+    "--no-prepare",
+    "--",
+    "lake",
+    "--no-build",
+    "lean",
+    ".lake/oq-first-predictor/ActualFirstCubicGap.lean"
+  ],
+  "sources": {
+    "SeedAtlasCubicPerturbation.lean": "1672dd5b9bcc5a75a78a20334b53f1d5dba89c7799863703b3aafd19f3f325a2",
+    "SeedAtlasFirstCubicGap.lean": "bb95a35f7fc93209a48d1746cb33e16263fee3c5b8835f6b05c5b73da063f470"
+  },
+  "checked_source_closure_sha256": "ce6e72ea21bbd5a47b8a078df799456fdc2a6e663e03eda8f63f5b93f8ff4626",
+  "assembly": "Source dependency closure in topological order with each module scoped. The aggregate public/exposed section already exposes AtlasAffineTransfer.quad and .axis; their two redundant local exposure attributes were omitted in the assembled probe.",
+  "exit_code": 0,
+  "warning_as_error": true,
+  "allow_local_heavy": false,
+  "cold_modules": 0,
+  "scope_start_utc": "2026-12-01T21:21:35Z",
+  "scope_finish_utc": "2026-12-01T21:34:17Z",
+  "systemd_cpu_seconds": 661.67,
+  "supervisor_log_sha256": "6dafe31e5bd33044770faffefcaa1ba603bf1b83d0bf698a169f6004062c0470",
+  "supervisor_checkpoint": "f335656b136ef92dd86d100cb0973cad0672cb9984c3ea8aded09ea9e67b9cc6",
+  "strict_axiom_audit": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubic.third_formula",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubic.perturbation",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubic.lineJet_physical",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstCubic.unit_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "hypotheses": "Both real side vectors lie in their prescribed first-center root tubes, all entries of their actual physical center have modulus one, and the real four-direction has Euclidean norm one.",
+  "left_hand_side": "Norm of the actual projected third predictor derivative minus the explicitly defined center-midpoint, dyadic-inverse and dyadic-direction candidate.",
+  "bilinear_difference_cap": [
+    68524726885223,
+    1600000000000000
+  ],
+  "trilinear_difference_cap": [
+    2237771870365031,
+    160000000000000000
+  ],
+  "weighted_sum_cap": [
+    22795189935931931,
+    160000000000000000
+  ],
+  "declared_cap": [
+    143,
+    1000
+  ]
+}

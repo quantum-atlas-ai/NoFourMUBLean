@@ -1,0 +1,37 @@
+{
+  "labels": [
+    0,
+    297
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "source_sha256": "177359781b047db98d538348178f9d2a7d49b75fcc776a17d7a7cfe817bb955a",
+  "olean_sha256": "0b6e1d68d353bfbd92c85d9b34594b18b102e2a95bcf075f6149036aa6061aff",
+  "theorems": {
+    "NoFourMUBs.KernelAtlas.X.SC175.SparseEdges.Row000.pair_0_297": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.SparseEdges.Row000.pair_has_no_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.X.SC175.SparseEdges.Row000.pair_uses_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "published_packed_multipliers": {
+    "HOr": "0x883ff4af743d9575a7ab44fad5c10b4d391",
+    "HUr": "0x80001695efa9a6b6a5b17fdba89a2b8f5b9"
+  },
+  "imports": {
+    "KernelAtlas.Joint2K": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e",
+    "KernelAtlas.SC175Replay.EdgeTables": "3312884004653f6ddf4cdccff28bf6d6c10d37cb2398042019084036ae36436e",
+    "KernelAtlas.X.SC175.RowValues": "d420068a2d847a3896d46414e43023d2c2da232fb54fab55a805fadcd7365447",
+    "KernelAtlas.X.SC175.SparseEdgeChecks": "a38674a74778b317166b643a4e1e2d531b9eea17e763aa9a5a909a11927a8025"
+  },
+  "scope": "Both released adjacency bits and both direct arithmetic tests are false. Each released joint multiplier passes its own numerical test."
+}

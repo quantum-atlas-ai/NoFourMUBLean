@@ -1,0 +1,24 @@
+{
+  "statement": "NoFourMUBs.KernelAtlas.X.SC175.AuditCover.At0908.recovered_at_bars",
+  "source_sha256": "14447d34ca3f1e30becdbe29770f74471d38ddd100d4ee8a85f14d3a4165a6a2",
+  "trace_sha256": "b0613ff02f5948b5e60ce71caafcfccb467298a2e59ba9d0cfc15d5c168ae8aa",
+  "olean_sha256": "ca0823303e08ab4b1f615cc8f8be99c17a88cfc6658a9e25e4ff1b861a0689fc",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "window_geometry_olean_sha256": "2f811d852fc277032efe7e5a9bf701bcf16ba595b89d19eb1072f4c7a549b915",
+  "original_roots": {
+    "Cell09_08": {
+      "source_sha256": "711b9ca481fa0c8adffb27372bb03a9f647122aa842ab975e3d60bcf1e150012",
+      "imported_olean_sha256": "5734918a535df9559346bfe26b4af52c9976286e9820cfb52efba6935b6d2406"
+    }
+  },
+  "root_coordinate": [
+    9,
+    8
+  ],
+  "original_hint_words": 12849,
+  "lean_toolchain": "leanprover/lean4:v4.35.0"
+}

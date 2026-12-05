@@ -1,0 +1,606 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "cells": {
+    "Cell00_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_0",
+      "words": 4375,
+      "physical_parts": 6,
+      "explicit_command_import": false,
+      "source_files": 19,
+      "closure_sha256": "ad6aeb8977c13fea3eb63967f11e6a428dd876f706034fd506144d8825ea8b79",
+      "source_sha256": "7b04a72721aa4061b42616e0cbee63aa057d407481a3e301cbcf7c9ba92f92b9",
+      "olean_sha256": "f7ed9af8031ee57181a877bd81a08a69324de29a49090f966262aadd1f82b95f",
+      "lake_input": "578355b660886ba4",
+      "lake_output": "538b2015be1b4310",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_3",
+      "words": 12432,
+      "physical_parts": 12,
+      "explicit_command_import": true,
+      "source_files": 38,
+      "closure_sha256": "c7d0a4a256007423d1043b15ffa7e2d893851f0715f3dcb508f748b98e5e18cb",
+      "source_sha256": "5eb705e6b8830c0a89a96c068d90a71017b6ad33214adb5202a030f97cd19684",
+      "olean_sha256": "1b495a657a5d14266d273affe2de4a35855431b0553c19a9e5fede54397b00e7",
+      "lake_input": "1bba17514b91a0f3",
+      "lake_output": "2a38096ad9605b40",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_4",
+      "words": 5107,
+      "physical_parts": 6,
+      "explicit_command_import": false,
+      "source_files": 19,
+      "closure_sha256": "9d19e816eee05539b34e5f8928a5f9387ba860fc8ae3197e383ba1a93fd565ad",
+      "source_sha256": "0bbb2e8cc9bf7a468a2504d416ba9526206a93b35c4550c691cb488dd125f732",
+      "olean_sha256": "c6a9dbc8c2b88607e3414c2a76c4141508e6208f6f5c2439c1b4fa96c6151281",
+      "lake_input": "12586da05b98cf14",
+      "lake_output": "2eefbf6e2c4e5f5e",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_06": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_6",
+      "words": 5971,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 21,
+      "closure_sha256": "83acb3f9bcc763106e2c3182c7ce604568bdd4bfab462d814b205ec9ec423d2e",
+      "source_sha256": "f12a59de2502b5364d4758a2ad3138bfdb86365fb4b7efabb3abb329e0bbbe7b",
+      "olean_sha256": "68a6864dded366ab0be6c8d2bf8c21cc54a3039d47e56bf4bf08239e8e3d7a8e",
+      "lake_input": "f53193c0a824e974",
+      "lake_output": "83cf07ca9565649b",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell00_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_8",
+      "words": 4031,
+      "physical_parts": 4,
+      "explicit_command_import": false,
+      "source_files": 13,
+      "closure_sha256": "caf6ed6e70cb47630a8f740c9e7a9b3bc5bd22b0dcb8e0a1fc14162e192772e6",
+      "source_sha256": "9aca0ea6aa085cd3cab69fb1bca167121feb96739bb4116f8ae8c8b3bb536510",
+      "olean_sha256": "28e1e794557e34d6b1c7da67ecd503ff5663ea1b3f57479f4c2af9e1c75de877",
+      "lake_input": "4841130e22457fb0",
+      "lake_output": "f94469eab3c4c7ba",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell01_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_3",
+      "words": 4390,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "9f11ce643fa0feb4dcd332d15ba81bea13985d6fbfed9c266a553d24bb7dd57a",
+      "source_sha256": "39be0ce650be210aca8e3b3b4edd5998dc7d49e7e5dd60fe2f4828d84bbcc83d",
+      "olean_sha256": "9d45c38da97429faf4e17ae318a72bfaf25d2f5c68f8e9cc87d39c82b568432d",
+      "lake_input": "116a1a92429ec40e",
+      "lake_output": "32508f5f4b052acd",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell01_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_7",
+      "words": 4230,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 14,
+      "closure_sha256": "eec3b3a431e5f5cecafdc67fa2bbc33589c8bc556178e919b4f8fa6025cfa357",
+      "source_sha256": "5d8583c9ee29a37c1fe9316b5a266c8d9e24bb4f1fb44a1872a3cdcd1c0f5464",
+      "olean_sha256": "83a862b6da6ec3e0fa4f0f8510cae3c3bfce54cec904e8287c8be093745ba4c1",
+      "lake_input": "200c98a8e13274e1",
+      "lake_output": "0a350d223271f980",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell01_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_11",
+      "words": 5003,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "e3d3a5e8c7cd331fe69771d8e93a216c172ef74d91d820f5ed5b0ab0fb8030ad",
+      "source_sha256": "fb4b8bc65990bcba680bcecb4fabb37ee2cb2e8e8f0e482869ea585847c3f7b6",
+      "olean_sha256": "8eba01ea690ae441db3019148949bc00fbee183bae5640a66738af45d73c9e67",
+      "lake_input": "ac1f15db37e45f4f",
+      "lake_output": "aaa7c1ff29b394e1",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell02_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_2_0",
+      "words": 4644,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "cc2606b06a8bbebcb50b4dade71efaef6a008b610d464dff81ff688de6a8f4c9",
+      "source_sha256": "c1eb50196a23fa881434be6b89823f7b8a7344dc2d5fcd8d01e79e6a31b19ef1",
+      "olean_sha256": "144d1e8d1241abfa102904a1506e429aa1daf50d6a251f48113ad8e77dcc0d95",
+      "lake_input": "e32ad50669c59867",
+      "lake_output": "142010b214e35ffc",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell02_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_2_4",
+      "words": 4744,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 20,
+      "closure_sha256": "23fd4f07d664018438e0729b02074bb10a6ae463824d73090ce493f57d9849a0",
+      "source_sha256": "4cd879c42ae6f527962e31a503db2192c85cd85bfde764f638cf4bb0a5e21242",
+      "olean_sha256": "beb3bcb908b8eb1f6c7707f1083034c8e9f39abf0fb7f0c6ea716db5eb4413ee",
+      "lake_input": "55d894c6c8f8962c",
+      "lake_output": "f0b8b1cf5db42620",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell02_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_2_8",
+      "words": 5345,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 22,
+      "closure_sha256": "785c004ba91e39926db995b93f0504cd3409e56cd1a94044512acd47ae40ac55",
+      "source_sha256": "0574ffae070cecf7e5846983d370b2fe0abbca54c71b4d9b66c8caf5f8960b26",
+      "olean_sha256": "2940ad913bd41786532a494e4879aec702d1c154028d1bd40e39e5106a230dff",
+      "lake_input": "186cc6f1404c9014",
+      "lake_output": "4becca0659b3ad36",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell03_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_3_3",
+      "words": 5345,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 22,
+      "closure_sha256": "db95ad946182f8dd13de2c45071de7b6b73057967abaa101d0cd2b9ef719a608",
+      "source_sha256": "c479e6ffdda5387afffa50ea233abf26838502b0a60eee2836a28f9573d2f4cc",
+      "olean_sha256": "4111abb190292a589717465560b5633c2528703b00397b0aa4154e5b25b7d14f",
+      "lake_input": "e778a60a3a20dfb9",
+      "lake_output": "3379ea51377d53ee",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell03_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_3_7",
+      "words": 4744,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 20,
+      "closure_sha256": "9faeb1464c2656444c8e600575484b809ea4ae722a0a110b1db4025de7c645c8",
+      "source_sha256": "1727bc749b5da4d7a4716fb80af83b8594a8b6b7705862b4e462ae622c76d22f",
+      "olean_sha256": "569edb219fda16d382b4f34c988913e281cc051959885e4973a6d56ea4fd17d6",
+      "lake_input": "f3da22b011d6770d",
+      "lake_output": "e0949e83ef262af0",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell03_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_3_11",
+      "words": 4644,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "fd705ea07f17f911bb0dbfd1ad2735cd8bd3f901dd3b269c9fc72ddb2e0fdb34",
+      "source_sha256": "d80767b04f5deb0689e6c3022fcba364f0bb0cec9c560c85d639f90a3cb0d560",
+      "olean_sha256": "4f86832d973013851e9a1f0651373868119868412e6037e1f05864e1767f7019",
+      "lake_input": "32b888956c9ea869",
+      "lake_output": "4038bffed9f37fc5",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell04_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_0",
+      "words": 5003,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "6a9060cf4e8490962204f01d8cf6cc6ad7930ab04980833477e0fa3c86d2ac8b",
+      "source_sha256": "1f9695e2d62bc6e6175b88be071926d6a9772c488b2e8ed7b38400a6bbc2510b",
+      "olean_sha256": "e28d82b6d1811eca6ac015b8473e75300a9924c7e7a9d74a81121ffb708265f5",
+      "lake_input": "5b3808c1e5274b06",
+      "lake_output": "48d7eebfe52bbcb4",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell04_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_4",
+      "words": 4230,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 14,
+      "closure_sha256": "9da17278b8016f59de4ee008480e9066a40f9a6ff3ae70860dabca69a9feeca8",
+      "source_sha256": "5f01c0d048082a3c1e8f5d50c8320bc3941da111fd50dbbc024e522c2c05ce82",
+      "olean_sha256": "a07da282ad89cf6212324eb3d1b0a540036197abd7b1000f54c2904185b9a44d",
+      "lake_input": "0dcab36448fb9c91",
+      "lake_output": "31d8d25c0f03c062",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell04_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_8",
+      "words": 4390,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "dd5a6e8b8f28c4dd3f1533c414b0c3232ac54ed92e0071384f927841564da7ae",
+      "source_sha256": "085896d08ba77d4cd2cd5efa2122c7b6f95dd398e136ff01f9d8f408b8cf5a11",
+      "olean_sha256": "8cc2d0610bbbfc9fd03fd7b63279c4ca8860782f5b5f939fc8716a6442634fa8",
+      "lake_input": "8121191b463dc964",
+      "lake_output": "6caad4fa9c873faf",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell05_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_3",
+      "words": 4031,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "15ab3083ae11722f289e9e448b24d8c8da332bddf067b3c527229e15e5e784e1",
+      "source_sha256": "9a9d531dc5008e7c1aa001650e2addb249484e207881a619b60844393e76f0d5",
+      "olean_sha256": "1b5ebd34030ab96ba378302ed83ada51102e0276a34ec78e1f626b2c3d819551",
+      "lake_input": "1ff9cf4465b0cdbb",
+      "lake_output": "82bc1a3d263ad875",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell05_05": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_5",
+      "words": 5971,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 21,
+      "closure_sha256": "8a2e76483ebf83a795daa876b9872c9b12a87282a01e0f020369e2d927291b5f",
+      "source_sha256": "b1b31d03846d324fe1c59ef0680649a115d97e7dc485c9e17371281a8a43218b",
+      "olean_sha256": "119d117cdbdff25b7b1455aa6e0e69b8829e8c82b05a16f4cc74a13de6d22a0e",
+      "lake_input": "a675dd32b21809d0",
+      "lake_output": "3f1eddaef0340da4",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell05_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_7",
+      "words": 5107,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "f8c7d281da08a0a7ff59d7ce203af13cdb92bbf9869d4bb7c012cfc0de408db8",
+      "source_sha256": "9950a507e08c8036490e4c01a0cce4c8318d81955e159a447ba45103be9435ba",
+      "olean_sha256": "0e21d045a088f8f92a79218e76726485e8dee91c4b7a409d51caf5bc800f8e51",
+      "lake_input": "3d52179ec5f1a91f",
+      "lake_output": "2d7ecd6d59cd21b4",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell05_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_11",
+      "words": 4375,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "82856e09c30a4321982e61fe50747816fe452ee9a8242b09cf64923df27dfc43",
+      "source_sha256": "389ebfa169b031db51c89ec1d515e8cb79d6c89b51905568407e49b3f2c09344",
+      "olean_sha256": "c6093ba6ea50aba95839b048cddf5142a7a607e5d6913e0bc6b4ca207d000f01",
+      "lake_input": "60d98c6b2c69e763",
+      "lake_output": "477ef763bc88d659",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell06_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_0",
+      "words": 4375,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "1390b52b5886e148a3849474ce55790b858e4246a9b092a5b941eb5e6d4908b5",
+      "source_sha256": "616a36d1ba380540bf74fb767938e740314643c21172d169925d22e75a399ccd",
+      "olean_sha256": "bc785914bf2e73a6b0d2eb89fed205a3da2b0b6b1c05261a1b58976821407802",
+      "lake_input": "8efd129effb9e5d6",
+      "lake_output": "47b37e2a667c8321",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell06_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_4",
+      "words": 5107,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "81adba987449ee3acb15ab339c18794110f868382511599f9f07c0abe4c6b93c",
+      "source_sha256": "a7b0cdc1578c917abd51eefb09c4b8ffc2cab53627a4c471cca61a005368edae",
+      "olean_sha256": "761a66b2149d1279b641adb7a42b4318f8660d44391b08bf221ff02939134c94",
+      "lake_input": "ff577ff20f6efe9d",
+      "lake_output": "7761ba6f93e80dfb",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell06_06": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_6",
+      "words": 5971,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 21,
+      "closure_sha256": "95aaf9b011a1e6f25e89b5ce74e6c822699315b1bb494bdcbe9edd9814ca6495",
+      "source_sha256": "e8f304e0118f4212b78772e3395425fe3b41c473265cdee5946fae42a00e0546",
+      "olean_sha256": "74f0cee738e61772e46487cbb5f904e5599eef447cec511eb70ab7eda42403cf",
+      "lake_input": "6c4ee8c97392dd3b",
+      "lake_output": "f11dd91f45e2dc2e",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell06_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_8",
+      "words": 4031,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "57bf0615887463142621ff1d0b5782304b7ff5cc76f38ac74712851ead1fe5c1",
+      "source_sha256": "bd851f540edb2941276b9b031cb65650ce55538056a9722f0ff1777ad89b9a90",
+      "olean_sha256": "5a8eb1880da4d257acb8517f16dc2d7ea9022ed7cb7688aa3edbb8bf056878cc",
+      "lake_input": "898f32aaede71828",
+      "lake_output": "25175aec3dba5d34",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell07_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_7_3",
+      "words": 4390,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "b139ffe1fd680056b5edabccf287134aee3a31c42bc6573a28197fd2103abf10",
+      "source_sha256": "1e0555dcbba31d06d8a520d32e9541c7bc27899d16a9666f5ea4a3737cde44c9",
+      "olean_sha256": "68719dba4ccb02c502361c4121a22e3ea1624e029a3e0881add8cb1cc3d20587",
+      "lake_input": "8c90a8ab7d04ec3f",
+      "lake_output": "57a8fff8cb783be2",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell07_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_7_7",
+      "words": 4230,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 14,
+      "closure_sha256": "fcf74b1aa16933d8cc92318e59ead0ec5ecf93f3811273e3f7ba97b27b824bfa",
+      "source_sha256": "76b804bf0bde347eb11ad37529a7a119e48d71dfa0165d39c78c4c21fff4c5f9",
+      "olean_sha256": "c1704aa37ca716d12c7d73e6d55fff68db376f06db7cb13f15c2f3664fe836ce",
+      "lake_input": "906a05c788b28a60",
+      "lake_output": "c033ba4228a08be9",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell07_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_7_11",
+      "words": 5003,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "4564da3c0ebf214bf3058bab7f96ad9684c0d0d6a8408ef3961b614a94898558",
+      "source_sha256": "eef02777851630f6c4ea0ef2c098a2dc3ccd1eafa1f13d9fdc322c99c7769777",
+      "olean_sha256": "64e55b9bd19654c3a4cf5d18fd26b6a364ad50371afacdbbc287340a317cda15",
+      "lake_input": "78e44c456e67b496",
+      "lake_output": "27972ef5dd85a3ec",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell08_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_8_0",
+      "words": 4644,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "07fcb2d8710c88712015b296f505ce05b0d9d9dac3724be31e8fcb8ac1ac09ea",
+      "source_sha256": "1be292a57505c58e302c5dc2835a4b3d8a2ce33606d6f0ffef08b57089846bb0",
+      "olean_sha256": "1119b5a3fead6160a3f30176521ae1f4d1782da12da625b666652254e7cdf31c",
+      "lake_input": "1733b6c51660105d",
+      "lake_output": "32f7ae4f9cf357a6",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell08_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_8_4",
+      "words": 4744,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 20,
+      "closure_sha256": "1a5e2380e377e4491d146809dfc182573965ecc0f88947a151da1121dd8c19ec",
+      "source_sha256": "1002951c279d8b2a8b4954aa2119224b5f4601739b7e467ed0a099170a2c5575",
+      "olean_sha256": "93f64ef13c7d7a495db53104176eae2817701811a0abb826e2579458fb1a561c",
+      "lake_input": "98f245eb582209f7",
+      "lake_output": "752759a2b5bb1708",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell08_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_8_8",
+      "words": 5345,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 22,
+      "closure_sha256": "75a5898ab2fa7361b85f08dafe5f491f6095d558f5b53d46a2213ee8a1a30d2f",
+      "source_sha256": "12968a6ef2c374e1af9aaa77a29db08748a9a6c384ae1245670b1372128a351d",
+      "olean_sha256": "ce4e6fdfdad93852b0746e9cfbf1d474bf3c84da94fd43130ef6d6192a45b3d6",
+      "lake_input": "07d09a469fb72ab9",
+      "lake_output": "ed0909a333df80e3",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell09_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_9_3",
+      "words": 5345,
+      "physical_parts": 7,
+      "explicit_command_import": true,
+      "source_files": 22,
+      "closure_sha256": "431985fc306277ac486fc90882ee30440e5fa57ae6895c736510f7aa956230f9",
+      "source_sha256": "b094812e86fdde8fee9f88b5c7da72c3633937528d28cf4352f1b5d219c3c3f7",
+      "olean_sha256": "91919f166a76596cbc37b147b67997ee5aa18af522f3216c9c19c72768376bc2",
+      "lake_input": "8dbb73c52e00bfa0",
+      "lake_output": "fe3b332e20045f4d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell09_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_9_7",
+      "words": 4744,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 20,
+      "closure_sha256": "2165bc85bfe71f09f03291c26d2c3c1c3381892b0104dd88747a325f9005c3aa",
+      "source_sha256": "e9240db5b9f4625eaf2df92449fad3bd002209996641d9b01d0d1639c65ceb3b",
+      "olean_sha256": "eb3809451e9fd7ccab1d65bc164bc5e9bfca5972e7f158ca0b356c6ff4dc4e3f",
+      "lake_input": "7e6740dc8cc64713",
+      "lake_output": "9c03ae936f571daa",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell09_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_9_11",
+      "words": 4644,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "2c8873f91ccb76a3ab2272dd91278f1dec4bd8053471b93eba7e13c7a6a90c7a",
+      "source_sha256": "072b73f013c1c852771e528869b7441997a54acf5c705b57c90e6a308ebbb915",
+      "olean_sha256": "d6cb298400adec653d2a0d08428fbff4b8b7dbe1e4fce0c9c7919b7ce060a45b",
+      "lake_input": "4c38deb927e76c6b",
+      "lake_output": "a1755fb285c15a95",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell10_00": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_10_0",
+      "words": 5003,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "9e50fcd6db79ef7336e2d652a0f1dd3578d2c581969170a9cdcc8d2c7ee7af6b",
+      "source_sha256": "4ac309ee0d9437d1c9f4c04d4b9c96d7cf594ba7e836ebac3e049464f5e60b40",
+      "olean_sha256": "09ca236a8a6e3bf1cb3ff3741522d559b0954b1a2c2bdbea624c6b4e3e8e6075",
+      "lake_input": "5d73d2b630fbdfa4",
+      "lake_output": "deace1ce06ecea41",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell10_04": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_10_4",
+      "words": 4230,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 14,
+      "closure_sha256": "d4821f9dd76e0f5ef556cad9804defb0a1707da50fcd6dcae1e2eb34264e9017",
+      "source_sha256": "e176cc3023414d1730a9801f22e95a4dc584714efffce037588ed6dbf19d72de",
+      "olean_sha256": "478ce4f25dc64697daeb8d190d9e4538b81850b1e7e63ecd2e23b3eb621facd5",
+      "lake_input": "b20d9c854f7b853a",
+      "lake_output": "17692454c1a4ad3c",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell10_08": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_10_8",
+      "words": 4390,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "197fba6a65cf5d8d94aabcd814dd928a7784354e38a7d7784fed3bd14e578c7f",
+      "source_sha256": "4c43ed096c09c3d3b637371a409a0d10270c3b066dd7509d5c22fedf156ceb2a",
+      "olean_sha256": "113c0042d26744e9c7089fed3e53a439426cc6007ce1953563b613be037261d9",
+      "lake_input": "7f5b14e05fb15dad",
+      "lake_output": "5eb96eb3833aff82",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell11_03": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_11_3",
+      "words": 4031,
+      "physical_parts": 4,
+      "explicit_command_import": true,
+      "source_files": 13,
+      "closure_sha256": "e4f74ad47cbf15507c19da8f95c223e9e48b474354dec4aad91e28ac2e397b07",
+      "source_sha256": "e8c9ec3f76181224324546cfa28d79dfc2bc38f2e8b65377a4ab65a387ab869d",
+      "olean_sha256": "760a1a872e4c67a2cca49ff72fc501a48cea5711b4e1311b95a424c9f9f5e6e2",
+      "lake_input": "6d9f65f6ef9cbe91",
+      "lake_output": "548771ffb5ca4cbf",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell11_07": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_11_7",
+      "words": 5107,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "02d22398500ac29a5a0f3d2225f4499df7618500a2f50399626b641dc9fc4a29",
+      "source_sha256": "b10f78a9fc4ea5e759bc2e723d3e3f84caeb98495b3df615018b73bc6cf6fb72",
+      "olean_sha256": "d813c150ef7d015b97b836b9939d5591786010a2f4735d04a7550cc388d947ba",
+      "lake_input": "7ae57166bea47914",
+      "lake_output": "3a047499955fc0fe",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "Cell11_11": {
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_11_11",
+      "words": 4375,
+      "physical_parts": 6,
+      "explicit_command_import": true,
+      "source_files": 19,
+      "closure_sha256": "48c28e966548caf050b9fcf01f822e09780b4b5815ec42aa4018baf55288ebfa",
+      "source_sha256": "47a97c46ae53fdbcd95e173f08fca800f7b2ff4278d72f681d790ad775af41de",
+      "olean_sha256": "6cc36d0140bbbc444fc6f1220979b3d24b018a023a45aff233bfe7d725bbbf2f",
+      "lake_input": "343605e029dc186c",
+      "lake_output": "c60a1c715c572214",
+      "axioms": [
+        "propext"
+      ]
+    }
+  }
+}

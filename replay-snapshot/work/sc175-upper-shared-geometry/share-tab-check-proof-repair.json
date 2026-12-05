@@ -1,0 +1,8 @@
+{
+  "module": "X/SC175/Data",
+  "before_sha256": "1d224df2b07d80828599bfe65ddb1bf4292eea6bab34ac860b3ab23982f23dc5",
+  "after_sha256": "6192954d0cc4a373f26cb60ffc3a141dadee55e8ac2a3776fa70f65c3e766244",
+  "old_proof": "theorem tabOK : tabB tab cfg pq L1 L2 L3 L4 L5 = true := by decide +kernel",
+  "new_proof": "theorem tabOK : tabB tab cfg pq L1 L2 L3 L4 L5 = true := by\n  simp only [tabB, Bool.and_eq_true, decide_eq_true_eq]\n  repeat' apply And.intro\n  \u00b7 norm_num [tab, cfg]\n  \u00b7 norm_num [tab]\n  \u00b7 norm_num [tab]\n  \u00b7 norm_num [tab]\n  \u00b7 norm_num [tab, pq]\n  \u00b7 norm_num [tab, pq]\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel\n  \u00b7 decide +kernel",
+  "reason": "Kernel decidability stalled at the signed rational projection of imported tab.epsU."
+}

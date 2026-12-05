@@ -1,0 +1,648 @@
+{
+  "source": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "stages": {
+    "calibrated_outward_margins": {
+      "scope": "certify uniform center and tangent tolerances inside the four original normal budgets",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Margins",
+          "source_sha256": "7bc66c34052d5400d7b04aa3c81a50a547d82f0c720ec6ed8be9d660192d8804",
+          "olean_sha256": "3a6c63fad73d7007c0c545750d0ec917614aa6766f7fe89fe9a708bdb2b8ca71",
+          "audits": {
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2346": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2569": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2598": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.Mixed.Group00FrameBound": {
+              "source_sha256": "29a0af2b7d6b084d4ef9163dac9b8591d69c11092042d35b0ea91b41f6201d38",
+              "olean_sha256": "83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc"
+            }
+          }
+        }
+      ]
+    },
+    "rectangle_soundness": {
+      "scope": "Enclose every physical block entry, including the inverse-defined block, with the given rational checks and side-root ball membership.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Core",
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf",
+          "audits": {
+            "MUB6Joint.PilotBox.encloses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+              "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d",
+              "olean_sha256": "1f34cf6136777f3c36db59ddd8126f1981dd7d1d193af03910c582278292f658"
+            }
+          }
+        }
+      ]
+    },
+    "rectangles_2346": {
+      "scope": "enclose all 36 actual complex center entries of Fourier seed 2346",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Core",
+          "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+          "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf",
+          "audits": {
+            "MUB6Joint.PilotBox.encloses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters": {
+              "source_sha256": "871510228eba8db8fec081164a4bac2f300c4da431d0738dcc4f5bcde16f0c3d",
+              "olean_sha256": "1f34cf6136777f3c36db59ddd8126f1981dd7d1d193af03910c582278292f658"
+            }
+          }
+        },
+        {
+          "module": "MUB6Joint.PilotBox.Seed2346",
+          "source_sha256": "52ac9226f60fe84428dba686d906c8e857cd96d57f7ebfbc91b54f68b6c14f98",
+          "olean_sha256": "06a6ae75654d3f4af98dc9aac5c9e7758eca8bbe63a47592a98c380a69afc89d",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2346.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2346": {
+              "source_sha256": "d4f88d4b20d296df85ff069eac1aa283bded6a751aa13dc85afdfa21ef3e44e7",
+              "olean_sha256": "cc72d51127ce64b8032a59b373da025314e793d05b8cc97ca5a18940325c0fd1"
+            }
+          }
+        }
+      ],
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "matrix_phase_gauge": {
+      "scope": "Convert exact rational center boxes and checked trigonometric bounds to a lift on the stored horizontal phase branch, with Frobenius error at most 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge",
+          "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+          "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460",
+          "audits": {
+            "MUB6Joint.PilotBox.Gauge.center": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge": {
+              "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+              "olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28",
+              "server_sha256": "8c28d6d6d0fcf301d9309c487e9ed4938bc21543ad101ef15bebdb32bc2de45e",
+              "private_sha256": "4928b0f7892ab379e1be6c3438a41aa7bfc1449af48595de507045c2ceff8275"
+            },
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            }
+          }
+        }
+      ]
+    },
+    "polar_2346": {
+      "scope": "The completed physical matrix through the original two seed 2346 side boxes has a real phase lift on the stored branch within horizontal Frobenius distance 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2346",
+          "source_sha256": "c0e6b87b1e74ac2507409519d34b75992bb0232a36971f24a3d5b8e5f1fb402d",
+          "olean_sha256": "429ef7014c45b9ef1c4129dac5bfb3ea3345fd8a67b3e0415abdcd05652a1121",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2346.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2346": {
+              "source_sha256": "52ac9226f60fe84428dba686d906c8e857cd96d57f7ebfbc91b54f68b6c14f98",
+              "olean_sha256": "06a6ae75654d3f4af98dc9aac5c9e7758eca8bbe63a47592a98c380a69afc89d"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+              "server_sha256": "00166f2e9229f594891e046521f34e61ae681bed346336d81a67b048acd74146",
+              "private_sha256": "99422dca6ef6776ceb90e485645a1003f674b064c99d5d062f1b012e9b1f42ec"
+            }
+          }
+        }
+      ]
+    },
+    "rectangles_2569": {
+      "scope": "All 36 original complex center entries for seed 2569 lie in checked coordinate boxes of radius 2^-26.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Seed2569",
+          "source_sha256": "70198ef49efd457c3ebb56c5789b2222d8fe56a987885986077e87efc66ea152",
+          "olean_sha256": "f6da7e24dc8fcfb9a247801a68a343c5fef10502803677dc33bd671126ee9a46",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2569.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2569": {
+              "source_sha256": "8b5159885427b2cb167710eba67579279075a8ce00df0d19eb796947fa605f18",
+              "olean_sha256": "a555f5ae8cb8059f05f3c9dd6d77b4a67c5d011c8fe2a82c831f4a2b9a34a74d"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2346": {
+      "scope": "The genuine local physical completion at seed 2346 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2346",
+          "source_sha256": "ea0ccc8d6e8a1ce085b35cdc011defe2d6ffc08d7a132cc4561a6923d61c86a5",
+          "olean_sha256": "eaffbe97834a1979a441e3fb6032127306eb394b4c52d10ef3117e00fd4d6404",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2346": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2346": {
+              "source_sha256": "c0e6b87b1e74ac2507409519d34b75992bb0232a36971f24a3d5b8e5f1fb402d",
+              "olean_sha256": "429ef7014c45b9ef1c4129dac5bfb3ea3345fd8a67b3e0415abdcd05652a1121"
+            },
+            "MUB6Joint.PilotGram.Stored2346": {
+              "source_sha256": "f68aad3c87c3b710208b0234d92190ecfcd3f6692e9aa7d4915873bef15416a7",
+              "olean_sha256": "e6fd6bc0ff48dad8194815914b30bac33390e3828d8bcd3050712f20ebfaf35a"
+            }
+          }
+        }
+      ]
+    },
+    "rectangles_2598": {
+      "scope": "All 36 physical center entries at the original two seed 2598 side boxes.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Seed2598",
+          "source_sha256": "7c7f170778c6fe6f4988116ac4ae7f1d9f21491cb8bc456b5a89f62d22a1044f",
+          "olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2598.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2598": {
+              "source_sha256": "4611f63c6ff8fc00a7c41f972dd749e840c66c8fcf1f2afb2deaf5a7d2f30c91",
+              "olean_sha256": "d79e5d0ada3267dc0e95812eb4e9da292ba338b24a9a827adf09acef504c34f4",
+              "server_sha256": "56bc53810752104d81d55ca649ff2b6e3ce8a5a9f87a936e58bd2f208ac482d2",
+              "private_sha256": "89705b3c6f26a78c24140035871e6e8c498739c6553e95fb8b2c6bb301d37346"
+            }
+          }
+        }
+      ]
+    },
+    "rectangles_2634": {
+      "scope": "All 36 physical center entries at the original two seed 2634 side boxes.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Seed2634",
+          "source_sha256": "cf96d87745b9f00f5952d5100a2dae11ef7c091366155dc79e6a8ce6657122fe",
+          "olean_sha256": "c2cdeee2224006f963a1395bee3a71e55018091fd8a7fcc2f43f495e9a191afa",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2634.physical": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Core": {
+              "source_sha256": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+              "olean_sha256": "13f34682ff6eb58b1a1bbadc551f2c90bb15f359b4add6b19a835793f79a88bf"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record2634": {
+              "source_sha256": "b46121f8128fa44edf0588e2a7c6a2915268733b56989f2246fd39225f01b4e3",
+              "olean_sha256": "fa8e2e065c8ca744b30b0dcd3f863304a8fb6f36283eddeaac06bf8082fdbf9d",
+              "server_sha256": "4d3676ac10cf4a1f97920a71bf358487349db6179482a29426e238e391b04124",
+              "private_sha256": "84a68a99bbaaea2972426771e017af603f2f42594ffa6bc59bb64aee7309728a"
+            }
+          }
+        }
+      ]
+    },
+    "polar_2569": {
+      "scope": "The original seed 2569 physical center has a phase lift within horizontal Frobenius distance 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2569",
+          "source_sha256": "c9086467fced3f7682082f20d33cf1e387502f7aee0bec84fb29c4d40a97f312",
+          "olean_sha256": "63222646bece6e9ea0e46a235bf501cd495e94751f0b0eb4885e9f9a96ec1447",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2569.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2569": {
+              "source_sha256": "70198ef49efd457c3ebb56c5789b2222d8fe56a987885986077e87efc66ea152",
+              "olean_sha256": "f6da7e24dc8fcfb9a247801a68a343c5fef10502803677dc33bd671126ee9a46"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+              "server_sha256": "00166f2e9229f594891e046521f34e61ae681bed346336d81a67b048acd74146",
+              "private_sha256": "99422dca6ef6776ceb90e485645a1003f674b064c99d5d062f1b012e9b1f42ec"
+            }
+          }
+        }
+      ]
+    },
+    "polar_2598": {
+      "scope": "The original seed 2598 physical center has a phase lift within horizontal Frobenius distance 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2598",
+          "source_sha256": "ec4ec01f3143167ccf7791fb0e383a2c94d0f68ed30d2362a15940f1d29e9097",
+          "olean_sha256": "aa4293b92976b5f39bb855d4382e0e9f062ad5e4fa1d5a44acc077ebeb7741c8",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2598.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2598": {
+              "source_sha256": "7c7f170778c6fe6f4988116ac4ae7f1d9f21491cb8bc456b5a89f62d22a1044f",
+              "olean_sha256": "d0df0b9fe2cd42e6d8b5b07e5079c5855e53a26877fe5116c78df18fc9506ac3"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+              "server_sha256": "00166f2e9229f594891e046521f34e61ae681bed346336d81a67b048acd74146",
+              "private_sha256": "99422dca6ef6776ceb90e485645a1003f674b064c99d5d062f1b012e9b1f42ec"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation": {
+      "scope": "Continue a physical germ over the full published radius conditional on the quantitative analytic estimates.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope",
+          "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+          "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.continue_germ": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Margins": {
+              "source_sha256": "7bc66c34052d5400d7b04aa3c81a50a547d82f0c720ec6ed8be9d660192d8804",
+              "olean_sha256": "3a6c63fad73d7007c0c545750d0ec917614aa6766f7fe89fe9a708bdb2b8ca71"
+            },
+            "MUB6Joint.Mixed.Group00PhysicalGerms": {
+              "source_sha256": "0e24ce30870d6dd50d9c3838490b420536d343e91a8d61771227272d09ab7235",
+              "olean_sha256": "a8460389b924611b08cac1cd7feaac19f4bd78e55d1bb7f2267f7891d97b0b9b"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge": {
+              "source_sha256": "31b860bbdf3d82bad972f54aae8a2c3b61c10711df22ae3d21d92a7c251e9ce5",
+              "olean_sha256": "3bdc8f1e5812f88c3fdb1054f1cb8bbc1dc4f4eee2daee95e9f7966279939f28",
+              "server_sha256": "8c28d6d6d0fcf301d9309c487e9ed4938bc21543ad101ef15bebdb32bc2de45e",
+              "private_sha256": "4928b0f7892ab379e1be6c3438a41aa7bfc1449af48595de507045c2ceff8275"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSignedEnclosure": {
+              "source_sha256": "f27c87242d66e19ebda3a3a6bbf18def29d1921dd0ba634ea1fe1816e10d3e7e",
+              "olean_sha256": "ec3c835bf5e65428685a9df3915b90f89030cf0a58f4eef019d883aad1655e32",
+              "server_sha256": "d477999a1c078446f7ef2669dcebdd5af180043b2b9909dde7991798cf91b976",
+              "private_sha256": "869267e64b66e86ab956b8039e1a4cc2e043e300dee6ec6812e8f34c2829db67"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation_2346": {
+      "scope": "The original physical center for seed 2346 can use the conditional whole-ball continuation.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope2346",
+          "source_sha256": "88ab4f676d8a35ac23c2a1c2e9f6a55088a315e4c5769b9f4a974e02dbfe5fe6",
+          "olean_sha256": "377170c4213e1b4c443676c5ce469c16c7876f2fad73957e2e4c245d2164a137",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.seed2346": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Envelope": {
+              "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+              "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94"
+            },
+            "MUB6Joint.PilotBox.Gauge2346": {
+              "source_sha256": "c0e6b87b1e74ac2507409519d34b75992bb0232a36971f24a3d5b8e5f1fb402d",
+              "olean_sha256": "429ef7014c45b9ef1c4129dac5bfb3ea3345fd8a67b3e0415abdcd05652a1121"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation_2569": {
+      "scope": "The original physical center for seed 2569 can use the conditional whole-ball continuation.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope2569",
+          "source_sha256": "3fae51fb57e719ea95b0741423b80014efe952b5e22f2773a595165e939b3e51",
+          "olean_sha256": "1d4063ff58a58c85a6017d42e92159574f7e033b1b04b4f8a6797557751bacdb",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.seed2569": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Envelope": {
+              "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+              "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94"
+            },
+            "MUB6Joint.PilotBox.Gauge2569": {
+              "source_sha256": "c9086467fced3f7682082f20d33cf1e387502f7aee0bec84fb29c4d40a97f312",
+              "olean_sha256": "63222646bece6e9ea0e46a235bf501cd495e94751f0b0eb4885e9f9a96ec1447"
+            }
+          }
+        }
+      ]
+    },
+    "polar_2634": {
+      "scope": "The original seed 2634 physical center has a phase lift within horizontal Frobenius distance 2^-18.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Gauge2634",
+          "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+          "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397",
+          "audits": {
+            "MUB6Joint.PilotBox.Seed2634.center_gauge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Gauge": {
+              "source_sha256": "4b3d394289c182a00f2779d23a83ef5d9243032e4fda3dd51efe7a0928afc10c",
+              "olean_sha256": "f07e9b56628b9bd8bd4c31fa45ea23f9f1d89418d00fdce713adb96b2739f460"
+            },
+            "MUB6Joint.PilotBox.Seed2634": {
+              "source_sha256": "cf96d87745b9f00f5952d5100a2dae11ef7c091366155dc79e6a8ce6657122fe",
+              "olean_sha256": "c2cdeee2224006f963a1395bee3a71e55018091fd8a7fcc2f43f495e9a191afa"
+            },
+            "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": {
+              "source_sha256": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e",
+              "olean_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+              "server_sha256": "00166f2e9229f594891e046521f34e61ae681bed346336d81a67b048acd74146",
+              "private_sha256": "99422dca6ef6776ceb90e485645a1003f674b064c99d5d062f1b012e9b1f42ec"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation_2598": {
+      "scope": "The original physical center for seed 2598 can use the conditional whole-ball continuation.",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope2598",
+          "source_sha256": "82fde2c0ce1c80b2402d89c4991696fffba2e81b5dbda27eeafffe36bba886db",
+          "olean_sha256": "e6997cc858fd1d9bbe596330f45f6cd4cc9eb9746a96eac531b137ced22c0add",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.seed2598": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Envelope": {
+              "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+              "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94"
+            },
+            "MUB6Joint.PilotBox.Gauge2598": {
+              "source_sha256": "ec4ec01f3143167ccf7791fb0e383a2c94d0f68ed30d2362a15940f1d29e9097",
+              "olean_sha256": "aa4293b92976b5f39bb855d4382e0e9f062ad5e4fa1d5a44acc077ebeb7741c8"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2569": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2569 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2569",
+          "source_sha256": "8b43e94de1b1a454670a6c63f88b6bf76dbedfe849907e5944c5ef85edc55108",
+          "olean_sha256": "68f5ff123eeb5ffc71857aa315db765f3ecf65eae29739bce1e0bed335ec1f78",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2569": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2569": {
+              "source_sha256": "c9086467fced3f7682082f20d33cf1e387502f7aee0bec84fb29c4d40a97f312",
+              "olean_sha256": "63222646bece6e9ea0e46a235bf501cd495e94751f0b0eb4885e9f9a96ec1447"
+            },
+            "MUB6Joint.PilotGram.Stored2569": {
+              "source_sha256": "4b01f6838ea3bd3ed2ba0c4e4fd0ddd23e07dd8f1c2732c4aa737eab95ca9307",
+              "olean_sha256": "8392638b4a8130eca94cd994d20b8f4ecc9a033acc67fcca66ecb4dc3faae2eb"
+            }
+          }
+        }
+      ]
+    },
+    "conditional_continuation_2634": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The original signed physical germ and genuine center lift at seed 2634 discharge the local premises of the full-radius continuation; the four uniform analytic estimates remain hypotheses.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Envelope2634",
+          "source_sha256": "4da0f88f754ab340dc26a003346e85d6249100750653c0943a13a97af3de98fa",
+          "olean_sha256": "002ed8870f490d439e7d166f94a2b2200e4219a4791be726c4f1fa12898f20db",
+          "audits": {
+            "MUB6Joint.PilotBox.Envelope.seed2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.Envelope": {
+              "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+              "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94"
+            },
+            "MUB6Joint.PilotBox.Gauge2634": {
+              "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+              "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2598": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2598 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2598",
+          "source_sha256": "0015d05eaf76e5a499cf24bcc5d13c1be9072101ad094eba5924ea2e2edfd6e7",
+          "olean_sha256": "a4b857569fccf52f74cb4678ffdd3f498cbbddd86a1ef3cf4127d5ba8ddaf6a8",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2598": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2598": {
+              "source_sha256": "ec4ec01f3143167ccf7791fb0e383a2c94d0f68ed30d2362a15940f1d29e9097",
+              "olean_sha256": "aa4293b92976b5f39bb855d4382e0e9f062ad5e4fa1d5a44acc077ebeb7741c8"
+            },
+            "MUB6Joint.PilotGram.Stored2598": {
+              "source_sha256": "23073578305614d4cc1d6cafdaa15626907310618033ad7333ea8206c80903df",
+              "olean_sha256": "cc70713a3e9316f47091a9944bb7279025710cbdb873f306b3ffee09bb448854"
+            }
+          }
+        }
+      ]
+    },
+    "actual_gram_2634": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "scope": "The genuine local physical completion at seed 2634 has the bounded phase lift, positive definite frozen normal Gram, nonsingular determinant and left inverse.",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Actual2634",
+          "source_sha256": "a6f9e4573568b13318aa8a3bd75722ac76b2a9a9bf27ef30098acd2f3482506a",
+          "olean_sha256": "c29fa877d672acf40cf82625a045e8f2749a20ca5078356b739f1550d2ea1ba3",
+          "audits": {
+            "MUB6Joint.PilotBox.Actual.seed2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.PilotBox.EntryError": {
+              "source_sha256": "8fe34e0f84cb7ae1da82954e2b6108d9c2d4faedfba1370d5ab6464e25142a85",
+              "olean_sha256": "d5776592e2698a32a6585a419953d54d9a353ad953ca2b04e7ba77768cd54683"
+            },
+            "MUB6Joint.PilotBox.Gauge2634": {
+              "source_sha256": "3cc83d2445122904cc0f1f6452a1e472aa53cda7b15231223e63c134b785e5df",
+              "olean_sha256": "de5d9352d7debe90ad6f3fbf00b8766dc8b12815aca81fa6465aee3ebdefa397"
+            },
+            "MUB6Joint.PilotGram.Stored2634": {
+              "source_sha256": "6f2c48352a7c28658085e4e57a4f94e498b5e7574e28f687b47e3863fba0626e",
+              "olean_sha256": "3d391bdd41489a21cf7482065a025c8bd6b4aea3aba1dcd6a1d0b0a49cbe4f29"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

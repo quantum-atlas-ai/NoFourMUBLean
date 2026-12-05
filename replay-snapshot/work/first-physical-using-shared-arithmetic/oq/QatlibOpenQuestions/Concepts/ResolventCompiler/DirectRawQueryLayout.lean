@@ -1,0 +1,121 @@
+import QatlibOpenQuestions.Concepts.ResolventCompiler.DirectRawHamiltonian
+open Qatlib.Concepts.AEMeanReadout.LayeredMeanLaw
+open Qatlib.Concepts.AmplitudeCore.InvFreePhase
+open Qatlib.Concepts.AmplitudeCore.PayoffMedian
+open Qatlib.Concepts.AmplitudeCore.PreparedReadout
+open Qatlib.Concepts.BlockEncoding
+open Qatlib.Concepts.BlockEncoding.EncodingCore
+open Qatlib.Concepts.BlockEncoding.LCU
+open Qatlib.Concepts.BlockEncoding.LinearCombination
+open Qatlib.Concepts.BlockEncoding.Postselection
+open Qatlib.Concepts.CoherentSim.CoherentOAA
+open Qatlib.Concepts.CopyEvolution.Discriminate
+open Qatlib.Concepts.Execution.WorkspaceCP
+open Qatlib.Concepts.GateVocabulary.GateVocab
+open Qatlib.Concepts.HspRecovery.RecordExtract
+open Qatlib.Concepts.LchsSimulation.Quadrature
+open Qatlib.Concepts.LchsSimulation.StaticLchs
+open Qatlib.Concepts.LcuPostselect.ScaledLCU
+open Qatlib.Concepts.LocalMachine.LocalTransport
+open Qatlib.Concepts.MatrixAccess.FrameFilterProd
+open Qatlib.Concepts.MonteCarloMean.FinDistBounds
+open Qatlib.Concepts.MonteCarloMean.PayoffEncoding
+open Qatlib.Concepts.MonteCarloMean.PayoffRotation
+open Qatlib.Concepts.MpsAdaptation.MpsTransfer
+open Qatlib.Concepts.NativeNumerics.PhaseSynthesis
+open Qatlib.Concepts.NonNormalSpec.ResolventWord
+open Qatlib.Concepts.OperatorAccess.EncodedAccess
+open Qatlib.Concepts.OperatorErrors.Robustness
+open Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum
+open Qatlib.Concepts.PhaseGeometry.Phase
+open Qatlib.Concepts.PhaseGeometry.RationalCayleyPhase
+open Qatlib.Concepts.QspSimulation.Achievability
+open Qatlib.Concepts.QspSimulation.WordModel
+open Qatlib.Concepts.QsvtCore.LinearSystems
+open Qatlib.Concepts.QsvtCore.PhaseExistence.PhaseSynthesis
+open Qatlib.Concepts.QsvtCore.PolyApprox
+open Qatlib.Concepts.QsvtCore.QsVtMain
+open Qatlib.Concepts.QsvtCore.QueryLowerBound
+open Qatlib.Concepts.QueryComplexity.DegreeMethod
+open Qatlib.Concepts.QueryWordCore.AdjointCircuits
+open Qatlib.Concepts.RandCompile.ChannelBudget
+open Qatlib.Concepts.ReferenceError.RefTraceError
+open Qatlib.Concepts.SharedAncilla.AncillaProduct
+open Qatlib.Concepts.SignalPrimitive.PhaseFrontend
+open Qatlib.Concepts.SpectralFilter.PhaseReadout
+open Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
+open Qatlib.Concepts.SpectralReadout.PhaseReadout
+open Qatlib.Concepts.SpectralSketch.SpectrumPerturb
+open Qatlib.Concepts.TrotterFormula.SuzukiFourth
+open Qatlib.Concepts.WalkSearch.Spectral
+open Qatlib.Concepts.WalshMoment.Forrelation
+open Qatlib.Foundations.BornMetrics.EventProbability
+open Qatlib.Foundations.InstrumentCore.Measurement
+open Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+open Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
+open Qatlib.Foundations.OperatorErrors.OperatorError
+open Qatlib.Foundations.PureStateMath
+open Qatlib.Foundations.PureStateMath.BornBridge
+open Qatlib.Foundations.PureStateMath.Reflection
+open Qatlib.Foundations.QueryWordCore.Circuit
+/-!
+OQ source-PR candidate. The complete direct Hamiltonian query is an explicit
+spectator/reindex lift of the original supplied controlled source. This is
+the access witness needed to compile another external control.
+-/
+set_option autoImplicit false
+set_option synthInstance.maxSize 8192
+namespace Qatlib.DirectRawQueryLayoutCandidate
+open Matrix Qatlib.Concepts.AmplitudeCore.InvFreePhase Qatlib.Concepts.BlockEncoding Qatlib.Concepts.BlockEncoding.Encoding Qatlib.Concepts.BlockEncoding.EncodingCore Qatlib.Concepts.BlockEncoding.LCU Qatlib.Concepts.BlockEncoding.Postselection.Encoding Qatlib.Concepts.Execution.WorkspaceCP Qatlib.Concepts.OperatorAccess.EncodedAccess Qatlib.Concepts.CoherentSim.CoherentOAA Qatlib.Concepts.CoherentSim.CoherentOAA.SignalProcessing Qatlib.Concepts.CopyEvolution.Discriminate Qatlib.Concepts.LchsSimulation.StaticLchs Qatlib.Concepts.LocalMachine.LocalTransport Qatlib.Concepts.NonNormalSpec.ResolventWord Qatlib.Concepts.OperatorErrors.Robustness.SignalProcessing Qatlib.Concepts.PhaseGeometry.Phase Qatlib.Concepts.QspSimulation.Achievability Qatlib.Concepts.QspSimulation.WordModel Qatlib.Concepts.QsvtCore.LinearSystems Qatlib.Concepts.QsvtCore.QueryLowerBound Qatlib.Concepts.QueryWordCore.AdjointCircuits Qatlib.Concepts.RandCompile.ChannelBudget Qatlib.Concepts.SignalPrimitive.PhaseFrontend Qatlib.Concepts.SpectralSketch.SpectrumPerturb Qatlib.Concepts.TrotterFormula.SuzukiFourth Qatlib.Concepts.WalkSearch.Spectral Qatlib.Concepts.WalshMoment.Forrelation WiredAdjointWordCandidate FreshKnownFactorsCandidate
+open SpectatorQueryLayoutCandidate ControlledSourceLoweringCandidate
+
+abbrev CoreSpectators := (Bool × Bool) × RawHamiltonianLayoutCandidate.SourceSpectators
+abbrev Spectators := Bool × (Bool × CoreSpectators)
+
+def loweredEquiv (H : Type) : CoreSpectators × (Bool × H) ≃
+    Extended (RawHamiltonianLayoutCandidate.SourceSpectators × H) :=
+  composeEquiv (controlSpectatorEquiv RawHamiltonianLayoutCandidate.SourceSpectators H).symm
+    (queryEquiv (RawHamiltonianLayoutCandidate.SourceSpectators × H))
+
+def coreEquiv (K I : Type) : CoreSpectators × (Bool × (K × I)) ≃
+    RawHamiltonianLayoutCandidate.Work K × (Bool × I) :=
+  (loweredEquiv (K × I)).trans (RawHamiltonianLayoutCandidate.tensorEquiv K I)
+
+def sourceEquiv (K I : Type) : Spectators × (Bool × (K × I)) ≃ DirectRawHamiltonianCandidate.Port K I :=
+  composeEquiv (composeEquiv (coreEquiv K I)
+    (leftEquiv (RawHamiltonianLayoutCandidate.Work K) Bool (Bool × I)))
+    (Equiv.prodAssoc Bool (RawHamiltonianLayoutCandidate.Work K × Bool) (Bool × I)).symm
+
+local instance workDecidableEq (K : Type) [DecidableEq K] :
+    DecidableEq (RawHamiltonianLayoutCandidate.Work K) := inferInstance
+
+variable {K I H : Type} [Fintype K] [DecidableEq K] [Fintype I] [DecidableEq I]
+  [Fintype H] [DecidableEq H]
+
+theorem lowered_apply (C : Matrix (Bool × H) (Bool × H) ℂ) :
+    loweredQuery (S := RawHamiltonianLayoutCandidate.SourceSpectators) C=(layout (loweredEquiv H)).apply C := by
+  change (layout (queryEquiv (RawHamiltonianLayoutCandidate.SourceSpectators × H))).apply
+    ((layout (controlSpectatorEquiv RawHamiltonianLayoutCandidate.SourceSpectators H).symm).apply C)=_
+  exact layout_comp_apply _ _ C
+
+theorem core_apply (C : Matrix (Bool × (K × I)) (Bool × (K × I)) ℂ) :
+    DirectRawHamiltonianCandidate.coreQuery C=(layout (coreEquiv K I)).apply C := by
+  rw [DirectRawHamiltonianCandidate.coreQuery,lowered_apply]
+  change relabelGate (RawHamiltonianLayoutCandidate.tensorEquiv K I)
+    (relabelGate (loweredEquiv (K × I)) (parallelOracle (J := CoreSpectators) C))=_
+  rw [relabelGate_trans]
+  rfl
+
+theorem source_apply (C : Matrix (Bool × (K × I)) (Bool × (K × I)) ℂ) :
+    DirectRawHamiltonianCandidate.query C=(layout (sourceEquiv K I)).apply C := by
+  unfold DirectRawHamiltonianCandidate.query
+  rw [core_apply]
+  change (layout (Equiv.prodAssoc Bool (RawHamiltonianLayoutCandidate.Work K × Bool) (Bool × I)).symm).apply
+    ((layout (leftEquiv (RawHamiltonianLayoutCandidate.Work K) Bool (Bool × I))).apply
+      ((layout (coreEquiv K I)).apply C))=_
+  rw [layout_comp_apply (coreEquiv K I)
+    (leftEquiv (RawHamiltonianLayoutCandidate.Work K) Bool (Bool × I)),layout_comp_apply]
+  rfl
+
+#print axioms source_apply
+end Qatlib.DirectRawQueryLayoutCandidate

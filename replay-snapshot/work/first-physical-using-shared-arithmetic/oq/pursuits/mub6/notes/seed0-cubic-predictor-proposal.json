@@ -1,0 +1,137 @@
+{
+  "source_seed": 0,
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "frozen_basis_sha256": "a201d41d0579d79b6f67077b8b2222878a3f54cc781395feb29b7449e7c29cd3",
+  "inputs": {
+    "seed0-canonical-left-proposal.json.gz": "df4273c37b431c9a595bf9b04d45a733f92e36d2d67517d54ff88db86e7b0e48",
+    "seed0-forced-completion-points.json": "2dc9a701f8738321acc4cbff02d5098314860a7c0781192b4d3228d3b55a21e7",
+    "seed0-normal-tangent-proposals.json.gz": "eab010d5a006c0df3d51d0846e08d0e5df8db4c95644828e5eef16f8d57c5e1a"
+  },
+  "coordinates": "real row pairs, then imaginary row pairs; ordered tensor columns 16i+4j+k",
+  "shape": [
+    21,
+    64
+  ],
+  "entries": 1344,
+  "integer_array_sha256": "3fd800b698e28d2f1308de9d2e6d19576f96eae8ffce0c1da794250be0b90d34",
+  "integer_scale": "8116563166066367635586044942503948766610358889027153473164397597615314390796086780610543738417760637678367277056",
+  "frobenius_squared_numerator": "1158142317776332296776830670347488070050954331767926287797882019380478411682545309291952341794028889430118241030538028343470668802269619340338695312227001316278785374947727141304223164896005334181924158820745917946151379574185",
+  "frobenius_strict_upper": "21/5",
+  "perturbation_upper_from_stated_direction_and_weight_bounds": "22795189935931931/160000000000000000",
+  "resulting_upper": "694795189935931931/160000000000000000",
+  "calibrated_t3": "9/2",
+  "exact_spectral_check": {
+    "method": "positive leading principal minors of 9 scale² I - numerator numeratorᵀ",
+    "positive_leading_minors": 21,
+    "principal_minor_bit_lengths": [
+      747,
+      1493,
+      2240,
+      2987,
+      3733,
+      4480,
+      5226,
+      5973,
+      6719,
+      7466,
+      8212,
+      8959,
+      9705,
+      10451,
+      11197,
+      11944,
+      12690,
+      13436,
+      14183,
+      14929,
+      15675
+    ],
+    "principal_minor_sha256": "b48463ffa97e91b34e33ef64bbd5502afce99fb53b493c5108629b6e96b57c60",
+    "operator_strict_upper": "3"
+  },
+  "direct_normal_tube": {
+    "source_radius": "3602879701896397/36028797018963968",
+    "source_phase_budget": "5560695046782241/576460752303423488",
+    "tau": "7/2500",
+    "t3": "16/5",
+    "t4": "110",
+    "l5": "500",
+    "rate": "970945188193809357296715576934108015923108570661456821/1584563250285286751870879006720000000000000000000000000",
+    "residual": "1881960489343675405625000395511235388057226112291473461892500147324142061486038057/1821252086461621003986995537647048974977256411611380801173574134130222767379882967040",
+    "self_mapping_margin": "3457445388705833312726388463523924993969368169631330950421106932284585772889661694058384983215360839/67846927287489958255998624028528071007775381640023767991869678129636599398400000000000000000000000000000",
+    "phase_margin": "35342697111500969665866660917725202232791/380295180068468820449010961612800000000000000"
+  },
+  "source_coefficient_binding": {
+    "theorems": [
+      "FirstCubicData.source_raw_coefficients",
+      "FirstCubicData.projected_coefficients",
+      "FirstCubicData.combined_scale"
+    ],
+    "source_sha256": "85dc7ebc53c338ca49dbb2e555693041924e9f924c680c44ffed7340b712c030",
+    "source_slots": {
+      "raw_rows": 30,
+      "projection_rows": 21,
+      "ordered_columns": 64,
+      "source_row_terms": 6
+    },
+    "scale_ratio": 216,
+    "kernel_checks": [
+      {
+        "scope": "published inputs and complete imported OQ Lean declarations in one module",
+        "exit": 0,
+        "elapsed_wall_seconds": 1940.8,
+        "max_rss_kib": 3673532,
+        "input_sha256": "8cb86a318ae1c34c0b0658cc90efc065c4a47c4ab4214671652acd4ad1c5d866"
+      },
+      {
+        "scope": "independent focused source arithmetic, same complete integer arrays and proof bytes",
+        "exit": 0,
+        "elapsed_wall_seconds": 1292.19,
+        "max_rss_kib": 2301816,
+        "input_sha256": "d5fda93b7bee6a3defc502a08141a1dee9bb02a5ab3fab04924b76f590adf74e"
+      }
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remaining": "The real normalized directional third derivative must be identified with the certified coefficient action and perturbation bounds."
+  },
+  "normalization": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicRationalWeights",
+    "functions": [
+      "CubicNormalization.component",
+      "CubicNormalization.project",
+      "CubicNormalization.project_integer"
+    ],
+    "applies_to": "Arbitrary real source, frame and projection denominators. The row with three mixed terms has two frame factors; the pure term has three. The matrix multiplication accounts for both dyadic scales.",
+    "source_sha256": "bfd98505b4411fbe5a7462033a9c66e168abcaf3c444b8be62f19df81a92df32",
+    "local_exit": 0,
+    "elapsed_seconds": 41.33,
+    "max_rss_kib": 903524,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "symbolic_physical_components": {
+    "file": "pursuits/mub6/formalization/NormalizedCubicPhysicalSourceParts.lean",
+    "sha256": "7adc23848de6ecd4d94aac7a692c903ad3050575fa7f44f4ebc5343c09f31dc3",
+    "claim": "For any two integer center arrays, real frame directions equal to the supplied dyadic quotients, and nonzero frame denominator, every ordered real or imaginary cubic column equals the corresponding integer numerator divided by the physical scale.",
+    "source_frame_equations": [
+      "QuadraticProposal.first_difference",
+      "QuadraticProposal.hessian_difference"
+    ],
+    "scope": "This checks the arithmetic of the physical column for all inputs satisfying these equations. Specializing the canonical named matrix and its direction is tracked separately.",
+    "local_exit": 0,
+    "elapsed_seconds": 45.35,
+    "max_rss_kib": 993632,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

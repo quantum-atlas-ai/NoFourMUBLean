@@ -1,0 +1,129 @@
+{
+  "scope": "Closed-ball quadratic phase bounds from the four exact rational frames. The continuation takes the same physical germ and phase lift used to check the Gram coefficients. The remaining uniform Jacobian and projected residual estimates are separate obligations. All four scalar budgets use the same published radii and normal error budgets. The formula for the second projected normal Jacobian jet combines the mixed Hessian and third Gram derivative.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "proofs": {
+    "MUB6Joint.PilotBox.QuadraticFrameData": {
+      "source_sha256": "05c8124d50367a027a26a5657551ad352b95bee43235d345dc328c48acc5d09f",
+      "olean_sha256": "aaa1b8af562c22194cae934dcd5a522ea3a6853e240ec593eed1204dd269e44b",
+      "proof_import_sources_sha256": {},
+      "axiom_checks": {}
+    },
+    "MUB6Joint.PilotBox.QuadraticFrameNorm": {
+      "source_sha256": "155a2de3daff6c208a3a4887c61889e52a88e850615ca3883b3522cba913cc1f",
+      "olean_sha256": "f241fda759d5547e8a7e6d969ddf0438c821784ffaa43c5ab95c5df26d03b3e1",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.QuadraticFrameData": "05c8124d50367a027a26a5657551ad352b95bee43235d345dc328c48acc5d09f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasHessianTensorTransport": "54dfd3ea2b2033c952da2ef437f7475e709b993bab83a6aa5a071dde548eab80"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticFrameNorm.phase_quad2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.ActualEnvelope": {
+      "source_sha256": "c902ab0d08695979343e05ae62460240520870b4a0919b46dee8a7a5548509b8",
+      "olean_sha256": "e91ee8b23de4285678ba764cbb26f2a7fc196a55ce7340eecc2c964a5fe43751",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.Envelope": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.Envelope.continue_actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.QuadraticNumeric": {
+      "source_sha256": "a9baaf80cafadda400818bb9ef3bb314fa54bf4c714edb28699f31e0d9d0c1c8",
+      "olean_sha256": "6184a9697e0f0e6309af0b4bb6742cecdc444d1d23a6ecc34cb9fb22be339da7",
+      "proof_import_sources_sha256": {},
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticNumeric.checked2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticNumeric.checked2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticNumeric.checked2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticNumeric.checked2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.QuadraticScalars": {
+      "source_sha256": "47d10cd2cdf990f7498f1809fa2f4f43aabd152918541a702ef38a9d482e73c0",
+      "olean_sha256": "f956608273ad2c22ca020b76b8ef5caa90423cda05d0d137aff0039b90f6e6e8",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.QuadraticNumeric": "a9baaf80cafadda400818bb9ef3bb314fa54bf4c714edb28699f31e0d9d0c1c8",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasWholeBall": "6529e88317fd2b06234d957fa24aaf13ec1659af759c8c5982252e65ddf57aa5",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.QuadraticScalars.at_published2346": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticScalars.at_published2569": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticScalars.at_published2598": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.QuadraticScalars.at_published2634": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.RaySecond": {
+      "source_sha256": "4a04549e99a54e9a2b9b7316fb2f1cb8c98bd445264577f3c3884bf11b4dc458",
+      "olean_sha256": "2a5c8b3a46e5b003dc169bd761f993c86685b2d698344b6599f0a61ed9a8b447",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.QuadraticRayJacobian": "3786ffaabb2edb61bb1c18284e3d0be0922fc8759339b66efabd01ed9953b960"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.RaySecond.normal_at_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "scalar_replay_sha256": "580856778a2593c18ccddac661476c231322a1cb0f627a7b42f87416db787387"
+}

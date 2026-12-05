@@ -1,0 +1,53 @@
+{
+  "qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "packages": {
+    "Qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+    "Physlib": "af04d60bcd7618af849ff511e0a19d77f709937e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "targets": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.CompleteAtlasMaximum": {
+      "source_sha256": "2c09a8632a755863733a1a6228770de87936c69e283657fcfe639068a359742d",
+      "olean_sha256": "3f55d7a36e18b52aba5475b3b6dda4717d6eccc46fdedca18636eaa15741e286",
+      "lake_source_hash": "59220d7df02b4c87"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.FourierTube.Affine": {
+      "source_sha256": "cd36c2168092597588b9b42ba365212b0e9d57d36055535705ec0867ff5889d3",
+      "olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
+      "source_replay_olean_sha256": "527666fc07376e4f1e84d84e5511a1cd75b4d19b3888f1e5757f28a0d685331b",
+      "source_replay_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "cached_trace_synthetic": true
+    },
+    "QatlibOpenQuestionsTests.MUB6PublishedFourierEdgeRegression": {
+      "source_sha256": "25c5ce9cb4c6cc3ab9d7a4a0f91d3503cf54dd8bb55aa8ef0bd8ba406ffa28cf",
+      "olean_sha256": "ff7b84cb3cb5a942510513101bae9c791c9d7d8c468a668c9ea918372ec61833",
+      "lake_source_hash": "b180e5ea183f1998"
+    }
+  },
+  "axioms": {
+    "QatlibDev.OpenQuestions.MUB6.greatest_complete_iff_no_atlas_quartet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.FourierTube.Group00.original_tubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Complete-basis equivalence, four affine enclosures, and the published Fourier edge regression."
+}

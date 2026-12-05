@@ -1,0 +1,14 @@
+{
+  "number": 2054,
+  "title": "WIP: [pursue] MUB(6) 完整证书重构与 Fourier SC175 排除",
+  "draft": true,
+  "branch": "pursue/mub6-fourier-sc175-20261204",
+  "head": "fb414d5099b9a519b6638aa9a5ebe9aa6b97c34d",
+  "base": "main",
+  "state": "open",
+  "body_prefix": "## 研究贡献登记\n\n| 字段 | 内容 |\n| --- | --- |\n| 问题 | [Existence and Complete Exclusion Certificates for Four MUBs in Six-Dimensional Complex Space](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/branch/main/questions/mub6.md)（`mub6`） |\n| 贡献范围 | 从 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 接续已关闭的 [#1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)，把公开 Qatlib 锁对齐至 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`。本分支已同步至 OQ `main` 的 `f39c18bbb4aa5101396121f337023e7a3cb9fe47`。合入差异包含原始 Fourier、首球和 Tao 证书的阶段性 Lean 证明。最终上界仍需在 Lean 内构造完整覆盖、边界转移及局部排除证书。 |\n| 材料与验证 | [研究交接和各项源码回执](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/branch/pursue/mub6-fourier-sc175-20261204/pursuits/mub6/HANDOVER.md)、[全局证明计划](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/branch/pursue/mub6-fourier-sc175-20261204/pursuits/mub6/proof-plan.md#kernel-atlas)。已对照目标 `main` 通过静态门禁及 `git diff --check`，并通过 400 项 Python 测试。对照新锁，9,761 ",
+  "updated_at": "2026-12-04T10:03:30Z",
+  "content_version": 38,
+  "total_chars": 3577,
+  "truncated": true
+}

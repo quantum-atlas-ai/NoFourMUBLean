@@ -1,0 +1,157 @@
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+
+namespace QuantumAlgorithm.Papers.McNultyWeigert2012
+
+set_option maxHeartbeats 8000000 in
+/-- Exact polynomial refutation for the fixed canonical product triple.
+    Generated discovery is untrusted; every identity is checked by Lean. -/
+theorem canonical_polynomial_obstruction
+    (w a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 : ℂ)
+    (hw : w ^ 2 + w + 1 = 0)
+    (h0 : a1*b1 - 1 = 0)
+    (h1 : a2*b2 - 1 = 0)
+    (h2 : a3*b3 - 1 = 0)
+    (h3 : a4*b4 - 1 = 0)
+    (h4 : a5*b5 - 1 = 0)
+    (h5 : a1*b2 + a2 + a3*b4 + a4*b5 + a5*b3 + b1 = 0)
+    (h6 : a1 + a2*b1 + a3*b5 + a4*b3 + a5*b4 + b2 = 0)
+    (h7 : a1*b4 + a2*b5 + a3 + a4*b1 + a5*b2 + b3 = 0)
+    (h8 : a1*b5 + a2*b3 + a3*b1 + a4*b2 + a5 + b4 = 0)
+    (h9 : a1*b3 + a2*b4 + a3*b2 + a4 + a5*b1 + b5 = 0)
+    (h10 : a1*b2 - a2*w - a2 + a3*b4*w + a4*b5 - a5*b3*w - a5*b3 + b1*w = 0)
+    (h11 : -a1*w - a1 + a2*b1 + a3*b5*w - a4*b3*w - a4*b3 + a5*b4 + b2*w = 0)
+    (h12 : a1*b4 + a2*b5 - a3 - a4*b1 - a5*b2 + b3 = 0)
+    (h13 : a1*b5 - a2*b3*w - a2*b3 - a3*b1*w - a4*b2 + a5*w + a5 + b4*w = 0)
+    (h14 : -a1*b3*w - a1*b3 + a2*b4 - a3*b2*w + a4*w + a4 - a5*b1 + b5*w = 0) : False := by
+  have h15 : a1*b2 + a2 + a3*b4 + a4*b5 + a5*b3 + b1 = 0 := by
+    linear_combination (1) * h5
+  have h16 : a1 + a2*b1 + a3*b5 + a4*b3 + a5*b4 + b2 = 0 := by
+    linear_combination (1) * h6
+  have h17 : a1*b4 + a2*b5 + a3 + a4*b1 + a5*b2 + b3 = 0 := by
+    linear_combination (1) * h7
+  have h18 : a1*b5 + a2*b3 + a3*b1 + a4*b2 + a5 + b4 = 0 := by
+    linear_combination (1) * h8
+  have h19 : a1*b3 + a2*b4 + a3*b2 + a4 + a5*b1 + b5 = 0 := by
+    linear_combination (1) * h9
+  have h21 : a2 - a3*b4*w + a5*b3 - b1*w = 0 := by
+    linear_combination (1/3 - w/3) * h5 + (w/3 - 1/3) * h10 + (a2/3 - a3*b4/3 + a5*b3/3 - b1/3) * hw
+  have h23 : a1 - a3*b5*w + a4*b3 - b2*w = 0 := by
+    linear_combination (1/3 - w/3) * h6 + (w/3 - 1/3) * h11 + (a1/3 - a3*b5/3 + a4*b3/3 - b2/3) * hw
+  have h25 : a1*b4 + a2*b5 + b3 = 0 := by
+    linear_combination (1/2) * h7 + (1/2) * h12
+  have h27 : -2*a1*b5*w/3 - a1*b5/3 + a2*b3*w/3 + 2*a2*b3/3 + a4*b2 - a5*w - 2*b4*w/3 + 2*b4/3 = 0 := by
+    linear_combination (1/3 - w/3) * h8 + (-w/3 - 2/3) * h13 + (-a2*b3/3 - a3*b1/3 + a5/3 + b4/3) * hw
+  have h29 : -a1*b3*w/3 + a1*b3/3 + 2*a2*b4*w/3 + 4*a2*b4/3 + a3*b2 + a4*w + a4 + 2*b5*w/3 + b5/3 = 0 := by
+    linear_combination (w/3 + 2/3) * h9 + (w/3 + 2/3) * h14 + (a1*b3/3 + a3*b2/3 - a4/3 - b5/3) * hw
+  have h37 : a2*b5*w + a2*b5 + a3*b4*b5 + b1*b5 + b3*w + b3 = 0 := by
+    linear_combination (-b3*w - b3) * h4 + (b5*w + b5) * h21 + (a3*b4*b5 + b1*b5) * hw
+  have h40 : a1*b3*b5 - a2*b4*b5*w - a2*b4*b5 - 2*a4*b5*w - a4*b5 - b1*w + b1 - 2*b5 ^ 2*w = 0 := by
+    linear_combination (b1*w - b1) * h4 + (-b5*w + b5) * h19 + (b5*w - b5) * h29 + (a1*b3*b5/3 - 2*a2*b4*b5/3 - a4*b5 - 2*b5 ^ 2/3) * hw
+  have h43 : -2*a2*b5*w - 2*a2*b5 - b1*b5 + b2*b4 - b3*w - b3 = 0 := by
+    linear_combination (-b3*w - b3) * h3 + (b4*w + b4) * h23 + (-w - 1) * h25 + (-1) * h37 + (a3*b4*b5 + b2*b4) * hw
+  have h46 : -a1*w - 2*a1 + 2*a2*a4*b5*w + 4*a2*a4*b5 + a2*b3*b4 + a2*b5 ^ 2*w + a2*b5 ^ 2 + 2*a3*b5*w - 2*a3*b5 - 2*a5*b4*w - a5*b4 + 2*b2*w - 2*b2 + b3*b5*w + b3*b5 - 2*b4 ^ 2*w = 0 := by
+    linear_combination (-b2*w + b2) * h4 + (b5*w - b5) * h17 + (-w - 2) * h23 + (2*b5) * h25 + (-b4*w + b4) * h27 + (a4*w - a4) * h43 + (-2*a1*b4*b5/3 + 2*a2*a4*b5 + a2*b3*b4/3 - a3*b5 + a4*b3 - a5*b4 - b2 - 2*b4 ^ 2/3) * hw
+  have h49 : -a1/2 + a2*a4*b5 + a3*b5*w + 3*b2*w/2 = 0 := by
+    linear_combination (-b2*w/2) * h3 + (-b5*w/6 - b5/3) * h25 + (b4*w/2) * h27 + (1/6 - w/6) * h46 + (a1*b4*b5/3 - a1/6 + a2*a4*b5/3 - a2*b3*b4/6 + a2*b5 ^ 2/6 + a3*b5/3 + a5*b4/6 + b2/3 + b3*b5/6) * hw
+  have h52 : -a1*b5 ^ 2 + a2*a3*b5*w + 2*a2*a3*b5 + a2*b3*b5*w + a2*b4 ^ 2 + b3 ^ 2*w/2 + w/2 + 1 = 0 := by
+    linear_combination (-w/2 - 1) * h2 + (-w/2 - 1) * h3 + (w/2 + 1) * h4 + (b5*w/2 - b5/2) * h18 + (b3*w/2) * h25 + (-b5*w/2 + b5/2) * h27 + (-b4*w/2 + b4/2) * h29 + (a3*w/2 - a3/2) * h43 + (-a1*b3*b4/6 - a1*b5 ^ 2/3 + a2*a3*b5 + a2*b3*b5/6 + a2*b4 ^ 2/3 + a3*b3/2 + a4*b4/2 - a5*b5/2) * hw
+  have h61 : a3*b4 ^ 2 + b1*b4 + b2*b3*w = 0 := by
+    linear_combination (-b5*w) * h1 + (b5*w) * h3 + (-b4*w) * h15 + (b4*w) * h21 + (b2*w) * h25 + (a3*b4 ^ 2 + b1*b4) * hw
+  have h64 : a2 - b1*w = 0 := by
+    linear_combination (b1*w) * h3 + (-2*a2 + b1*w) * h4 + (-b4*w) * h17 + (-1) * h21 + (b4*w) * h25 + (a5*w) * h43 + (2*a2*a5*b5 + a5*b3) * hw
+  have h66 : b1*b2 + w + 1 = 0 := by
+    linear_combination (-w - 1) * h1 + (b2*w + b2) * h64 + (b1*b2) * hw
+  have h69 : -a3*b5*w - a5*b4*w - a5*b4 + b1 ^ 2 - b2*w = 0 := by
+    linear_combination (-w - 1) * h16 + (w + 1) * h23 + (b1*w + b1) * h64 + (a3*b5 + b1 ^ 2 + b2) * hw
+  have h72 : a1 - b2*w = 0 := by
+    linear_combination (-2*b2*w) * h4 + (2*b5*w) * h17 + (-2*b5*w) * h25 + (-2) * h49 + (2*a4*b5) * h64
+  have h76 : -a3*b4*w - a4*b5*w - a4*b5 - b1*w + b2 ^ 2 = 0 := by
+    linear_combination (-w - 1) * h15 + (w + 1) * h21 + (b2*w + b2) * h72 + (a3*b4 + b1 + b2 ^ 2) * hw
+  have h79 : a4*b5*w - a4*b5 - b1*b4*b5*w - b1*b4*b5 - b1*w - 2*b1 + b2*b3*b5 - 2*b5 ^ 2 = 0 := by
+    linear_combination (-w - 1) * h40 + (-b4*b5*w) * h64 + (b3*b5*w + b3*b5) * h72 + (-a2*b4*b5 - 2*a4*b5 - b1*b4*b5 - b1 + b2*b3*b5 - 2*b5 ^ 2) * hw
+  have h86 : b1*b4 ^ 2 + b2*b5 ^ 2 + b3 ^ 2/2 - b4*b5*w - 3*w - 3/2 = 0 := by
+    linear_combination (2*w + 1) * h4 + (-b5*w - 2*b5) * h18 + (b5*w + 2*b5) * h27 + (-w - 1) * h52 + (2*a3*b5*w + a3*b5 + b4 ^ 2*w + b4 ^ 2) * h64 + (b5 ^ 2*w + b5 ^ 2) * h72 + (2*a1*b5 ^ 2/3 + a2*a3*b5 + 2*a2*b3*b5/3 + 2*a3*b1*b5 + a5*b5 + b1*b4 ^ 2 + b2*b5 ^ 2 + b3 ^ 2/2 + 2*b4*b5/3 + 1/2) * hw
+  have h89 : a5*b4*w - a5*b4 + b1*b3*b4 + b1*b5 ^ 2*w + b1*b5 ^ 2 - b2*w - 2*b2 - b3*b5*w - 2*b4 ^ 2 = 0 := by
+    linear_combination (2*b2*w + 4*b2) * h4 + (-2*b5*w - 4*b5) * h17 + (2*b5*w - 2*b5) * h43 + (-w - 1) * h46 + (4*a4*b5*w + 2*a4*b5 + b3*b4*w + b3*b4 - b5 ^ 2*w - 4*b5 ^ 2) * h64 + (2*b4*b5*w + 4*b4*b5 - 2*w - 1) * h72 + (-a1 + 2*a2*a4*b5 + 5*a2*b5 ^ 2 + 2*a3*b5 + 4*a4*b1*b5 - 2*a5*b4 + b1*b3*b4 - b1*b5 ^ 2 + 2*b2*b4*b5 + 3*b3*b5 - 2*b4 ^ 2) * hw
+  have h95 : -2*a3*b4*w - a3*b4 - 3*a4*b5*w - 6*a4*b5 + b1*b3 ^ 2 - 4*b1*b4*b5*w - 4*b1*w - 2*b1 - 2*b3*b4 - 5*b5 ^ 2*w - 5*b5 ^ 2 = 0 := by
+    linear_combination (1 - w) * h21 + (b2*w + 2*b2) * h23 + (-b3*w - 2*b3) * h27 + (b5*w - b5) * h29 + (b3 ^ 2*w + b3 ^ 2 + 2*b4*b5 + w - 1) * h64 + (-b2*w - 2*b2 - 2*b3*b5*w) * h72 + (2*w + 2) * h79 + (-a1*b3*b5/3 + a2*b3 ^ 2/3 - 2*a2*b4*b5/3 + a3*b2*b5 - a3*b4 - 3*a4*b5 - a5*b3 + b1*b3 ^ 2 + 2*b1*b4*b5 + 2*b1 - 2*b2*b3*b5 - 2*b3*b4/3 - 2*b5 ^ 2/3) * hw
+  have h98 : 2*a3*b5*w + a3*b5 + 2*a5*b4*w + 4*a5*b4 - 2*b1*b5 ^ 2*w + b2*b3 ^ 2 + 2*b2*w + b2 - b3*b5 + 4*b4 ^ 2*w + 4*b4 ^ 2 = 0 := by
+    linear_combination (2*b2*w + b2) * h2 + (w - 1) * h23 + (-2*b3*w - b3) * h29 + (2*b3*b4*w) * h64 + (b3 ^ 2*w + b3 ^ 2 - w + 1) * h72 + (-2*w - 2) * h89 + (-2*a1*b3 ^ 2/3 + 4*a2*b3*b4/3 + a3*b5 + 2*a4*b3 + 2*a5*b4 + 2*b1*b3*b4 + 2*b1*b5 ^ 2 + b2*b3 ^ 2 - 2*b2 - 2*b3*b5/3) * hw
+  have h101 : a3*b5*w/3 - a3*b5/3 + 5*a5*b4*w/3 + 5*a5*b4/6 + b1*b5 ^ 2 + b2*w/2 - b2/2 - b3*b5*w/2 - b3*b5/2 + 3*b4 ^ 2*w/2 = 0 := by
+    linear_combination (-b2*w/3 - b2/6) * h2 + (-b2*w/6 - b2/3) * h4 + (b5*w/6 + b5/3) * h17 + (b4*w/6 + b4/3) * h18 + (b3*w/3 + b3/6) * h19 + (-b1*w/3 - b1/6) * h21 + (-2*w/3 - 1/3) * h23 + (-a4*w/6 - a4/3 - b5*w/3 + b5/3) * h43 + (-2*a4*b5*w/3 - a4*b5/3 + b1*w/3 + b1/6 - b3*b4*w/2 - b3*b4/2 + b5 ^ 2*w/2 + b5 ^ 2) * h64 + (-b3 ^ 2*w/3 - b3 ^ 2/6 - b4*b5*w/3 - 2*b4*b5/3 + 2*w/3 + 1/3) * h72 + (1/2) * h89 + (w/6 + 1/3) * h98 + (-a2*a4*b5/3 - 2*a2*b5 ^ 2/3 - a3*b1*b4/3 - a3*b5 - 2*a4*b1*b5/3 - a4*b3/6 - a5*b4/3 - b1*b3*b4/2 + 5*b1*b5 ^ 2/6 - b2*b3 ^ 2/3 - b2*b4*b5/3 - b2/3 - b3*b5/3 - 2*b4 ^ 2/3) * hw
+  have h105 : -a3*b4*w/3 + a3*b4/3 - 5*a4*b5*w/3 - 5*a4*b5/6 + b1*b4*b5 - b1*w/2 + b1/2 - b3*b4*w/2 - b3*b4/2 - 3*b5 ^ 2*w/2 = 0 := by
+    linear_combination (-b1*w/6 + b1/6) * h2 + (b3*w/6 - b3/6) * h18 + (1/6 - w/6) * h21 + (-b2*w/6 + b2/6) * h23 + (b5*w/3 + b5/6) * h29 + (-b3 ^ 2*w/6 + b3 ^ 2/6 - b4*b5*w/3 + w/6 - 1/6) * h64 + (b2*w/6 - b2/6 - b3*b5*w/3) * h72 + (w/3 + 1/3) * h79 + (w/3 + 1/6) * h95 + (a1*b3*b5/9 - 2*a2*b4*b5/9 - a3*b2*b5/6 + a3*b4/2 + a4*b5/3 - b1*b3 ^ 2/6 + 4*b1*b4*b5/3 + 5*b1/3 - b2*b3*b5/3 + 13*b5 ^ 2/9) * hw
+  have h115 : 2*a3*b5*w + 2*a3*b5 + a5*b4 + b2*w + b2 - b3*b5*w/3 + b3*b5/3 + b4 ^ 2*w/3 + 2*b4 ^ 2/3 = 0 := by
+    linear_combination (-4*b2*w/3 - 2*b2/3) * h4 + (4*b5*w/3 + 2*b5/3) * h17 + (2*b4*w/3) * h18 + (2/3) * h23 + (-2*a4*w/3 + 4*b5*w/3 + 2*b5) * h43 + (4*a4*b5/3 - 2*b3*b4*w/3 + 8*b5 ^ 2*w/3 + 2*b5 ^ 2/3) * h64 + (-2*b2/3) * h66 + (2*w/3) * h69 + (-2*b4*b5*w - 2*b4*b5/3 - 2/3) * h72 + (2*b1/3) * h76 + (2*w/3 + 2/3) * h89 + (-4*w/3 - 2/3) * h101 + (-4*a2*a4*b5/3 + 8*a2*b5 ^ 2/3 + 10*a3*b5/9 - 2*a4*b3/3 + 20*a5*b4/9 - 2*b1*b3*b4/3 + 2*b1*b5 ^ 2 - 2*b2*b4*b5 + 2*b2 + 4*b3*b5/3 + 2*b4 ^ 2) * hw
+  have h121 : -2*b1*b4*w - b1*b4 + 2*b2*b3*w + 4*b2*b3 - b3 ^ 2*b5*w + b3*b4 ^ 2 + 2*b5*w + 4*b5 = 0 := by
+    linear_combination (-2*b5*w - 4*b5) * h2 + (b4*w - b4) * h21 + (-2*w - 1) * h61 + (-b4*w + b4) * h64 + (-b3*w + b3) * h115 + (2*a3*b3*b5 + a3*b4 ^ 2 + 3*b2*b3 - b3 ^ 2*b5/3 + b3*b4 ^ 2/3) * hw
+  have h124 : a3*b4 - a4*b5*w/4 + b1/2 - 2*b3*b4*w/3 - b3*b4/3 - b5 ^ 2*w/12 + b5 ^ 2/12 = 0 := by
+    linear_combination (-b1/4) * h4 + (w/4 + 1/4) * h21 + (b5*w/2 + b5/2) * h29 + (a5/4 + b4*w/12 + b4/6) * h43 + (a5*b5*w/2 + a5*b5/2 - b4*b5*w/3 - b4*b5/6 - w/4 - 1/4) * h64 + (-b3*b5*w/6 - b3*b5/3) * h72 + (w/4 + 1/4) * h76 + (1/4 - w/4) * h79 + (w/2 + 1) * h105 + (-b2/4) * h115 + (a1*b3*b5/6 - a2*b4*b5/6 + 2*a3*b4/3 + 5*a4*b5/6 + a5*b1*b5/2 - 7*b1*b4*b5/12 + b1/4 - b2*b3*b5/6 + b3*b4/3 + 5*b5 ^ 2/12) * hw
+  have h127 : a4*b5 ^ 2*w/4 + a4*b5 ^ 2/2 + b1*b5*w + b1*b5/2 + b3*b4*b5 - b3*w + b3 + b5 ^ 3*w/4 + b5 ^ 3/4 = 0 := by
+    linear_combination (-2*w - 1) * h37 + (b5*w - b5) * h64 + (2*b5*w + b5) * h124 + (2*a2*b5 + a4*b5 ^ 2/2 + b1*b5 + 4*b3*b4*b5/3 + 2*b3 + b5 ^ 3/6) * hw
+  have h130 : -b1*b4*w/2 + b1*b4/2 + 2*b2*b3*w + b2*b3 + b3 ^ 2*b5 - b4*b5 ^ 2*w/4 + 7*b5*w/2 + 7*b5/4 = 0 := by
+    linear_combination (b5*w/2 + b5/4) * h3 + (w - 1) * h61 + (w + 1) * h121 + (-b4*w + b4) * h124 + (-a4*b4*b5/4 + 2*b1*b4 - 3*b2*b3 + b3 ^ 2*b5 - 2*b3*b4 ^ 2/3 - b4*b5 ^ 2/12 - 2*b5) * hw
+  have h136 : b1*b3*b5 + 8*b2*b5 ^ 2*w/7 + 8*b2*b5 ^ 2/7 - 4*b3 ^ 2*w/7 - 4*b3 ^ 2/7 + 6*b4*b5/7 - w + 1 = 0 := by
+    linear_combination (4*w/7 - 4/7) * h2 + (5*w/7 - 5/7) * h4 + (-8*b5*w/7 - 4*b5/7) * h18 + (9*b5*w/7 + 6*b5/7) * h27 + (8*a3*w/7 + 4*a3/7 + 4*b3/7) * h43 + (8*a3*b5*w/7 - 8*a3*b5/7 + 11*b3*b5*w/7 + 11*b3*b5/7) * h64 + (4*w/7 + 2/7) * h66 + (9*b5 ^ 2*w/7) * h72 + (-8*b2*w/7 - 4*b2/7) * h124 + (6*a1*b5 ^ 2/7 + 16*a2*a3*b5/7 - 3*a2*b3*b5/7 + 8*a3*b1*b5/7 + 8*a3*b3/7 - 2*a4*b2*b5/7 + 9*a5*b5/7 + 11*b1*b3*b5/7 - 16*b2*b3*b4/21 + 25*b2*b5 ^ 2/21 + 6*b4*b5/7 - 4/7) * hw
+  have h139 : b2*b5 ^ 2 + 5*b3 ^ 2/4 + b4*b5*w = 0 := by
+    linear_combination (7*w/12 + 7/6) * h2 + (7/12 - 7*w/12) * h3 + (35*w/12 + 7/3) * h4 + (-7*b5*w/12 - 35*b5/12) * h18 + (7*b4*w/12 - 7*b4/12) * h19 + (7*b5*w/12 + 35*b5/12) * h27 + (-7*a3*w/12 + 7*a3/12 + 7*b3*w/6 + 7*b3/12) * h43 + (7*a3*b5*w/6 + 7*a3*b5/3 + 7*b3*b5*w/12 - 7*b4 ^ 2*w/12 + 7*b4 ^ 2/12) * h64 + (-7*w/12 - 7/6) * h66 + (-7*b3*b4*w/12 + 7*b3*b4/12 + 7*b5 ^ 2*w/3 + 7*b5 ^ 2/2) * h72 + (7*w/6) * h86 + (-7*b1*w/12 + 7*b1/12) * h115 + (7*w/6) * h136 + (7*a1*b5 ^ 2/18 - 7*a2*a3*b5/6 + 77*a2*b3*b5/36 + 7*a3*b1*b5/3 - 7*a3*b3/12 + 7*a5*b5/12 + 7*b1*b2/12 + 7*b1*b3*b5/18 - 7*b1*b4 ^ 2/18 - 7*b2*b3*b4/12 + b2*b5 ^ 2 + 11*b3 ^ 2/6 + 14*b4*b5/9 + 21/4) * hw
+  have h142 : a3*b5 - 4*b3*b5*w/3 - 2*b3*b5/3 = 0 := by
+    linear_combination (-4*b2*w/3 - 5*b2/3) * h4 + (4*b5*w/3 + 5*b5/3) * h17 + (4*b4*w/3 + 4*b4/3) * h18 + (-4*w/3) * h23 + (-4*a4*w/3 - 4*a4/3 - b5*w/3 + 8*b5/3) * h43 + (-8*a4*b5*w/3 - 4*b3*b4*w/3 - 4*b3*b4/3 + 4*b5 ^ 2*w + 13*b5 ^ 2/3) * h64 + (2*w/3 + 2/3) * h69 + (-8*b4*b5*w/3 - 3*b4*b5 + 4*w/3) * h72 + (16/9 - 4*w/9) * h89 + (-5*w/3 - 10/3) * h101 + (5*w/6) * h115 + (-4*b1*w/3 - 4*b1/3) * h124 + (-8*a2*a4*b5/3 - 2*a2*b5 ^ 2/3 - 16*a3*b5/9 - 3*a4*b1*b5 - 4*a4*b3/3 + 35*a5*b4/9 - 20*b1*b3*b4/9 + 13*b1*b5 ^ 2/3 - 8*b2*b4*b5/3 + 2*b2/9 - 4*b3*b5/3 + 20*b4 ^ 2/9) * hw
+  have h148 : a4*b5 ^ 2 + 2*b1*b5*w + 2*b1*b5 - 2*b3*w + b5 ^ 3*w/3 + 2*b5 ^ 3/3 = 0 := by
+    linear_combination (2*b5*w + 2*b5) * h124 + (2/3 - 2*w/3) * h127 + (-2*b4*w - 2*b4) * h142 + (2*a4*b5 ^ 2/3 + 2*b1*b5/3 - 4*b3*b4*b5/3 - 2*b3/3 + b5 ^ 3/3) * hw
+  have h151 : 2*b1*b4*w + 4*b1*b4 + 4*b2*b3*w - 4*b2*b3 + b4*b5 ^ 2 + 5*b5*w - 5*b5 = 0 := by
+    linear_combination (2*b5*w - 2*b5) * h2 + (4*w + 4) * h130 + (-2*b3*w + 2*b3) * h142 + (2*b1*b4 - 8*b2*b3 - 8*b3 ^ 2*b5/3 + b4*b5 ^ 2 - 14*b5) * hw
+  have h154 : -3*a4*b5*w/10 - 3*a4*b5/5 - 16*b1*w/5 - 8*b1/5 + b3*b4 + b5 ^ 2*w/10 + b5 ^ 2/10 = 0 := by
+    linear_combination (6*b5*w/5 - 6*b5/5) * h29 + (12*b4*b5/5) * h64 + (-6*b3*b5*w/5) * h72 + (18*w/5 + 18/5) * h79 + (6*w) * h105 + (-4*w - 2) * h124 + (-6*b2*w/5 + 6*b2/5) * h142 + (2*a1*b3*b5/5 - 4*a2*b4*b5/5 + 2*a3*b4 + 21*a4*b5/5 + 18*b1*b4*b5/5 + 33*b1/5 - 14*b2*b3*b5/5 + b3*b4/3 + 118*b5 ^ 2/15) * hw
+  have h157 : -5*b1*b5*w/2 - 5*b1*b5 - b3*w/2 - b3/4 + b5 ^ 3 = 0 := by
+    linear_combination (5*w/2) * h127 + (11/8 - 11*w/8) * h148 + (-5*b5*w/2) * h154 + (-11*a4*b5 ^ 2/8 - 31*b1*b5/4 - b3/4 + b5 ^ 3/12) * hw
+  have h160 : b3 ^ 2 + 6*b4*b5*w/7 + 8*w/7 + 4/7 = 0 := by
+    linear_combination (4*w/7 + 2/7) * h4 + (-2*b5*w/7 - 4*b5/7) * h18 + (2*b5*w/7 + 4*b5/7) * h27 + (2*b3*b5/7) * h64 + (4*b5 ^ 2*w/7 + 4*b5 ^ 2/7) * h72 + (6*w/7) * h136 + (20/49) * h139 + (2*b1*w/7 + 4*b1/7) * h142 + (4*a1*b5 ^ 2/21 - 2*a2*b3*b5/21 + 2*a5*b5/7 + 8*b1*b3*b5/21 - 20*b2*b5 ^ 2/49 + 24*b3 ^ 2/49 + 4*b4*b5/21 + 6/7) * hw
+  have h163 : -b1*b4*w/2 - b1*b4/2 + b2*b3 + 61*b5/48 = 0 := by
+    linear_combination (7*w/36 + 7/72) * h130 + (-31*w/288 - 31/144) * h151 + (-7*b5*w/36 - 7*b5/72) * h160 + (5*b1*b4/16 + b2*b3/24 + 31*b4*b5 ^ 2/144 + 23*b5/288) * hw
+  have h166 : a4*b5 + 7*b1*w/6 + 7*b1/6 + 617*b5 ^ 2*w/432 + 617*b5 ^ 2/216 = 0 := by
+    linear_combination (-5*w/9 - 10/9) * h79 + (-5*w/9 - 5/18) * h105 + (5*w/18 + 5/18) * h124 + (5/108 - 5*w/108) * h154 + (5*b5*w/9 + 10*b5/9) * h163 + (-5*a3*b4/27 - 17*a4*b5/54 - 5*b1*b4*b5/18 - 53*b1/54 - 5*b3*b4/54 - 29*b5 ^ 2/36) * hw
+  have h169 : b1*b5 + 13*b3*w/34 + 13*b3/34 = 0 := by
+    linear_combination (288*w/2125) * h148 + (946*w/6375 - 946/6375) * h157 + (-288*b5*w/2125) * h166 + (329*b1*b5/1275 + 2201*b3/6375 + 946*b5 ^ 3/6375) * hw
+  have h178 : -1416*b1*w/25043 - 2832*b1/25043 + b5 ^ 2 = 0 := by
+    linear_combination (-9792*w/25043 - 9792/25043) * h105 + (3264*w/25043 + 6528/25043) * h124 + (-5376*w/25043) * h154 + (44784/125215 - 44784*w/125215) * h166 + (9792*b4*w/25043 + 9792*b4/25043) * h169 + (-3264*a3*b4/25043 - 85584*a4*b5/125215 - 58248*b1/125215 - 6464*b3*b4/25043 - 16289*b5 ^ 2/375645) * hw
+  have h181 : b3 = 0 := by
+    linear_combination (-25043*w/25704 - 25043/51408) * h157 + (-7199*w/2016) * h169 + (25043*b5*w/25704 + 25043*b5/51408) * h178 + (-7199*b1*b5/3024 + 180589*b3/205632) * hw
+  have h184 : b1 = 0 := by
+    linear_combination (25043*w/44013 + 25043/88026) * h154 + (75129*w/293420) * h166 + (3330719/8450496 - 3330719*w/8450496) * h178 + (-25043*b4*w/44013 - 25043*b4/88026) * h181 + (25043*a4*b5/146710 + 440061*b1/293420 - 17855659*b5 ^ 2/42252480) * hw
+  have h187 : b4*b5 - 2*w/3 + 2/3 = 0 := by
+    linear_combination (-7*w/6 - 7/6) * h160 + (7*b3*w/6 + 7*b3/6) * h181 + (b4*b5 + 4/3) * hw
+  have h190 : b5 = 0 := by
+    linear_combination (48/61) * h163 + (-48*b2/61) * h181 + (24*b4*w/61 + 24*b4/61) * h184
+  have h193 : (1 : ℂ) = 0 := by
+    linear_combination (w/2 + 1) * h187 + (-b4*w/2 - b4) * h190 + (1/3) * hw
+  norm_num at h193
+
+end QuantumAlgorithm.Papers.McNultyWeigert2012
+
+namespace QuantumAlgorithm.Papers.McNultyWeigert2012
+
+set_option maxHeartbeats 8000000 in
+/-- Fourier inversion converts actual overlap equations to the sparse refutation. -/
+theorem canonical_norm_obstruction
+    (w ii a1 a2 a3 a4 a5 b1 b2 b3 b4 b5 : ℂ)
+    (hw : w ^ 2 + w + 1 = 0) (hii : ii ^ 2 + 1 = 0)
+    (h0 : a1*b1 - 1 = 0)
+    (h1 : a2*b2 - 1 = 0)
+    (h2 : a3*b3 - 1 = 0)
+    (h3 : a4*b4 - 1 = 0)
+    (h4 : a5*b5 - 1 = 0)
+    (f0 : (a1 + a2 + a3 + a4 + a5 + 1)*(b1 + b2 + b3 + b4 + b5 + 1) - 6 = 0)
+    (f1 : (-a1*w - a1 + a2*w + a3 - a4*w - a4 + a5*w + 1)*(b1*w - b2*w - b2 + b3 + b4*w - b5*w - b5 + 1) - 6 = 0)
+    (f2 : (a1*w - a2*w - a2 + a3 + a4*w - a5*w - a5 + 1)*(-b1*w - b1 + b2*w + b3 - b4*w - b4 + b5*w + 1) - 6 = 0)
+    (f3 : (a1 + a2 - a3 - a4 - a5 + 1)*(b1 + b2 - b3 - b4 - b5 + 1) - 6 = 0)
+    (f4 : (-a1*w - a1 + a2*w - a3 + a4*w + a4 - a5*w + 1)*(b1*w - b2*w - b2 - b3 - b4*w + b5*w + b5 + 1) - 6 = 0)
+    (f5 : (a1*w - a2*w - a2 - a3 - a4*w + a5*w + a5 + 1)*(-b1*w - b1 + b2*w - b3 + b4*w + b4 - b5*w + 1) - 6 = 0)
+    (g0 : (-a1*w - a1 - a2*w - a2 - a3*ii + a4*ii*w + a4*ii + a5*ii*w + a5*ii + 1)*(b1*w + b2*w + b3*ii + b4*ii*w + b5*ii*w + 1) - 6 = 0)
+    (g1 : (a1*w + a2 - a3*ii - a4*ii*w - a5*ii + 1)*(-b1*w - b1 + b2 + b3*ii - b4*ii*w - b4*ii + b5*ii + 1) - 6 = 0)
+    (g2 : (a1 + a2*w - a3*ii - a4*ii - a5*ii*w + 1)*(b1 - b2*w - b2 + b3*ii + b4*ii - b5*ii*w - b5*ii + 1) - 6 = 0)
+    (g3 : (-a1*w - a1 - a2*w - a2 + a3*ii - a4*ii*w - a4*ii - a5*ii*w - a5*ii + 1)*(b1*w + b2*w - b3*ii - b4*ii*w - b5*ii*w + 1) - 6 = 0)
+    (g4 : (a1*w + a2 + a3*ii + a4*ii*w + a5*ii + 1)*(-b1*w - b1 + b2 - b3*ii + b4*ii*w + b4*ii - b5*ii + 1) - 6 = 0)
+    (g5 : (a1 + a2*w + a3*ii + a4*ii + a5*ii*w + 1)*(b1 - b2*w - b2 - b3*ii - b4*ii + b5*ii*w + b5*ii + 1) - 6 = 0) : False := by

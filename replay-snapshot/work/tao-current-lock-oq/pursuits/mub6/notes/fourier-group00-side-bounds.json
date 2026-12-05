@@ -1,0 +1,261 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "generator": "pursuits/mub6/experiments/export_fourier_side_bounds.py",
+  "scope": "Strict lower bound on the signed 24-mode sine expression across each full source coordinate box.",
+  "seeds": {
+    "2346": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2346Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "3e7851cab94e9441ca36e66d0e4f555d7c7a0faf6abb48a5b7a84f2957223c7d",
+        "olean_sha256": "ad8f6d82ad9392707d6e6a1f56acead736f7210d67418189ac688364161f8cc9",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2346Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "e26bf49a9cdc5098d52b6cf33924ec8c34d16989fed23f4c3093869bd20eb42d",
+        "olean_sha256": "6693f587a3e892e7cb52c5acce466957abcf990a718083172c886eb45ecbeec0",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2569": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2569Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "45e7ec51595c7b40f46917a387d1773017670820d0f99ba674279bb1e9e9be94",
+        "olean_sha256": "cd9669ada45b626b23e3da6a1839ef6e2ee36b6ae60f1d45bd7477fa9f4b117c",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2569Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "24ebb837766cb77c91c01c109d0948f1bf91797eb9f2026d575fb07cd4a94c96",
+        "olean_sha256": "8602149721f3c3dcf472c23b97118b2f76926638b21a8c1c926ce83638900b01",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2598": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2598Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "06733149b8767d2d1746f84a6ab2a3aa077f55dc93220801cc81881e167cda07",
+        "olean_sha256": "611caefb1ff83f38733ae504246aac1a1e9ec9ece08ea944ea5d1eb9f6593f57",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2598Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "2319b210bee56bb013e5776690c41b2d2393c77201b607b444a88dad1223ac65",
+        "olean_sha256": "0b3f047ec6b348161fa3c6eb300c602867d521fb82acd4cb963ca114606aa6aa",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2634": {
+      "Right": {
+        "theorem": "MUB6Joint.SideSigns.Seed2634Right.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "6a640d63357f9b97bd4d4b781cee76b3970f37650342df1c430dfa8d89e8adb7",
+        "olean_sha256": "280132c9d0a34f8e93a8d3a4486813961c51318beb96e37a9d0a7f3aca4513e1",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "Lower": {
+        "theorem": "MUB6Joint.SideSigns.Seed2634Lower.bound",
+        "modes": 24,
+        "coordinates": 13,
+        "lower_bound": "1/20",
+        "source_sha256": "ea217cbe98eb7e242623f5488cf4d1bb030268491c1e02086f8199be01614cb8",
+        "olean_sha256": "adda24d772d92fdde7bd672a1ecea815646668ccf30aa94ab6aefb788c4d1688",
+        "enclosure_object_sha256": "d16cb1f42e1bcdb0419d4402255ef9de29115580da6f88a5ec216db123edd237",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "physical_signature_2346": {
+    "theorem": "MUB6Joint.SideSigns.physical2346",
+    "source": "pursuits/mub6/formalization/joint/MUB6Joint/SideSigns/Seed2346.lean",
+    "source_sha256": "8d2cfa45195941a3f8bd9d6f6b1f57eb4b7ca3b05eae0b0c1d56beb101089ab4",
+    "olean_sha256": "d831ec56cae0ba77fea29d627e946aa7f85a233310439437966ba5eaf7914181",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement": "The imaginary part of the physical dephased signature exceeds 1/20 on the right and is less than -1/20 below throughout the released tangent/normal box."
+  },
+  "native_signature_and_four_source_domains": {
+    "Native": {
+      "axioms": {
+        "MUB6Joint.SideSigns.original_signature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.SideSigns.matched_from_physical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.SideSigns.raw_side": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "9ce6ce58ae8241197e4d7663bebf2c1a335fa7d9b76794dceccc6e006c02a27b",
+      "olean_sha256": "ea4167327d2cfd971a3812aef8a24c772aa96a592f3baff5d325f3b57a7149e3",
+      "imports": {
+        "MUB6Joint.SideSigns.Physical": "9f21f0bdf1e2a12a08aeea0b1f1641af5e1ab1b57fcdd5cf3bc156217e1f2c22",
+        "MUB6Joint.Mixed.FourierChecked": "34204ffcdcc35a65a43af7fe647c396df8fc3e46ee65ab20200babd0811c83c6"
+      }
+    },
+    "Pilot": {
+      "axioms": {
+        "MUB6Joint.SideSigns.Pilot.signs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "6eeca6100f5256425df0602dd89a1134e95bd8ab8f0cb82f463eeb9dbdd658bf",
+      "olean_sha256": "2e56344a0a663b75d3e6bb32f2cce60288cf99263c4444e99f9307e48f544681",
+      "imports": {
+        "MUB6Joint.SideSigns.Physical": "a8ba92449b8c81644e4b3432c0ba5850dbc7f0c9b7db967489704c862224f4a0",
+        "MUB6Joint.SideSigns.Seed2346Right": "ad8f6d82ad9392707d6e6a1f56acead736f7210d67418189ac688364161f8cc9",
+        "MUB6Joint.SideSigns.Seed2346Lower": "6693f587a3e892e7cb52c5acce466957abcf990a718083172c886eb45ecbeec0",
+        "MUB6Joint.SideSigns.Seed2569Right": "cd9669ada45b626b23e3da6a1839ef6e2ee36b6ae60f1d45bd7477fa9f4b117c",
+        "MUB6Joint.SideSigns.Seed2569Lower": "8602149721f3c3dcf472c23b97118b2f76926638b21a8c1c926ce83638900b01",
+        "MUB6Joint.SideSigns.Seed2598Right": "611caefb1ff83f38733ae504246aac1a1e9ec9ece08ea944ea5d1eb9f6593f57",
+        "MUB6Joint.SideSigns.Seed2598Lower": "0b3f047ec6b348161fa3c6eb300c602867d521fb82acd4cb963ca114606aa6aa",
+        "MUB6Joint.SideSigns.Seed2634Right": "280132c9d0a34f8e93a8d3a4486813961c51318beb96e37a9d0a7f3aca4513e1",
+        "MUB6Joint.SideSigns.Seed2634Lower": "adda24d772d92fdde7bd672a1ecea815646668ccf30aa94ab6aefb788c4d1688"
+      }
+    }
+  },
+  "compiled_consumers": {
+    "MUB6Joint.SideSigns.PilotNative": {
+      "stage": "source_matched_phase",
+      "theorems": {
+        "MUB6Joint.SideSigns.Pilot.matches_in_tube": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "94d1b48d272eaea5bda0cbd9ab060c1beafad62b79b0bffe92cac48e8c9c804c",
+      "olean_sha256": "a488b1625deff95d60afe55f3941fc99ce81a2502e4a1008eb35d6bb2b5b38e1",
+      "actual_imports": {
+        "MUB6Joint.SideSigns.Native": "ea4167327d2cfd971a3812aef8a24c772aa96a592f3baff5d325f3b57a7149e3",
+        "MUB6Joint.SideSigns.Pilot": "5f68477258ae24922c19caf06da906c10d5d9e0fd52344b462e5337eadf35575"
+      }
+    },
+    "MUB6Joint.SideSigns.MatchedCharts": {
+      "stage": "source_matched_phase",
+      "theorems": {
+        "MUB6Joint.SideSigns.Pilot.chart_of_hadamards": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "ed723b0d083b9622981b81f7a2fe32a6437f2f1567e35348b07f0857c98a9f24",
+      "olean_sha256": "6c4c44747b2a462652922da8f111b716e7e7a1cda42a030c6684989297fde8df",
+      "actual_imports": {
+        "MUB6Joint.SideSigns.PilotNative": "a488b1625deff95d60afe55f3941fc99ce81a2502e4a1008eb35d6bb2b5b38e1",
+        "MUB6Joint.Mixed.Group00Charts": "4eeb07c1aa209d11f9559fd5f95e2eb5e2918f8efc04413f0382d98e6da62ec5"
+      }
+    },
+    "MUB6Joint.PilotBox.Envelope": {
+      "source_sha256": "eb8108fa1a26a447a0bac10ce7324c583d24d86cd86452138cd7d07af41139a5",
+      "lake_source_hash": "d46c38a54a0befa1",
+      "olean_sha256": "2b773b1d388821833f63cedf00f8bc47b995108db36bad9250ca24ecefaaed94",
+      "theorems": {
+        "MUB6Joint.PilotBox.Envelope.continue_germ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "scope": "The germ continuation still takes uniform estimates and a certified polar lift."
+    },
+    "MUB6Joint.SideSigns.SourceBridge": {
+      "stage": "source_matched_phase",
+      "theorems": {
+        "MUB6Joint.SideSigns.Pilot.from_source_gram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "source_sha256": "1cbcccec8c459a0b2310834dca3e024aba36d5e1a49ab31cb488ab038eb08762",
+      "olean_sha256": "6be5cfade9034484559101908479381be61a467b7d99b1ccbf5bc0eec2f6b314",
+      "actual_imports": {
+        "MUB6Joint.SideSigns.MatchedCharts": "6c4c44747b2a462652922da8f111b716e7e7a1cda42a030c6684989297fde8df",
+        "MUB6Joint.FirstSeed": "3be0d1d2082a7d27486f18903ab465c32916aeae3db7313293965c8ccc314143"
+      },
+      "cached_imports": [
+        "MUB6Joint.FirstSeed"
+      ],
+      "qatlib_revision": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+      "remaining_hypotheses": [
+        "A real phase matrix throughout each original parameter ball",
+        "Its exact Gram identity and the four corner character identities",
+        "Its strict Frobenius normal error bound at the original normal budget"
+      ]
+    }
+  }
+}

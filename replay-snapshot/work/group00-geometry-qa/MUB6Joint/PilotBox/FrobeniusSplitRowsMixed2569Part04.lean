@@ -1,0 +1,24 @@
+import MUB6Joint.PilotBox.FrobeniusRowDataMixed2569
+import Lean.Elab.Tactic.Decide
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 0
+set_option maxRecDepth 40000
+
+namespace MUB6Joint.PilotBox.FrobeniusSplitRowsMixed2569
+open FrobeniusRowDataMixed2569
+
+theorem row12 : rowMass 12 = 29974971227411890373251457277950037334598870586478253819276382859883190754298617428002625454393051858492699700559205502397847952392706968832112 := by
+  change rowWeights midpoint12 width12 = _
+  decide +kernel
+
+theorem row13 : rowMass 13 = 198814470985163597557559656042601278970448889456790117316268328085994688300903533252646761214197091352849052126608566967150129343549259840924448 := by
+  change rowWeights midpoint13 width13 = _
+  decide +kernel
+
+theorem row14 : rowMass 14 = 349715969747403623454207453216309271828954350415961123006793603336943853786135305633093220284563697563644696629186974412746561818025094588585344 := by
+  change rowWeights midpoint14 width14 = _
+  decide +kernel
+
+end MUB6Joint.PilotBox.FrobeniusSplitRowsMixed2569

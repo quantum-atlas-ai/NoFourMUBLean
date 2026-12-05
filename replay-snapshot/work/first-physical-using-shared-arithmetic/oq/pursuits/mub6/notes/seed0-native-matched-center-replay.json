@@ -1,0 +1,135 @@
+{
+  "native_target": "NoFourMUBs.OQ.FirstTrueCompletion",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.33.0-rc2",
+  "release_archive": {
+    "size": 574905502,
+    "sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c"
+  },
+  "input": {
+    "projected_oq_files": 21,
+    "adapter_sha256": "2cd6bd1174b978a5c97c161993535e60567d03f4e5c33fdcae59e614568a8428",
+    "specified_side_completion_sha256": "22011903ca5f8b261387405747b582aab6531e79ad063ac0feff920714a0efa8"
+  },
+  "runs": [
+    {
+      "id": 18733,
+      "job": 22726,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18733/jobs/22726",
+      "head": "82900e8e94c5f6a379278bd0eb6242115b1fdb69",
+      "completed_at": "2026-12-01T17:47:36Z",
+      "conclusion": "failure",
+      "last_completed_step": "pinned_source_projection",
+      "kernel_started": false,
+      "archive_transfer": {
+        "first_request_bytes": 320844945,
+        "time_limit_seconds": 600,
+        "automatic_retries": 2,
+        "last_error": "curl: (28) Send failure: Broken pipe"
+      }
+    },
+    {
+      "id": 18835,
+      "job": 22920,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18835/jobs/22920",
+      "head": "36274cbb6b24606f2510c0734d4c45cd1b94dc2d",
+      "submitted_at": "2026-12-01T17:48:12Z",
+      "change": "Resume the partial release archive, check its complete byte count and SHA-256, and retain the same mathematical inputs.",
+      "completed_at": "2026-12-01T18:28:54Z",
+      "conclusion": "failure",
+      "last_completed_step": "checkout",
+      "available_memory_mib": 410,
+      "requested_memory_mib": 2048,
+      "archive_transfer_started": false,
+      "kernel_started": false
+    },
+    {
+      "id": 18872,
+      "job": 23285,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18872/jobs/23285",
+      "head": "39b2a4ff028ccda08cd764286a6f57605e746689",
+      "submitted_at": "2026-12-01T19:09:01Z",
+      "shared_archive_source_run": 18848,
+      "zstd_package_sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
+      "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5",
+      "official_source_tree_bootstrap": true,
+      "requested_memory_mib": 2048,
+      "kernel_target": "NoFourMUBs.OQ.FirstTrueCompletion",
+      "download_archive": false,
+      "completed_at": "2026-12-01T19:38:49Z",
+      "conclusion": "failure",
+      "last_completed_step": "exact_origin_checkout",
+      "available_memory_mib": 1198,
+      "archive_verified_by_this_run": false,
+      "kernel_started": false
+    },
+    {
+      "id": 18896,
+      "job": 23453,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18896/jobs/23453",
+      "head": "f0fb381b5fb2e5e89654e7ac2c2dbfc35f2e978e",
+      "submitted_at": "2026-12-01T19:53:35Z",
+      "scope": [
+        "NoFourMUBs.OQ.FirstTrueCompletion",
+        "NoFourMUBs.OQ.FourierRadius",
+        "NoFourMUBs.OQ.FourierAnchorAtZero"
+      ],
+      "source_projection": {
+        "fourier_closure_sha256": "238dc46dcceb9550db328d0efaa2ecdb2e9242bb2a57ad71b6a5016287c11c99",
+        "fourier_local_imports": 74,
+        "fourier_manifest_sha256": "09bd7e77abf371b90ae301942264ede638ffe46675f9f18c9623e1bfc829753a",
+        "fourier_source": "977451a16df46e7e8f57bf5b115f2b2f38fcca32",
+        "lake_manifest_sha256": "7c8b968ef890baf58fb13f45a482d262a358754097a1038968000bd054c522ae",
+        "publisher_head": "827b48379bf52fc0272654afe54f682f7eb77036",
+        "specified_closure_sha256": "7b1244cac00555a339e37fb5250c397f1b53b631034ff797825363223b309fdd",
+        "specified_local_imports": 81,
+        "specified_manifest_sha256": "1bed22dbc6b5193a5b1fd6b0de9db6f49a34ac6507d521ab1ff27081e90ec18f"
+      },
+      "native_resource_limits_mib": {
+        "specified": 2048,
+        "fourier": 3072
+      },
+      "workers": 1,
+      "mathlib_cache_restores_per_project": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "ended_at": "2026-12-01T20:14:57Z",
+      "preflight_memory_mib": 9696,
+      "verified_original_package_pins": 10,
+      "stopping_stage": "qatlib-env prepare rejected the symlinked .lake/packages root before preparing or building any module"
+    },
+    {
+      "id": 18909,
+      "job": 23466,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18909/jobs/23466",
+      "head": "283ccb7c8f63537d346e27a5426796ddc30f26ed",
+      "submitted_at": "2026-12-01T20:21:50Z",
+      "scope": "Same specified and Fourier targets and original two source closure fingerprints as run 18896. The combined project prepares its dependencies in its own real directory under the same private lock.",
+      "status_at_submission": "queued",
+      "status": "completed",
+      "conclusion": "failure",
+      "ended_at": "2026-12-01T20:45:59Z",
+      "preflight_memory_mib": 9197,
+      "private_dependency_directory_verified": true,
+      "stopping_stage": "The supervised dependency resolver required GITEA_HOST when the source forge credential was configured. It stopped before fetching packages or starting Lean."
+    },
+    {
+      "id": 18932,
+      "job": 23490,
+      "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18932/jobs/23490",
+      "head": "debf3ee1d87b260081b8d14b580dff287034ca2f",
+      "submitted_at": "2026-12-01T20:47:51Z",
+      "scope": "Same two scientific source closures, original archive, real private dependency directory and three named targets as runs 18896/18909. The resolver restricts source-forge authentication to git.chenzhaoyun.com.",
+      "status_at_submission": "queued"
+    }
+  ],
+  "shared_toolchain_installation": {
+    "run": 18869,
+    "job": 23282,
+    "verified_archive_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "zstd_version": "1.5.5",
+    "installation_source": "verified-archive",
+    "independent_target": "native Fourier consumer",
+    "conclusion": "installation_succeeded_before_separate_build_admission_failure"
+  }
+}

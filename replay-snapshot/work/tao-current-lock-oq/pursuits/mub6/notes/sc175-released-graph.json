@@ -1,0 +1,26 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ColorCertificate.noTwoReleased",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "d45890e9d150d5da21cfeb37868afabda1747ee4ca2992567f924f5070023fce",
+  "olean_sha256": "7e7338fd0f39662871b82885a87d99e4e244938573e1e354aa2828f75e9775d3",
+  "rows_source_sha256": "efc53649b260c988e6292ffc055ab206ad482502404dabbb65daa8cbd2a899d3",
+  "row_values_reproduced": 818,
+  "imports": {
+    "KernelAtlas.SC175Replay.Data": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+    "NoFourMUBs.StageC.Assembly": "cde9f9b9397788682edbc173c5c99a865c53d418b49f84a9eb56ca38ccabf6a9",
+    "KernelAtlas.X.SC175.ColorCertificate.Six": "5f12df4d25938955c50b658ab88648a48c77cfb9d64ecf0aa0be6fa8426e2cdc",
+    "KernelAtlas.X.SC175.ColorCertificate.SourceRows": "f04201795ac3f53677eeea0e93340aefee154ac41241a453cbbd15d76cea696c",
+    "KernelAtlas.X.SC175.RowValues": "362a42b066465e38f3fe21d92459175103efae20d21757b8ff1fae3ec913e231"
+  },
+  "physical_edge_bounds": "separate continuous proof obligations",
+  "label_count": 408,
+  "portable_target": "KernelAtlas.X.SC175.ColorCertificate.Released",
+  "materializer": "pursuits/mub6/sources/no-four-mubs/materialize_sc175_windows.py",
+  "reproduced_graph_modules": 177,
+  "graph_source_manifest_sha256": "b53f945149dffdab87e5179943d8e174a3499553b16c5adcb1a135b76bfd927f"
+}

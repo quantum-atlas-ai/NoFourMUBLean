@@ -1,0 +1,44 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "oq_scientific_input_commit": "a29ec7e70e",
+  "module_source_sha256": "1adf1f6cf5c8a9fa3a8abe5590c86c32c583cd9d577416b10a7b7d9d6b5be093",
+  "original_strict_true_curvature_source_closure_sha256": "76bbc94ee7a681ddef7d99f9e84481b82062925a47b7ef052bba304324179b00",
+  "checked_concatenated_source_sha256": "6ec7412264346f80c7fde0b7af329a7c32ad86a7f78ae4f3de859708c0657aff",
+  "verification": "Append the unchanged module body to the complete, independently checked true-curvature source dependency closure and elaborate with warnings as errors.",
+  "command": [
+    "qatlib-env",
+    "run",
+    "--jobs",
+    "1",
+    "--lean-threads",
+    "1",
+    "--no-prepare",
+    "--",
+    "lake",
+    "--no-build",
+    "lean",
+    ".lake/oq-first-predictor/ActualOriginCancellation.lean"
+  ],
+  "exit_code": 0,
+  "standard_axioms_only": true,
+  "scope_start_utc": "2026-12-01T19:20:28Z",
+  "scope_finish_utc": "2026-12-01T19:31:59Z",
+  "systemd_cpu_seconds": 637.277,
+  "allow_local_heavy": false,
+  "cold_modules": 0,
+  "supervisor_log_sha256": "9cbfdba57133fd78e2d9fd10ea3db2d9fa5251c80328cd75f32eaf7bec118455",
+  "supervisor_checkpoint": "853ec7c9fef391c6d5003d5eda9360c54d8276b848d0b5ebeece49839a6fd4db",
+  "strict_axiom_audits": {
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstPredictorOrigin.projected_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.FirstPredictorOrigin.projected_acceleration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "hypotheses": "Only the two input real side vectors and their membership in the first prescribed center root balls."
+}

@@ -1,0 +1,69 @@
+{
+  "coarse": {
+    "low": 94579932,
+    "high": 395320068,
+    "rejected": 177521,
+    "remaining": 71311,
+    "first_rejecting_column": [
+      48827,
+      37824,
+      29559,
+      25181,
+      20030,
+      16100
+    ],
+    "rejected_by_first_digit": [
+      14791,
+      14710,
+      14696,
+      14721,
+      14857,
+      14941,
+      14787,
+      14721,
+      14749,
+      14767,
+      14828,
+      14953
+    ]
+  },
+  "levels": [
+    {
+      "level": 12,
+      "visited": 248832,
+      "integer_rejections": 177521,
+      "integer_survivors": 71311,
+      "source_single_survivors": 15063,
+      "source_survivors": 8634,
+      "flags_among_source_single_survivors": 0
+    },
+    {
+      "level": 24,
+      "visited": 276288,
+      "integer_rejections": 187140,
+      "integer_survivors": 89148,
+      "source_single_survivors": 21675,
+      "source_survivors": 6413,
+      "flags_among_source_single_survivors": 0
+    },
+    {
+      "level": 48,
+      "visited": 205216,
+      "integer_rejections": 73694,
+      "integer_survivors": 131522,
+      "source_single_survivors": 47516,
+      "source_survivors": 7224,
+      "flags_among_source_single_survivors": 0
+    },
+    {
+      "level": 96,
+      "visited": 231168,
+      "integer_rejections": 16705,
+      "integer_survivors": 214463,
+      "source_single_survivors": 124040,
+      "source_survivors": 21277,
+      "flags_among_source_single_survivors": 0
+    }
+  ],
+  "source_bins_sha": "e7aa1b9cf4c8ae04"
+}

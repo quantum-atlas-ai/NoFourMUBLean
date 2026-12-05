@@ -1,0 +1,53 @@
+{
+  "scope": "Exact integer replay of the seed-2346 mixed and quartic physical Gram channels",
+  "kernel_validation": "separate queued targets",
+  "seed_id": 2346,
+  "mixed": {
+    "before_projection": {
+      "channels": 30,
+      "columns": 84,
+      "midpoints": 2520,
+      "radii": 2520
+    },
+    "projected_equalities": {
+      "outputs": 21,
+      "columns": 84,
+      "midpoints": 1764,
+      "radii": 1764
+    }
+  },
+  "quartic": {
+    "before_projection": {
+      "channels": 30,
+      "columns": 256,
+      "midpoints": 7680,
+      "radii": 7680
+    },
+    "projected_equalities": {
+      "outputs": 21,
+      "columns": 256,
+      "midpoints": 5376,
+      "radii": 5376
+    },
+    "common_scale": "2057060697678260718644150174950154076497303214450052004585756123365995387097784714334473976166084875375046447435938434983201056420413013526557778877630650416407359987871272862478226775853576740504321755447296",
+    "multipliers": [
+      "779190063942371293016260314480379081594594453346606733423782169371070181516424330938612198888105021217123258597376",
+      "882717431538751982414407887638578089764393734377754853376",
+      "1"
+    ]
+  },
+  "source_sha256": {
+    "stage_factored_mixed_2346.py": "54750e6415a1dbef0e29c60cdfb343d7734dbc005fc625e519a64aa7c850ac41",
+    "stage_factored_quartic_2346.py": "bd0a9e1ac799d2f9dd9223a5d53372e444dc62cce105d1872322506e31db55a6",
+    "/home/agony/.qatlas-lean-lib/tmp/mub6-fourier-sc175-20261204/pursuits/mub6/notes/fourier-group00-tangent-residuals.json": "9fd07296ba7e49bd3e4e06b51be62d051d91bceae13a5ce1a074fdaddab83ac0",
+    "group00-geometry-qa/MUB6Joint/PilotBox/ProjectionChannels.lean": "6ed27c1acfe09a25eb8e8924c9d970bd9fd6626de00725be52ab427f0457ab44",
+    "group00-geometry-qa/MUB6Joint/PilotBox/FactoredTensorEnclosures.lean": "7ea828f66b266815c5eac6521b7fbd6fc248f74c83ff80544580ec5ee5957b30",
+    "group00-geometry-qa/MUB6Joint/PilotBox/MixedChannelData2346.lean": "173c9fe5c83b7250bc369e8aaa80e486692a1ecde9e8460292a76f86ef2f780b",
+    "group00-geometry-qa/MUB6Joint/PilotBox/MixedChannelCheck2346.lean": "62afd70f4ff160a48a9a20521617f353eb43efc6f2d0e32f5e967b244dcc0873",
+    "group00-geometry-qa/MUB6Joint/PilotBox/FactoredMixedBinding2346.lean": "8a94f854294943307070ad5dafbb02657c85d8661264711cb8adbc6a61149e7f",
+    "group00-geometry-qa/MUB6Joint/PilotBox/QuarticChannelData2346.lean": "fb091ff11bb3b5cf89e7603b21398ffdb415afecc76562f096367a00ed9a8fca",
+    "group00-geometry-qa/MUB6Joint/PilotBox/FactoredQuarticBinding2346.lean": "e0c93dbc020de19a7fec6c7f1cf959f33b0cccaa2835514dada942f955809584",
+    "group00-geometry-qa/MUB6Joint/PilotBox/FrobeniusMixed2346.lean": "1d122226a1fb7194da5d48ca312e68f9c5349115cec45a5c3373972019c956de",
+    "group00-geometry-qa/MUB6Joint/PilotBox/FrobeniusQuartic2346.lean": "062415bdebe4fbbc6fcdb36506cb308227443f09fd64b96b409432821a7d7705"
+  }
+}

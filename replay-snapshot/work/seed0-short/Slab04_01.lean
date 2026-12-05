@@ -1,0 +1,23 @@
+import MUB6Joint.HintOwners
+import MUB6Joint.HintTangentData
+import KernelAtlas.Tangent2L
+import Lean.Util.CollectAxioms
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+namespace MUB6Joint.Seed0Native.Slab04_01
+open NoFourMUBs.KernelAtlas NoFourMUBs.KernelAtlas.Seed0Check
+
+def hints : List ℕ := [755232554095119822, 13, 3254941452427201170, 0, 0, 0, 4609146768180023942, 3933562851536410634, 4248981848123774666, 4205514475194817902, 0, 0, 3444774333950975270, 3565853551026510878, 0, 4608407604334764406, 0, 0, 4608016495804150986, 0, 0, 0, 0, 0, 4608742122252940070, 3762901141055083778, 2822362045830615046, 2929314316479894302, 0, 0, 2865665950182462134, 0, 0, 0, 1434840682799543070, 0, 0, 1893891185283563934, 1534315698452529446, 0, 1894242341609308166, 7250226077517866, 6625308932040626, 2480476421088940038, 0, 1, 0, 0, 2047829165489356806, 0, 1, 21, 21, 3055966789318307846, 2038907981318739314, 0, 5, 3201001072957059122, 1, 13, 1994369024405795142, 0, 1, 2273000831230664710, 21, 5, 3905784151650465746, 1436460099089461534, 2066517021917605894, 2336319901484515334, 7399964253780266, 80104318354193122, 7444184758627082]
+
+set_option maxHeartbeats 0 in
+/-- Complete integer check of one sub-slab at the exact published seed-zero input. -/
+theorem checked : subL cfg t2cfg MUB6Joint.HintOwners.hinted T1_4 T2_1 L3 L4 L5 hints = true := by
+  decide +kernel
+
+#print axioms checked
+run_cmd do
+  for ax in ← Lean.collectAxioms ``checked do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"
+
+end MUB6Joint.Seed0Native.Slab04_01

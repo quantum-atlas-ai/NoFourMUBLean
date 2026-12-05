@@ -1,0 +1,134 @@
+{
+  "scope": "Exact integer comparison with the projected interval inputs for the released Group00 seeds.",
+  "state": "Independent arithmetic comparison. The associated Lean interval and closed-ball proofs are being built.",
+  "tangent_receipt_sha256": "9fd07296ba7e49bd3e4e06b51be62d051d91bceae13a5ce1a074fdaddab83ac0",
+  "quadratic_receipt_sha256": "580856778a2593c18ccddac661476c231322a1cb0f627a7b42f87416db787387",
+  "quadratic_frame_sha256": "05c8124d50367a027a26a5657551ad352b95bee43235d345dc328c48acc5d09f",
+  "generator_sha256": {
+    "stage_factored_mixed_2346.py": "eb618d028445f4c2f867debedfe01b0a73f90b417bed4aba9c0abc2dbba4f89e",
+    "stage_factored_quartic_2346.py": "5b63f32089da2d59011b3491587f4068986a0b2a38b2ac89a7526f2c1b8d9dea",
+    "stage_factored_group00_remaining_jets.py": "73c8a49da768b5c246b6d5fcfed2fa165f4e3695277ab32ba037e3a46f6b205d"
+  },
+  "seeds": {
+    "2346": {
+      "Mixed": {
+        "physical_midpoints": 2520,
+        "physical_radii": 2520,
+        "projected_midpoints": 1764,
+        "projected_radii": 1764,
+        "prior_interval_sha256": "1d122226a1fb7194da5d48ca312e68f9c5349115cec45a5c3373972019c956de"
+      },
+      "Cubic": {
+        "physical_midpoints": 1920,
+        "physical_radii": 1920,
+        "projected_midpoints": 1344,
+        "projected_radii": 1344,
+        "prior_interval_sha256": "c860a3616a4d4f573912dd08096ec0db3d885809d619deb6ebcc7a6a42bc4ec1"
+      },
+      "Quartic": {
+        "physical_midpoints": 7680,
+        "physical_radii": 7680,
+        "projected_midpoints": 5376,
+        "projected_radii": 5376,
+        "prior_interval_sha256": "062415bdebe4fbbc6fcdb36506cb308227443f09fd64b96b409432821a7d7705"
+      },
+      "QJac": {
+        "physical_midpoints": 10080,
+        "physical_radii": 10080,
+        "projected_midpoints": 7056,
+        "projected_radii": 7056,
+        "prior_interval_sha256": "89733c514b143e7e5cebfbfb0507322fc8969e40e188dcecc82447fe7df281fd"
+      }
+    },
+    "2569": {
+      "Mixed": {
+        "physical_midpoints": 2520,
+        "physical_radii": 2520,
+        "projected_midpoints": 1764,
+        "projected_radii": 1764,
+        "prior_interval_sha256": "1d3bbb86a57fd83f5f62f7c3d3fdf3545298086d5075f043cfd47fab8bda02b5"
+      },
+      "Cubic": {
+        "physical_midpoints": 1920,
+        "physical_radii": 1920,
+        "projected_midpoints": 1344,
+        "projected_radii": 1344,
+        "prior_interval_sha256": "75203385872ce8b1c6d2966b3b5059fa6e8bf163d281846faba504aa768dadbd"
+      },
+      "Quartic": {
+        "physical_midpoints": 7680,
+        "physical_radii": 7680,
+        "projected_midpoints": 5376,
+        "projected_radii": 5376,
+        "prior_interval_sha256": "beeb0f7646490b0bdba083b2456cc62a615128fe11b7b157e6169b25511e0e6f"
+      },
+      "QJac": {
+        "physical_midpoints": 10080,
+        "physical_radii": 10080,
+        "projected_midpoints": 7056,
+        "projected_radii": 7056,
+        "prior_interval_sha256": "702915e8d41dc9713018d740df779173afec7453002d091e4c9d5ec8ed27273c"
+      }
+    },
+    "2598": {
+      "Mixed": {
+        "physical_midpoints": 2520,
+        "physical_radii": 2520,
+        "projected_midpoints": 1764,
+        "projected_radii": 1764,
+        "prior_interval_sha256": "8ad17ead0f7f4464638bfa3680306a66ff1103bca17b3101c368e216987a4dbd"
+      },
+      "Cubic": {
+        "physical_midpoints": 1920,
+        "physical_radii": 1920,
+        "projected_midpoints": 1344,
+        "projected_radii": 1344,
+        "prior_interval_sha256": "f53fa6035988c08e1575a15e0966a8d2812b607573809c348458f34309e51afd"
+      },
+      "Quartic": {
+        "physical_midpoints": 7680,
+        "physical_radii": 7680,
+        "projected_midpoints": 5376,
+        "projected_radii": 5376,
+        "prior_interval_sha256": "c8fcbe8c17275e2771f6e70c04f397e5ef8676553bacc7cd6ab7f9c795842564"
+      },
+      "QJac": {
+        "physical_midpoints": 10080,
+        "physical_radii": 10080,
+        "projected_midpoints": 7056,
+        "projected_radii": 7056,
+        "prior_interval_sha256": "4b32e947a1f3c7b7470d7b0bb1ab0392b9e3911a2bfea93ddae6af70d82cb973"
+      }
+    },
+    "2634": {
+      "Mixed": {
+        "physical_midpoints": 2520,
+        "physical_radii": 2520,
+        "projected_midpoints": 1764,
+        "projected_radii": 1764,
+        "prior_interval_sha256": "4823ad2b03e3c6594e7f1ea3bb8a971b6ff568058905196c7dc9a9f631c1176f"
+      },
+      "Cubic": {
+        "physical_midpoints": 1920,
+        "physical_radii": 1920,
+        "projected_midpoints": 1344,
+        "projected_radii": 1344,
+        "prior_interval_sha256": "e1a373b3abfbe8ad58a356459022b8ec83e15f8829406bb6c5deb0a0db133a1c"
+      },
+      "Quartic": {
+        "physical_midpoints": 7680,
+        "physical_radii": 7680,
+        "projected_midpoints": 5376,
+        "projected_radii": 5376,
+        "prior_interval_sha256": "be9b714c424fbd470ead61105b81843ae707895715a6aa3f2ff21d83244c34ab"
+      },
+      "QJac": {
+        "physical_midpoints": 10080,
+        "physical_radii": 10080,
+        "projected_midpoints": 7056,
+        "projected_radii": 7056,
+        "prior_interval_sha256": "9564e378ae2e5c1f16f7a656c5fbde60991e006f7a3c48d71815c16e44004e1d"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "batch": 34,
+  "source_commit": "42ef564d192b4b564f0f3aa0f49a6eee445e032d",
+  "scientific_head": "9bf7007019f7f04e240bf857d6f6f31698057d06",
+  "inputs": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/StageCGraphColorCover.lean": "30c03e994f923acdd5013de6126462c31704ede5f727cc147d2d9d4778e5a54a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoBoxProfiles.lean": "de26934e81b35fbffd2b683cf9c20a189c178560c4d460ba60791416103b2e0f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhase.lean": "e68c714e9bf210bbe9c55aa30017044cb078906708cca2b93914a9d46319413e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean": "822f089544ef6192791441f20c55eea905e1e3aea860d2ed29943cf8f3556ea1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLabelRadius.lean": "5219a9aeefcd467c7080c4eaa3866b6b5b901d3c88da35e675faf3f3dba5567b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearCells.lean": "a8ec48812ba82a5db20befda766bc9c0d26218fa2ab70f9b018310ae231cbfa5",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdge.lean": "7e5e3e385dcb475835bc8bf38165e54d86ef0bb2dc16fa731419df3819162c3e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoLinearEdgePhysical.lean": "d66e95c69e2800f4397b0e8cfeb9155c90159f59c57a221447413b27761379af",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12Transport.lean": "3d03fed3e5173120d621fe4eefdb32a2b48fc7dfeff44a16b5ddd95ea76db6e8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoM12TransportData.lean": "713c40f1638aeb6f5abfc51e8a5bcb8af51381b17894a1ff128ce89e4d2dae0d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean": "102c1e7a75e5974d6c23ff1bb40c99280bb60570a1b27dad12ed98f4d02b05ba",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoProfiles/Level48From1152.lean": "121328adbd764d179c3a1f9ce9857b5c030da6d481e92fb088fb9c83a6a402c1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoProfiles/Level48From1536.lean": "013365ca732917127eb5f63cf6eb599cf89c961665a4903285a844d6853ba4f0",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticCases.lean": "b2c66082bb868606ff9cf272b5f191fa70464786f2a8a95927eb0dcfe48fa5ef",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean": "1cdc910247be90cdbb3f356af49d2bc4f91fce66b8a68d405a118fca208aa0c9",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Adapter48From1152.lean": "94a0b354f79a72229f45f31fd4806fbc821bc27a7324c9833346e9035862829f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Adapter48From1536.lean": "62fdf4afb49c082faa1091daeacb83a90b49d2b303470582df3e62bdce43fcbc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range48From65536.lean": "2d209901f6731297f99f0018534e6c97c0faafa8f11331677307d9262f185b1e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedSuite/Range48From81920.lean": "87f2f380840d619a70966409eb316bdb8c60d3cefeb06051d89e4b62f5ba448b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedTables.lean": "e230667492447d802e072670e5301c569a4484afaf8187741e60717db9dc7e9d",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinedTransport.lean": "a5e38deb02d334ef33e14678eb8d196321b15d65cbcb0ec573fb7152c831c126",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementGeometry.lean": "303cad13be30fb7a24a394304ccf4d7943209a63b1af96e0f9f3f582637f6f1a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRefinementPhysicalProfiles.lean": "a306e42901592779001d8276047377e0790704a68a1f5a155fa52036371477d1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRoundedSieve.lean": "0f61cae25b8ab572a383d968f8fee0515aae58f47ce7d5ef06c3178e2b4faec8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoSymmetricBoxes.lean": "8469ec13bd79d459d96c45c893a0ef5fab85f3db8db4571ea1e77b46f3baaa7c"
+  },
+  "source_archive_sha256": "2a639335ef3134094f1a8ebc376090ec185fcf9139beb65cf47f2191cc37f9ae",
+  "job": {
+    "level": 48,
+    "start": 65536,
+    "stop": 98304,
+    "modules": [
+      "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range48From65536",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range48From81920",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Adapter48From1152",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Adapter48From1536"
+    ]
+  },
+  "pins": {
+    "Qatlib": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+    "Physlib": "af04d60bcd7618af849ff511e0a19d77f709937e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  }
+}

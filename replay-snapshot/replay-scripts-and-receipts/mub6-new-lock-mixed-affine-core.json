@@ -1,0 +1,33 @@
+{
+  "qatlib": "93adf0b6c772cbd59b1197a7b3b9135548edb82f",
+  "affine_adapter": {
+    "theorem": "NoFourMUBs.SeedAtlas.Mixed.LocalMethod.ofAffine",
+    "source_sha256": "e0bc48c9695aa9d2744bc4645055b2e2edc29b4e6d8f303d3b3593012d5ed91d",
+    "olean_sha256": "272319d0f59ddc989ca0478c8e301de703aa2d88509e0e9708b39ea9e46f9da0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "seed_exclusion": {
+    "theorem": "NoFourMUBs.SeedAtlas.Mixed.SeedBallCert.excludes",
+    "source_sha256": "e0bc48c9695aa9d2744bc4645055b2e2edc29b4e6d8f303d3b3593012d5ed91d",
+    "olean_sha256": "272319d0f59ddc989ca0478c8e301de703aa2d88509e0e9708b39ea9e46f9da0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "conditional_endpoint": {
+    "theorem": "NoFourMUBs.SeedAtlas.Mixed.greatest_from_seed",
+    "source_sha256": "b2303f72f8131fd3907d59ec702439ec19884059c3199b89d7211095b2e64bd1",
+    "olean_sha256": "77203b9d2e2b0733793885a01bdc38b839e16f722c6fe9b2e2eee8397cc5a5f0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

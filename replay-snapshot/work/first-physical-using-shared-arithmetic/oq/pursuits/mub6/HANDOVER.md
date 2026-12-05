@@ -1,0 +1,136 @@
+# MUB(6)=3 研究交接
+
+## 给接手者的 prompt
+
+> 在 OQ 的分支 `pursue/mub6-fourier-sc175-20261204` 继续研究，使用归档 PR #1946 的提交 `b065cb13d2` 核对原始快照。目标是在 Lean 中证明六维复空间中两两互无偏的完整正交基最多有三组。已有三基构造给出下界。先把 Group00 的四个原始种子 2346、2569、2598、2634 从有理数包络接到 SC175 局部排除，再扩至全部 97 个种子，核验全局覆盖定理能调用这些结果。首球和 Tao 从已有具名回执续跑。最终验收须读回完整最大元定理，确认所有证书前提已在库内证明，并审计其传递公理依赖。
+
+[历史 PR #1946](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946) · [题卡](../../questions/mub6.md) · [完整证明记录](proof-plan.md)
+
+2026 年 12 月 3 日 22:25（北京时间），PR #1946 关闭归档，未合并。远端保留的 `refs/pull/1946/head` 指向 `b065cb13d27e217358bc14fcf86af7a993485ca5`，原具名远端分支已删除。本地研究分支保留从该提交开始的完整历史。交接归档的 SHA-256 与下文一致，归档内清单列出的 256 份文件已逐一复验。[归档 PR](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/pulls/1946)
+
+## 12 月 4 日的升锁接续
+
+本分支以 OQ `main` 的 `9c5b2311e1c0e3d298327b9142b8aa32cac4692a` 为基线，采用 `53638b4b877035a9cd4eda36f909940ff3607149` 中的公开 Qatlib 锁。公开库的精确版本为 `93adf0b6c772cbd59b1197a7b3b9135548edb82f`，Lean 保持 4.35.0。新的研究分支从 `2948b40d3f7addd5e9afb1d80d65f4f82083664c` 接回已归档证据。历史回执的源码和对象摘要仍对应各自原来的构建。[公开库提交](https://github.com/quantum-atlas-ai/qatlib/commit/93adf0b6c772cbd59b1197a7b3b9135548edb82f)
+
+当前已并入的历史回执中，SC175 的三套整数回执按发布坐标去重为 64/144 个窗口、208,001 个原提示词。33 个窗口已经接到连续覆盖，其中 4 个在原发布半径下消去了算子和半径前提。首球相位树按原提示流去重为 123/144 片，37 片原几何构建与 103 片独立整数验证重合 17 片。Tao 的具名回执已接到第 40 批，M48 连续覆盖 `[0,294912)`。[SC175 整数分片](notes/sc175-segmented-physical-cells.json) · [首球原几何](notes/seed0-native-local-continuation.json) · [首球独立算术](notes/seed0-arithmetic-replay.json) · [Tao 分片](notes/tao-original-refinements/named-local-continuation.json)
+
+四个实际 Fourier 种子的整球排除、全局覆盖的证书实例化，以及无证书前提的最大元定理仍待核验。
+
+## 12 月 4 日凌晨的本地验收点
+
+截至北京时间 05:08，完整基的最大元定理仍有证书前提。四个原种子的整球四基排除及最终无前提上界尚待验收。
+
+| 对象 | Lean 已通过 | 尚待核验 |
+|---|---|---|
+| 四个 Fourier 种子 | 四个原种子的整个仿射域已由 `Group00.original_tubes` 证明法向拟合误差不超过 1/50 弧度。每个输入相位矩阵已有同一等价代表，并已在四个原始 SC175 窗口完成实相位分类。[四个原始标号和受测定理](notes/fourier-normal-fits.json) | 对四颗整球排除四组基，再扩展到 97 球。 |
+| SC175 | 已归档的整数检查覆盖 49/144 个相位窗口，共 128,631 个原提示词。33 个窗口已获连续覆盖，其中 4 个已消去半径和算子前提。原始 408 标签图上的六团排除已通过。[连续覆盖](notes/sc175-geometric-window-replay.json) · [四个原半径窗口](notes/sc175-four-continuous-slabs.json) · [原图](notes/sc175-released-graph.json) | 剩余相位窗口和物理边上的内积排除。 |
+| 首球 | 原图的 741 行、274,170 对均已接入标签排除。两套树构建的具名回执去重共 93/144 片，分别有 37 片和 73 片，其中 17 片相同。[原物理图](notes/seed0-physical-graph.json) · [原几何构建](notes/seed0-native-local-continuation.json) · [独立整数构建](notes/seed0-arithmetic-replay.json) | 全部树分片进入同一个整球排除定理。 |
+| Tao | M24 的全部 775,680 个原序候选和 9,611 个物理模板已接入 `All24.physical`。M48 已归档原序候选 [0,32,768)。[整层独立公理审计](notes/tao-original-refinements/m24-complete-physical.json) · [原序分片](notes/tao-original-refinements/named-local-continuation.json) | 继续 M48、M96 和终止层。 |
+
+Tao 的整层 M24 物理分类已经通过。Lean 在独立审计模块中确认 775,680 个原序候选与 9,611 个物理模板的范围，并读回第 31 批同一个 `All24.physical` 对象。M48 已按原回执接续。[完整 M24 类型和三个公理审计](notes/tao-original-refinements/m24-complete-physical.json)
+
+四个真实种子的仿射包络已接到原 SC175 相位窗口。`SourceTube.original_four` 为每个输入相位矩阵给出同一个等价代表，其扰动满足四项发布半径。`original_windows` 对该代表同时给出四个窗口上每条归一化射线的排除或原标签归属。两项定理都只要求源包络和相位域的定义条件。整球的四基排除仍需完整覆盖和物理图边。[四个种子与完整导入链](notes/fourier-normal-fits.json)
+
+## 本轮已经复验的进展
+
+在研究分支提交 `3571078c6b` 的源码上，Lean 已核验种子 2346、2569、2598、2634 的有理数包络检查和真实 π 下的投影中心范数界。`Group00.centers` 只取四行下标。四个见证的数值字段均与固定上游重新生成的字面值逐字相同。SC175 的几何接合和各球 C1 的证明进度仍需分别回读。[四个具体中心](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierSeedEnclosures/Group00.lean)
+
+提交 `c57d9f64b1` 的联合定理 `group00_near` 已把上述四个种子的整个仿射包络送入 SC175 的半径 `7/40`。Lean 对每个包络内的真实相位阵构造等价代表及整数绕数，并核准三条标准公理。SC175 的 144 个发布子证书已按原证明声明拆为独立模块。其中 `Cell00_00` 已在 4.35 工具链编译成功。四球的无条件局部排除仍待其余有限证书和上游汇总定理构建。生成器可以从固定来源逐字节复现 Group00。97 个候选见证的全部字段和下标亦与交接快照一致。[几何定理](formalization/joint/MUB6Joint/Mixed/FourierGroup00Bounds.lean) · [有限证明拆分](sources/no-four-mubs/materialize.py) · [有理数见证导出](experiments/export_fourier_seed_enclosures.py)
+
+在 `29d203062a`，Lean 从有理数 Gram 见证推出混合种子证书的列范数与 Frobenius 范数界。`checked_seed` 用原参数图、C1 和公共 Fourier 排除构造真正的 `Mixed.SeedBallCert`。在 `78b03b38cd`，`greatest_of_covers` 的结论已核对为完整复正交基族可达个数的最大元 3。调用时仍需提供 2,775 个种子证书、一个边球证书、两类边界覆盖及转移、Fourier 锚点、Tao 排除。两项构造的传递公理均在标准三公理白名单内。[混合种子](formalization/joint/MUB6Joint/Mixed/FourierChart.lean) · [全局消费者的完整声明](formalization/joint/MUB6Joint/Mixed/Greatest.lean)
+
+联合定理 `greatest_from_seed` 已通过内核与三公理审计。给定种子及边球的边界覆盖与转移，覆盖类集是开闭集。一个半径非负的已构造种子给出其中的匹配类。严格种子空间的连通性和 Fourier 类附近匹配点的存在性推出 Fourier 类被覆盖。这个版本免去了单独证明 Fourier 矩阵属于专用边球的义务。实际种子、边球、两类边界转移和 Tao 排除仍需构造。[从真实种子推导 Fourier 锚点](formalization/joint/MUB6Joint/Mixed/SeedAnchor.lean)
+
+首球物理删边已通过第 34 号批次，覆盖 741 行、274,170 个无序标签对。Lean 已在本机核准统一定理 `all_actual_pairs`。Tao 已通过原序第 40 号批次，最新的 48 等分层候选分片为 `[262144,294912)`。各具名目标的冻结源码和编译对象摘要已写入回执。[首球回执](notes/seed0-pair-rows-local-continuation.json) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json)
+
+首球的 `MUB6Joint.Seed0Native.Slab00_08.checked` 已通过内核和三公理审计。原第 `(11,8,8)` 个密集格的 32 个子证明按五层 `Option.bind` 的实际中间后缀合成。此分片源码与编译对象的 SHA-256 分别为 `9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825` 和 `6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174`。从冻结来源重新生成的 144 个分片仍包含原来的 326,422 个提示词，聚合 SHA-256 为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`。33 个密集分片采用子证明合成，其余 111 份源码与快照逐字相同。整树验收以 `Seed0Native.Whole` 和物理消费定理为准。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_08.lean) · [子证明合成引理](formalization/joint/MUB6Joint/HintSteps.lean)
+
+首球的 `Slab00_00.checked` 也已通过 Lean 4.35 内核及标准三公理审计。原格 `(9,2,9)` 从后缀 1369 到 2353，细分证明保持了这 984 个提示词。整片源码 SHA-256 为 `073a808e853615f929073e56dba960fc3678a1ae77293597cad1738a05f1e59e`，编译对象为 `46f9dba08e40c0c18202939ee955b33be072431ee6bf143e09c79b72c9a3192f`。[具名分片](formalization/joint/MUB6Joint/Seed0Native/Slab00_00.lean)
+
+SC175 已直接核验 `Cell00_00`、`Cell00_01`、`Cell00_02`、`Cell00_08` 的物理检查。提交 `27e0228fec` 另已核验密集分片 `Cell00_03` 的 12,432 个原始提示词。分段解码等式只用 `propext`。同一分片的物理谓词 `sub2_0_3` 已在 Lean 4.35 的整数检查器通过，12 份子树证明合成原始整片检查，公理为 `propext`。四个 Fourier 球的局部排除还需要完整 SC175 半径定理。[密集分片回执](notes/sc175-cell00-03.json)[解码回执和复现命令](routes/fourier-seed-enclosures.md)
+
+首球整树已有 37 个不同的具名分片通过源码、编译对象及公理闭包复核。Lake 独立回读了这 37 组输入输出摘要。`Slab10_05` 对应仓内保留的 994 词版本，后续整树构建已复用匹配的源码。[逐片回执和生成布局](notes/seed0-native-local-continuation.json)
+
+四个发布种子 2346、2569、2598、2634 的原坐标、方阵行列式非零、朝向以及包络下标均已在 Lean 核对。`Pilot.rows_at_fourier` 证明向全图谱写入后能在这四个原位置逐项取回相应证书。`Pilot.greatest` 已通过内核与标准三公理审计，接受这份图谱并推出任意完整复正交基族的最大元 3。调用仍需共同的 SC175 排除、四个原球的匹配代表 C1、其余 2,771 个种子及边球、边界覆盖与转移、Tao 排除。[四个原参数图](formalization/joint/MUB6Joint/Mixed/ChartRows/Group00.lean) · [局部证书的全局调用](formalization/joint/MUB6Joint/Mixed/Group00Coverage.lean)
+
+交接快照中的全部 35 个 Laurent 系数分片及汇总 `Table.real_modes` 已从冻结源码通过内核。对任意四个实弧度坐标，这个定理把原严格判别式等同于常数加成对 Laurent 模式的实部。审计公理为标准三项。每个真实参数椭球上的误差界和匹配代表仍需各自的证书。[判别式的精确展开](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasLaurentTable.lean)
+
+SC175 的无前提六团排除 `ColorCertificate.no_two_six` 已通过 Lean 4.35 和公理白名单审计。它直接量化取值于 408 个原标签的两组各六个标签。六轮删除及 864 个独立色类足以排除所有交叉相容的正交六团。原图物理删边仍要证明，144 个相位树分片也须全部完成。[原图六团证书](routes/fourier-seed-enclosures.md)
+
+对 1,042 个实际 Fourier 模式，`SourceFourier.weight` 给出绝对系数总量 5,038,848。`SourceFourier.strict` 已核验从逐模式误差、径向上界、中心和各阶矩证书推出指定种子整个参数椭球上的原判别式严格大于 1/2。取这四个种子仍须逐个提供数值输入并核验匹配相位。[已审计的整椭球消费者](../../QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSourceFourierBound.lean)
+
+此前整片内核归约因内存限制失败的 SC175 `Cell00_04`，已在固定整数检查器上通过真正的 `sub2_0_4`。覆盖全部 5,107 个原提示词，仅依赖 `propext`。这里已经验到物理检查谓词。连续几何的 soundness 和完整 `Radius0175` 仍须在上游工程组合。[具名结果、摘要和复现命令](routes/fourier-seed-enclosures.md)
+
+四个 Fourier 种子的 180 个原球冠已经通过 Lean 的球面方向覆盖检查。种子 2346、2569、2598、2634 分别有 58、55、22、45 个球冠，其 `sphereCovered` 对任意正半径成立。四个定理都只用标准三公理，全部源码符合冻结清单。联合定理 `PilotCaps.covers` 已在四个包络各自原有的半径上给出相应球冠。去重后的球面覆盖为 858/2,776。各球冠命中后转入邻球内部的证明仍需另外接合。[四球回执](notes/fourier-group00-boundary-spheres.json)
+
+首球最后一批的 `physicalBatch034 : RowRange 730 11` 由第 730 至 740 行的 11 个具名定理合成。[最后 11 行与原批次的源及对象摘要](notes/seed0-final-pair-batch.json)
+
+四个原球的标量收缩条件已通过 Lean 4.35。对种子 2346、2569、2598、2634，`checked2346` 等定理逐一证明发布的收缩、残差和误差不等式，并把检验使用的半径与法向预算等同于其 Fourier 包络的原字段。四项公理闭包都只含标准三公理。将这些数值应用于真实的 Jacobian、残差和匹配代表，仍属于整球 C1 的证明义务。[四球标量回执](notes/fourier-group00-wholeball-budgets.json)
+
+四个原球的整球延拓已接上各自的法向基算子范数上界。Lean 核验了 `enclosure2346`、`enclosure2569`、`enclosure2598` 和 `enclosure2634`，从已验标量收缩条件推出各球的 `BoundedEnclosure` 接口，并对四项检查标准公理白名单。这个接口仍要求真实投影在整球上的 Jacobian 与残差界、中心物理解、二次项以及中心和切向误差。它们还须对这四个原始参数图分别构造。联合模块对象 SHA-256 为 `83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc`。[四个延拓定理](formalization/joint/MUB6Joint/Mixed/Group00FrameBound.lean)
+
+四个 Fourier 种子的全部 19 个同角转移（T0）已核验原始参数图。种子 2346、2569、2598、2634 各有 1、3、5、10 项。四个 `all_valid` 定理证明源与目标朝向一致、两球半径为正、框架列按原绕数对齐，且单位方向落在指定球冠时进入目标内部。联合定理 `AffineCaps.interiors` 已将这 19 个原球冠的 `Hits` 条件接到每个源球的真实半径，得到严格的目标内点和精确绕数等式。[19 个源帽、目标球、绕数与 Lean 回执](notes/fourier-group00-same-corner.json)
+
+四个 Fourier 种子的侧块定向检查中，种子 2346、2569、2598、2634 的右侧和下侧已经通过内核。每侧的 24 项有向正弦和在 4 个切向坐标和 9 个法向坐标的整个误差盒上严格大于 `1/20`。两个侧块使用相反的定向。逐种子的物理 Gram 解和 C1 匹配仍要接合。[原始角度导出、内核声明和公理闭包](notes/fourier-group00-side-bounds.json)
+
+首球的全部 274,170 对物理检查及五色排除已经在同一定理中接合。对于落入这 741 个原标签的两组正交向量，`no_two_bases_in_actual_labels` 排除了交叉互无偏性。要把这一结论用于整颗首球，还需整树证明其中的全部候选向量进入这些标签。[原标签物理图回执](notes/seed0-physical-graph.json)
+
+四个种子的球面覆盖已直接用于全局定理 `greatest_with_cap_transfers`。该定理仍需各球冠的转移、完整种子与边球证书，以及 Tao 排除。[回执](notes/fourier-group00-boundary-spheres.json)
+
+在四个 Fourier 原种子的中心，八个 `oriented_root` 定理已通过 Lean 4.35。每一侧在本侧发布的闭球内有唯一满足原方程、行列式非零且定向正确的根。水平侧签名的虚部为正，垂直侧为负。中心结论与整球 C1 分别核验。[四个原始中心和八项公理审计](notes/fourier-group00-center-roots.json)
+
+原版 SC175 连续定理 `PilotSlabs.covered` 已在 Lean 4.35 通过三公理审计。对第一、第二根坐标为 (0,0)、(0,1)、(0,2)、(0,8) 的四个相位子区，只要算子与半径满足原定理的界，区内每个实相位向量都满足发布的 Stage C 覆盖结论。四个原始物理判定及其导入对象已核对。这些坐标编号的是相位树子区。四个种子球的局部排除仍等完整半径定理。[连续定理](sources/no-four-mubs/sc175/PilotSlabs.lean) · [原始输入与输出](notes/sc175-four-continuous-slabs.json)
+
+首球整数重放的独立工程已从同一套 326,422 个提示词重新生成。659 个 Lean 源文件与实际验证工程逐字相同，其中含 144 个根分片及整树组合源码。103 个具名分片已在这个工程通过内核，整树的 `integer_checks` 仍在续验。共享 SC175 检查器的 975 个声明及原来源清单也复现一致。[生成器](experiments/export_seed0_arithmetic.py) · [源摘要和已验分片](notes/seed0-arithmetic-replay.json)
+
+四个 Fourier 种子的原始中心闭球已经给出完整的六阶复 Hadamard 矩阵。Lean 核验了每个元素的模为一、左右 Gram 矩阵均为六倍单位阵，以及八个有向侧解在中心邻域的解析性。[十二个定理及输入回执](notes/fourier-group00-physical-solutions.json)
+
+对四个原中心的任意仿射参数框架，Lean 已构造通过两侧原盒的连续六阶复 Hadamard 矩阵族。结论在零点的一个邻域内成立，整颗发布半径内的延拓仍待证明。[定理与审计](notes/fourier-group00-physical-solutions.json)
+
+有理数相位、方向矩和五阶余项已接到真实 Fourier 判别式。定理 `FourierTableChecks.physical` 从同一行的各项精确算术检查，推出整个闭参数球上判别式严格大于 1/2。逐球算术继续按原坐标核验。[定理与前提](notes/fourier-rational-strictness.json)
+
+四个原种子的精确标量余量均容纳中心误差 2⁻¹⁸ 和切向误差 1/1024，半径和最终法向预算分别保持原值。这项结论只涉及误差分配。[数据与内核回执](notes/fourier-group00-center-enclosures.json)
+
+SC175 的统一定理 `Windows33.checked` 已按发布树的前两个根坐标组合 33 个具名物理分片，合计 56,678 个原始提示词，公理闭包为 `propext`。这 33 项给出相应坐标处的 `subL` 检查。另有单独通过的 `Cell07_07`，两者去重为 34/144 片、60,908 个提示词。四个 Fourier 包络的无条件排除仍需 SC175 全域证书。[33 片与实际导入对象](notes/sc175-windows33.json) · [独立 Lean 源码包](formalization/sc175-windows33.tar.gz)
+
+原密集分片 (0,4) 的 5,107 个提示词已经接入连续几何。Lean 读取独立算术工程中同一个编译对象，在完整几何工程核验了 `Continuous.covered04`。几何定理通过三公理审计，从本地归档重建的几何源码与受测版本逐字相同。[重建入口](sources/no-four-mubs/materialize_sc175_windows.py) · [输入与审计](notes/sc175-geometric-window-replay.json)
+
+SC175 原表的 `sigmaOK_` 在 Lean 4.35 的单次归约中停于 Taylor 网格。用固定源码逐项做精确有理数复算，36 个 Taylor 条目、算子误差标量和 36 行的行列对角占优不等式均成立。拆分器保留原表与阈值，为 36 个坐标生成独立 Lean 目标。完整奇异值定理以拆分后的内核回执为准。[有理数回执](notes/sc175-sigma-exact-margins.json) · [分片生成器](sources/no-four-mubs/split_sc175_sigma.py)
+
+33 个已核准的 SC175 算术分片已经共同用于连续相位覆盖。统一定理 `Windows33.covered` 在 33 个原始坐标上直接调用整组 `Windows33.checked`。几何定理通过三公理审计，从本地归档重建的几何源码与受测版本逐字相同。[重建入口](sources/no-four-mubs/materialize_sc175_windows.py) · [输入与审计](notes/sc175-geometric-window-replay.json)
+
+四个原种子的仿射框架还可直接投影到 SC175 的 Fourier 切空间。精确有理数复算包含两个 π 端点、四个切向和原法向预算，所得四个整球法向误差上界分别小于 0.01255、0.01476、0.01318、0.01407 弧度。97 行的最大值小于 0.01587，均低于 1/50。这是直接从原数据得到的有理数检验，整球排除另需 Lean 几何与 SC175 证书。[四个拟合、全表摘要与重放口径](notes/fourier-normal-fits.json) · [精确重建](experiments/export_fourier_normal_fits.py)
+
+SC175 六轮消除证明已经接上原几何工程的 408 个标签。`noTwoReleased` 对发布的正交和互无偏两张位表直接给出 `NoTwoCliques`；818 个行表声明与固定源码逐字相同。将连续向量的内积条件转移到这两张位表仍需物理边界。[图定理与内核回执](notes/sc175-released-graph.json)
+
+四个原种子的八项侧块符号已由同一个 Lean 定理 `Pilot.signs` 组合，作用于各自的完整切向和法向误差盒。原几何中的 `original_signature` 将计算用的四相位表达式识别为真实三阶侧块的 `psi`。在给定 Hadamard、定相、原始角块和行列相位关系时，`matched_from_physical` 从两个严格符号推出匹配代表。[原始侧块、八个输入对象与公理审计](notes/fourier-group00-side-bounds.json)
+
+Tao 的 M24 最后两个原序候选段 [761856,774144) 和 [774144,775680) 均已在本地内核通过。它们与第 30 批的终点相接。第 31 批还包含末段物理模板和整层 `All24.physical`，整批按各目标的回执验收。[末段两个内核对象](notes/tao-original-refinements/m24-final-two-original-ranges.json)
+
+Lean 已在对应的 4 个原始 Fourier 种子上核验直接法向拟合：两个 π 端点、四个投影方向和包含发布法向误差的 1/50 总界。[原表对象与公理审计](notes/fourier-normal-fits.json)
+
+原版 SC175 的四个连续相位分片已用源记录的四项半径和算子界封闭。定理 `covered_at_bars` 只要求输入相位在对应子区内并满足相位归一化。[几何回执](notes/sc175-four-continuous-slabs.json)
+
+## 上一轮交接时的结果
+
+| 范围 | 已核验的结论 | 待完成 |
+| --- | --- | --- |
+| Fourier 邻域 | 对 2,775 个发布的完整仿射误差包络，精确有理数计算及独立核验确定恰有 97 个完全落入重排后的 $7/40$ 邻域。2,646 个中心已在外，另有 32 个显式包络外点。 | 把 97 行数据在 Lean 中接到 SC175，逐球取得真实 C1，再接入允许复用该排除定理的混合证书。外点未必是 Hadamard 矩阵。[精确证书与复算](routes/fourier-seed-enclosures.md) |
+| 全图谱判别式 | 所有 2,775 个最终有理数端点均在内核证明大于 $1/2$。实际整椭球的四阶 Fourier 算术经独立精确复算，最紧端点在种子 2728。 | 还要在 Lean 中把源 Laurent 系数、实际角度及方向矩逐条接到端点。混合证明中的 C1 匹配相位也有独立义务。[推导](routes/whole-atlas-discriminant.md) |
+| 首球 | 已证 C1 和原着色的连续消费者。物理删边已验 23/35 批、592/741 行、174,936 个无序标签对。最近一次整树构建中有 10 个具名分片通过，源码及对象摘要在快照内；另外 `Slab10_05` 等较早结果见证明记录。 | 整树 144 个分片与全部 741 行尚未组合成无条件的首球排除。 |
+| 球冠与 Tao | 已核 854/2,776 个球面的全方向覆盖。Tao 的 12 等分层已归并，24 等分层具名候选连续覆盖 `[0,294912)`，模板覆盖 `[0,3456)`。 | 球冠命中后进入目标邻球的转移另验。Tao 的 24、48、96 等分层还要完整接合。[覆盖](routes/phase-atlas-polar-neighbors.md) · [Tao 回执](notes/tao-original-refinements/named-local-continuation.json) |
+| Fourier 中心法向 | 36 个整数实 Fourier 模的 Gram 分解和去掉四个切向后的实二次型下界已通过内核。 | 原版 `Jac F6phase`、`outNorm` 与矩阵下界的接合待核。[已验 Lean 定理](../../QatlibOpenQuestions/OpenQuestions/MUB6/FourierNormalDirections.lean) |
+
+## 当前本地接续入口
+
+SC175 的当前目标是 `NoFourMUBs.X.Radius0175`。得到完整半径定理后，依次构建 `MUB6Joint.Mixed.FourierGroup00`、`MUB6Joint.Mixed.Fourier97` 和 `MUB6Joint.Mixed.FourierCoverage`。四球和 97 球的验收分别读回 `group00_excludes` 与 `released_excludes` 的完整类型。全局消费者的回执须保留尚待实例化的参数。最终验收使用无证书前提的完整正交基最大元定理和传递公理审计。
+
+首球标签图可直接构建 `QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SourceLabelObstruction`。相位树从[具名分片回执](notes/seed0-native-local-continuation.json)继续，终点是 `MUB6Joint.CertifiedFirstSeed`。Tao 按[原序回执](notes/tao-original-refinements/named-local-continuation.json)中最后一个完整批次续验。现有作业使用本机共享池。
+
+## 12 月 3 日封存源码快照时的恢复顺序
+
+1. **核对现场。** 读当前子仓 `AGENTS.md`，核对 #1946 的远端 head、本地工作树和构建资源。上游 NoFourMUBS 固定提交为 `827b48379bf52fc0272654afe54f682f7eb77036`。封存快照时曾停止相关本地构建及轮询，并撤回远端排队的 18867 第 2 次和 18893 第 3 次运行。已成功的历史作业与本机编译缓存均已保留。
+2. **解包候选源码。** [源码快照](formalization/20261203-handover.tar.gz) 的 SHA-256 为 `ab2b6de065615aefd2813f910bcab3a18072b763094fddcfb7c30ca56fbf2ab6`。将其解到新的仓外工作目录，按 `MANIFEST.json` 的逐文件 SHA-256 核对。包中的 `oq/` 对应独立 QA 工作树的根，`joint/` 对应联合 Lake 项目根，`generators/` 包含生成器。按[联合工程说明](formalization/joint/README.md)创建两侧环境，再放入候选源码。新建联合环境时，先用 `oq/` 中的新版 `materialize.py`，执行 `python3 -B pursuits/mub6/sources/no-four-mubs/materialize.py --joint .lake/mub6-upstream`。这项配置让当前 OQ 仓提供共享模块，解决旧配置下 `BasisModel`、`TaoOrthogonalityGraphData` 双重定义的问题。候选源码保存在快照中，常规库构建不会把它们当作已验证结果。
+3. **先验一组真实 Fourier 数据。** 在 QA 用仓规规定的 `qatlib-env` 调度定向 Lake 构建。先构建 `QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00`，排除 `FourierSeedReuse.center_bound` 和具名数据的首个错误，再构建同命名空间的 `Whole`。联合工程依次核 `MUB6Joint.FourierEnclosureGeometry`、`MUB6Joint.Mixed.FourierChecked` 和 `MUB6Joint.Mixed.Fourier97`。单独核 `MUB6Joint.Mixed.Greatest` 是否真的把两种局部证明接回任意完整基。上述目标在交接时仍是候选。混合消费者即使编译成功，也仍需填满全部种子、边界、转移和 Tao 字段。
+4. **首球从失败点恢复。** `Slab00_08` 的失败句是 `run_root_11_8 T5_8 suffix1996 = some suffix4622`。该五维格一次消费 2,626 个提示词。修订后的导出器按原 `stepH/kidsH` 的顺序切到下一层的 32 个子格。144 片的 326,422 个词已逐字节复验，聚合摘要仍为 `4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203`；33 片的 Lean 证明布局发生变化。先核 `MUB6Joint.Seed0Native.RecursiveBin`，再核 `MUB6Joint.Seed0Native.Slab00_08` 和 `MUB6Joint.Seed0Native.Whole`。包中 `prior-checked/` 保存先前通过但布局有变化的两个分片；`receipts/seed0-slab-proofs.json` 可核对具体版本。物理行从第 23 号批次续验，最终核 `Seed0PairRows.AllRows` 和 `MUB6Joint.CertifiedFirstSeed`。
+5. **其余分支按依赖接续。** Laurent 有序合并引理已通过。1.3 MB 单文件系数表在解释器内存上限处退出，快照中的 `SeedAtlasLaurentStages.Part00` 至 `Part34` 已按单独模块生成，尚待核验。先验 `QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasLaurentTable`，再验 `SeedAtlasSourceFourierBound`、联合工程的 `FourierPilot.Seed2728Physical`。Tao 原序从第 12 号批次续，源归档提交为 `42ef564d192b4b564f0f3aa0f49a6eee445e032d`。恢复球面作业前回读 18867 的历史，下一缺口为第 24 批 `[1210,1260)`。本机暖工作树仍可复用，先确认没有其他作业占用，再启动需要的单个目标。

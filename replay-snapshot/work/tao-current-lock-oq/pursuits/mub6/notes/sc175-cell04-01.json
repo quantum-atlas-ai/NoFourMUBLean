@@ -1,0 +1,53 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_1",
+  "statement": "subL cfg t2cfg (leafLH labs2 labT2 408) T1_4 T2_1 L3 L4 L5 hs_4_1 = true",
+  "axioms": [
+    "propext"
+  ],
+  "words": 11447,
+  "bits_per_word": 62,
+  "published_declaration_sha256": "8e91ec4217cdfd27a4a4f62593d57807e8c01ced151a9bf61708df8d2c8ed81d",
+  "source_sha256": "4137e4943e36b05186120fc25c76c4923c103f69be8c74d6d9304a762f0538f8",
+  "olean_sha256": "b4f5b25cadb5d59653293253f8fbf42c5e28d30aef5da8130a6d5986ec0f9f5c",
+  "lake_input": "8baa6ce59a241db4",
+  "lake_output": "738ad1f05ed6a7cb",
+  "source_files": {
+    "KernelAtlas/X/SC175/Subslabs/Cell04_01.lean": "4137e4943e36b05186120fc25c76c4923c103f69be8c74d6d9304a762f0538f8",
+    "KernelAtlas/X/SC175/HintData/Cell04_01.lean": "9f4d5089eb09d5fb846ac779b16c3c18a4b96c0798926fd02c535a20921e24bd",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Base.lean": "d737e01ba2afe8852fd9ec019301f51c4a34ede117e38b4f96806a0e2288c7b6",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part000.lean": "dfc2671e558283335a5df2d22374533c9ac267505277c8b4861e51bb05f2f3b2",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part001.lean": "90bda431a17cd7105d4d62c105b9d476b778cdc420c659049a0cdac227b3351c",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part002.lean": "3efd7c28dd9e737c078330c979017664b93629b31360650a91cbf132e3c1d9fd",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part003.lean": "5172f37ec8283cff6a074fbf69db79efb3e55a52a916e61c32a7b09149993907",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part004.lean": "5f6a99fa0e7d4ae56d3e16d553296b733409af6406fd220657c7dbeca5cc89e4",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part005.lean": "b8fad21cb6b19764af21fcfb100fa56e1c6e11947a5290b21f47efcad5463281",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part006.lean": "856c7238b8a20012cd87e817ceff6e9b446f1f39fd53c0913c6bda00a7c7e158",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part007.lean": "2957fcdca50720633ce62343087bb2e7662f3cd7f1c096804049689bc82125b9",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part008.lean": "4d9dfa6bab2b08e3d4d1eb22607b92b4f246ec21272dfa316141eace28d0b8f3",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part009.lean": "78c0ec69535d91464697f7e59bea9d7e4b14979d427d183545aa315dff30b302",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part010.lean": "004938db47d93675c6c8ca59ad745d4aabba8516395b9fd154facd7a23c63579",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part011.lean": "59f43866f36967a4d8ee5290a5d011a107e24cde138a44382b63e5baa4c2fbc9",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part012.lean": "a875bf05f032b61e32d161f11a5826a43d8bc74eb87dd11fc743537d3f137de0",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part013.lean": "1a940173ce1789d2fe4ea404b84cb1c04d0634797f2d70e3fa7b786da6f0279f",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part014.lean": "bb0019bb73b6646e1ceec0da42da4dc7823869500d7495185f6e8c612c41262a",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part015.lean": "51b0b35239c2f1628dab0963bbf18fb115df4862c475eb8cda7e0521a7ebd6d1",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part016.lean": "2cf8308d8250e1764a8e95756e10e145a29258e93b146ffdc2b94540c044bbac",
+    "KernelAtlas/X/SC175/HintParts/Cell04_01/Part017.lean": "d0ff937bd04a60b2b9afc10edc8aac36a8103dad510a7f228b703b03b66fdc5d",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part000.lean": "336654c39ad236051985978ea0edca177718d3c1550a6aadf32ebbce3d8982a4",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part001.lean": "c324ff8ba064561dd8ad240cc439637eabd2a89acc8290d23ee48ec89bc97a1f",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part002.lean": "6d36ae80b79b8553f421f420ac7c9ca7ae74a55311fa8a44b8924bb93e86a100",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part003.lean": "e581d09c90affebdfd2e10a34903b36e28fc1ef208000b78049c040226975677",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part004.lean": "289f418346adb626d1d7989872dfa79079345429d405683e39d8a121c3ec7edd",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part005.lean": "78de8d909f7222c5ce274321a42b830a85be5c6df4f0ff917b81cc763d4c28cc",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part006.lean": "5776e27944091e28c20ead12cdb560a93f1c5cc809a53cffa032b54583744db7",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part007.lean": "dac080a3d14553c29ec39768284d4d92f2ed5b96f11dd6b59a40628907396213",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part008.lean": "27ad69eacbd8705f04843db25b8f6de04458e30114a9d41af42dff6532f9749a",
+    "KernelAtlas/X/SC175/PhysicalParts/Cell04_01/Part009.lean": "24c78cf82cd1ef1c65e626d34a322259e750ea785ea0abb2d22b76a6ecd8719c"
+  },
+  "actual_imports": {
+    "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+    "KernelAtlas.X.SC175.PhysicalParts.Cell04_01.Part009": "4972fdf20d9968660ad7dd4d71a0c55a663235cfa7987ede295a68f442bf6e1f"
+  }
+}

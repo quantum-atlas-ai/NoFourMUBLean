@@ -1,0 +1,33 @@
+{
+  "pinned_source": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "module": "MUB6Joint.FourierTableChecks",
+  "theorem": "MUB6Joint.FourierTableChecks.physical",
+  "source_sha256": "a512ceedfeef9c3106b3ab59034d4b46f38e1f80c82e2e38066b43d5f2545593",
+  "olean_sha256": "b4899d65a1f589420f9ecc7d2a8f890b87f1f30005c353e75842b8fe34c24cdf",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "input_modules": {
+    "MUB6Joint.FourierPhaseGrid": {
+      "source_sha256": "06d4e01d111a6e9191cf6ea56312050d6cbf80c31d55ac814883216b78504437",
+      "imported_olean_sha256": "c4279d85aa1b42aea6fcb7858fece4d29d750b72f442e8cee0e9716f96cc5d54"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceFourierBound": {
+      "source_sha256": "cf1e6c4aedd2417e659e328f8c811c129bae27f40520946bee2738d22efdd7c0",
+      "imported_olean_sha256": "fc7bd7af8c803a0e94dee263601bbe3d113bfe93f4ce6a85f19d6938c2a42a32"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasLaurentTable": {
+      "source_sha256": "c0607f80aa3282301efe0f5f1470671b521f231e961dfa01b1b3a8e2e7e2dfc4",
+      "imported_olean_sha256": "21a99fbce7e2a21d1ca4eae676aae0cbaec7b51bed546de9612d430a278ff081"
+    }
+  },
+  "domain": "Closed real unit ball in the four parameters of the specified affine chart.",
+  "premises": [
+    "Angles bounded by four and exact per-mode rounded phases",
+    "Per-mode directional squared norm and nonnegative bound",
+    "Exact center sum, four moment bounds and fifth-order tail on the same row"
+  ],
+  "individual_seed_checks": []
+}

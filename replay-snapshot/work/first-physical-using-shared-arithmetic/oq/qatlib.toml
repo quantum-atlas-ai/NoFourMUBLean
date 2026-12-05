@@ -1,0 +1,27 @@
+schema = 1
+source_roots = ["QatlibOpenQuestions", "pursuits", "questions", "verification", "scripts"]
+library = "QatlibOpenQuestions"
+tests = "QatlibOpenQuestionsTests"
+repository = "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question"
+cache_repository = "qatlas-lean-org/qatlas-open-question"
+workflow = "build.yml"
+gitea_host = "https://git.chenzhaoyun.com"
+cache_bucket = "open-question-cache"
+cache_key_variable = "LAKE_OPEN_QUESTION_CACHE_KEY"
+local_pool_mib = 24576
+local_pool_cpu = 4
+# The pinned runtime and the cloud_platform/cache_dir settings use the
+# [tool.qatlib-env] compatibility layer in python/pyproject.toml.
+
+[resources]
+jobs = 2
+lean_threads = 2
+memory_budget = 4294967296
+# 历史本机验证中 GramRow 冷编曾超过 7 GiB RSS；本默认值不授权本机重编。
+heavy_jobs = 1
+# QEC's finite-matrix cold build reached about14GiB for the group locally;
+# admit its modules one at a time under the existing CI memory limit.
+heavy_patterns = ["BalancedGram", "GramRow", "QecReproduction"]
+
+[profiles.edit]
+cache_mode = "local"

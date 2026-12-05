@@ -1,0 +1,89 @@
+{
+  "chart": "F6-012",
+  "exclusion": "X",
+  "x_radius_hex": "0x1.6666666666666p-3",
+  "x_radius_exact": "3152519739159347/18014398509481984",
+  "phase_theorem_radius": "7/40",
+  "positive_difference": "1/90071992547409920",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "upstream_source_sha256": {
+    "lean/NoFourMUBs/X/Main.lean": "8576d0972278b21411bbede841193f519f461cef4b90a152f930bab4c4cab73a",
+    "lean/NoFourMUBs/X/Radius0175.lean": "35aadaa8f20ecd81fc09a29f66cfa1ead81fdc434ae8ee1b7dff395c9b59f3db",
+    "lean/NoFourMUBs/SeedAtlas/XShape.lean": "4224c78239095ed8caa2fd904ea8fe43400416ad6bc73fac8c064b16d3844d77",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/XC.lean": "7011494127d3c66ce7529e99a4de067a33b0e0db0981238f95b5306f9d14ee46"
+  },
+  "portable_kernel": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "scope": "Exact published dyadic equality, both source Fourier phase conventions, zero winding, and transfer of a supplied phase exclusion at 7/40",
+    "exit": 0,
+    "source_sha256": "64a74be49d15d8e1fe3ae5464af2253e0a5ed4c7dcf3ecd07e269faccd3bd8d8",
+    "strict_log_sha256": "593744d7178eedd9ffea6f550ee486f5223209a1968b2f17b8eefff1195a43a2",
+    "wall_seconds": 168.84,
+    "peak_rss_kib": 1303220
+  },
+  "native_adapter_job": {
+    "run": 18774,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18774",
+    "source_head": "977451a16df46e7e8f57bf5b115f2b2f38fcca32",
+    "verifier_head": "51f3f1040f8691d8b5ed8ef63df722e1aee0134d",
+    "source_count": 24,
+    "manifest_sha256": "09bd7e77abf371b90ae301942264ede638ffe46675f9f18c9623e1bfc829753a",
+    "targets": [
+      "NoFourMUBs.OQ.FourierRadius",
+      "NoFourMUBs.OQ.FourierAnchorAtZero"
+    ],
+    "scope": "The 4.33 compatibility of both adapters. The large SC175 full certificate build is separate."
+  },
+  "native_download_and_retry": {
+    "run": 18774,
+    "job": 22802,
+    "log_sha256": "299a7cf359863eb6f2c584f674d82f7e7380551d78b13adeb64d37ed5b544d10",
+    "kernel_started": false,
+    "received_bytes_at_timeout": 286972864,
+    "release_bytes": 574905502,
+    "release_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "retry_run": 18848,
+    "retry_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18848",
+    "verifier_head": "1537834207c2031da3af52f6447a9f2506e43baa",
+    "scope": "Identical 24-file input manifest and two source modules, with byte-range resumption and checksum verification."
+  },
+  "native_release_recovery": {
+    "run": 18848,
+    "job": 22967,
+    "job_log_sha256": "01f7249cfb8ba095334f2286117c07b917545b3cc80a3f1cb4657db4c246e564",
+    "resumed_at_byte": 286972864,
+    "release_bytes": 574905502,
+    "release_sha256": "48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c",
+    "kernel_started": false,
+    "terminal_diagnostic": "Lean .tar.zst import requires zstd on PATH",
+    "next_run": 18869,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18869",
+    "verifier": "4ef76436e85f9c3ab3b2405bc1e60f3b002bb08e",
+    "zstd_version": "1.5.5",
+    "zstd_package_sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
+    "zstd_binary_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5",
+    "followup_result": {
+      "job": 23282,
+      "archive_checksum_verified": true,
+      "release_installed": true,
+      "dependency_preparation_finished": true,
+      "first_target_built": false,
+      "stage": "original mathlib cache executable",
+      "remaining_mib": 407,
+      "requested_mib": 3072,
+      "log_sha256": "699354cc8387f59b878060158a0d8f7448c789e9dca17216a8e8efaef89971dd"
+    }
+  },
+  "joint_native_named_check": {
+    "run": 18896,
+    "job": 23453,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18896",
+    "verifier": "f0fb381b5fb2e5e89654e7ac2c2dbfc35f2e978e",
+    "shared_cache": "one original Mathlib cache restoration with source-bound projections for the specified side completion and two Fourier adapters",
+    "targets": [
+      "NoFourMUBs.OQ.FirstTrueCompletion",
+      "NoFourMUBs.OQ.FourierRadius",
+      "NoFourMUBs.OQ.FourierAnchorAtZero"
+    ]
+  }
+}

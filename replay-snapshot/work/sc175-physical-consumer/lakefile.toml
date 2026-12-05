@@ -1,0 +1,10 @@
+name = "Mub6NumericalImport"
+platformIndependent = true
+allowNonModules = true
+[leanOptions]
+autoImplicit = false
+[[require]]
+name = "Mub6LightReplay"
+path = "../sc175-light-qa"
+[[lean_lib]]
+name = "MUB6PhysicalImport"

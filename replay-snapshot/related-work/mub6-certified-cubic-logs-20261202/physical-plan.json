@@ -1,0 +1,95 @@
+{
+  "closure_package_modules": 2817,
+  "closure_toolchain_modules": 1656,
+  "cold_or_rebuild_modules": 2719,
+  "configuration": {
+    "budget": {
+      "max_cold_modules": 15,
+      "max_reverse_modules": 15,
+      "require_explicit_local_heavy": true
+    },
+    "routing": {
+      "cache_dir": ".lake",
+      "cloud_platform": "gitea",
+      "local_pool_cpu": 4,
+      "local_pool_mib": 24576,
+      "repository": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question",
+      "source_roots": [
+        "QatlibOpenQuestions",
+        "pursuits",
+        "questions",
+        "verification",
+        "scripts"
+      ],
+      "workflow": "build.yml"
+    },
+    "sources": {
+      "cache_bucket": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "cache_dir": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "cache_key_variable": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "cache_repository": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "cloud_platform": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "gitea_host": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "heavy_jobs": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "heavy_patterns": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "jobs": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "lean_threads": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "library": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "local_pool_cpu": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "local_pool_mib": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "max_cold_modules": "automatic",
+      "max_reverse_modules": "automatic",
+      "memory_budget": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "repository": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "require_explicit_local_heavy": "automatic",
+      "source_roots": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "tests": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml",
+      "workflow": "workspace:/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202/qatlib-env.toml"
+    }
+  },
+  "dependency_lock_mismatches": [],
+  "estimate_basis": {
+    "cache_validation": "trace/mtime/lock screening; native depHash not evaluated",
+    "confidence": "heuristic; excludes linking and audit overhead",
+    "jobs": 2,
+    "lean_threads": 2,
+    "per_process_mib": 2048,
+    "seconds_per_module": [
+      5,
+      60
+    ]
+  },
+  "estimated_peak_mib": 4096,
+  "estimated_seconds_range": [
+    6798,
+    163140
+  ],
+  "full_gate": false,
+  "head": "cd5db8fd2e8320ae4b9f67730938f47196cea39f",
+  "heavy_modules": [],
+  "mode": "cloud",
+  "reasons": [
+    {
+      "actual": 2719,
+      "code": "cold_limit",
+      "limit": 15
+    },
+    {
+      "actual": 169,
+      "code": "reverse_limit",
+      "limit": 15
+    }
+  ],
+  "remote_cache": {
+    "module_hit_rate": null,
+    "status": "not_checked"
+  },
+  "reverse_invalidated_modules": 169,
+  "schema_version": 1,
+  "target_modules": 1,
+  "targets": [
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicPhysical"
+  ],
+  "unresolved_imports": [],
+  "warm_modules": 98
+}

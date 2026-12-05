@@ -1,0 +1,59 @@
+{
+  "run_id": 18850,
+  "gitea_job_id": 22969,
+  "digest": "6dc1d0e584dcae113f9414a8b321c048f782635b380279189065453942d4b8bb",
+  "receipt": {
+    "job": 0,
+    "level": 24,
+    "outputs": [
+      {
+        "elapsed_s": 17.496,
+        "first_success": "2026-12-01T18:48:02.011987+00:00",
+        "memory_mib": 2048,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoM12OriginalRange0",
+        "object_bytes": 557000,
+        "olean_ref": {
+          "path": "artifacts/d91800d3afc15046.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "3e001c27e2789801f3afc2143fe6366bb39aec7e784205894105cf0f9f21f628",
+        "prior_artifact_bound": false,
+        "source_sha256": "374eea27b3af54776e342015f1bb4d92e67c69e743c58a5c6035b59c21193af7"
+      },
+      {
+        "elapsed_s": 156.664,
+        "first_success": "2026-12-01T18:50:45.748519+00:00",
+        "memory_mib": 2176,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From0",
+        "object_bytes": 231312,
+        "olean_ref": {
+          "path": "artifacts/a3332b419843bccb.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "5176d8f7d176a7116894b7d8d38f1b08b68236d8c7b5598801a18c72e26a3cd7",
+        "prior_artifact_bound": false,
+        "source_sha256": "67706db636f24b4739efed3ab68503f59602b3d374543033b89ad4d11ad25ab1"
+      },
+      {
+        "elapsed_s": 158.545,
+        "first_success": "2026-12-01T18:53:31.133511+00:00",
+        "memory_mib": 2176,
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range24From12288",
+        "object_bytes": 231320,
+        "olean_ref": {
+          "path": "artifacts/d2991d57aa160ce5.olean",
+          "root": "lake_cache"
+        },
+        "olean_sha256": "5bb56c4bfa4c10e3e4fb9b978cdd6a1cd54ccd382b62bc977536d6ce50721875",
+        "prior_artifact_bound": false,
+        "source_sha256": "0ec5409956a70590ac9f8d4724f8f51974196a19a17dfa4a47e796310305f063"
+      }
+    ],
+    "previous_sha256": null,
+    "run": "18850",
+    "scientific_head": "9bf7007019f7f04e240bf857d6f6f31698057d06",
+    "start": 0,
+    "stop": 24576,
+    "verification": "57a2ff8ab53c0c345fd9305c7910d7643c4c0403b5403647ec7b9a454cc000a9"
+  }
+}

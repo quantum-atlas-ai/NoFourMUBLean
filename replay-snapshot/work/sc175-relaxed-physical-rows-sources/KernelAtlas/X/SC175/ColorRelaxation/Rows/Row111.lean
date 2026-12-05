@@ -1,0 +1,100 @@
+import KernelAtlas.X.SC175.ColorRelaxation.OrderedRows
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace NoFourMUBs.KernelAtlas.X.SC175.ColorRelaxation
+open NoFourMUBs.KernelAtlas
+
+namespace Row111
+private def orth (j : Nat) : Nat := (if j < 230 then (if j < 177 then (if j < 144 then (if j < 124 then (if j = 117 then 0xeb43e84a4ffd4f43560ea98ee5ca551d46 else 0) else (if j < 136 then (if j = 124 then 0x18b42f74b4ffcfd39d8dce971ef813639f6 else 0) else (if j = 136 then 0xb000149fa03296a78b233576c57dad3fbb6 else 0))) else (if j < 149 then (if j = 144 then 0x94801657a62757e5e3322fbcb6f53e56723 else 0) else (if j < 155 then (if j = 149 then 0x9840161900fed2845f4137946e6d3c5af9a else 0) else (if j = 155 then 0xefb6c7456d0eff8433833d923577e02b3ff else 0)))) else (if j < 200 then (if j < 190 then (if j = 177 then 0xf87669415c23fa42e76946532377e63cfff else 0) else (if j < 191 then (if j = 190 then 0x92001514e0f24efeed6852481dc970e11d1 else 0) else (if j = 191 then 0xdafc95a57434fff4075024993857783c75d else 0))) else (if j < 208 then (if j = 200 then 0x56e7f0065ffd9639960de992fc85561d26 else 0) else (if j < 210 then (if j = 208 then 0x8940150bbf3ed8152f383c7459099036f1e else 0) else (if j = 210 then 0x8f8355c4f2ffd2451b344217dcdd37453f9 else 0))))) else (if j < 299 then (if j < 279 then (if j < 247 then (if j = 230 then 0x7a8015ccd1fe8fa54b7544159f491d4738c else 0) else (if j < 258 then (if j = 247 then 0x15752ffcf5ffcf12f95eea50eec04f609c8 else 0) else (if j = 258 then 0x96d9ed4d4f8d79478fcef12cffce54c104 else 0))) else (if j < 289 then (if j = 279 then 0xe4ad693d8e2475e43f255594c3b7793e7ff else 0) else (if j < 290 then (if j = 289 then 0x718044a584f90b7f48e6464e4ffd3bf5cf2 else 0) else (if j = 290 then 0x8440150534fd8b06235d53511eb17b3a394 else 0)))) else (if j < 344 then (if j < 325 then (if j = 299 then 0x8c0014c50af850ef1d1042ce2dc12bf799a else 0) else (if j < 337 then (if j = 325 then 0x7700b3dd51f6cc0fa1345f054ffd3ce0973 else 0) else (if j = 337 then 0xe3f15819600bfb35bf4a6890c347ff2b3d6 else 0))) else (if j < 371 then (if j = 344 then 0x8602046d3cffd0361b2255d4ccc55b377f4 else 0) else (if j < 390 then (if j = 371 then 0x7cc0148168f5081ee16a68c24fa1a1cc97e else 0) else (if j = 390 then 0x8400152d29fa50848f7847d08f692a5238e else 0))))))
+private def unbiased (j : Nat) : Nat := (if j = 398 then 0x803fface099719ccd4165d50f8f2ed7567f else 0)
+
+private theorem window0 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (0 + d))) = true :=
+  by decide +kernel
+
+private theorem window16 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (16 + d))) = true :=
+  by decide +kernel
+
+private theorem window32 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (32 + d))) = true :=
+  by decide +kernel
+
+private theorem window48 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (48 + d))) = true :=
+  by decide +kernel
+
+private theorem window64 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (64 + d))) = true :=
+  by decide +kernel
+
+private theorem window80 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (80 + d))) = true :=
+  by decide +kernel
+
+private theorem window96 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (96 + d))) = true :=
+  by decide +kernel
+
+private theorem window112 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (112 + d))) = true :=
+  by decide +kernel
+
+private theorem window128 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (128 + d))) = true :=
+  by decide +kernel
+
+private theorem window144 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (144 + d))) = true :=
+  by decide +kernel
+
+private theorem window160 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (160 + d))) = true :=
+  by decide +kernel
+
+private theorem window176 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (176 + d))) = true :=
+  by decide +kernel
+
+private theorem window192 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (192 + d))) = true :=
+  by decide +kernel
+
+private theorem window208 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (208 + d))) = true :=
+  by decide +kernel
+
+private theorem window224 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (224 + d))) = true :=
+  by decide +kernel
+
+private theorem window240 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (240 + d))) = true :=
+  by decide +kernel
+
+private theorem window256 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (256 + d))) = true :=
+  by decide +kernel
+
+private theorem window272 : allNat 16 (fun d => checkPair 111 orth unbiased (111 + (272 + d))) = true :=
+  by decide +kernel
+
+private theorem window288 : allNat 9 (fun d => checkPair 111 orth unbiased (111 + (288 + d))) = true :=
+  by decide +kernel
+
+/-- The ascending pairs beginning at label 111 pass both physical edge checks for the relaxed graph. -/
+theorem checked : Rows 111 112 := by
+  apply one ⟨orth, unbiased, ?_⟩
+  apply checked_ranges [(0, 16), (16, 16), (32, 16), (48, 16), (64, 16), (80, 16), (96, 16), (112, 16), (128, 16), (144, 16), (160, 16), (176, 16), (192, 16), (208, 16), (224, 16), (240, 16), (256, 16), (272, 16), (288, 9)] (by decide +kernel)
+  intro p hp
+  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact window0
+  · exact window16
+  · exact window32
+  · exact window48
+  · exact window64
+  · exact window80
+  · exact window96
+  · exact window112
+  · exact window128
+  · exact window144
+  · exact window160
+  · exact window176
+  · exact window192
+  · exact window208
+  · exact window224
+  · exact window240
+  · exact window256
+  · exact window272
+  · exact window288
+end Row111
+
+end NoFourMUBs.KernelAtlas.X.SC175.ColorRelaxation

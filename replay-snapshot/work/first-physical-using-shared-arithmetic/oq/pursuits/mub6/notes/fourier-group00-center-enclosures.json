@@ -1,0 +1,44 @@
+{
+  "source": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "stages": {
+    "calibrated_outward_margins": {
+      "scope": "certify uniform center and tangent tolerances inside the four original normal budgets",
+      "objects": [
+        {
+          "module": "MUB6Joint.PilotBox.Margins",
+          "source_sha256": "7bc66c34052d5400d7b04aa3c81a50a547d82f0c720ec6ed8be9d660192d8804",
+          "olean_sha256": "3a6c63fad73d7007c0c545750d0ec917614aa6766f7fe89fe9a708bdb2b8ca71",
+          "audits": {
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2346": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2569": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2598": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MUB6Joint.MixedFourier.Group00Scalars.margin2634": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "direct_project_imports": {
+            "MUB6Joint.Mixed.Group00FrameBound": {
+              "source_sha256": "29a0af2b7d6b084d4ef9163dac9b8591d69c11092042d35b0ea91b41f6201d38",
+              "olean_sha256": "83e2b65aa4e45f554da2ed76c644d14b43ac7de430b4e39d0b931e5d5a893fbc"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "source_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "inventory_sha256": "4496525af10d62a46ac335887164c60edb18c6ab659d341f1ad4c81771fa79ab",
+  "stopped_run": 18621,
+  "stopped_job": 22502,
+  "stopped_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18621/jobs/22502",
+  "source_head": "77965a207d63ff89e319978da04fae2377ba715d",
+  "last_verified_source_intervals": [
+    [
+      0,
+      151
+    ],
+    [
+      513,
+      1210
+    ]
+  ],
+  "last_completed_batch": 23,
+  "cloud_records": 848,
+  "local_indices": [
+    0,
+    1892,
+    2747,
+    2762,
+    2763,
+    2764,
+    2772
+  ],
+  "unique_spheres": 854,
+  "released_spheres": 2776,
+  "next_batch": 24,
+  "next_source_interval": [
+    1210,
+    1260
+  ],
+  "requested_memory_mib": 2048,
+  "first_supervisor_headroom_mib": 2036,
+  "last_supervisor_headroom_mib": 2037,
+  "new_kernel_results_from_failed_job": 0,
+  "previous_remote_jobs_with_peak_phys_memory_measurement": [],
+  "resumed_run": {
+    "run": 18855,
+    "verified_head": "643a98ff9f9fc8ce2f377be78d80ca60be7a4ce1",
+    "source_binding_job": 23029,
+    "source_binding_conclusion": "success",
+    "first_window_job": 23030,
+    "first_window_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18855/jobs/23030",
+    "requested_memory_mib": 2048,
+    "first_window_conclusion": "failure",
+    "failure_stage": "external pinned checkout action retrieval",
+    "failure": "HTTP 502 from gitea.com during git smart-protocol discovery",
+    "new_kernel_results": 0
+  },
+  "origin_checkout_resume": {
+    "run": 18867,
+    "head": "44efd655b69eaa46b728ceba5eac488ddf483f9d",
+    "source_binding_job": 23222,
+    "source_binding_conclusion": "success",
+    "first_window_job": 23223,
+    "first_window_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18867/jobs/23223",
+    "first_source_interval": [
+      818,
+      869
+    ],
+    "requested_memory_mib": 2048,
+    "changed": "The workflow reads its exact Git commit and tree using authenticated blobless sparse checkout from the authoritative repository.",
+    "first_window_conclusion": "success",
+    "first_window_max_process_rss_kib": 1260056,
+    "first_window_elapsed_seconds": 761.61,
+    "failed_window": {
+      "batch": 24,
+      "attempt": 1,
+      "job": 23232,
+      "failure": "Lake dependency preparation for plausible ended with a bad Git pack header before any sphere target ran.",
+      "kernel_results": 0
+    }
+  },
+  "latest_window_measurement": {
+    "batch": 23,
+    "job": 23231,
+    "max_process_rss_kib": 1250912,
+    "elapsed_seconds": 778.92
+  }
+}

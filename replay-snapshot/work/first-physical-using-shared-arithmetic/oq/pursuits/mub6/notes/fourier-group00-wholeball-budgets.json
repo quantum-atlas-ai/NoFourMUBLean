@@ -1,0 +1,63 @@
+{
+  "input_atlas": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "upstream_commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "local_build_identity": "650af6fa15c31b0f211f651f90592f502693967ca848a546aaf8b5cde437d91e",
+  "scope": "Strict scalar contraction, residual and normal budgets at the genuine input radius; physical Jacobian, residual and matched-chart realizations are separate.",
+  "records": {
+    "2346": {
+      "theorem": "MUB6Joint.MixedFourier.Group00Scalars.checked2346",
+      "raw_whole_ball_capture_sha256": "0ae82819316623282dcedc52c9f2672abe3ddecaa378338f670d9039565064d0",
+      "source_sha256": "3494e9be6f57691439e3c7deb94bf491174153a9ba428a8ccf1c06cc2f7468ff",
+      "olean_sha256": "5e7268c37fe821ace353c6c0e76616d8a669eec7300302c2d0a3ea4354dc0a1e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "radius": "0x1.47ae147ae147bp-6",
+      "normal_budget": "0x1.1b2f825ee0a98p-8"
+    },
+    "2569": {
+      "theorem": "MUB6Joint.MixedFourier.Group00Scalars.checked2569",
+      "raw_whole_ball_capture_sha256": "7b065cacf507d35cca79a0f1db4136cc192081dd35b7f4dd72643204e33808c9",
+      "source_sha256": "853a1c2cb7899bf8bfb336088810edb64ce4f0e784f43f98177d4e7063ae1906",
+      "olean_sha256": "ac4d9ebea9f86c3cc797ca2d452f34ceb4c5ea10258880a047820fc9b64b49f4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "radius": "0x1.47ae147ae147bp-6",
+      "normal_budget": "0x1.c32f7c245b5b3p-9"
+    },
+    "2598": {
+      "theorem": "MUB6Joint.MixedFourier.Group00Scalars.checked2598",
+      "raw_whole_ball_capture_sha256": "2517e7491f987b13c5bc7afc930c10bb1222b9acd4278b84022cb758c85f515b",
+      "source_sha256": "f446aaf200b9d39673f024ca9f4315b75c7cf7094f25a49323c00aec48bebb25",
+      "olean_sha256": "970568e9c86e94bf07786c58e5666cd846e7e9b331bd8128023025994c23b7df",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "radius": "0x1.47ae147ae147bp-6",
+      "normal_budget": "0x1.8492207bdd5c5p-9"
+    },
+    "2634": {
+      "theorem": "MUB6Joint.MixedFourier.Group00Scalars.checked2634",
+      "raw_whole_ball_capture_sha256": "ca2dfcdf602e02c4e09e63d3d043553005ab94038f72baa170e6cc91176a6503",
+      "source_sha256": "a786eae2026700b005a40d479699bb59e788ae07ff152f53be10fbc752013a10",
+      "olean_sha256": "4ba475623d61ebdd4512599e75ec90e203e9c785911ec6b66dba2bd47ba11707",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "radius": "0x1.47ae147ae147bp-6",
+      "normal_budget": "0x1.301fde729f428p-8"
+    }
+  },
+  "whole_source_sha256": "e8469d465d23c88e5e4aaae63f1f2b8a61277c3a3314dfecd7efd0ad02af5b36",
+  "whole_olean_sha256": "3a6a3d3d725d6ab38b87a3207035c05e98e6190730182edb1eda1076ed984634"
+}

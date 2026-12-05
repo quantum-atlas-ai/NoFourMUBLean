@@ -1,0 +1,58 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "command": [
+    "qatlib-env",
+    "run",
+    "--jobs",
+    "1",
+    "--lean-threads",
+    "1",
+    "--no-prepare",
+    "--",
+    "lake",
+    "--no-build",
+    "lean",
+    ".lake/oq-first-predictor/ActualFirstInverseGap.lean"
+  ],
+  "source_sha256": "804a6dedfbc6948ad27abb96afb0a120f713847e24820880a6f3c91097d52792",
+  "checked_source_closure_sha256": "b933eb2a2cfccca8beeb4903f53e8663fab13d0fa34b7da82955a2eeff2d7c9b",
+  "direct_inputs": {
+    "SeedAtlasInversePerturbation.lean": "7c394d068f8c8cc7b2a7f609fd564aece09b7b441853c244c90c35c93d219d52",
+    "SeedAtlasInverseProposalGeometry.lean": "69212103b63a0a6df59487e93f89da56b9f418452bfbb5e24ebf9e39a0bc174c",
+    "SeedAtlasFirstTangent.lean": "3a8bf7c9279820844f00fb8accbb715c4b6186cf82ec1b8d11fdb1e5243fa84a"
+  },
+  "exit_code": 0,
+  "warning_as_error": true,
+  "allow_local_heavy": false,
+  "cold_modules": 0,
+  "scope_start_utc": "2026-12-01T20:33:09Z",
+  "scope_finish_utc": "2026-12-01T20:42:45Z",
+  "systemd_cpu_seconds": 508.77,
+  "supervisor_log_sha256": "4744c7321586fd40ee0c549c77721f6019a6bdaced6145ceae5fe63abc587b0f",
+  "supervisor_checkpoint": "8459ac6acf78c3f6c2dc92a0221239807b55940c4a29e015c0343cce65503ae0",
+  "strict_axiom_audit": [
+    "physical_entry_error",
+    "physical_jacobian_gap",
+    "dyadic_equation_gap",
+    "physical_inverse_gap"
+  ],
+  "declaration_namespace": "QatlibOpenQuestions.MUB6.SeedAtlas.InverseProposal",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": "Every pair of real side vectors inside the two source center tubes. The bound applies to all real 30-dimensional vectors.",
+  "jacobian_operator_error": [
+    301,
+    1000000
+  ],
+  "normal_equation_operator_error": [
+    15,
+    1000000000
+  ],
+  "canonical_inverse_operator_error": [
+    31,
+    20000
+  ]
+}

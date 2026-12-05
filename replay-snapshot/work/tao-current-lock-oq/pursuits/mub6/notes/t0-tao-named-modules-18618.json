@@ -1,0 +1,50 @@
+{
+  "files": {
+    "QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransfer.lean": "97cdcfbfe6cb8ae51f1125005f92006281bd19d83431fef6010e876ff85d0f2a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/AtlasAffineTransferShards.lean": "e2abc0edc1bf3835d2d59fc32bb6d63547be2fdd911fd3e171784a29a77b4222",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/AtlasMaximum.lean": "b62464e15fc44d8a535bc37d7cb6b6e9870ba964121eec7ab0d147133d5fc7b3",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/BasisColumnsBridge.lean": "4b6925f30f1c5410141e16c0ac5766b869b01b6df1572cddc01817eb5b61fe42",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/BasisMatrixBridge.lean": "00331eb6fd541321220755112e4b96ec923c19f9df4836d34ceb916dde414750",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/BasisMatrixData.lean": "a821165dddf6d28ffd504436e69636b5a9347164aa1ca6cc4e523042680f78fc",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/BasisModel.lean": "bf6a9fa6121142a6a94c30057f96b41266ec7a31ec9b188ee2b1e7ae24824685",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/CompleteAtlasMaximum.lean": "5d73ef404c5a3a550c610126b14aa79144d42f1f3036462dd20a2370bddc3375",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/MUB6Model.lean": "d30cf8f8eb0504e1346a7389da6201c79e57966ff1ce60d949a36056da616229",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhase.lean": "e68c714e9bf210bbe9c55aa30017044cb078906708cca2b93914a9d46319413e",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoIntegerPhaseData.lean": "822f089544ef6192791441f20c55eea905e1e3aea860d2ed29943cf8f3556ea1",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoPhaseGrid.lean": "102c1e7a75e5974d6c23ff1bb40c99280bb60570a1b27dad12ed98f4d02b05ba",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticCases.lean": "b2c66082bb868606ff9cf272b5f191fa70464786f2a8a95927eb0dcfe48fa5ef",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoQuadraticSieve.lean": "6c48d162ca86b5de8a09700bacd6d6d40139c7ec701c3e191d7abf53d8788aa4",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/TaoRoundedSieve.lean": "0f61cae25b8ab572a383d968f8fee0515aae58f47ce7d5ef06c3178e2b4faec8",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/UnitaryBasisBridge.lean": "4a4e4cc2a5bb2ee5803f427854158ed0902d17c9cee6622fb4db087abfdff73a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/UnitaryBasisData.lean": "eec8de4cfc7ad2d75f1ce84ea1e6fe022c16c9ce18bbe066cba91015eae75fda",
+    "verification/QatlibOpenQuestionsTests/MUB6AtlasMaximumRegression.lean": "30887571bd874903d25c9da508e937994d6332c8fad44ae1206c852ddba5fc15"
+  },
+  "head": "c4b05714894da453ccf2ba27c65f2e7b3f7316b8",
+  "verifier": "4235929b6783f8947f9ef234ec395e591df9c88d",
+  "run": 18618,
+  "job": 22493,
+  "result": "three named targets passed; separate maximum regression exceeded the 2 GiB interpreter limit",
+  "lean": "v4.35.0",
+  "jobs": 1,
+  "targets_checked": [
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TransferRange1135",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TransferRange1140",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.TaoQuadraticCases"
+  ],
+  "transfer_shards": [
+    {
+      "start": 1135,
+      "stop": 1140,
+      "entries": 33,
+      "nonzero_windings": 0,
+      "generated_module_sha256": "0aec724ffc75a6a6ff325b16d4d5f1e6d510786053387868d70287d70900461a"
+    },
+    {
+      "start": 1140,
+      "stop": 1145,
+      "entries": 17,
+      "nonzero_windings": 0,
+      "generated_module_sha256": "e2666010702c8976292044598f8035c1be55207c2e0d0d7dbe92cfbc0d7ae6cc"
+    }
+  ]
+}

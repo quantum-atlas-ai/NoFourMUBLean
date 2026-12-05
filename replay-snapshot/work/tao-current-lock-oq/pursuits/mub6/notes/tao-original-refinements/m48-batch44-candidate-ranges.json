@@ -1,0 +1,46 @@
+{
+  "batch": 44,
+  "level": 48,
+  "source_commit": "42ef564d192b4b564f0f3aa0f49a6eee445e032d",
+  "source_archive_sha256": "2a639335ef3134094f1a8ebc376090ec185fcf9139beb65cf47f2191cc37f9ae",
+  "pins": {
+    "Qatlib": "4e8ad0ff0c86d3f869146d488f93ab1a3eec961f",
+    "Physlib": "af04d60bcd7618af849ff511e0a19d77f709937e",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "candidate_ranges": [
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range48From393216",
+      "theorem": "QatlibOpenQuestions.MUB6.TaoRefined.M48Range393216to409600.all_originals",
+      "start": 393216,
+      "stop": 409600,
+      "source_sha256": "614123fa93123fd18d9992a52c2624b49a382f96e0344e6218a7a6f98032aa7e",
+      "lake_input": "5d9297772d152ed8",
+      "olean_sha256": "544bd5b7462bb49c4a9194371c6a12202c5487a5015f9fa1d62202a8e014b091"
+    },
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.TaoRefinedSuite.Range48From409600",
+      "theorem": "QatlibOpenQuestions.MUB6.TaoRefined.M48Range409600to425984.all_originals",
+      "start": 409600,
+      "stop": 425984,
+      "source_sha256": "d82227d6c2c8c5b2d1c83581cab97573588c7e63e206a62679d2d54fff4ca885",
+      "lake_input": "0759f97eb49dda0d",
+      "olean_sha256": "e3ecab1be6123c0489e97cc8319dff8c71c8a54da07eb07cc6a44e81ad3675df"
+    }
+  ],
+  "scope": "Both original candidate ranges passed the native Lean build including their transitive axiom gates. The physical adapters have separate build targets.",
+  "axiom_gate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

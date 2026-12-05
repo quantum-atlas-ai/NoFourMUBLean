@@ -1,0 +1,26 @@
+# Lake cache configuration for QatlasOpenQuestion (private R2 bucket: open-question-cache).
+#
+# Point Lake at this file with LAKE_CONFIG, e.g.
+#
+#   LAKE_CONFIG=$PWD/lake-cache.toml lake cache get --package=QatlibOpenQuestions --repo=qatlas-lean-org/qatlas-open-question
+#
+# `qatlas-env run -- lake exe get_cache` handles Mathlib,
+# Physlib, Qatlib, QatlibDev, and QatlasOpenQuestion caches automatically.
+
+cache.defaultService = "open-question-r2"
+cache.defaultUploadService = "open-question-r2-upload"
+
+[[cache.service]]
+name = "open-question-r2"
+kind = "s3"
+artifactEndpoint = "https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/open-question-cache/artifacts"
+revisionEndpoint = "https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/open-question-cache/revisions"
+# Custom bucket-scoped read-only S3 credential. scripts/get_cache.lean and
+# qatlas_lean_env.ci parse it for downloads; Lake itself ignores it and never uploads with it.
+s3Auth = "0eef2e737dd399676566fa49f6edbfbd:e9b1f09b7d8109ab140015c33b41ffa0c4bb1971b08464d29f51a25bf5deeba6"
+
+[[cache.service]]
+name = "open-question-r2-upload"
+kind = "s3"
+artifactEndpoint = "https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/open-question-cache/artifacts"
+revisionEndpoint = "https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/open-question-cache/revisions"

@@ -1,0 +1,12 @@
+name = "MUB6JointCheck"
+defaultTargets = ["MUB6Joint"]
+[leanOptions]
+autoImplicit = false
+[[require]]
+name = "OQMUB6Replay"
+path = "../../../../.lake/mub6-upstream"
+[[require]]
+name = "QatlibOpenQuestions"
+path = "../../../.."
+[[lean_lib]]
+name = "MUB6Joint"

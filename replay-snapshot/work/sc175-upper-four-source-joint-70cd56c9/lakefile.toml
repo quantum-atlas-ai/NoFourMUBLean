@@ -1,0 +1,15 @@
+name = "MUB6JointSc175Upper"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "MUB6Joint"
+
+[[require]]
+name = "QatlibOpenQuestions"
+path = "../../mub6-fourier-sc175-20261204"
+
+[[require]]
+name = "OQMUB6Replay"
+path = "../sc175-upper-shared-geometry"

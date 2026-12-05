@@ -1,0 +1,9 @@
+name = "OQSpectralReplay"
+defaultTargets = ["OQSpectralAudit"]
+
+[[lean_lib]]
+name = "MUB6"
+srcDir = "lean4"
+
+[[lean_lib]]
+name = "OQSpectralAudit"

@@ -1,0 +1,26 @@
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+/-!
+# The unmodified source seed-zero frame as exact rationals
+oq_supports: mub6
+-/
+
+@[expose] public section
+
+namespace QatlibOpenQuestions.MUB6.SeedAtlas.Neighborhood.Seed0
+
+def originalFrame : Matrix (Fin 4) (Fin 4) ℚ := Matrix.of ![
+  ![(-1652475206202739 / 72057594037927936), (-6356247631572193 / 18014398509481984), (7082387929129885 / 36028797018963968), (-4965256297481039 / 4503599627370496)],
+  ![(8109329857681575 / 72057594037927936), (8887579839873299 / 18014398509481984), (4665936311491665 / 18014398509481984), (-5404815376654693 / 9007199254740992)],
+  ![(8778085830794139 / 36028797018963968), (5346390737472845 / 288230376151711744), (-4505787710733137 / 9007199254740992), (-2276317697424859 / 4503599627370496)],
+  ![(-3307064837283439 / 9007199254740992), (6685856425756823 / 36028797018963968), (-298184742912849 / 1125899906842624), (-8114926577451585 / 18014398509481984)]]
+
+def originalRadius : ℚ := (3602879701896397 / 36028797018963968)
+
+theorem frame_row_bound (i : Fin 4) : (∑ j, |originalFrame i j|) ≤ 2 := by
+  have h : ∀ k, (∑ j, |originalFrame k j|) ≤ 2 := by decide +kernel
+  exact h i
+
+end QatlibOpenQuestions.MUB6.SeedAtlas.Neighborhood.Seed0

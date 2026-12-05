@@ -1,0 +1,107 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "published_inventory_sha256": "4496525af10d62a46ac335887164c60edb18c6ab659d341f1ad4c81771fa79ab",
+  "records": {
+    "Seed2346": {
+      "seed": 2346,
+      "caps": 58,
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2346.Result",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2346.sphereCovered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_inventory": {
+        "lean_files": 9,
+        "source_bytes": 95590,
+        "sha256": "3fa60a4e90676cf8244f96ae373ebd5196d496fe41eefa7ea1089df5882f6a4a"
+      },
+      "result_source_sha256": "ee003d0bf0509bb15854f8378c55acf0b622bea08685da48669d738e4404d263",
+      "result_object_sha256": "09ee2cb89e55071f535fcd6222549d32f83ddd5ee9bdb0d08e133597d26b5e68"
+    },
+    "Seed2569": {
+      "seed": 2569,
+      "caps": 55,
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2569.Result",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2569.sphereCovered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_inventory": {
+        "lean_files": 9,
+        "source_bytes": 90929,
+        "sha256": "85eea8a2f950ae3a9bb0586763194f931fea2b69bf6c81c6f8114cc79784375c"
+      },
+      "result_source_sha256": "2d6c1befe76519c59253ae72cf7214dc704e720a06c9481799e5060182cbbadc",
+      "result_object_sha256": "5a829fc1e87166d12cd40d6a39188c991cbddd6da14bfdab61ef36d912c69583"
+    },
+    "Seed2598": {
+      "seed": 2598,
+      "caps": 22,
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2598.Result",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2598.sphereCovered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_inventory": {
+        "lean_files": 5,
+        "source_bytes": 31643,
+        "sha256": "ad6a3db1d5c7e50d48f315a3082d086c779f43eb490cf7f1a8d4a0be36ad19a8"
+      },
+      "result_source_sha256": "b758bbb29d8dbd8db50758e768eaec444f6b6a69f3e9acef988ae4a63965aaba",
+      "result_object_sha256": "fbc2db3c0b1a4a875c497fb4b6c91fd934e03f60bc729c830e9f8dcad81b56c1"
+    },
+    "Seed2634": {
+      "seed": 2634,
+      "caps": 45,
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed2634.Result",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2634.sphereCovered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_inventory": {
+        "lean_files": 7,
+        "source_bytes": 70523,
+        "sha256": "d077e53b1cab108caa759b56c3a1f013c930b59b4af46994a980e1d531fdbdce"
+      },
+      "result_source_sha256": "e79f61360dcacb829759d78d70b37ecc38c1092ad12cd66604f481cd11bdfcc7",
+      "result_object_sha256": "9f882f2726d22b46cf18fee1925103b98247bd3c1e4af79006d8ef448c4a1717"
+    }
+  },
+  "previously_checked_spheres": 854,
+  "distinct_checked_spheres": 858,
+  "released_spheres": 2776,
+  "indexed_at_source_radii": {
+    "module": "MUB6Joint.Mixed.Group00Caps",
+    "theorem": "MUB6Joint.MixedFourier.PilotCaps.covers",
+    "source_sha256": "0f2ea04cdef717317170cc20a0b961b1228862f87733ae28dabdfc7a974a27e5",
+    "object_sha256": "e9b8a1b427f29e21c78f5b4f63fb30421fe15ad019d768bf9d477bf827a6031a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "global_consumer": {
+    "Group00CapTransfers": {
+      "source_sha256": "1e3decf16b58300a4e5c626d245f0bd9a7afc7fd34937d67ea1ebffb84b21381",
+      "olean_sha256": "37a6b44965eb64fd1dfcc659b595484df80e5d0b7cbb5c6f2973e0d5d161782e",
+      "axioms": {
+        "MUB6Joint.MixedFourier.Pilot.greatest_with_cap_transfers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "first_run": 18827,
+  "first_job": 22912,
+  "first_result": "failed while checking the exclusive checkout path, before Lean started",
+  "first_log_sha256": "769225d9c93997344b1d636d5bda883b3f0059cc21cafdd9c8f1be8b9ad457fb",
+  "resumed_run": 18860,
+  "resumed_url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18860",
+  "verifier_head": "a1e8d9a8236727760aa291979c23d0087486e285",
+  "source_head": "5890db8d872423264d7ff6231cd8ab5b0da83c5b",
+  "source_file_count": 80,
+  "manifest_sha256": "c8298c782d4a7b9091d2cf259d94ecc50f5058322f2430b2f2ae4e5a43124ec2",
+  "targets": [
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstTangentSize",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualNorm",
+    "QatlibOpenQuestionsTests.MUB6PhysicalGermRegression",
+    "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
+  ],
+  "mathematics": "The signed physical branch in this fixed verifier uses relative-to-first-column perturbations. Its norm and tangent targets have their own published source definitions.",
+  "resumed_result": {
+    "job": 23092,
+    "job_log_sha256": "99d4a8a30dece81a8a28031e5a9397310862ec7087e7e08f9db613ae808b0445",
+    "conclusion": "failure",
+    "kernel_started": false,
+    "stage": "external checkout action returned HTTP 502 before scientific inputs were opened"
+  },
+  "direct_enclosure_run": {
+    "run": 18878,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18878",
+    "source": "ad6e615db497705a3c3736eae3f9473fad841527",
+    "verifier": "5cf69f5543d24375366ae88221887714e2bfbd4d",
+    "source_and_pin_files": 92,
+    "manifest_sha256": "8ea24be1f2217a214cfa1c7e9ab36423c525c2959bec96c87992bd2d485a543e",
+    "targets": [
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstTangentSize",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualNorm",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuadraticResidualFrames",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPackedHessianTensor",
+      "QatlibOpenQuestionsTests.MUB6PhysicalGermRegression",
+      "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
+    ],
+    "scope": "Direct published row differences and legacy relative signed enclosure, physical 30-by-16 residual table, frozen proposal norms and the actual source-ordered second tensor.",
+    "outcome": {
+      "job": 23291,
+      "result": "insufficient available memory before Lean",
+      "remaining_mib": 1426,
+      "required_mib": 2048,
+      "log_sha256": "3ebd3e73ccaff4c40adad63a244b5de4c1889c1344d22557f8b972570c5f20c6"
+    }
+  },
+  "actual_source_run": {
+    "run": 18929,
+    "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18929",
+    "source": "ddb1a52f7dffa878329a7a8aa6adf608fb19cdbd",
+    "verifier": "1fd5f9aa50f7b152794778a6fbb7db5942e3a1e8",
+    "source_and_pin_files": 118,
+    "manifest_sha256": "bc6ffeebd826c14f7f7130418a9c302174e106ebc80db3a7af3ba44e51506229",
+    "targets": [
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstActualEnclosure",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstSourceJetBounds",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicSpectral",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstInverseGap",
+      "QatlibOpenQuestionsTests.MUB6PublishedFlatGermRegression",
+      "QatlibOpenQuestionsTests.MUB6SignedEnclosureRegression"
+    ]
+  }
+}

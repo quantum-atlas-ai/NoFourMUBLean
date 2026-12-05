@@ -1,0 +1,54 @@
+{
+  "snapshot_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "source_slot": 0,
+  "target_slot": 33,
+  "cap_slot": 1,
+  "cap": {
+    "group_index": 6,
+    "v": [
+      -241826720,
+      86670096,
+      -590541934,
+      859179761
+    ],
+    "h": "0x1.5153d8893d5c9p+29",
+    "mode": "polynomial",
+    "weighted_target": true,
+    "lambda_": "0x1.109a0f72c9ed4p+0",
+    "mu": "0x1.1da7ea9fb3bd0p+1",
+    "s": "0x1.8a2641003bd69p-1"
+  },
+  "transfer": {
+    "kind": "T1",
+    "target": 2711,
+    "g": "id",
+    "rows": [
+      2,
+      1,
+      0
+    ],
+    "cols": [
+      5,
+      1,
+      4
+    ],
+    "wind": [
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    "boxes": []
+  },
+  "checked_rows": {
+    "2346": {
+      "chart_sha256": "b3b0c7e3794b262d99210d0242bce6afb3f571f9d5c8b153e1c1793f534421fd",
+      "radius": "5764607523034235/288230376151711744"
+    },
+    "2711": {
+      "chart_sha256": "5b777ec8e57b3db86ae18dca213616295c9cf97570deffc15b3afb21363b94cc",
+      "radius": "5764607523034235/288230376151711744"
+    }
+  },
+  "scope": "Exact released data readback"
+}

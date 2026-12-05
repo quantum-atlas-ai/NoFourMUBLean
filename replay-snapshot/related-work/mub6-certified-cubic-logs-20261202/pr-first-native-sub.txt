@@ -1,0 +1,1 @@
+首球分片 (11,2) 已从 53 个实际提示词走通到原版连续排除。两个自由相位在 [11/12,1] 与 [1/6,1/4]，其余三个自由相位遍历全区间；1,728 个粗格和 544 个子格由直接、标量或切向测试排除。`FirstHintedSlab.physical` 对该区域内每个实点和四项具体半径允许的全部扰动给出覆盖与 `LeafRej`，锁定内核构建通过。[完整分片定理](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/{head}/pursuits/mub6/formalization/joint/MUB6Joint/FirstHintedSlab.lean)。

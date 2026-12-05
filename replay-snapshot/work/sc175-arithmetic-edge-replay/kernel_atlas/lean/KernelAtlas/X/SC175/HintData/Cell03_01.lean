@@ -1,0 +1,22 @@
+import KernelAtlas.X.SC175.HintParts.Cell03_01.Part009
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace NoFourMUBs.KernelAtlas.X.SC175.Replay03_01
+open NoFourMUBs.KernelAtlas
+
+noncomputable def hints : List Nat := suffix0
+
+theorem original : hs_3_1 = hints :=
+  (congrArg (unpackL 62 6059) lit0.symm).trans ok0
+
+#print axioms original
+run_cmd do
+  for ax in ← Lean.collectAxioms ``original do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "unexpected axiom {ax}"
+end NoFourMUBs.KernelAtlas.X.SC175.Replay03_01

@@ -1,0 +1,16 @@
+{
+  "head": "c1c455ca7f4de30e20545964ef372e7c534615de",
+  "label": "g30-runner-source-fix",
+  "message": "fixup! MUB6: audit original record provenance and reject incomplete global execution evidence",
+  "files": [],
+  "imports": {},
+  "edits": [
+    ["TASK/task-pursue-mub6-581/audit/openai_execution_audit.py", "\"stageB.cpp\", \"stageC.cpp\", \"extraction.json\")", "\"stageB.cpp\", \"stageC.cpp\", \"proof_run.py\", \"extraction.json\")"],
+    ["TASK/task-pursue-mub6-581/audit/README.md", "certificate. The available TeX fixes the runner's role, not its source basename;\nthis auditor does not invent a mandatory proof_run.py path.", "certificate. The fixed execution.tex explicitly names\n`verification/code/proof_run.py` at line 119; the required-file preflight retains\nthat original runner together with the seven C++ sources and extraction manifest."],
+    ["TASK/task-pursue-mub6-581/audit/test_openai_execution_audit.py", "    def test_missing_original_assets_never_pass(self) -> None:", "    def test_original_runner_cannot_be_omitted(self) -> None:\n        runner = \"verification/code/proof_run.py\"\n        self.assertIn(runner, audit.REQUIRED)\n        self.assertEqual(len(audit.REQUIRED), 11)\n        for relative in audit.REQUIRED:\n            if relative != runner:\n                path = self.work / relative\n                path.parent.mkdir(parents=True, exist_ok=True)\n                path.write_bytes(b\"synthetic unverified placeholder\")\n        result = audit.preflight(self.work)\n        self.assertEqual(result[\"missing\"], [runner])\n        self.assertEqual(result[\"status\"], \"BLOCKED_MISSING_ORIGINAL_ASSETS\")\n        self.assertFalse(result[\"global_proof_verified\"])\n\n    def test_missing_original_assets_never_pass(self) -> None:"]
+  ],
+  "checks": [
+    ["uv", "run", "python", "-B", "-W", "error::ResourceWarning", "TASK/task-pursue-mub6-581/audit/test_openai_execution_audit.py"],
+    ["uv", "run", "python", "-O", "-B", "-W", "error::ResourceWarning", "TASK/task-pursue-mub6-581/audit/test_openai_execution_audit.py"]
+  ]
+}

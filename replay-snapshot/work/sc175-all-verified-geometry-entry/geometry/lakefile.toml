@@ -1,0 +1,37 @@
+name = "OQMUB6Replay"
+defaultTargets = ["SC175Consumer", "SC175Consumer.Windows33"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "hadamard6_formal"
+git = "https://github.com/mateocardeneswuttig/all_hadamard_matrices_in_dimension_six"
+rev = "57b03025ecbe259e474281f49e201ea7cb474e34"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "NoFourMUBs"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Step1"
+srcDir = "lean/Step1Gen/lean"
+
+[[lean_lib]]
+name = "KernelAtlasGeometry"
+srcDir = "kernel_atlas/lean"
+roots = ["KernelAtlas.Bins", "KernelAtlas.Labels", "KernelAtlas.Tables", "KernelAtlas.Tangent", "KernelAtlas.Tangent2", "KernelAtlas.Tangent2K", "KernelAtlas.Tangent2L", "KernelAtlas.Tangent2S", "KernelAtlas.Trig", "KernelAtlas.X.SC175.Data", "KernelAtlas.X.SC175.L2Data", "KernelAtlas.X.SC175.T2Data"]
+globs = ["KernelAtlas.Bins", "KernelAtlas.Labels", "KernelAtlas.Tables", "KernelAtlas.Tangent", "KernelAtlas.Tangent2", "KernelAtlas.Tangent2K", "KernelAtlas.Tangent2L", "KernelAtlas.Tangent2S", "KernelAtlas.Trig", "KernelAtlas.X.SC175.Data", "KernelAtlas.X.SC175.L2Data", "KernelAtlas.X.SC175.T2Data"]
+
+[[require]]
+name = "Mub6LightReplay"
+path = "../sc175-light-qa"
+
+[[lean_lib]]
+name = "SC175Consumer"

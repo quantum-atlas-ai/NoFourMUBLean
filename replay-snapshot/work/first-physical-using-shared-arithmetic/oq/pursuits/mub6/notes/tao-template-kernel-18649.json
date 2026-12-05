@@ -1,0 +1,38 @@
+{
+  "workflow": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18649",
+  "job_id": 22587,
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "verifier_head": "7ecff95b82be717bfc11c28df5efce4957153322",
+  "source_head": "a0a26816ab50a18068b8ffb223cce4fb472b5c95",
+  "job_log_snapshot_sha256": "6553d370fa619e47d356ef612f6446527dd1730d9565481310bd8dc0c85825d0",
+  "full_shard_manifest_sha256": "65f26dcc97f5b211faa01e09ba5dedbf9cd65a279dfbb06f2f4b4bbc7dd93b37",
+  "complete_named_levels": [
+    {
+      "level": 6,
+      "distinct_profiles": 5,
+      "strict_declaration": "QatlibOpenQuestions.MUB6.TaoPhaseGrid.AllProfiles6.all_physical"
+    },
+    {
+      "level": 12,
+      "distinct_profiles": 747,
+      "strict_declaration": "QatlibOpenQuestions.MUB6.TaoPhaseGrid.AllProfiles12.all_physical"
+    },
+    {
+      "level": 24,
+      "distinct_profiles": 9611,
+      "strict_declaration": "QatlibOpenQuestions.MUB6.TaoPhaseGrid.AllProfiles24.all_physical"
+    },
+    {
+      "level": 48,
+      "distinct_profiles": 11860,
+      "strict_declaration": "QatlibOpenQuestions.MUB6.TaoPhaseGrid.AllProfiles48.all_physical"
+    },
+    {
+      "level": 96,
+      "distinct_profiles": 5631,
+      "strict_declaration": "QatlibOpenQuestions.MUB6.TaoPhaseGrid.AllProfiles96.all_physical"
+    }
+  ],
+  "certified_profile_total": 27854
+}

@@ -1,0 +1,75 @@
+name = "QatlibOpenQuestions"
+defaultTargets = ["QatlibOpenQuestions"]
+enableArtifactCache = true
+restoreAllArtifacts = false
+platformIndependent = true
+allowNonModules = true
+lintDriver = "lint"
+testDriver = "test"
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "Qatlib"
+git = "https://github.com/quantum-atlas-ai/qatlib.git"
+rev = "93adf0b6c772cbd59b1197a7b3b9135548edb82f"
+
+[[lean_lib]]
+name = "QatlibOpenQuestions"
+globs = ["QatlibOpenQuestions", "QatlibOpenQuestions.+"]
+
+[[lean_lib]]
+name = "QatlibOpenQuestionsTests"
+srcDir = "verification"
+globs = ["QatlibOpenQuestionsTests", "QatlibOpenQuestionsTests.+"]
+leanOptions = { warningAsError = true }
+
+# Pursuit module consumed by the strict ContactConicRegression test.
+[[lean_lib]]
+name = "ContactConic"
+srcDir = "pursuits/contact-reaction-conic-certificates/lean"
+
+[[lean_exe]]
+name = "get_cache"
+srcDir = "scripts"
+root = "get_cache"
+
+# Pursuit module consumed by the strict ShearGainRegression test.
+[[lean_lib]]
+name = "ShearGain"
+srcDir = "pursuits/shear-transient-gain-quantum-coverage/lean"
+globs = ["ShearGain", "ShearDiscreteGain", "ShearPointSearch", "ShearCertifiedReadout"]
+
+[[lean_exe]]
+name = "lint"
+srcDir = "scripts"
+
+[[lean_exe]]
+name = "test"
+srcDir = "scripts"
+supportInterpreter = true
+
+# Pursuit modules imported by the strict thermal sensor regression.
+[[lean_lib]]
+name = "ThermalSensor"
+srcDir = "pursuits/thermal-sensor-quantum-response-cost/core"
+globs = ["ThermalSensor", "ThermalKernel", "ThermalAnchors", "ThermalTape", "ThermalPointValue", "ThermalProbability", "ThermalCertificate", "ThermalSchedule", "ThermalPaidRun", "ThermalPaidCertificate", "ThermalPaidGuarantee", "ThermalReachable"]
+leanOptions = { warningAsError = true }
+
+# Workspace formalization for the QAOA research line (pursuits/qaoa-classical-surrogates/lean).
+# Built explicitly with `lake build QaoaSurrogates`; not part of defaultTargets and not a
+# formal-library target. Module names are the paths relative to srcDir (`M1`, `PropB`, ...).
+[[lean_lib]]
+name = "QaoaSurrogates"
+srcDir = "pursuits/qaoa-classical-surrogates/lean"
+# `QaoaSurrogates` / `QaoaSurrogates.+` are the D4′ phase-0 modules
+# (aggregator + `QaoaSurrogates/D4Prime.lean` + axiom audit); the remaining
+# globs are the pre-existing workspace modules.  `lake build QaoaSurrogates`
+# builds the whole workspace target; `lake build QaoaSurrogates.D4Prime` is the
+# fast phase-0 gate and does not build the pre-existing modules.
+globs = ["QaoaSurrogates", "QaoaSurrogates.+", "M1", "M2", "M2_complete", "M3_vprime", "M4_tan", "M5_spectral", "PropB", "PropB_graph", "PropB_log", "Nonlinear", "Theorem1", "VprimeSharp", "SpectralChain", "T3Sector", "StageII.P1Abstract", "StageII.P1Full", "StageII.P1Bridge", "StageII.V1Bound", "StageII.SK1Lean"]
+
+[[require]]
+name = "Mub6FirstTreeArithmetic"
+path = "../../seed0-light-qa"

@@ -1,0 +1,18 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "Mub6LightReplay",
+      "scope": "",
+      "inherited": false,
+      "dir": "../sc175-light-qa",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "Mub6NumericalImport",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

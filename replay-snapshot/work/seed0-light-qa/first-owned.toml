@@ -1,0 +1,18 @@
+name = "Mub6FirstTreeArithmetic"
+platformIndependent = true
+allowNonModules = true
+[leanOptions]
+autoImplicit = false
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+[[lean_lib]]
+name = "KernelAtlas"
+roots = ["KernelAtlas.SC175Replay"]
+globs = ["KernelAtlas.SC175Replay.*"]
+
+[[lean_lib]]
+name = "MUB6Joint"
+roots = ["MUB6Joint.FirstArithmetic", "MUB6Joint.Seed0Native"]
+globs = ["MUB6Joint.FirstArithmetic.*", "MUB6Joint.Seed0Native.*"]

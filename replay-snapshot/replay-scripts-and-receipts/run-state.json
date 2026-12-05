@@ -1,0 +1,250 @@
+{
+  "delivery_worktree": "/home/agony/.qatlas-lean-lib/tmp/mub6-single-pursuit-20261203",
+  "fourier_and_tree_qa": "/home/agony/.qatlas-lean-lib/tmp/mub6-certified-cubic-20261202",
+  "finite_qa": "/home/agony/.qatlas-lean-lib/tmp/oq-mub6-kernel-20261201",
+  "branch": "pursue/mub6-certified-atlas",
+  "last_finite_commit": "685d0c756f",
+  "remote_readback": "b065cb13d27e217358bc14fcf86af7a993485ca5",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "proven_modules": [
+    "Group00.centers",
+    "MUB6Joint.MixedFourier.group00_near",
+    "MUB6Joint.MixedFourier.checked_seed",
+    "NoFourMUBs.SeedAtlas.Mixed.greatest_of_covers",
+    "MUB6Joint.Seed0Native.Slab00_08.checked",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_0",
+    "NoFourMUBs.SeedAtlas.Mixed.greatest_from_seed",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_1",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_2",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_8",
+    "NoFourMUBs.KernelAtlas.X.SC175.PackedSteps.concat",
+    "MUB6Joint.MixedFourier.SourceRow.nonsingular",
+    "MUB6Joint.MixedFourier.atlasRows_hit",
+    "NoFourMUBs.KernelAtlas.X.SC175.Replay00_03.original",
+    "MUB6Joint.Seed0Native.Slab00_00.checked",
+    "MUB6Joint.MixedFourier.Pilot.greatest",
+    "NoFourMUBs.KernelAtlas.X.SC175.ColorCertificate.no_two_six",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.SourceFourier.strict",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2346.sphereCovered",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2569.sphereCovered",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2598.sphereCovered",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed2634.sphereCovered",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_0_4",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_1_2",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_2_5",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_3_6",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_4_9",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_5_10",
+    "NoFourMUBs.KernelAtlas.X.SC175.sub2_6_1"
+  ],
+  "gate_status": "unconditional complete-basis maximum is still open",
+  "steps": {
+    "sc175_and_group00": [
+      "resume_sc175_segments.py",
+      "sc175-segmented-cell03.log",
+      "sc175-bounded-all.log"
+    ],
+    "numeric_97": [
+      "drive_after_repaired_group00.py",
+      "fourier97-release.log"
+    ],
+    "global_97": [
+      "integrate_verified_fourier97.py",
+      "fourier97-global.log"
+    ],
+    "group00_coverage_and_tree": [
+      "drive_coverage_and_first.py",
+      "fourier-group00-global-interface.log",
+      "first-seed-complete-tree.log"
+    ],
+    "finite_batches": [
+      "remaining_batches.py",
+      "remaining-batches-4g.log"
+    ],
+    "merge_finite": [
+      "watch_finite.py",
+      "integrate-later-batches.log"
+    ],
+    "full_first_seed": [
+      "complete_first_seed.py",
+      "certified-first-seed.log"
+    ],
+    "full_tao": [
+      "complete_tao.py",
+      "tao-orbit-kernel.log"
+    ],
+    "final_audit": [
+      "final_acceptance.py"
+    ],
+    "group00_coverage": [
+      "fixed-group00-interface-pass3.log"
+    ],
+    "seed_tree": [
+      "recover_first_tree.py",
+      "first-short-driver.log",
+      "first-seed-complete-tree.log"
+    ],
+    "data_replay": [
+      "packed-segments-cell03.log",
+      "sc175-release-final.log"
+    ],
+    "independent_strictness": [
+      "continue_strict_graph_pass3.py",
+      "strict-qa-bound-pass3.log",
+      "strict_on_actual_charts.py"
+    ],
+    "physical_segment_layout": [
+      "physical_sc_parts.py",
+      "sc175-physical-segments-cell03-hashes.json"
+    ],
+    "color_graph": [
+      "kernel_color_graph.py",
+      "color-numeric-whole.log",
+      "color-source-rows.log",
+      "attest_sc_sixes.py",
+      "use_checked_graph.py"
+    ],
+    "light_checks": [
+      "slim_sc175.py",
+      "sc175-light-pilot.log",
+      "light_physical_pilot.py"
+    ],
+    "cap_continuation": [
+      "resume_boundary_caps.py",
+      "polar-inputs-local24.json",
+      "all-boundary-spheres.log"
+    ],
+    "fourier_chart_C1_inputs": [
+      "capture_group00_c1.py",
+      "group00-c1-scalar-source.log"
+    ],
+    "fourier_native_graph": [
+      "continue_strict_graph_pass3.py",
+      "strict-qa-native-scgraph.log"
+    ],
+    "fourier_short_and_dense_numeric": [
+      "verify_light_sc_cells.py",
+      "sc175-light-cell-receipt.json",
+      "sc175-light-all-cells.log"
+    ],
+    "fourier_full_geometric_factorization": [
+      "sc175_factored_release.py",
+      "factored-release-physics.log",
+      "factored-release-radius.log"
+    ],
+    "fourier_alternate_joint_endpoint": [
+      "consume_factored_radius.py",
+      "factored-group00.log",
+      "factored-all97.log",
+      "factored-global97.log"
+    ],
+    "fourier_scalar_and_spheres": [
+      "repair_pilot_scalars.py",
+      "pilot-c1-caps-repaired.log"
+    ],
+    "fourier_true_same_corner": [
+      "stage_physical_t0.py",
+      "pilot-physical-t0.log",
+      "continue_pilot_transfers.py",
+      "group00-reciprocal-global.log"
+    ],
+    "fourier_continuous_frame": [
+      "generalize_frame_budget.py",
+      "pilot-general-frame.log"
+    ],
+    "fourier_oriented_centers": [
+      "pilot_center_certificates.py",
+      "pilot-actual-centers.log"
+    ],
+    "first_tree_named_receipts": [
+      "keep_seed_tree_receipts.py",
+      "keep-seed-tree-receipts.log"
+    ],
+    "boundary_continuation": [
+      "resume_boundary_caps.py",
+      "resume-boundary-caps.log"
+    ],
+    "first_entire_physical_graph": [
+      "first_physical_graph.py",
+      "first-complete-physical-graph.log"
+    ],
+    "tao_during_first_relink": [
+      "independent_tao_while_relinking.py",
+      "independent-tao-while-relinking.log"
+    ],
+    "autonomous_graph_projection": [
+      "factor_released_graph_rows.py",
+      "native-graph-baseline-superseded.json",
+      "factored-original-row-bindings.json",
+      "factored-release-physics.log"
+    ],
+    "first_tree_light": [
+      "first_light_exact_cells.py",
+      "first-light-actual-driver.log",
+      "first-light-physical-1102.log"
+    ],
+    "packed_pair_hints": [
+      "unpack_sc175_pair_hints.py",
+      "sc175-pair-hints/source.json",
+      "check_double_joint_pair.py",
+      "sc175-double-joint-pair.log",
+      "sc175_first_physical_row.py",
+      "sc175-physical-edge-row0.log"
+    ],
+    "fourier_analytic_seed_sides": [
+      "pilot_oriented_germs.py",
+      "pilot-analytic-centers.log"
+    ]
+  },
+  "pilot_replay": "The standalone RecursiveBin arithmetic is the exact 51988-byte proof segment in the accepted Slab00_08. The duplicate standalone run is deferred behind the complete tree; its interrupted combined process is not recorded as an all-target success.",
+  "phase_binding": "Fourier source strictness candidates under pilot-strict-charts have been regenerated and numerically bound to the four source charts. They have not been kernel-verified.",
+  "local_pool": "Local qatlib-env shared pool, 4 CPUs and 24576 MiB, as requested.",
+  "stage_facts": {
+    "direct_sc175_cells": 4,
+    "initial_direct_dense_failures": [
+      "00_03",
+      "00_04",
+      "00_05",
+      "00_06",
+      "00_07"
+    ],
+    "reason": "kernel excessive memory on individual monolithic decide reductions",
+    "first_tree_verified_layout_count_at_retry": 13,
+    "first_tree_hints": 326422,
+    "direct_lake_run_probe_error": "previous nonce source-row cast and two deprecated rewrite names fixed; Group00 slots targeted anew",
+    "first_segmented_decoder": {
+      "words": 12432,
+      "cuts": 715,
+      "parts": 23,
+      "module_sha256": "770df259dbdb12d1f9c2055d21934c1724bb6baf0d8a0bb99eb21e6770c8db16",
+      "olean_sha256": "147a05d7091bd42e45a3a79faf8cdf52dfce6aa5bd7cd6198358ae37d31d5dcf",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "four_tables_checked": [
+      2346,
+      2569,
+      2598,
+      2634
+    ],
+    "actual_group00_consumer": "Pilot.greatest (conditional, 8e960271fc)",
+    "current_sc175_color_masks": 864,
+    "numeric_color_source_commit": "c63647d54a",
+    "real_discriminant_table_commit": "d184343dc1",
+    "reported_seed_tree_release_count_at_hash_readback": 15,
+    "additional_seed_tree_in_Q_after_hash_readback": [
+      "Slab00_01"
+    ],
+    "complete_graph_prefix_rows": 720,
+    "tao24_candidate_endpoint": 540672,
+    "fourier_97": "gated by actual group00_excludes; no unconditional 97 result"
+  },
+  "last_verified_local_commit": "0673ddd0b1",
+  "latest_remote_readback": "2026-12-03T18:50:00+08:00",
+  "updated_at": "2026-12-03T21:23:18+08:00",
+  "sphere_receipt": "pursuits/mub6/notes/fourier-group00-boundary-spheres.json",
+  "source_snapshot_sha256": "ab2b6de065615aefd2813f910bcab3a18072b763094fddcfb7c30ca56fbf2ab6",
+  "all_numbered_first_seed_pair_rows": "pursuits/mub6/notes/seed0-final-pair-batch.json",
+  "separate_complete_all_rows_target": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PairRows.AllRows"
+}

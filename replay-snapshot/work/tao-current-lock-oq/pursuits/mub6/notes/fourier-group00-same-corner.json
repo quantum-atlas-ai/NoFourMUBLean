@@ -1,0 +1,367 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "scope": "All same-corner (T0) caps in the four original Group00 seed records.",
+  "reproduce": "pursuits/mub6/experiments/export_atlas_transfer_shard.py",
+  "seeds": {
+    "2346": {
+      "entries": [
+        [
+          2346,
+          11,
+          8,
+          2598,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "input_geometry_sha256": [
+        "8dcd56534576d5b5cbfd58cd6d42a8dcaa294931dd7ba3b5aae20f32ce369b43"
+      ],
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/PilotT0Seed2346.lean",
+      "source_sha256": "e12f246e412633aef5e835b2c784f097e8f47db282ad9f9833b718dd7c9f7257",
+      "olean_sha256": "12ee99bbe0fdb75ea453a0dea9188fc0476727815e908c554ece52fcfca9f9b3",
+      "olean_private_sha256": "e58e871682e7b6b79df5c9a2dc9650c42ee490b95ce05ae36d74f18a4c041d90",
+      "axioms": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2346to2347.all_entries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2346to2347.all_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2569": {
+      "entries": [
+        [
+          2569,
+          0,
+          6,
+          2668,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2569,
+          1,
+          8,
+          2658,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2569,
+          3,
+          5,
+          2680,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "input_geometry_sha256": [
+        "4f7ec58b46a25edcf2e55cd13d13ac0ae1a3a1825a8ecfbb649bdbd0645c0db4",
+        "192957525257e2536a63022209b859b6ba131b07ac7cf8f4c8af0b9de922fd5c",
+        "3607f9d56be8545ed656853d24e542ee773ad546b9672366bbe964b33d50fc92"
+      ],
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/PilotT0Seed2569.lean",
+      "source_sha256": "076eb19c09cd9ec56b4b93f76c13a1b4ec6c16a951a11702ccd85b38e0da53f5",
+      "olean_sha256": "885b5d6833d8325f22ece14c4233cec2dd42eb214a3b11c24852fd883aae6901",
+      "olean_private_sha256": "9589622c112b4c8219bffe630b1d8fca33cb8e724113e39ccd512046b39f48de",
+      "axioms": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2569to2570.all_entries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2569to2570.all_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2598": {
+      "entries": [
+        [
+          2598,
+          0,
+          12,
+          2665,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2598,
+          4,
+          24,
+          2346,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2598,
+          6,
+          26,
+          2670,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2598,
+          7,
+          16,
+          2625,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2598,
+          8,
+          6,
+          2677,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "input_geometry_sha256": [
+        "a4ebc40b5c2fad1752c142969628addfac7907c238c149299afb4e096b80719e",
+        "a4a0eb4ae1c67f65be49346b8bfe0fb40f9c746183f028b1298ca22bf1bbc002",
+        "ba2e5e7e57b00782c5758e5a31f143c31519d62089d608e9d9dc184dfc40a2e5",
+        "beba545df9ce0c2f0f8c48281544f241cfd16bca5462cccadd12c30871363c83",
+        "174f9d1bbeb5315dd3ca962a0bbe69f90df13af7e0a47c92ddab96c846dac355"
+      ],
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/PilotT0Seed2598.lean",
+      "source_sha256": "3e7b143b408976a40eb6c9a22e0ce85a90164c38e116c46f2a5dbf387aca5c53",
+      "olean_sha256": "4b0b077d516d031603452157bb48ff4f12b52f69321e98542177d74db7b86c3d",
+      "olean_private_sha256": "c5d180bebc182af0a0a9797772419d2e780c650d794306bccd38c95d924dd539",
+      "axioms": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2598to2599.all_entries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2598to2599.all_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "2634": {
+      "entries": [
+        [
+          2634,
+          0,
+          12,
+          2656,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          1,
+          13,
+          2666,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          2,
+          2,
+          2683,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          3,
+          3,
+          2288,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          4,
+          10,
+          2690,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          5,
+          11,
+          2682,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          6,
+          8,
+          2659,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          7,
+          27,
+          2627,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          8,
+          21,
+          2717,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          2634,
+          38,
+          13,
+          2666,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "input_geometry_sha256": [
+        "685ac190596c64f67f2393fb9e20739adba15a3b4e4541e37560303b6acfa1bf",
+        "972d584f261b7d9e89590a1def5e9de1f78f63177c278a8300abb76d67e54721",
+        "07b9ace863c2a9d83e9e3ea17eb99d72b3f9afac38eec1a3450c6d3f5ed9acbd",
+        "ca555eb50ce2ad04852ac794a901c489de313d793ce5ec2d52f292c56a113eff",
+        "1172d1d5c0b34d42376c46109bed053114e603baa7b1f3bc70ddf04f37f5e401",
+        "c369d4be6ee3f7d59f09137bb1bd007f42e37602a794089ea7a37501dce399e8",
+        "dd5f6b7ab9186a560e478685941850a5a67a2baf4215e54d9f3128e276c000e0",
+        "d8330ab4a237356408e7acdcc6ca6cc368fb21642a365e547eb6d2460d686c5b",
+        "f2f7ea135977884697146b71396a05396f38ef3fe68993c9c6b7deaec40dc0be",
+        "8caaf407c39e4c302fffd6350c74f724489ee93877b954fdfbc60b0da895adeb"
+      ],
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/PilotT0Seed2634.lean",
+      "source_sha256": "8c63b358cf36a6bb10a6a0aea8f7dba8138252ba84b42a8817c7891a68f3c7cd",
+      "olean_sha256": "b41cbedf0ae5db6054b732089a95ce6ca6bc07020e7730669c94aa8986c51899",
+      "olean_private_sha256": "b4f173a0598a901d2216612b268d184000caf87f2187bbe870ddaf16a2f2db71",
+      "axioms": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2634to2635.all_entries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard2634to2635.all_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "in_physical_coordinates": {
+    "PhysicalAffineCap": {
+      "source_sha256": "299b5be1e89c1e2e01b3e6aa127bf88635d3905ba695ee03c3285869b0e8f1fd",
+      "olean_sha256": "9a83901456b226a174abf351c86846c742c6864b130397ea56a66764b3934b23",
+      "axioms": {
+        "MUB6Joint.MixedFourier.AffineCaps.physical_interior": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Group00T0": {
+      "source_sha256": "9feb4f6c5bbc5152df702c1d3a24419f0f1227e48f3f6c4afbf532e405ce7461",
+      "olean_sha256": "cfd73814f0a509e51020fbed60758687f9c10b6546bc08d779b705ce39095dd8",
+      "axioms": {
+        "MUB6Joint.MixedFourier.AffineCaps.interiors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

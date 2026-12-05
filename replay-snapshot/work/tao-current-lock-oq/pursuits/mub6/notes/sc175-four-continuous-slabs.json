@@ -1,0 +1,106 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "module": "KernelAtlas.X.SC175.PilotSlabs",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.PilotSlabs.covered",
+  "source_sha256": "51878ee36a7193ea09dc6d2ee0074e58070735aeebc1761b6d9e646dccbd50cf",
+  "olean_sha256": "92689813da3ff75757e84311bd45f73b1e07f9912c02f9dca36d16bf21ccf6e7",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Every real phase vector in these four first-two-root windows is covered by an original Stage C rejection or label at admissible parameters.",
+  "remaining_hypotheses": [
+    "nonnegative K and its physical operator bound",
+    "K and the four geometric radii are at or below the published bounds",
+    "phase vector in the indicated window"
+  ],
+  "covers_fourier_seed_enclosures": false,
+  "inputs_reproduced_in_fresh_materialization": {
+    "kernel_atlas/lean/KernelAtlas/X/SC175/PilotSlabs.lean": "51878ee36a7193ea09dc6d2ee0074e58070735aeebc1761b6d9e646dccbd50cf",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/L2Data.lean": "11c549e52c20881606d98f426b80794df558ae42c7a0179ad5e3fb07c420bda0",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/Data.lean": "decf2f115c958c8c11b230604f411a34b76f3e0fa43229f6e8d51f1429eebbf7",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/T2Data.lean": "2a87c45670d1b271f53d5b5f45b8b53995fce7e1889371f8327a176e17adc054",
+    "kernel_atlas/lean/KernelAtlas/Tangent2L.lean": "af0dd3d06a8afa711e2d142624382f434c3383bafb9be5ee9f597328421151f9",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/Subslabs/Cell00_00.lean": "4fcbcff71835b515555ec617a4c82afb0be5443a7d6c4e69468d878dfa585a18",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/Subslabs/Cell00_01.lean": "b7f1615a1329f06abe3fae19b958d18fe7adf5f019e1ee8fef39d541867d1e26",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/Subslabs/Cell00_02.lean": "166267c18bfcce9a0c1b196b04c2d55401a6baccff54d479949db8cedee036fd",
+    "kernel_atlas/lean/KernelAtlas/X/SC175/Subslabs/Cell00_08.lean": "3795383e9c33c75026034c06db3a09149f8f83a319e2e514ea438bec416a7f88"
+  },
+  "cells": {
+    "Cell00_00": {
+      "published_roots": [
+        0,
+        0
+      ],
+      "source_sha256": "4fcbcff71835b515555ec617a4c82afb0be5443a7d6c4e69468d878dfa585a18",
+      "imported_olean_sha256": "e507c4225c5830e7001f26ddc98d52207c309fd021433b8e45ce4dd863073c14",
+      "words": 4375
+    },
+    "Cell00_01": {
+      "published_roots": [
+        0,
+        1
+      ],
+      "source_sha256": "b7f1615a1329f06abe3fae19b958d18fe7adf5f019e1ee8fef39d541867d1e26",
+      "imported_olean_sha256": "0f6afe4c053762b42c1a6354d2de81e7e855685e4fcf4fa602a59031e628a746",
+      "words": 241
+    },
+    "Cell00_02": {
+      "published_roots": [
+        0,
+        2
+      ],
+      "source_sha256": "166267c18bfcce9a0c1b196b04c2d55401a6baccff54d479949db8cedee036fd",
+      "imported_olean_sha256": "df5febc57209dbaa42024bfcb73470299eb3b53c2c3cf04fb9ba79d87eeee9e6",
+      "words": 609
+    },
+    "Cell00_08": {
+      "published_roots": [
+        0,
+        8
+      ],
+      "source_sha256": "3795383e9c33c75026034c06db3a09149f8f83a319e2e514ea438bec416a7f88",
+      "imported_olean_sha256": "0d6632f7b117f5e9fa6e84fde9eafe6b9f83fc56aeb1ce0c859d8dd7c3f17f42",
+      "words": 4031
+    }
+  },
+  "at_published_radii": {
+    "module": "KernelAtlas.X.SC175.PilotSlabBars",
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.PilotSlabs.covered_at_bars",
+    "source_sha256": "1a4394a2cc11e62c4b671da70751058b0a35f4561c1c11f2234e7c6332790fef",
+    "olean_sha256": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputs": {
+      "SigmaData": {
+        "source_sha256": "e4bf31b0e8696ab60622dcb4e568434b6243d4054e443b44aca26c20ddf9688c",
+        "imported_olean_sha256": "3ef2e5286452b10c2a588cbbd933b1fe292ba3043fd3f6c3e80a234bec861af3"
+      },
+      "SigmaOperator": {
+        "source_sha256": "ec02d9215c0ea40da58526b9a8c604009c2a3db0c9e80f992ef226aa01448b53",
+        "imported_olean_sha256": "67a2a6076746f2b4ab5c9413795029e192f994b06f0b9b87ae233360d0b51039"
+      },
+      "PilotSlabs": {
+        "source_sha256": "51878ee36a7193ea09dc6d2ee0074e58070735aeebc1761b6d9e646dccbd50cf",
+        "imported_olean_sha256": "92689813da3ff75757e84311bd45f73b1e07f9912c02f9dca36d16bf21ccf6e7"
+      }
+    },
+    "remaining_hypotheses": [
+      "phase vector lies in the indicated one of four root windows and is normalized in the unit cube"
+    ],
+    "source_operator_bound": "NoFourMUBs.KernelAtlas.X.SC175.e0OK_",
+    "operator_module": "KernelAtlas.X.SC175.SigmaOperator",
+    "full_sigma_dominance_required_here": false,
+    "radii": [
+      "tq2.rHbar",
+      "tq2.nbar",
+      "pq.rbar",
+      "pq.rFbar"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "source": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "seed_ids": [
+    2346,
+    2569,
+    2598,
+    2634
+  ],
+  "root_coordinates": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      8
+    ]
+  ],
+  "scope": "For a Hadamard in each original physical enclosure, construct an equivalent representative with an admissible SC175 perturbation. In each specified window classify every normalized phase against that same representative as rejected, or supported by an original physical label.",
+  "ambient_hypotheses": [
+    "input belongs to the published rational affine tube",
+    "input is Hadamard",
+    "ray lies in a listed phase window and its normalized cube"
+  ],
+  "certificates_required_from_caller": [],
+  "complete_quartet_exclusion": false,
+  "modules": {
+    "NoFourMUBs.X.SlabDisplacement": {
+      "source_sha256": "43b4d38458d910d012f24a59effed967da51c01c03460cfee40623595d1c14c5",
+      "olean_sha256": "f7ad5d159885607574ff99f8c795f1110d88c6a0c8085721cdc5b69e10d27ed3",
+      "audits": {
+        "NoFourMUBs.X.admissible_displacement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "anchor": "NoFourMUBs.X.Main",
+      "anchor_olean_sha256": "e41be5759483f0adc57959ba47d9f1475e970b6f0951b42b187c1c8179f02e5f"
+    },
+    "KernelAtlas.X.SC175.PilotPlacement": {
+      "source_sha256": "a42f87b7624d59223c9023dc56f9b759f9ac046d0693e569ad2eebea9d53d908",
+      "olean_sha256": "b7c4e5f072f6f2d266c9d6becbf28c7042f0530a7e49291fb73cabd658dbabf7",
+      "audits": {
+        "NoFourMUBs.KernelAtlas.X.SC175.PilotPlacement.at_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "anchor": "KernelAtlas.X.SC175.Sigma",
+      "anchor_olean_sha256": "fb8dba897374dc5dbe125cc57bb146db7dc2a885fbf161015edd8bdf5ddd9a22"
+    },
+    "MUB6Joint.Mixed.Group00Windows": {
+      "source_sha256": "c0b5af13fcf49ff1f99c17d35fe58bc9a5222350ff2583d343e10447e8b569bd",
+      "olean_sha256": "492f6154fb7b38374cbb9f3647444630bf15798e66e9e00e3c1b3e5cc047b57d",
+      "audits": {
+        "MUB6Joint.MixedFourier.group00_admissible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.MixedFourier.group00_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "anchor": "MUB6Joint.Mixed.FourierGroup00Bounds",
+      "anchor_olean_sha256": "0c5f93f3c5621ae95354a62596944f2fd175de9200ad26d758f2f606efcc2200",
+      "imported_original_geometry": {
+        "KernelAtlas.X.SC175.PilotPlacement": "b7c4e5f072f6f2d266c9d6becbf28c7042f0530a7e49291fb73cabd658dbabf7",
+        "KernelAtlas.X.SC175.PilotSlabBars": "9e6e2b2d89533b0f01a93337a70798213b8490e532eadc679f3131a9706d1b2a"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "label": "g28-stage3-publication",
+  "head": "4200f878f10687dddc1b1c08fbfca3a423083412",
+  "message": "MUB6: validate phase residual and Jacobian bounds by exact polynomial evaluation",
+  "files": [
+    ["PhaseVariationProbe.lean", "MUB6Research/MUB6PhaseVariation.lean"],
+    ["PhasePointBoundsProbe.lean", "MUB6Research/MUB6PhasePointBounds.lean"],
+    ["PolynomialBoundsProbe.lean", "MUB6Research/MUB6PolynomialBounds.lean"],
+    ["PolynomialBoundsRegressionProbe.lean", "MUB6Research/Tests/MUB6PolynomialBoundsRegression.lean"]
+  ],
+  "imports": {
+    "PhaseVariationProbe": "MUB6PhaseVariation",
+    "PhasePointBoundsProbe": "MUB6PhasePointBounds",
+    "PolynomialBoundsProbe": "MUB6PolynomialBounds"
+  },
+  "docs": [
+    ["g28-polynomial-route-append.md", "TASK/task-pursue-mub6-581/routes/root-preserving-cover.md", "append"]
+  ]
+}

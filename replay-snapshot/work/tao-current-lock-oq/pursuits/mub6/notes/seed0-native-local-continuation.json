@@ -1,0 +1,703 @@
+{
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "generator_commit": "27e0228fec",
+  "all_144_streams_sha256": "4ead2e5143f0aa529e4a7c1927bd67fae6954a20a548319bef264e52a4130203",
+  "scope": "Separate successful declarations on their exact input/output hashes, read back with Lake.computeFileHash. Whole composes all 144 slabs.",
+  "slabs": [
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_00",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_00.checked",
+      "source_sha256": "073a808e853615f929073e56dba960fc3678a1ae77293597cad1738a05f1e59e",
+      "olean_sha256": "46f9dba08e40c0c18202939ee955b33be072431ee6bf143e09c79b72c9a3192f",
+      "lake_input": "5ee87d39d37d6c1c",
+      "lake_output": "de6eae4e36486801",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "split-after-257",
+        "tracked"
+      ],
+      "words": 4617,
+      "stream_sha256": "37df4ea78d9d1026de3e646143b0914b950808562dd45e08d0d85c10e9456c85"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_01",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_01.checked",
+      "source_sha256": "9bd72d11f38c78ffaf6a8222ea7ad287f967b36b1e5de33a639ba50edf308be4",
+      "olean_sha256": "2460ff7053d7cce4574ab52a52a30fecec0702173f75c90726885e0112b04ad9",
+      "lake_input": "a6b83f878f9703c3",
+      "lake_output": "01a941fd5fd8c5c2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "split-after-257"
+      ],
+      "words": 3137,
+      "stream_sha256": "a82e74265f6f7cafda14e0ce6aa5930a67a2eaf26cec601b85cfefdd1edb7e52"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_02",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_02.checked",
+      "source_sha256": "21e22d93f2ae85b07994464f28c1010f4f72947d3e192cee262adb278496bfd8",
+      "olean_sha256": "becfa79980eb48bb10ad4e266731cd23037cc943ca52ab44993685bfbee7c67a",
+      "lake_input": "2bec8da745c6deb8",
+      "lake_output": "1145bf55ef513634",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 1587,
+      "stream_sha256": "0a0407c0ad79909e3447f14916e692b5fb58bf01c298cfc1d00610250190ae92"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_03",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_03.checked",
+      "source_sha256": "51526b24dc389ed33706de2569f23905c79a9dab792118719f2cd4920f3ff189",
+      "olean_sha256": "034b30487afb970b6ca29b04815d44b2b427b0a46ee0478c8082decdc62f9be2",
+      "lake_input": "9c77bac99e2398a4",
+      "lake_output": "e38748813247af3c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 80,
+      "stream_sha256": "56d54b62303e4b9fa3fa3a6fbab027420290a2b0a5789059d292df263026194a"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_04",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_04.checked",
+      "source_sha256": "6176dd71ae6ee99267e9089edec06ef7265301d5514ef948aa9e033611819fec",
+      "olean_sha256": "ca2c2761495bc4f0e63708b5ba12dfbbdf0780f302b8a42c3a4286f59b24c706",
+      "lake_input": "2d8c9333aea36a18",
+      "lake_output": "ecaf380f7aa956bd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 1873,
+      "stream_sha256": "f445a2a7245f2a61092de7a3817f176a7f02b63c315fdc89299a717f6bf88977"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_05",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_05.checked",
+      "source_sha256": "2c5d7f6efc5fddfebaa0813277c52617b2027418e263b398752922438aea0bb5",
+      "olean_sha256": "4ab19418407d214c5c6d39cd240b968f1eda6f2ef0b911edaba448effd2e32c0",
+      "lake_input": "58ebf935f567d642",
+      "lake_output": "65f20104696b0b25",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 4876,
+      "stream_sha256": "ae2e26806f05550c3bb73d509a5454833e594bb5ff723c34ed236d59b31628be"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_06",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_06.checked",
+      "source_sha256": "5f4c37b7cc2f101762dbc18d4ad25b459d982d71732de4dc6c35a0fd23a57c34",
+      "olean_sha256": "5bb2e4a9ae6add7579dbcc90a566d142d0f201e482c85f87a5a91fc82314639d",
+      "lake_input": "6b51e5add97235f3",
+      "lake_output": "b91eafbca8bce9ee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "tracked"
+      ],
+      "words": 3557,
+      "stream_sha256": "99bf2427bc0d48edba7a9e8c5ffb831fc8173ed810fc8f98acbc97acbac67722"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_07",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_07.checked",
+      "source_sha256": "40c69938db1dba0a6494d6b7ced751355ec0242ee3841902025cf867651cbbc3",
+      "olean_sha256": "8662430d09032295f207ffad6985c4896a46fde35927fc0bb39c5a024c083bc8",
+      "lake_input": "e99489a65ac67fc7",
+      "lake_output": "17a5a8bcafbda472",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 763,
+      "stream_sha256": "725e1fa3f860ca53771ab9d54e32b0ae9884941ba9dc3bd1d5c896f6a433692f"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_08",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_08.checked",
+      "source_sha256": "9c8c41e328ff335d353ee5681c5891c00b67b891d9a3a0f5f5d79aa0363b2825",
+      "olean_sha256": "6223799fafc5604f281942d4bb7efda4c6c631e6a7e1d6fddbf42ee48aba3174",
+      "lake_input": "08d4f39db0354f09",
+      "lake_output": "7b9c4c7348980360",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "tracked"
+      ],
+      "words": 4689,
+      "stream_sha256": "fd0b9915068ca4a7e68b9ab506027dd17ec18a07ee0ce969d16cd0debe900ab5"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_09",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_09.checked",
+      "source_sha256": "f46a1535a76cf84fff39a69bf2292b60731551f75b4974e12e6d1178b369a93d",
+      "olean_sha256": "c5e990cc1e1e67813ee208b8341de618554d3ba177f83a197aeebc056861abfd",
+      "lake_input": "7498cb89c646a928",
+      "lake_output": "ae0434462d7db398",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 888,
+      "stream_sha256": "67b94c6cdd6a0ee0021ed4a8cfde7ff0a5cf4f8f4c6284cc9b6ef84f04bc0ae5"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_10",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_10.checked",
+      "source_sha256": "e24972d5870ef02ae390eb693f06b08166f2d65c5c2cbde6f3204addf61e2053",
+      "olean_sha256": "28bfb3af61b19cd06eb1a19f286b2df82e09f8d063c4d1dd16e5cfa1f1461c1b",
+      "lake_input": "b1de769ad5bf5dee",
+      "lake_output": "09540272543002e3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 2044,
+      "stream_sha256": "c6a8cb3cbc6c6235d8a3cb001661b80c22fd61c908ba8c8e0f47391036653480"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab00_11",
+      "theorem": "MUB6Joint.Seed0Native.Slab00_11.checked",
+      "source_sha256": "4c174fb6724901f9601cf8cb7a58311c1911b4ed063a9ace643fa1f18d35f920",
+      "olean_sha256": "6245f35a5592f559fb514f3c34a2a7826f963ccac366407be9f87b24c0b0ddba",
+      "lake_input": "a2a0c97034e21e6f",
+      "lake_output": "952c7251072ce2c9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "split-after-257"
+      ],
+      "words": 6416,
+      "stream_sha256": "bcacc688e083e7aba7d77891ea235aa4fbd5b14641779ea987d85ef35baea9b0"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab01_00",
+      "theorem": "MUB6Joint.Seed0Native.Slab01_00.checked",
+      "source_sha256": "df7df991f2b9e4a0356909115483450d8bf13275f8d54165099e8e5e8f2b61b8",
+      "olean_sha256": "d739fe1505e3f4ca610288f684181276afa8f708e606e6ad1be673b9eba39d36",
+      "lake_input": "31f0e01f06954a6c",
+      "lake_output": "1fe84c2bbd2f1ab8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 487,
+      "stream_sha256": "ab3064fe79b18fd53f007b37d30578a13005b6378ff4585f74c6e687cedb7238"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab01_03",
+      "theorem": "MUB6Joint.Seed0Native.Slab01_03.checked",
+      "source_sha256": "e6bb1723fe19e618474913174eaa46d62414b8add619f97acd5f381819fff55d",
+      "olean_sha256": "6e4d1e7f3814661dc0e4d5a5122e7a65d085915090f809d4bf74c79cd7b26656",
+      "lake_input": "044ef80be258a318",
+      "lake_output": "b67b9c061d3fa7fd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536"
+      ],
+      "words": 1503,
+      "stream_sha256": "21e47da14dcbdef7d9774594ccfaae6164509bb82915035e5c965c0f4ba28f93"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab01_04",
+      "theorem": "MUB6Joint.Seed0Native.Slab01_04.checked",
+      "source_sha256": "cf83e2fb6677d54e1a191c16786d9d94654cb7b5f2fe423c0f52157498c09a0c",
+      "olean_sha256": "c127b8ef20d1f6c01f6167e03c575cf8061043dbe4217de1bc582be180024f0b",
+      "lake_input": "4f84dcf2cddd569e",
+      "lake_output": "21bf031abfbd1fcc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 93,
+      "stream_sha256": "d979589ddf427ab20dbc08c10c87dd4d5da2984c10944fa1d703f97a3fe46225"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab01_06",
+      "theorem": "MUB6Joint.Seed0Native.Slab01_06.checked",
+      "source_sha256": "d665d88c0c04bc700ddf6b5c8681c9a62dbc0b63d3e1038c0c48b2bb6c858e86",
+      "olean_sha256": "a2153982e0e1c7c2f1ada50e2807334c497dcb9f0268b3904c7bcce0da45fc0b",
+      "lake_input": "7feb7026ac732577",
+      "lake_output": "e2c295e4ee69d572",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 226,
+      "stream_sha256": "4c78c302cd093c81c217097d787ea989fcead8f871491fc684cfb2724f817e90"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab02_05",
+      "theorem": "MUB6Joint.Seed0Native.Slab02_05.checked",
+      "source_sha256": "862c9a7cac8fd9aee06ba4a5371523538eed41c17324f43b45fe12ffd8302c57",
+      "olean_sha256": "78a1965256881abb1a07a6f812a908251a66e8e0faa8caa2c5edaf03fded0f74",
+      "lake_input": "853ae04e964895a3",
+      "lake_output": "4a17e75e18001b25",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 92,
+      "stream_sha256": "c2eb5c50b0641cb2e3c3ac2720175761e9e41ac55a47c7330ff5e9608197b344"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab02_06",
+      "theorem": "MUB6Joint.Seed0Native.Slab02_06.checked",
+      "source_sha256": "2c7a5f6386231708aba3b5cfecbd308072b1148195712b52f528c8cd118fd405",
+      "olean_sha256": "7e2cd59f4b91ec50c8533a384aae8baea3af0ad36db69870a114ef4431e65669",
+      "lake_input": "1ee6891feea97a80",
+      "lake_output": "a06a7035760a4a46",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 100,
+      "stream_sha256": "43f3e9e152043cb14e97686043d6c919b55abc13a468f355f2fc83e87f37422c"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab03_09",
+      "theorem": "MUB6Joint.Seed0Native.Slab03_09.checked",
+      "source_sha256": "be1f9b82181758e78398bb6b6d68993693b031038f81b82a35d409e5419d3524",
+      "olean_sha256": "0e4dd61c4c9fdd4568575de25ff15e2ae5c381a8c3d3531d3dc727183e3357b2",
+      "lake_input": "97c0172d6a74d7ea",
+      "lake_output": "6f075b3e72540fca",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 141,
+      "stream_sha256": "a89e41450286022fe0259e5a4fd51c5fb183b76870794ec589b36f14be4ebae8"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab04_00",
+      "theorem": "MUB6Joint.Seed0Native.Slab04_00.checked",
+      "source_sha256": "a86cd861acf960aa8e478e821bc5f373161a3e2b757c48c389df290f52acf7f9",
+      "olean_sha256": "71fde9318d971bbedceab0a76fbc5db9e61ab4192f7787213112b1897e656bf1",
+      "lake_input": "233f041b0fa636bd",
+      "lake_output": "981a9a45b27533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 82,
+      "stream_sha256": "ec58b5a0e78d73d2d42d51d45fa267d18cf312fcf458a9bee322cde55254e4d4"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab04_01",
+      "theorem": "MUB6Joint.Seed0Native.Slab04_01.checked",
+      "source_sha256": "da0f6aa5333a1e9fad493623aab9497e69d22825c10003f1470e0381902c0160",
+      "olean_sha256": "8829fec037ffa712706ba07a4ef3efacf253185789f908efe957b19c1a46062a",
+      "lake_input": "2bfe5f12eec3476c",
+      "lake_output": "08dba7b31d44da1e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 73,
+      "stream_sha256": "48dcb808a539571641d8ebdb99fa78d0b5a95e0af56b53922df1abcd1dc591f5"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab05_01",
+      "theorem": "MUB6Joint.Seed0Native.Slab05_01.checked",
+      "source_sha256": "839e80910ea44e1bc45e14d0d677169ed0038f1adb964f8b1bd593ed50498bdc",
+      "olean_sha256": "aedc105eade294f755e63ce3006296a24f70ef787f28dcc447f794d1450f0bbb",
+      "lake_input": "fb74ae3a6e031ad4",
+      "lake_output": "3cad189bc51dd013",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 79,
+      "stream_sha256": "91654b8da29d93ff0988cb0c46d22b3bb32c30ff183fd4b0cfd326422ee0c90f"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab05_02",
+      "theorem": "MUB6Joint.Seed0Native.Slab05_02.checked",
+      "source_sha256": "085f30a2ce61cd9b77bddf8f0354cda2f564c4e307f586a88e861e4d2014aa68",
+      "olean_sha256": "3b21e128a1c44a728a8bb6bbb494edf688a98422c673496cf5a09496eaad55be",
+      "lake_input": "995338d430461e2f",
+      "lake_output": "44b0cf0a9ae67b8b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 73,
+      "stream_sha256": "ba1ae421727db1b0a75e0bd7fe8b2cd4bb0f4b9959ce2bf85a1a766888c8fd03"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab05_11",
+      "theorem": "MUB6Joint.Seed0Native.Slab05_11.checked",
+      "source_sha256": "a1afa2c4172046765fe3033a3d34d42a4ef728f2f0fc1c635295fd0793796398",
+      "olean_sha256": "7b91b73207340a3d42a3778ec64c20a47f60f8e00b08cb75cff0d9c1fca7baec",
+      "lake_input": "4280ea7bee9af3ae",
+      "lake_output": "d32c8170225304f0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 109,
+      "stream_sha256": "4350f0f39d3d4906beac4368d9e8d374835f1269c42c11a6c747a2aaf5ac7d47"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab06_03",
+      "theorem": "MUB6Joint.Seed0Native.Slab06_03.checked",
+      "source_sha256": "a7965e9b497344d0b92a731820a17726167757c83c41ff59e593a4c17d05dbb5",
+      "olean_sha256": "677fc8320dac595d13c878abd4257dcda89e84916b4f4aa162c516a21b94e6b3",
+      "lake_input": "22368e6a987692ae",
+      "lake_output": "6b472a4307cbba5e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 121,
+      "stream_sha256": "9c19a4b43d37c9780cd13e61d19b8ebe6d01af7eb857eb7e2ed7c65bfef31eee"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab07_04",
+      "theorem": "MUB6Joint.Seed0Native.Slab07_04.checked",
+      "source_sha256": "3b2a48e7fc3fa44f7704b1ba7f288321c07d88e9db4fec7887475b609587390a",
+      "olean_sha256": "71fa6f16751301da3f9a2d960cd6d08607424fe6740e478ea6c0ac006f1e49d0",
+      "lake_input": "1e09ba001f3e5e26",
+      "lake_output": "bf3f3b75b640d16c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 67,
+      "stream_sha256": "9e14c035b46597a149919a6dca23482d414045d6fa85ef12f0f5f637e8fff535"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab08_05",
+      "theorem": "MUB6Joint.Seed0Native.Slab08_05.checked",
+      "source_sha256": "7cc072ff67ce8d7e898a1eedf9f5ca1d93404851626312e18567d66222a5515a",
+      "olean_sha256": "c701fb1ca75ad194109800f680d6c5e160e393c163fcdd3121d4009893aff13a",
+      "lake_input": "9fde4a5263c8373a",
+      "lake_output": "023169abc7bbfb1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 105,
+      "stream_sha256": "d1ac1a227a5eb55c87f3b79ecd65e7cfc98af9f206715513984a547cea09d336"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab08_06",
+      "theorem": "MUB6Joint.Seed0Native.Slab08_06.checked",
+      "source_sha256": "6db1c12350c7528bcd4623dc3fc5f0af2ab64764ebf17ea3854a44db2c5e0749",
+      "olean_sha256": "511b162f41fcb5fe44452c3fecf85d040a09c1085ab60067b863d95c0bbd359b",
+      "lake_input": "fe2d3930780b2a15",
+      "lake_output": "f3db5b864ffc56f9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 126,
+      "stream_sha256": "4ea70dc2de09357c4c997332d26eb7c53690ec05aa9f9d6124c5395f1abd2e84"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab08_07",
+      "theorem": "MUB6Joint.Seed0Native.Slab08_07.checked",
+      "source_sha256": "b23ed5afc46af6e385bb57faa3f5f53023cf57e952ef6323b7faa462b0d7df9e",
+      "olean_sha256": "105a86e0c638a854e8d49e939ebd58b7250eecbf497602f353f5883c998ab509",
+      "lake_input": "7319c316c2d3d869",
+      "lake_output": "017a95772f2b5ffe",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 108,
+      "stream_sha256": "9c164875701e6f7aa9a0dc35b4442816d042d1f46eaa3bcf2d0f03fe5111193f"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab10_00",
+      "theorem": "MUB6Joint.Seed0Native.Slab10_00.checked",
+      "source_sha256": "517f17c777f648537408b5060f2b1bb160d48d68ac01185c54bfc27fd09301eb",
+      "olean_sha256": "f6e2d9b9f53039a3546e24d4752704ab428462094170ef8be4016c943cc11d7c",
+      "lake_input": "8c809a4402260804",
+      "lake_output": "941425b8905dd99f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 107,
+      "stream_sha256": "85097a9bf5f725f2c10a59799e3b09ab1a77c9e3e8844a17b45a386fe0b86aab"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab10_01",
+      "theorem": "MUB6Joint.Seed0Native.Slab10_01.checked",
+      "source_sha256": "4372417a3b33c207456b4f510a2568635ecb7f43a8952fb141807462a732adef",
+      "olean_sha256": "1332ec7957f1cd687b2de9b305b4842d3ea98d28d38f50843bf1233ba57dff7f",
+      "lake_input": "acad99febfbb3217",
+      "lake_output": "3849a1a860132551",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 142,
+      "stream_sha256": "83388f21e1ead9c1cf49f837336dc99aaf387e1a8fc6df6b2c12cae3460d4927"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab10_05",
+      "theorem": "MUB6Joint.Seed0Native.Slab10_05.checked",
+      "source_sha256": "9866c74445609c3b1e4a915e02847ce1e834e011390eaed4f32e93efc7669f16",
+      "olean_sha256": "a2e7347a9354c40726ea96e7c74184b0a75c6af7675d88098a0ed105db964147",
+      "lake_input": "4d9d716feefbff85",
+      "lake_output": "b3108c8b3200fcde",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "tracked"
+      ],
+      "words": 994,
+      "stream_sha256": "b61390a281d51f8453878cf0551c1e9c91d461f9fa44d2f0df959c2a40bec492"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab10_10",
+      "theorem": "MUB6Joint.Seed0Native.Slab10_10.checked",
+      "source_sha256": "30f37bde41d57aeee2c46dfdee1788d7b3ffbed4eedc61921a1edb2bcb69d62c",
+      "olean_sha256": "0b310f8b8d0c38bb59f66d37206c643dcdca1d248f42383061a8deda1425c2f7",
+      "lake_input": "c81a2ca575d04c99",
+      "lake_output": "51275c77edf7682f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 126,
+      "stream_sha256": "b12e251df44f2813d3967117e34f22a3dc5ae143807dea84283f280aac8642ed"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab11_00",
+      "theorem": "MUB6Joint.Seed0Native.Slab11_00.checked",
+      "source_sha256": "1396e1af9ea00221684b975b991be75487c5b307edd1a3b896ab739c7a7ca014",
+      "olean_sha256": "2d2c2cb4692366129a4760f624d98fbc453d7b9c4a429cdb1e225f3852e9c891",
+      "lake_input": "04950087e44f37a6",
+      "lake_output": "96ced908de48acd8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 90,
+      "stream_sha256": "db8e88bbe5d920546ceeecb615f1f7f1546babae74b765a5160da7c3bcb1ff26"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab11_01",
+      "theorem": "MUB6Joint.Seed0Native.Slab11_01.checked",
+      "source_sha256": "42051f2cccfc99196e58e59f4076aee599acbd253440ea962b05e3b835cf3cc1",
+      "olean_sha256": "0fc8006d17d12b0afd04e302dbe3de6b390386a8ce1542a4719f5ce24323db38",
+      "lake_input": "05d5d253b773a018",
+      "lake_output": "7f689fc74470a09e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 72,
+      "stream_sha256": "da9763e10a8ea20500c651b110cd13a4a46e2cb8d50a95e27cbd79d3fd208a4e"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab11_02",
+      "theorem": "MUB6Joint.Seed0Native.Slab11_02.checked",
+      "source_sha256": "decd6d8b160d7a51055069d36d6766cfd5b948ea85a0cd44abcb26fce024e274",
+      "olean_sha256": "5da65cbb179dc4eeaf8d64341750904e8c6c9e473d4bb661d3dc1ceff18303a6",
+      "lake_input": "c1777bcd2c4af9df",
+      "lake_output": "2373b9c2f7446593",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 53,
+      "stream_sha256": "0ed63b65b5ce1ebaf7812754d52085f6fc85f3afff89786c01b0767b6faebeb2"
+    },
+    {
+      "module": "MUB6Joint.Seed0Native.Slab11_11",
+      "theorem": "MUB6Joint.Seed0Native.Slab11_11.checked",
+      "source_sha256": "e57ca922bdb99915d3c83d72a86b26a13607efafd1950e80e1497aca2906cee1",
+      "olean_sha256": "0bf68f3daf358dbc1f537130e46982aa4f7dff4b1dd7c85914d9c8e83709f3b0",
+      "lake_input": "c50f4663eae8cf41",
+      "lake_output": "cf76b4319f044e46",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "layouts": [
+        "default-1536",
+        "split-after-257"
+      ],
+      "words": 117,
+      "stream_sha256": "5215e18804f2a094ccc874d4f31311d0106e50f13e8b5096e2caf60d7a21245b"
+    }
+  ]
+}

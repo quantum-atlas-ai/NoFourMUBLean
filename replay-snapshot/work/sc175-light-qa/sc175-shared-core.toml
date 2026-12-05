@@ -1,0 +1,7 @@
+name = "Mub6LightReplay"
+defaultTargets = ["KernelAtlas"]
+[[lean_lib]]
+name = "KernelAtlas"
+
+roots = ["KernelAtlas.Pack", "KernelAtlas.SC175Replay.AllRootChecks", "KernelAtlas.SC175Replay.Data", "KernelAtlas.SC175Replay.LabelChecks", "KernelAtlas.SC175Replay.LabelSizes", "KernelAtlas.SC175Replay.LiteralParams", "KernelAtlas.SC175Replay.NextFive", "KernelAtlas.SC175Replay.Numerics", "KernelAtlas.SC175Replay.Window", "KernelAtlas.SC175Replay.Windows33", "KernelAtlas.X.SC175.HintData", "KernelAtlas.X.SC175.HintParts", "KernelAtlas.X.SC175.PackedSteps", "KernelAtlas.X.SC175.PhysicalParts", "KernelAtlas.X.SC175.ReplaySteps", "KernelAtlas.X.SC175.Subslabs"]
+globs = ["KernelAtlas.Pack", "KernelAtlas.SC175Replay.AllRootChecks", "KernelAtlas.SC175Replay.Data", "KernelAtlas.SC175Replay.LabelChecks", "KernelAtlas.SC175Replay.LabelSizes", "KernelAtlas.SC175Replay.LiteralParams", "KernelAtlas.SC175Replay.NextFive", "KernelAtlas.SC175Replay.Numerics", "KernelAtlas.SC175Replay.Window", "KernelAtlas.SC175Replay.Windows33", "KernelAtlas.X.SC175.HintData.*", "KernelAtlas.X.SC175.HintParts.*", "KernelAtlas.X.SC175.PackedSteps", "KernelAtlas.X.SC175.PhysicalParts.*", "KernelAtlas.X.SC175.ReplaySteps", "KernelAtlas.X.SC175.Subslabs.*"]

@@ -1,0 +1,268 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "checked_rows": {
+    "000": {
+      "source_sha256": "77283714bb4c6cd3725e4d150accee9995e9b1cec29a3a6aa91eb8d572e563b9",
+      "lake_source_hash": "a4ffff924920bc51",
+      "olean_sha256": "5a7b00c348d3c5274f3c3b0ac9af3bd3f4954bb7256290621c8f5f29b3c0398a"
+    },
+    "407": {
+      "source_sha256": "d10bf5495932812caca952ec02a28aecbfad9d1b259c81b987aecb3bda615233",
+      "lake_source_hash": "097c427d5eb5d2d7",
+      "olean_sha256": "7dd7e9bd7ed635607a2b8dbf58c1c1ad29c059d22e3d68555ddbf795fa733769"
+    }
+  },
+  "checked_pairs": 409,
+  "pairs_required": 83436,
+  "shared_arithmetic": {
+    "KernelAtlas.SC175Replay.Data": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+    "KernelAtlas.SC175Replay.Numerics": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+  },
+  "row_assembly": {
+    "source_sha256": "27c42b2c424e3df3797a3a70c5850d47dbcf2830f9c5a219d254ffd8a18b9ce5",
+    "lake_source_hash": "57c4c7262c3f918e",
+    "olean_sha256": "a055fc6832fc1ea521a20d7d5a7cfc5c6a0104746ef61b6b3efee9e166dd16b2",
+    "theorem": "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.ordered_of_rows",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ordered_block_progress": {
+    "contiguous_first_labels": [
+      0,
+      360
+    ],
+    "checked_outside_contiguous_prefix": [
+      407
+    ],
+    "checked_pairs": 82261,
+    "blocks": [
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block000",
+        "first_labels": [
+          0,
+          24
+        ],
+        "source_sha256": "dd33b208ba98608c6e7112071b6d0a67d73eb6adf2810f8d83318d15cbb7c4d6",
+        "lake_source_hash": "2cfdbad93c736ca2",
+        "olean_sha256": "65622ad3b3e64c7e673bb311a53bca4109c4c276c1980d273d1ccc5c430e7023",
+        "imported_row_manifest_sha256": "0e8e30c38131ce8358fa74edb8005b2da2c6a2599bbb100c6be5026751ac934a"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block024",
+        "first_labels": [
+          24,
+          48
+        ],
+        "source_sha256": "40651baeb056a1e42b1837ff52d7c0c599f595bac90a6a593b4d8bd13597d4c7",
+        "lake_source_hash": "13b07ce799d269f2",
+        "olean_sha256": "b501d1221560ac497534b864ef3502f2e75b68e8f247d090ad415f707e19159e",
+        "imported_row_manifest_sha256": "6ee65a894afaf2f290a4491abc6e6d8f921e10f60a113dbb1710d5ba95299cb5"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block048",
+        "first_labels": [
+          48,
+          72
+        ],
+        "source_sha256": "bc67ca7866a2fd7e5d41cd0efbdee1c3477916ed629a0b6aed4f815476a34171",
+        "lake_source_hash": "9a2b3d154f451126",
+        "olean_sha256": "d91a63b9589011e9faccc0cc15c58e15523b1d15289f93bae569ee9d5514500d",
+        "imported_row_manifest_sha256": "3e009d69b784e5ad2c5474604bcd0391c6623e902e56377b12b039f4d45a4af7"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block072",
+        "first_labels": [
+          72,
+          96
+        ],
+        "source_sha256": "d5d425dabe9112321636220cd12cfe8845debd3880f5691898740cfa7c0be23e",
+        "lake_source_hash": "0a4490d86cffd199",
+        "olean_sha256": "97225220ca601cd1d71cbca4fdb7e30e40aa1586caa993ad2d9fcb14d56c2294",
+        "imported_row_manifest_sha256": "72dbe4009212b2577e1eb75cee026654b6d2b3e74ebc35133a580b5aa805214f"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block096",
+        "first_labels": [
+          96,
+          120
+        ],
+        "source_sha256": "700bfbe2f5a72f121b28213d9c93bb8828bc2d13a6d9a60753bd109fc4e11879",
+        "lake_source_hash": "9030649726d871aa",
+        "olean_sha256": "be73b62481993c5da3a5a7b5b9d2b5ad5b30f287c470ad6862fc19ac430f456b",
+        "imported_row_manifest_sha256": "6387f7f664c73f0760bec351faca089d579f5c4ce7773fbff7b856f898b8cfc5"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block120",
+        "first_labels": [
+          120,
+          144
+        ],
+        "source_sha256": "490f045b9f2583cc592b41c8332eba28dd4f9062364d19d2ba56fd6652521dfa",
+        "lake_source_hash": "9946e0a42b27fea2",
+        "olean_sha256": "a6fda456360b19f4c3ece9b02456c7b6abe114c530a95b2ade07c53286f0a253",
+        "imported_row_manifest_sha256": "ed382f4edf0e1bad10febfa4a0f1ee97945cd9af7e0df15730bb03557ada7acd"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block144",
+        "first_labels": [
+          144,
+          168
+        ],
+        "source_sha256": "7fbaa3359a7c3ddf8547c5ae5a91c289c3b9e7460157cc93e88d9a05d07c2231",
+        "lake_source_hash": "cd92c0d8a8ef1e01",
+        "olean_sha256": "668e502d9d3a8cf6d102b1d0e1606c0d3e02f77024d785e5ddb73bec091f8691",
+        "imported_row_manifest_sha256": "70898a5c567eea6f063e21aca0ad32e3dc0354ef915009dd33981124cfc04578"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block168",
+        "first_labels": [
+          168,
+          192
+        ],
+        "source_sha256": "a7069705ca9b806d0ae2bac06b791ae646b3f82a75083dc14f8a9a6925d16cc7",
+        "lake_source_hash": "6e12d3559a60aade",
+        "olean_sha256": "b4a1c7b129949ac976bd5e9869ea88f080893f5b065309b4438eb21e48025efd",
+        "imported_row_manifest_sha256": "c3ca727a40c985fd08348e84ae9855f35ff812d00f20f626e3b8661109ee9d45"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block192",
+        "first_labels": [
+          192,
+          216
+        ],
+        "source_sha256": "fd9d024ceaead8f7f4198ac283b904b11ebe9e622dd8b30d97e7a73d5cbed2cf",
+        "lake_source_hash": "8954ef2206318032",
+        "olean_sha256": "505caf78e84cfcc8610279fab7b93ea7b525be01030e8afd5577acb81ae6385a",
+        "imported_row_manifest_sha256": "0bdf3c1921d54c4a18ff1c5393cf78d3a1fabaa24dbfa13e5eff2540c9399730"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block216",
+        "first_labels": [
+          216,
+          240
+        ],
+        "source_sha256": "577a3f8429485efac47d7000554bfcc3d1d07723949ddb6eccf35b666af63ef7",
+        "lake_source_hash": "f1a2045c3f22834a",
+        "olean_sha256": "81c461d7e19f69833b6696bc89597b4e736a427129c3ac1fc14458fac48e3ac9",
+        "imported_row_manifest_sha256": "c78231bfa284f2cf5f90fbbe7636144938342918448cda9dee854f9700e1979d"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block240",
+        "first_labels": [
+          240,
+          264
+        ],
+        "source_sha256": "a4cf47c38904e6d8e91fee0b296be6302818803a10f5a1ed482294dcb3adc6d5",
+        "lake_source_hash": "c59ff00e2fc336dc",
+        "olean_sha256": "682a1a81a2ca0be3b187c320a02b58e635cf47e51253ec5e29adc553ec5a25e8",
+        "imported_row_manifest_sha256": "5422f0a2bc69b6e721a6c7f3af75f46dc6d79876d26f146c8f486c916e266db3"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block264",
+        "first_labels": [
+          264,
+          288
+        ],
+        "source_sha256": "3ce0fc95b97245918ec5ea82917662461f3a5128361644b35a678c09178dd13f",
+        "lake_source_hash": "7e345f962e10317d",
+        "olean_sha256": "b71c95a7ffd5ed81036337220b6ce1f96c1e74b465c25abd37f34cd90e36fca5",
+        "imported_row_manifest_sha256": "7ba60a81b1954f0368c01334bd812c6383df03ddd1f88499bb0948d045209c6d"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block288",
+        "first_labels": [
+          288,
+          312
+        ],
+        "source_sha256": "1786241f546159212d431c410be03c2592c862cdcfc2d0b39e160009ed213f96",
+        "lake_source_hash": "b5729dfff8211550",
+        "olean_sha256": "a2e56d93b0032232fd04af2b31bfb09fda9800468790ec20730784f9368ade39",
+        "imported_row_manifest_sha256": "f518d163fb2cf37f70fb9ae92d0c846c5b83dbfa1efaef72e0f3ec1396876662"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block312",
+        "first_labels": [
+          312,
+          336
+        ],
+        "source_sha256": "815bef65741b575991966026c77b69de57e681a3eeb197c2c9ec8804cf4d4b82",
+        "lake_source_hash": "1e0f629b48063178",
+        "olean_sha256": "11eeef659f68bfd0a0b0b0c88d3b46e155bef6f763f166d37dc2386650ed19d3",
+        "imported_row_manifest_sha256": "491a78786dd1f9d21214d7cf7599f29bfbe04886a5824998512dc19f576ea71d"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Rows.Block336",
+        "first_labels": [
+          336,
+          360
+        ],
+        "source_sha256": "ad6091e6351525e5a9ee01a729e9fc0ec53705687dca6a9fe79ab0d9d80ab780",
+        "lake_source_hash": "b973c29e62932281",
+        "olean_sha256": "6ce6889f52351904d6ad1f0c80fd3d459a0c1ce1a15941a8df4c0c322be9fc85",
+        "imported_row_manifest_sha256": "e32983797a22e85985dc13cbcee36d2d50b79f99af158fe75eecce37ad96ee9f"
+      }
+    ],
+    "source_table_sha256": {
+      "HOr": {
+        "row_width": 58747,
+        "nonzero": 8672,
+        "nonzero_on_removed_edges": 8672,
+        "lower_triangle_nonzero": 4336,
+        "largest_row": 40,
+        "row0_indices": [
+          6,
+          12,
+          22,
+          45,
+          70,
+          71,
+          72,
+          83,
+          94,
+          104,
+          118,
+          122,
+          145,
+          151,
+          157,
+          158,
+          168,
+          172,
+          180,
+          182,
+          224,
+          225,
+          259,
+          268,
+          270,
+          271,
+          275,
+          288,
+          292,
+          297,
+          304,
+          322,
+          373
+        ],
+        "sparse_sha256": "fcd342cb8797ef3ba4ebd770547352352644fa0127d9dce833b97dfa74f06c46"
+      },
+      "HUr": {
+        "row_width": 58748,
+        "nonzero": 4372,
+        "nonzero_on_removed_edges": 4372,
+        "lower_triangle_nonzero": 2186,
+        "largest_row": 83,
+        "row0_indices": [
+          297,
+          374,
+          403,
+          405
+        ],
+        "sparse_sha256": "d337f02d7ffb589930902669e6bdb42585406c4d2a0fe024571a757fddbdfd95"
+      }
+    }
+  }
+}

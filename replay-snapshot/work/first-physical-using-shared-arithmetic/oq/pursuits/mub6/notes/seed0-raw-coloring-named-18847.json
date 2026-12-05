@@ -1,0 +1,76 @@
+{
+  "run": 18847,
+  "job": 22966,
+  "status": "success",
+  "url": "https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/actions/runs/18847/jobs/22966",
+  "verifier_head": "69cceab8c34481eb7e9da3cfce9bd3b9a3c80b94",
+  "source_head": "99b68ffacc66ad0b744c330335f8b9c573a1240a",
+  "input_manifest_sha256": "3f2478c651bd4ac8f6b15f60df7b4fbb68a9fd33413b24f7de3a065f42b633d8",
+  "source_locks": 109,
+  "log_sha256": "3da2735fba7959a4c972c2ed130bda965d0fdd9540b8a20f8a3db44e5b9e726d",
+  "source_targets": [
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportChecks.Symmetry0",
+      "verified_at_utc": "2026-12-01T18:34:55.7505060Z"
+    },
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0SupportGraph",
+      "verified_at_utc": "2026-12-01T18:42:13.1788209Z"
+    },
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0IndependentMasks.Masks0To64",
+      "verified_at_utc": "2026-12-01T18:42:32.5381697Z"
+    },
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0ColoringShape",
+      "verified_at_utc": "2026-12-01T18:42:53.7343370Z"
+    },
+    {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.Seed0PhysicalColoring",
+      "verified_at_utc": "2026-12-01T18:43:16.5756624Z"
+    },
+    {
+      "module": "QatlibOpenQuestionsTests.MUB6Seed0PhysicalColoringRegression",
+      "verified_at_utc": "2026-12-01T18:44:04.6902886Z"
+    }
+  ],
+  "local_checkpoints": [
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 12,
+      "new_modules": 12,
+      "local_only": true
+    },
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 82,
+      "new_modules": 70,
+      "local_only": true
+    },
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 82,
+      "new_modules": 0,
+      "local_only": true
+    },
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 82,
+      "new_modules": 0,
+      "local_only": true
+    },
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 83,
+      "new_modules": 1,
+      "local_only": true
+    },
+    {
+      "identity": "259176a5e08da76d40ca1284c4d0dbe9b98187fe4e51ee833df0ba3d09fe91f0",
+      "modules": 91,
+      "new_modules": 8,
+      "local_only": true
+    }
+  ],
+  "mathematics": "Named verification of the published raw lower/upper support graph, its undirected graph consequence and the independent coloring. Physical exclusion still requires sound assignment and deletions for all input vectors."
+}

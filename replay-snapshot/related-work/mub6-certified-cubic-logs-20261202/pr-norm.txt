@@ -1,0 +1,1 @@
+首球的算子范数前提已由原版 `E0K.opnorm_sound` 消去。对每个复向量，中心表残差 73/2⁴⁰ 给出 `‖Qz‖ ≤ (1+10⁻⁹)‖z‖`，锁定 Lean 4.35 具名构建通过，公理闭包限于三条标准公理。[中心算子界](https://git.chenzhaoyun.com/qatlas-lean-org/qatlas-open-question/src/commit/{head}/pursuits/mub6/formalization/joint/MUB6Joint/HintNorm.lean)。

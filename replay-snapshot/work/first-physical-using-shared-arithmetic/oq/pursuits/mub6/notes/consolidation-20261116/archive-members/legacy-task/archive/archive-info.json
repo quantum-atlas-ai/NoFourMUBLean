@@ -1,0 +1,51 @@
+{
+  "base_head": "626109274c59a4da7d9c39fae949e0195a3d97ce",
+  "archives": [
+    {
+      "file": "session-research-materials.tar.gz",
+      "members": 1064,
+      "source_bytes": 28517864,
+      "bytes": 4300628,
+      "sha256": "48f8fca917a32ffeee0c3ccbd399254f1919b051dec04d7d1591cf306a9dec3d"
+    },
+    {
+      "file": "provided-verification-materials.tar.gz",
+      "members": 1500,
+      "source_bytes": 20774139,
+      "bytes": 2908366,
+      "sha256": "a9d0c857ed1e41fedd1651f2b8b64362642d71213eb723b1f852171afa9001ef"
+    }
+  ],
+  "source_file_count": 2556,
+  "groups": {
+    "research-scratch": 795,
+    "historical-state-readonly": 253,
+    "provided-independent-verification": 1500,
+    "environment": 1,
+    "workspace-before-archive": 7
+  },
+  "previous_comments": 55,
+  "exclusions": 63,
+  "scope": "Archival integrity only. No research, Lean checks, native computations or new target started.",
+  "not_traversed": [
+    "scratch/research-build",
+    "scratch/a119-prerequisites",
+    "scratch/g29-fixture-*",
+    "independent/work/openai-sparse",
+    "independent/work/mathlib434",
+    "independent/work/*cache*",
+    "independent/elan",
+    "independent/outputs/lean*",
+    "workspace/.lake",
+    "workspace/.ci/lean"
+  ],
+  "preexisting_drafts": {
+    "TASK/task-pursue-mub6-581/proof-plan.md": "5b75502fa7bb115ba68fe48d0855dc04bfe35cbb",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/MUB6ReducedHBoundary.lean": "fe9607cbc8431780101be7fe14ccfac59d87cf44",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/MUB6ReducedHCorner.lean": "c8b238cb164bb50981fa2dc0e27333ab9bfa40c7",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/MUB6ReducedRadialExclusion.lean": "4d1c56bf14fa5b0cbb7a5d080a034bbc71022a53",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/Tests/MUB6ReducedHBoundaryRegression.lean": "6bbabe7142d49c2075387b03106e6dc80a50b38d",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/Tests/MUB6ReducedHCornerRegression.lean": "3e568264ab535ab3f7268eeaafd9d3dc975ee4d4",
+    "TASK/task-pursue-mub6-581/lean/MUB6Research/Tests/MUB6ReducedRadialRegression.lean": "e9a0e8b51716fd715d556bde8e95c78aaf8da225"
+  }
+}

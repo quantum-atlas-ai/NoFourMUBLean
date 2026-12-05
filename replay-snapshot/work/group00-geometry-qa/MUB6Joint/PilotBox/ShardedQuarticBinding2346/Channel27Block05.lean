@@ -1,0 +1,13 @@
+import MUB6Joint.PilotBox.ShardedQuarticBinding2346Data
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 0
+set_option maxRecDepth 50000
+
+namespace MUB6Joint.PilotBox.ShardedQuarticBinding2346
+theorem channelChecked27_10 : channelOK 27 10 = true := by decide +kernel
+
+theorem channelChecked27_11 : channelOK 27 11 = true := by decide +kernel
+
+end MUB6Joint.PilotBox.ShardedQuarticBinding2346

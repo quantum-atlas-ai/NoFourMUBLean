@@ -1,0 +1,46 @@
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+
+/-! Audit of explicit scalar obligations in the fixed OpenAI MUB6 rounding.tex.
+These are not a proof of floating-point semantics, source execution, or N(6)=3.
+Source: openai/math@fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb.
+Labels: round:pi-error, round:ell-upper-code, round:frames; execution: finite bounds.
+-/
+namespace Tests.MUB6OriginalScalarAudit
+open scoped BigOperators
+
+/-- Check the rational binary64 value reported by the manuscript, against actual pi. -/
+theorem pi_literal_error :
+    |(884279719003555 / 281474976710656 : ℝ) - Real.pi| < 1225418 / 10^22 := by
+  apply abs_lt.mpr
+  constructor
+  · nlinarith [Real.pi_lt_d20]
+  · nlinarith [Real.pi_gt_d20]
+
+set_option exponentiation.threshold 512 in
+/-- The final signed addition remains safe even with cancellation.
+This checks the real surplus inequality, not the missing machine operations. -/
+theorem signed_addition_surplus (scale quotient : ℝ)
+    (hs : 1 ≤ scale) (hq : 0 ≤ quotient) :
+    (2 / 10^16 : ℝ) * (101*scale + quotient) + 1/10^300 <
+      (9 / 10^11 : ℝ)*scale + (1 / 10^12 : ℝ)*quotient := by
+  have hp : (10 : ℝ)^16 ≤ 10^300 := pow_le_pow_right₀ (by norm_num) (by decide)
+  have ht := one_div_le_one_div_of_le (show 0 < (10 : ℝ)^16 by norm_num) hp
+  norm_num at ht ⊢
+  linarith
+
+example : (786/1000 : ℚ)^20 / Nat.factorial 20 < 3330/10^24 := by norm_num
+example : (786/1000 : ℚ)^21 / Nat.factorial 21 < 1247/10^25 := by norm_num
+example : Nat.choose 116 5 = 160389488 := by decide +kernel
+example : Nat.choose 115 4 = 6913340 := by decide +kernel
+example : (203/1000 : ℚ)^2*(1+10/(1239/1000)^2)+1/10^7 < 32/100 := by norm_num
+example : (203/1000 : ℚ)*(245/100+2)/(1239/1000)+1/10^7 < 74/100 := by norm_num
+example : (208 : ℚ)*(1/10^6)^2*(100001/100000)^2 < (15/10^6)^2 := by norm_num
+example : (203/1000 : ℚ)^2+4*((22/7)/64)^2 < (226/1000)^2 := by norm_num
+example : (30001/10^6 : ℚ)^2*10*(43/10^12)^2 < (41/10^13)^2 := by norm_num
+example : (30001/10^6 : ℚ)^2*10*(9/10^11)^2 < (86/10^13)^2 := by norm_num
+
+#print axioms Tests.MUB6OriginalScalarAudit.pi_literal_error
+#print axioms Tests.MUB6OriginalScalarAudit.signed_addition_surplus
+end Tests.MUB6OriginalScalarAudit

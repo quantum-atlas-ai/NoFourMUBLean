@@ -1,0 +1,22 @@
+{
+  "label": "g29-global-stagec-publication",
+  "head": "6102aeaec72119d40acda66858bbef4ec91ac658",
+  "message": "MUB6: prioritize the global source audit and verify the two-six-clique reduction",
+  "files": [
+    ["GlobalBallProbe.lean", "MUB6Research/MUB6GlobalVectorBalls.lean"],
+    ["GlobalTwoCliquesProbe.lean", "MUB6Research/MUB6GlobalTwoCliques.lean"],
+    ["GlobalStageCRegressionProbe.lean", "MUB6Research/Tests/MUB6GlobalStageCRegression.lean"]
+  ],
+  "imports": {
+    "GlobalBallProbe": "MUB6GlobalVectorBalls",
+    "GlobalTwoCliquesProbe": "MUB6GlobalTwoCliques"
+  },
+  "docs": [
+    ["g29-global-proof-first.md", "TASK/task-pursue-mub6-581/routes/global-proof-first.md", "new"]
+  ],
+  "edits": [[
+    "TASK/task-pursue-mub6-581/card.md",
+    "## Current physical ownership\n",
+    "## Primary continuation: original global proof audit\n\nThe priority is the fixed OpenAI global proof and its original computation evidence,\nnot continued expansion of the distinct Sun no-third route. Reuse the user's\nvalidated original Fourier certificates and lower-bound source. The full endpoint\nand all earlier results are preserved. See [global-proof-first](routes/global-proof-first.md)\nfor the A/B/C dependency map, G29 shared-source two-six-clique contract and remaining\nexecution obligations. Stage evidence and environment limits belong to PR603.\n\n## Current physical ownership\n"
+  ]]
+}

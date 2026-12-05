@@ -1,0 +1,119 @@
+{
+  "seed": 2346,
+  "scope": "Exact physical center weight intervals, original horizontal chart readings, normalized tangent defect, and the physical frozen-normal Jacobian defect throughout the original center box. Real Euclidean operator bounds for the corrected tangent, the rational left projection and the physical tangent residual.",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "proofs": {
+    "MUB6Joint.PilotBox.Group00FrameData": {
+      "source_sha256": "6317e93909516adeba8b982d4a7721b20267a710bd825530078a87ee932a4fb0",
+      "olean_sha256": "47a60242242eab694e7a1d8fb2cc593a41951c675b2c55aaa3e1b8f8b6a96276",
+      "proof_import_sources_sha256": {}
+    },
+    "MUB6Joint.PilotBox.TangentArithmetic": {
+      "source_sha256": "3956631165cb5a9071df4a66227772351e732e6fb72f8808ebc2b5f32e0fb390",
+      "olean_sha256": "c223c83a36fddc6d990938fb1bb3f379333a2d05f7dfe0a199401edb8b6d104a",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.Core": "3de67fee9d7d2426cd61f72f6b57a8651488ae9b8a392d90275fe810c6a9548b",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenFrameData": "2464980b6f83d30211bbff0ca79436b0c109cb6ef90f0c3d97c95c9ec529e032",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRowPairs": "be0468eb1e238e49bac756cd9316a9e2bddb61ea0c74292e3af413f506bc9a68",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.TangentGramBounds": "898bbd594446f442e95c10e3ed70dd68ac79e9781b641d2e51e8172202b061e8"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentIntervals": {
+      "source_sha256": "ef5f64f3602a9acb140b5d0692c353274ce08048248553182190289357d752cb",
+      "olean_sha256": "4add0ef4dc5b7ebb76cd4ed1434e7c489c49947cc2de735fd0fce2aade57dece",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentArithmetic": "3956631165cb5a9071df4a66227772351e732e6fb72f8808ebc2b5f32e0fb390",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasExactCenterGram": "3d44193c391c484db8d97339bb6dd8f67221da3ee8c566468f6b759fc4180f4e"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentCoordinates": {
+      "source_sha256": "ce1fedd2db88d25738ad06de058f3c00e2e06ff3847fbf67394ea8270a239711",
+      "olean_sha256": "5520f01b87b06b2616add8638aedf11c568132692ebe4c0d35e6eb88ac696fa2",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentIntervals": "ef5f64f3602a9acb140b5d0692c353274ce08048248553182190289357d752cb",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceChartCoordinates": "223761e5270a4ec383b778b0774aa4a635c2c5fa79bf1d52ca74b45600436503"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentDefect": {
+      "source_sha256": "026702de3e2ac96d4b11b4c6431b40b0c6b799cde7ad30cad4b251d2f14444f1",
+      "olean_sha256": "762e36f5d9b409e16b0c92b77c6c2caa983f0048a5f417f1488212c976002c76",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentCoordinates": "ce1fedd2db88d25738ad06de058f3c00e2e06ff3847fbf67394ea8270a239711"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentMatrixBounds": {
+      "source_sha256": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+      "olean_sha256": "7e46a184e87747d25aeca6d210eaf8312793d71a6aeda9c25ea511e20d06ab14",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentDefect": "026702de3e2ac96d4b11b4c6431b40b0c6b799cde7ad30cad4b251d2f14444f1"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentAdjustment": {
+      "source_sha256": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e",
+      "olean_sha256": "94e168ec522ab3524fc2ab1aa41f772743a395fb3945145021f3364deb95b00d",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasMatchedPhaseError": "cd6d0e4c4fbbd9bb42030098e366cc211c09f7d131167d0d999aae2af655adc8"
+      }
+    },
+    "MUB6Joint.PilotBox.TangentArithmetic2346": {
+      "source_sha256": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+      "olean_sha256": "2b4e36dcc90341dbbd2804abc073418ed36f58bbdda78060fc791391eaff9330",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentMatrixBounds": "6f0c7ab9575b7c5e41bc55bc6632d1145ef49bdba0b90d5278cab5496ade3034",
+        "MUB6Joint.PilotBox.Seed2346": "52ac9226f60fe84428dba686d906c8e857cd96d57f7ebfbc91b54f68b6c14f98",
+        "MUB6Joint.PilotBox.Group00FrameData": "6317e93909516adeba8b982d4a7721b20267a710bd825530078a87ee932a4fb0",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.FourierSeedEnclosures.Group00": "37208f660c8c2d5e624576a3c380de305a09c3d42b00507f12f6a25572a9320e"
+      },
+      "axiom_upper_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.scaled_weights",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.chart_scale",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.scale_pos",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.centered",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.readings",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.chart_tangent",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.adjustment",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.residual",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.inverse_norm",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.defect_rows",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.defect_total",
+        "MUB6Joint.PilotBox.TangentArithmetic.Seed2346.physical_defect"
+      ]
+    },
+    "MUB6Joint.PilotBox.TangentControl2346": {
+      "source_sha256": "af159b24e6000df8823b5aea15156822e2a92c07df75188b64126eb8edf953ee",
+      "olean_sha256": "7cf5d747f6c4b567c6aeebbde78d031045e62dff39ab9e985627f3995142f45a",
+      "proof_import_sources_sha256": {
+        "MUB6Joint.PilotBox.TangentArithmetic2346": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+        "MUB6Joint.PilotBox.TangentAdjustment": "ed9bbe3375c71508f855aa7ac7190d8805ffe90cd0f0e8f3202729d02cbd9e7e"
+      },
+      "axiom_checks": {
+        "MUB6Joint.PilotBox.TangentControl2346.correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.phase_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.TangentControl2346.tangent_residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

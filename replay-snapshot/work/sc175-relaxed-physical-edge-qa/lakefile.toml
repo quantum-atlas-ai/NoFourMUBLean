@@ -1,0 +1,11 @@
+name = "Mub6RelaxedPhysicalReplay"
+[[require]]
+name = "Mub6Sc175EdgesArithmetic"
+path = "../sc175-pure-edge-arithmetic"
+[[require]]
+name = "Mub6RelaxedColorReplay"
+path = "../sc175-relaxed-color-qa"
+[[lean_lib]]
+name = "KernelAtlas"
+roots = ["KernelAtlas.X.SC175.ColorRelaxation.Pair0297"]
+globs = ["KernelAtlas.X.SC175.ColorRelaxation.Pair0297"]
