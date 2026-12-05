@@ -122,7 +122,7 @@ SC175 原版工程通过了窗口 (0,11) 的 13,289 个原始提示词。具名 
 
 2346 的第 1 个球冠通向 2711。已直接从待编译的 Lean 源码数值复算 8 个常数端点、16 个一次系数、40 个二次系数，并逐项核对原球冠的仿射预测和二次相位网格。实系数夹逼与物理预测差的 Lean 接合正在构建。 [源码数值与算术回执](notes/fourier-2346-cap1-lean-coefficient-inputs.json)
 
-按已入 Lean 的三阶矩阵重算时，原 (13806) 的范数预算无法由整张加权矩阵的 Frobenius 界给出。对真实发布球冠改用四个三次多项式的有理数分箱后，1,621 个节点足以在命中球冠的单位方向上证明同一个 (13806) 上界。该证书使用 `ProjectedCubic2346` 和 `Cap2346Output` 的实际数值，仍待 Lean 回放与物理余项接合。 [精确算术回执](notes/fourier-2346-cap1-weighted-cubic.json) · [复算程序](experiments/check_fourier_cap_weighted_cubic.py)
+种子 2346 的第 1 个发布球冠沿用原加权三次项范数上界 13806。Lean 已核验 1,621 个分箱节点，并通过 `weighted_entries` 将目标读出加权后的 64 个有序张量列归入 20 个三次单项式，核验四行共 80 个系数区间。该定理读取 `ProjectedCubic2346` 的区间和 `Cap2346Output` 的实际加权读出，通过标准三公理审计。将结论用于同一张真实相位图的三阶余项仍在构建。[内核回执](notes/fourier-2346-cap1-weighted-cubic-kernel.json) · [复算程序](experiments/check_fourier_cap_weighted_cubic.py)
 
 种子 2346 的原球冠 Cap001 使用目标 2711 的精确读出矩阵。导出的张量以列存储，每列含 21 个投影坐标。按此维度重算得到五个整方向加权 Frobenius 上界，依次为 `17172`、`16434`、`1180`、`2200`、`9890`。在原后验法向半径 `59/50000` 和解析输入成立时，修正后的有理数预算保留严格余量 `185089064451/125000000000000`。这份回执记录外部精确算术，五个张量与物理导数的 Lean 接合仍待完成。[维度检查脚本](experiments/check_cap2346_weighted_tensor_columns.py) · [输入散列与有理数回执](notes/fourier-2346-cap1-weighted-tensor-columns.json)
 

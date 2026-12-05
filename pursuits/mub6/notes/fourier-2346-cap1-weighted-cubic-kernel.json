@@ -155,5 +155,42 @@
     }
   },
   "arithmetic_receipt_sha256": "0d583435c37701ee7da9e047d49b7ac4816f03f8c6bff4d0d3489a172dc24bf3",
-  "physical_consumer_status": "pending Lean verification"
+  "physical_consumer_status": "Coefficient binding verified in Lean. Application to the actual chart is still pending Lean verification.",
+  "weighted_coefficient_binding": {
+    "theorem": "MUB6Joint.PilotBox.Cap2346CubicCap.weighted_entries",
+    "scope": "The 80 coefficient intervals contain the four physical readout-weighted cubic tensors after grouping by the 20 degree-three monomials. The physical input matrix must meet the checked coefficient box.",
+    "source_sha256": "74551e35c94ffd92a3a9363fed80d1d9bcdccf4499a6c11981fef99897070bdb",
+    "olean_sha256": "8a7e3df3a41f713c2f76f78f6e89831d883ec10a3676aa068b368d85c660096e",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_imports": {
+      "MUB6Joint.PilotBox.Cap2346CubicCap.Data": {
+        "source_sha256": "c5e47e7623828c6b14ca8652d9c571b4400f19d6cc5cfb8b3fdb4c98bc962bff",
+        "olean_sha256": "93ca9d8b92f575565c3084e045131c739525f9b0160ded2eb723505baf6fb065"
+      },
+      "MUB6Joint.PilotBox.Cap2346CubicCap.Grouped": {
+        "source_sha256": "ff445214991923d33a767767a2f316923a28c783bbf69c564ec1ba7617c3d7d2",
+        "olean_sha256": "0acc815b1a7c74f4a7501f5c7bdcadd1609c4b34bd8704f7fc9f76e5c866ab44"
+      },
+      "MUB6Joint.PilotBox.Cap2346Output": {
+        "source_sha256": "925ccae94c055205f2f3b42c776b5ca1ebb015fb56a09f48aecdab28e0011481",
+        "olean_sha256": "719ec6a7f9b50b17d666e42d301ee731a046c50e48626b1ddd30c5f2b97d5042"
+      },
+      "MUB6Joint.PilotBox.ProjectedCubic2346": {
+        "source_sha256": "4a83d924ea562402f615d33b2088c2c60e974e00b925f1134b06a49bb64f4657",
+        "olean_sha256": "6a00e39d4f7e7a7fe9f458a5b8aae3a6b52056d2761447e399e7018a669bf9ff"
+      },
+      "MUB6Joint.PilotBox.WeightedBox": {
+        "source_sha256": "cf44fa1b5f0b9045690eb35a9924fd9fc6fb7709f3ba817a294a40fe8e41f0bc",
+        "olean_sha256": "2f1f4b639fa07b303cd55939bfa0104d92d55979c7a66187f5edd186b8436cf4"
+      },
+      "MUB6Joint.PilotBox.CapBoxCubic": {
+        "source_sha256": "b93a6fab60965f2ad77b0760ca224d0d9ff3d0e0d3c871cd215c173b92084f4e",
+        "olean_sha256": "583f4f36340c481d406b44bc405f29f4a50f836a44d95dccb1aae34ccc81a0c9"
+      }
+    }
+  }
 }
