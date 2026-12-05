@@ -1,0 +1,28 @@
+{
+  "scope": "Lean checks the smaller normal-tube scalar contraction with the original source radius and phase budget.",
+  "normal_radius": "59/50000",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "geometry_mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "exact_preflight_sha256": "dec8ffb586189331e232c8037010d7feacd6b5da2cdb3e5a6caabc5cb40325e4",
+  "proof": {
+    "statement": "MUB6Joint.PilotBox.Cap2346SmallBudget.accepted",
+    "source_sha256": "4f991e04115607a09314050c37f74297427049722d3e4d47720768510b0a811b",
+    "trace_sha256": "41c7f3a27372be1c8a0c40056676424e07b5cd04f3a2ce0aea27e48e7fd61473",
+    "olean_sha256": "94cca865efd9791f8250856c42da818a715b5a8e5839d65e81666d0b7f78eacc",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_imports": {
+      "MUB6Joint.PilotBox.FrobeniusBudget": {
+        "source_sha256": "caeaf88204cf0d089a141f6e0b98f4618eedd3819445f0e1a61e16cf7712ba5b",
+        "olean_sha256": "5ddade013e0c74fd3f3967fae5abac19460e8d98add84d95f4acf812d034a668"
+      },
+      "MUB6Joint.PilotBox.QuadraticScalars": {
+        "source_sha256": "47d10cd2cdf990f7498f1809fa2f4f43aabd152918541a702ef38a9d482e73c0",
+        "olean_sha256": "f956608273ad2c22ca020b76b8ef5caa90423cda05d0d137aff0039b90f6e6e8"
+      }
+    }
+  }
+}
