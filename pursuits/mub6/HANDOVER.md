@@ -22,6 +22,8 @@
 
 97 个发布 Fourier 球的整球收缩、残差和相位误差预算已从原源码复算，并逐条用精确分数核查严格不等式。25 个 Lean 分组均已生成，逐组核验按原下标绑定半径与误差预算。最紧的自映射不等式在种子 2727，左侧与允许校正半径的比值至多 `9999744715/10000000000`。相位图与实际导数界仍需逐球接合。[精确复算回执](notes/fourier-97-wholeball-scalar-replay.json) · [97 条发布标量见证](notes/fourier-97-wholeball-scalar-witnesses.json.gz) · [Lean 源生成器](experiments/export_fourier_wholeball_scalar_rows.py)
 
+97 个 Fourier 原样本已逐个用左投影的最小整数 Frobenius 上界复算整球标量。原半径与相位预算下，所有自映射余量均严格为正，最小值在 2744，超过 $8.78\times10^{-6}$。种子 2649 用上界 16 时自映射余量为负，按其原整数矩阵核验所得上界 11 时余量超过 $1.32\times10^{-4}$。已逐字节核对 25 个 Lean 分组的复现输出，内核检查按 Group00、Group01 续跑。[精确复算回执](notes/fourier-97-direct-scalar-caps-preflight.json) · [93 个样本的高阶输入](notes/fourier-93-direct-jet-scalar-inputs.json) · [Lean 生成器](experiments/export_fourier_direct_scalar_caps.py)
+
 Group01 至 Group04 的 16 个原 Fourier 球，其有理包络已在 Qatlib 锁 `70cd56c9` 下通过 Lean 内核。对每个原下标，内核核验了切架的 Gram 界和 π 的两个端点检查，并由四个具名 `centers` 定理给出真实投影中心的范数界。相同 16 个包络的切向拟合也已通过内核和三公理审计。核验包括 π 的两个端点、四个切向误差和原法向预算的总和界。全部 97 条原拟合的重生成摘要与发布记录一致。这些拟合到 SC175 局部排除的接合仍在构建。[新包络回执](notes/fourier-original-enclosures-01-04-kernel.json) · [16 个拟合回执](notes/fourier-tube-01-04-kernel.json)
 
 同一批 97 个 Fourier 球的水平和垂直中心见证已从完整发布归档提取。逐项核对原角坐标、垂直坐标的转置顺序和定向，再逐字节重现全图谱清单中相应的 97 个 Lean 模块。97 个球的 194 份原侧箱也已通过半径减半后的精确有理不等式复算。最紧一项是种子 2728 的垂直侧，归一化收缩加位移界至多 `1/100000000`。共用定理 `PublishedGerms.checked_germ` 由原侧箱给出带定向的局部解析根，`PublishedGerms.join_germs` 在任意原仿射切架中拼出真实 Hadamard 矩阵。两者已在新锁下通过内核与三公理审计。Group04 的四份原输入正在复验。[共用定理回执](notes/fourier-published-germs-core-kernel.json) [半径减半回执](notes/fourier-97-half-radius-sides.json) · [复算程序](experiments/check_fourier_germ_half_radius.py)[中心见证](notes/phase-atlas-fourier-centers.jsonl.gz) · [Lean 源摘要](notes/phase-atlas-fourier-center-lean-inputs.json.gz) · [生成器](experiments/export_atlas_center_records.py)
