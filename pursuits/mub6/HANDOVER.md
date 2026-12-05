@@ -12,6 +12,8 @@
 
 ## 12 月 5 日的升锁接续
 
+Group01 的原种子 2649、2656、2657 和 2662 已分别通过 `center_gram_linear` 的 Lean 内核检查与三公理审计。每条定理在同一个实际侧块补全矩阵上给出法向左逆缺陷 `1/2048` 和投影切向残差 `1/65536`。四个投影矩阵的范数上界分别为 11、15、13 和 13。回执固定独立重放工程的 Mathlib 锁，并逐项核对发布坐标、中心和切架的实际导入。整球二至四阶项及延拓仍在接合。[Group01 内核回执](notes/fourier-group01-center-linear-kernel.json)
+
 本地分支已并入 OQ `main` 的 `87192762aa487ff51cfaaec3c1ce501bfadbec07`。Qatlib 锁为 `70cd56c9acc34b252bae8bc44fa8ed7329d655c2`，Lean 工具链、Mathlib 与 Physlib 锁保持同一版本。两份公开 Qatlib 快照的 Lean 源文件和 Lake 配置无差异。新锁下已回读并审计 `greatest_complete_iff_no_atlas_quartet`。该等价定理将完整互无偏正交基组数以 3 为最大元的陈述归结为排除四个矩阵基。[完整基等价定理回执](notes/complete-basis-equivalence-70cd56c9.json)
 
 正在运行的首球、SC175 与 Tao 接合仍使用各自回执绑定的锁；下节的“当前锁”指当时的 `93adf0b6`。
