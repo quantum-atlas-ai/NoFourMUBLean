@@ -34,6 +34,8 @@ Group01 至 Group04 的 16 个原 Fourier 球，其有理包络已在 Qatlib 锁
 
 97 个 Fourier 原样本的物理中心矩形和定量相位升维输入已用精确有理数逐项复算。以发布侧根的三角迹为输入，重算三个已知块与强制右下块，核对双侧定向、逆矩阵和残差，再用原图谱的水平相位生成短三角迹。四个 Group00 样本的实部、虚部和侧块逆矩阵网格逐项重现先前的 Lean 输入。全部 97 个样本的相位弦距检查均严格小于 `2⁻²⁴`。这份外部回执给出原输入和派生证书的散列。Group04 的 2681、2683、2685、2687 已分别通过具名内核检查和三公理审计。四个定理各包住真实拼接矩阵的 36 个复数条目。相位升维与真实解析侧根的接合仍在核验。[复算脚本](experiments/check_fourier_center_rectangles.py) · [97 个数值回执](notes/fourier-97-center-rectangle-and-gauge-preflight.json) · [Group04 四个具名矩形包络](notes/fourier-group04-center-rectangle-kernel.json)
 
+`CenterProjectionJets` 的三个通用恒等式已经通过 Lean 内核和公理白名单检查。它们把真实中心矩阵的投影导数转成整球延拓使用的法向零阶项和切向一阶项。其余 93 个 Fourier 记录的逐行实证接合仍待验收。[通用定理与实际导入回执](notes/fourier-center-projection-jets-kernel.json)
+
 同一原图谱的 97 个 Fourier 相位中心已全部通过冻结法向 Gram 的外部精确秩检查。逐个核对三角迹、实化 Jacobian 的整数网格和左预条件矩阵。最大行缺陷为 `7181429/402653184`，预条件矩阵的最大绝对行和为 `15321/4096`，分别严格满足 `1/3` 和 `5` 的原判据。Group04 四个种子的 `frozen_gram` 已通过 Lean 和三公理审计，在原相位盒内给出法向 Gram 正定、行列式非零和左逆等式。实际补全矩阵的相位升维仍需调用这四条定理。[Group04 内核回执](notes/fourier-group04-frozen-gram-kernel.json) [复算脚本](experiments/check_fourier_frozen_grams.py) · [97 个冻结 Gram 数值回执](notes/fourier-97-frozen-gram-preflight.json)
 
 第二个普通种子（原图谱索引 1）的 144 个 Stage C 相位窗口已通过独立整数回放，共生成 300,102 个有序提示，其中 118,480 个是标签提示。原切架的分母为 $2^{65}$，切向线性判别中的系数在 64 位尺度下向上舍入为 1，换成 96 位尺度后为 429,496,731。原中心、切架、相位树和半径保持不变。所有窗口均使用原有的 783 个标签中心和向外取整到 $2^{-30}$ 的标签半径。窗口 $(0,0)$ 另用原标签半径验证了全部 203 个剩余箱。已提交 Lean 复验，包括具名窗口检查和切向参数的有理约束。物理删边图、整球 C1 及最终局部排除还需核验。[种子 1 回执](notes/seed1-stagec-preflight.json) · [相位窗口提示](notes/seed1-stagec-96bit-windows.json.gz) · [复现脚本](experiments/replay_seed1_tangent_precision.py)

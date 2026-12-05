@@ -1,0 +1,28 @@
+{
+  "scope": "Uniform center normal-action and first predictor coefficient identities",
+  "declarations": [
+    "MUB6Joint.PilotBox.CenterProjectionJets.normal_origin",
+    "MUB6Joint.PilotBox.CenterProjectionJets.tangent_origin",
+    "MUB6Joint.PilotBox.CenterProjectionJets.normal_direction"
+  ],
+  "source_sha256": "7848e7c862c883b0afe0491d300bdec5fcea0626d86054aa8f3d3f503402030a",
+  "trace_sha256": "38184c07ab227fdeed914abdbdeac190ce4067632ae4324e0050cb6f2b314c0d",
+  "olean_sha256": "4921f4d3320de37066762edcb95d466b572544fa68be7d0f7203e055a9bbcc40",
+  "allowed_axioms_checked_at_build": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_module_imports": {
+    "MUB6Joint.PilotBox.FirstOrderGram": {
+      "source_sha256": "6e75ae8ac69ee62ab1d6a52401b2237840dc6271c73f2d5be47c944839de48c1",
+      "olean_sha256": "9a4c1fe5b1ec7cfce09873a36dcdebffc6d8980fc691a5ab3042e25b753ac03b"
+    },
+    "MUB6Joint.PilotBox.QuadraticRayJacobian": {
+      "source_sha256": "3786ffaabb2edb61bb1c18284e3d0be0922fc8759339b66efabd01ed9953b960",
+      "olean_sha256": "03863137ecbcfcb55ddd622808069ede3e549c54cd429b84b15504a1cbc0ace0"
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "replay_archive_commit": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f"
+}
