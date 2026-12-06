@@ -1,0 +1,54 @@
+{
+  "receipt": "stagec-lookup-dominance-and-tree-fix",
+  "date": "2026-12-06",
+  "purpose": "Show that the dominant cost of a production Stage C row is O(n) list indexing in labs2.getD rather than arithmetic, and that an if-then-else tree over the same data is 31x cheaper for the identical lookup pattern.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "90bd4c83",
+  "method": "each measurement is its own module with a single theorem, so the one `type checking took` line from --profile is unambiguous; all modules import the existing warm ThresholdBridge artifact",
+  "measurements": {
+    "row_context": "Row264 covers 519 pairs, j from 264 to 782",
+    "M10_labs_rowB": {"statement": "∀ k : Fin 519, (labs2.getD (264+k.val) labD).sn < 2^64", "type_checking_s": 43.6, "exit": 0},
+    "M14_tree_rowB": {"statement": "∀ k : Fin 519, uHint (264+k.val) < 2^256", "type_checking_s": 1.39, "exit": 0},
+    "M16_tree_oHint": {"statement": "∀ k : Fin 519, oHint (264+k.val) < 2^256", "type_checking_s": 0.617, "exit": 0},
+    "M12_orth_row": {"statement": "∀ k : Fin 519, orth (264+k.val) < 2^783", "type_checking_s": 6.12, "exit": 0},
+    "M13_cross_row": {"statement": "∀ k : Fin 519, cross (264+k.val) < 2^783", "type_checking_s": 4.72, "exit": 0},
+    "M15_labs_rowA": {"statement": "∀ k : Fin 519, (labs2.getD 264 labD).sn < 2^64 + k.val", "type_checking_s": 0.578, "exit": 0, "note": "the row-constant lookup is memoized by the kernel whnf cache, so it is not a per-pair cost"},
+    "M3_labs_all783": {"statement": "∀ j : Fin 783, (labs2.getD j.val labD).sn < 2^64", "type_checking_s": 61.3, "exit": 0, "note": "this is also the measured cost of the bridge proof that a tree agrees with the list over the whole index range"},
+    "M2_labs_single700": {"statement": "(labs2.getD 700 labD).sn < 2^64", "type_checking_s": 0.124, "exit": 0, "note": "about 0.18 ms per list step, i.e. linear in the index"},
+    "M4_orth_all783": {"type_checking_s": 11.1, "exit": 0},
+    "M5_cross_all783": {"type_checking_s": 11.5, "exit": 0},
+    "M7_full_pair_700": {"statement": "thresholdPair 264 oHint uHint 700 = true", "type_checking_s": 0.290, "exit": 0},
+    "M8_full_pair_264": {"statement": "thresholdPair 264 oHint uHint 264 = true", "type_checking_s": 0.136, "exit": 0},
+    "M9_segment16": {"statement": "segment (fun k => thresholdPair 264 oHint uHint (264+k)) 0 16", "type_checking_s": 3.39, "exit": 0}
+  },
+  "finding": {
+    "row_total_type_checking_s": 85.1,
+    "varying_lookups_s": 54.4,
+    "breakdown": "labs2.getD j 43.6 s plus orth j 6.12 s plus cross j 4.72 s",
+    "share_of_row": 0.64,
+    "remaining_s": 30.7,
+    "remaining_reading": "row-constant lookups are memoized, so the rest is the joint-witness work, consistent with the earlier per-segment regression that charged about 0.41 s per hint-witness pair",
+    "conclusion": "the Stage C per-pair cost is dominated by O(n) list indexing, not by the rational or interval arithmetic"
+  },
+  "proposed_change": {
+    "idea": "derive an if-then-else binary search tree over the same label records, the shape the oHint/uHint witnesses already use, and have the rows index that instead of labs2.getD",
+    "measured_speedup_for_the_same_lookups": 31,
+    "bridge_cost_per_seed_s": "about 61 s for labs2 plus about 23 s for orth and cross, measured above as the full-range lookup cost",
+    "projected_row_type_checking_s": 34,
+    "projected_row_reduction": 0.6,
+    "projected_stagec_pool_hours": 15000,
+    "projected_saving_pool_hours": 22500,
+    "projection_status": "not built; the projection subtracts the measured lookup costs from the measured row total and adds the measured tree cost",
+    "required_work": [
+      "emit the derived trees per seed and prove once per seed that they agree with the original list over the whole index range",
+      "add a thresholdPair variant that reads the trees, with a symbolic bridge to the original definition",
+      "re-emit all 757 rows per seed against the variant and re-verify the block and integration modules",
+      "keep the original Input unchanged: the tree is a derived accessor with a proof, not a replacement of the input"
+    ],
+    "discipline_note": "AGENTS.md requires the real Input and the original orth/unbiased hint functions to stay unchanged, so this must be an added accessor plus a bridge proof, and every re-emitted row needs its own kernel audit"
+  },
+  "environment_caveats": [
+    "measurements ran at load average 96-134 on 48 CPUs with 46 GiB of swap; imports were warm for these modules (1.4-8.8 s) so the type-checking numbers are the portable part",
+    "qatlib-env is absent on this host"
+  ]
+}
