@@ -14,6 +14,7 @@ IsGreatest {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} 3
 | --- | --- |
 | [开发与验证指南](docs/development.md) | 创建私有重放工程、运行具名目标、复验与交接 |
 | [摊销路线](docs/amortization-route.md) | 避免逐球重验证的结构分析与三个筛选实验实测 |
+| [研究收口总结](docs/research-summary-20261206.md) | 已证内容、研究努力与结论、"排除性不可简化性"的结论（球数不可简化 / 每球成本可减半） |
 | [AGENTS.md](AGENTS.md) | 并行任务归属、共享池与内核验收规则 |
 | [HANDOVER](pursuits/mub6/HANDOVER.md) | 已验证的具名定理、锁版本、回执和最近缺口 |
 | [完整证明记录](pursuits/mub6/proof-plan.md) | 数学路线、算术重放和全局归约 |
