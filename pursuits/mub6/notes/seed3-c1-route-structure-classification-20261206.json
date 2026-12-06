@@ -51,6 +51,12 @@
    "fixed generic proofs: gram_entry, spectral_identity, spectral_pos, proposal_op consume the decide lemmas via GenericQuadratic.spectral_upper - the proof text is seed-independent"
   ],
   "seed6_drift3_check": "the seed6-c1-candidate/drift3/tangent copy is byte-identical to the seed3 file (template awaiting data substitution; its manifest is marked candidate-only)",
-  "conclusion": "the binding chain follows the template + literals + decide pattern at least for this exemplar; generator extension = extracting the fixed templates for the ~40 binding modules and the upstream analytic definitions (FirstTangent.SeedN family), then emitting per-seed instances from the captured packets. This supports the mechanical end of the 150-500 h range."
+  "conclusion": "the binding chain follows the template + literals + decide pattern at least for this exemplar; generator extension = extracting the fixed templates for the ~40 binding modules and the upstream analytic definitions (FirstTangent.SeedN family), then emitting per-seed instances from the captured packets. This supports the mechanical end of the 150-500 h range.",
+  "upstream_chain": {
+   "finding": "FirstTangent.Seed3 itself (seed3-tangent/SeedAtlasSeed0003TangentData.lean, 154 lines) is also a template: proposalRaw/zRaw per-seed literals, u0 = proposalRaw, storedU bound to SourceData.Seed3.storedU, residualMid/Rad/Abs computed from ExactCenterGram.Seed3.JacobianMass, plus iDen/mDen/vFactor/mNum literals",
+   "chain": "SourceData.SeedN -> ExactCenterGram.SeedN.JacobianMass -> FirstTangent.SeedN (TangentData) -> TangentSpectral -> ... -> budget -> assembly; each layer is literals + decide + fixed proofs",
+   "generator_scope": "the generator must template the whole ~74-module interdependent chain per seed, not single modules",
+   "cost_calibration_need": "per-module compile times across the seed3 route (the 12-06 two-day mean of 29.4 s/module mixes Stage C heavyweights; the binding-chain decides with maxHeartbeats 7e6 likely run 5-60 s each) - calibrate before extrapolating the full-population production cost; the 460 h single-thread figure assumed ~8 s/module and may be optimistic"
+  }
  }
 }
