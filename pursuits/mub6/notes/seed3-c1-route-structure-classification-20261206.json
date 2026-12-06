@@ -1,0 +1,31 @@
+{
+  "scope": "Structural classification of the Seed3 projected C1 route (the 89-module-per-seed template cited by the amortization route), from the complete source receipt: what is per-seed vs shared, and what the cluster/discriminant amortization actually collapses. Planning evidence only - no new proof.",
+  "date": "2026-12-06",
+  "source_receipt": "pursuits/mub6/notes/seed3-complete-c1-source-kernel-20261206.json",
+  "route_size": {
+    "total_source_modules": 78,
+    "per_seed_modules": 74,
+    "shared_generic_modules": 4
+  },
+  "per_seed_breakdown": {
+    "data_modules": 12,
+    "data_examples": ["SeedAtlasSeed0003NumericGram", "SeedAtlasSeed0003NumericCompletion", "SeedAtlasSeed0003NumericStoredJacobian", "SeedAtlasSeed0003Scalars", "SeedAtlasSeed0003SourceData", "SeedAtlasSeed0003RawThirdData", "SeedAtlasSeed0003RawFourthData"],
+    "kernel_check_modules": 20,
+    "kernel_check_examples": ["SeedAtlasSeed0003RawThirdCheck00..27 (28 check instances across 10 files in this receipt's list)", "RawFourthCheck03"],
+    "analysis_binding_modules": 41,
+    "analysis_binding_examples": ["Tangent chain (TangentPhysicalBridge, TangentResidual, TangentGap, TangentBinding, TangentBoxProof, TangentProposalError, TangentStoredGap, TangentErrors, Tangent, TangentSpectral, ...)", "RawFourthMassRows00..27 + RawFourthMass + RawFourthBound + RawFourthLine", "QuadraticResidual, TrueQuadratic, JacobianMassRational, ReferenceLowerDefect, PhysicalJacobian, LeftReferenceBinding, ProjectionCancellation, UnitJets, DirectEnvelope, CenterGauge, Strict"],
+    "budget_modules": 1
+  },
+  "what_amortization_collapses": {
+    "budget_module": "the per-seed direct/projected budget module collapses to a generated cluster-budget module (~5 s kernel, decide +kernel) - prototype seed-cluster-budget-prototype-kernel-20261206.json; 2,775 seeds project to ~3.8 h",
+    "strictness_half": "the discriminant route proves strictness generically (2,775 endpoints kernel-proven > 1/2); per-seed residue is data binding (angles + frame -> moments -> endpoints), generated data modules",
+    "phase_half_scalar": "the cluster constants collapse the scalar budget selection (screen + generator, in repo)",
+    "NOT_collapsed": "the physical Jacobian/residual/tangent/jet binding chain (the bulk of the 41 analysis modules) binds each seed's captured matrices into the generic transport theorems; it is per-seed data-dependent work. Its cost is mechanical ONLY IF every binding module is generated from the captured bundle data with decide-able checks - the budget prototype demonstrates the pattern for one module; extending the generator over the tangent/jet chain is the remaining engineering validation"
+  },
+  "honest_hC1_estimate_implication": {
+    "optimistic_if_fully_mechanical": "74 modules/seed generated + compiled at ~8 s/module -> ~10 min/seed -> 2,753 seeds ~ 460 h single-thread, ~ 115 h at 4-way",
+    "pessimistic_if_binding_chain_needs_hand_proof": "the 41 analysis modules at hand-proof effort would keep hC1 near the original ~2,000 h scale",
+    "current_estimate_range": "~150-500 h, dominated by whether the tangent/jacobian/jet binding chain is fully generatable from the captured bundles",
+    "next_measurement": "extend generate_cluster_budget_modules.py over the tangent chain for one seed (e.g. seed 9) and measure generated-module compile time end-to-end"
+  }
+}
