@@ -1,0 +1,63 @@
+{
+  "scope": "Structural comparison of per-seed Stage C label radius tables on the two captured geometry JSONs (seeds 2,3) plus the documented seed-1 threshold structure; exact rational comparison; numerical screen only",
+  "date": "2026-12-06",
+  "findings": {
+    "radius_value_sets": {
+      "seed2": {
+        "radii": [
+          "6600729371833771/576460752303423488",
+          "188786504278137/9007199254740992",
+          "1691809323874973/72057594037927936",
+          "3488769191767977/144115188075855872",
+          "7546399134271647/288230376151711744",
+          "4177078269462855/144115188075855872",
+          "4390985793941941/144115188075855872",
+          "4458670145098449/144115188075855872"
+        ],
+        "num_sums": 36
+      },
+      "seed3": {
+        "radii": [
+          "6600729371833771/576460752303423488",
+          "6041168136900383/288230376151711744",
+          "188786504278137/9007199254740992",
+          "1691809323874973/72057594037927936",
+          "3488769191767977/144115188075855872",
+          "7546399134271647/288230376151711744",
+          "4177078269462855/144115188075855872",
+          "4390985793941941/144115188075855872",
+          "4458670145098449/144115188075855872"
+        ],
+        "num_sums": 45
+      },
+      "seed2_subset_of_seed3": true,
+      "shared_bit_identical_values": 7,
+      "extra_seed3_value": "6041168136900383/288230376151711744 (same value as 188786504278137/9007199254740992 on a finer grid)"
+    },
+    "published_radius_identical": "0x1.47ae147ae147bp-6 for both seeds; rH identical 0x1.04c26be3b06d0p-6",
+    "label_counts": {
+      "seed1": 783,
+      "seed2": 757,
+      "seed3": 744
+    },
+    "ou_densities": {
+      "seed2": "jO=36266 jU=112811 (24.3% O of decided)",
+      "seed3": "jO=40560 jU=111609 (26.7% O of decided)"
+    },
+    "coloring_masks": {
+      "seed2": 509,
+      "seed3": 406
+    },
+    "threshold_sums": {
+      "seed1": "8 radii, 36 sums (documented in direct-edge-threshold receipts)",
+      "seed2": 36,
+      "seed3": 45
+    },
+    "label_tuple_structure": "[center, radius_numerator, radius_denominator, kind]; only the center varies per label; radius takes the shared discrete value set; kind in 0..84 with 8 distinct values"
+  },
+  "conclusion": "The threshold decision structure (radius value set, 36-sum threshold table, decision function shape) is shared across seeds; per-seed Stage C differences are data-level (label centers, label count, coloring). This supports a uniform Stage C machinery with per-seed data modules, consistent with the existing generic row emitters and label caches.",
+  "cross_seed_containment_failures_cited": [
+    "whole-ball dominance screens found no candidates (seed-whole-ball-dominance-*-20261206.json)",
+    "affine tube reuse screens found no full containment candidates (seed-affine-reuse-screen-20261205.json)"
+  ]
+}

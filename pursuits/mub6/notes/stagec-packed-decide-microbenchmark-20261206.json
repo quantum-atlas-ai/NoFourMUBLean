@@ -1,0 +1,66 @@
+{
+  "scope": "Microbenchmark of kernel decide +kernel throughput on the real Seed2 row-0 pair decisions, single theorem per module, warm imports via lean --setup; not a new proof of any row",
+  "date": "2026-12-06",
+  "environment": {
+    "lean": "4.35.0",
+    "flags": "-j1 -M4096",
+    "invocation": "lean --setup <setup.json> -o <olean> <file>"
+  },
+  "setup_reference": "direct-edge-threshold-candidate/PilotThreshold32.setup.json importArts (cached-joint + threshold tree objects)",
+  "modules": {
+    "BenchOriginal757/756": {
+      "wall_s_coldish": 55.23,
+      "wall_s_warm": 52.9,
+      "peak_KiB": 4195040,
+      "evaluated_columns": "0..754 (falsity displayed at pair (0,755))",
+      "route": "Independent.rowDecision original rational arithmetic with hints"
+    },
+    "BenchFast757/756": {
+      "wall_s": [
+        5.92,
+        2.03
+      ],
+      "peak_KiB": 1782724,
+      "note": "pilot cache covers labels 0-31 only; first false column in 32..63, so not a full-row measurement"
+    },
+    "BenchThreshold757/756": {
+      "wall_s": [
+        3.34,
+        2.18
+      ],
+      "peak_KiB": 1773664,
+      "evaluated_columns": "0..754 (falsity displayed at pair (0,755))",
+      "route": "DirectThreshold.rowDecision integer cuts"
+    },
+    "BenchThreshold32": {
+      "wall_s_cold": 56.31,
+      "wall_s_first": 63.33,
+      "peak_KiB": 2024500,
+      "note": "cold-import dominated; same 32-pair theorem as the audited pilot"
+    },
+    "BenchImportOnly (broken open clause)": {
+      "wall_s": 1.89,
+      "note": "import-only calibration attempt; failed on invalid open, timing still indicative of import cost"
+    }
+  },
+  "derived_rates": {
+    "import_fixed_cost_warm_s": 1.9,
+    "original_route_ms_per_pair": 68,
+    "threshold_route_ms_per_pair": 0.4,
+    "evaluated_prefix_columns": 755,
+    "falsity_columns_755_756_note": "both routes display falsity at pair (0,755)/(0,756); these are the row's retained/allowed-edge columns handled in production by the graph-bit disjunct, not by the direct decision"
+  },
+  "extrapolation": {
+    "stage_c_pairs_per_seed_upper_tri": 286903,
+    "threshold_route_one_theorem_per_seed_s": "286903*0.4ms ~= 115 s plus import and per-seed cache/binding setup",
+    "threshold_route_one_theorem_per_row_s": "0.3 + 1.9 import ~= 2.2 s per row module",
+    "original_route_per_seed_h": 5.5,
+    "current_production_s_per_row": 94,
+    "speedup_vs_production": "300x on evaluation; single-theorem batching removes per-16-pair theorem overhead"
+  },
+  "open_obligations": [
+    "DirectThreshold.rowDecision_eq requires valid_for per pair; extension beyond the audited first 32 columns is mechanical but unproven",
+    "one-module-per-seed needs all 757 row hint tables in a single import closure; memory to be measured",
+    "the falsity columns must be covered by the final-graph bit disjunct as in the audited Row000 proof"
+  ]
+}

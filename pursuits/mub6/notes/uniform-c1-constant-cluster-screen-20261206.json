@@ -1,0 +1,79 @@
+{
+  "scope": "Numerical uniform-constant feasibility screen of the projected C1 scalar budgets on the seven available projected packets (seeds 1,3-8); exact rational arithmetic; not a Lean proof and not full-population coverage",
+  "date": "2026-12-06",
+  "inputs": {
+    "projected_packets": [
+      "notes/seed1-c1-projected-packet-20261206.json.gz",
+      "notes/seed3-c1-projected-packet-20261206.json.gz",
+      "notes/seed4-c1-projected-packet-20261206.json.gz",
+      "notes/seed5-c1-projected-packet-20261206.json.gz",
+      "notes/seed6-c1-projected-packet-20261206.json.gz",
+      "notes/seed7-c1-projected-packet-20261206.json.gz",
+      "notes/seed8-c1-projected-packet-20261206.json.gz"
+    ],
+    "base_packets": ".replay/flexgate-development-20261205/seed3-8-c1-batch/SeedNNNNDirectTightPacket.json.gz",
+    "formula": "res=t3 r^3/6+t4 r^4/24+l5 r^5/120; rate=W*(7/2)*FRAME*(a r+b r^2/2+FRAME*tau); selfmargin=tau-res-rate*tau; phase=budget-(b r^2/2+FRAME*tau+gapP+r*gapU); FRAME=1+1/10^10"
+  },
+  "per_seed": {
+    "3": {
+      "W": "141/100",
+      "t3": "327/100",
+      "t4": "473/100",
+      "rate": 0.5353,
+      "selfmargin": 3.795e-05,
+      "phase": 4.403e-05
+    },
+    "4": {
+      "W": "133/100",
+      "t3": "279/100",
+      "t4": "392/100",
+      "rate": 0.5021,
+      "selfmargin": 9.246e-05,
+      "phase": 9.17e-05
+    },
+    "5": {
+      "W": "128/100",
+      "t3": "289/100",
+      "t4": "373/100",
+      "rate": 0.5664,
+      "selfmargin": 0.0001558,
+      "phase": 0.0001715
+    },
+    "6": {
+      "W": "119/100",
+      "t3": "236/100",
+      "t4": "297/100",
+      "rate": 0.4477,
+      "selfmargin": 0.000487,
+      "phase": 0.0004814
+    },
+    "7": {
+      "W": "123/100",
+      "t3": "268/100",
+      "t4": "329/100",
+      "rate": 0.593,
+      "selfmargin": 0.0002899,
+      "phase": 0.0002944
+    },
+    "8": {
+      "W": "139/100",
+      "t3": "342/100",
+      "t4": "470/100",
+      "rate": 0.5333,
+      "selfmargin": 0.0006034,
+      "phase": 0.0006022
+    }
+  },
+  "results": {
+    "uniform_t3_t4_plus_per_seed_W": "5/6 pass; seed 4 fails (selfmargin turns negative, its own margin is the tightest 3.8e-5 scale)",
+    "two_cluster_t3_t4_plus_per_seed_W": "6/6 pass; low cluster {4,5,6,7} t3=289/100 t4=392/100, high cluster {3,8} t3=342/100 t4=473/100",
+    "fully_uniform_including_W_141/100": "3/6 pass (seeds 4,5,7 fail); W is per-seed data from the left-inverse check, keeping it per-seed is free",
+    "relaxed_10pct": "2/6"
+  },
+  "conclusion": "A single global constant set does not pass; K-cluster constant sets pass with K=2 on this sample. The C1 phase-enclosure route can plausibly collapse to a small number of generic theorems plus per-seed data modules, with per-seed work reduced to cluster-membership checks. Full validation requires extending the packet capture to all 2,775 seeds (upstream checkout pinned at 827b4837, batch_seed_c1_direct.py).",
+  "limitations": [
+    "sample is the 6 seeds with existing captures, not the full population",
+    "W kept per-seed (data, not an optimized constant)",
+    "l5/gapP/gapU/beta/a/tau/r/budget are published per-seed data throughout"
+  ]
+}
