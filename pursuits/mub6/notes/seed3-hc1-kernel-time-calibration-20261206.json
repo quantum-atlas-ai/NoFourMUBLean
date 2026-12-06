@@ -1,0 +1,106 @@
+{
+ "scope": "Measured kernel-time calibration of the per-seed hC1 analytic route from Seed3's own receipts, replacing the ~8 s/module assumption behind the earlier 150-500 h amortized estimate. Planning evidence only; no new proof.",
+ "date": "2026-12-06",
+ "per_chain": [
+  {
+   "chain": "geometry (7 modules, incl. Strict 235.32 s)",
+   "modules": 7,
+   "wall_s": 391.6,
+   "source": "seed3-c1-geometry/receipt.json"
+  },
+  {
+   "chain": "tangent (12)",
+   "modules": 12,
+   "wall_s": 62.7,
+   "source": "seed3-tangent/receipt.json"
+  },
+  {
+   "chain": "raw-third (14)",
+   "modules": 14,
+   "wall_s": 479.2,
+   "source": "notes/seed3-actual-raw-third-kernel-20261206.json"
+  },
+  {
+   "chain": "raw-fourth (24, max single module 633.85 s)",
+   "modules": 24,
+   "wall_s": 1866.0,
+   "source": "notes/seed3-actual-raw-fourth-bound-kernel-20261206.json"
+  },
+  {
+   "chain": "hessian (4)",
+   "modules": 4,
+   "wall_s": 115.0,
+   "source": "notes/seed3-actual-hessian-kernel-20261206.json"
+  },
+  {
+   "chain": "ball-shell (3)",
+   "modules": 3,
+   "wall_s": 74.0,
+   "source": "notes/seed3-ball-shell-kernel-20261206.json"
+  },
+  {
+   "chain": "physical-jacobian-left (5)",
+   "modules": 5,
+   "wall_s": 93.0,
+   "source": "notes/seed3-physical-jacobian-left-kernel-20261206.json"
+  },
+  {
+   "chain": "left-reference-binding (2)",
+   "modules": 2,
+   "wall_s": 29.0,
+   "source": "notes/seed3-left-reference-binding-kernel-20261206.json"
+  },
+  {
+   "chain": "direct-envelope (3)",
+   "modules": 3,
+   "wall_s": 18.0,
+   "source": "notes/seed3-direct-envelope-kernel-20261206.json"
+  },
+  {
+   "chain": "direct-partial (3)",
+   "modules": 3,
+   "wall_s": 14.0,
+   "source": "notes/seed3-direct-partial-kernel-20261206.json"
+  },
+  {
+   "chain": "list-gram (5)",
+   "modules": 5,
+   "wall_s": 534.0,
+   "source": "notes/seed3-list-gram-complete-kernel-20261206.json"
+  }
+ ],
+ "total_measured": {
+  "modules": 82,
+  "wall_s": 3676.5,
+  "per_seed_min": 61.3
+ },
+ "amortization_effect": {
+  "discriminant_replaces_strict": 235.32,
+  "cluster_collapses_budget_module": "~5 s (prototype)",
+  "kernel_time_saved_per_seed_s": 240.32,
+  "kernel_time_saved_pct": 6.5,
+  "what_is_not_amortized": "the tangent / raw-third / raw-fourth / hessian / physical-jacobian chains are per-seed data-bound operator-mass computations; cluster constants and the discriminant route do not touch them"
+ },
+ "population_extrapolation": {
+  "seeds": 2753,
+  "per_seed_min_amortized": 57.3,
+  "single_thread_h": 2628,
+  "four_way_h": 657,
+  "caveats": [
+   "measured on seed 3 only; other seeds have the same matrix shapes so costs should be comparable but unverified",
+   "the SharpC1 and weighted-T1 receipts (another ~20,000 s for seed 3) are separate obligations (C2/nonlinear T1), not part of the cluster hC1 route",
+   "the 12-06 original ~2,000 h estimate (89 modules x 30 s) was itself low: the measured route is ~61 min/seed"
+  ]
+ },
+ "honest_correction": {
+  "previous_claim": "hC1 amortized ~120-400 h",
+  "measured": "~2,600-3,000 pool-hours single-thread (~650-750 h at 4-way) for the hC1 analytic route",
+  "reason": "the amortization route collapses the strictness half and the scalar budget, but the analytic core (tangent + jet-mass chains, ~57 min/seed) is irreducibly per-seed kernel work",
+  "real_win_of_amortization": "generation removes per-seed HAND PROOF effort (the 74 modules become emitted templates), and the discriminant route removes the most expensive single module (Strict, 235 s); the kernel-time total stays at the measured scale"
+ },
+ "next_levers": [
+  "the raw-fourth chain alone is 31 min/seed (1,866 s, 24 modules): restructure or batch its decides - a single module at 634 s dominates; even a 2x gain there saves ~470 h population-wide",
+  "4-way + cloud parallelization is the direct lever for the measured total",
+  "re-examine whether the fourth-order chain can be proven once for a generic shape with per-seed instances decided faster"
+ ]
+}
