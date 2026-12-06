@@ -1,0 +1,58 @@
+{
+  "receipt": "stagec-row-cost-and-dominance",
+  "date": "2026-12-06",
+  "purpose": "Pin the measured per-row cost of the production Stage C threshold route and record the negative dominance screen that rules out skipping per-ball Stage C work.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "4f604431",
+  "row_cost_distribution": {
+    "source": ".replay/flexgate-development-20261205/evidence/seed1-threshold-rows/KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row{288..311}.time",
+    "rows_measured": 24,
+    "all_exit": 0,
+    "wall_s": {"min": 53.88, "median": 63.6, "mean": 64.9, "max": 78.98},
+    "peak_KiB": {"min": 2119144, "max": 2281672},
+    "per_row_pairs": 757,
+    "derived_ms_per_pair": 85.7,
+    "support_modules_s": {
+      "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Block288": 2.35,
+      "KernelAtlas.Seed1Check.PhysicalPairs.ThresholdBridge": 2.81,
+      "KernelAtlas.Seed1Check.DirectThreshold.Table": 4.58,
+      "KernelAtlas.Seed1Check.DirectThreshold.Binding": 4.31
+    }
+  },
+  "derived_totals": {
+    "per_table_h": 13.6,
+    "tables": 2757,
+    "pool_hours_single_thread": 37500,
+    "note": "consistent with the existing ~41,000-47,000 pool-hour estimate, which additionally carries integration and per-table overhead; the row mean is the measured part"
+  },
+  "dominance_screen": {
+    "conclusion": "no dominance relation is available to skip per-ball Stage C work",
+    "all_center_near_pairs": {
+      "source": ".replay/flexgate-development-20261205/evidence/seed-ball-dominance-allpairs.json",
+      "trials": 1192,
+      "float_proposals": 0,
+      "accepted": 0
+    },
+    "t0_groups": {
+      "source": ".replay/flexgate-development-20261205/evidence/seed-ball-dominance-t0.json",
+      "trials": 12391,
+      "float_proposals": 0,
+      "accepted": 0
+    },
+    "scope": "strict full-ball exact rational witnesses after a numerical screen; no Lean proof, so this is a screen and not a proof of impossibility",
+    "reading": "the screen found no candidate at all, so the route is not worth further proof effort under the current certificate structure"
+  },
+  "row_module_shape": {
+    "per_row": "two ~757-leaf nested if-then-else hint trees (oHint, uHint) plus ~48 `pass` theorems, each covering a 16-index segment",
+    "per_segment_obligations": "exact threshold_segment i oHint uHint a 16 (by decide) (by decide) (by decide +kernel)",
+    "implication": "two of the three obligations per segment run the elaborator-side decide rather than the kernel one, so the split between tactic execution and kernel type checking is the first thing to measure"
+  },
+  "open_items": [
+    "Row264 --profile is running to split the 86 ms/pair into import, tactic execution and kernel type checking, and to attribute it across the three per-segment obligations",
+    "if the cost is dominated by elaborator-side decide, switching those two obligations to decide +kernel is a candidate; if it is dominated by kernel arithmetic inside checkPair, only a definition-level restructuring of checkPair (with a proof that the predicate is unchanged) can help"
+  ],
+  "environment_caveats": [
+    "machine load average ranged 64-134 on 48 CPUs with 46 GiB swap during this work; wall times are inflated and only comparable within one measurement window",
+    "qatlib-env is absent on this host, so the AGENTS.md pool wrapper could not be used"
+  ]
+}
