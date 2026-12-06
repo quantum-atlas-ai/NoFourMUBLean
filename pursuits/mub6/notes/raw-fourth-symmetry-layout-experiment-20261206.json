@@ -1,0 +1,25 @@
+{
+  "scope": "Profiling experiment on the heaviest per-seed hC1 module (SeedAtlasSeed0003RawFourthSymmetry, 634 s). Tests whether a different data layout speeds up the single expensive decide. Negative result recorded; no proof status changes.",
+  "date": "2026-12-06",
+  "target": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003RawFourthSymmetry",
+    "measured_wall_s": 633.85,
+    "structure": "one expensive decide hNum_sym : forall (p : Cell) (a b : Fin 4), hNum p (pair a b) = hNum p (pair b a) := by decide +kernel over a 36x16 table of ~100-digit integers; everything else (hDiff_sym, coefficient_sym, mid_sym, rad_sym, checked_of_rep) is generic algebra consuming it via FourthSymmetry.canonical_coeff / rep_cover",
+    "why_symmetry_cannot_be_definitional": "upstream derivative2(z, s, s) computes the (i,j) and (j,i) entries independently under Arb interval arithmetic, so exact integer symmetry of the captured table is a per-seed empirical fact that must be verified, not a construction property"
+  },
+  "experiment": {
+    "method": "synthetic 36x16 table of ~100-digit integers, symmetric by construction, same statement in two layouts, core Lean only (no Mathlib): A = nested List (List Int) with getD, B = flat Array Int with a linear index",
+    "results": {
+      "A_nested_list": {"wall_s": 2.79, "peak_KiB": 555112, "exit": 0},
+      "B_flat_array": {"wall_s": 45.83, "peak_KiB": 3180304, "exit": 0}
+    },
+    "conclusion": "the flat-array layout is 16x SLOWER and uses 6x more memory; the production nested layout is already the fast shape. The 634 s cost is therefore NOT a list-layout problem - it points at Mathlib Matrix.of ![![...]] indexing and/or the computed pair function (HessianTensorTransport.order) used by production."
+  },
+  "next_experiment": {
+    "question": "is Mathlib's Matrix.of indexing or the computed pair function the bottleneck?",
+    "method": "same synthetic table: (A1) plain nested List + simple pairIdx (baseline 2.79 s), (A2) Mathlib Matrix.of ![![...]] + simple pairIdx, (A3) plain nested List + a computed pair function of realistic complexity (permutation via Fin arithmetic), (A4) Mathlib Matrix.of + computed pair",
+    "if_Matrix_is_the_bottleneck": "reformulate hNum_sym as a List-level decide plus a small bridge lemma (Matrix.of_apply), keeping the same mathematical content",
+    "expected_saving": "up to ~600 s/seed if the production cost drops to the ~3-10 s baseline -> ~460 pool-hours population-wide"
+  },
+  "status": "experiment script kept at .replay/layout_experiment.py; this receipt records the refuted hypothesis"
+}
