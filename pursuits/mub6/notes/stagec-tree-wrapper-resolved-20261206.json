@@ -1,0 +1,59 @@
+{
+  "receipt": "stagec-tree-wrapper-resolved",
+  "date": "2026-12-06",
+  "purpose": "Resolve the blocker that prevented re-emitting rows against the tree lookup: a threshold_segment variant whose proof cost is acceptable.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "8609bf53",
+  "attempts": [
+    {
+      "version": "unfold segment at h ⊢ then rw [allNat_congr ...] at h",
+      "outcome": "more than 15 minutes of CPU without finishing",
+      "diagnosis": "rw unifies against lambdas that contain the full thresholdPairTree body"
+    },
+    {
+      "version": "segment_congr with Eq.trans branches in the first orientation",
+      "outcome": "two type errors, fast failure once the prototype capped maxHeartbeats at 400000",
+      "diagnosis": "Eq.trans needs allNat count g = allNat count f in the first branch and the reverse in the second"
+    },
+    {
+      "version": "segment_congr with the branches swapped",
+      "outcome": "exit 0, no errors",
+      "accepted": true
+    }
+  ],
+  "accepted_formulation": {
+    "allNat_congr": "allNat n f = allNat n g from ∀ k < n, f k = g k, by induction on n",
+    "segment_congr": "segment f start count ↔ segment g start count from ∀ k < count, f (start+k) = g (start+k), via unfold segment plus Eq.trans with allNat_congr in the two directions",
+    "threshold_segment_tree": "apply threshold_segment, then (segment_congr lo count (fun k hk => (thresholdPairTree_eq i (i+(lo+k)) o u hi (by omega)).symm)).mp h"
+  },
+  "measurements": {
+    "module": "TreeWrap: tree, derived DecidableEq Lab, labTree_eq, thresholdPairTree, thresholdPairTree_eq, allNat_congr, segment_congr, threshold_segment_tree, the real hints, and pass000 plus pass512 in production shape",
+    "type_checking_lines_s": [46.9, 2.15, 0.891],
+    "attribution": "46.9 s is the per-seed bridge; 2.15 s is pass000 and 0.891 s is pass512, both including the checkPair statement and the wrapper",
+    "exit": 0,
+    "errors": 0,
+    "comparison_with_list": {
+      "pass000": {"list_s": 3.18, "tree_with_wrapper_s": 2.15, "reduction": 0.32},
+      "pass512": {"list_s": 2.01, "tree_with_wrapper_s": 0.891, "reduction": 0.56}
+    },
+    "wrapper_cost": "the tree obligation alone measured 2.27 s and 0.765 s, so the wrapper and the checkPair statement are within noise at pass000 and add about 0.13 s at pass512"
+  },
+  "projection": {
+    "row_s": 42,
+    "row_reduction": 0.51,
+    "stagec_pool_hours": 18500,
+    "basis": "the 33 tree obligations sum to 38.7 s as measured, plus a few seconds of wrapper",
+    "projection_status": "the wrapper now compiles and is measured at two segments; the full 33-pass row with the wrapper has not been built end to end"
+  },
+  "remaining_work": [
+    "re-emit all 757 rows per seed against threshold_segment_tree",
+    "re-verify the block and integration modules against the re-emitted rows",
+    "optionally tree-index orth and cross, worth another 10.8 s per row",
+    "the prototype caps maxHeartbeats at 400000 to fail fast; the production modules use 0, so the row emitter should decide deliberately"
+  ],
+  "discipline_note": "the original Input and hint functions are untouched; labTree is a derived accessor with a per-seed decide +kernel bridge, thresholdPairTree_eq is symbolic, and every re-emitted row still needs its own kernel audit",
+  "environment_caveats": [
+    "measurements ran at load average 71-116 on 48 CPUs with 46 GiB of swap; imports were warm, so the type-checking numbers are the portable part",
+    "qatlib-env is absent on this host"
+  ]
+}
