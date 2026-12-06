@@ -1,0 +1,55 @@
+{
+  "receipt": "stagec-row264-cost-decomposition",
+  "date": "2026-12-06",
+  "purpose": "Decompose the per-pair cost of a production Stage C threshold row into a per-pair baseline and a per-joint-witness surcharge, and evaluate the conservative-supergraph lever against it.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "2234b78d",
+  "target": {
+    "module": "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row264",
+    "source": ".replay/flexgate-development-20261205/seed1-threshold-next264/KernelAtlas/Seed1Check/PhysicalPairs/Rows/Row264.lean",
+    "bridge": "KernelAtlas.Seed1Check.PhysicalPairs.ThresholdBridge (existing warm artifact, importArts entry repointed)",
+    "command": "lean -j1 -M6144 --setup Row264.setup.json --profile -o Row264.olean Row264.lean"
+  },
+  "profile": {
+    "wall_s": 567.86,
+    "exit": 0,
+    "peak_KiB": 2151048,
+    "import_s": 479,
+    "type_checking_s": 85.1,
+    "tactic_execution_s": 0.338,
+    "elaboration_s": 0.368,
+    "declarations": "33 segment theorems over 519 pairs (32 segments of 16 plus one of 7), plus oHint/uHint and the row binder",
+    "reading": "no tactic pathology exists here, unlike the hC1 raw-fourth `congr` case; essentially all of the real cost is kernel type checking, and 84% of this particular wall time was a cold, disk-saturated import"
+  },
+  "cost_decomposition": {
+    "method": "per-segment kernel type-checking time regressed on the number of pairs in the segment carrying a non-zero oHint/uHint witness",
+    "segments": 33,
+    "pearson_r": 0.906,
+    "hint_witness_pairs_in_row": 78,
+    "pairs_in_row": 519,
+    "baseline_s_per_pair": 0.103,
+    "surcharge_s_per_hint_pair": 0.41,
+    "baseline_share_of_row_cost": 0.63,
+    "joint_share_of_row_cost": 0.37,
+    "cross_check": "docs/progress-log-20261205-06.md records 64,712 joint checks for the whole Seed2 table, i.e. ~85 per row, consistent with the 78 measured here"
+  },
+  "conservative_supergraph_lever": {
+    "premise": "docs/progress-log-20261205-06.md records a numerical preflight for Seed2 that adds kept edges and cuts joint checks from 64,712 to 38,429, i.e. -40.6%",
+    "implied_row_cost_reduction": 0.15,
+    "implied_pool_hours_saved": 5600,
+    "required_extra_work": [
+      "a fresh no-two-six proof for the new graph, which may not be transferred from the old graph",
+      "bit-containment verification that every original kept edge is still kept",
+      "row transport so the physical rows match the new graph"
+    ],
+    "assessment": "at the current cost of the no-two-six machinery this is a poor trade for 15% of the row cost; it is not the structural win the Stage C total needs"
+  },
+  "remaining_levers": [
+    "the 0.103 s/pair baseline is the dominant term and is pure kernel arithmetic inside checkPair/fastO/fastU; reducing it needs a definition-level restructuring with a proof that the predicate is unchanged, which is an open research item",
+    "keeping imports warm is worth more than any arithmetic optimization measured so far: 479 s cold versus about 3 s warm for the same import graph, so workers must share read-only artifact paths"
+  ],
+  "environment_caveats": [
+    "this build ran at load average 119-134 on 48 CPUs with 46 GiB of swap, so the 479 s import is an upper bound for a cold import and not a portable cost",
+    "qatlib-env is absent on this host"
+  ]
+}
