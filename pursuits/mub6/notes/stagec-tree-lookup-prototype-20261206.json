@@ -1,0 +1,45 @@
+{
+  "receipt": "stagec-tree-lookup-prototype",
+  "date": "2026-12-06",
+  "purpose": "Build and measure a working prototype of the tree-indexed label lookup for Stage C rows, replacing the O(n) labs2.getD traversal.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "9fd3bf37",
+  "prototype": {
+    "generator": ".replay/tree_prototype2.py",
+    "tree": "labTree : Nat → Lab, a balanced if-then-else tree over the 783 literal Lab records parsed from pursuits/mub6/formalization/seed1-physical-20261205/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Input.lean, depth 10",
+    "original_input_untouched": true,
+    "derived_instance": "deriving instance DecidableEq for Lab, added in the prototype module only",
+    "bridge": "labTree_eq : ∀ j : Fin 783, labTree j.val = labs2.getD j.val labD, by decide +kernel",
+    "pair_function": "thresholdPairTree, identical to thresholdPair except that A and B come from labTree",
+    "pair_bridge": "thresholdPairTree_eq : thresholdPair i o u j = thresholdPairTree i o u j for i, j < 783, proved symbolically with simp only [thresholdPair, thresholdPairTree, hA, hB]"
+  },
+  "measurements": {
+    "TreeBridge": {"statement": "full-record bridge over all 783 indices", "type_checking_s": 51.8, "exit": 0},
+    "TreeBridgeSn": {"statement": "the same bridge on the .sn projection", "type_checking_s": 52.1, "exit": 0},
+    "TreePairEq": {"statement": "bridge plus thresholdPairTree plus thresholdPairTree_eq", "type_checking_s": 50.3, "exit": 0, "note": "the only reported line is labTree_eq; the symbolic pair equality is below the profiler threshold, so it is effectively free"},
+    "ListSeg0": {"statement": "segment 0 (16 pairs, j = 264..279) through labs2.getD", "type_checking_s": 3.18, "exit": 0},
+    "TreeSeg0": {"statement": "the same segment through labTree", "type_checking_s": 2.27, "exit": 0, "reduction": 0.29},
+    "ListSeg512": {"statement": "segment 512 (7 pairs, j = 776..782) through labs2.getD", "type_checking_s": 2.01, "exit": 0},
+    "TreeSeg512": {"statement": "the same segment through labTree", "type_checking_s": 0.765, "exit": 0, "reduction": 0.62}
+  },
+  "reading": {
+    "saving_grows_with_index": "the list lookup is O(j), so the reduction is 29% at j near 264 and 62% at j near 779, matching the measured 0.18-0.20 ms per list step",
+    "row_projection": "Row264 measured 85.1 s of type checking with 43.6 s in labs2.getD j; substituting the measured tree cost of about 1.4 s projects the row to about 43 s",
+    "row_reduction": 0.5,
+    "stagec_pool_hours_projection": 19000,
+    "stagec_pool_hours_saving": 18500,
+    "with_orth_cross_also_tree_indexed": "another 10.8 s per row, projecting about 33 s per row and about 15,000 pool hours",
+    "projection_status": "the row-level figure is a projection from measured components; the per-seed bridge and both segment comparisons are measured"
+  },
+  "remaining_work": [
+    "re-emit all 757 rows per seed against thresholdPairTree, with a threshold_segment variant that consumes the pair bridge",
+    "re-verify the block and integration modules against the re-emitted rows",
+    "optionally tree-index orth and cross, which the prototype leaves on the original accessors",
+    "the row-level reduction has not been measured end to end; only segments and components have"
+  ],
+  "discipline_note": "the original Input and the original hint functions are untouched; the tree is a derived accessor with a per-seed proof, and the pair equality is a symbolic theorem, so every re-emitted row still needs its own kernel audit and the final consumers must be re-verified",
+  "environment_caveats": [
+    "measurements ran at load average 96-134 on 48 CPUs with 46 GiB of swap; imports were warm (2.4-8.8 s) for these modules, so the type-checking numbers are the portable part",
+    "qatlib-env is absent on this host"
+  ]
+}
