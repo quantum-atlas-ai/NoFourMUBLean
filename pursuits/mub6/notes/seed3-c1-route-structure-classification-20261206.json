@@ -58,5 +58,15 @@
    "generator_scope": "the generator must template the whole ~74-module interdependent chain per seed, not single modules",
    "cost_calibration_need": "per-module compile times across the seed3 route (the 12-06 two-day mean of 29.4 s/module mixes Stage C heavyweights; the binding-chain decides with maxHeartbeats 7e6 likely run 5-60 s each) - calibrate before extrapolating the full-population production cost; the 460 h single-thread figure assumed ~8 s/module and may be optimistic"
   }
+ },
+ "tangent_chain_calibration": {
+  "source": ".replay/flexgate-development-20261205/seed3-tangent/receipt.json (12 modules)",
+  "wall_s_total": 62.7,
+  "mean": 5.22,
+  "median": 3.3,
+  "max": 20.4,
+  "max_module": "SeedAtlasSeed0003TangentData (20.40 s)",
+  "interpretation": "the binding-chain modules are fast (2.9-20.4 s), unlike the two-day 29.4 s mean which mixed Stage C heavyweights. If the remaining ~62 modules (raw third/fourth checks, physical jacobian, quadratic, assembly) are similar, 74 modules/seed ~ 6.4 min/seed -> 2,753 seeds ~ 293 h single-thread, ~ 73 h at 4-way",
+  "caveat": "the raw jet-mass check chains (RawThirdCheck00-27, RawFourthMassRows) are unmeasured and may be heavier; their receipts are in separate directories"
  }
 }
