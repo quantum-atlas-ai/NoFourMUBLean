@@ -1,0 +1,32 @@
+{
+  "receipt": "environment-io-bound-cold-import",
+  "date": "2026-12-06",
+  "purpose": "Record that on this shared host the binding constraint for Lean module builds is disk I/O during cold .olean imports, not CPU, and state the planning consequences.",
+  "observation": {
+    "process": "Row264 --profile build (Stage C threshold row, 1057 importArts)",
+    "elapsed_s": 414,
+    "cpu_time_s": 2,
+    "state": "S (sleeping), main thread in futex_do_wait",
+    "read_bytes": 467632128,
+    "rss_KiB": 1421040,
+    "vmstat_block_in_per_s": [14013, 70000, 106044],
+    "vmstat_io_wait_pct": [6, 20, 19],
+    "load_average": "119-134 on 48 CPUs",
+    "swap_used_MiB": 46572,
+    "effective_read_rate_for_this_process_MBps": 1.1
+  },
+  "comparison": {
+    "same_import_graph_warm": "SeedAtlasSeed0003RawFourthSymmetry imported 9386 artifacts in 3.47 s once the page cache was warm, versus 121 s cold",
+    "reading": "per-module wall times measured on this host mix an I/O-bound cold import with real kernel work, and must be decomposed with --profile before being used for planning"
+  },
+  "planning_consequences": [
+    "Workers must import from the same read-only artifact paths so that they share one page cache; giving each worker a private copy of the import artifacts would multiply the cold-read volume by the worker count, which is the scarce resource here",
+    "Only the per-worker output .olean needs to be private; that keeps the single-writer discipline without duplicating the import graph",
+    "Cold-import measurements must not be used as per-module cost; the per-declaration type-checking and tactic numbers from --profile are the portable part",
+    "Adding Lean workers beyond what the disk can feed will slow every worker down; the 4 CPU pool limit in AGENTS.md is not the binding constraint on this host today"
+  ],
+  "open_items": [
+    "Row264 --profile is still running and will give the first import/tactic/type-checking split for a production Stage C row once the page cache is warm",
+    "the seed3 chain survey is progressing slowly for the same reason (4 of 108 modules after ~14 minutes)"
+  ]
+}
