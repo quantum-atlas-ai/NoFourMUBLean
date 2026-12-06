@@ -1,0 +1,42 @@
+{
+  "scope": "Infrastructure receipt for the C1 packet-capture population expansion (amortization route priority 2'): pinned upstream checkout reconstruction, capture-environment reproduction proof, and full-population batch launch. Numerical packets only - not a Lean proof of any ball; per AGENTS.md these stay separate from named kernel consumers.",
+  "date": "2026-12-06",
+  "upstream_checkout": {
+    "repository": "https://github.com/JoeyT1994/NoFourMUBS",
+    "commit": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "method": "git init + git fetch --depth 1 origin <commit> + checkout FETCH_HEAD into .replay/upstream-nofourmubs-827b4837 (private, read-only for capture; full clone abandoned after >50 min, depth-1 fetch completed in 96 s)",
+    "verified": [
+      "git rev-parse HEAD == pinned commit",
+      "git diff --exit-code HEAD -- proof/seed_atlas/cert/{wholeball.py,wholeball_basis.json,seedcert.py,tmarb.py} clean",
+      "sha256(wholeball_basis.json) == a201d41d0579d79b6f67077b8b2222878a3f54cc781395feb29b7449e7c29cd3 (the SOURCE_SHA pinned by preflight_seed_c1_direct.packet)"
+    ]
+  },
+  "capture_environment": {
+    "python": ".replay/c1-batch-env (uv venv, CPython 3.12)",
+    "packages": { "numpy": "2.2.6", "python-flint": "0.9.0" },
+    "note": "exact versions enforced by capture_atlas_center_sides.capture()"
+  },
+  "smoke_run": {
+    "command": "batch_seed_c1_direct.py <checkout> <checkout>/proof/seed_atlas/cert/wholeball_basis.json .replay/c1-full-capture --start 3 --stop 13",
+    "wall_s": 118,
+    "seeds_new": "9..12 captured and independently verified",
+    "reproduction_proof": {
+      "method": "re-captured seeds 3..8 compared with the 2026-12-06 seed3-8-c1-batch outputs",
+      "result": "C1Bundle.json.gz decompressed bytes IDENTICAL for all compared seeds (3, 8 checked byte-wise; semantic JSON equality for seed 3 across all top-level keys); DirectTightPacket differs only in the embedded source/bundle_sha256 field, which references the .gz byte SHA",
+      "root_cause_of_gz_byte_diff": "bundle .gzip written without mtime=0, so byte SHA varies per run and cascades into the packet's embedded field; semantic arithmetic is exactly reproducible"
+    }
+  },
+  "full_population_batch": {
+    "status": "launched 2026-12-06 (background pid 1438224)",
+    "range": "0..2775 half-open (atlas holds 2775 seeds, 0 records, 1 edge)",
+    "out_dir": ".replay/c1-full-capture (bundles, tight packets, per-seed receipts, Range JSON)",
+    "log": ".replay/c1-full-capture/batch.log",
+    "observed_rate": "~12 s/seed -> ~9 h projected wall",
+    "early_results": "seeds 0,1,2 captured fresh with scalar_passes=True; 3..8 re-verified against existing receipts (classification unchanged); 9..12 from smoke",
+    "next_steps": [
+      "when complete: exact-rational full-population cluster screen (extension of uniform-c1-constant-cluster-screen-20261206.json to all 2,775 seeds) with per-seed W data",
+      "decide cluster constants (K=2 hypothesis from the 7-packet sample) or escalate K; record exact-rational receipt",
+      "then design the generic theorem + per-seed data module generator for the projected C1 phase enclosure (Lean work, separate receipts)"
+    ]
+  }
+}
