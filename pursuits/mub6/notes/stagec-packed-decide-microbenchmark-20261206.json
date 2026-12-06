@@ -1,66 +1,70 @@
 {
-  "scope": "Microbenchmark of kernel decide +kernel throughput on the real Seed2 row-0 pair decisions, single theorem per module, warm imports via lean --setup; not a new proof of any row",
+  "scope": "CORRECTED receipt (supersedes the 2026-12-06 initial version of this file). The initial version derived per-pair kernel rates (68 ms original / 0.4 ms threshold) from benchmark runs that all FAILED (exit=1); those rates are retracted. This file records the failure evidence, the root causes, and the valid full-row measurements that replace them.",
   "date": "2026-12-06",
+  "status": "corrected-20261206-rates-retracted",
   "environment": {
     "lean": "4.35.0",
     "flags": "-j1 -M4096",
-    "invocation": "lean --setup <setup.json> -o <olean> <file>"
+    "invocation": "lean --setup <setup.json> -o <olean> <file>",
+    "setup_reference": "direct-edge-threshold-candidate/PilotThreshold32.setup.json importArts (cached-joint + threshold tree objects)",
+    "worktree": ".replay/flexgate-development-20261205/direct-edge-threshold-candidate/"
   },
-  "setup_reference": "direct-edge-threshold-candidate/PilotThreshold32.setup.json importArts (cached-joint + threshold tree objects)",
-  "modules": {
-    "BenchOriginal757/756": {
-      "wall_s_coldish": 55.23,
-      "wall_s_warm": 52.9,
-      "peak_KiB": 4195040,
-      "evaluated_columns": "0..754 (falsity displayed at pair (0,755))",
-      "route": "Independent.rowDecision original rational arithmetic with hints"
-    },
-    "BenchFast757/756": {
-      "wall_s": [
-        5.92,
-        2.03
-      ],
-      "peak_KiB": 1782724,
-      "note": "pilot cache covers labels 0-31 only; first false column in 32..63, so not a full-row measurement"
-    },
-    "BenchThreshold757/756": {
-      "wall_s": [
-        3.34,
-        2.18
-      ],
-      "peak_KiB": 1773664,
-      "evaluated_columns": "0..754 (falsity displayed at pair (0,755))",
-      "route": "DirectThreshold.rowDecision integer cuts"
-    },
-    "BenchThreshold32": {
-      "wall_s_cold": 56.31,
-      "wall_s_first": 63.33,
-      "peak_KiB": 2024500,
-      "note": "cold-import dominated; same 32-pair theorem as the audited pilot"
-    },
-    "BenchImportOnly (broken open clause)": {
-      "wall_s": 1.89,
-      "note": "import-only calibration attempt; failed on invalid open, timing still indicative of import cost"
+  "why_the_initial_rates_are_invalid": {
+    "exit_codes": "All full-row benchmarks exited 1 (decide failure), recorded in the .bench.time files but ignored by the initial receipt: BenchOriginal757 wall=55.23 exit=1, BenchOriginal756 wall=52.90 exit=1, BenchThreshold757 wall=3.34 exit=1, BenchThreshold756 wall=2.18 exit=1, BenchFast757 wall=5.92 exit=1, BenchFast756 wall=2.03 exit=1. Only BenchThreshold32 exited 0 (32 pairs, cold import 56.31 s).",
+    "allNat_evaluation_order": "allNat n f = Nat.rec true (fun k r => f k && r) n unfolds as f (n-1) && allNat (n-1) f; Lean's && matches on the left argument, so evaluation starts at the HIGHEST index and short-circuits on the first false. allNat 757 evaluated only column 756; allNat 756 only column 755; columns 0..754 were never evaluated. The initial receipt's 'evaluated_columns: 0..754' was backwards.",
+    "pilot_data_artifact": "The benchmarks imported KernelAtlas.Seed2Check.CachedLabels.PilotRow0000 (pilot row data with truncated coverage). On pilot data the row decision is false at columns 755 and 756, so every full-row allNat theorem failed immediately at the top column. On the REAL row 0 data (KernelAtlas.Seed2Check.IndependentRows.Row000.Hints) the same threshold decision is TRUE at columns 752..756, proven by decide +kernel in seed2-threshold-row000-complete-kernel-20261206.json (fast752 : segment (cachedTest 0 ...) 752 5). The initial note claiming 755/756 are 'retained/allowed-edge columns handled by the graph-bit disjunct' was wrong: the falsity was a pilot-data artifact, not a property of the row.",
+    "derived_rates_retracted": {
+      "original_route_ms_per_pair": 68,
+      "threshold_route_ms_per_pair": 0.4,
+      "reason": "both divided full-row wall times by 755 columns that were never evaluated; the runs measured import + 1 failing column"
     }
   },
-  "derived_rates": {
-    "import_fixed_cost_warm_s": 1.9,
-    "original_route_ms_per_pair": 68,
-    "threshold_route_ms_per_pair": 0.4,
-    "evaluated_prefix_columns": 755,
-    "falsity_columns_755_756_note": "both routes display falsity at pair (0,755)/(0,756); these are the row's retained/allowed-edge columns handled in production by the graph-bit disjunct, not by the direct decision"
+  "valid_measurements": {
+    "threshold_route_real_row0": {
+      "source": "pursuits/mub6/notes/seed2-threshold-row000-complete-kernel-20261206.json",
+      "what": "complete original physical row 0 (757 pairs), threshold variant, decide +kernel on 12 Part modules (4 x 16-pair segments each, last Part 752 5), real row data",
+      "part_wall_s": [14.24, 8.24, 7.52, 9.28, 9.07, 10.08, 8.42, 12.24, 8.83, 8.72, 12.97, 8.44],
+      "part_wall_sum_s": 118.05,
+      "per_part_mean_s": 9.84,
+      "warm_import_per_module_s": 1.9,
+      "net_decide_per_pair_ms": "~124 (118.05 - 12*~2 s import) / 757 pairs",
+      "row_fixed_modules_s": { "Hints": 7.34, "CacheBridge_shared": 4.32, "Row000_assembly": 2.03, "CapturedRowAudits": 9.17 },
+      "peak_KiB": "~2.1e6 per Part"
+    },
+    "production_threshold_rows_24_47": {
+      "source": "pursuits/mub6/notes/seed2-optimized-first48-kernel-20261206.json",
+      "what": "GrownConservative production line, fresh rows 24..47 (733..710 pairs each), 288 arithmetic Part modules",
+      "per_part_mean_s": 8.15,
+      "parts_only_per_row_mean_s": 97.8,
+      "full_row_per_row_mean_s": 106.0,
+      "net_decide_per_pair_ms": "~100-135 (parts wall incl. ~2 s import per Part)"
+    },
+    "pilot_consistency_check": {
+      "source": "README.md / cached-joint-seed2-pilot-kernel-20261206.json",
+      "what": "pilot threshold joint, 32 pairs: 6.15 s cached / 10.96 s uncached (approx 190-340 ms per pair including import) - already consistent with the corrected rate; the 0.4 ms claim contradicted in-repo evidence and should have been caught at review time"
+    }
   },
-  "extrapolation": {
-    "stage_c_pairs_per_seed_upper_tri": 286903,
-    "threshold_route_one_theorem_per_seed_s": "286903*0.4ms ~= 115 s plus import and per-seed cache/binding setup",
-    "threshold_route_one_theorem_per_row_s": "0.3 + 1.9 import ~= 2.2 s per row module",
-    "original_route_per_seed_h": 5.5,
-    "current_production_s_per_row": 94,
-    "speedup_vs_production": "300x on evaluation; single-theorem batching removes per-16-pair theorem overhead"
+  "corrected_conclusion": {
+    "no_evaluation_speedup": "The threshold route (DirectThreshold.rowDecision with cuts + cached labels) runs at essentially the SAME per-pair kernel cost as the production line: ~100-135 ms per pair net, ~8-13 s wall per 64-pair Part module. The claimed 300x evaluation speedup and the derived 'Stage C collapses to 100-250 h' are retracted.",
+    "what_the_threshold_line_does_deliver": [
+      "row-level independence: IndependentRows.Row000.Hints + CacheBridge let each physical row be produced and kernel-verified as an independent certificate, deferring the graph-bit binding to the integrator (per AGENTS.md discipline); enables parallel row workers and sharded acceptance",
+      "valid_for is already full-row: row000-complete applies DirectThreshold.rowDecision_eq with valid_for i _ hi (hi : i < 757) and omega for the column bound, so the earlier 'only first 32 columns proven' obligation is closed by the full-row kernel build",
+      "modest import amortization remains available: 12 Part modules per row pay ~2 s warm import each (~24 s/row); one module per row would save ~22 s/row (~30% of a row), one module per table more (memory unmeasured)"
+    ],
+    "corrected_stage_c_extrapolation": {
+      "model": "per seed table: 757 rows, row i has 757-i pairs (~287k pairs total); per row ~24 s import + ~0.125 s/pair decide; plus per-row binding/audit modules ~8 s",
+      "per_seed_table_h": "~15-17",
+      "tables": 2757,
+      "total_pool_h": "~41000-47000",
+      "wall_at_4cpu": "~1.2-1.3 years",
+      "note": "the initial 'threshold_route_one_theorem_per_seed_s ~= 115 s' and '~100-250 h total' are retracted; Stage C stays the dominant cost at the same order as the original ~55,000 h estimate"
+    }
   },
-  "open_obligations": [
-    "DirectThreshold.rowDecision_eq requires valid_for per pair; extension beyond the audited first 32 columns is mechanical but unproven",
-    "one-module-per-seed needs all 757 row hint tables in a single import closure; memory to be measured",
-    "the falsity columns must be covered by the final-graph bit disjunct as in the audited Row000 proof"
-  ]
+  "lessons": [
+    "check the real subprocess exit code before deriving rates: the .bench.time files recorded exit=1 on every full-row run and the initial receipt ignored this (AGENTS.md requires real exit codes for acceptance; the same discipline applies to benchmarks)",
+    "know the evaluator's evaluation order: allNat evaluates top-down from index n-1 with short-circuit, so a failing benchmark measures the TOP column only",
+    "never benchmark on pilot/truncated data and extrapolate to the real row: the pilot row's falsity at the top columns short-circuited everything; the real row data decides true there",
+    "sanity-check derived rates against existing in-repo measurements (the pilot 32-pair joint at ~190-340 ms/pair already contradicted 0.4 ms/pair)"
+  ],
+  "original_files_unchanged": "the .lean/.setup.json/.bench.time files in .replay/flexgate-development-20261205/direct-edge-threshold-candidate/ are kept as-is (evidence); none of them proves any full row beyond the pilot's 32 pairs"
 }

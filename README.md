@@ -61,7 +61,7 @@ IsGreatest {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} 3
 
 **M1 · Seed2 全字段样例（关键路径）。** 把 Seed2 做成第一个零显式字段的普通种子证书，作为 2,757 球的模板。剩余：19 帽条件 C2 的 5 条 opposite 非线性转移（走 G12/G40 已验加权路线）与 17 个外部目标物理 chart（走 `PureCorner` 纯矩阵读出），落地 `LocalMethod`；阈值主线 [168,757) 行续跑至 `Rows.All` → `PhysicalColor.Six` → `Stage`/`Exclusion`；9 T0 + 10 leading T1 用已重建原帽图根实例化两端 `ChartMatches`。[C2 装配](pursuits/mub6/notes/seed2-c2-nineteen-assembly-kernel-20261206.json) · [首行](pursuits/mub6/notes/seed2-threshold-row000-complete-kernel-20261206.json)
 
-**M2 · 通用接口冻结（四线并行）。** ① C1 批处理器：以 Seed3 的 89 模块投影路线为模板（direct 对 Seed 4/5/7 失败、投影全过），先跑 Seed6/8（候选就绪，须以真物理 Jacobian 秩替代不通过的 stored-phase Gershgorin）；② C1 簇化路线：筛选已证两簇常数覆盖 6 球样本，扩 packet 捕获到全群后按簇出通用定理 + 每球数据模块；③ 非线性 T1：完成 G12 side signs → 真实代表 → `SeedTargetEHolds`（4 消费源已封存），G40 补 true D/A₂/T₀，再按 16 个带权组参数化复用并实测单帽成本；④ **Stage C 阈值行引擎定型（最高优先）**：微基准已实测整数阈值路线 ~0.4 ms/对（原有理路线 ~68 ms/对、当前生产 ~124 ms/对），落地 = `valid_for` 扩展到全行 + 每球单模块打包 + 保留边经图位析取覆盖。短任务：97 Fourier LocalMethod 联合（8 GiB 单跑）。详见[摊销路线](docs/amortization-route.md)。
+**M2 · 通用接口冻结（四线并行）。** ① C1 批处理器：以 Seed3 的 89 模块投影路线为模板（direct 对 Seed 4/5/7 失败、投影全过），先跑 Seed6/8（候选就绪，须以真物理 Jacobian 秩替代不通过的 stored-phase Gershgorin）；② C1 簇化路线：筛选已证两簇常数覆盖 6 球样本，扩 packet 捕获到全群后按簇出通用定理 + 每球数据模块；③ 非线性 T1：完成 G12 side signs → 真实代表 → `SeedTargetEHolds`（4 消费源已封存），G40 补 true D/A₂/T₀，再按 16 个带权组参数化复用并实测单帽成本；④ **Stage C 阈值行引擎定型**：`IndependentRows` + `CacheBridge` 行级独立证书已以真实行 0 全行 757 对过核（118 s/行墙钟、~124 ms/对，与生产同速——12-06 初版"0.4 ms/对、300x"出自全部 exit=1 的基准，已撤回）；`valid_for` 已覆盖全行。落地 = 757 行续跑 + 图位绑定后置 + 导入摊销（12 Part/行 → 更少模块），价值在行并行与分片验收，非单球成本。短任务：97 Fourier LocalMethod 联合（8 GiB 单跑）。详见[摊销路线](docs/amortization-route.md)。
 
 **M3 · 分层铺开。** 677 缺失球覆盖两 lane × 336；Edge0000 中 32 行窗口模式 → 940 组全队列 → Tables/Result → `EdgeBallCert` + `he`；普通种子按半开索引批（`batch_seed_c1_direct.py`）逐球产出 hC1 + LocalMethod；集成者随完成度实例化 `S` 字段，最后以 `greatest_from_seed` 或 `CoveredMatrix` 实例化 Fourier 锚并做全局公理审计。
 
@@ -70,7 +70,7 @@ IsGreatest {k : ℕ | ∃ b : Fin k → Basis6, BasisMUBFamily b} 3
 ### 验证成本与链路基线（12-06 实测）
 
 - 增量内核时间：两日 214 份回执、2,971 个模块构建合计 **24.3 小时** wall（平均 ~29 秒/模块，峰值 7.65 GiB；已回执模块全部 exit 0，失败尝试另记回执）。代表值：Seed2 整球 C1 终装 342.3 s + 独立消费者 7.2 s；SC175 连续排除 480.8 s（峰值 ~7.4 GiB）；融合整行 ~201 s；阈值 joint 32 对 6.15 s（未缓存 10.96 s）；大四阶列表 Gram 160–304 s。
-- 按当前单位成本外推：hC1 以 Seed6 候选模板 ~89 模块/球、~30 s/模块计约 2,000 小时池时间（Seed3 实测整链更长）；Stage C 全表与非零绕数 T0 为更长杆。**摊销路线的三个筛选实验（12-06 实测）改变了这张表**：整数阈值判定 ~0.4 ms/对（300 倍于生产速率）、C1 两簇常数覆盖样本、半径阈值结构跨球共享——落地后 hC1 与 Stage C 合计压到 ~200–550 小时，全验收（非线性 T1 除外）~3,000–6,000 池小时。详见[摊销路线](docs/amortization-route.md)。
+- 按当前单位成本外推：hC1 以 Seed6 候选模板 ~89 模块/球、~30 s/模块计约 2,000 小时池时间（Seed3 实测整链更长）；Stage C 全表与非零绕数 T0 为更长杆。**摊销路线的筛选实验（12-06 实测，筛选 C 已修正）**：C1 两簇常数覆盖 6 球样本、半径阈值结构跨球共享仍然成立（依据为独立的精确有理回执），落地后 hC1 压到 ~100–300 小时；Stage C 的"300x 求值加速"已撤回（整行基准实际 exit=1，`allNat` 自顶向下短路 + pilot 截断数据伪影），阈值路线实测与生产同速 ~124 ms/对，Stage C 全表维持 ~4.1–4.7 万池小时量级并成为全验收主导项。全验收回归 Stage C 主导 + 非线性 T1 未知。详见[摊销路线](docs/amortization-route.md)。
 - 验证链路**不是全内存预热，也非容器化**：每线使用 git worktree + 私有 Lake 构建树（单 writer），`qatlib-env` 做 4 CPU/24 GiB 池租约与 `--jobs 1 --lean-threads 1 --memory-budget` 预算，systemd 用户 cgroup 的 `cpu.max`/`memory.max` 硬限额；暖树与 Lake 内容寻址产物只读复用（ctime-only 变更须 pinned 内容哈希复核）。Lean 4.35 实验性内存 header snapshot 本机对照 SIGSEGV（退出 139），已排除，导入开销以批内多声明摊销。
 
 ## 本地入口
