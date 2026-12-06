@@ -35,7 +35,7 @@ theorem mid_sym (i : K) (j : Fin 256) : midNum i (canonical j)=midNum i j := by
 
 theorem rad_sym (i : K) (j : Fin 256) : radNum i (canonical j)=radNum i j := by
   unfold radNum
-  congr 1
+  apply congrArg (fun x : ℤ => 2^13*x)
   apply Finset.sum_congr rfl
   intro k _
   rw [(coefficient_sym i k j).1,(coefficient_sym i k j).2]

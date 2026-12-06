@@ -1,0 +1,84 @@
+{
+  "receipt": "raw-fourth-symmetry-congr-cost",
+  "date": "2026-12-06",
+  "purpose": "Attribute and remove the 634 s single-module cost of SeedAtlasSeed0003RawFourthSymmetry in the per-ball hC1 analytic chain.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "039927967a73bf0416f0018937df64efc38dd00f",
+  "target": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003RawFourthSymmetry",
+    "source_path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003RawFourthSymmetry.lean",
+    "original_source_sha256": "7cf007d8dba444f866db3bf145be53bd4354a7e9c92d1fd2fda49290ad2fcf04",
+    "fixed_source_sha256": "0d33d238fa56eb342b39d1717939b73f485e68238e81ac66fc3955aca77de9b1",
+    "fixed_olean_sha256": "1ec8e9d58dbe450dd5cb529f82fe4877413205d7d26ccbcfac0d4f2dfcf501c0"
+  },
+  "change": {
+    "diff": "one line in rad_sym: `congr 1` -> `apply congrArg (fun x : ℤ => 2^13*x)`",
+    "statement_unchanged": true,
+    "public_api_unchanged": true,
+    "rationale": "congr 1 on `2^13 * ∑ k, radiusNum i k*(|mixedNum i k j|+|pureNum i k j|)` spends the whole module budget in tactic execution; congrArg states the same congruence directly."
+  },
+  "original_profile": {
+    "command": "lean -j1 -M6144 --setup <seed3-fourth-symmetry setup> --profile SeedAtlasSeed0003RawFourthSymmetry.lean",
+    "wall_s": 760.08,
+    "peak_KiB": 1705164,
+    "exit": 0,
+    "import_s": 121,
+    "type_checking_s": 3.29,
+    "per_declaration": [
+      "type checking took 3.23s  (hNum_sym, decide +kernel over Cell = Fin 6 x Fin 6)",
+      "tactic execution of Lean.Parser.Tactic.congr took 634s  (rad_sym)"
+    ],
+    "prior_session_wall_s": 633.85,
+    "note": "the 634 s is tactic execution of `congr`, not kernel type checking and not the decide"
+  },
+  "retracted_hypothesis": {
+    "claim": "the product Fintype instance for Cell = Fin 6 x Fin 6 made `∀ (p : Cell), ... := by decide +kernel` cost ~600 s",
+    "evidence_against": "the original module's own profile attributes only 3.23 s to hNum_sym; an isolated split-quantifier variant (hNumRaw_sym over Fin 6 x Fin 6) type-checked in 3.19 s but that decide was never the bottleneck",
+    "action": "split-quantifier edit was applied, measured, and reverted; no source change retained"
+  },
+  "fixed_build": {
+    "command": "lean -j1 -M6144 --setup <seed3-fourth-symmetry setup> -o SeedAtlasSeed0003RawFourthSymmetry.olean SeedAtlasSeed0003RawFourthSymmetry.lean",
+    "wall_s": 7.38,
+    "peak_KiB": 1730928,
+    "exit": 0,
+    "profile_run": {
+      "wall_s": 8.57,
+      "import_s": 3.47,
+      "type_checking_s": 2.89,
+      "tactic_execution_ms": 49.1,
+      "exit": 0
+    },
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "axiom_audit": "in-module run_cmd over Lean.collectAxioms ``checked_of_rep; no axiom outside the whitelist"
+  },
+  "downstream_consumer": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003RawFourthCheck00",
+    "consumes": ["checked_of_rep", "canonical", "rep", "errorNum", "rounded", "errCheck"],
+    "imports_repointed_to": "the fixed private artifact (importArts entry overridden)",
+    "command": "lean -j1 -M6144 --setup <patched setup> --profile -o SeedAtlasSeed0003RawFourthCheck00.olean SeedAtlasSeed0003RawFourthCheck00.lean",
+    "wall_s": 89.33,
+    "peak_KiB": 2360424,
+    "exit": 0,
+    "import_s": 2.86,
+    "type_checking_s": 85,
+    "olean_sha256": "789a5382c90c987c953a93abc1c498a49dd191dbda8cf9c56cc22e3053c85e04",
+    "reading": "the ~90 s previously attributed to each Check module is genuine kernel numeric work, not cold-import overhead"
+  },
+  "cost_impact": {
+    "per_ball_saved_s": 625,
+    "pool_hours_saved_over_2775_balls": 480,
+    "per_ball_chain_before_s": 3677,
+    "per_ball_chain_after_s": 3050,
+    "scope": "one module per ball; the same rad_sym shape is emitted by the per-ball template generator"
+  },
+  "environment_caveats": [
+    "machine load average 64-70 on 48 CPUs with 46 GiB swap in use during all measurements; wall times are inflated and must be read as relative",
+    "import time is page-cache dependent: 121 s cold versus 3.5 s warm for the same 9386-module import graph",
+    "qatlib-env is absent on this host (not on PATH, not in /usr/local/bin, /usr/bin, ~/bin, ~/.local/bin), so the AGENTS.md pool wrapper could not be used; direct `lean -j1 -M6144` invocations were used instead"
+  ],
+  "open_items": [
+    "chain-wide warm --profile survey of the 31 seed3-fourth-symmetry modules to separate import from type-checking and tactic cost per module",
+    "the same bare `congr N` pattern occurs in SeedAtlasSeed0003TangentBinding.lean:32 and SeedAtlasSeed0003TangentGap.lean:45; not profiled, and the tangent chain measures 63 s in total, so no pathology is evidenced there yet",
+    "Check modules remain ~85-100 s each (10 per ball, ~930 s/ball); no reduction attempted"
+  ]
+}
