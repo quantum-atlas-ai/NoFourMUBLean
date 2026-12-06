@@ -1,0 +1,45 @@
+{
+  "scope": "Prototype of the per-seed cluster-budget data module (projected C1 cluster route): one module per seed carrying the published per-seed scalars plus the cluster-uniform (t3, t4), with the cluster-membership scalar check proven by decide +kernel. NOT hC1 for any ball: the physical Jacobian and residual bindings (the jac/res hypotheses of WholeBall.Bounds.unique_projected_zero) remain separate named obligations, and the cluster constants are the 7-seed sample selection pending full-population confirmation.",
+  "date": "2026-12-06",
+  "module": {
+    "name": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasClusterBudget0009",
+    "namespace": "QatlibOpenQuestions.MUB6.SeedAtlas.ClusterBudget.Seed0009",
+    "theorems": ["bounds_passes (decide +kernel)", "bounds_rate (decide +kernel)", "bounds_radius (rfl)", "bounds_budget (rfl)"],
+    "source_sha256": "61673298c8833728aedd6ed0b68382fb6fc65ee84064b1605d0407f7f318a34e",
+    "object_sha256": "ffde3a332d7b72b0fea3ae17c979ba276b27a7af302152bb197412b6ae1e1e18",
+    "source_archive": {
+      "path": "pursuits/mub6/formalization/seed-cluster-budget-prototype-20261206.tar.gz",
+      "sha256": "83cb42d88e73e21add7590c994fe7f7188ba0f2cbfe64f5cfd723977b1a68c3"
+    },
+    "build": {
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "command": "lean -j1 -M4096 --setup SeedAtlasClusterBudget0009.setup.json -o SeedAtlasClusterBudget0009.olean SeedAtlasClusterBudget0009.lean",
+      "worktree": ".replay/flexgate-development-20261205/generic-c1/ (session-private, single writer)",
+      "setup_provenance": "SeedAtlasClusterBudget0009.setup.json = GenericSeedC1.setup.json with the module name replaced (9,267 importArts, same closure)",
+      "wall_s": 4.78,
+      "peak_KiB": 1446432,
+      "exit": 0
+    },
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "data_provenance": {
+    "seed": 9,
+    "cluster_constants": {"t3": "171/50 (=342/100)", "t4": "473/100", "protocol": "grid-tau (per-seed tau witness re-optimized on the 128-point grid)"},
+    "per_seed_scalars": {
+      "W": "123/100 (base packet lower.W)",
+      "r": "4391009636686233/36028797018963968",
+      "budget": "438830368031675/36028797018963968",
+      "tau": "2951/1000000 (grid witness from the exact-rational screen)",
+      "u": "1001/1000", "x": "10000000001/10000000000", "beta": "151/125", "l5": "367",
+      "gapP": "1/7500", "gapU": "1/4000"
+    },
+    "source_packets": ".replay/c1-full-capture/Seed0009{C1Bundle,DirectTightPacket}.json.gz and /tmp/c1-screen-test/Seed0009ProjectedPacket.json.gz (captured from the pinned upstream 827b4837 checkout; base bundle reproduces the 12-06 pipeline byte-identically after decompression)",
+    "margin_check": "screen margins at cluster constants: self_margin ~ 9.2e-5, phase_margin ~ 9.4e-5 (positive); bounds_passes is the same inequality decided by the kernel"
+  },
+  "amortization_data_point": {
+    "per_seed_module_wall_s": 4.78,
+    "projected_all_seeds_kernel_h": "~3.8 (2775 modules single-threaded; ~1 h at 4-way)",
+    "caveat": "scalar check only - the physical Jacobian/residual binding per seed is the remaining per-seed work, addressed by the generic transport lemmas (GenericC1FromEnclosure.hC1_of_physical_family consumers) and the discriminant route; the 89-module-per-seed estimate does not collapse to 5 s",
+    "honest_boundary": "the cluster constants are sample-level (7 packets, K=1 under grid-tau); full-population capture + screen are running; constants may change"
+  }
+}
