@@ -1,0 +1,36 @@
+{
+  "receipt": "stagec-tree-row-end-to-end",
+  "date": "2026-12-06",
+  "purpose": "Measure the tree-indexed lookup end to end at the row level, on both sides of the same statement shape.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "base_commit": "a9b53e06",
+  "method": {
+    "generator": ".replay/tree_row2.py",
+    "shape": "both modules carry the same oHint/uHint witnesses and the same 33 segment theorems over the same index ranges as production Row264; the only difference is whether the pair function reads labs2.getD or labTree",
+    "excluded": "the checkPair statement and the threshold_segment wrapper are excluded from both sides, so the comparison isolates the numeric obligation",
+    "why_excluded": "the first attempt at a tree-side wrapper, threshold_segment_tree, was pathological: it ran more than 15 minutes of CPU without finishing, so the wrapper needs a cheaper formulation before it can be used"
+  },
+  "measurements": {
+    "ListRow264": {"pair_function": "thresholdPair (labs2.getD)", "segments": 33, "type_checking_sum_s": 76.6, "max_segment_s": 5.08, "wall_s": 80.79, "exit": 0},
+    "TreeRow264": {"pair_function": "thresholdPairTree (labTree)", "segments": 33, "type_checking_sum_s": 38.7, "max_segment_s": 3.78, "wall_s": 48.26, "exit": 0},
+    "reduction": 0.495
+  },
+  "reading": {
+    "matches_projection": "the measured 49.5% reduction matches the 50% projected from the component measurements",
+    "wrapper_overhead": "the production row measured 85.1 s while these list-side obligations sum to 76.6 s, so the checkPair statement plus the threshold_segment application and its two side conditions cost about 8.5 s per row, about 10%",
+    "row_projection_with_wrapper": "if the tree-side wrapper costs the same as the list-side one, the row goes from 85.1 s to about 47 s",
+    "stagec_pool_hours_projection": "about 19,000 to 21,000, down from about 37,500",
+    "projection_status": "the numeric obligation reduction is measured; the wrapper-inclusive row figure is a projection until a cheap threshold_segment_tree exists"
+  },
+  "open_items": [
+    "formulate threshold_segment_tree cheaply; the first version with `unfold segment at h ⊢` plus `rw [allNat_congr ...] at h` did not finish in 15 minutes of CPU",
+    "re-emit all 757 rows per seed and re-verify the block and integration modules",
+    "tree-index orth and cross as well, worth another 10.8 s per row by the earlier component measurement",
+    "the per-seed bridge labTree_eq costs 51.8 s and is already measured"
+  ],
+  "discipline_note": "the original Input and hint functions are untouched; labTree is a derived accessor with a per-seed decide +kernel bridge and thresholdPairTree_eq is a symbolic theorem, so every re-emitted row still needs its own kernel audit and the final consumers must be re-verified",
+  "environment_caveats": [
+    "measurements ran at load average 71-116 on 48 CPUs with 46 GiB of swap; imports were warm for these modules, so the type-checking numbers are the portable part",
+    "qatlib-env is absent on this host"
+  ]
+}
