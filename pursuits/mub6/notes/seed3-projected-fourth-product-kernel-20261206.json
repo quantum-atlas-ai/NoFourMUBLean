@@ -1,0 +1,42 @@
+{
+  "scope": "Original rounded quartic projection W0*T0-C, mixed scale exact row masses and all columns bind original Gram matrix, error 21/1000000. Physical left inverse and true coefficient bindings pending.",
+  "base_sha256": "76c8d11c2e34f03b2ed95f431899a41a6196b10e4dee2c817c5f035389658004",
+  "packet_sha256": "347f392696fa64998d4f2f6cbb3fc04b78c752abb68c45c07dfe1bc7123426ff",
+  "modules": {
+    "SeedAtlasSeed0003ProjectedProductFourthData": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ProjectedProductFourthData",
+      "source_sha256": "ba2762e3ba3d53d4dc6f224d52410bfd7b89b198e0c2520e09049c0c5052733e",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.Fourth.mass_check",
+      "setup_sha256": "32a2538af5e48b9af51077f9c63f8abd15f6614c99847543feb89f5ba937d6c6",
+      "objects": {
+        ".olean": "2e8b81c774798bc4aaf51e53771aaefa8c5f03c5fbffe8dac8de6bfa4ccd8a95",
+        ".olean.server": "2b47ae8b078380349dbefa62286f1971a1d6a3d24ffe60369492eb29f559aa88",
+        ".olean.private": "2b923804aa8950015306a7aa8b7d5171741e986910ceee8a13aaddc1cbd6ad1f",
+        ".ir.sig": "b239dcce015ce9defc5306ff4ca67ee507bbab1c6234870ed3be24d1e095b24a",
+        ".ir": "617dc7132710ca737d6f681d0371b5b6072766653acb065dc84f3de46e5bab72"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.Fourth.mass_check' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=446.58 peak_KiB=2635912 exit=0\n"
+    },
+    "SeedAtlasSeed0003ProjectedProductFourth": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ProjectedProductFourth",
+      "source_sha256": "8ffe4fe7c167d3163c71b6b1368affdd6f0bb1d339a82f2cdbc97638c666f0fe",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.Fourth.product_bound",
+      "shape": [
+        21,
+        256
+      ],
+      "bounds": "21/1000000",
+      "setup_sha256": "faaa6040367d0ce85d45982283b307eb931a127a68202680855c4ff8e4fb0cdb",
+      "objects": {
+        ".olean": "5096f5ce12de74ed488f06ac3e477a71878e2ee502a59fcb0ada7ef8670f6882",
+        ".olean.server": "f693bc2696cd525b4fb155a6aa2c108e2ab32049dbd8b7d9a1d7059b285dca6b",
+        ".olean.private": "7318cce19c1690d725a9ad27fef085c17d567d265de05bba958276883734a8d2",
+        ".ir.sig": "cedee427a8c1fdf43f4fa70ca0c5b0343365df639851b147a31c0792d4d957a3",
+        ".ir": "58d14687c87208236afc032e34a5dc024882a495e6a30f2be2c3be5619bfb7e6"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.Fourth.product_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.21 peak_KiB=1678892 exit=0\n"
+    }
+  }
+}

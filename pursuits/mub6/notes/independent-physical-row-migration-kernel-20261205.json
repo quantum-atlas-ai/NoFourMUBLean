@@ -1,0 +1,10 @@
+{
+  "scope": "Graph-independent row migration from actual pair checks; no full graph theorem",
+  "source_sha256": "40b26752ceb9a745a849bab6ef4dea91e9d22c7b779204e78d4e551605d79f12",
+  "olean_sha256": "388e960143fc11fed2c3e0d92d0dd5ebf89285247f6420f7fa33a679ce064901",
+  "setup_sha256": "5175f8b255f0e8264ce61bf74b93b5508151d3b4d399c3a738d3dae257b89540",
+  "log": "Running as unit: qatlib-exec-1201657-536e7319.scope; invocation ID: e9fae446427b401bbf6989ecebd0fd99\n'NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.Independent.migrate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "time": "wall=2.89 peak_KiB=1832596 exit=0\n",
+  "source": "pursuits/mub6/formalization/sc175-next-five/geometry/KernelAtlas/X/SC175/UpperPairs/IndependentMigration.lean",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.Independent.migrate"
+}

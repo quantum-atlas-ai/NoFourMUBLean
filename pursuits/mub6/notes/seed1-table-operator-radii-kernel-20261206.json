@@ -1,0 +1,18 @@
+{
+  "scope": "Actual Seed1 source trig table, all five root coordinate tables, published center operator and four original radii; no all-window coverage claim",
+  "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Seed1Geometry/TableOperatorRadii.lean",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.eu_eq",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.eu_ok",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.roots_ok",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.table_ok",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.source_op",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.bounds"
+  ],
+  "source_sha256": "c89b24e5504091a47d683e54eddd4b2dd106d3a4000292e3e635300942a48acf",
+  "olean_sha256": "6ac2ca6dc2f4be767adc524b5ac53adcb6281d8943654cb07e53f7bf823e9716",
+  "setup_sha256": "0fc8611698272a2686739f894b6657761f227c393d84eab272cac74905cae4e6",
+  "log": "Running as unit: qatlib-exec-1270739-be951cae.scope; invocation ID: 47c97288a3984ae0a7a330e1efa01cd4\n'NoFourMUBs.KernelAtlas.Seed1Geometry.eu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed1Geometry.eu_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed1Geometry.roots_ok' does not depend on any axioms\n'NoFourMUBs.KernelAtlas.Seed1Geometry.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed1Geometry.source_op' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed1Geometry.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=434.10 peak_KiB=6928700 exit=0\n",
+  "first_attempt_failure": "7 unused Bool.true_and simp arguments; removed without changing statements"
+}

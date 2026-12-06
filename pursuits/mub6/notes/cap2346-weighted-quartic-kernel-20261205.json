@@ -1,0 +1,14 @@
+{
+  "module": "MUB6Joint.PilotBox.Cap2346WeightedQuartic",
+  "scope": "Proof-only repair of mixed-tensor sum enumeration. All 16 row-block computations and unchanged mass_bound/operator_bound statements verified.",
+  "original_source_sha256": "2c81341598dfc9a16c1f9b9bc3f4e0b022ae6ba0d2d076b0647eae4b60df6e8f",
+  "patched_source_sha256": "05388b2006a4a99c4a415014c12b49fc00d6a91aa1127438ae5df6307d761613",
+  "olean_sha256": "959f9f3d4d763813eed62be5240e9a34f36803245e91d5fc8a007a9f7733a458",
+  "setup_sha256": "8b8047704a7973bb2d91cd51e59cd75c558726ce889778b4cceb6604e46020c5",
+  "time": "wall=4.24 peak_KiB=3149304 exit=0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

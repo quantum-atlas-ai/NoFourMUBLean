@@ -1,5 +1,5 @@
 # 问题卡已迁移
 
-当前问题卡已迁至 [Existence and Complete Exclusion Certificates for MUBs in Six-Dimensional Complex Space](../../questions/mub6.md)，题义、来源与关联信息请从新卡读取。
+题义、文献来源与证书范围见现行问题卡。[六维复空间中四组 MUB 的存在性与完整排除证书](../../questions/mub6.md)
 
-本页仅保留旧链接的兼容导航入口，不维护问题卡元数据或研究状态。
+开发者从仓库首页认领当前任务，按开发指南准备与复验工作区。本页继续保留旧问题卡的链接。[并行开发计划](../../README.md#并行开发计划) · [开发与验证指南](../development.md) · [仓库协作规则](../../AGENTS.md)

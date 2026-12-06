@@ -1,0 +1,16 @@
+{
+  "scope": "Actual complete original weighted QJac operator bound with all 64 mass inputs; not unconditional cap transfer",
+  "theorem": "MUB6Joint.PilotBox.Cap2346WeightedQJac.operator_bound",
+  "source_sha256": "7c21ca344b25abe1dcb59e9a215981ed9c742c4e2596bcd8c8bce7b8c7bfb171",
+  "olean_sha256": "96aed73d262b8da752b7cb1e9ae6382be4ab44b8eee67a488133fa34adde03ab",
+  "setup_sha256": "90d80ccaa5401c8fa92cb6a7e8b5ccdd583fc937acdff5adf32a97742bb1d3d2",
+  "sources_manifest_sha256": "c35017614e41bcebb7a1cf9f009ea104e1c1d35fd9b750e8fa815f206082ca6a",
+  "log": "'MUB6Joint.PilotBox.Cap2346WeightedQJac.operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=5.84 peak_KiB=3052544 exit=0\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "last_block_receipt": "pursuits/mub6/notes/cap2346-qjac-row3block3-kernel-20261206.json"
+}

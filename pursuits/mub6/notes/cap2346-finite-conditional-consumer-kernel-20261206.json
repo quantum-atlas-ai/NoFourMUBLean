@@ -1,0 +1,205 @@
+{
+  "scope": "kernel-checked conditional source-ball and same original target-phase consumer on seed 2346 cap 1 group 6, target 2711",
+  "module": "MUB6Joint.PilotBox.Cap2346FiniteTail.Audit",
+  "theorem": "MUB6Joint.PilotBox.Cap2346FiniteTail.Audit.original_ball_and_phase",
+  "original_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "semantic_lock": {
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "toolchain_sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake_manifest_sha256": "40261e68118417cd166c5726aa70ecbaf5561eb690c82aa425ea6c842d158183",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "sources_and_kernel_objects": {
+    "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346HessianAtPredictor.lean",
+      "source_sha256": "4da05d4cd8dc124367f17bef9bc4a7f4cc10dd9f80bfb68208e43d9392f278e8",
+      "setup_sha256": "8fb62a9a69b2a8de82eadbf4a0033046f77ce8ca5a37d6d98b93f0f3ed839e78",
+      "object_sha256": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192",
+      "log_sha256": "7cfae7041a916f19282cbedcff739f53790b305812e36083989a72ea59611981",
+      "log": "'MUB6Joint.PilotBox.Cap2346HessianAtPredictor.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.49 user=3.91 sys=2.56 peak_KiB=3098588 exit=0\n",
+      "started_utc": "2026-12-06T01:21:04.793969+00:00",
+      "completed_utc": "2026-12-06T01:21:11.288257+00:00",
+      "local_ancestors_sha256": {}
+    },
+    "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346CenterWeightedTensors.lean",
+      "source_sha256": "7dd7aab0ada6d1825f65044eb4fec1ce1a6a320f81f9905f4d266135756abcfe",
+      "setup_sha256": "a45df082e6cfc766822a4d553a93d19e5187a1ee40ec427b5effc97af658f635",
+      "object_sha256": "26fab98b9a1e0c9455322a15efd9a7a5fac5425ea16c78b6c44fff549687d260",
+      "log_sha256": "ab5f8e8d083ca19c60ed837f8a5b70b54457d4983032e9ebf668e63d26ae7cc1",
+      "log": "'MUB6Joint.PilotBox.Cap2346CenterWeightedTensors.small_jets' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=168.36 user=5.24 sys=4.32 peak_KiB=3166188 exit=0\n",
+      "started_utc": "2026-12-06T01:23:36.234261+00:00",
+      "completed_utc": "2026-12-06T01:26:24.599724+00:00",
+      "local_ancestors_sha256": {}
+    },
+    "MUB6Joint.PilotBox.Cap2346OriginalChart": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346OriginalChart.lean",
+      "source_sha256": "efefcde5dd5ebf904b53fe6caa6e9151a91f95f0f639d6f8e426b75006cfd810",
+      "setup_sha256": "bcb0de003920a9a6bc1772eca3ea89144c39a6c478e680beb6d41cdedba8dbf3",
+      "object_sha256": "667b5071f6a8d2d85008ac86e887b389fc76e3436a58b45025d839edcc788e3d",
+      "log_sha256": "12a0bfc1caf648e3b0dd00d43fe5b7cf4a96ecb1bba420be03ddbfa4a46fa7cf",
+      "log": "'MUB6Joint.PilotBox.Cap2346OriginalChart.original_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.PilotBox.Cap2346OriginalChart.source_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=8.23 user=2.94 sys=1.48 peak_KiB=3106548 exit=0\n",
+      "started_utc": "2026-12-06T01:27:20.144736+00:00",
+      "completed_utc": "2026-12-06T01:27:28.383890+00:00",
+      "local_ancestors_sha256": {}
+    },
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel01": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346NormalMass/Channel01.lean",
+      "source_sha256": "26ffa287e352e7ad8b28d62d59979770bdc98fa2762b30d42d92c702092a36eb",
+      "setup_sha256": "e0a0ac9c04cef852c4192a400ae7be8930bc4c747ad66550edce1d1e1ab300ab",
+      "object_sha256": "adcbd55c4305042c6a711b68015c454e63dcf1cdbcad537c376e7fa793431b63",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "",
+      "time": "wall=75.52 user=62.40 sys=12.97 peak_KiB=3568800 exit=0\n",
+      "started_utc": "2026-12-06T01:27:28.720812+00:00",
+      "completed_utc": "2026-12-06T01:28:44.250972+00:00",
+      "local_ancestors_sha256": {}
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/Normal.lean",
+      "source_sha256": "0d919ebd1407d75ad1ea4cbdf02b58f4ecfd03a9b0a8dd41e532295e1ccf0925",
+      "setup_sha256": "64f4f1d059a4d8fdde70e66bf898ecb06565dfe16c8c4f88c39f671b37d1dfb1",
+      "object_sha256": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+      "log_sha256": "5779379f79ab3c91e693368bd0dcfa49a451428895a701edceb1ade8611556cd",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.at_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=4.73 user=2.72 sys=1.11 peak_KiB=3099544 exit=0\n",
+      "started_utc": "2026-12-06T01:28:59.950367+00:00",
+      "completed_utc": "2026-12-06T01:29:04.691285+00:00",
+      "local_ancestors_sha256": {}
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/Hessian.lean",
+      "source_sha256": "31392f5c9e07d394178432668e5b11c58654d6d38fa863ddb0c13bdce1c9d35b",
+      "setup_sha256": "22369d2bfda7b9cb12c829c12eb2e379eee5f6a6e27a2446f416d6184250737d",
+      "object_sha256": "e560481a3308a1e416230e7e48850489a088cd0429c1046eaa42c7c74c749a81",
+      "log_sha256": "642dd3de8179a3c6d796eec1869d313d705b417ce54aac899b6d8aa5b436fc3b",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian.second_on_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=4.66 user=3.43 sys=1.22 peak_KiB=3122396 exit=0\n",
+      "started_utc": "2026-12-06T01:29:53.141506+00:00",
+      "completed_utc": "2026-12-06T01:29:57.947782+00:00",
+      "local_ancestors_sha256": {
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+        "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192"
+      }
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.OnBall": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/OnBall.lean",
+      "source_sha256": "f962eff75e540d962b6291110a5fe115ffd02461968513b8a2ac76b64f50dc46",
+      "setup_sha256": "68b31653989cec63a2fa9105eea014de1c3691321277a42aa6810263f41e05b0",
+      "object_sha256": "231856677c49d2962a9f01edae878d30b626741589c1afe94e05c92a592af673",
+      "log_sha256": "fbe9a9e42f2b3c7d9e01b098cbf09a38d1dc67420860e1b72896d27efafd3560",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.OnBall.correction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=16.17 user=6.20 sys=2.18 peak_KiB=3238960 exit=0\n",
+      "started_utc": "2026-12-06T01:34:31.984950+00:00",
+      "completed_utc": "2026-12-06T01:34:48.166876+00:00",
+      "local_ancestors_sha256": {
+        "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors": "26fab98b9a1e0c9455322a15efd9a7a5fac5425ea16c78b6c44fff549687d260",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian": "e560481a3308a1e416230e7e48850489a088cd0429c1046eaa42c7c74c749a81",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+        "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192"
+      }
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.Transfer": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/Transfer.lean",
+      "source_sha256": "d753dc1598871d9aa841bc65982fcb2e3b9ce4dbed6f01c709931897777bf72a",
+      "setup_sha256": "4f722e51b1781793dbe9f5e9755918615d3e3aeb3af1b1dcfe73346d52ca3063",
+      "object_sha256": "8783447ea663f7aff8c5f0c7b2fff35d9084fc3c08d46239a5a72377ca470cf6",
+      "log_sha256": "bba0ca07e1c139558e452d317f1658d1072ff6fab1e8d71e11e139f7ab69c7e1",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.Transfer.actual_transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=7.15 user=3.04 sys=1.05 peak_KiB=3267648 exit=0\n",
+      "started_utc": "2026-12-06T01:35:19.835311+00:00",
+      "completed_utc": "2026-12-06T01:35:26.993008+00:00",
+      "local_ancestors_sha256": {
+        "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors": "26fab98b9a1e0c9455322a15efd9a7a5fac5425ea16c78b6c44fff549687d260",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian": "e560481a3308a1e416230e7e48850489a088cd0429c1046eaa42c7c74c749a81",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.OnBall": "231856677c49d2962a9f01edae878d30b626741589c1afe94e05c92a592af673",
+        "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192"
+      }
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.Ball": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/Ball.lean",
+      "source_sha256": "5a251d6c37e51538b7d0a323b44aa8d743fc1dd775c6f234abcc78e7f5c0ee01",
+      "setup_sha256": "37ca8c591d699cfccdc5f8a4ee3fbc120fc028c4061a4ef7e2b0976f1b17417d",
+      "object_sha256": "6d61aef621754a3df956d0390338f08db5dec977311a487dc26ce25249e33300",
+      "log_sha256": "8a320a932159b54ca24ced00a45ad640ac39673b037c830ff958c3821fbf4c76",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.Ball.whole_ball_transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.10 user=2.64 sys=1.03 peak_KiB=3261344 exit=0\n",
+      "started_utc": "2026-12-06T01:35:27.022785+00:00",
+      "completed_utc": "2026-12-06T01:35:31.132620+00:00",
+      "local_ancestors_sha256": {
+        "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors": "26fab98b9a1e0c9455322a15efd9a7a5fac5425ea16c78b6c44fff549687d260",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian": "e560481a3308a1e416230e7e48850489a088cd0429c1046eaa42c7c74c749a81",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.OnBall": "231856677c49d2962a9f01edae878d30b626741589c1afe94e05c92a592af673",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Transfer": "8783447ea663f7aff8c5f0c7b2fff35d9084fc3c08d46239a5a72377ca470cf6",
+        "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192"
+      }
+    },
+    "MUB6Joint.PilotBox.Cap2346FiniteTail.Audit": {
+      "source": "src/MUB6Joint/PilotBox/Cap2346FiniteTail/Audit.lean",
+      "source_sha256": "3b7830db51f5851f347233500d1efe0966d64e9c686f2a26c213c7f15fb2f323",
+      "setup_sha256": "a158b19cd4d0c972304f1bdd719997f93f6c0435a3109055c508a686e59eda98",
+      "object_sha256": "acd7a92576de703d4c5a8b354b173690387c9c54867a19e6e027acb6089702e0",
+      "log_sha256": "4dcb59e1a54326a87d82181cd9a1e98a84bd41e397af2b8841853309d3a4eae4",
+      "log": "'MUB6Joint.PilotBox.Cap2346FiniteTail.Audit.original_ball_and_phase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.62 user=2.64 sys=0.96 peak_KiB=3260692 exit=0\n",
+      "started_utc": "2026-12-06T01:35:31.155354+00:00",
+      "completed_utc": "2026-12-06T01:35:34.779759+00:00",
+      "local_ancestors_sha256": {
+        "MUB6Joint.PilotBox.Cap2346CenterWeightedTensors": "26fab98b9a1e0c9455322a15efd9a7a5fac5425ea16c78b6c44fff549687d260",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Ball": "6d61aef621754a3df956d0390338f08db5dec977311a487dc26ce25249e33300",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Hessian": "e560481a3308a1e416230e7e48850489a088cd0429c1046eaa42c7c74c749a81",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Normal": "967965b58f280a07a6f52b14d513fc82a50767bb025dfef83ab64ac14730fa1a",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.OnBall": "231856677c49d2962a9f01edae878d30b626741589c1afe94e05c92a592af673",
+        "MUB6Joint.PilotBox.Cap2346FiniteTail.Transfer": "8783447ea663f7aff8c5f0c7b2fff35d9084fc3c08d46239a5a72377ca470cf6",
+        "MUB6Joint.PilotBox.Cap2346HessianAtPredictor": "67f8951a170ad0484f32bd340dc86d76f4496e4504badb70afa0a724ed3fc192",
+        "MUB6Joint.PilotBox.Cap2346OriginalChart": "667b5071f6a8d2d85008ac86e887b389fc76e3436a58b45025d839edcc788e3d"
+      }
+    }
+  },
+  "proof_hypotheses": [
+    "every Fin 21 \u00d7 Fin 441 original physical midpoint/width entry matches its serialized pair",
+    "sum of squared weighted entries normalized by (outputScale*scale)^2 is at most 2200^2"
+  ],
+  "quantified_root_conditions": [
+    "original source boundary sphere",
+    "cap 1 hit",
+    "normal norm <= 59/50000",
+    "physical Gram equation on the same matched chart root"
+  ],
+  "final_conclusion": "one parameter equal to parameter2711 gives strict interior and the four original target theta + Mth*t = corner + 2*pi*wind equalities on that same chart point",
+  "baseline_cold": 169,
+  "baseline_warm": 82,
+  "conditional_route_original_modules_admitted": 3,
+  "remaining_in_original_queue": 84,
+  "remaining_independent_leaves": 77,
+  "unconditional_original_WholeBall": false,
+  "python_entry_regression_sha256": "fc727e63f1a0b3d3e9daab945af58f64ad64cc744abcb6d0f72cae8e0939df6e",
+  "python_mass_regression_sha256": "f8ff28852c8e3a077809cb880c854b21547be4b4f00adc99933a232293e7d0d1",
+  "actual_4GiB_receipts_sha256": "dd36d16f3b9ef8735d2c0781a80ed6252d9e6fe952b2a8f18e9496c3c14d275a",
+  "source_regression_sha256": "b67e2e436d47196fdde72872ab8c0cc0298a0dc798e2eee238b99eb67c5fd54f",
+  "original_normal_data_counts": {
+    "physical_mid_width_values": 26460,
+    "projected_mid_width_values": 18522,
+    "weighted_entries": 1764,
+    "mass_blocks": 84
+  },
+  "full_receipt_files": [
+    "receipt.json",
+    "setup-finite.json",
+    "setup-plan.json",
+    "setup-join.json",
+    "parallel-plan.json",
+    "original-inputs.json",
+    "finite-tail-sources.json",
+    "entry-regression.json",
+    "mass-regression.json"
+  ],
+  "source_archive": "pursuits/mub6/formalization/cap2346-finite-conditional-sources-20261206.tar.gz",
+  "source_archive_sha256": "a3d1699f77db39f195cee718b0c74d2251609c08920ad47fd6e129c395647445",
+  "actual_original_receipt_sha256": "766016e42c62c2fd785edadad23f191a01ed715d70993cacac7cdd320f124992"
+}

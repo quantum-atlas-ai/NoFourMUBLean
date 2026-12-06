@@ -1,0 +1,32 @@
+{
+  "scope": "actual original Hessian full 36-row flatten and exact G12 4-output A readout on original h/v boxes, original rational AH2 error bound; not cap closure",
+  "terminal": "MUB6Joint.Seed3Weighted.G12.true_weighted_AH2",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3Weighted.G12.TrueAH2",
+    "deps": [
+      "WeightedProjectedTransport",
+      "WeightedHessianTransport",
+      "G12ReadoutNorm",
+      "G12AH2Product"
+    ],
+    "source_sha256": "793c6f24a3f9c9af96fd70b421015576749c3f861c7ed584cd55de66c87fd7c2",
+    "identity": {
+      "source": "793c6f24a3f9c9af96fd70b421015576749c3f861c7ed584cd55de66c87fd7c2",
+      "setup": "9c659aaef2c578f8220e89183b5b181c782e337a79066e6ff34e20f2e953d228",
+      "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+      "deps": {
+        "WeightedProjectedTransport": "d01655efd5fe195c82bc5b6503409a7ec23a4cfcb6bbf0b64c5fd87d42006d36",
+        "WeightedHessianTransport": "6b5e5ed125977128f5f267af7cf49c0a1c64c2c7fd836f4529ec0e69cce5d19c",
+        "G12ReadoutNorm": "ecb8bc7dd6a7f459b770e54cca6d0023782667f2212242dec13a7d4b4e72cd90",
+        "G12AH2Product": "e78930bee7d29991fb5f7f07f8e3f391febc73991d16a81837525bcbdec59ee4"
+      }
+    },
+    "object": "6e85b2ca74cf5b29713b10bc7334ce46cb5c6e442b1a9da450a9b18f0037bec0",
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "time": "wall=73.30 peak_KiB=3101660 exit=0\n",
+    "actual_return": 0
+  },
+  "archive": "seed3-weighted-g12-true-ah2-kernel-20261206.tar.gz",
+  "archive_sha256": "be4603cf3b204608a8ab0cad057cc2081a797c90bef3ca23be26b9444a20a54d"
+}

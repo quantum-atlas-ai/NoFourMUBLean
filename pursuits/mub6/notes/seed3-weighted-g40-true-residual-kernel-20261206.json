@@ -1,0 +1,26 @@
+{
+  "scope": "Actual G40 original four-output residual using true original T4 and prior real CW/T3, independent audit, not full root or cap11 transfer; true D/A2 still pending.",
+  "actual_modules": 2,
+  "modules": {
+    "MUB6Joint.G40WeightedResidualPhysical": {
+      "receipt_sha256": "bd1c72f57faad67d3035642f83f87421d427cd621679866dfa7a02138e374f9b",
+      "time": "wall=33.42 peak_KiB=3004388 exit=0\n",
+      "object_sha256": "dcdbf66a2bebb43d3f15f2eaf9379da4470a3d79481e3633e61dd9d2c1eb7bd9",
+      "source_sha256": "e54d35d2bf271b1fc397ad46ab1c298e9d0b2adeb45d3032e564241ba877c4ba",
+      "setup_sha256": "7ef5243d73b1fbb0398b1312f122a31ac8cd332d7d0cf98118cdd3c8e607ba88",
+      "log_sha256": "9c0d0d9ff7717734a83984775ad8e76c09584e6c9e553ef28153e2ee9093363e",
+      "axiom_log": "'MUB6Joint.Seed3Weighted.G40.weighted_b0' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "MUB6Joint.G40WeightedResidualAudit": {
+      "receipt_sha256": "a5720052beedf924ff3415aabacdecde688e267bcf0ff9080bb916c72831010b",
+      "time": "wall=18.65 peak_KiB=3006920 exit=0\n",
+      "object_sha256": "3a6333720e8a2e5a4434e948ab2eaa2d1fdaeaba0a59bc748012fdcbf8219d93",
+      "source_sha256": "1928559ca0b4827975770a429b3e1787e16adfc9fe525e3b64ca5dc8a690f167",
+      "setup_sha256": "8e9d8c51f55a3317d38d2a31986fa05055b86b47c902ef244c3d0d1e268d2d81",
+      "log_sha256": "9739dfe197a30a85be0edfce3e243da0e8fc01a053bb63f54199232eff6a162c",
+      "axiom_log": "'MUB6Joint.Seed3Weighted.G40.original_four_output_residual' depends on axioms: [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.original_four_output_residual [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.weighted_b0 [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.readout_residual_of_operators [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.b0_formula [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.ResidualTransport.readout_F [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.ResidualTransport.pad_cancel [propext, Classical.choice, Quot.sound]\nG40 residual audit QatlibOpenQuestions.MUB6.SeedAtlas.GenericFirstPredictorJets.projected_constant_zero [propext,\n Classical.choice,\n Quot.sound]\nG40 residual audit QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.projected_first_cancel [propext,\n Classical.choice,\n Quot.sound]\nG40 residual audit QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.projected_second_cancel [propext,\n Classical.choice,\n Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.physical_readout_fifth [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.true_weighted_T3 [propext, Classical.choice, Quot.sound]\nG40 residual audit MUB6Joint.Seed3Weighted.G40.true_weighted_T4 [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "archive": "pursuits/mub6/notes/seed3-weighted-g40-true-residual-kernel-20261206.tar.gz",
+  "archive_sha256": "fdbf63cc8e75972e5cc30087ad88c8e41d704160daa1e8a8f88ecc757bbe02db"
+}

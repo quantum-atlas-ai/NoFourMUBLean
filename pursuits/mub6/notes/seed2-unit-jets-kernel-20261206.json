@@ -1,0 +1,18 @@
+{
+  "scope": "Seed2 actual center tangent and true quadratic directions, projected third derivative \u226447/10, fourth at origin \u226492 and fifth on interval \u2264450; whole-ball residual and Jacobian consumer pending.",
+  "modules": {
+    "SeedAtlasSeedTwoUnitJets": {
+      "source_sha256": "be7ded5c071be2bcc18bf15bfcd79b23ddae6bfed1560e5b4ff546b7cade99d2",
+      "setup_sha256": "deb14d6ac666cbb706c0a16fbd736e5a3b3a6252f67af93259d7ef25dbc04ef2",
+      "objects": {
+        ".olean": "e6e8da2ec4164dc17993e3326d8de3f3def96db6d50f79ffc0221c92ebbd9aaf",
+        ".olean.server": "1a37a122564f47ab4eb581219b3e25216b96fb71c3f91ac067ef906c01019124",
+        ".olean.private": "e92275fa8a2364c2dcfd41db9e19bfe8c77e4d06993f3bc5d603ce1b80e5e20a",
+        ".ir.sig": "c654d8f1b90d388d42bcb8b247e4579bf594b18f2c62762029337b9966ba94cf",
+        ".ir": "b05ba402b04c8ae2987fce19a7690ce64fc9daccc7395d7ad79a1e474e0c41f9"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.UnitJets.third_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.UnitJets.fourth_fifth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=51.24 peak_KiB=1606904 exit=0\n"
+    }
+  }
+}

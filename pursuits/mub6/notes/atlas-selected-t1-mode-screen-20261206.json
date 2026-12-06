@@ -1,0 +1,22 @@
+{
+  "scope": "exact original T1 index inventory only; not geometric or Lean",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "selected_closure_sha256": "965bc605ad59a6e3e3e9e58a1bc408b560a07f08ed2ae9db310aca9e9b2a356f",
+  "total": 103452,
+  "linear": 9597,
+  "linear_zero_wind": 4747,
+  "linear_nonzero_wind": 4850,
+  "linear_sources": 2061,
+  "nonlinear": 93855,
+  "modes": {
+    "False/local_sphere/True/False": 4381,
+    "False/local_sphere/True/True": 19611,
+    "False/polynomial/False/False": 12948,
+    "False/polynomial/True/False": 56915,
+    "True/polynomial/False/False": 9597
+  },
+  "linear_locators_sha256": "e88ff59ea1657de2b65da9ba600c8e29c5e8dd6ed1b831f4ba79cd66acffd15c",
+  "nonlinear_locators_sha256": "9ac2d27b9e444ac59ce421651643bb3749bbd7b4760f59de028c69df86499c77",
+  "mode_key": "leading/mode/weighted_target/edge_source",
+  "conclusion": "linear leading-corner chart transport is a separate analytic route; numerical inventory does not establish any T1 transfer"
+}

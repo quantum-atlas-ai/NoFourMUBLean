@@ -1,0 +1,185 @@
+{
+  "scope": "verified packet arithmetic and executed source/setup-only checks; no Seed 1 physical theorem claimed",
+  "seed": 1,
+  "numeric_receipt": "seed1-c1-numeric-independent-20261206.json",
+  "numeric_receipt_sha256": "a4c1832607fefef3c20195f2b25d6ac7ba1d723f9f7258cdb3bb56b6457f644c",
+  "archive": "seed1-c1-physical-source-candidates-20261206.tar.gz",
+  "archive_sha256": "3eefada9b4aae27748d6b6166cb97b0fc241b55deb841b49ccfbc45a696550d4",
+  "archive_members": 200,
+  "anchor_source": "seed3-complete-c1-source-kernel-20261206.json",
+  "seed3_template_lineage": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001PhysicalJacobian": {
+      "template_sha256": "1ee4c89b31c9c4d9a42a384dbf71d8a3fdb8ce4864182567ac975a67a758f4be",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003PhysicalJacobian.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentPhysicalBridge": {
+      "template_sha256": "8c5d0ec0fadcb1f7b83aea9dcd4df946bb1fb5c6780e8c571cd1737f095c120e",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003TangentPhysicalBridge.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdBound": {
+      "template_sha256": "db88a7894b9869eadf3b86fd559ffd4e874ff1bdb7a1e09e1cc52f040bbeda06",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003RawThirdBound.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdLine": {
+      "template_sha256": "185642691a7879ce72c76ef0e33373182ec973fd5ce846b9e3cb16c98ae4ea31",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003RawThirdLine.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthBound": {
+      "template_sha256": "7da9be7991b1834a28eaa7ddf7873e03f72c187d2e6daf77778c70f763f400d7",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003RawFourthBound.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthLine": {
+      "template_sha256": "a9e2c280e529b93b400153542cf8c33540e308bef6a1d5edfcd5e717b3fce804",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003RawFourthLine.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectBudget": {
+      "template_sha256": "0833b313c3171c16f486f19c26d10fe3da173e7a7e2376a8ab7a635b45be5e41",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003DirectBudget.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectionCancellation": {
+      "template_sha256": "841f91cdcaf6a9672cf7fe9883ccda26d9a4e43b17ed49a8885f89113d97b11e",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003ProjectionCancellation.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJetsThird": {
+      "template_sha256": "8d6f313e02cbfdf5181fdd1d489a4bf05112775c86b7cb45e511d9a7c4c65e0e",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003UnitJetsThird.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJets": {
+      "template_sha256": "7f8491a87a5e7646981a974196a3276d6d6d3e51c03325420bae6c310031d3b7",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003UnitJets.lean"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectEnvelope": {
+      "template_sha256": "96709d9cb745618e42a7d54ba7d9ad0e2c8ceb52382f49998650cb3a0fd92f37",
+      "producer_source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003DirectEnvelope.lean"
+    },
+    "MUB6Joint.Seed0001C1": {
+      "template_sha256": "60a00900cdb628d62a1e649fa897a9113522db2361326c7cca67b467c4af92bb",
+      "producer_source": "SeedThreeC1"
+    },
+    "MUB6Joint.Seed0001C1Audit": {
+      "template_sha256": "45f60439bfaeb7a25141f8408a02a25c7930712895d024d3999840130d1d73c9",
+      "producer_source": "SeedThreeC1Audit"
+    }
+  },
+  "source_registration": {
+    "projected": {
+      "root": "seed1-direct-c1-candidate",
+      "target": "MUB6Joint.Seed0001C1Audit",
+      "source_modules": 91,
+      "external_modules": 56,
+      "unresolved_imports": [],
+      "source_dag_sha256": "6bdec7db8818e42a40f6268ba3c28f7a86c2251d1339fb64c33389be869512a6",
+      "boundaries_sha256": "e0da80425179a085faae7f53a15f01d00a60fd7b65cd8cf4e18a136f4c2a41cb",
+      "setups_sha256": "a4aa1766a81cf7238460f1adfaac8d117c333db9b697ef9389f293a8440c06d8",
+      "compressed_setup_digests_sha256": "dd76aaa0d987934083b81edf29ef57c60cb5c5d961cb773949702b3189a16e09",
+      "scalar_inputs": {
+        "theta_count": 4,
+        "Mth_count": 16,
+        "P_count": 36,
+        "U_count": 144,
+        "orientation": 1,
+        "gauge": "hor",
+        "radius": "3602879701896397/36028797018963968",
+        "normal_budget": "4991031574980313/576460752303423488",
+        "canonical_left_target_bound": "123/100",
+        "packed_taylor": {
+          "tau": "1869/1000000",
+          "beta": "609/500",
+          "t3": "129/50",
+          "t4": "339/100",
+          "l5": "354",
+          "rate": "1474258617610770707871079121552159461859278540546531004073/3169126500570573503741758013440000000000000000000000000000",
+          "self_margin": "74338665925383732320870879035499158549738847011196761317397652584384155310030609659362614698388142635541/141347765182270746366663800059433481266198711750049516649728496103409582080000000000000000000000000000000000",
+          "phase_margin": "2570445112824356246695738225121268931947721/4753689750855860255612637020160000000000000000"
+        }
+      },
+      "kernel_status_at_last_setup_only": "not run",
+      "native_receipts_at_setup_only": 0
+    },
+    "hybrid": {
+      "root": "seed1-direct-c1-hybrid",
+      "target": "MUB6Joint.Seed0001C1Audit",
+      "source_modules": 59,
+      "external_modules": 54,
+      "unresolved_imports": [],
+      "source_dag_sha256": "0262dde01bc2d3f046ba44095db249cd2451fa8aa10781c3c9e822103220cd55",
+      "boundaries_sha256": "e85517f92a659692b5b84c8d35cb6b664ad3811ff30df7d63f7f44f4e7dd0a2e",
+      "setups_sha256": "9507b90c73bdc16c491e4cc8a4f0ce8cb7a28cd9215e6c8f0e1584ba3026c078",
+      "compressed_setup_digests_sha256": "d2a0d4494f4f3691d9354be8f6a6abadb33786b0bb3755f69db647fdea105462",
+      "scalar_inputs": {
+        "theta_count": 4,
+        "Mth_count": 16,
+        "P_count": 36,
+        "U_count": 144,
+        "orientation": 1,
+        "gauge": "hor",
+        "radius": "3602879701896397/36028797018963968",
+        "normal_budget": "4991031574980313/576460752303423488",
+        "canonical_left_target_bound": "123/100",
+        "packed_taylor": {
+          "tau": "2093/1000000",
+          "beta": "609/500",
+          "t3": "129/50",
+          "t4": "83",
+          "l5": "354",
+          "rate": "1477314669678412133725643977248575875231193915227406208681/3169126500570573503741758013440000000000000000000000000000",
+          "self_margin": "132300368921700657212199841502530515633465770594883658715444925138973552191098983125784101996979599814207/424043295546812239099991400178300443798596135250148549949185488310228746240000000000000000000000000000000000",
+          "phase_margin": "1505618608526160899019336262879705862696137/4753689750855860255612637020160000000000000000"
+        },
+        "left_norm_bound": "123/100",
+        "hybrid_comparison": {
+          "primary_modules": 59,
+          "fully_projected_modules": 91,
+          "removed_modules": [
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFourthSymmetry",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramProjectedFourth",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramRawFourth",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductFourth",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductFourthData",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthBound",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck00",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck03",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck06",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck09",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck12",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck15",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck18",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck21",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck24",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck27",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthChecks",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthData",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthHessianSymmetry",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthLine",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMass",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows00",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows03",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows06",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows09",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows12",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows15",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows18",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows21",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows24",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows27",
+            "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthSymmetry"
+          ],
+          "full_dag_sha256": "6bdec7db8818e42a40f6268ba3c28f7a86c2251d1339fb64c33389be869512a6",
+          "third": "actual projected third bound",
+          "fourth": "actual generic mixed-operator estimate at the true center",
+          "fifth": "full-template actual along-ray estimate (unaltered)"
+        }
+      },
+      "kernel_status_at_last_setup_only": "not run",
+      "native_receipts_at_setup_only": 0
+    }
+  },
+  "next_admitted_leaf": {
+    "variant": "hybrid",
+    "target": "SeedAtlasSeed0001NumericCompletion",
+    "threads": 1,
+    "memory_mib": 8192,
+    "compile_authorization": "pending",
+    "remaining_initial_predecessors": []
+  }
+}

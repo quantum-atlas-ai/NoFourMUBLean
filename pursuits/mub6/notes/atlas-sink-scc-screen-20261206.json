@@ -1,0 +1,54 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "cap_target_rows_sha256": "c9945d0dd60def7f5c5141c518c5d1d564f0a02f0ddfb0dc0a0ee923cf4b3ff3",
+  "screen_sha256": "965bc605ad59a6e3e3e9e58a1bc408b560a07f08ed2ae9db310aca9e9b2a356f",
+  "omitted": [
+    1892,
+    2747,
+    2748,
+    2751,
+    2760,
+    2762,
+    2763,
+    2764,
+    2765,
+    2766,
+    2767,
+    2768,
+    2769,
+    2770,
+    2771,
+    2772,
+    2773,
+    2774
+  ],
+  "selected_seed_count": 2757,
+  "kept_cap_count": 117132,
+  "scc_sizes": [
+    2758,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "sink_sizes": [
+    2758
+  ],
+  "sink_includes_edge": [
+    true
+  ],
+  "scope": "exact source graph numerical SCC and selection; not a geometric or Lean certificate",
+  "conclusion": "unique sink SCC includes edge and all 2757 retained seeds; no smaller independent sink from existing used cap targets",
+  "generator_sha256": "f090b6257861ab965af69db6bd8076cc1f9cdcdd3e1ac9972e889e4dee54adf4"
+}

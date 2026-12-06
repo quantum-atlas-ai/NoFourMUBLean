@@ -1,0 +1,131 @@
+{
+  "scope": "actual two external static reviews, not Lean acceptance",
+  "workers": [
+    {
+      "model": "glm-5.3",
+      "account_note": "zhangsiyi",
+      "dispatch": {
+        "owner": "zhipu-team",
+        "key_index": 3,
+        "note": "zhangsiyi",
+        "provider": "zhipu-team",
+        "wire": "anthropic",
+        "model": "glm-5.3",
+        "weekly_remaining": 87.0,
+        "five_hour_remaining": 98.0,
+        "reset_at": "2026-12-07T16:17:25+08:00",
+        "five_hour_reset_at": "2026-12-06T18:52:13+08:00",
+        "five_hour_window_hours": 5.0,
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "days_left": 2,
+        "day_index": 6,
+        "daily_cumulative_limit": 85.7143,
+        "reserve": 14.2857,
+        "headroom": 72.7143,
+        "five_hour_timing": "paced",
+        "five_hour_effective_reserve": 70.6603,
+        "five_hour_headroom": 27.3397,
+        "five_hour_remaining_seconds": 16958,
+        "blocked_by": [],
+        "status": "ready",
+        "bottleneck_score": 0.84833333,
+        "available_models": [
+          "glm-5.3"
+        ],
+        "weekly_remaining_seconds": 94070.472657,
+        "urgent": true,
+        "urgent_pressure": 2.78271675,
+        "worker_capacity": 2,
+        "active_workers": 2,
+        "available_slots": 0
+      },
+      "session": 33317,
+      "actual_return": 0,
+      "result_sha256": "7cd82ecb3f8dcf251feb2b12fa7a5c136d2d40aa86b783df1911751d3ac2a42f",
+      "log_sha256": "68a9f7251661f75fa5d546353c7e216b1dbd2f7e8d6ecc9484d811571ab1e7c8",
+      "result": "**静态审阅结论**\n\n- 当前 7 个 Lean 源没有本地 `sorry`、`admit` 或新增 `axiom` 声明；但没有任何本目录内的编译回执，`result.txt` 为空，因此不能把 `decide +kernel`、`rfl` 或 `collectAxioms` 审计视为已通过核验。\n- `G0470R032` 静态上确实精确覆盖 `[60192,60224)`：4 个连续 8 行窗口合成 32 行，并且每段同时检查 `rowNatTest` 与 `readyNat`，见 `G0470R032.lean:44` 和 `G0470R032.lean:52`。\n- group 470 静态上合成 `[60160,60288)`，再经 `OriginalTables` 的原全局表等式重写，由 `G0470.valid` 作用到原表 `ct.pick/vt.pick`，见 `Original0470.lean:11`。这是“原表上的窗口证明”，不是全表完成。\n- `Ready` 明确保留原始 `active` 与 `next`：二者都对 `Fin 4` 逐一检查查找键，见 `Core.lean:65`。四方向的实际数学检查仍由导入的 `rowNatTest/window_transfer` 定义承担；本目录源只保证这些检查没有被删掉或换成仅查键。\n- 最终 `released_sphere` 和 `selected_edge_cover` 不能视为全局闭合：前者完全依赖导入的 `AllOriginal.sphereCovered`，后者仍把全部 19611 个原索引的 transfer 作为前提。\n\n**局部 Tree / Book / Fits**\n\n- `Book` 是全量按 key 取页的函数表示，`Tree` 是稀疏查找树；`pick` 按 key 分支，`read` 按 `128 * cut` 分支，见 `Core.lean:10` 和 `Core.lean:15`。\n- `Tree.Fits` 只要求树的每个叶页在给定 `Book` 的对应 key 上逐字相等，见 `Core.lean:33`。它不声明树是满树、平衡树或覆盖所有 key。因此稀疏树 `Fits` 不能被解释为“完整原表一致”。\n- `Tree.read_pick`、`Tree.agrees`、`Tree.restrict`、`bookAt_eq` 的组合足以把稀疏页证书提升到任意满足这些叶等式的全量 `Book`，见 `Core.lean:23`、`Core.lean:38`、`Core.lean:47`、`Core.lean:59`。\n- 这是合适的稀疏接口；真正的数据绑定必须由 `Tree.restrict small big ...` 的 `rfl` 证明核验。不能用叶列表相似、哈希或人工对照代替这些 kernel 检查。\n\n**Ready 与 lift_window**\n\n- `Ready` 检查三类 key：当前 vertex 页、每个 `active k` 的 cap 页、每个 `next k` 的 vertex 页，且 `k : Fin 4`，见 `Core.lean:65`。\n- `readyNat` 在越界时返回 `false`；`lift_window` 的 `stop : a+w ≤ n` 保证窗口内不会落入越界分支，见 `Core.lean:74` 和 `Core.lean:77`。\n- `lift_window` 调用导入的通用 `window_transfer`，并给出三组相等性：当前行 vertex、active cap、next vertex，见 `Core.lean:86`。因此从结构上看，active/next 页查找没有被放松。\n- 薄弱点是：`rowNatTest`、`PassesWindow`、`window_transfer` 均来自 `MUB6Joint.EdgePolar.WindowTransport`，不在当前 7 个源内。若这些定义没有在同锁下证明为四方向原检查，本目录无法单独确立方向语义。\n\n**G0470R032 与 group 470**\n\n- `G0470R032.valid` 的目标就是 `60192 32`，即 `[60192,60224)`，见 `G0470R032.lean:52`。\n- 其行证书和 key 证书分别为：\n  - `[60192,60200)`\n  - `[60200,60208)`\n  - `[60208,60216)`\n  - `[60216,60224)`\n\n  见 `G0470R032.lean:44`。两套证书都使用 `decide +kernel`，属于必须实际编译核验的数据证书。\n- `G0470R032` 的稀疏树直接引用原 generated chunk 常量，而不是重写数值；cap 页为 `30,33,37,38,44,48,51,62,67,83,84,86,87,89,152,153`，vertex 页为 `179,231,305,470,510,562,563,580,582,603,657,658,719,885,887,889`，见 `G0470R032.lean:42`。\n- `G0470.valid` 以四个 32 行窗口合成 `[60160,60288)`，见 `G0470.lean:15`。其中 `R032` 在当前目录可见；`R000/R064/R096` 只作为导入依赖出现，见 `G0470.lean:1`，其源不在当前 7 文件内，不能在本审查中确认。\n- `OriginalTables` 建立的是全表表示桥：cap 树叶为 0–153，vertex 树叶为 0–939；`original_caps/original_entries` 用逐索引 `rfl` 加 `read_pick` 证明与原 generated 表函数相等，见 `OriginalTables.lean:11` 和 `OriginalTables.lean:14`。\n- `Original0470.original_window` 先把原 `caps/entries` 重写为全局表树的 `bookAt`，再精确调用 `G0470.valid`，并通过 `Tree.restrict` 的 `rfl` 证明绑定稀疏子树，见 `Original0470.lean:11`。这是正确的原表 transport 方向；但它只证明 `[60160,60288)`，不能外推到其他 group 或全表。\n\n**最终 sphere / Result 薄弱点**\n\n- `released_sphere` 的覆盖完全来自 `MUB6Joint.EdgeSparse.AllOriginal.sphereCovered`，见 `ReleasedSphere.lean:14`。当前 7 文件没有证明该定理，也没有展示其覆盖装配过程。\n- `source_radius` 只是 Fourier 源半径的有理数身份，见 `ReleasedSphere.lean:13`；它不提供球覆盖。\n- `selected_edge_cover` 使用 `β = Fin 19611`，同一 `i` 同时用于原 cap box 和 `actionAt i` 目标，且 transfer 前提对每个 `i` 都要求，见 `SelectedEdge.lean:14`。因此 box 与 target 没有索引错位。\n- 但 `released_sphere` 只返回某个存在索引；`EdgeBoundaryCover` 的正确性依赖 `htransfer` 对所有 `Fin 19611` 成立。该 `transfers` 是显式前提，尚未被当前源消解。\n- 当前文件没有证明 `actionAt i` 与 `original_destination/original_locator` 的对应关系；`SelectedEdge.lean:28` 只是在审计命令中引用这些名字。若对应定理在外部模块中不存在或未过核，最终同原索引仍有一个未闭合断言。\n- group 470 仅覆盖 128 行；全表球覆盖需要所有 original rows/groups 的证明被 `AllOriginal.sphereCovered` 消化。不能由本窗口、`OriginalTables` 表示桥或 `Fin 19611` 类型本身推出。\n\n**最小可实现修复**\n\n1. 不需要重写 `Tree.Fits` 或 `lift_window`；当前稀疏提升结构是充分的。最小动作是在同一工具链和锁下完整构建 `Core`、`G0470R032`、`G0470`、`OriginalTables`、`Original0470`，确认所有 `decide +kernel` 与巨型 `rfl` 通过。\n2. 同锁核验缺失的 `G0470R000/R064/R096` 源，再登记 group 470 `[60160,60288)`；三者缺一不可。\n3. 审计导入的 `rowNatTest/window_transfer` 定义，确认其四方向检查与原始 active/next 语义逐项一致；不要仅凭当前调用形状认定。\n4. 打开或复验 `AllOriginal.sphereCovered` 的真实来源，确认它覆盖同一个 `Edge0000.caps` 表、同一个源半径和所有 `wnorm w = r` 的方向，并确认其前驱覆盖所有 19611 行而不是只覆盖 group 470。\n5. 为最终 Result 提供实际 `S/A/E` 和全部 `transfers` 的证明，实例化 `selected_edge_cover`；在此之前它只是条件包装，不是闭合定理。\n6. 若 `original_destination/original_locator/actionAt` 的同原索引对应尚无定理，最小补桥是证明每个 `i : Fin 19611` 下 `actionAt i` 的 destination/operator/rows/cols 与原 locator 逐项相等，然后在 transfer 中消费。\n7. 最终以实际导入的 `selected_edge_cover` 消费者运行 `Lean.collectAxioms`，确认只含 `propext`、`Classical.choice`、`Quot.sound` 的子集；空 `result.txt` 不能作为回执。\n\n**分类**\n\n- 已有通用结构：`Tree` 提升、`Ready`、`lift_window`、`PassesWindow.join`、`selected_edge_cover` 的条件构造。\n- 必须实际核验的数据：`G0470R032` 的 8 行 row/key kernel 证书、group 子树 `Tree.restrict` 绑定、`OriginalTables` 的全表 `rfl` 等式、源半径身份。\n- 当前未闭合的外部依赖：`rowNatTest/window_transfer` 语义、`G0470R000/R064/R096`、`AllOriginal.sphereCovered`、全部 transfer、`actionAt` 与原 locator 的对应。\n- 不能登记：全局原表完成、全表 sphere 覆盖或最终 Result 闭合。当前可登记的上限是：在成功编译后，group 470 原表窗口 `[60160,60288)` 及其稀疏 transport 结构成立。"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "account_note": "zhouqi",
+      "dispatch": {
+        "owner": "zhipu-team",
+        "key_index": 2,
+        "note": "zhouqi",
+        "provider": "zhipu-team",
+        "wire": "anthropic",
+        "model": "glm-5.3-flash",
+        "weekly_remaining": 43.0,
+        "five_hour_remaining": 99.0,
+        "reset_at": "2026-12-07T11:48:31+08:00",
+        "five_hour_reset_at": "2026-12-06T18:57:03+08:00",
+        "five_hour_window_hours": 5.0,
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "days_left": 1,
+        "day_index": 7,
+        "daily_cumulative_limit": 100.0,
+        "reserve": 0.0,
+        "headroom": 43.0,
+        "five_hour_timing": "paced",
+        "five_hour_effective_reserve": 71.8315,
+        "five_hour_headroom": 27.1685,
+        "five_hour_remaining_seconds": 17239,
+        "blocked_by": [],
+        "status": "ready",
+        "bottleneck_score": 0.43,
+        "available_models": [
+          "glm-5.3-flash"
+        ],
+        "weekly_remaining_seconds": 77927.565641,
+        "urgent": true,
+        "urgent_pressure": 1.9864601,
+        "worker_capacity": 2,
+        "active_workers": 1,
+        "available_slots": 1
+      },
+      "session": 69281,
+      "actual_return": 0,
+      "result_sha256": "8740ec7f0e2ffe92ab112147944fbd7d6795a87212d4bbc8a6f3e5e364f374cd",
+      "log_sha256": "f4b0d051733f2261845d4615b3f34864a5a6e97919b7c239628c596f91b9dee1",
+      "result": "**静态审阅结论**\n- 501 的 readout 绑定为 G40 自身 `actualC`：残差侧为 `readout actualC (sourceF ...)`（`G40WeightedResidualCore.lean:72`），T0 输出侧经 `cap_root_readout` 化为 `NormalGram.lift cRef *ᵥ y`（`G40WeightedT0Physical.lean:46-49`）。未发现切换到 G12 专属 readout/cap。\n- 数值与坐标使用 G40/Budget 的 `r/T3/T4/L5/b0` 与 `r/tau/C/A2/L3a/D/L3/SX/Base/k0/T0`；关键式分别为 `b0_formula`（`G40WeightedResidualCore.lean:62`）和 `root_budget`（`G40WeightedT0Core.lean:35-38`）。`radius_eq : r=Seed3SharpScalar.r := rfl`（`G40WeightedT0Core.lean:69`）进一步把图形半径绑回 G40 Budget。\n- C/D/A2/T3/T4 在装配处直接实例化为 `true_weighted_* h v hh hv`；A2/D 又作为 `targetA2Op/targetDOp` 传入 `normal_root_of_three_operators`（`G40WeightedT0Physical.lean:43-44`、`G40WeightedT0Core.lean:58-59`）。没有看到其他数值矩阵替换。\n- “G12”目前只出现在模块名：`G12WeightedResidualTransport` 与 `G12LightChartRoots`。本目录内其 API 以泛型 `actualC/h/v/W/sourceF`、`phase/p/y/G` 形式被调用；调用点传入 G40 的对象与 G40 Budget 数值。因此就可见装配而言，G12 命名不等于 G12 数字或 cap1 假设；但必须 Lean 核验这些模块确为参数化且其结论不含全局 G12 实例。\n- `strict_graph_root` 的链路是 chart 根 → `actual_root_from_gram` → G40 `actual_normal_root`；`RootAudit.original_group_chart` 消费 `original_chart` 的同一 `h/v/q/f`、`actual_phase` 与根（`RootAudit.lean:26-31`）。静态上满足“同一真实 h/v/q/f/原零点”，但对外部模块一致性的依赖需内核复验。\n\n**确定问题**\n- `normal_root_of_three_operators` 用 `SharpRawLine.Seed3.PhaseNorms.base_mono`（`G40WeightedT0Core.lean:73-74`）为 G40 的 D 线性项建立预算。若 `base_mono` 虽以原 Seed3 phase norm 命名但实际是 group 参数化，则类型正确；若它绑定固定 G12/Seed3 常量，则这是实质性错引，必须改成 G40 自身 phase/monotonicity 结论。\n- `G40WeightedResidualCore.lean:1` 和 `G40WeightedT0GraphAudit.lean:2` 对 G12 命名模块的语义没有任何本地契约或摘要；不能仅由文件名/符号名排除 G12 专属假设。尤其 `readout_full_ball`、`sourceF`、`Chart/original_chart`、`actual_root_from_gram`、`trueEquation` 是装配正确性的关键。\n\n**Lean 核验未知**\n- 打印并比对 `G12WeightedResidualTransport.readout_full_ball/sourceLine/sourceF/readout_F/pad_cancel`、`G12LightChartRoots.Chart/original_chart/actual_root_from_gram`、`Seed3SharpGraphLight.trueEquation` 的完整类型/定义/依赖；确认无固定 G12 数字、固定 cap1、或 G12-specific phase/readout。\n- 核验 `original_four_output_residual` 的目标侧 `GenericPhysicalRay.F ...` 与证明侧 `sourceF h v ...` 是否经 `readout_F`/`pad_cancel` 逐 definitional 相等，且 `tangent`/`trueNormalTensor` 对应同一 `sourceF` 展开。\n- 核验 `WeightedProjectedTransport.weighted_root_from_jets` 的每个显式预算参数、方向缩放 `s•b/t•q`、residual 点 `(s•b,0)`、Jacobian center、`root'`、`base_mono` 全部绑定同一 G40 坐标和同一物理方程；特别是 `normalized_parameter_budget` 的 C/A2/L3a 与 k0 公式是否与目标 501 定义一致。\n- 运行 7 个模块的 `#print axioms` 与 `run_cmd` 审计；当前静态搜索未见 `sorry/admit/axiom/native_decide`，且本地白名单只接受 `propext`、`Classical.choice`、`Quot.sound`，但外部模块是否引入其他公理只能由 Lean 确认。\n- 确认 `decide +kernel` 的所有 Rat 数值检查、`T0_check/k0_check/b0_check`、`sharpBudget.r/tau` 与 G40 数值的转换无 elaborator/非内核捷径；`RootAudit` 对 `OriginalAudit.source_action` 的公理检查不等于其源假设已被装配使用，需单独核对其真实前提。"
+    }
+  ],
+  "independent_G40_generic_roles": {
+    "MUB6Joint.G12LightChartRoots": {
+      "actual_source_sha256": "0a5aafd8f7bea894a7ae2e2d09bfd59ad29150d25a8165b93743986ba9b31a71",
+      "actual_object_sha256": "0af29d89957403e43beab5b8674032b4c7261f561f07b3fe1c7eb3ab5b0ba3da",
+      "imports": [
+        "MUB6Joint.Seed3SharpLightGraph",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasContinuousPhaseLift",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ProjectionCancellation",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "MUB6Joint.G12WeightedResidualTransport": {
+      "actual_source_sha256": "80853229d7514a99d3e9759f1eb5002a57d3a36ebd947316aab1cae4d12b32f5",
+      "actual_object_sha256": "fe310e52136af1ef1031806a39e9f68e84d2004b73f1ea8dafc8230b14a97865",
+      "imports": [
+        "MUB6Joint.WeightedPad",
+        "MUB6Joint.SharpRawSeed3Line",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ProjectionCancellation",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "MUB6Joint.G12WeightedZeroJets": {
+      "actual_source_sha256": "6e84557af41332f2de2caf161800dcd0f0c59c44fd1ef9f66b70a1f6bb4883e8",
+      "actual_object_sha256": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913",
+      "imports": [
+        "MUB6Joint.WeightedPad",
+        "MUB6Joint.SharpRawSeed3Line",
+        "Lean.Util.CollectAxioms"
+      ]
+    }
+  },
+  "base_mono_source_sha256": "bd67fd595d43e5e6663b4ff4980abd57a5d4f1792eb702fd265b9ef8c07fc5cd",
+  "base_mono_statement": "theorem base_mono {s : ℝ} (hs : 0≤s) (hr : s≤(R:ℝ)) :\n    (Su:ℝ)*s+(Sβ:ℝ)*s^2/2 ≤ (B:ℝ) := by\n  have hu : (0:ℝ)≤(Su:ℝ) := by norm_num [MUB6Joint.Seed3SharpScalar.u]\n  have hb : (0:ℝ)≤(Sβ:ℝ) := by norm_num [MUB6Joint.Seed3SharpScalar.beta]\n  have e : (B:ℝ)=(Su:ℝ)*(R:ℝ)+(Sβ:ℝ)*(R:ℝ)^2/2 := by\n    simp only [MUB6Joint.Seed3SharpScalar.base,Rat.cast_add,Rat.cast_mul,Rat.cast_div,Rat.cast_pow,Rat.cast_ofNat]\n  rw [e]\n  exact add_le_add (mul_le_mul_of_nonneg_left hr hu)\n    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs hr 2) hb) (by norm_num))\n\n",
+  "interpretation": "base_mono is shared original Seed3 parameter path (u,beta,r,base). G40 uses same source, actual group G40 C/D/A2/T3/T4 constants in root budget; generic target-named roles have no G12 numeric imports. This refutes accidental group-data substitution at source level only; actual G40 root proof pending. Edge WindowTransport already actual, new sparse Core failed only lint, repairs pending actual; final AllOriginal 120258 rows and 19611 transfers distinct."
+}

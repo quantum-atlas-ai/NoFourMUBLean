@@ -1,0 +1,17 @@
+{
+  "scope": "Generic physical T0 semantic transfer from ChartedEntry.Valid and NamesCap plus actual exact source and target chart matches; no particular full SeedBallCert or cap is claimed",
+  "module": "MUB6Joint.Mixed.PhysicalT0Semantic",
+  "receipt": {
+    "source_sha256": "d5bbc730147112c9815c3c48dbc3f473b9499dc5406eb5d85c667b37a8734705",
+    "setup_sha256": "47710215cfc0a6f7da24bbf44e5ac570d10c2ba84a22abf828ba576b55c48472",
+    "object_sha256": "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4",
+    "log": "'MUB6Joint.MixedFourier.AffineCaps.physical_t0_of_charted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.BoundT0.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "time": "wall=14.06 peak_KiB=6934188 exit=0\n",
+    "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/PhysicalT0Semantic.lean"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

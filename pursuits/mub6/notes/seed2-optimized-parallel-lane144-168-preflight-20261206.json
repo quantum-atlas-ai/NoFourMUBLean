@@ -1,0 +1,43 @@
+{
+  "validation": "isolated source and real shared import identity preflight",
+  "verified_rows_this_lane": 0,
+  "lean_invocations_this_lane": 0,
+  "original_index_interval": [
+    144,
+    168
+  ],
+  "upper_triangle_pairs": 14436,
+  "optimized_graph_sha256": "414b8ea173098ae70b28fe6d61fc06197763081aa72ddd96836350cfaa229989",
+  "physical_forward_sha256": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+  "source_root_and_writer_owner": ".replay/flexgate-development-20261205/seed2-optimized-rows-lane144",
+  "original_and_optimized_joint_hints": {
+    "optimized_O": 592,
+    "optimized_U": 1236,
+    "original_O": 672,
+    "original_U": 2321
+  },
+  "owned_modules": 362,
+  "owned_numeric_parts": 240,
+  "owned_hint_inputs": 24,
+  "checked_real_forward_modules": 1044,
+  "checked_real_forward_role_files": 4864,
+  "additional_shared_object_count": 42,
+  "direct_shared_dependencies": [
+    "KernelAtlas.Seed2Check.GrownConservative.Audit",
+    "KernelAtlas.Seed2Check.GrownConservative.Tables",
+    "KernelAtlas.Seed2Check.IndependentRows.CacheBridge",
+    "KernelAtlas.Seed2Check.PhysicalPairs.Input",
+    "KernelAtlas.X.SC175.UpperPairs.IndependentSegments"
+  ],
+  "root_qualified_module": "KernelAtlas.Seed2Check.GrownConservative.Progress.Range144to168",
+  "future_actual_private_setup_digests": 362,
+  "expected_plan_files": {
+    "plan.py": "12c4dbf5bf741b227c631aa87da63de14ae8798c11f82e8dc4fa71eba00ce921",
+    "setup_roles.py": "41587fa672b3b1ffed46cc990917114b4ee07cf5990265ca3ce4dd1ebb3401b1",
+    "README.md": "4c9a47bf3be75e44f0f6f40ff9188403c5c63dab0c20f9e51f46993b92849c6f",
+    "source-plan.json": "33861f86883e5d9447338670d82d1516fbacd2ce27125fdabf6b48835b9e24f5",
+    "setup-identities.json": "80f74f4fcbf514ba9650dfeed6ece2a5c1b35e0ab3b763f00d87cc99e79fdd65"
+  },
+  "check": "python3 -B .replay/flexgate-development-20261205/seed2-optimized-rows-lane144/setup_roles.py",
+  "future_integration": "Use the private producer receipts and exact importArts paths to join the independently checked BoundRows 144 168 to the separately checked main prefix. A future actual object is required for every private node."
+}

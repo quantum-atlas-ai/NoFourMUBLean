@@ -1,0 +1,135 @@
+{
+  "scope": "actual pure mathematical readout, inverse frame, exact target winding/center and projected normal lift transport for generic original I6=sum Fin3 and any real invertible target frame; standard three axioms, actual filesystem audit no original source/atlas or umbrella Mathlib import. Original T1 bridge rfl and actual group/source coupling remain.",
+  "terminal": "MUB6Joint.PureCorner.projected_normal",
+  "actual_modules": 1,
+  "receipt": {
+    "argv": [
+      "/usr/bin/time",
+      "-f",
+      "wall=%e user=%U sys=%S peak_KiB=%M exit=%x",
+      "-o",
+      "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-pure-corner-readout-candidate/runtime/PureCornerReadout/20261206T141955/time",
+      "/usr/bin/timeout",
+      "--kill-after=12s",
+      "1200s",
+      "/usr/bin/strace",
+      "-qq",
+      "-ff",
+      "-yy",
+      "-s",
+      "8192",
+      "-e",
+      "trace=open,openat,openat2",
+      "-o",
+      "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-pure-corner-readout-candidate/runtime/PureCornerReadout/20261206T141955/opened",
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+      "-j1",
+      "-M3900",
+      "-DwarningAsError=true",
+      "--setup",
+      "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-pure-corner-readout-candidate/setups/PureCornerReadout.json",
+      "-o",
+      "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-pure-corner-readout-candidate/runtime/PureCornerReadout/20261206T141955/output.olean",
+      "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-pure-corner-readout-candidate/src/MUB6Joint/PureCornerReadout.lean"
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-403110-0cf2fe96.scope",
+    "identity": {
+      "direct": {
+        "Lean.Util.CollectAxioms": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.ir": "a48c914cd4564600672f4f2cc4144c490110b380bdfd382f2f0531b34f61cea0",
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.ir.sig": "7dea9ebc933615af5dc483d84194d4eb0e65b4d954152e6555736a703d0249b6",
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean.private": "0b26611019b6435dbd68404a15145f8e4ee5371d184cd4bbf758d34814d6e5aa",
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean.server": "a66c0e10365f3766ecbb3ed73d47d8dc97c9323b884015a98d0d1682d7efa2e1"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.ir": "a2a819ab866807617fb5ba33cae808e40319cd5ab2ac700591a2000c1c8bb82f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.ir.sig": "c43554f6c50751de5d1e1904b4c71bb9fb74ca0cdbdf7cc1e5b49211667db0dd",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean": "6491d6e8b676865d70a5774de69c7b44b504a6f7115c62df03a5f20855899ccf",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean.private": "3b31f0b5cb0a6e18457feff9cfddd63b94f35e868c423ca8861d7a8f821fbc5d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean.server": "6be2587fb760c440964f435a50f128173123eb62bc38e2a4f3d1623196dbdf07"
+        },
+        "Mathlib.Data.Fin.Tuple.Basic": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.ir": "c6840a9133a6744b6de4b27b9b6a52c3ec10c7b7a0c3debb7e80621c2711c495",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.ir.sig": "fde3787e91a854d9780d28f63f418c2c595e05fbdc9a24f3e990002876702189",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.olean": "aca43817142f6191d0dc23e9249de92423d34427df4975619a4e28ffd64f9667",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.olean.private": "6b3fc12ce0c9c09fa70308e6ee5a47f6d4e51ec16d5837903d661a3171fe9af2",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.olean.server": "48ea0c4d11f6b6c83897fe7a5d114648698b72b90a8782d69509efdaa85a85b3"
+        },
+        "Mathlib.Data.Fin.VecNotation": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.ir": "b6f6ab6d3ae6dd132d3101fcac151c3ed14d367c5407875cd9e15e65ed3cbba8",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.ir.sig": "47b6f3e110ece85aec59021fd42bdaf4242531e5910a17405859a4feb376ac74",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.olean": "9fc95268da7ea2d47e487330de6a34f5f55821e6b2204fdf7156d823503d4786",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.olean.private": "cb3f7f7aa17e628cddd5a13ea3924c80df2b3c38d775aa5c3803231e61a67bc9",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.olean.server": "9411acce27a44b905434212fb310b7a419bfbeee1ead969887d38a0e6589b05f"
+        },
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.ir": "68a3c59c8fc14d81fb6b3bb66fa74c513a8ff91179fa4fa3f1fda08ce9e3d243",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.ir.sig": "a1bf358719944dae9829c6ade59be3e4e69820dcc19bfb77eb3a472f5732bdcb",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.olean": "517523c270ff3a51a4d926128e28bf4a0e5ce9358548ef27e656a47582212e30",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.olean.private": "dea75d4767139040cd4304189451b108a5cf6f17eb6705de12f298fc221b3e85",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.olean.server": "e6a30a9a5df25d4d8070d49efea37c12f4979656d447031962532bdf52400d5b"
+        },
+        "Mathlib.Logic.Equiv.Fin.Basic": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.ir": "dbc392d489b9957e005ae7c83200c54c5bf1089b6fbdaf3c46dad25d19f0f943",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.ir.sig": "e7353eff7e6e57c83621d5740b4d0db9a4942e792aaeedf628e05705ef6c41d2",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.olean": "e2c6de100103673af71a5a3a1c6736873d309a458d6d946224874b6770684f32",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.olean.private": "eb43a62f7c268bd3ffff7260b5ab000aad369edaf02bdb85220f4ae37a75ac7f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.olean.server": "52a65d8c9010288867458651071337506eeca3896514e2de2793cd9af6586a67"
+        },
+        "Mathlib.Tactic.Abel": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.ir": "a71abd7e3f231c03977db12f4f7f281b1dbea219d5fe1f56e4f7fb8baee3b6d4",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.ir.sig": "08e055fc895a520e63ad640029c80819e0c323bd3245098d066f765bc6908c6a",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean": "ce7524e23547ec9e23410788c632bd442c842b393bdaf2ef4f61f4acf94c441d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.private": "d602e04607de46b0d6fee72f1db538df3b817bea305fe2b1ccfb5e069fe808b3",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.server": "f401d38a71e165fa26eb20fc362f432d663356c201fe2a94bb3609e2e4b2432d"
+        },
+        "Mathlib.Tactic.FinCases": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086"
+        },
+        "Mathlib.Tactic.Ring": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir": "815ab12b50792c67a2d939ee975431e596d53ff146e33af3e89df2318f49791a",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir.sig": "35c95e5832ada6e47b4b29c1bba49a409fdd479df75b29bae9ccb5c4efefc82d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private": "dbbb276d7fe776829e6ce7e41554a36ce52bbbb11d48d2c35a167a5d42ff4051",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server": "05df02c5243ff646f2ec87da2117c4f30f9fb9d5fc39007285827214d75b49eb"
+        }
+      },
+      "locks": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/lake-manifest.json": "c90f8641fe8c6ebbdfa98ccb3fe2529de35cab841adae868675103667ba26165",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/lake-manifest.json": "e3212c8d273aeab6d5cc08ba1119d34580e5beb3488a6a353d0fca22d7354bca",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "map_sha256": "cbb5878ff05dc56b8525c3ef9ec99a13e9ddb8a90fa0e1e2e31ff47cb53f3b36",
+      "setup_sha256": "ed99f8cfc5c4c1307e0252c55d7ca18647b4c4a0538299ad846fc1868bf2d63e",
+      "source_sha256": "5a63b7ea15e26f39056c06e5ca3a3550bf29ff59ae8a86a56d18e3d05a10c80f"
+    },
+    "log_sha256": "48ca7df99989f4f0ba21809d2223099968736457f8673570a43f0220629c5712",
+    "memory_max": "4294967296",
+    "module": "MUB6Joint.PureCornerReadout",
+    "object_sha256": "9bd4f964194e100edea149598cea9ce13ef9381e82180a8eb60f0a6ab9ff6b93",
+    "opened_direct": {
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean": "6491d6e8b676865d70a5774de69c7b44b504a6f7115c62df03a5f20855899ccf",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/Tuple/Basic.olean": "aca43817142f6191d0dc23e9249de92423d34427df4975619a4e28ffd64f9667",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Fin/VecNotation.olean": "9fc95268da7ea2d47e487330de6a34f5f55821e6b2204fdf7156d823503d4786",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.olean": "517523c270ff3a51a4d926128e28bf4a0e5ce9358548ef27e656a47582212e30",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Logic/Equiv/Fin/Basic.olean": "e2c6de100103673af71a5a3a1c6736873d309a458d6d946224874b6770684f32",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean": "ce7524e23547ec9e23410788c632bd442c842b393bdaf2ef4f61f4acf94c441d",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+      "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e"
+    },
+    "opened_research": {},
+    "returncode": 0,
+    "time": "wall=22.22 user=14.08 sys=6.43 peak_KiB=2638752 exit=0\n"
+  },
+  "axioms": "'MUB6Joint.PureCorner.projected_normal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "archive": "generic-pure-original-corner-readout-kernel-20261206.tar.gz",
+  "archive_sha256": "72839e49e9c40cebdc91a370ac1890e73e83bcb840a13fa434d347820343676e"
+}

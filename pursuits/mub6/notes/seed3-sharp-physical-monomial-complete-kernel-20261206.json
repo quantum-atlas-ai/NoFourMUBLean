@@ -1,0 +1,732 @@
+{
+  "scope": "all 90 actual physical per-monomial amplitude, velocity, curvature, normal bounds, exact source inputs; actual analytic weighted jet consumers separate",
+  "process_return": 0,
+  "module_count": 35,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_archive": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-physical-monomial-complete-sources-20261206.tar.gz",
+  "archive_sha256": "6d9b90df7707089bb2b54338aa0d32632ee6ed2b9db9eb7463647104c87319e4",
+  "manifest_sha256": "11f33ff855618bfb3e632dcc20e3678a7e7615a57f8ead6872f837b6bb449271",
+  "modules": {
+    "Budget": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Budget",
+      "source_sha256": "25034ae9185f2bcd871c8a0dc459771ce3a0f103715b59d97ed10e0779c74f2b",
+      "deps": [],
+      "identity": {
+        "source": "25034ae9185f2bcd871c8a0dc459771ce3a0f103715b59d97ed10e0779c74f2b",
+        "setup": "12d5cb25d44839a83dc5b9873f2c1c355e9e274a1fbe9e04a0da7621b3b2eeaa",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {}
+      },
+      "object": "06e27d7a586910026118d43a0271ab01431af54213c0cf0520d2ba97690b3d31",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=13.03 peak_KiB=3351124 exit=0\n",
+      "actual_return": 0
+    },
+    "CurvatureData": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.CurvatureData",
+      "source_sha256": "c9a5596644c138dd07b476a0bc398e3c3c029d024027dcbb9c28ffd3783bf344",
+      "deps": [
+        "Budget"
+      ],
+      "identity": {
+        "source": "c9a5596644c138dd07b476a0bc398e3c3c029d024027dcbb9c28ffd3783bf344",
+        "setup": "1a3872e1872927e4ec0294cc693042aa338be1c54309964eae40155e225bfa06",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "Budget": "06e27d7a586910026118d43a0271ab01431af54213c0cf0520d2ba97690b3d31"
+        }
+      },
+      "object": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=11.53 peak_KiB=3185616 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric00": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric00",
+      "source_sha256": "2c23979514d6a0baf99951827eea333371691d6b6a95feb65ecf51bdbe11d4a6",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "2c23979514d6a0baf99951827eea333371691d6b6a95feb65ecf51bdbe11d4a6",
+        "setup": "be0df5800e4e632372d8678c7ad5d0637144c11e9fe36b4ef36a9fb4093bc7a8",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "60466c2726bb616b5e0c5789f565a625115bae4e3069541f4c6e6949f3bf6fcc",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.53 peak_KiB=3097588 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric01": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric01",
+      "source_sha256": "a1b67ad672adadca70105b4e72ec4b4df9c22d500b83b3e868df21264050f42a",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "a1b67ad672adadca70105b4e72ec4b4df9c22d500b83b3e868df21264050f42a",
+        "setup": "2b38f8cf4a95494217da76a0c6a9ccc04e7efb415d0e9ae16db1b879a85b4643",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "eb7ad4f7b1d0eca5cb987e9e9d45b73a80c925d962f15401e618ef1011c1ce60",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.14 peak_KiB=3097500 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric02": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric02",
+      "source_sha256": "cdb1f3dbc30707f050450903332ea8c1ece134795ebe58f4cf9311f64acbe596",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "cdb1f3dbc30707f050450903332ea8c1ece134795ebe58f4cf9311f64acbe596",
+        "setup": "d4ff99489179603f49aa40567dbdc2b69c45aaa19af72d20916c36cab314c7b6",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "3b314dc12f2760606f243ed746e46b1f9dd070e1e9f185d618eee26326c89408",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.75 peak_KiB=3098028 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric03": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric03",
+      "source_sha256": "1eedb2b2c73fa329e815d45f8ff0cdceb4c14658d2f54ffc863d6dc08fd2b9d5",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "1eedb2b2c73fa329e815d45f8ff0cdceb4c14658d2f54ffc863d6dc08fd2b9d5",
+        "setup": "494e68aac0e3b5e70658d4a752285369639aed8ce8f17d087a5e15d0bc28d494",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "7b3dc9cd161f18073707385366b96bfa9ef1ad1ad899593cdb31e18b603a6783",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.45 peak_KiB=3104584 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric04": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric04",
+      "source_sha256": "05053db33968b452cb7e4743380843b16537ee8d8dc673b5d6446e5fdf64fb0e",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "05053db33968b452cb7e4743380843b16537ee8d8dc673b5d6446e5fdf64fb0e",
+        "setup": "7f5062de69bacf67f92d3156c795dfc4b98da00662650074ed793e0601f8ec71",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "d22dc741f612de6a0a245caeac6ba06f0548cfbb18fe3916b8114630a0b79356",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.40 peak_KiB=3118616 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric05": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric05",
+      "source_sha256": "6eb4bbb214646325fc9c25aabb7107fa90b4007b040cddfca378451312d21bfc",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "6eb4bbb214646325fc9c25aabb7107fa90b4007b040cddfca378451312d21bfc",
+        "setup": "7be4d0bd97fe736ddcfd748b4997698b9fd783fb9828e3a3da5222da55b0a42a",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "60b533d10449291733373934b1af533f184fb993c43466b889660fb1ad8c3a94",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.03 peak_KiB=3121248 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric06": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric06",
+      "source_sha256": "ca8ea874484c9042c929332b569b13957245a3d851e159ccd2f547b2d0b554fc",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "ca8ea874484c9042c929332b569b13957245a3d851e159ccd2f547b2d0b554fc",
+        "setup": "11f626c48e6350ce1ff60c696140ac83cce2858a799c936c8efa913692e42cd0",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "9c699fa9744161258d88276b1557f6820231d15c1b5160fca92bcd8fc8cad1b4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.51 peak_KiB=3115548 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric07": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric07",
+      "source_sha256": "f53995a75e438955fe07e4fddd661818317988eda21df1e5f77317b0dc2f5ea2",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "f53995a75e438955fe07e4fddd661818317988eda21df1e5f77317b0dc2f5ea2",
+        "setup": "5e26518f8d9f0600cd3da1e698b0d9b111e96f6c75d75704ac4c39f549078a58",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "effe3be9f1d66234897d0d470adce43296fb40b0bcffac081c5b6aefaa1d52c9",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.78 peak_KiB=3107704 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric08": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric08",
+      "source_sha256": "47819701236a47825aa38d2749b58a229f814ddda4cb1f874c61d9921de12d4f",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "47819701236a47825aa38d2749b58a229f814ddda4cb1f874c61d9921de12d4f",
+        "setup": "bad4557d872c1f07ce9a1152dfba66d5d0e88238020904b734a2c1d7187d8a80",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "237005aa113e0510aadb0839e52017ca9999ecea39b50beb7ba129477a694fa7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.95 peak_KiB=3106900 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric09": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric09",
+      "source_sha256": "d8899595a47e07a70131c7d0bdd0b935224df0200a8439fd895ff21e0716e984",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "d8899595a47e07a70131c7d0bdd0b935224df0200a8439fd895ff21e0716e984",
+        "setup": "91fecba9311ba6e846858c263a494dcfefacd6bc84e42f0cf620653178034091",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "a7f36295e8ae70967c65ff4e11c4433138ac7eb0b5312be99597dba25a282204",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.92 peak_KiB=3107292 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric10": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric10",
+      "source_sha256": "7619665c4c3febb6b23f9485698d34febebcf2c184d758ade4201c5e416ae77b",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "7619665c4c3febb6b23f9485698d34febebcf2c184d758ade4201c5e416ae77b",
+        "setup": "0ad735fc5ffae0f1fa289f9f5e8229c7aaf9d935a029051d860ebd971cdbc199",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "2cca16df41afca9658b70cb8fccfa9000c809ca102f5c158b3d96d99579df07b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.55 peak_KiB=3111792 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric11": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric11",
+      "source_sha256": "21e93fa21d1833a7ba911cbfb034969b31c50a4ff158c4ac94d7a557d0123e41",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "21e93fa21d1833a7ba911cbfb034969b31c50a4ff158c4ac94d7a557d0123e41",
+        "setup": "62c5748c6fba307a190665d7905d60b7efcdc96834a3bdc07b38d884a630d54d",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "184fff2e8f6e85e1710cd15de9c678fa2c01e2b8891cd1ce8b577fff67197144",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.86 peak_KiB=3127740 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric12": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric12",
+      "source_sha256": "6646b9f13627799d9f75a13013f3bbcee4d77232d319aee55fd87737fb13274b",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "6646b9f13627799d9f75a13013f3bbcee4d77232d319aee55fd87737fb13274b",
+        "setup": "f8b015b865a65ad629c27e6873cf22bce750830f2218d2929b9ec0b3bffcfccc",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "0b8893c88341ed43fe01a2b6c373a05be8c8d132873337d7e457d0ad342db9ac",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.58 peak_KiB=3128964 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric13": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric13",
+      "source_sha256": "10947d6261fc023166b1328085311c4a9da7b5a779ea9fe6a7d054628d938200",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "10947d6261fc023166b1328085311c4a9da7b5a779ea9fe6a7d054628d938200",
+        "setup": "8b7bc098da41c18a0655b8d48ec7645e60e2702d0f3c8fc2ff1d7bd00480ef69",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "65e1c5e792dd4f3ff60887d3906bbbb6bf5309f05c52589863379f3769b56cad",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.33 peak_KiB=3111892 exit=0\n",
+      "actual_return": 0
+    },
+    "Numeric14": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Numeric14",
+      "source_sha256": "2bf9d9b866f399f1f520bf37ad5ae4cb3ba9a8c786085ff171d34a21c9cb3926",
+      "deps": [
+        "CurvatureData"
+      ],
+      "identity": {
+        "source": "2bf9d9b866f399f1f520bf37ad5ae4cb3ba9a8c786085ff171d34a21c9cb3926",
+        "setup": "afcf5060b5a8be5bede8df4e1aad2c0eedba2abb774f17116af188251aa07250",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "CurvatureData": "af1c016ef14748d51762226c7e4f4dc175db8244de43700006c983c13bac392b"
+        }
+      },
+      "object": "c5978d5fc79a0ad930143ac6f6a8a01513fa2b7bc55d9aa082302707787abccf",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.70 peak_KiB=3122044 exit=0\n",
+      "actual_return": 0
+    },
+    "CurvatureNumeric": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.CurvatureNumeric",
+      "source_sha256": "d02de97bb88ca3ce130d20b71c8a418dea270b541522618de270329a6aa7af70",
+      "deps": [
+        "Numeric00",
+        "Numeric01",
+        "Numeric02",
+        "Numeric03",
+        "Numeric04",
+        "Numeric05",
+        "Numeric06",
+        "Numeric07",
+        "Numeric08",
+        "Numeric09",
+        "Numeric10",
+        "Numeric11",
+        "Numeric12",
+        "Numeric13",
+        "Numeric14"
+      ],
+      "identity": {
+        "source": "d02de97bb88ca3ce130d20b71c8a418dea270b541522618de270329a6aa7af70",
+        "setup": "475d244c01e2cc462b54129050bab93b6ac9f27fdd5cb09f76d42199d2b925ce",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "deps": {
+          "Numeric00": "60466c2726bb616b5e0c5789f565a625115bae4e3069541f4c6e6949f3bf6fcc",
+          "Numeric01": "eb7ad4f7b1d0eca5cb987e9e9d45b73a80c925d962f15401e618ef1011c1ce60",
+          "Numeric02": "3b314dc12f2760606f243ed746e46b1f9dd070e1e9f185d618eee26326c89408",
+          "Numeric03": "7b3dc9cd161f18073707385366b96bfa9ef1ad1ad899593cdb31e18b603a6783",
+          "Numeric04": "d22dc741f612de6a0a245caeac6ba06f0548cfbb18fe3916b8114630a0b79356",
+          "Numeric05": "60b533d10449291733373934b1af533f184fb993c43466b889660fb1ad8c3a94",
+          "Numeric06": "9c699fa9744161258d88276b1557f6820231d15c1b5160fca92bcd8fc8cad1b4",
+          "Numeric07": "effe3be9f1d66234897d0d470adce43296fb40b0bcffac081c5b6aefaa1d52c9",
+          "Numeric08": "237005aa113e0510aadb0839e52017ca9999ecea39b50beb7ba129477a694fa7",
+          "Numeric09": "a7f36295e8ae70967c65ff4e11c4433138ac7eb0b5312be99597dba25a282204",
+          "Numeric10": "2cca16df41afca9658b70cb8fccfa9000c809ca102f5c158b3d96d99579df07b",
+          "Numeric11": "184fff2e8f6e85e1710cd15de9c678fa2c01e2b8891cd1ce8b577fff67197144",
+          "Numeric12": "0b8893c88341ed43fe01a2b6c373a05be8c8d132873337d7e457d0ad342db9ac",
+          "Numeric13": "65e1c5e792dd4f3ff60887d3906bbbb6bf5309f05c52589863379f3769b56cad",
+          "Numeric14": "c5978d5fc79a0ad930143ac6f6a8a01513fa2b7bc55d9aa082302707787abccf"
+        }
+      },
+      "object": "61c7692e3a3710a61f0261ed952a2f779280fee8e3029d6ff9249bcfa34e321f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.27 peak_KiB=3110584 exit=0\n",
+      "actual_return": 0
+    },
+    "PhysicalCheck": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.PhysicalCheck",
+      "source_sha256": "400cfa33c8b0158fc56cdf4f71983712ff82ee731caabb8d2403093eda19869e",
+      "deps": [
+        "CurvatureNumeric"
+      ],
+      "identity": {
+        "source": "400cfa33c8b0158fc56cdf4f71983712ff82ee731caabb8d2403093eda19869e",
+        "setup": "6a3b06a6752e98d9d1f3f1b826c2d0e119ba3f77b1430d118e3fa7917e002e12",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "CurvatureNumeric": "61c7692e3a3710a61f0261ed952a2f779280fee8e3029d6ff9249bcfa34e321f"
+        }
+      },
+      "object": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.58 peak_KiB=3143696 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical00": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical00",
+      "source_sha256": "3d5559c90ef53101eebddf16c0fd06d9614113dd56b41c751850a8bbf7b6298d",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "3d5559c90ef53101eebddf16c0fd06d9614113dd56b41c751850a8bbf7b6298d",
+        "setup": "f0852131d848fe962d3d80a820a1719f8bc48c0edbd6322462e1cc91be08118b",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "bc5a94068066b8d15cf89b8abd4b29cfaea8c8de5e86e1f102261fc6c153f34e",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.71 peak_KiB=3602076 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical01": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical01",
+      "source_sha256": "9f92181b33dda9737a099b861a64cf57a334a5fdace49350d4858172f944bacc",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "9f92181b33dda9737a099b861a64cf57a334a5fdace49350d4858172f944bacc",
+        "setup": "edc8ccf19cc8ca55d5916b353f911c4ea848ddd1c554055f16fa1a2e44fd045b",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "00819b19f0f455829ab3461d36b56a3ba1996f0c1ccc1da208758770e7411da0",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.86 peak_KiB=3610684 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical02": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical02",
+      "source_sha256": "dd6bcbc3a2af47305d7d6f6976042842bc23308930afe16ef50d674bd570d074",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "dd6bcbc3a2af47305d7d6f6976042842bc23308930afe16ef50d674bd570d074",
+        "setup": "22e933c95cc939cde9ef3aba78afdfc66dbcd14fc5bd675d61251bdaa51c372c",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "a2d07617fc880e42b9c17fbc4edf80be866205eca1c37f7f74207d3750a5c7c1",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.46 peak_KiB=3617672 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical03": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical03",
+      "source_sha256": "ca2f5e9089d4c6e6eda7654f3d046e60f55d5ce63bf6fbdb9bf27a244f045e53",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "ca2f5e9089d4c6e6eda7654f3d046e60f55d5ce63bf6fbdb9bf27a244f045e53",
+        "setup": "4d130262438e6e8eecf4a5d9903a0d582651e5ce9a5f75185efe892e1de18584",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "c76c88c02a27c8b95c5db54d46fa8510b4350aafc9f999ac12e4ce1f3676520a",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.64 peak_KiB=3630904 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical04": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical04",
+      "source_sha256": "d25bcef6323167fefec905e2f7454147329084757b884c6c7fb5d0a51209cfd0",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "d25bcef6323167fefec905e2f7454147329084757b884c6c7fb5d0a51209cfd0",
+        "setup": "7d67d6acacfa589f439e3bf8ed1dca7ad57d73c4897ab099ac7b132df35a8004",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "099b56ab9a55aa73c18f9242efb845a522ab5f83230b834259a7b911aaa6888b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=11.33 peak_KiB=3641120 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical05": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical05",
+      "source_sha256": "2c394949ee996bc11fc315c137a93fd4364ff3d92e6e1422c1b94015b823f95f",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "2c394949ee996bc11fc315c137a93fd4364ff3d92e6e1422c1b94015b823f95f",
+        "setup": "b10fe99c08e0879062d9129aa2bb629a7126e17b89da4c67172e3e5b5da70779",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "8b3337f407a527ecd2ac3129fda179e5ea104a628526737a9b95f0afa8d3de1d",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=11.15 peak_KiB=3635440 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical06": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical06",
+      "source_sha256": "15011aefac1d6259469f3f5e3e4e8b393c8f1286d969bd6befc760d2ad53f652",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "15011aefac1d6259469f3f5e3e4e8b393c8f1286d969bd6befc760d2ad53f652",
+        "setup": "14dcfab28db6e67779ac07140e9772e939078b37e262e53051932f1cd745bf73",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "f6b66ef197438b21d77c7757bb938740758ddca9cca0bc73981addaa9bd38f89",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.95 peak_KiB=3647296 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical07": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical07",
+      "source_sha256": "62b78aded33a0d3e1930e4757d36768e6fb7670acf749d200dab41e69395a336",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "62b78aded33a0d3e1930e4757d36768e6fb7670acf749d200dab41e69395a336",
+        "setup": "0fd602eee294b39ab4c6f9f13eadf4d6011240a97277d4eb529126be52077679",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "4e2925ae0608e3b21af6d7bf0cb6bb85ad082aa31a4083e136e19ef41b18dfe2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.14 peak_KiB=3653860 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical08": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical08",
+      "source_sha256": "613b3b413e189da7a9f7e68726a91c68c26fbea7c3c157775c9690b9cd2403d3",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "613b3b413e189da7a9f7e68726a91c68c26fbea7c3c157775c9690b9cd2403d3",
+        "setup": "a59d3a28ee257688e99d38f598239806eee73a6d22e21b3af5b61ca685a001b5",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "29b9a4ed17fce7355a55815c37139c5813afe8e4611b0dd6a568240011b87706",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.95 peak_KiB=3606768 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical09": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical09",
+      "source_sha256": "d3d6b3c0ea8a9e2c4db3ed567f19eefc9e58bf89593f6b440a0f932603ff0b59",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "d3d6b3c0ea8a9e2c4db3ed567f19eefc9e58bf89593f6b440a0f932603ff0b59",
+        "setup": "7acbe6b76cf98b2a7e98e5a8943f3c95ce2904055b4a3be4aaab3d7a6c192541",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "1bd28209e3abb2ec2665dc06c26704df40cfaee2050d6f6b56a539c2c4881078",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.80 peak_KiB=3666552 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical10": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical10",
+      "source_sha256": "7659424e43e77ddac8248c59b933ad6d9e0269cc13f9f982633c52523d2b04a4",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "7659424e43e77ddac8248c59b933ad6d9e0269cc13f9f982633c52523d2b04a4",
+        "setup": "c502e06a366635a1e5f47f01755cb69c8ad8f118116805ddeb5d86e79489e62a",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "5a6c38b3ba177c147e03e463124e9f8608b1a1778349b38ccbc03ddd30edb91a",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.63 peak_KiB=3675336 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical11": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical11",
+      "source_sha256": "58e6d2bb2abd6f2185149d5f86004113a17e556b4eda416b6a64eea3dc75f088",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "58e6d2bb2abd6f2185149d5f86004113a17e556b4eda416b6a64eea3dc75f088",
+        "setup": "72b866577afcc58244ca119b5468ed00a7d607e0e974ef69edf13661f532a376",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "7f934cf30535b9f832c0e72f9c9bef49382752e267435dda7e6ba3fed4ebcdca",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=12.60 peak_KiB=3683700 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical12": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical12",
+      "source_sha256": "d81adbf86ea1ecc30933a6d92b907cff465e730ff0f8aa84edaa531d2d3502d0",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "d81adbf86ea1ecc30933a6d92b907cff465e730ff0f8aa84edaa531d2d3502d0",
+        "setup": "85a03703995116299b4ccf70b8dfa86931b1c8930ee8854ff9880cbf1e03f140",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "a66ea4e61c13cee586f9d0f6781a916631ca0b1ef24e29a43f7ab46887e7fa60",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.78 peak_KiB=3685740 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical13": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical13",
+      "source_sha256": "c0e8a6998f2c8836467756ee9dbbc814b7c28a934fd214dd2c494dcaca589831",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "c0e8a6998f2c8836467756ee9dbbc814b7c28a934fd214dd2c494dcaca589831",
+        "setup": "42052ad4e54d27deb7ca09e07e448e50709bce77454a7e85d38bd7e8d230d365",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "07b954187a602815624572be9dd2c0ab8569af61ff83882d3f8602d931798bd4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.62 peak_KiB=3697328 exit=0\n",
+      "actual_return": 0
+    },
+    "Physical14": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial.Physical14",
+      "source_sha256": "95c914e4c34b6e1c17203364c9c568d6291f260efb16f0859630dc39248d4f7a",
+      "deps": [
+        "PhysicalCheck"
+      ],
+      "identity": {
+        "source": "95c914e4c34b6e1c17203364c9c568d6291f260efb16f0859630dc39248d4f7a",
+        "setup": "e140da0a4aa204c50edebce5e190b6c2f6cacb00b9e8e608ab4fd3e4c901d0ed",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "PhysicalCheck": "152f7e5f53a4d863b8e6c0e1e80981b164073b42f49fcf61e1514fa951bb62bf"
+        }
+      },
+      "object": "d344fbc975d29644015eedc48bab5c9db733a19f018856b09adf880a4910b61b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=11.51 peak_KiB=3703376 exit=0\n",
+      "actual_return": 0
+    },
+    "Final": {
+      "module": "MUB6Joint.Seed3SharpPhysicalMonomial",
+      "source_sha256": "d0a33cd5ab178f55fec15e945cd3c3e29d2c5c7c5cc6ee812f365dcfd1b1efc8",
+      "deps": [
+        "Physical00",
+        "Physical01",
+        "Physical02",
+        "Physical03",
+        "Physical04",
+        "Physical05",
+        "Physical06",
+        "Physical07",
+        "Physical08",
+        "Physical09",
+        "Physical10",
+        "Physical11",
+        "Physical12",
+        "Physical13",
+        "Physical14"
+      ],
+      "identity": {
+        "source": "d0a33cd5ab178f55fec15e945cd3c3e29d2c5c7c5cc6ee812f365dcfd1b1efc8",
+        "setup": "22347644ca0667702d088b4a9eaf1942f51a609a7199f0eca711a5c415394de1",
+        "base": "88f6932b7e56bb1dc3e82df299deb7d1cbdd6910e3f6bacacee7e449f32f5115",
+        "deps": {
+          "Physical00": "bc5a94068066b8d15cf89b8abd4b29cfaea8c8de5e86e1f102261fc6c153f34e",
+          "Physical01": "00819b19f0f455829ab3461d36b56a3ba1996f0c1ccc1da208758770e7411da0",
+          "Physical02": "a2d07617fc880e42b9c17fbc4edf80be866205eca1c37f7f74207d3750a5c7c1",
+          "Physical03": "c76c88c02a27c8b95c5db54d46fa8510b4350aafc9f999ac12e4ce1f3676520a",
+          "Physical04": "099b56ab9a55aa73c18f9242efb845a522ab5f83230b834259a7b911aaa6888b",
+          "Physical05": "8b3337f407a527ecd2ac3129fda179e5ea104a628526737a9b95f0afa8d3de1d",
+          "Physical06": "f6b66ef197438b21d77c7757bb938740758ddca9cca0bc73981addaa9bd38f89",
+          "Physical07": "4e2925ae0608e3b21af6d7bf0cb6bb85ad082aa31a4083e136e19ef41b18dfe2",
+          "Physical08": "29b9a4ed17fce7355a55815c37139c5813afe8e4611b0dd6a568240011b87706",
+          "Physical09": "1bd28209e3abb2ec2665dc06c26704df40cfaee2050d6f6b56a539c2c4881078",
+          "Physical10": "5a6c38b3ba177c147e03e463124e9f8608b1a1778349b38ccbc03ddd30edb91a",
+          "Physical11": "7f934cf30535b9f832c0e72f9c9bef49382752e267435dda7e6ba3fed4ebcdca",
+          "Physical12": "a66ea4e61c13cee586f9d0f6781a916631ca0b1ef24e29a43f7ab46887e7fa60",
+          "Physical13": "07b954187a602815624572be9dd2c0ab8569af61ff83882d3f8602d931798bd4",
+          "Physical14": "d344fbc975d29644015eedc48bab5c9db733a19f018856b09adf880a4910b61b"
+        }
+      },
+      "object": "ca2799140febdc9fc7a087ba0ae9d799c2ad238b1296a3d158ce5820186d5728",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.74 peak_KiB=3172936 exit=0\n",
+      "actual_return": 0
+    }
+  }
+}

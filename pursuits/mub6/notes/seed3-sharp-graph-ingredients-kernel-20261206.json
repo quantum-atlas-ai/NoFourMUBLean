@@ -1,0 +1,54 @@
+{
+  "scope": "actual original r/tau/n strict Bounds.passes, true original source equation/lineJet binding, actual L3a/L5 monomial directional bounds; final graph still needs actual residual and derivative",
+  "module_count": 3,
+  "modules": {
+    "SharpBudget": {
+      "stem": "SharpBudget",
+      "name": "MUB6Joint.Seed3SharpGraph.Budget",
+      "deps": [],
+      "source_sha256": "c9247d950b6643f103b31f407b32e99c7da44593ce0d369157f697ab4a03ce52",
+      "identity": {
+        "source": "c9247d950b6643f103b31f407b32e99c7da44593ce0d369157f697ab4a03ce52",
+        "setup": "375b2b28d09fcafee68c56257c8311cbb2b7b318ee773257d2532af538886657",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {}
+      },
+      "object": "80b431082c04dd356955cb973902f1f566a429629d3306b90eccc1c5da4e7344",
+      "log": "7dee8e2a0da475357e43102da8016cc4b717ca1c2d364d1949f8133d123fc4ac",
+      "time": "wall=5.48 peak_KiB=3091840 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpSourceCoordinates": {
+      "stem": "SharpSourceCoordinates",
+      "name": "MUB6Joint.SharpSourceCoordinates",
+      "deps": [],
+      "source_sha256": "a0b29df7518e78081cb7e1c7c126582ec6a8dc80396b2e25784aaec05e033a53",
+      "identity": {
+        "source": "a0b29df7518e78081cb7e1c7c126582ec6a8dc80396b2e25784aaec05e033a53",
+        "setup": "9334fcce6ca6444c702837d85f61395b630d27455f8456ac4a9eb53e8775fec6",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {}
+      },
+      "object": "cb47c476102d0206e8b96b5e0f1a13df11afbaa9d1ea5b2168c3ea1fcfc665a2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.33 peak_KiB=3152740 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpSeed3MonomialLine": {
+      "stem": "SharpSeed3MonomialLine",
+      "name": "MUB6Joint.SharpSeed3MonomialLine",
+      "deps": [],
+      "source_sha256": "bc8ca50747aa8c15d3c63696767e26ae70e7a2f911f3acc74e4d7b83b2462056",
+      "identity": {
+        "source": "bc8ca50747aa8c15d3c63696767e26ae70e7a2f911f3acc74e4d7b83b2462056",
+        "setup": "819cb21a1298414566cb592a7b34de7d362824b43984c7579a179f60035efc45",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {}
+      },
+      "object": "f3b13a0311df4da3302d3b3f149ab679224ae329462766eacf32f8d46e6f1284",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.79 peak_KiB=3248988 exit=0\n",
+      "actual_return_code": 0
+    }
+  }
+}

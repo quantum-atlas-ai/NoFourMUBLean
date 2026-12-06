@@ -1,0 +1,70 @@
+{
+  "scope": "Exact source-only finite rational checks for all original seed6/8 T0 (19) and leading T1 (18) caps of 58 total original slots, exact dual pi checks for all 18 leading; remaining true nonleading T1 21. Six private jobs in 2458-role pure T0 lock, with unchanged leading generic source and proposed exact old interface check, 74 independent locator/Valid-NamesCap audit names. No kernel or actual installed transfer completion.",
+  "counts": {
+    "seed6": {
+      "T0": 9,
+      "leading_T1": 8,
+      "nonleading": 7
+    },
+    "seed8": {
+      "T0": 10,
+      "leading_T1": 10,
+      "nonleading": 14
+    }
+  },
+  "byte_exact_regeneration": 22,
+  "source_plan_sha256": "2fc9c0d1f96099137289bf76418a578baf9b82e850b698ba84b39aa87f6cf431",
+  "setup_plan_sha256": "d16205139e467f6d1ce176b6c7afe8b66e2aaca7b3d3a775eb7bb4c6143d9393",
+  "modules": {
+    "RoundedLeadingT1": {
+      "module": "MUB6Joint.Mixed.RoundedLeadingT1",
+      "source_sha256": "aa217141f9b2ac4387c42ec55ce4afcdbce99ea89ec6ad9b6b2fa85cad21bc9a",
+      "setup_sha256": "02b6041237b3823b8ad23692ed91232cd7fd2a9845ea81f741995691186b0a6e",
+      "local": []
+    },
+    "RoundedT0Shard6to7": {
+      "module": "MUB6Joint.Mixed.RoundedT0Shard6to7",
+      "source_sha256": "3eee603a11965c51f281811084632782aab020363e0afe9a92386ba830f28c5b",
+      "setup_sha256": "f3f7f9aeb9a062fffb9a21e8e6894f64dd182b7ada8da4dc2b031a2fd4c3375d",
+      "local": []
+    },
+    "RoundedLeadingT1Shard6to7": {
+      "module": "MUB6Joint.Mixed.RoundedLeadingT1Shard6to7",
+      "source_sha256": "b43842469f2f56e18de39c7e77751cb1ab7b5e2f850a86ea04e0ca40bebc9663",
+      "setup_sha256": "582925939387e22cd16ea34df4d7d13b204824cddf1fef752438e871d1756931",
+      "local": [
+        "RoundedLeadingT1"
+      ]
+    },
+    "RoundedT0Shard8to9": {
+      "module": "MUB6Joint.Mixed.RoundedT0Shard8to9",
+      "source_sha256": "acf143d8d1979de1ea6c3a1a8ecaf4cdf6ca0b15b2d9405791d69472216f82b0",
+      "setup_sha256": "8d850dbe65bed5bdb3f1e48ad6acfbcf513d86bb328e4b95a79a4608d0d5b396",
+      "local": []
+    },
+    "RoundedLeadingT1Shard8to9": {
+      "module": "MUB6Joint.Mixed.RoundedLeadingT1Shard8to9",
+      "source_sha256": "85286475757fd7266567e52ec75e34937467a8d43c9256ea81feb94d657bb339",
+      "setup_sha256": "d1b4f65e37834fbbdb32c49010b08981f003ac7a87dbf35693f207de0e0e4bab",
+      "local": [
+        "RoundedLeadingT1"
+      ]
+    },
+    "Audit": {
+      "module": "MUB6Joint.Seed6Seed8LinearAudit",
+      "source_sha256": "5409c76cf15a0a4330a71d2a8d133beb22dfa2b58ba1da8f7c1276c9fa62dc5c",
+      "setup_sha256": "4986faf956609fa8f1fad4857a78ac2a1c23d61d169eb64802927f4d5b3a802f",
+      "local": [
+        "RoundedLeadingT1",
+        "RoundedT0Shard6to7",
+        "RoundedLeadingT1Shard6to7",
+        "RoundedT0Shard8to9",
+        "RoundedLeadingT1Shard8to9"
+      ]
+    }
+  },
+  "physical_ledger_sha256": "2f3432313daa37980beae0277257285616b98e7466895447bac79b1915c1d354",
+  "archive": "pursuits/mub6/notes/seed6-seed8-all-original-linear-caps-source-20261206.tar.gz",
+  "archive_sha256": "a23874f675dbc363a44a3dc5114e753ec7536c986a9d5ff975975beb2f6b631d",
+  "runner": ".replay/flexgate-development-20261205/seed6-seed8-linear-cap-candidates/run_checked.py"
+}

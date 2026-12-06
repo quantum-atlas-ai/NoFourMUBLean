@@ -1,0 +1,544 @@
+{
+  "audit": {
+    "actual_return": 0,
+    "axioms": "WINDOW_AX [propext]\n",
+    "log": "6259407385d42babc2b8aaff5adbc9b9001010c344fd37c3ac1c23657fe20311",
+    "setup": "c9dc69c40902809937c0cd21a266ffbead64699b1aa830972b0967f56d3f8ba9",
+    "source": "9f8ec0d820ad432b1a4a939811379ba114bfc9c892974fa5b350989af10aa8f4",
+    "time": "wall=1.67 peak_KiB=763000 exit=0\n"
+  },
+  "common": {
+    "MUB6Joint.SeedReplay.Seed0003.Data": {
+      "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+      "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+      "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+      "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+      "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+      "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+      "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+      "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+      "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+    }
+  },
+  "modules": {
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part00": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part00.olean": "09643506b787bcfbf78dc6e3d71a8a9d7627906854c097c803c34fbbe7b20a88"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part01": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part01.olean": "e3715783dc8b27fe152fde0d758d156c98033700769a620f2582b9fe0fc9858c"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part02": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part02.olean": "1a6b8442743d9d9dfe2f6c316156aa4465ead2e54891e5f0cd93a7f042e8bf66"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part03": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part03.olean": "4fed2ecd5f83c25306dbeddafda9752f275876032619bf21f70019781b948299"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part04": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part04.olean": "a62733c1c5f3309e1d88f08f1a1e4350e44906845d2239517e66024d88e7e2a0"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part05": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part05.olean": "3fc667488bd48b0bd7b3a365b2291514dadac28cf87b3f67bbd2c615024969f1"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part06": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part06.olean": "6d95cfb252b9919b73292be95c58781e86718d84459f121a142550e199a63a9d"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part07": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part07.olean": "29cda8f3f718f0a1d1e4a1b340cf139feea859bb6d427fec916b9486c38cfb8a"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part08": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part08.olean": "cac0f52e2059d91e2c4e5fb5220e469cfb9dda329eeb48d3eef5e49cf9af5a91"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part09": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part09.olean": "d32b34f24894899f2ec742973ee0b2d6e6a797c2eaeec1f3a174d1df778bb8ca"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part10": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part10.olean": "dff83a96b3a0c8ffe3addf1ff84b0926aafbf7b863483f35f756c3ce4e5c8e3d"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part11": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Part11.olean": "d67c6333a65a8e0cf3a55e2134dc614019fae8b71d1334a1bb92360d75e63395"
+          }
+        },
+        "setup": "33cea2d173a35b44982b3018eaccf4550b912fd5cceed0f26e13fd11b7c0feec",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "4241fec777c96a296e95f454067cbc426cbc7b53b5700d912eb4679d09a31888"
+      },
+      "log": "964f2984d21d504f9be8efec00d0f290a81116825eb0f9257eec4116696057a1",
+      "object": "aa786ca994d07b3b4d858b331e8bf19b331890138bcf91e994f9d2891c6f8ad1",
+      "time": "wall=0.49 peak_KiB=490028 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158"
+          }
+        },
+        "setup": "5ca460dae89d300f4be7109ae29ea58482e7f8ae621e51ef130138de45613e63",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "412473939656c92cf03f3c41205be5849c146bd2dcd3cb1fd6c5222642cd299e"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb",
+      "time": "wall=4.86 peak_KiB=591516 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part00": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "4a2da62db6a480a24adc3c4a9ffc8e8edbe69ac269f02249cdea585c2b371d26",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "00d55abc44a479914a67ded56faf8c2a7b40bb91cef67f25e1d51cd4d1b6a1e1"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "09643506b787bcfbf78dc6e3d71a8a9d7627906854c097c803c34fbbe7b20a88",
+      "time": "wall=2.67 peak_KiB=695040 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part01": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "4dbaadb8e3a9a9a8c1bbf3c76bd2f2daae05f9346d268fb0b5356b614893c810",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "e815c7fb8f9901f07ee333f528bde7f66636c8f2c890ac88bd0c459beb2627ee"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "e3715783dc8b27fe152fde0d758d156c98033700769a620f2582b9fe0fc9858c",
+      "time": "wall=4.41 peak_KiB=692372 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part02": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "7e8309ba5f18d38e49914f88af7ecf9cfc24d2ff3d6b01daccc8d964511c4fdc",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "bff394f64830863a3bbfa6feb846911bb794107d38ce7af88dc1a268f991fc96"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "1a6b8442743d9d9dfe2f6c316156aa4465ead2e54891e5f0cd93a7f042e8bf66",
+      "time": "wall=5.04 peak_KiB=739308 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part03": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "1d6fd28094325f62498487a7db11c96102ae365e1e0080bc63b10f4c793b7ee8",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "431c4b2b74037cbb7ad951d17e0496b891c69c1fe045092f71e8aa445e19e643"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "4fed2ecd5f83c25306dbeddafda9752f275876032619bf21f70019781b948299",
+      "time": "wall=4.82 peak_KiB=786752 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part04": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "574c9551b7b95f4eaf003f4d0c4eda388825c9b75b842744d01f8dce7280d9e1",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "491d5dd88e218328c7cd0c20c794af55e0ca0819051200448d103351fa8189f9"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "a62733c1c5f3309e1d88f08f1a1e4350e44906845d2239517e66024d88e7e2a0",
+      "time": "wall=4.60 peak_KiB=701132 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part05": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "42b3fe69e16b0d7adc683fe1839270fe491a838eb5b4c11a5f06820d531fea03",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "d81ba8997aa3987ab1663b4e6c52f0bb0c26edc43bca2bb0d4714a278c7a0a2f"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "3fc667488bd48b0bd7b3a365b2291514dadac28cf87b3f67bbd2c615024969f1",
+      "time": "wall=15.58 peak_KiB=1167192 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part06": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "678dcecc5b3324c8a9813688952b340c8d03781eca6b60575173583b331e1aa3",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "4d50ae9de01d3833cc0b52d52a4d0280dba7d3f2940f2550d573a1182e6740cf"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "6d95cfb252b9919b73292be95c58781e86718d84459f121a142550e199a63a9d",
+      "time": "wall=24.92 peak_KiB=1576588 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part07": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "e8c4f023f36c06d2364e79fe1137b30d2f6ec1559146e21501caef2dd3735e6f",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "ad0f7c0b2b3a84cf81a0fa85671b29f0c64e1d8a61c56c014b4656970000df3b"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "29cda8f3f718f0a1d1e4a1b340cf139feea859bb6d427fec916b9486c38cfb8a",
+      "time": "wall=3.99 peak_KiB=692932 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part08": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "9b76867c29b6e57e9426c9cbd347e98d0f86075da50ab208279a4b42d5db9b96",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "a9f33f22285505244ca6fbadc788e9bc6c1b3ef252bcb437f6dc567ac0b5b4df"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "cac0f52e2059d91e2c4e5fb5220e469cfb9dda329eeb48d3eef5e49cf9af5a91",
+      "time": "wall=14.56 peak_KiB=1273132 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part09": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "97f4f84e4fbe6296e584d7f1dfa6dc3ba04031e4ef9b78d0976e5fedc60f4567",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "d9633b0dc003e8356302c5c16d090f0740eae1331ddac248893d8a78c4a2429e"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "d32b34f24894899f2ec742973ee0b2d6e6a797c2eaeec1f3a174d1df778bb8ca",
+      "time": "wall=88.71 peak_KiB=4220668 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part10": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "07d238f1b48684e405691d21e08efb304258a9625f9da8474096c6a5255b12b4",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "728f1d10fd4e20a5de126e7e536d89787b1ff97ff737c4e9afa96f8c360fc642"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "dff83a96b3a0c8ffe3addf1ff84b0926aafbf7b863483f35f756c3ce4e5c8e3d",
+      "time": "wall=2.72 peak_KiB=644416 exit=0\n"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Part11": {
+      "actual_return": 0,
+      "identity": {
+        "common": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": {
+            "object": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+            "receipt": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143",
+            "source": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+            "object": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+            "receipt": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169",
+            "source": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5"
+          },
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+            "object": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+            "receipt": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176",
+            "source": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac"
+          }
+        },
+        "deps": {
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Window0000.Data": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/window-work/0000/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Window0000/Data.olean": "5e1d818093deb14c8b314b725f3f7d4fe3d9c6eff33d2b22cc545afddc7f52bb"
+          }
+        },
+        "setup": "2e5feef67153d356eb8d8cb8516ffc645b8b57af0c7409f15d824d7bb3c20d0d",
+        "slab": "30d2090fa204c25ff09a3bcacbba0f500ab98ef4ac21a546f6374909b19abdc5",
+        "source": "8ec326e91b0df9524e312b27ba838388d6f4d4032b7ac5c2f85a7f76a5665eff"
+      },
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "d67c6333a65a8e0cf3a55e2134dc614019fae8b71d1334a1bb92360d75e63395",
+      "time": "wall=1.98 peak_KiB=619628 exit=0\n"
+    }
+  },
+  "numerics": {
+    "module": "KernelAtlas.SC175Replay.Numerics",
+    "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean",
+    "sha256": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+  },
+  "scope": "actual original window checked with all 12 roots and independent audit",
+  "source_manifest": "97a27acac83e2744b95e35ae587f230dd1229fdaafc25df68444b4b08464256c",
+  "theorem": "NoFourMUBs.KernelAtlas.Seed3Precision96.Window0000.checked",
+  "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+  "module_count": 14,
+  "window": [
+    0,
+    0
+  ],
+  "original_third_roots": 12,
+  "axioms": [
+    "propext"
+  ],
+  "archive": "seed3-window0000-original-kernel-20261206.tar.gz",
+  "archive_sha256": "bd6b655ea75d684b62c90338aeb4fe4028a39cacef5930a52cbf82af74e0d799"
+}

@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "module": "KernelAtlas.Seed2Check.GrownConservative.CrossLane.Through168",
+    "declaration": "NoFourMUBs.KernelAtlas.Seed2Check.GrownConservative.CrossLane.through168",
+    "interval": [
+      0,
+      168
+    ],
+    "ascending_original_pairs": 113148,
+    "physical_rows_remaining": 589,
+    "source_sha256": "c31ddbe33606234df5ba59859f668849cf6516a3e6076c1bdbe5987a20de4790",
+    "forward_sha256": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+    "actual_capture_graph_sha256": "21df1447238835a3f0aa499be1bd214276ee73aa2d3d4b4f3ae0f44ba61a15b7",
+    "optimized_graph_sha256": "414b8ea173098ae70b28fe6d61fc06197763081aa72ddd96836350cfaa229989",
+    "primary_interval": [
+      0,
+      144
+    ],
+    "primary_receipt_sha256": "8d743ea27da96c3815044643559555a47b843eec36a141b1c4ac447aeee13074",
+    "private_interval": [
+      144,
+      168
+    ],
+    "private_receipt_sha256": "e33b0d579f9d5e6b846d9af4e23df42b5b70e2ded0cc2ffc4e96ae93e68bd881",
+    "private_physical_receipt_sha256": "ae3d70f4903392cd768c7597ba7d2c5077807f71e01c02843c1f52834a47e62c",
+    "primary_root_olean_sha256": "b5a1da6fa496f8fdc31e9a8ba1e625ea70d7b61ee1919f8275e4e2d44a0aa2df",
+    "private_root_olean_sha256": "6ad11d26717fc53c25edb775f72ac6f96174ff5f546c02fa480a2b2bc6bfd7e5",
+    "producer_receipt_digests_sha256": "53cca51929bb59b7f7c5691e78bd5ebd417f7f546a8cdf22c5c1717058999f1b",
+    "primary_physical_modules": 1959,
+    "private_physical_modules": 362,
+    "forward_modules": 1044,
+    "extra_shared_roles": 404,
+    "actual_setup_sha256": "8bf9c0d076491b6bb931faf9951446aaffd31769322625825ecbce394f3b65ac"
+  },
+  "object_sha256": "c303b42eb884e9c1fe7d44fb9f3817525ffcd2e0d098809fac7bef63ec624031",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "time": "wall=20.54 peak_KiB=2065184 exit=0",
+  "log_sha256": "8e8856528eaeef4b066329bdf925c197576e24cb1738723a43a1178dbfea97f9",
+  "cgroup": {
+    "membership": "0::/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-572450-9b50db86.scope",
+    "memory.max": "4294967296",
+    "cpu.max": "100000 100000"
+  },
+  "pid": 594509,
+  "preceding_public_source": "seed2-optimized-first144-sources-20261206.tar.gz",
+  "preceding_public_source_sha256": "80c9671d7cf5de7cd869b4e48445f2b28b46eda41b2acf9549e22ebef957992e",
+  "new_sources": "seed2-optimized-rows144-168-sources-20261206.tar.gz",
+  "new_sources_sha256": "96d2205bc1340ac71f4f3d494acfe4f1bdca3e4e7e30c40fc2882669ed0eb7b0",
+  "local_bridge_receipt_sha256": "0ae8ca7648927d7ad496374c5ba272c8e8d8280907c6f5a9a1654fc22c7f9a35"
+}

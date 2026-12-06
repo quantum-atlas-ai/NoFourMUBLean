@@ -1,0 +1,73 @@
+{
+  "scope": "Original 677 selected retained sphere cover records, 4763 official Lean source modules and 677 independent audits. Verified existing 5 actual donors, remaining 672 source and setup only (no new kernel success in this queue). Full original index partition; cross-process locking and partial resume checks.",
+  "original_records": 677,
+  "actual_existing_donor_records": 5,
+  "remaining": 672,
+  "remaining_original_modules": 4738,
+  "remaining_independent_audits": 672,
+  "strict_index": "5 covered; 672 remaining, exit 0",
+  "regression": {
+    "all_exact_dag_source_slots": 5440,
+    "changed_setup_changes_digest": true,
+    "changed_upstream_declaration_rejected": true,
+    "checked_official_records": 677,
+    "duplicate_explicit_id_rejected": true,
+    "lock_released_on_exit": true,
+    "new_kernel_jobs": 0,
+    "record_lock_other_process_different_key": "free",
+    "record_lock_other_process_same_key": "busy",
+    "run_lean": false,
+    "same_original_id_elected_once": true,
+    "skip_completed_before_limit": true,
+    "stable_full_partition_pending_counts": {
+      "1": [
+        672
+      ],
+      "2": [
+        336,
+        336
+      ],
+      "3": [
+        221,
+        225,
+        226
+      ],
+      "4": [
+        169,
+        167,
+        167,
+        169
+      ],
+      "7": [
+        96,
+        95,
+        94,
+        96,
+        97,
+        97,
+        97
+      ]
+    },
+    "unpublished_partial_ignored": true
+  },
+  "source_root": ".replay/flexgate-development-20261205/selected-polar-original-queue-candidate",
+  "files": {
+    "source-plan.json": "34d8a766a11b1f5c36bc4fcafa5895f27864a0eef4c4dcb75088093e43d22ffc",
+    "verified-donors.json": "8c4fb0a4d90bf95055b2529594412370df5436119554480f959bb5166632bd03",
+    "indexes/original-index.json": "f0b4b1c06486bb98ead0037168664a5c64bc7663f3bfceb1562639b77f9ccad7",
+    "regression.json": "0508783aad43bc9d723e836c3ca6d6c7608c7dfccaef5b23b7f5b8ffed79ffad",
+    "setup-recipes.json.gz": "63658ac22ed086d821170418c2afae526c1bd37f8381e4c72d9889ca1362d125",
+    "run.py": "a3e05e7da48b59e715232b84c29b80fd5efdbad44f3b45c48cbe97f69a5af5c0",
+    "corpus.py": "568d7e17216e997df995690f731f63c3cb9f5680a2273c2b999d7a30e9ad0861",
+    "regression.py": "561238a2c699f7ece04899491860be461a17648a58adb12491bad3004390ad27",
+    "recipes.py": "ffcea2eff4e8b2662042cd80571997ed2c35ac5a15da27e7791d6b168a950649",
+    "setup-receipt.json": "7fbe9d40d1967dc4727a3bb9526891c9187cb80a085bf00c80b3b0a2b333d603",
+    "pilot-setup.json": "9a6139e9c85e29a78ceb23230d0fb11bd4bdd188284226ac443e0ab191117742"
+  },
+  "archive": "pursuits/mub6/notes/selected-polar-original-replay-queue-source-20261206.tar.gz",
+  "archive_sha256": "ec51dd10f6abf48c382a3ed32bbd6f237038b3a814b5a59eba039ca6f5f1932c",
+  "next_commands": [
+    "python3 -B run.py run --lane 0 --lanes 2 --limit 1 --memory-mib 4096",
+    "python3 -B run.py run --lane 1 --lanes 2 --limit 1 --memory-mib 4096"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Graph-independent row migration from actual pair checks; no full graph theorem",
+  "source_sha256": "a471fff172f0843551f7ca5f9bce729ad4f6b289225fc1a5318efc68819e0fa3",
+  "olean_sha256": "e0be34ba01a25d8979294fde2d729b8b629d00c655ebdf5613e5774b1f1cdf2c",
+  "setup_sha256": "c8bbbb072d97ca511d7b566e9935f2cea40d193822b3c2fe5c41233c321d97c0",
+  "log": "Running as unit: qatlib-exec-1204983-da28f0ce.scope; invocation ID: 23d2a259d0f94927a5962b8d671e6fed\n'NoFourMUBs.KernelAtlas.Seed2Check.IndependentRows.R000.migrated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed2Check.IndependentRows.R756.migrated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "time": "wall=14.02 peak_KiB=1934628 exit=0\n",
+  "source": "pursuits/mub6/formalization/seed2-physical-row-migration-20261205/Seed2IndependentRows.lean",
+  "rows": [
+    0,
+    756
+  ],
+  "ascending_pairs": 758,
+  "original_pair_receipt": "seed2-physical-rows000-756-kernel-20261205.json",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.Seed2Check.IndependentRows.R000.migrated",
+    "NoFourMUBs.KernelAtlas.Seed2Check.IndependentRows.R756.migrated"
+  ]
+}

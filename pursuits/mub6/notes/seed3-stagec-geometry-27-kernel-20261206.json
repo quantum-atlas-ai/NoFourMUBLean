@@ -1,0 +1,3059 @@
+{
+  "scope": "all 27 actual original Seed3 Stage-C geometry modules, independent import/axiom audits including source_at_published at original physical geometry, still conditional on original 144 window roots; no full local exclusion or rows claimed",
+  "module_count": 27,
+  "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+  "modules": {
+    "MUB6Joint.SeedReplay.Seed0003.Data": {
+      "module": "MUB6Joint.SeedReplay.Seed0003.Data",
+      "identity": {
+        "source_sha256": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5",
+        "setup_sha256": "b520eb95452c33216e875c6fa91e448d5b2f3f3326335ed78aa7f55c3970e9cb",
+        "audit_source_sha256": "ed1d96b45194b18c0e6307e54a02d54d4aa0c712c990951bede84024eea149ab",
+        "audit_setup_sha256": "f317ccfadf0daf53c11ee89d17e869da130063c3a28cb23dcf53c7b314a81a1b",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Check.cfg",
+          "NoFourMUBs.KernelAtlas.Seed3Check.L1",
+          "NoFourMUBs.KernelAtlas.Seed3Check.L2",
+          "NoFourMUBs.KernelAtlas.Seed3Check.L3",
+          "NoFourMUBs.KernelAtlas.Seed3Check.L4",
+          "NoFourMUBs.KernelAtlas.Seed3Check.L5"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.SC175Replay.Numerics": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {}
+      },
+      "actual_direct_candidate_imports": {},
+      "actual_warm_imports": {
+        "KernelAtlas.SC175Replay.Numerics": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/MUB6Joint/SeedReplay/Seed0003/Data.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Data.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/MUB6Joint/SeedReplay/Seed0003/Data.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/MUB6Joint/SeedReplay/Seed0003/Data.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/MUB6Joint/SeedReplay/Seed0003/Data.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Data.olean",
+        "sha256": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean",
+      "olean_sha256": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Check.cfg": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L1": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L3": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L4": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L5": []
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=9.78 user_s=5.01 sys_s=0.77 peak_KiB=573028 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Data.compile.log"
+      },
+      "audit": {
+        "log_sha256": "88eac641cd134b2604da940b7c8baa213096adfcfa552b8f2c1e10cf1ed5d9d5",
+        "time": "wall=2.35 user_s=0.62 sys_s=0.25 peak_KiB=757820 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Data.audit.log"
+      },
+      "started_utc": "2026-12-06T04:55:28.134362+00:00",
+      "completed_utc": "2026-12-06T04:55:40.354648+00:00",
+      "exit": 0
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+      "module": "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent",
+      "identity": {
+        "source_sha256": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac",
+        "setup_sha256": "1efb16ef770f9717b3ba18ed0b7ac5586bd5ac337d4d9c5e2c0ec0b296952bd8",
+        "audit_source_sha256": "b56baa1d6607f3845fd139a5a0d4e800f259b884ef80f5c915c33f2d7c524b93",
+        "audit_setup_sha256": "0cde159f4ee5566683fba5cb21367b0b0aceacd9bcbe1a83af02623ef395591c",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Precision96.tcfg2",
+          "NoFourMUBs.KernelAtlas.Seed3Precision96.t2cfg"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.SC175Replay.Numerics": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.SC175Replay.Numerics": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.olean",
+        "sha256": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.olean",
+      "olean_sha256": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.tcfg2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.t2cfg": []
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=1.03 user_s=0.50 sys_s=0.47 peak_KiB=489572 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.compile.log"
+      },
+      "audit": {
+        "log_sha256": "f73d68e897029b60f57e4a3030b50056e5a2140e0d0e6989b27f3cbbdde40ce8",
+        "time": "wall=1.28 user_s=0.48 sys_s=0.79 peak_KiB=753016 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.audit.log"
+      },
+      "started_utc": "2026-12-06T04:55:40.379484+00:00",
+      "completed_utc": "2026-12-06T04:55:42.713757+00:00",
+      "exit": 0
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+      "module": "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels",
+      "identity": {
+        "source_sha256": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5",
+        "setup_sha256": "cd823ad56ecfc031e2b52f666c7ed5b8d152c8e4be84c619e9f251b60c584b75",
+        "audit_source_sha256": "1dc77ac3b2668fe7ef275d5ef9ccfdfa3fa659a3358c1fca1b3bdf8823addea9",
+        "audit_setup_sha256": "7ed05d8fe448e8559a1c761b35d4c67a1e87c4c45976da972d11a94cae95db36",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Precision96.labs2",
+          "NoFourMUBs.KernelAtlas.Seed3Precision96.labT2"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.SC175Replay.Numerics": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.SC175Replay.Numerics": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean",
+        "sha256": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean",
+      "olean_sha256": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.labs2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.labT2": []
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=12.00 user_s=8.61 sys_s=3.36 peak_KiB=669348 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.compile.log"
+      },
+      "audit": {
+        "log_sha256": "20f08692e5214316380e15dab62e8e6e823d5d57f952e55c9b15167a8bfb3925",
+        "time": "wall=1.12 user_s=0.48 sys_s=0.59 peak_KiB=752688 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.audit.log"
+      },
+      "started_utc": "2026-12-06T04:55:42.715140+00:00",
+      "completed_utc": "2026-12-06T04:55:55.923186+00:00",
+      "exit": 0
+    },
+    "KernelAtlas.Seed3Check.PhysicalPairs.Input": {
+      "module": "KernelAtlas.Seed3Check.PhysicalPairs.Input",
+      "identity": {
+        "source_sha256": "ec8ebf4892d5eb3e91744b83ae23fede2914619451e05d9381a55e61f924f6e2",
+        "setup_sha256": "28bdf92773ea0a8cc7c9261fdeb03925ce56d7202955429270ddc21fb3afe340",
+        "audit_source_sha256": "3b71ea9dc353b94c13b7c61e1be6479f8d1c410aa4b7ccb9802319d8062c29ce",
+        "audit_setup_sha256": "a0d04bc990cc8ccada85bef893e1323c853f3fb835594251f2f9eee10a6e4a4b",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.cfg",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.pq",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tab",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tcfg2",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tq2",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.t2cfg",
+          "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.labs2"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.X.SC175.UpperPairs.Decision": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5f8ccff9ebe1aefa.olean": "1df435be3aadd9ad77727ca8b93fed9ad6e3b3f898cbc4efcf2a967614835ddf"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {}
+      },
+      "actual_direct_candidate_imports": {},
+      "actual_warm_imports": {
+        "KernelAtlas.X.SC175.UpperPairs.Decision": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5f8ccff9ebe1aefa.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/KernelAtlas/Seed3Check/PhysicalPairs/Input.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/KernelAtlas/Seed3Check/PhysicalPairs/Input.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/KernelAtlas/Seed3Check/PhysicalPairs/Input.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/KernelAtlas/Seed3Check/PhysicalPairs/Input.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "sha256": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+      "olean_sha256": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.cfg": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.pq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tcfg2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.tq2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.t2cfg": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.PhysicalPairs.labs2": []
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=12.92 user_s=10.17 sys_s=2.64 peak_KiB=1882428 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/KernelAtlas/Seed3Check/PhysicalPairs/Input.compile.log"
+      },
+      "audit": {
+        "log_sha256": "fb2f20aa7daacfe73b318814656b52d3a4ae700be7a5a345f90f240a055de8d1",
+        "time": "wall=3.55 user_s=1.75 sys_s=1.74 peak_KiB=1809832 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/KernelAtlas/Seed3Check/PhysicalPairs/Input.audit.log"
+      },
+      "started_utc": "2026-12-06T04:55:55.963533+00:00",
+      "completed_utc": "2026-12-06T04:56:12.496280+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.OrdinaryLiteral": {
+      "module": "Seed3Geometry.OrdinaryLiteral",
+      "identity": {
+        "source_sha256": "022f962a4355354427d16eaf48d276863c3c9ed9e7928ae6891629f8fb5bd35c",
+        "setup_sha256": "10177210357894fc290af2b451ea2b7b13194b949293ae843de257f2dd312bb0",
+        "audit_source_sha256": "cfd135aaad085792c0128ac3de0b17487cad0bbd3584e0264de1311fc2c00c08",
+        "audit_setup_sha256": "924bd6cfaf225245945330e0f285cfee7d4e5647adae122c04d7320326158c84",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_0",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_1",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_2",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_0",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_1",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_2",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_0",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_1",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_2",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_0",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_1",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_2",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_00",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_01",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_02",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_03",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_04",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_05",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_06",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_07",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_08",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_09",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_10",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_11",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_12",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_13",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_14",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_15",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_16",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_17",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_18",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_19"
+        ],
+        "warm_input_hashes": {
+          "Init.Data.Rat.Basic": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Init/Data/Rat/Basic.olean": "b707e0bf504fd4f8798b398c7ba33405634c5167d57dcb516a1c601580888951"
+          },
+          "Lean.Elab.Command": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {}
+      },
+      "actual_direct_candidate_imports": {},
+      "actual_warm_imports": {
+        "Init.Data.Rat.Basic": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Init/Data/Rat/Basic.olean"
+          ]
+        ],
+        "Lean.Elab.Command": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/OrdinaryLiteral.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/OrdinaryLiteral.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/OrdinaryLiteral.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/OrdinaryLiteral.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/OrdinaryLiteral.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/OrdinaryLiteral.olean",
+        "sha256": "a464aa95f8a3a29881de63c4373fa95b2c1d528df91f70e90d4455c212c8ed8d"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/OrdinaryLiteral.olean",
+      "olean_sha256": "a464aa95f8a3a29881de63c4373fa95b2c1d528df91f70e90d4455c212c8ed8d",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level0_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level1_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level2_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.level3_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_00": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_01": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_02": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_03": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_04": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_05": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_06": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_07": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_08": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_09": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_10": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_11": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_12": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_13": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_14": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_15": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_16": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_17": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_18": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.OrdinaryLiteral.scalar_19": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=2.91 user_s=1.68 sys_s=1.09 peak_KiB=808752 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/OrdinaryLiteral.compile.log"
+      },
+      "audit": {
+        "log_sha256": "75fde5527ebbca9cce3fc8b3ecdeba8d121079c94982130bb0cd365b5483e0e8",
+        "time": "wall=0.86 user_s=0.53 sys_s=0.32 peak_KiB=760016 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/OrdinaryLiteral.audit.log"
+      },
+      "started_utc": "2026-12-06T04:56:12.497115+00:00",
+      "completed_utc": "2026-12-06T04:56:16.290232+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.BoundOrdinaryParams": {
+      "module": "Seed3Geometry.BoundOrdinaryParams",
+      "identity": {
+        "source_sha256": "6b9371f68928b491d9599d3c9e9693777dd72d907dd03c5f89354ca0d0e7171a",
+        "setup_sha256": "2f4e21f1abf99307b22b641d7db15f41787a50ab04af3c4c560421027b1cabfa",
+        "audit_source_sha256": "19069425994f92d5d391cdb219563ac4782ff39accc71d123240adbc09b9a4a2",
+        "audit_setup_sha256": "db010ebf7e968183ee53686cc9015b1a343fc2e219399b2360072ebcd72b2de7",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.ordinary_parameters"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "Seed3Geometry.OrdinaryLiteral": "a464aa95f8a3a29881de63c4373fa95b2c1d528df91f70e90d4455c212c8ed8d"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "Seed3Geometry.OrdinaryLiteral": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/OrdinaryLiteral.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/BoundOrdinaryParams.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/BoundOrdinaryParams.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/BoundOrdinaryParams.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/BoundOrdinaryParams.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/BoundOrdinaryParams.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/BoundOrdinaryParams.olean",
+        "sha256": "d97e53cf0719ef38ba5da2323e4205925d65af8102e1faa30aeb039b7d2932ca"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/BoundOrdinaryParams.olean",
+      "olean_sha256": "d97e53cf0719ef38ba5da2323e4205925d65af8102e1faa30aeb039b7d2932ca",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.ordinary_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time": "wall=827.80 user_s=7.95 sys_s=16.58 peak_KiB=6735600 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/BoundOrdinaryParams.compile.log"
+      },
+      "audit": {
+        "log_sha256": "b4976a2bde303db82d44ba24156902de9d9e97aa89ee68833e2f072d5645d67b",
+        "time": "wall=11.45 user_s=4.53 sys_s=5.35 peak_KiB=6786020 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/BoundOrdinaryParams.audit.log"
+      },
+      "started_utc": "2026-12-06T04:56:16.290966+00:00",
+      "completed_utc": "2026-12-06T05:10:15.557306+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.OperatorRadii": {
+      "module": "Seed3Geometry.OperatorRadii",
+      "identity": {
+        "source_sha256": "13bd9b3077ee0d07b223a5bbed32a37bff15a081fa0d34292f9e0ae2a093b2aa",
+        "setup_sha256": "cd14aeedba835132b7f4c2f3fad1d762dbd001385ad23311651664d467ebb765",
+        "audit_source_sha256": "35bbf98edcca191467408895d1458553b34d9b3297ad435625703c02c858b84d",
+        "audit_setup_sha256": "d182056c3f3b73d033303ecac47b91d68c36fae4d23e77a6f9e4c75c3ed6d285",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tabN",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.e0q",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.e0OK_",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.source_op",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.rPublished",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.nPublished",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.colPublished",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.fullPublished",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.bounds"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/OperatorRadii.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/OperatorRadii.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/OperatorRadii.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/OperatorRadii.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/OperatorRadii.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/OperatorRadii.olean",
+        "sha256": "9ee374a87358ef26542775a253b2f6342f8440710f06b16efda0a1ea6e91cfb5"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/OperatorRadii.olean",
+      "olean_sha256": "9ee374a87358ef26542775a253b2f6342f8440710f06b16efda0a1ea6e91cfb5",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tabN": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.e0q": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.e0OK_": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.source_op": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.rPublished": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.nPublished": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.colPublished": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.fullPublished": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "59870629b81f5a3f41753f9b6bf288915d59b31ae3a524908357130af080c279",
+        "time": "wall=18.52 user_s=12.44 sys_s=4.49 peak_KiB=6918680 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/OperatorRadii.compile.log"
+      },
+      "audit": {
+        "log_sha256": "2e59653a429c55e476d02cc3111cbb6c6178133f0336ce7c4a8ba5cbe66fb2ee",
+        "time": "wall=7.22 user_s=4.41 sys_s=2.73 peak_KiB=6818936 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/OperatorRadii.audit.log"
+      },
+      "started_utc": "2026-12-06T05:10:15.557942+00:00",
+      "completed_utc": "2026-12-06T05:10:41.316855+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTree1": {
+      "module": "Seed3Geometry.TableTree1",
+      "identity": {
+        "source_sha256": "ba7f5cfe645ce0b6831aa2502736206d7d29235f3bda3c0b10abae9dadb03322",
+        "setup_sha256": "009c6be149a1343d01b92348cdd20ab9eda99205be7492e354655010ec34fae8",
+        "audit_source_sha256": "c2ff9ca3769e267e2767849d6279e9d2feca331678a90e2297ec3886e1936034",
+        "audit_setup_sha256": "c0f12ffb7c1c3397504ad0cc90ab28ef5f772b27b03972d6466834e8f34cb154",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tree1"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTree1.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree1.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTree1.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTree1.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTree1.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree1.olean",
+        "sha256": "bc6113f9f44d1b6adfa07d4f848c1dc007326924058df06fbe8a63b16bf73692"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree1.olean",
+      "olean_sha256": "bc6113f9f44d1b6adfa07d4f848c1dc007326924058df06fbe8a63b16bf73692",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tree1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "aeb23a20c4f43a0c7788ee15c058fd0269cc0e993f16e50e5b3854425b809ab0",
+        "time": "wall=12.50 user_s=8.55 sys_s=3.92 peak_KiB=6871608 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree1.compile.log"
+      },
+      "audit": {
+        "log_sha256": "eff99cf03263d0f59d8194ef1272e1f96ae1ecf23b4535b71d56a8867fc1da28",
+        "time": "wall=9.67 user_s=4.94 sys_s=4.53 peak_KiB=6810836 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree1.audit.log"
+      },
+      "started_utc": "2026-12-06T05:10:41.317785+00:00",
+      "completed_utc": "2026-12-06T05:11:03.503618+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTree2": {
+      "module": "Seed3Geometry.TableTree2",
+      "identity": {
+        "source_sha256": "a5cd83448f2dae3f0d0aafed799793fe1e4ae08aa666266b7187931b97db66da",
+        "setup_sha256": "1f9f43b8466b29b0a9dcf814ee1584fc1f6e8c6e8183c4393bff0015949c902b",
+        "audit_source_sha256": "286b5fc8ce11a224b828a993b48190060673626f594053d2917e1c93d6e9957f",
+        "audit_setup_sha256": "9872db3464e87981a63fc16abd472cb397fa62ad398159819afc66c0822a58a4",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tree2"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTree2.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree2.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTree2.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTree2.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTree2.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree2.olean",
+        "sha256": "ec7653cfa1d08adab2d8a4460eef315171acf2e872da1a2b255f1ea1d15c6630"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree2.olean",
+      "olean_sha256": "ec7653cfa1d08adab2d8a4460eef315171acf2e872da1a2b255f1ea1d15c6630",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tree2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "13207307361a343073d8fa43560e59b9f64408a0537c6a4d3603d90fa17c00bf",
+        "time": "wall=18.61 user_s=8.34 sys_s=3.23 peak_KiB=6860252 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree2.compile.log"
+      },
+      "audit": {
+        "log_sha256": "e547bb095cc9e782a6d5d6e51775f429255a643d1b0928e65fa74720f3aa477c",
+        "time": "wall=14.37 user_s=4.68 sys_s=3.59 peak_KiB=6806956 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree2.audit.log"
+      },
+      "started_utc": "2026-12-06T05:11:03.504970+00:00",
+      "completed_utc": "2026-12-06T05:11:36.505240+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTree3": {
+      "module": "Seed3Geometry.TableTree3",
+      "identity": {
+        "source_sha256": "a39086dbc1efb6de2738d8e9cfbe6ada392bf92962ba59c88db0677fb91af725",
+        "setup_sha256": "7477906a910f2bf24f6c52375a453385f4ff12455e4edaa9f87ccb6a8cb0fe76",
+        "audit_source_sha256": "16ce71dbaa60c0633db859519702632fc11f278954e1dc4964bbd957410977af",
+        "audit_setup_sha256": "862210abf3b0a1dc6332e815ca773eabda2875cea8de9f9a64422d4ce2880d8a",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tree3"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTree3.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree3.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTree3.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTree3.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTree3.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree3.olean",
+        "sha256": "cfe3e2efcf0803dc073898e0c675e21c00182cd5f3de4f6f9fe0e9b832ce05bc"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree3.olean",
+      "olean_sha256": "cfe3e2efcf0803dc073898e0c675e21c00182cd5f3de4f6f9fe0e9b832ce05bc",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tree3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "fbbd3e7832f4b4a064eabf8e738170859f415919f464e697a2c7eff4904c60ea",
+        "time": "wall=20.14 user_s=8.88 sys_s=5.45 peak_KiB=6843108 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree3.compile.log"
+      },
+      "audit": {
+        "log_sha256": "928ea1cfdf9999032c513e23a359e96d35871bf99786de058db6f7d196eeda9f",
+        "time": "wall=7.54 user_s=4.76 sys_s=2.65 peak_KiB=6812676 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree3.audit.log"
+      },
+      "started_utc": "2026-12-06T05:11:36.505889+00:00",
+      "completed_utc": "2026-12-06T05:12:04.210720+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTree4": {
+      "module": "Seed3Geometry.TableTree4",
+      "identity": {
+        "source_sha256": "a431dc123a0f318036f059e2a1fe53b3551b43aedf2a1bb18f20df03ef41aa5b",
+        "setup_sha256": "2e3615efe35d1c71be1347a71a82aa890c99465a3662b5129aa857928a9ef028",
+        "audit_source_sha256": "f57c9812d7ea209cd4d47fdccf95b1ad7028dbbc3e7a952d0eea275b910de055",
+        "audit_setup_sha256": "225355536ab66108e8fa23fc46239f6f947338c174cc29e036f4542b81c5aa88",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tree4"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTree4.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree4.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTree4.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTree4.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTree4.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree4.olean",
+        "sha256": "5c67c2e7dc30408406314bd2ae7c6aedff253b626a2364d7b13bee1ebb1acee3"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree4.olean",
+      "olean_sha256": "5c67c2e7dc30408406314bd2ae7c6aedff253b626a2364d7b13bee1ebb1acee3",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tree4": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "bf39fdc7caeb6579dfcf5d5a44638906dd715f1c97108e360e7c0a92a1a52ebc",
+        "time": "wall=23.66 user_s=8.87 sys_s=6.18 peak_KiB=6839700 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree4.compile.log"
+      },
+      "audit": {
+        "log_sha256": "eacecc04a96236264bc83fbf41ea52cbef8d6b4598ad760591b4a24c5be98cfe",
+        "time": "wall=10.78 user_s=4.72 sys_s=4.92 peak_KiB=6795360 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree4.audit.log"
+      },
+      "started_utc": "2026-12-06T05:12:04.220613+00:00",
+      "completed_utc": "2026-12-06T05:12:38.673567+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTree5": {
+      "module": "Seed3Geometry.TableTree5",
+      "identity": {
+        "source_sha256": "264a342b0453152b0ccf3e8ae7ea270adb5d14326b649e262c1b560d52b76423",
+        "setup_sha256": "a5011b1fdfaf07ba5f1d6309c86a59fdafdd6cd4d72aa0645d03847550e665e1",
+        "audit_source_sha256": "b486beec18c80a3707559f494081a8a737176a46409b6457fe9cd0f23686a62b",
+        "audit_setup_sha256": "c6f439e655b0744a2652f0b92c39b9bc18040bdcf4b73382bddac3734313522f",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tree5"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTree5.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree5.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTree5.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTree5.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTree5.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTree5.olean",
+        "sha256": "d7bbc9aa57bd46066e306dee4820ac29ca9fec00f1645a31922c3f24e294c8a7"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree5.olean",
+      "olean_sha256": "d7bbc9aa57bd46066e306dee4820ac29ca9fec00f1645a31922c3f24e294c8a7",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tree5": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "ce41ddae09fc8744e45f783346bba06c4ecbcbd1331e1c70cd1162998fd8ca36",
+        "time": "wall=12.58 user_s=8.48 sys_s=3.87 peak_KiB=6855388 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree5.compile.log"
+      },
+      "audit": {
+        "log_sha256": "dc028315d9fccc0b9aa3322fd990786beff86fbb22eb8c29a9a8c2e8f0420177",
+        "time": "wall=10.54 user_s=4.81 sys_s=4.82 peak_KiB=6766104 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTree5.audit.log"
+      },
+      "started_utc": "2026-12-06T05:12:38.675098+00:00",
+      "completed_utc": "2026-12-06T05:13:01.811195+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableTrigonometry": {
+      "module": "Seed3Geometry.TableTrigonometry",
+      "identity": {
+        "source_sha256": "db72d0cf0fcd3640f52366d021fdd77902a3907f952fa5a8a2c412d55f71a0c5",
+        "setup_sha256": "87f353592200d388625faca74ecf9b7372b3a20541f8901bd1e8b1756fe4e20d",
+        "audit_source_sha256": "be83f52f4148ba42cea665a848af0933c5b3b1db632687f459e9387b1c632959",
+        "audit_setup_sha256": "cd9314c41ac59e3fee52de4f72aa1f514dd5879a2a2e06fa8168ee5cd46970c3",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.eu_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.eu_ok",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.ep_ok"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.X.SC175.Data": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/build/lib/lean/KernelAtlas/X/SC175/Data.olean": "9a4b04558e7bed141bb94543658eb143cae327ea7656894195acbfb6726e13ae"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.X.SC175.Data": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/build/lib/lean/KernelAtlas/X/SC175/Data.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableTrigonometry.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTrigonometry.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableTrigonometry.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableTrigonometry.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableTrigonometry.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableTrigonometry.olean",
+        "sha256": "748d782da2ad2c7a082ef1244f246bd312bd2226df5904357fc4bdca6a2ee1a5"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTrigonometry.olean",
+      "olean_sha256": "748d782da2ad2c7a082ef1244f246bd312bd2226df5904357fc4bdca6a2ee1a5",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.eu_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.eu_ok": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.ep_ok": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "30be793d086cfc0d5dbe59ee3f041724916dbbe21b30a80a8b52a1ae8fa3ecbb",
+        "time": "wall=27.74 user_s=8.34 sys_s=5.89 peak_KiB=6848504 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTrigonometry.compile.log"
+      },
+      "audit": {
+        "log_sha256": "6d27413034a57628bb586a33d345eb7e9fc0a0ac4f4c34939d4f4f25e19c7877",
+        "time": "wall=9.38 user_s=4.72 sys_s=4.01 peak_KiB=6793056 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableTrigonometry.audit.log"
+      },
+      "started_utc": "2026-12-06T05:13:01.812800+00:00",
+      "completed_utc": "2026-12-06T05:13:38.949277+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Columns": {
+      "module": "Seed3Geometry.TangentParams.Columns",
+      "identity": {
+        "source_sha256": "950f6cfff650c5a9fa6d297ad0a87b792bc9cafbed3e81d17c14c1e692a4c01e",
+        "setup_sha256": "dfe4117a7cae302ee648470f8c81927838f32d8016c51ddf5510b39591629b29",
+        "audit_source_sha256": "00fc32db955164dbad340c77514ad1e95386386b25768ec21df6b1d45447d00f",
+        "audit_setup_sha256": "7b2e4fa8ad84d51a6aeaf045611be4d2e6af86dd7b84093044fe1dc4d92a997e",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.columns"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Columns.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Columns.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Columns.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Columns.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Columns.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Columns.olean",
+        "sha256": "8e458f7c689d81a243f1d88d9b9c7313f65b8adfd3b20003f9eb2c58ebf193c4"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Columns.olean",
+      "olean_sha256": "8e458f7c689d81a243f1d88d9b9c7313f65b8adfd3b20003f9eb2c58ebf193c4",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.columns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "e60e907e9d9ad83a3f7e64a617ee2326891621e7ef428e3a227c73284ca58b9d",
+        "time": "wall=16.71 user_s=9.46 sys_s=6.31 peak_KiB=6801560 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Columns.compile.log"
+      },
+      "audit": {
+        "log_sha256": "9d11aae3225fe07e41fbfe391b90441571241b317c76aeadf25c511fc58e4e1e",
+        "time": "wall=37.24 user_s=5.10 sys_s=4.39 peak_KiB=6777020 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Columns.audit.log"
+      },
+      "started_utc": "2026-12-06T05:13:38.950683+00:00",
+      "completed_utc": "2026-12-06T05:14:32.927887+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Level0": {
+      "module": "Seed3Geometry.TangentParams.Level0",
+      "identity": {
+        "source_sha256": "eb68bd0dbe4fc5fb4eb0de39298012d7d8ecee7372128566fe731015813620c4",
+        "setup_sha256": "6dccf83cadf36dff9f1b3a8fe0f6cf1af8faaf4b8116eaf161e518b78941cc8d",
+        "audit_source_sha256": "515e2e339d394bc82db392046229e58f6e1f3a979e46e3540b84e67826d9d6e6",
+        "audit_setup_sha256": "b2fafc762858601193371ba87cd7c57810c8e328ace854c55757385bfa4f8353",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.level0"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Level0.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level0.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Level0.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Level0.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Level0.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level0.olean",
+        "sha256": "e2e99fb11c2e86afeb1f0c35513ccd8b938b1757481ac00905f653ae73b88ad8"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level0.olean",
+      "olean_sha256": "e2e99fb11c2e86afeb1f0c35513ccd8b938b1757481ac00905f653ae73b88ad8",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.level0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "f3f854c69422afae71f95d60511e29e02f12a35a0b7bf8da8c562e6751bb1a27",
+        "time": "wall=9.45 user_s=5.68 sys_s=3.36 peak_KiB=6809596 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level0.compile.log"
+      },
+      "audit": {
+        "log_sha256": "f2f23b9bae24cb9c60c2d251280cebd76232a6bebaa01cbef9a36da5502a941f",
+        "time": "wall=9.74 user_s=4.72 sys_s=3.52 peak_KiB=6779996 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level0.audit.log"
+      },
+      "started_utc": "2026-12-06T05:14:32.939039+00:00",
+      "completed_utc": "2026-12-06T05:14:52.152075+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Level1": {
+      "module": "Seed3Geometry.TangentParams.Level1",
+      "identity": {
+        "source_sha256": "f318b0bcd386b53e653af78d3bd92a8c056de2a71e5439012c2daa3f00ccae53",
+        "setup_sha256": "2d67939ed23b958348efb3803e64ee12db28e316d1c0c85b325c4b6c0b6728b0",
+        "audit_source_sha256": "1ced36831208bdf19e89575a986bb8befc5a9b4d51a6dc31cf76f2dc229fd099",
+        "audit_setup_sha256": "7db55734586e9c04369abd756e4c4f9aa75cb46ec90b626fcc1ff4000558d4fc",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.level1"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Level1.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level1.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Level1.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Level1.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Level1.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level1.olean",
+        "sha256": "960e359442350e548ff159cd5df0d28e17435ceb7f5ad41414db6bba3621591c"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level1.olean",
+      "olean_sha256": "960e359442350e548ff159cd5df0d28e17435ceb7f5ad41414db6bba3621591c",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.level1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "22b385882a00069ca9311cabdc34f3bf61a0cbd0257a91d6964465d01210c71b",
+        "time": "wall=24.31 user_s=5.91 sys_s=5.97 peak_KiB=6789696 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level1.compile.log"
+      },
+      "audit": {
+        "log_sha256": "1c48780fe82d1b5c7ecb174fd61376e98ca3f74ad1a7ec234797ce16f281dba6",
+        "time": "wall=9.32 user_s=4.61 sys_s=4.64 peak_KiB=6786660 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level1.audit.log"
+      },
+      "started_utc": "2026-12-06T05:14:52.153015+00:00",
+      "completed_utc": "2026-12-06T05:15:25.797992+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Level2": {
+      "module": "Seed3Geometry.TangentParams.Level2",
+      "identity": {
+        "source_sha256": "b0f2d21b3bce6f25ba79a097472f128a59307ffed1b90754d153b0959709a9a8",
+        "setup_sha256": "eb8e541c3d4a06ee85eba57b58402dd9c797a4cbe867e99bf13f3a4b2ea72a8c",
+        "audit_source_sha256": "7e729c80b1ce39ebbf9f499845520a4a176083bf1a8c055173ba5b3b5087d289",
+        "audit_setup_sha256": "54dcd549da4ddf8e6356b9ac8d73d5ca570bf2c5a0dce7ab6d50279783647e98",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.level2"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Level2.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level2.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Level2.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Level2.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Level2.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level2.olean",
+        "sha256": "ee1a5921dd3b20bbdb1d4dc4274808a51324c957ec28e6cac3c46d264b402505"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level2.olean",
+      "olean_sha256": "ee1a5921dd3b20bbdb1d4dc4274808a51324c957ec28e6cac3c46d264b402505",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.level2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "04e243525ba97996e793d502bb5af68f2bf59a00216c61ac9c41ac5c75c19b2b",
+        "time": "wall=9.30 user_s=5.39 sys_s=3.86 peak_KiB=6809400 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level2.compile.log"
+      },
+      "audit": {
+        "log_sha256": "5f8b5a35585543efaecccbf79b4e4e684ec05ee830c50fb26640df08f9c3849f",
+        "time": "wall=10.10 user_s=4.73 sys_s=5.26 peak_KiB=6776720 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level2.audit.log"
+      },
+      "started_utc": "2026-12-06T05:15:25.799446+00:00",
+      "completed_utc": "2026-12-06T05:15:45.221566+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Level3": {
+      "module": "Seed3Geometry.TangentParams.Level3",
+      "identity": {
+        "source_sha256": "14504fec0837a091e302a2ac8b9e1a9efd0acb0d997a61d9b8269f3981ee9d29",
+        "setup_sha256": "802b93717b86262093ce3d063cf1aa55c1aab88cd33603dc41ba12c56fedc5ad",
+        "audit_source_sha256": "c244637e682ffeedaf1dff3445aea09395316f8ba49f18446937fa754b8434c1",
+        "audit_setup_sha256": "618f0b8328c8944e771f4bc0dfcc20850d3afe7921a25f4618fa7201eb57b573",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.level3"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Level3.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level3.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Level3.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Level3.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Level3.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Level3.olean",
+        "sha256": "8f3c52e5d60ede97e260100ff3f04d3863422de18810eeca39efb8362340150b"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level3.olean",
+      "olean_sha256": "8f3c52e5d60ede97e260100ff3f04d3863422de18810eeca39efb8362340150b",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.level3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "0129e36541f936f50fb75e9e13fe9befe26aaff2adef974830581f7bef626026",
+        "time": "wall=10.78 user_s=5.34 sys_s=5.35 peak_KiB=6801036 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level3.compile.log"
+      },
+      "audit": {
+        "log_sha256": "299b2ce212c6e8971a5cdb0a4336fe14586c1f5cefb5e4bd01b7f7259b91a0f4",
+        "time": "wall=7.03 user_s=4.32 sys_s=2.54 peak_KiB=6795120 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Level3.audit.log"
+      },
+      "started_utc": "2026-12-06T05:15:45.222978+00:00",
+      "completed_utc": "2026-12-06T05:16:03.049183+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.Scalar": {
+      "module": "Seed3Geometry.TangentParams.Scalar",
+      "identity": {
+        "source_sha256": "7ce1f49095d551ebf5ebf3e0aecff7e4ee754d84caee8d17a2dfd7dc5e593765",
+        "setup_sha256": "2853397c11320fd7df1dc848c8761ac3bfbb9dcc42e831ec62c1e453bd36fc69",
+        "audit_source_sha256": "c6f4e28cc569d5e91857b43f027aec28f0d3d7f12f71d975a692464fd8b090ef",
+        "audit_setup_sha256": "17e4500c3c61b4cde759476bd8c17ab71b62e07943569bd3be1bb5b2b3c839cc",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.scalar_bounds"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2S": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean": "1aa6fd76661dcb5387eddf8254e4f45b847d4a72b7030f036cc931352fe6bf9a"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2S": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5e4edd937741f884.olean"
+          ]
+        ],
+        "Mathlib.Tactic.NormNum": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/Scalar.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Scalar.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/Scalar.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/Scalar.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/Scalar.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/Scalar.olean",
+        "sha256": "721416a59bc8defff3b4441036b1ee19aac0765bf82fb3adb219c77f247bec8c"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Scalar.olean",
+      "olean_sha256": "721416a59bc8defff3b4441036b1ee19aac0765bf82fb3adb219c77f247bec8c",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.scalar_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "7f65a9c6e2161f3699662040d368a56d69c251f3283012ae42cbf5c58016b091",
+        "time": "wall=11.01 user_s=4.72 sys_s=5.85 peak_KiB=6787480 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Scalar.compile.log"
+      },
+      "audit": {
+        "log_sha256": "80dd028cda6be7f5be14b39f814e0bf1dca3782b065d4b7b5205a3a7e983bffb",
+        "time": "wall=10.21 user_s=4.51 sys_s=5.53 peak_KiB=6772792 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/Scalar.audit.log"
+      },
+      "started_utc": "2026-12-06T05:16:03.050277+00:00",
+      "completed_utc": "2026-12-06T05:16:24.282842+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.PublishedSource": {
+      "module": "Seed3Geometry.PublishedSource",
+      "identity": {
+        "source_sha256": "a1af339fa0c478d9d209be8414b9b6049f19922db35b2e550d695de9d9af4ca7",
+        "setup_sha256": "1174063f67286ce829d2629b08cd7ba33a2b2ef3ef1a1c65bc1ac237263c1d91",
+        "audit_source_sha256": "6134c34ed6f60baab5f1b87f4e2b81af32c1772999271dc1ebba300a83a79ec3",
+        "audit_setup_sha256": "5f9abe5b24144ae90f8b9458a59ab83992c635be0441639023c07471adc2324e",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.checker_phase",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.checker_directions",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.r_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.n_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.col_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.full_eq"
+        ],
+        "warm_input_hashes": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean": "b6b2834bb9656e090a7ed84ef8580a6c6bdeec4d9dd35a9f9ca7b6b0459dd4c4",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.server": "52e89810d6f9a64df9ae540e34883dde6e9c8eb76884a619f1f59725c64fadb2",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.private": "65f687c42ac486962827d9e183c688bf8ce7b07365ed7ced5f84ca8ca7c9319b",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir.sig": "a8aff393e907f9006c0c11cc196a10b6349ee2cffdf2311c0a18fd702876ffee",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir": "70b2b0062079fe00ac257341c278a252eaaffca45b1f2c40a3c86ff312b9ba0e"
+          },
+          "MUB6Joint.GenericSeedC1": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/GenericSeedC1.olean": "539f88a70f149b3dd168108eaea9887521a43c231e7a5179b2f943a7d9f9265a"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "Seed3Geometry.OperatorRadii": "9ee374a87358ef26542775a253b2f6342f8440710f06b16efda0a1ea6e91cfb5"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "Seed3Geometry.OperatorRadii": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/OperatorRadii.olean"
+      },
+      "actual_warm_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.server",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.private"
+          ],
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir.sig",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir"
+          ]
+        ],
+        "MUB6Joint.GenericSeedC1": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/GenericSeedC1.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/PublishedSource.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/PublishedSource.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/PublishedSource.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/PublishedSource.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/PublishedSource.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/PublishedSource.olean",
+        "sha256": "4df4f3b5e48dc55d080fcb4d3da9dbff3b6f3b956b2b6a616065d5aab061ef0b"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/PublishedSource.olean",
+      "olean_sha256": "4df4f3b5e48dc55d080fcb4d3da9dbff3b6f3b956b2b6a616065d5aab061ef0b",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.checker_phase": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.checker_directions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.r_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.n_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.col_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.PublishedSource.full_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "5cfd80706b5dc96d7a2e268fb426f1ed00977422ad806d18814fa2cff594b80e",
+        "time": "wall=14.18 user_s=6.28 sys_s=3.56 peak_KiB=7019596 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/PublishedSource.compile.log"
+      },
+      "audit": {
+        "log_sha256": "366bc3ffb738e199125fd8bbbc972016e0b7b31b5ed53ae8762c5e77d1b69c85",
+        "time": "wall=7.38 user_s=4.40 sys_s=2.86 peak_KiB=6877656 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/PublishedSource.audit.log"
+      },
+      "started_utc": "2026-12-06T05:16:24.284298+00:00",
+      "completed_utc": "2026-12-06T05:16:45.859347+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TableCheck": {
+      "module": "Seed3Geometry.TableCheck",
+      "identity": {
+        "source_sha256": "6435c194c1e1e6b0def1fecbc0cbf08115ff58da561791a06fa1e1ff3f327ab7",
+        "setup_sha256": "878c5aa38acfcbfcd24382a187d6df132fb3edf8ed9252fb6dca7a8acbb0cfa5",
+        "audit_source_sha256": "48167710baf834bd7dafbce7990a6a48190c5cae53440c4e1c81dfd84532b1c7",
+        "audit_setup_sha256": "b61117f0c08d80fb0b35712f219a22068c7aa55316cb04ad702e392b54e73ceb",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.roots_ok",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.table_ok"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "KernelAtlas.E0K": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean": "648f44edcd39b4fb12635d0585d81d263ed410e3fb3d90d19cfe682988565cbe"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "Seed3Geometry.TableTree1": "bc6113f9f44d1b6adfa07d4f848c1dc007326924058df06fbe8a63b16bf73692",
+          "Seed3Geometry.TableTree2": "ec7653cfa1d08adab2d8a4460eef315171acf2e872da1a2b255f1ea1d15c6630",
+          "Seed3Geometry.TableTree3": "cfe3e2efcf0803dc073898e0c675e21c00182cd5f3de4f6f9fe0e9b832ce05bc",
+          "Seed3Geometry.TableTree4": "5c67c2e7dc30408406314bd2ae7c6aedff253b626a2364d7b13bee1ebb1acee3",
+          "Seed3Geometry.TableTree5": "d7bbc9aa57bd46066e306dee4820ac29ca9fec00f1645a31922c3f24e294c8a7",
+          "Seed3Geometry.TableTrigonometry": "748d782da2ad2c7a082ef1244f246bd312bd2226df5904357fc4bdca6a2ee1a5"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Data": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean",
+        "Seed3Geometry.TableTree1": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree1.olean",
+        "Seed3Geometry.TableTree2": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree2.olean",
+        "Seed3Geometry.TableTree3": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree3.olean",
+        "Seed3Geometry.TableTree4": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree4.olean",
+        "Seed3Geometry.TableTree5": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTree5.olean",
+        "Seed3Geometry.TableTrigonometry": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableTrigonometry.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "KernelAtlas.E0K": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/eec8aa4b980c16cd.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TableCheck.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableCheck.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TableCheck.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TableCheck.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TableCheck.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TableCheck.olean",
+        "sha256": "946dc23d575af7ce7f6aa2ea98e528155b11d456a8734639f5904ca19ad2de3d"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableCheck.olean",
+      "olean_sha256": "946dc23d575af7ce7f6aa2ea98e528155b11d456a8734639f5904ca19ad2de3d",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.roots_ok": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.table_ok": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "b5f8f0b1bb6f9c850fd1fa72aa66340b49a1690b52da4e2186e9f857985daf8d",
+        "time": "wall=9.97 user_s=4.87 sys_s=4.98 peak_KiB=6791552 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableCheck.compile.log"
+      },
+      "audit": {
+        "log_sha256": "621cf2a5ecf1fa1d77c351c792d7b7c499e2535534ec77ce813282c6fd3688ff",
+        "time": "wall=10.86 user_s=4.72 sys_s=5.80 peak_KiB=6775012 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TableCheck.audit.log"
+      },
+      "started_utc": "2026-12-06T05:16:45.860822+00:00",
+      "completed_utc": "2026-12-06T05:17:06.718227+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.TangentParams.All": {
+      "module": "Seed3Geometry.TangentParams.All",
+      "identity": {
+        "source_sha256": "2b014492a8fb0a24f310f3dd332e833ed2321022a90c82a54183e77c09c879ea",
+        "setup_sha256": "4caaf3eb7a173b61deb3a159a2aceff7d3c289a0e1135b1901e1e584e6cc6ea1",
+        "audit_source_sha256": "7eaeac34e26899cb0c04253e16511ae56ffa45ee418ac7b28af5ad91308091d3",
+        "audit_setup_sha256": "f87446c8ae593a9f6877b69ca4dd1790b21d6286e1e94c1148d48118a8796b42",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tangent_parameters"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "Seed3Geometry.TangentParams.Columns": "8e458f7c689d81a243f1d88d9b9c7313f65b8adfd3b20003f9eb2c58ebf193c4",
+          "Seed3Geometry.TangentParams.Level0": "e2e99fb11c2e86afeb1f0c35513ccd8b938b1757481ac00905f653ae73b88ad8",
+          "Seed3Geometry.TangentParams.Level1": "960e359442350e548ff159cd5df0d28e17435ceb7f5ad41414db6bba3621591c",
+          "Seed3Geometry.TangentParams.Level2": "ee1a5921dd3b20bbdb1d4dc4274808a51324c957ec28e6cac3c46d264b402505",
+          "Seed3Geometry.TangentParams.Level3": "8f3c52e5d60ede97e260100ff3f04d3863422de18810eeca39efb8362340150b",
+          "Seed3Geometry.TangentParams.Scalar": "721416a59bc8defff3b4441036b1ee19aac0765bf82fb3adb219c77f247bec8c"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "Seed3Geometry.TangentParams.Columns": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Columns.olean",
+        "Seed3Geometry.TangentParams.Level0": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level0.olean",
+        "Seed3Geometry.TangentParams.Level1": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level1.olean",
+        "Seed3Geometry.TangentParams.Level2": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level2.olean",
+        "Seed3Geometry.TangentParams.Level3": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Level3.olean",
+        "Seed3Geometry.TangentParams.Scalar": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/Scalar.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/TangentParams/All.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/All.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/TangentParams/All.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/TangentParams/All.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/TangentParams/All.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/TangentParams/All.olean",
+        "sha256": "350e3bc8b41b2de85613461cc577d49d1a6a608223abb54961a60f100014d18c"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/All.olean",
+      "olean_sha256": "350e3bc8b41b2de85613461cc577d49d1a6a608223abb54961a60f100014d18c",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tangent_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "68ae3d2c5ad4a2a3018bb0651a7ef9e931a04f6f881e719a1073d39dc3c28db1",
+        "time": "wall=12.21 user_s=4.92 sys_s=6.38 peak_KiB=6784020 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/All.compile.log"
+      },
+      "audit": {
+        "log_sha256": "52211f1f981907502a87842f000bbd6e052b93e0a42e6e052ddb1853576c75bc",
+        "time": "wall=6.77 user_s=4.34 sys_s=2.38 peak_KiB=6798444 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/TangentParams/All.audit.log"
+      },
+      "started_utc": "2026-12-06T05:17:06.719697+00:00",
+      "completed_utc": "2026-12-06T05:17:25.720460+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.InputBridge": {
+      "module": "Seed3Geometry.InputBridge",
+      "identity": {
+        "source_sha256": "84201914bee270f849f67646ff571a55c3932e1c8adcdfb14440ca4b1a39d8d8",
+        "setup_sha256": "f0d57111d59e7ee2b79d5543bf46fe77934f3ea22d53abfee02c2b8fac7a2620",
+        "audit_source_sha256": "cde5d69f0af4009d7df1c6036b9d4f55cacff7be110baa49ce111ddbfeecdc24",
+        "audit_setup_sha256": "1eec9c2f82a40ed098567d2b341bbd95f624fc45766f68b0eca4240cf611d6f2",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.cfg_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.tcfg_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.t2cfg_eq",
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.labels_eq"
+        ],
+        "warm_input_hashes": {
+          "Lean.Elab.Command": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "KernelAtlas.Seed3Check.PhysicalPairs.Input": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean",
+        "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Elab.Command": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/InputBridge.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/InputBridge.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/InputBridge.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/InputBridge.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/InputBridge.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/InputBridge.olean",
+        "sha256": "0de67264f9e9f861eb6beb6886ca1685e7ea2412d11bd24c6f2788f5f0e9bb32"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/InputBridge.olean",
+      "olean_sha256": "0de67264f9e9f861eb6beb6886ca1685e7ea2412d11bd24c6f2788f5f0e9bb32",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.cfg_eq": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.tcfg_eq": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.t2cfg_eq": [],
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.labels_eq": []
+      },
+      "compile": {
+        "log_sha256": "f83c1ce2eaddaa8b4a8a35281601a916ba183e4fb8edca1b2db2c8fa6290a071",
+        "time": "wall=2.95 user_s=1.85 sys_s=0.73 peak_KiB=1850664 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/InputBridge.compile.log"
+      },
+      "audit": {
+        "log_sha256": "0f153a6796c487fa939895ca2c31663cadb5fa8636a3ecb01e6ffcb5dca66ae8",
+        "time": "wall=3.05 user_s=1.75 sys_s=1.19 peak_KiB=1839392 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/InputBridge.audit.log"
+      },
+      "started_utc": "2026-12-06T05:17:25.721829+00:00",
+      "completed_utc": "2026-12-06T05:17:31.740878+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.LabelMembership": {
+      "module": "Seed3Geometry.LabelMembership",
+      "identity": {
+        "source_sha256": "af6a3cd21719b1c2d15a336ad2556eedbf49df6ca7f20a36ebc55d6dde40168e",
+        "setup_sha256": "7c9c258b71c6ab66b8d913b31d699440e9258a6af3d12a6756cc2da2dcf9ef80",
+        "audit_source_sha256": "8d36a4f69133189fb6c1abd74c35d3592c22ebce49091589d2b3ef0399f91186",
+        "audit_setup_sha256": "af4579e9acc03d2ec4e45296d7e8a0737d384560730af02109966aecf2b28a16",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.all_labels"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          },
+          "Lean.Elab.Command": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00"
+          },
+          "Lean.Elab.Tactic.Omega": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Tactic/Omega.olean": "b61ae5aec1e482cdf5decdc5019abe9f1df3217a63d8c8fb7d5555196d7f9f4c"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ],
+        "Lean.Elab.Command": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Command.olean"
+          ]
+        ],
+        "Lean.Elab.Tactic.Omega": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Elab/Tactic/Omega.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/LabelMembership.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/LabelMembership.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/LabelMembership.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/LabelMembership.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/LabelMembership.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/LabelMembership.olean",
+        "sha256": "471df4042c38572fb4b71645f5d4c8c1727520a2571b9a937c86abe198950c2f"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/LabelMembership.olean",
+      "olean_sha256": "471df4042c38572fb4b71645f5d4c8c1727520a2571b9a937c86abe198950c2f",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.all_labels": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "a84729711e64b22b90c367365edfa13dbca7d57eab1f93cdc666309fc7719962",
+        "time": "wall=44.01 user_s=31.45 sys_s=11.57 peak_KiB=1069556 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/LabelMembership.compile.log"
+      },
+      "audit": {
+        "log_sha256": "6927f02231269200e98c91c73d21f58a8b26fc15c77661acf2d41ea7bb199243",
+        "time": "wall=1.51 user_s=0.87 sys_s=0.29 peak_KiB=829632 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/LabelMembership.audit.log"
+      },
+      "started_utc": "2026-12-06T05:17:31.741678+00:00",
+      "completed_utc": "2026-12-06T05:18:17.298432+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.CoverFromWindows": {
+      "module": "Seed3Geometry.CoverFromWindows",
+      "identity": {
+        "source_sha256": "ba98748c7e03ecbca2a62230b8bced406a54abdeba6c8507dea5a985efb8b376",
+        "setup_sha256": "471f59e5e21ed6364435f706a5df4b58caa19d6a790db1ad1982c820f02c96a8",
+        "audit_source_sha256": "ec448a2fc67fc70d164fbc2f139c89ae6d374f8072c302e81980debe2b4e0521",
+        "audit_setup_sha256": "3450792518ca94c8b7457e9bf8d52c71a36318ee1de6f3ac602011a4a7991b10",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.cover_from_windows"
+        ],
+        "warm_input_hashes": {
+          "KernelAtlas.Tangent2L": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean": "85a114d5623691f2ebd83f6fde7d0f57e764a4581afc2da4784c148b4b089c19"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+          "Seed3Geometry.InputBridge": "0de67264f9e9f861eb6beb6886ca1685e7ea2412d11bd24c6f2788f5f0e9bb32"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "Seed3Geometry.InputBridge": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/InputBridge.olean"
+      },
+      "actual_warm_imports": {
+        "KernelAtlas.Tangent2L": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d98801f785beb999.olean"
+          ]
+        ],
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/CoverFromWindows.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/CoverFromWindows.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/CoverFromWindows.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/CoverFromWindows.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/CoverFromWindows.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/CoverFromWindows.olean",
+        "sha256": "36d33bc403e63c97469e79ceadf346fde51f3c0fe34444d3fe815731853eeadb"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/CoverFromWindows.olean",
+      "olean_sha256": "36d33bc403e63c97469e79ceadf346fde51f3c0fe34444d3fe815731853eeadb",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.cover_from_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "0dfa952ddfea0bb01af58cb32afb45665efcae417aaf61ad23333070c6d16a9a",
+        "time": "wall=10.17 user_s=4.97 sys_s=3.03 peak_KiB=6809884 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/CoverFromWindows.compile.log"
+      },
+      "audit": {
+        "log_sha256": "a76ec1c346a11e1a5dcd75a012a1579b04ae60b9f3aeb1fa4e570893b68d3dde",
+        "time": "wall=7.11 user_s=4.67 sys_s=2.26 peak_KiB=6807464 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/CoverFromWindows.audit.log"
+      },
+      "started_utc": "2026-12-06T05:18:17.299485+00:00",
+      "completed_utc": "2026-12-06T05:18:34.601720+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.CoverAtPublished": {
+      "module": "Seed3Geometry.CoverAtPublished",
+      "identity": {
+        "source_sha256": "5e31c6ebb73c9fb61f4e31e3c4f6c213be10c3abc4abbc4510fbe28b10d2c164",
+        "setup_sha256": "bca8029d4091606d7636a411b5eb34d35fbb38bb3a4e4da68c3feece6338e566",
+        "audit_source_sha256": "ca649f3c447b2a105a714f2e6296455ac51202af1c1de67196543564d0dc15a8",
+        "audit_setup_sha256": "e193cda094c446686db378300af79adbb83d12d13758a2b7b64d03ea370a9857",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.cover_at_published"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+          "Seed3Geometry.BoundOrdinaryParams": "d97e53cf0719ef38ba5da2323e4205925d65af8102e1faa30aeb039b7d2932ca",
+          "Seed3Geometry.CoverFromWindows": "36d33bc403e63c97469e79ceadf346fde51f3c0fe34444d3fe815731853eeadb",
+          "Seed3Geometry.InputBridge": "0de67264f9e9f861eb6beb6886ca1685e7ea2412d11bd24c6f2788f5f0e9bb32",
+          "Seed3Geometry.LabelMembership": "471df4042c38572fb4b71645f5d4c8c1727520a2571b9a937c86abe198950c2f",
+          "Seed3Geometry.OperatorRadii": "9ee374a87358ef26542775a253b2f6342f8440710f06b16efda0a1ea6e91cfb5",
+          "Seed3Geometry.OrdinaryLiteral": "a464aa95f8a3a29881de63c4373fa95b2c1d528df91f70e90d4455c212c8ed8d",
+          "Seed3Geometry.TableCheck": "946dc23d575af7ce7f6aa2ea98e528155b11d456a8734639f5904ca19ad2de3d",
+          "Seed3Geometry.TableTree1": "bc6113f9f44d1b6adfa07d4f848c1dc007326924058df06fbe8a63b16bf73692",
+          "Seed3Geometry.TableTree2": "ec7653cfa1d08adab2d8a4460eef315171acf2e872da1a2b255f1ea1d15c6630",
+          "Seed3Geometry.TableTree3": "cfe3e2efcf0803dc073898e0c675e21c00182cd5f3de4f6f9fe0e9b832ce05bc",
+          "Seed3Geometry.TableTree4": "5c67c2e7dc30408406314bd2ae7c6aedff253b626a2364d7b13bee1ebb1acee3",
+          "Seed3Geometry.TableTree5": "d7bbc9aa57bd46066e306dee4820ac29ca9fec00f1645a31922c3f24e294c8a7",
+          "Seed3Geometry.TableTrigonometry": "748d782da2ad2c7a082ef1244f246bd312bd2226df5904357fc4bdca6a2ee1a5",
+          "Seed3Geometry.TangentParams.All": "350e3bc8b41b2de85613461cc577d49d1a6a608223abb54961a60f100014d18c",
+          "Seed3Geometry.TangentParams.Columns": "8e458f7c689d81a243f1d88d9b9c7313f65b8adfd3b20003f9eb2c58ebf193c4",
+          "Seed3Geometry.TangentParams.Level0": "e2e99fb11c2e86afeb1f0c35513ccd8b938b1757481ac00905f653ae73b88ad8",
+          "Seed3Geometry.TangentParams.Level1": "960e359442350e548ff159cd5df0d28e17435ceb7f5ad41414db6bba3621591c",
+          "Seed3Geometry.TangentParams.Level2": "ee1a5921dd3b20bbdb1d4dc4274808a51324c957ec28e6cac3c46d264b402505",
+          "Seed3Geometry.TangentParams.Level3": "8f3c52e5d60ede97e260100ff3f04d3863422de18810eeca39efb8362340150b",
+          "Seed3Geometry.TangentParams.Scalar": "721416a59bc8defff3b4441036b1ee19aac0765bf82fb3adb219c77f247bec8c"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "Seed3Geometry.BoundOrdinaryParams": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/BoundOrdinaryParams.olean",
+        "Seed3Geometry.CoverFromWindows": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/CoverFromWindows.olean",
+        "Seed3Geometry.LabelMembership": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/LabelMembership.olean",
+        "Seed3Geometry.OperatorRadii": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/OperatorRadii.olean",
+        "Seed3Geometry.TableCheck": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TableCheck.olean",
+        "Seed3Geometry.TangentParams.All": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/TangentParams/All.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/CoverAtPublished.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/CoverAtPublished.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/CoverAtPublished.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/CoverAtPublished.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/CoverAtPublished.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/CoverAtPublished.olean",
+        "sha256": "6398be457ee973f48b29d2baf863c1850197a3c68d46271394e811c5f068dee1"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/CoverAtPublished.olean",
+      "olean_sha256": "6398be457ee973f48b29d2baf863c1850197a3c68d46271394e811c5f068dee1",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.cover_at_published": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "712958b9c58e398d9ee40bfefadbe10ee3500309b212b748583023d2dac03efb",
+        "time": "wall=8.93 user_s=4.67 sys_s=4.07 peak_KiB=6811764 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/CoverAtPublished.compile.log"
+      },
+      "audit": {
+        "log_sha256": "e26a2bda79ad8f9706463cfae61d5ef13a4125de30b5297e995fd19f06c038cc",
+        "time": "wall=8.44 user_s=4.63 sys_s=3.26 peak_KiB=6816360 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/CoverAtPublished.audit.log"
+      },
+      "started_utc": "2026-12-06T05:18:34.602407+00:00",
+      "completed_utc": "2026-12-06T05:18:51.983599+00:00",
+      "exit": 0
+    },
+    "Seed3Geometry.SourceCoverAtPublished": {
+      "module": "Seed3Geometry.SourceCoverAtPublished",
+      "identity": {
+        "source_sha256": "3bb2fc3e10a73ee81acc8152b5064feeb97c37a1be373eacb6942ab401df712e",
+        "setup_sha256": "fabbca9529d25499d510ab8e5984bf7d67147f97008114a8ecf03b38d096a04b",
+        "audit_source_sha256": "7e636efb01a903a41c25720a7ca2b101883daed27a9eea31d3eb0a5da0a78737",
+        "audit_setup_sha256": "61a538cc7af31ffb6ad34356fd69000af3d97477397e36563a972d3337673b8f",
+        "audit_core_hashes": {
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        },
+        "audit_declarations": [
+          "NoFourMUBs.KernelAtlas.Seed3Geometry.source_at_published"
+        ],
+        "warm_input_hashes": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+        "warm_baselines": [
+          "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+          "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569"
+        ],
+        "candidate_imports": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10",
+          "MUB6Joint.SeedReplay.Seed0003.Data": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+          "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+          "Seed3Geometry.BoundOrdinaryParams": "d97e53cf0719ef38ba5da2323e4205925d65af8102e1faa30aeb039b7d2932ca",
+          "Seed3Geometry.CoverAtPublished": "6398be457ee973f48b29d2baf863c1850197a3c68d46271394e811c5f068dee1",
+          "Seed3Geometry.CoverFromWindows": "36d33bc403e63c97469e79ceadf346fde51f3c0fe34444d3fe815731853eeadb",
+          "Seed3Geometry.InputBridge": "0de67264f9e9f861eb6beb6886ca1685e7ea2412d11bd24c6f2788f5f0e9bb32",
+          "Seed3Geometry.LabelMembership": "471df4042c38572fb4b71645f5d4c8c1727520a2571b9a937c86abe198950c2f",
+          "Seed3Geometry.OperatorRadii": "9ee374a87358ef26542775a253b2f6342f8440710f06b16efda0a1ea6e91cfb5",
+          "Seed3Geometry.OrdinaryLiteral": "a464aa95f8a3a29881de63c4373fa95b2c1d528df91f70e90d4455c212c8ed8d",
+          "Seed3Geometry.PublishedSource": "4df4f3b5e48dc55d080fcb4d3da9dbff3b6f3b956b2b6a616065d5aab061ef0b",
+          "Seed3Geometry.TableCheck": "946dc23d575af7ce7f6aa2ea98e528155b11d456a8734639f5904ca19ad2de3d",
+          "Seed3Geometry.TableTree1": "bc6113f9f44d1b6adfa07d4f848c1dc007326924058df06fbe8a63b16bf73692",
+          "Seed3Geometry.TableTree2": "ec7653cfa1d08adab2d8a4460eef315171acf2e872da1a2b255f1ea1d15c6630",
+          "Seed3Geometry.TableTree3": "cfe3e2efcf0803dc073898e0c675e21c00182cd5f3de4f6f9fe0e9b832ce05bc",
+          "Seed3Geometry.TableTree4": "5c67c2e7dc30408406314bd2ae7c6aedff253b626a2364d7b13bee1ebb1acee3",
+          "Seed3Geometry.TableTree5": "d7bbc9aa57bd46066e306dee4820ac29ca9fec00f1645a31922c3f24e294c8a7",
+          "Seed3Geometry.TableTrigonometry": "748d782da2ad2c7a082ef1244f246bd312bd2226df5904357fc4bdca6a2ee1a5",
+          "Seed3Geometry.TangentParams.All": "350e3bc8b41b2de85613461cc577d49d1a6a608223abb54961a60f100014d18c",
+          "Seed3Geometry.TangentParams.Columns": "8e458f7c689d81a243f1d88d9b9c7313f65b8adfd3b20003f9eb2c58ebf193c4",
+          "Seed3Geometry.TangentParams.Level0": "e2e99fb11c2e86afeb1f0c35513ccd8b938b1757481ac00905f653ae73b88ad8",
+          "Seed3Geometry.TangentParams.Level1": "960e359442350e548ff159cd5df0d28e17435ceb7f5ad41414db6bba3621591c",
+          "Seed3Geometry.TangentParams.Level2": "ee1a5921dd3b20bbdb1d4dc4274808a51324c957ec28e6cac3c46d264b402505",
+          "Seed3Geometry.TangentParams.Level3": "8f3c52e5d60ede97e260100ff3f04d3863422de18810eeca39efb8362340150b",
+          "Seed3Geometry.TangentParams.Scalar": "721416a59bc8defff3b4441036b1ee19aac0765bf82fb3adb219c77f247bec8c"
+        }
+      },
+      "actual_direct_candidate_imports": {
+        "Seed3Geometry.CoverAtPublished": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/CoverAtPublished.olean",
+        "Seed3Geometry.PublishedSource": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/PublishedSource.olean"
+      },
+      "actual_warm_imports": {
+        "Lean.Util.CollectAxioms": [
+          [
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean"
+          ]
+        ]
+      },
+      "compile_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/setups/Seed3Geometry/SourceCoverAtPublished.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/SourceCoverAtPublished.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/src/Seed3Geometry/SourceCoverAtPublished.lean"
+      ],
+      "audit_argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audit-setups/Seed3Geometry/SourceCoverAtPublished.setup.json",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/audits/Seed3Geometry/SourceCoverAtPublished.lean"
+      ],
+      "actual_audited_object": {
+        "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/staging/Seed3Geometry/SourceCoverAtPublished.olean",
+        "sha256": "2e463ecb5ee45fd4e1748412033e0cd4be21449fadba245f853f1756f45345ef"
+      },
+      "output": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/Seed3Geometry/SourceCoverAtPublished.olean",
+      "olean_sha256": "2e463ecb5ee45fd4e1748412033e0cd4be21449fadba245f853f1756f45345ef",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Geometry.source_at_published": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile": {
+        "log_sha256": "e59769710853c20bf64952b1b7648d5d53e8c10cd74fdbd4d0590e9f812f6b63",
+        "time": "wall=10.70 user_s=4.72 sys_s=4.88 peak_KiB=6899552 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/SourceCoverAtPublished.compile.log"
+      },
+      "audit": {
+        "log_sha256": "d7c44e188b77bf9c79c7c284a51160d004cc89a35e5c227b4c66a07fb0c9466f",
+        "time": "wall=10.20 user_s=4.95 sys_s=4.64 peak_KiB=6890484 exit=0\n",
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/logs/Seed3Geometry/SourceCoverAtPublished.audit.log"
+      },
+      "started_utc": "2026-12-06T05:18:51.985028+00:00",
+      "completed_utc": "2026-12-06T05:19:12.903470+00:00",
+      "exit": 0
+    }
+  },
+  "archive": "seed3-stagec-geometry-27-kernel-20261206.tar.gz",
+  "archive_sha256": "53c6ba053343a1a3fde0f5b05b6c11574b5e6fdce8a6fefa6a4ebf34d760873d"
+}

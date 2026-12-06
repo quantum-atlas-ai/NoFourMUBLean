@@ -1,0 +1,30 @@
+{
+  "scope": "Actual conditional cubic split proof; finite channel/projected checks still pending, original complete cubic binding not yet verified.",
+  "original_source_sha256": "5a09f82f0b2120f5776a1c0cc91e90523aa08db150a9409e8f7b8193007c6307",
+  "modules": {
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.Data": {
+      "source_sha256": "fe76d331648e163d0f052d4582b1ed9fc62bd460193e3ba2f68b406e954c8106",
+      "olean_sha256": "262df102cb675c80a6ea9eec9fc49b446d76393a8646df2eeeb6ce703797a751",
+      "setup_sha256": "20750ef254b259c3e9b6e35ee0e686c03abe7bcaaf8bdef2580d5199c165adfe",
+      "time": "wall=169.24 peak_KiB=3017968 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.Proof": {
+      "source_sha256": "f472c9e74aa1f394843ca872b2902d301f4e0807ec0bcb758c40bf09599c848a",
+      "olean_sha256": "9d7ce4b82bd8e4cd97ebea5bd23564e9205ff4c4a2a0ed00289060962b71e4f4",
+      "setup_sha256": "c1abcf2c7d830aa265f2cf7e96586ffca7d3abe59c01cbc9d48ff5b2465b9ade",
+      "time": "wall=217.56 peak_KiB=3004440 exit=0\n",
+      "log": "'MUB6Joint.PilotBox.SplitCubicBinding2346.interval_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.PilotBox.SplitCubicBinding2346.jet_bound_of_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  },
+  "theorems": [
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.interval_of_checks",
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.jet_bound_of_checks"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "remaining": "\u2200 p j, channelMatch p j; \u2200 i j, projectedMatch i j; original wrapper and independent import audit"
+}

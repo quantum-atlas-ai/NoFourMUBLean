@@ -1,0 +1,18 @@
+{
+  "scope": "Generic mixed-scale exact rounded matrix product error, squared rational Frobenius transport to operator bound; concrete packet binding separate.",
+  "modules": {
+    "SeedAtlasRoundedCrossProduct": {
+      "source_sha256": "d8fee4a6e048121d62c06a73da431896372367cca623678f68ef3a0d3dc8be42",
+      "setup_sha256": "287ec9957b7148eb3a2551414da848f4ca6c8d41a12186fb3a63544255d4755b",
+      "objects": {
+        ".olean": "e1969a0fd13e74f7d929a6c599758ea5ff6c7ae806a297c58b8fc5148da2a77f",
+        ".olean.server": "107504e15cf3391edf5c71932b7260f03529ed1b87be3fe49df739846bafeb98",
+        ".olean.private": "e40ad58ffbc50c58ada3f69658d00d38a185684dad01c367495e54b6095ba899",
+        ".ir.sig": "d277fcb25162bb4477e292aa8f25157661a9e7c091d0b11b597a455202de0164",
+        ".ir": "6d989e9f25d734f6cc383fba97804489535f6a397ffdf84bb5d2bb91008629eb"
+      },
+      "log": "Running as unit: qatlib-exec-2043504-b5cc291f.scope; invocation ID: 8db3ed9c53ce492ab505a87a7fa8d9b2\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.rounded_product_bound_rat' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=8.54 peak_KiB=1644556 exit=0\n"
+    }
+  }
+}

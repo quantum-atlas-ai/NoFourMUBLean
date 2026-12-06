@@ -1,0 +1,19 @@
+{
+  "scope": "Generic positive-orientation original C1 field from a signed phase witness and exact error on the source chart; analytic witness remains an explicit premise.",
+  "theorem": "MUB6Joint.GenericSeedC1.hC1_of_signed_phase",
+  "source": "pursuits/mub6/formalization/joint/MUB6Joint/GenericSeedC1.lean",
+  "source_sha256": "b6899dc856596f0a4a9bc6f2de44bd456fe9861d78dcc005c26e1fa47f177ed7",
+  "olean_sha256": "539f88a70f149b3dd168108eaea9887521a43c231e7a5179b2f943a7d9f9265a",
+  "setup_sha256": "b7ec67156a09a077a41b8c82dd33ffa4a4513463c17e22ad6d3b2aa0f7bf3046",
+  "import_module_count": 9267,
+  "log": "'MUB6Joint.GenericSeedC1.hC1_of_signed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=27.95 peak_KiB=6885144 exit=0\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "remaining": [
+    "strictR positive and a signed physical representative plus phase error for every point of chart ball"
+  ]
+}

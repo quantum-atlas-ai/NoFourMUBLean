@@ -1,0 +1,11 @@
+{
+  "scope": "Source-only append regression: first exact Seed2 row source preserved as second row appended; missing full graph remains unassembled",
+  "source_sha256": {
+    "emit_seed_independent_rows.py": "462cbe5b5d2f9c96fbe4fc49c560aceed88bd342d558b8eea9b7665ca276bf78",
+    "emit_seed_physical_rows.py": "ac9d1b03111209596bb09f1265d6cfe16106a04cc467946b81dd5d15de1371db"
+  },
+  "manifest_sha256": "f606ff3b0bc56297dc238555f9d3bc10bcb5571df802c2d7e0995d1c13af700e",
+  "prior_sources_unchanged": 4,
+  "no_graph_module": true,
+  "kernel_direct_emitter": "pending; previous independently migrated row proofs already checked"
+}

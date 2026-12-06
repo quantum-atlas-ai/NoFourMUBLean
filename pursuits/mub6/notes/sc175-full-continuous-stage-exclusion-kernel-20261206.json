@@ -1,0 +1,26 @@
+{
+  "scope": "Published radii all 144 continuous windows, actual StageCCert and local quartet exclusion over all admissible perturbations; not whole MUB6 theorem",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.checked_quartet_exclusion",
+    "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.all_at_original_bars",
+    "NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.checked_stage"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "continuous_windows": 144,
+  "source_sha256": "d7a24eb60b50e132c5377342f5c4004a92b3d304ee7ea8998ba634c89732357f",
+  "olean_sha256": "615de6ce4c9cde5974c03d94fe7d4e89a65a0edc7a5f648310a340ba690d0925",
+  "setup_sha256": "d9c6b34b40cd4a535c7f437e7730b65233c1be63c3d075a67a0543fc45e8afcc",
+  "actual_import_count": 13408,
+  "all_roots_receipt": "sc175-all-roots-kernel-20261206.json",
+  "actual_resource": {
+    "pool_mib": 8192,
+    "cpu": 1,
+    "lean_memory_mib": 8192
+  },
+  "log": "Running as unit: qatlib-exec-1887317-32b7d732.scope; invocation ID: a648760d41fe4f5599941cbc679bd2f9\n'NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.checked_quartet_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.all_at_original_bars' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NoFourMUBs.KernelAtlas.X.SC175.UpperPairs.checked_stage' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=480.79 peak_KiB=7802136 exit=0\n"
+}

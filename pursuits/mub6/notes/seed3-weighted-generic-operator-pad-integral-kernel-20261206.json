@@ -1,0 +1,68 @@
+{
+  "scope": "verified generic weighted projected error, exact four-output pad/readout norm transport, true root polynomial integral, and rational Frobenius operator bound; no target cap conclusion",
+  "module_count": 4,
+  "modules": {
+    "WeightedProjectedTransport": {
+      "module": "MUB6Joint.WeightedProjectedTransport",
+      "deps": [],
+      "source_sha256": "59673a6cc2b0f55c2636fc9ad15c2df7d28e4bd5ed59b0fda1828f3d8550015f",
+      "identity": {
+        "source": "59673a6cc2b0f55c2636fc9ad15c2df7d28e4bd5ed59b0fda1828f3d8550015f",
+        "setup": "b663cbd3e7da93ad8469c8ac220475b687e12b5b8cc409e95e61af007e6bc161",
+        "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "deps": {}
+      },
+      "object": "d01655efd5fe195c82bc5b6503409a7ec23a4cfcb6bbf0b64c5fd87d42006d36",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.65 peak_KiB=3121608 exit=0\n",
+      "actual_return": 0
+    },
+    "WeightedPad": {
+      "module": "MUB6Joint.WeightedPad",
+      "deps": [],
+      "source_sha256": "994a26e7385e226458c3def56f39d4549745c3dd3e6f3efbd6432e389406aec8",
+      "identity": {
+        "source": "994a26e7385e226458c3def56f39d4549745c3dd3e6f3efbd6432e389406aec8",
+        "setup": "a48971d3c4fcae384e7f5c3cb183ec828b2b3e549df39f80d0b6554f69325cfd",
+        "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "deps": {}
+      },
+      "object": "3604f0f36b56199f3c460d074cc51a6c2dcb3822912468de28f310d908b56484",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=17.45 peak_KiB=3091520 exit=0\n",
+      "actual_return": 0
+    },
+    "WeightedRootIntegral": {
+      "module": "MUB6Joint.WeightedRootIntegral",
+      "deps": [],
+      "source_sha256": "4b6f557a509f19f4f32fb50952a053eb9baeca4fc69a52b7663e1a18bc2e1efa",
+      "identity": {
+        "source": "4b6f557a509f19f4f32fb50952a053eb9baeca4fc69a52b7663e1a18bc2e1efa",
+        "setup": "8c180954ecf73b20c0824efb6e3e993953b3df237828237ff7480bded35da2bd",
+        "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "deps": {}
+      },
+      "object": "eebabed366a8de316d7d44aded3299e91325e1b1d2ee045bebb7cf80c2ad32ac",
+      "log": "f450065c5da66d2aecf4007b6224ace1c7829c34d9e2522c480ef3ba81372f2d",
+      "time": "wall=15.20 peak_KiB=2791540 exit=0\n",
+      "actual_return": 0
+    },
+    "WeightedRatMass": {
+      "module": "MUB6Joint.WeightedRatMass",
+      "deps": [],
+      "source_sha256": "05e07483912df65c1d5b195819d039176d9fcf225bc3a3137ea1f1c202f07b02",
+      "identity": {
+        "source": "05e07483912df65c1d5b195819d039176d9fcf225bc3a3137ea1f1c202f07b02",
+        "setup": "8635d743a2debec13540f6276d71b538a81a70fc973583a461a9bd3b82d24bfb",
+        "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "deps": {}
+      },
+      "object": "13a183653e9ce33504b6353db130208b986a68311971411dfbbf3a23483c5cc7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.04 peak_KiB=3058072 exit=0\n",
+      "actual_return": 0
+    }
+  },
+  "archive": "seed3-weighted-generic-operator-pad-integral-kernel-20261206.tar.gz",
+  "archive_sha256": "78912f759b1e4e8bcf52cdcfcac357dde75ad7de4f2080e2a095b1b855bd0190"
+}

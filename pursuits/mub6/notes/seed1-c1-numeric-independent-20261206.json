@@ -1,0 +1,200 @@
+{
+  "scope": "independently verified original Seed 1 direct and projected packet arithmetic",
+  "seed": 1,
+  "range": [
+    1,
+    2
+  ],
+  "physical_C1_proved": false,
+  "source_lock_sha256": "4f470d97c6c402aa7536af65bb8244967c6b4682e2de2819dba8de52a99149ce",
+  "original_artifacts": {
+    "seed1-c1-direct-bundle-20261206.json.gz": "8a640ef89c9539570d8912a01fa272283a27b33739bfac7562dabad4241384f9",
+    "seed1-c1-direct-packet-20261206.json.gz": "fa55361f050aa33153d267199158bc3bd67398af95cfbec97b79737eff33c6c0",
+    "seed1-c1-projected-packet-20261206.json.gz": "b4047fa67ec2d725253724584a8fc4256035c8b980966141083235727a80ffbc"
+  },
+  "source_radius": "3602879701896397/36028797018963968",
+  "source_normal_budget": "4991031574980313/576460752303423488",
+  "selected_inverse_bound": "123/100",
+  "published_witness_16_intervals_match": true,
+  "direct": {
+    "action": "capture",
+    "started_utc": "2026-12-06T01:12:36.562133+00:00",
+    "runner_sha256": "848ed0f5cb04e6152a894304b0ad7f41a596cc47a4a6afcf2275d66f1b56c253",
+    "source_lock_sha256": "4f470d97c6c402aa7536af65bb8244967c6b4682e2de2819dba8de52a99149ce",
+    "cgroup": {
+      "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3290916-2cfd093a.scope",
+      "cpu_quotas": [
+        [
+          100000,
+          100000
+        ]
+      ],
+      "memory_limit": 4294967296
+    },
+    "commands": [
+      {
+        "argv": [
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-t1t3-env-20261201/bin/python",
+          "-B",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/experiments/batch_seed_c1_direct.py",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-intake-20261201/no-four",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-intake-20261201/no-four/proof/seed_atlas/cert/wholeball_basis.json",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/attempts/capture-oc28qq9i",
+          "--start",
+          "1",
+          "--stop",
+          "2"
+        ],
+        "start": "2026-12-06T01:12:36.562509+00:00",
+        "end": "2026-12-06T01:12:55.125023+00:00",
+        "exit": 0,
+        "timed_out": false,
+        "time": "wall=18.52 peak_KiB=795416 exit=0",
+        "log_sha256": "1840cf8222b84374962824c3d50f708627a442347fa8dc84a5889ffe5da7eb90",
+        "stdout": "seed 1 bundle 8a640ef89c9539570d8912a01fa272283a27b33739bfac7562dabad4241384f9 fixed Gram checks True True\nverified 1 scalar passes True\n"
+      },
+      {
+        "argv": [
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-t1t3-env-20261201/bin/python",
+          "-B",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/experiments/verify_seed_c1_direct_packet.py",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/attempts/capture-oc28qq9i/Seed0001DirectTightPacket.json.gz",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/attempts/capture-oc28qq9i/Seed0001C1Bundle.json.gz",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-intake-20261201/no-four/proof/seed_atlas/cert/wholeball_basis.json",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/sources/no-four-mubs/seed_atlas_certificate.json.gz"
+        ],
+        "start": "2026-12-06T01:12:55.125974+00:00",
+        "end": "2026-12-06T01:13:00.654910+00:00",
+        "exit": 0,
+        "timed_out": false,
+        "time": "wall=5.49 peak_KiB=421368 exit=0",
+        "log_sha256": "4a764e74afb681acfd7e488dcff2f23a2cca867b4eee70259fe5971df0dafeb5",
+        "stdout": "PASS: exact source/numeric packet arithmetic; direct scalar passes = True (not Lean)\n"
+      }
+    ],
+    "classification": {
+      "scalar_passes": true,
+      "wholeball_intervals_match_published_witness": true,
+      "physical_claim": "unverified",
+      "direct": {
+        "beta": "609/500",
+        "budget": "4991031574980313/576460752303423488",
+        "gapP": "1/7500",
+        "gapU": "1/4000",
+        "l5": "354",
+        "passes": true,
+        "phase_margin": "887638940853101099028567266935941581434057/4753689750855860255612637020160000000000000000",
+        "r": "3602879701896397/36028797018963968",
+        "rate": "1479088271324811175516239652429531829420251945176128425641/3169126500570573503741758013440000000000000000000000000000",
+        "residual": "244938169494794053272637334026661885107545191128707292540050024554390624702064675/242833611528216133864932738352939863330300854881517440156476551217363035650651062272",
+        "self_margin": "24993012476637528104419518276789501074455872163778801347008759806425276281572157612217532218463306070549/141347765182270746366663800059433481266198711750049516649728496103409582080000000000000000000000000000000000",
+        "t3": "19/5",
+        "t4": "83",
+        "tau": "2223/1000000",
+        "tau_cap": "733125840515995115447725894244755890625/304236144085198670764686274926160876929024",
+        "u": "1001/1000",
+        "x": "10000000001/10000000000"
+      },
+      "raw_inverse_bound": "123/100"
+    },
+    "outputs": {
+      "Seed0001C1Bundle.json.gz": "8a640ef89c9539570d8912a01fa272283a27b33739bfac7562dabad4241384f9",
+      "Seed0001DirectTightPacket.json.gz": "fa55361f050aa33153d267199158bc3bd67398af95cfbec97b79737eff33c6c0",
+      "Seed0001ScalarWitness.json": "0c2518989a54935920f3a95ba95b53c4ffe705e2a144cf93ae965b1389c147ad",
+      "Seed0001ScalarBounds.lean": "d5b60d1ad8d3034b5980504fdd5c93a793906450d56ba108adaf1237cb166112",
+      "Seed0001Receipt.json": "b7d88051763c78ee45256be46902393863b9aa27248e3f0a5ee92185e93c3dc0",
+      "Range0001-0002.json": "52bc626deda4cb153540f37696b2ba17a4b4f34ba929cfcf83d2712d73d9138d",
+      "1.log": "1840cf8222b84374962824c3d50f708627a442347fa8dc84a5889ffe5da7eb90",
+      "2.log": "4a764e74afb681acfd7e488dcff2f23a2cca867b4eee70259fe5971df0dafeb5",
+      "1.time": "a6a4101e933dad09d2a71ea0eb4276710b8ee4e75ef125700685104017871b77",
+      "2.time": "4802f12beadb66f1c1291905d36f5c768684bf5ce9c0a0c74502a1ac8c5876fb"
+    },
+    "ended_utc": "2026-12-06T01:13:00.674589+00:00"
+  },
+  "projected": {
+    "action": "projected",
+    "started_utc": "2026-12-06T01:14:12.526743+00:00",
+    "runner_sha256": "848ed0f5cb04e6152a894304b0ad7f41a596cc47a4a6afcf2275d66f1b56c253",
+    "source_lock_sha256": "4f470d97c6c402aa7536af65bb8244967c6b4682e2de2819dba8de52a99149ce",
+    "cgroup": {
+      "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3297162-0b35275d.scope",
+      "cpu_quotas": [
+        [
+          100000,
+          100000
+        ]
+      ],
+      "memory_limit": 4294967296
+    },
+    "commands": [
+      {
+        "argv": [
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-t1t3-env-20261201/bin/python",
+          "-B",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/experiments/preflight_seed_c1_projected.py",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/verified-capture/Seed0001DirectTightPacket.json.gz",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/verified-capture/Seed0001C1Bundle.json.gz",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/attempts/projected-5ro9er3x/Seed0001ProjectedPacket.json.gz"
+        ],
+        "start": "2026-12-06T01:14:12.527221+00:00",
+        "end": "2026-12-06T01:14:14.346356+00:00",
+        "exit": 0,
+        "timed_out": false,
+        "time": "wall=1.77 peak_KiB=39992 exit=0",
+        "log_sha256": "1e7c7ecf98a2fbd6028410e8f54c5d555cd1a4ef5c27d354a28b8a9cae4d19b4",
+        "stdout": "seed 1 W error 0.00607389084969 t3 129/50 t4 339/100 passes True\n"
+      },
+      {
+        "argv": [
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-t1t3-env-20261201/bin/python",
+          "-B",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/experiments/verify_seed_c1_projected_packet.py",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/verified-capture/Seed0001DirectTightPacket.json.gz",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/verified-capture/Seed0001C1Bundle.json.gz",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-numeric-intake/attempts/projected-5ro9er3x/Seed0001ProjectedPacket.json.gz",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-intake-20261201/no-four/proof/seed_atlas/cert/wholeball_basis.json",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/pursuits/mub6/sources/no-four-mubs/seed_atlas_certificate.json.gz"
+        ],
+        "start": "2026-12-06T01:14:14.347721+00:00",
+        "end": "2026-12-06T01:14:22.131817+00:00",
+        "exit": 0,
+        "timed_out": false,
+        "time": "wall=7.75 peak_KiB=421100 exit=0",
+        "log_sha256": "febec0411d155e8cafd8909a19d39f039e210cf4439ce5ce0dc67b85297b861b",
+        "stdout": "PASS exact projected packet arithmetic; scalar passes = True (not Lean)\n"
+      }
+    ],
+    "capture_intake_sha256": "b8ee9d5f8dad2f771e4fa41fcb192f1f7093ece4ebb13fdb2be810eb89138d98",
+    "classification": {
+      "scalar_passes": true,
+      "physical_claim": "unverified",
+      "direct": {
+        "beta": "609/500",
+        "budget": "4991031574980313/576460752303423488",
+        "gapP": "1/7500",
+        "gapU": "1/4000",
+        "l5": "354",
+        "passes": true,
+        "phase_margin": "2570445112824356246695738225121268931947721/4753689750855860255612637020160000000000000000",
+        "r": "3602879701896397/36028797018963968",
+        "rate": "1474258617610770707871079121552159461859278540546531004073/3169126500570573503741758013440000000000000000000000000000",
+        "residual": "2875301731501284663521473214098507971034044655845772009740633927344659144411327339/6070840288205403346623318458823496583257521372037936003911913780434075891266276556800",
+        "self_margin": "74338665925383732320870879035499158549738847011196761317397652584384155310030609659362614698388142635541/141347765182270746366663800059433481266198711750049516649728496103409582080000000000000000000000000000000000",
+        "t3": "129/50",
+        "t4": "339/100",
+        "tau": "1869/1000000",
+        "tau_cap": "733125840515995115447725894244755890625/304236144085198670764686274926160876929024",
+        "u": "1001/1000",
+        "x": "10000000001/10000000000"
+      }
+    },
+    "outputs": {
+      "Seed0001ProjectedPacket.json.gz": "b4047fa67ec2d725253724584a8fc4256035c8b980966141083235727a80ffbc",
+      "1.log": "1e7c7ecf98a2fbd6028410e8f54c5d555cd1a4ef5c27d354a28b8a9cae4d19b4",
+      "2.log": "febec0411d155e8cafd8909a19d39f039e210cf4439ce5ce0dc67b85297b861b",
+      "1.time": "5a1e10e0e1fb26571991f7dfb9d67addc34ad80227998ef88af958506f12127c",
+      "2.time": "f160f17e7edc28159c76858516fa98dca0c00b72c3c801afb311da4cbf4409e0"
+    },
+    "ended_utc": "2026-12-06T01:14:22.147507+00:00"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "scope": "All six exact cubic row batches, 30x64 physical-box rounded residual/Gram operator bound, actual raw cubic line identity and projected proposal cubic bound; true direction perturbation consumer still pending.",
+  "modules": {
+    "SeedAtlasSeedTwoRawCubicData": {
+      "source_sha256": "7a3e8fa8c9475e86f619f077fccbe3d9fe23f9353d90b7deb09554bd6a98cb49",
+      "setup_sha256": "80b7b4c9e949b8f041f6df8b0360967fb6e9cd4871fba9f1f1dcb30ecc8b2e2d",
+      "objects": {
+        ".olean": "e8d4bc3a1c6f11bb88171afe1cbfb0108e798e229bf4c39f8e987f02dfef8df1",
+        ".olean.server": "bd2eead1fc7061685776d040f646abf0ef90279a066de7011dd6c793b4910639",
+        ".olean.private": "bc24606d528931e487a474564aa73caf6315211682621fa01854a39ce0a95949",
+        ".ir.sig": "b776e9f3e79325ef3a4578edcbc23da26e00df9d0e303f9e10bc78434b746a8e",
+        ".ir": "e8e31f7958538bb91cd091a0d52a5329b29e20e9ae33f49a3c1a6fef7db14b45"
+      },
+      "log": "",
+      "time": "wall=10.53 peak_KiB=1742828 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch00": {
+      "source_sha256": "cef21e828ffcac0747e98f6ba6163dc37fb9cb2631e20915a6c2fde65faba681",
+      "setup_sha256": "a7e64cdf82200fefc0a6b263c5d38505c0bf8121176483529f42758815276c54",
+      "objects": {
+        ".olean": "1b597f0b9ce49f07970423333ec6428f475fefce9dfcd920095b7fc0df5c5976",
+        ".olean.server": "0b8e0aba9cf9e510482ae0090e057fab128e9d49f156aab356d8472ff0c4da4b",
+        ".olean.private": "78f007e415a7e59c73afb9aa2476c8ce9d79353b91ca57b7e5e2c07eb9e2aeb1",
+        ".ir.sig": "5e2eab45ea76879ecb515172e4432820ca9d6466683f3fee4fb7186d82ae0b4e",
+        ".ir": "8e9c9787a33899846b6cdd750ba3d5794a938c4f0aef91696875efda2ecf5f00"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round00' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram00' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=102.31 peak_KiB=4678376 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch05": {
+      "source_sha256": "4876b6134ef8166ed167a5121d5001a6741c9d0dd301b678fc765b6c4ef67766",
+      "setup_sha256": "47646e2004e5af3d579b4f678a7dd7b40ba0978ca9c6eb78a3b725e5f1387dd6",
+      "objects": {
+        ".olean": "0dcaae9ddbc0cb3d2ba3adcf1fef598c5b75cb03413780a1038ed39474fb81d3",
+        ".olean.server": "85f9c3dcaf9104b37d7ede3d65623cc0036dc7a0c48263f1cc6df84f8eede83d",
+        ".olean.private": "5a7f8c6f319dad4423eb59802385e652a70e24eab48a48f62d9af7fafac8f5d4",
+        ".ir.sig": "23179a79e759f95aab77478a2185cb9880d43f98bbc05931703d31e4dff8fd90",
+        ".ir": "eafdc3f6ad9221f6169fe66f8f4960f04d1d9e2ff9ce2fdbbda314342692cb6e"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round05' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram05' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=94.00 peak_KiB=4690000 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch10": {
+      "source_sha256": "fc51886cdce4e761be717b8957ae77b56ef185d8cee9cc2111dcbde97fe7724e",
+      "setup_sha256": "8824f5ae3866af34cf26185e8acc5c06f270f5e5be6d04a7e0f2034774fbed83",
+      "objects": {
+        ".olean": "a8fb92f7b746496ec76a8227ede137eb3f37432b9f3ee65b5e67dc00ca339f85",
+        ".olean.server": "e6560f6940367ed886f224bee2b32d40b7b000858d9692613aa60129b1798cb6",
+        ".olean.private": "4ca58d2eebb3dffaa904abe07ee61474271494b687c879c1d99585cb1d46d884",
+        ".ir.sig": "4be4742ab32e7d55dfc0d76699cc1539db6f60a4e2738de16d3e04c162e23a6e",
+        ".ir": "8aa096329b4756987df1ef2bacc2ec75fe44273d550e016fefa45f0c3fce7f87"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round10' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram10' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=103.05 peak_KiB=4938608 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch15": {
+      "source_sha256": "cf6db01001e1cb922be5c690396d706f168a44981b4a032d33c7dbaa2d9b4e43",
+      "setup_sha256": "b5b189b1e4bedf51dd2effbb6dc0561e3e8a0d7b8292e019c277dd174098e79e",
+      "objects": {
+        ".olean": "ed7f55117f770de75c124370c08c97c80447948f0d10d3ab6bb22e76589713c5",
+        ".olean.server": "53bcaf252b05c21914233b865bdf2829202f4f77569cc5e1881f7b0f4edf1951",
+        ".olean.private": "a04b5829e6dddc5ecf3db984a740a02375936a2052f1195174c77d909147378d",
+        ".ir.sig": "c34ef86d7df168e2f8be81b9d5ac5058acbe8e5e4385bb54debc1c6b573e7716",
+        ".ir": "22790aacbfd7f9fb6235ab11e3e3296e36b5f34c344c316a361562e795dd988b"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round15' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram15' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=88.40 peak_KiB=4758152 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch20": {
+      "source_sha256": "9c84867110e8d1229382ee108e7d4dd1c439781f5156bce33e0a0c5431563b89",
+      "setup_sha256": "29c1817ab1615bc2c4ffaa88f0e259c80ac01dcee29595e687ccdb8345058c7d",
+      "objects": {
+        ".olean": "275015067b5830e05866d317f6f29b9dd6f9101228c2d5d51542d745b2fb17d0",
+        ".olean.server": "39f1ea9b1fe2ac93fd648d19a968ce574b3e9f46919a7b1773398e81cb1a9d5f",
+        ".olean.private": "fb60074a6f2b081a874134a3942e94cdca7da5408ef2e97b3ff887a4ea6efdca",
+        ".ir.sig": "c1302bfe005d67b79f23c6c6daf88eb49732af28dd0fc5d8b7e1e2035c9b81bc",
+        ".ir": "4ef045a473cb841e603cb7c614e5ec6bb91081e43f2dd8782dd0b238afb2babf"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=89.39 peak_KiB=4786216 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBatch25": {
+      "source_sha256": "c558dc21e1a89c765ade857587cabe91507cece1f08fad14e4e7c49270448c73",
+      "setup_sha256": "1f36944025dfa6b28b63d601a5b60d979dd244fe3d18311018bb9a056189eec0",
+      "objects": {
+        ".olean": "6ad828c81eac992e4c38e69105612a28f82937c0d88a60b04ce4797789185400",
+        ".olean.server": "b8c1dd56c12786e89088b2288899a0a3f141b77abfa516c6a4e7794df8043b79",
+        ".olean.private": "e29b69af215833b31da377d50a5c97d7f5f11d5f65e5313db808fe243e15ef2a",
+        ".ir.sig": "ef8c92b75660fa9d6754fe6af2a5b8acf5c409906efdcd36f9469cea4359d19a",
+        ".ir": "90a03621bf18119e23f804a659bbf5ed5eabfba948f1aa6526d31dd90cd4dca9"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.round25' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.gram25' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=100.70 peak_KiB=5021496 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicChecks": {
+      "source_sha256": "22e5f18e8b010067d21d8f31ad0141f9c36d154fbe67507a65e7c121b5ee8ade",
+      "setup_sha256": "fda23d8b2b37b35e6b22c5a142b0c43a9441e909de1d9c4eb2330252ffcfed6c",
+      "objects": {
+        ".olean": "6b83cf38241c815bbfcea312e195f268fcb1442c9fdbde7842f5cd4ec8bac569",
+        ".olean.server": "36314620d53cfdb7c1da876721889a7116d25e0144c7f654557bebe2b282fe70",
+        ".olean.private": "1e041f5576e745e974fed2c42a7eb0b73318478f02781d345f14f13e9b59e220",
+        ".ir.sig": "46fc55a797bf5c0315444c76d2536826d0218ac92336faf83f5300346b6a2ab9",
+        ".ir": "fb8ea8dd64a92078bfa2611b995ff5d5ec19d07b9dcef73716a3b297ff9cac67"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.all_round' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.all_gram' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.42 peak_KiB=1665216 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicBound": {
+      "source_sha256": "8e38891ac11a0263145e0b13b0ad8f93ede54e6e0c23c7163f35478617e4d5cb",
+      "setup_sha256": "6b7f98316cc9361e2161b99848a7a1186aaea8b97faf34e1ce43fd51ce5d9c76",
+      "objects": {
+        ".olean": "410382bcc92fb6cda0cbe2451e00c1e549e2e614532ece1db5b1843e94089136",
+        ".olean.server": "019de971d7c5bd604774204944cdb3a124951f94d1dc79cd8030ba87fe7a1103",
+        ".olean.private": "2cf3c88948f554af9b0da7cc0457650d3db76a6a2d7d5a57e0c184a0d2c3cdf4",
+        ".ir.sig": "5cc74d1d387f168406120950d12d302a0687de9b357f32cd4818df2531b1956b",
+        ".ir": "0b0a5178a281197188f1ee7ef606202e93dc1bd18cbf2f67d2fefd61f1645a2c"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.raw_operator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=18.67 peak_KiB=2125820 exit=0\n"
+    },
+    "SeedAtlasSeedTwoRawCubicLine": {
+      "source_sha256": "2bac76599b0f72df5444ef40a1dab55e3a77edf7808fd5d8b35ae8bd74ee94d5",
+      "setup_sha256": "1b08b70888566d33d8fbbc103faa1caef04aa8f49d04ec0aa16d48f37e813339",
+      "objects": {
+        ".olean": "218c60de04db22c054d640d9070a3c3a9e2aa71c4dcc4f80ba6ad48811d997cb",
+        ".olean.server": "b802757083a8636f91a50cd5f9a61c006ee6738869752e53073b62fc2458163d",
+        ".olean.private": "4591903fa9774950154e59ac9fcf3cf7328871b4d86a340ca0ccdb2d701fda3d",
+        ".ir.sig": "a87a0a084b6b4706182968151031bceb6a06a195e313538cad3d9447cf408d3b",
+        ".ir": "441eab17a15777d1427c0fd2cbe40cfab4aa284d1435a9c339236d607004cc63"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.CubicData.proposal_cubic_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.60 peak_KiB=1690248 exit=0\n"
+    }
+  }
+}

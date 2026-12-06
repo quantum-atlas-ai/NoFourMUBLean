@@ -1,0 +1,64 @@
+{
+  "scope": "unconditional original Seed3 source graph: exact original sourceTheta/sourceMatrix, actual center root h/v and q, closed original parameter ball, strict original normal tube, continuity/analyticity, actual flatness, Gram and original source readout; no independent Jacobian/residual premise. Not LocalMethod or global Greatest theorem.",
+  "terminal": "MUB6Joint.Seed3SharpGraphLight.original_source_graph",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3SharpLightGraph",
+    "deps": [],
+    "source_sha256": "e498333462454cecdda7486f25f400c2c90505d4d7476800723fdd62b5ddff03",
+    "identity": {
+      "source": "e498333462454cecdda7486f25f400c2c90505d4d7476800723fdd62b5ddff03",
+      "setup": "ecf66bbc2ae836889e98741415351c10028970144d59d0c5fc1dd3461a531f5b",
+      "base": "858b6051dde6270382d3da60cccc244e7fd5a86a6db94b4747e15a08b1f6a250",
+      "deps": {}
+    },
+    "object": "0dd65406c69ef1680b56678cb3e304428d409f7ab081a5fc0aae158e252c1425",
+    "log": "2a511fbbc33dc900f784f7f320ffcc9bdee6cb3796ae94accacc5cefaadeeae1",
+    "time": "wall=59.91 peak_KiB=3237140 exit=0\n",
+    "actual_return": 0
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_definition_identity": [
+    "noncomputable def sourceTheta : Fin 4 \u2192 \u211d := rationalPoint SourceData.Seed3.theta",
+    "noncomputable def sourceMatrix : SeedMatrix := lift SourceData.Seed3.frame"
+  ],
+  "original_source_definition_file_sha256": "60a00900cdb628d62a1e649fa897a9113522db2361326c7cca67b467c4af92bb",
+  "actual_anchors": {
+    "Seed3SharpJacobianPhysicalLocal": {
+      "module": "MUB6Joint.Seed3SharpJacobianPhysicalLocal",
+      "deps": [],
+      "source_sha256": "465ac87e6ecd2ad6419a1b06670b97707d3dec2b095d3b968dfe2ec3ebc35c03",
+      "identity": {
+        "source": "465ac87e6ecd2ad6419a1b06670b97707d3dec2b095d3b968dfe2ec3ebc35c03",
+        "setup": "26ba77f77fb422a4d8e0dec3914836b503ec09ed0f6bdefa220fc5089348f49a",
+        "base": "33021453adca9aa93c954f94d1e29f21910cdfea26531255950b2790c7146bf7",
+        "deps": {}
+      },
+      "object": "f86b28ea880b13a64403718913f831ac40311a11224f471858e828cbb59ddfd9",
+      "log": "40ee5020fa664c2173addd4bdc997bfe56e96849e470e293bb5b701fcca0947d",
+      "time": "wall=8.72 peak_KiB=3250124 exit=0\n",
+      "actual_return": 0
+    },
+    "Seed3SharpResidualPhysicalLocal": {
+      "module": "MUB6Joint.Seed3SharpResidualPhysicalLocal",
+      "deps": [],
+      "source_sha256": "c90c3ce315353c195a82866a0c3b6672b13b82ea0195e70fc138fae93c2afc71",
+      "identity": {
+        "source": "c90c3ce315353c195a82866a0c3b6672b13b82ea0195e70fc138fae93c2afc71",
+        "setup": "5074d48543eaafc5fad4176584b138f962e2ebb570de3c1e97daecafa552921c",
+        "base": "33021453adca9aa93c954f94d1e29f21910cdfea26531255950b2790c7146bf7",
+        "deps": {}
+      },
+      "object": "356acae8f0f2f26a1f81d6c33064e9ebefb33eb88f38691dfdbeb411e9ecb59c",
+      "log": "fd2e9b612cfac8378a9f8bc6756654ef47f6ed05ccd7b465936ed62286d7923b",
+      "time": "wall=4.87 peak_KiB=3163644 exit=0\n",
+      "actual_return": 0
+    }
+  },
+  "archive": "seed3-sharp-original-whole-graph-kernel-20261206.tar.gz",
+  "archive_sha256": "8179aeb1f70d106eb2fa5216b6eb7b2968aadab0e4b516224191df1b2b0f3240"
+}

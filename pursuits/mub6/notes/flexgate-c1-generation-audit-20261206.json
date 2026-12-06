@@ -1,0 +1,21 @@
+{
+  "scope": "two external model implementation/audit tasks; independently integrated only verified shape changes and checked Seed3 source exact regressions, Seed6 candidate not kernel result",
+  "items": [
+    {
+      "model": "glm-5.3",
+      "provider": "zai-responses",
+      "weekly_remaining_at_dispatch": 39.0,
+      "result_sha256": "0f1d93b17e0c197dcf27e71d653b14b6e5eb4e530d03038e9ad8daeecd606b0e",
+      "task_sha256": "522e9d03adaf5e467878b39e3b0d03247d7790cf129c022c381f24a2d238a1fd",
+      "result": "**Implemented**\n- Added runnable generator `specialize_seed_c1.py:108`, which validates the certificate, verifies the direct-rate identity, and binds `W`, `u`, `x`, `beta`, `tau`, `t3`, `t4`, `l5`, `gapP`, and `gapU` at `specialize_seed_c1.py:148`.\n- Generated the Seed6 certificate-only specialization under `generated/seed6`; see `generated/seed6/SeedAtlasSeed0003DirectBudget.lean:10`.\n- Preserved all source inputs, imports, module names, and namespace names. The generator asserts namespace preservation at `specialize_seed_c1.py:184`.\n- No physical tensor, center, strictness, tangent, or jet proofs were fabricated.\n\n**Remaining Interfaces**\n- `generated/seed6/manifest.json:226` records the required physical interfaces: SourceData, strictness, physical germ, center bridge, forced completion, tangent, Hessian/raw third, raw fourth, and center phase.\n- Separate physical constants remain explicit prerequisites rather than substitutions: `279/200`, `1000001/1000000`, `97/500000`, `1141/1000`, and `10001/100000` at `generated/seed6/manifest.json:243`.\n- Source adapter prerequisites, including `source.r`, `source.budget`, positive orientation, and the 4D horizontal chart, are listed at `generated/seed6/manifest.json:30`.\n\n**Validation**\n- Ran the generator for seeds 3, 6, and 8.\n- Verified `python3 -m py_compile specialize_seed_c1.py`.\n- Confirmed changed Seed3 literals are absent from Seed6 output and namespaces/imports remain unchanged.\n- Did not run Lean, use the network, or delegate, as requested.\n\nRun with:\n\n`python3 specialize_seed_c1.py --seed 6 --output generated/seed6`"
+    },
+    {
+      "model": "glm-5.3",
+      "provider": "zhipu-team",
+      "weekly_remaining_at_dispatch": 47.0,
+      "result_sha256": "7eb5302dcb609248a9385945c34999b8ea387baf458789b981a228670ef57e9e",
+      "task_sha256": "2cf1385ec4e33eda2059fac1d04fcb3224721d7dd112aa04b4c1ba126d7f980e",
+      "result": "**Audit Result**\n- Confirmed old failed fourth source hash `aaa38e\u2026`: `packed_line` incorrectly reused cubic-only `rw [CubicRow.sum_components]`.\n- Also confirmed wrong operator normalization direction: emitted `\u2190Matrix.mulVec_mulVec`; verified proof uses `Matrix.mulVec_mulVec` (`export_seed_c1_raw_line.py:121`, `export_seed_c1_raw_line.py:140`).\n- Replaced the fourth block with the kernel-verified explicit complex real/imag and summation normalization, avoiding reliance on tactic normalization under `warningAsError`.\n- Added positive-seed guards to the base/packet-driven generators. Corrected fourth raw-table selection to `p[\"raw4\"][\"raw\"][\"numerator\"]`; no constants or assumptions changed.\n- Bound generators already match the verified Bound shapes. Third Line remains unchanged.\n\n**Validation**\n- No generators, Lean builds, or network calls were run.\n- All Python generators compile statically.\n- Verified Lean files retain exact hashes (`7da9be\u2026` Fourth Bound, `a9e2c2\u2026` Fourth Line).\n- Historical template provenance: Bound SHA `8e38891a\u2026`; Line SHA `2bac7659\u2026`.\n- Future arbitrary-seed runs still require the matching gzipped base bundle and projected packet, plus the two template Lean files."
+    }
+  ]
+}

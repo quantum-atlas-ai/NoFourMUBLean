@@ -1,0 +1,96 @@
+{
+  "scope": "source-only complete 940 original groups and 3759 local 32-row segments, exact original 120258 vertex and 19611 cap indices, full static DAG; no new kernel results.",
+  "manifest_path": ".replay/flexgate-development-20261205/edge0000-sparse-full-queue-candidate/dispatch-manifest.json.gz",
+  "manifest_sha256": "d24b3c4300594db9838954e3dbc5f048d9d3fc5c88564c108221dd2a8ef502f1",
+  "static_audit": {
+    "all_exact_direct_imports": true,
+    "dispatch_manifest_sha256": "d24b3c4300594db9838954e3dbc5f048d9d3fc5c88564c108221dd2a8ef502f1",
+    "official_source_checked": {
+      "lean_files": 2036,
+      "sha256": "5a09271ca787f363ad06660e0d03201a534353c0bf0645cf5b858775ea426e12",
+      "source_bytes": 34266221
+    },
+    "private_lean_files": 4792,
+    "selection": {
+      "actual_verified_four_direction_transport": {
+        "checks": [
+          "Fin 4 active onPlane",
+          "Fin 4 next belowPlane",
+          "Fin 4 by Fin 4 retained-plane matching with unequal dropped slots",
+          "strict shortPoint"
+        ],
+        "kernel_receipt_sha256": "cc86706720eb5da80eb70b1f274052799858dc74a1f5bf935e2bee49e0c39516",
+        "module": "MUB6Joint.EdgePolar.WindowTransport",
+        "original_generic_source_sha256": "987a417a3e434f12222b55ecffdf65386db9dd9b9753fbb79f53f0a59a9ac406",
+        "returncode": 0,
+        "roles": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/edge0000-polar-replay-candidate/store/MUB6Joint.EdgePolar.WindowTransport/output.olean": "631efbc66767fbba5ebdc45941bdcfef02fab773170722bd7bf1e81161d14223"
+        },
+        "setup_sha256": "cde396693ff8d1caae1c8a76af238b61b472d897f70fc90000996d5215bf558d",
+        "source_sha256": "c1ee648d92c68c42e3fca097b4e221ac94399395a1e89a1717e90334d9557e17"
+      },
+      "directed_neighbor_slots": 481032,
+      "kernel_final_pending": true,
+      "last_window": [
+        120256,
+        120258
+      ],
+      "neighbor_index_and_reverse_slot_hashes_matched": 940,
+      "new_lean_jobs": 0,
+      "number_of_caps": 19611,
+      "number_of_polar_vertices": 120258,
+      "original_8_row_windows": 15033,
+      "original_cap_index_range": [
+        0,
+        19611
+      ],
+      "original_caps": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Edge0000.caps",
+      "original_rows": "QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Edge0000.entries",
+      "same_cap_index": {
+        "cap_hit": "original caps i",
+        "destination": "edgeTarget (edgeSlot i) = .inl (actionAt i).dst",
+        "geometry_kernel_status": "separate dependent module; source SHA established here",
+        "geometry_source_sha256": "e71a00af7c226e2f3858b638ed1e7bd1a112dd27a43cfa657faa741cee5e5b4a",
+        "required_parameters": [
+          "E[0].r equals original Fourier radius",
+          "all 19611 same-index transfer obligations"
+        ],
+        "slot_type": "Fin 19611",
+        "tag": "(actionAt i).tag = edgeTags.get (edgeSlot i)",
+        "target": "t1 (actionAt i).dst (actionAt i).op (actionAt i).rows (actionAt i).cols",
+        "transfer": "edge boundary transfer on the same cap i and sphere vector w"
+      },
+      "source_chart": "F6-012",
+      "source_only": true,
+      "sphere_theorem": "MUB6Joint.EdgeSparse.AllOriginal.sphereCovered",
+      "vertex_row_range": [
+        0,
+        120258
+      ],
+      "whole_window": "MUB6Joint.EdgeSparse.AllOriginal.original_window"
+    },
+    "sha256_compact_full_plan": "ed6200e19c3d97be9110eafb33307bec67c3e7bec453f92374eb6a43764681e3",
+    "source_bundle_sha256": "a2b4bca930f8b98763b946e5d0275e5e8e9ae3f85f265a2a53e908321edb5f2e",
+    "source_only": true,
+    "stages": {
+      "core": 1,
+      "data": 1094,
+      "final": 2,
+      "group": 940,
+      "join0": 79,
+      "join1": 7,
+      "join2": 1,
+      "segment": 3759,
+      "semantic": 3,
+      "tables": 1
+    },
+    "unique_nodes": 5887
+  },
+  "static_audit_sha256": "577ea7995ce80e236e214cea60260898facf28c632701a7d2b193471e6291874",
+  "existing_original_source_receipt": "edge0000-original-full-source-recovery-20261206.json",
+  "existing_original_head_tail_receipt": "edge0000-original-head-tail-chunk-kernel-20261206.json",
+  "archive": "edge0000-full-sparse-queue-source-20261206.tar.gz",
+  "archive_sha256": "5e793aadebc1aab49c0ede817aad392e581707ceca856b9f1a9a308ab01d3aba",
+  "package_receipt_sha256": "fcd36b0ff6eb9e7ae3dfbb71f79fbac4f329ec32173bd85de36f6aa9afd9ebdd",
+  "actual_middle32_receipt": "edge0000-original-middle32-sparse-kernel-20261206.json"
+}

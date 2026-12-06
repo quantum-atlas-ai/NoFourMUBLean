@@ -1,0 +1,15 @@
+{
+  "scope": "Conditional continuous cover consumer at the exact Seed1 PhysicalPairs inputs. The finite all-window check, ParOK/T2ParOK, tabB, roots, label membership, operator and radius bounds are explicit hypotheses. Actual qualified Lean proof verified.",
+  "theorem": "NoFourMUBs.KernelAtlas.Seed1Geometry.cover_from_windows",
+  "source_sha256": "ac2468f834db862464aa208c2d0d5da93d816678858018f95af192888036b903",
+  "olean_sha256": "489e1b52a379eb3689fcd544605867ed67b966ffe3a9877a06e43f02a0740a4c",
+  "setup_sha256": "c1c87376269cf0e7acac97ca742a3bc450a3c1251a26f0ed2208dd4611dce1e2",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "time": "wall=529.77 peak_KiB=6803404 exit=0",
+  "memory_scope_mib": 8192,
+  "physical_input_bridge": "seed1-precision96-physical-input-bridge-20261205.json"
+}

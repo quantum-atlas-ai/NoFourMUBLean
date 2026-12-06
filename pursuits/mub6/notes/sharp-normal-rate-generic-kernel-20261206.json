@@ -1,0 +1,31 @@
+{
+  "scope": "generic two-path integrated third/second directional derivative majorant, not actual physical derivative source binding",
+  "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpNormalRate.lean",
+  "source_sha256": "895f4c14744b4d9f1e4c66461ed38d06aee7247e1170272daf03480cb1f2fbb8",
+  "setup_sha256": "c885a2cfa3a2e88e12636a1b87204a1f4ef61df608e25306414e4fa6dc8f6c82",
+  "objects": {
+    ".olean": "1e31b45ea7b011fa09c56f150434d46cee5498a5e5127d94d8a05fa9122b6093",
+    ".olean.server": "5ce594d078672545cc7dcc1af00c29ad4c221532c11afba71b0db91ad7f72f55",
+    ".olean.private": "9588aa41d6c8bbdd7fdb39fd1f201153ac7d4bf335715845467d916ddef53c26",
+    ".ir.sig": "d520222caf4962f3e9c3c9abd7b7a6835e949256e5db728ecc1e3740202211e0",
+    ".ir": "c9db99839ce05e175b8611623d4b63129796bb9a6204048b79e53590368a5427"
+  },
+  "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.SharpNormalRate.sharp_split' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "time": "wall=9.58 peak_KiB=1558368 exit=0\n",
+  "actual_fixture": [
+    {
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/5268486755489980.olean": "540a778f752ec701dc23b4176f25bae29a7aa7240e2e08393daecd8d3e730c07",
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/f78ac7e61c077947.olean.server": "7d323d962f75fd1ba84699dcc03ece0588ec001178b73677fe1985fdd47e4a2c",
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/40505cfe5a8019ec.olean.private": "8b5e5c6b7a0c0a348a385f732fe3936e52808a95ee4954ea4b191e3a45f24399"
+    },
+    {
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/3e50d3dbc861f7a2.ir.sig": "6a5798546ed179ad60ae19164fea259d10c2ee538a7b2cf97244145e51411e07",
+      "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/e488ff510fd76733.ir": "83c893ebf6960d272ab38ef2b3a0e8da1a3eb81de7908576200746bdefa9c534"
+    }
+  ],
+  "declarations": [
+    "parameter_bound",
+    "normal_bound",
+    "sharp_split"
+  ]
+}

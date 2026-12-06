@@ -1,0 +1,69 @@
+{
+  "scope": "Actual generic quadratic correction, Frobenius direction, spectral upper and tangent operator bounds; independent actual combined import and axiom audit passed. Real Seed2 numeric binding remains.",
+  "modules": {
+    "SeedAtlasGenericQuadratic": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericQuadratic.lean",
+      "source_sha256": "98234a2234fd04cd755e635757de3e6621ab4c4153fc2f432278bb76fd72f420",
+      "artifacts": {
+        "SeedAtlasGenericQuadratic.olean": "f1bfadedede6bae79ac4dfd2f4932d50c518970584715eeb5c004a38fe3fa2cc",
+        "SeedAtlasGenericQuadratic.olean.server": "d70f8ae2d119c39bcd484e2a798277b85434279b75f78ada067b248d944898c2",
+        "SeedAtlasGenericQuadratic.olean.private": "e30fa3553d0e0371d51977ef05771128de9b527fdb593f4c21e5dc60a6c09d7a",
+        "SeedAtlasGenericQuadratic.ir.sig": "e1b21e7bf1930a73e77d6ec339a2f9d26fdd82846055796d7d4e93f60bbb8fe0",
+        "SeedAtlasGenericQuadratic.ir": "9a9a8885a3e64e23578945393ac431eca44a2ecc9383d4a3ea7e8543c747ae67"
+      },
+      "setup_sha256": "ab50e3fa6e17f5ec64cf6c91f2a050f9c5bacab62df19989997711a6a178159f",
+      "time": "wall=25.38 peak_KiB=1595956 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.generic_correction_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericTangentOperator": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericTangentOperator.lean",
+      "source_sha256": "2cfd517c55b84d517f74241fedfebbe04b6f15df401946694f1a39f0fa85c96b",
+      "artifacts": {
+        "SeedAtlasGenericTangentOperator.olean.server": "889a5268e30aafd8eea79840c35d4511ef910079e1800c90023334b312936d28",
+        "SeedAtlasGenericTangentOperator.olean.private": "1270ad57b3f6c2f97ff1eb55e1e4905d44eb7c4c702be49e7541f6689cbcdd30",
+        "SeedAtlasGenericTangentOperator.ir.sig": "36365be50f1bd57607eea43ca25f27ee52b100b2e1691326fdacaa8ebe093476",
+        "SeedAtlasGenericTangentOperator.ir": "d809d97126925cbad8d8cdb6b152457c22ea81b09b8de0f69a7513d818bd3acb",
+        "SeedAtlasGenericTangentOperator.olean": "a7ade315173e541a32bf4a7d6a0d448065058bb739d474907961e11ef76c9b76"
+      },
+      "setup_sha256": "248c8640f4d0fee28d41f5e9701a1ad64fc3997d256f33034810b63202f3b2f1",
+      "time": "wall=4.61 peak_KiB=1581620 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericTangentOperator.tangent_operator_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "theorems": [
+    "GenericQuadratic.generic_correction_bound",
+    "GenericQuadratic.matrix_directions",
+    "GenericQuadratic.calibrated_quadratic_difference",
+    "GenericQuadratic.spectral_upper",
+    "GenericTangentOperator.tangent_operator_bound"
+  ],
+  "independent_audit": {
+    "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericDerivativesAudit.lean",
+    "source_sha256": "020b1fb36f977f29b43759e72d36bba6be9d730e52bcfcaed49acee32d7fa419",
+    "setup_sha256": "8d3a214028012ff1634c24c6c2163e4a82a4514a549c94200c65d8563e9c7c14",
+    "artifacts": {
+      "SeedAtlasGenericDerivativesAudit.ir.sig": "80d7a7cc9684c7e843b35194ebcb22ea5586f11f7049e1baee91bd5247e16bf6",
+      "SeedAtlasGenericDerivativesAudit.ir": "3fbccc790647edd6d22dbec47591655782bc121df61ea74eaecb1d737353ef59",
+      "SeedAtlasGenericDerivativesAudit.olean.private": "9ccd8daeaff17326a26c7c33143a298a3569806dc3ba1d56da00fb51a71a9c27",
+      "SeedAtlasGenericDerivativesAudit.olean": "1433baab22779a01736a823a9079a4bdf0bd4c6e47b1299ff4fafd326b07b5a2",
+      "SeedAtlasGenericDerivativesAudit.olean.server": "5e5e30249a15123385b634a5550606a4e7aa28879beddc11a88dee96b2328892"
+    },
+    "time": "wall=23.31 peak_KiB=1572288 exit=0\n",
+    "log": "QatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.generic_correction_bound\n  (J : Matrix NormalGram.K NormalBasis.Cell \u211d) (W : Matrix NormalGram.N NormalGram.K \u211d) (z : NormalGram.N \u2192 \u211d)\n  (s s\u2080 : NormalGram.K \u2192 \u211d) (wx : W * (J * NormalBasis.frame) = 1) {R \u03b4 c : \u211d} (hc : 0 \u2264 c)\n  (op : \u2200 (x : NormalGram.K \u2192 \u211d), NormalGram.Seed0.length (W.mulVec x) \u2264 c * NormalGram.Seed0.length x)\n  (res : NormalGram.Seed0.length (J.mulVec (NormalBasis.frame.mulVec z) + s\u2080) \u2264 R)\n  (var : NormalGram.Seed0.length (s - s\u2080) \u2264 \u03b4) :\n  NormalGram.Seed0.length (-NormalBasis.frame.mulVec (W.mulVec s) - NormalBasis.frame.mulVec z) \u2264\n    \u2191NormalBasis.frameBound * (c * (R + \u03b4))\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.matrix_directions.{u_1, u_2} {m : Type u_1} {n : Type u_2}\n  [Fintype m] [Fintype n] (A : Matrix m n \u211d) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (A.mulVec x) \u2264 FirstTangent.magnitude A * NormalGram.Seed0.length x\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.calibrated_quadratic_difference (z : StoredJacobian.P \u2192 Fin 6 \u2192 \u2102)\n  (hz : \u2200 (p : StoredJacobian.P) (k : Fin 6), \u2016z p k\u2016 \u2264 1001 / 1000) (A B : GramVariation.Phase) (r : \u211d) (hr : 0 \u2264 r)\n  (gap : \u2016MatchedPhaseError.flatten (A - B)\u2016 \u2264 1 / 4000 * r) (base : \u2016MatchedPhaseError.flatten B\u2016 \u2264 2001 / 1000 * r) :\n  NormalGram.Seed0.length\n      (ExactCenterGram.pack (GramVariation.bilinear z A A) - ExactCenterGram.pack (GramVariation.bilinear z B B)) \u2264\n    7 / 2 * (1 / 4000) * (4002 / 1000 + 1 / 4000) * r ^ 2\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.spectral_upper.{u_1, u_2} {m : Type u_1} {n : Type u_2} [Fintype m]\n  [Fintype n] [DecidableEq n] (a : Matrix m n \u211d) (limit : \u211d) (h0 : 0 \u2264 limit)\n  (pos : (limit ^ 2 \u2022 1 - a.transpose * a).PosSemidef) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (a.mulVec x) \u2264 limit * NormalGram.Seed0.length x\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericTangentOperator.tangent_operator_bound.{u_1, u_2} {m : Type u_1}\n  {n : Type u_2} [Fintype m] [Fintype n] [DecidableEq n] (U U0 : Matrix m n \u211d) (c \u03b4 : \u211d) (hc : 0 \u2264 c)\n  (pos : (c ^ 2 \u2022 1 - U0.transpose * U0).PosSemidef) (gap : FirstTangent.magnitude (U - U0) \u2264 \u03b4) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (U.mulVec x) \u2264 (c + \u03b4) * NormalGram.Seed0.length x\n'QatlibOpenQuestions.MUB6.SeedAtlas.audited_relaxed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

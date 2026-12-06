@@ -1,0 +1,38 @@
+{
+  "status": "kernel_checked_original_qjac_operator",
+  "module": "MUB6Joint.PilotBox.FrobeniusSplitOperatorQJac2346",
+  "source_sha256": "e6426944ffc1841a0194815a45ea9b170291d13b15c68ab28f3480f17b006a33",
+  "object_sha256": "1df6b85dcddc75436505cd83a1b4527805a47f4ca9d792926631dbbff376a774",
+  "setup_sha256": "e2b6671dbc2ae1af4d6b577f0864e26c7554f60d87d83439c75bd896d5117742",
+  "original_source_sha256": "2e048abe6cbc889e004ab8c2d084b74877066f593bc3fa2ef2d279676d877a5b",
+  "selected_actual_imports": {
+    "MUB6Joint.PilotBox.CenteredBoxNorm": [
+      [
+        {
+          "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/CenteredBoxNorm.olean",
+          "sha256": "7652c5778a9231f700817dfdf4b2a6fe189518c49427e77e8decc8718d007e87"
+        }
+      ]
+    ],
+    "MUB6Joint.PilotBox.FrobeniusSplitRowsQJac2346": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-aggregate/MUB6Joint/PilotBox/FrobeniusSplitRowsQJac2346.olean",
+          "sha256": "4a8a6027096c0dc901f614081d60e4de309473e7717ed30ccd3a16390f7eee1e"
+        }
+      ]
+    ],
+    "MUB6Joint.PilotBox.FrobeniusRowDataQJac2346": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-literals/.lake/build/lib/lean/MUB6Joint/PilotBox/FrobeniusRowDataQJac2346.olean",
+          "sha256": "7e0fc779f581d2383f57a83febda67382e9d6306cd182f06273426a2b49491c8"
+        }
+      ]
+    ]
+  },
+  "time": "wall=77.69 peak_KiB=3070324 exit=0\n",
+  "log": "'MUB6Joint.PilotBox.FrobeniusSplitOperatorQJac2346.operator_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "source_archive": "pursuits/mub6/formalization/cap2346-row-mass-20261206",
+  "remaining": "actual interval binding and complete WholeBall transfer"
+}

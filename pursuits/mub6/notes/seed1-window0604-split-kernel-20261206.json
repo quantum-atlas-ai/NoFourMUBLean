@@ -1,0 +1,242 @@
+{
+  "scope": "Exact original 4073 ordered hints; proof-only split by fourth roots, original checked window statement and physical-compatible inputs preserved.",
+  "manifest": {
+    "window": "Window0604",
+    "part": "Part03",
+    "original_data_sha256": "5f466aed721c494221c272ef6ec9fe636f32f8e12669a7d1d9428c0b050c7f28",
+    "original_part_sha256": "2ca511d326d059dffd5f89b82da6182897db8498795eb52ee6562b1ffa1c5c35",
+    "slab_sha256": "69a5fb881131d1c6b7508a3629a41578f81469abaddc2e4fcf32e6fa84299a83",
+    "hint_counts": [
+      0,
+      0,
+      0,
+      10,
+      3421,
+      641,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_sha256": {
+      "Part03SplitData": "4138910d47bde2c00738b7221803c8a04804957606c3fffa751b744121e75bd4",
+      "Part03Split00": "9a7c609bc18f811f5705c44344e082aa60b1c9885353351b346f4f34a252a0e3",
+      "Part03Split01": "2b8dc325c927573dbb483f1a5885431ff038ffaf416e58e3ab27adb6365ec547",
+      "Part03Split02": "87a6204a4f122ea575864aabc6671dbb795d86dbe12d3846d04098d00ab0a0b8",
+      "Part03Split03": "14070c249d02a177f0b8d417894f0a75410208d1709c511ff85207e2c8c03a0d",
+      "Part03Split04": "86f08a3c85c7b18a78df050c5ea1f158b336cc07f9fa7b5e75f27fc7c635cf87",
+      "Part03Split05": "c9c56b492fa37d3abfad01d2e62541f76d4e68ab35ea73d67d42f85ef25014f4",
+      "Part03Split06": "435d5699030fbfe6edeaa5ff2b1a105d05822f1aa8dea24caac053114e11f093",
+      "Part03Split07": "a99256091d0fe3f4238efbb09587b5d80757c7842aecfadb83e1a08b2d465385",
+      "Part03Split08": "4b28ac50d77870bf0e4aed6d1676853591e8538e44801fd3c11e8b48bed365d5",
+      "Part03Split09": "0b134fffb666db0d9944349fc88161451b4608913b22fdfa01ec8dc95bf657c4",
+      "Part03Split10": "111e87b7beaa00464d9e3da6cbb69af2f31c5c35b68719b293c90122b700c00b",
+      "Part03Split11": "8c7196098c8a1f29cf821dc307384b5573201d5a4554215b67f87007271fc434",
+      "Part03": "86cd9b752ca450787257b75139c8bd4c385e0b52850d17aa3591693e7875f89f"
+    },
+    "build_order": [
+      "Part03SplitData",
+      "Part03Split00",
+      "Part03Split01",
+      "Part03Split02",
+      "Part03Split03",
+      "Part03Split04",
+      "Part03Split05",
+      "Part03Split06",
+      "Part03Split07",
+      "Part03Split08",
+      "Part03Split09",
+      "Part03Split10",
+      "Part03Split11",
+      "Part03"
+    ]
+  },
+  "receipt": {
+    "window": [
+      6,
+      4
+    ],
+    "theorem": "NoFourMUBs.KernelAtlas.Seed1Precision96.Window0604.checked",
+    "axioms": [
+      "propext"
+    ],
+    "modules": {
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Data": {
+        "source_sha256": "5f466aed721c494221c272ef6ec9fe636f32f8e12669a7d1d9428c0b050c7f28",
+        "olean_sha256": "6fdbc12d534d87df2a159dfb4cd7eb851a4473cc7db7e1a029c12fc4f69621a0",
+        "setup_sha256": "cf8b2d9e20578412f8126916bcd1bb69dbf751925a4674cbb1e9ae4244bea266"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part00": {
+        "source_sha256": "f187d178992cbce0949dcf340231bcb43ee1489ca11e4f07860c98c5ae86ea9d",
+        "olean_sha256": "421fcd96c673d80f91f0e12a8094d664823bc16075c5f68dadd77297ad916d1f",
+        "setup_sha256": "5e946a765ee7e47885a9b85eb4d652daf7e32c53f0204b1f1bc37bba3a8602a0"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part01": {
+        "source_sha256": "eb98fd8c6bb6d19ae0b11573d52b88862368dbb8f8d5fe8d1047e3dec63fd48c",
+        "olean_sha256": "c1d077a2c3899b58b4de1487dbdd2b40512f8ba039b26795a773219015968fae",
+        "setup_sha256": "46c892076e9e98eda2002827bc6575617572d36e908f0dc7ad65cbe8b01b1cc2"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part02": {
+        "source_sha256": "800b26a10b8df1cee7f66e33c8773b1fd9bbcb936acee2461286d31f9ec25190",
+        "olean_sha256": "50b8ca3d6b0e898ddaae7ba9277c18d8d9c52c1ded8c2642726dfcaac15ac049",
+        "setup_sha256": "fb218c54e3ff4d0c494a12158a6f3cd1f83449809a1874e463c1e82b67d3a7d3"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03SplitData": {
+        "source_sha256": "4138910d47bde2c00738b7221803c8a04804957606c3fffa751b744121e75bd4",
+        "olean_sha256": "325933a54b4e68ad109b261518c2f894e27e2ae1c7c353aa8224c6b9656229df",
+        "setup_sha256": "cc1b6002e109b45220ed3e502179219e9e48e6c9f24cbecacf61b1471f4179dc"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split00": {
+        "source_sha256": "9a7c609bc18f811f5705c44344e082aa60b1c9885353351b346f4f34a252a0e3",
+        "olean_sha256": "2d822414e9fd753c5c4ced1045708996ba4a0b9058f2489df20c4d6d9ceb466f",
+        "setup_sha256": "4922bfcce97c1efc0f46d0cf60e49c4187b195a9b822615ccf50160b91e004cb"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split01": {
+        "source_sha256": "2b8dc325c927573dbb483f1a5885431ff038ffaf416e58e3ab27adb6365ec547",
+        "olean_sha256": "2a42c0706f158af7ffd03ee51d7a5eedb96e84e383d7c592a4ba0e76f44efd98",
+        "setup_sha256": "3b755eb633771e98530401219246a7ffc67a0e8274ba81d9e7fa39ab3a3ec0d8"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split02": {
+        "source_sha256": "87a6204a4f122ea575864aabc6671dbb795d86dbe12d3846d04098d00ab0a0b8",
+        "olean_sha256": "f4249d68882545a55e2dbe65141033c6bc903f7cf372c1c45dafda61fc5de383",
+        "setup_sha256": "4a225fbd7df240faec9a7ea094489acd5150a1ab21e520a3de6f9ac7ffb0cd71"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split03": {
+        "source_sha256": "14070c249d02a177f0b8d417894f0a75410208d1709c511ff85207e2c8c03a0d",
+        "olean_sha256": "5f1ddca584f8f0b2aa86b6d5e51cd0fc3ad45340600404410682f37657f9c4ca",
+        "setup_sha256": "75e0e861e6c9c514054f4ce6f324d04cc61c52777259fc431d7f4a677fadf202"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split04": {
+        "source_sha256": "86f08a3c85c7b18a78df050c5ea1f158b336cc07f9fa7b5e75f27fc7c635cf87",
+        "olean_sha256": "7adcd06c2002c6113b31598e0c5661340f8c8cd0357a8472d3185153c4c18c34",
+        "setup_sha256": "da26277d0a1a5547321cdf11ecb9d57c6546f1359afc91336254adaa0537fbe9"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split05": {
+        "source_sha256": "c9c56b492fa37d3abfad01d2e62541f76d4e68ab35ea73d67d42f85ef25014f4",
+        "olean_sha256": "a81d30aaad640ec252ee8716a106e58a1dd9f75f1cb53a54dad97a328872f932",
+        "setup_sha256": "3635033953e3bfad536d44f15a5b110fe7e8a68cbc22e52a26ca3bd23cc4b3cd"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split06": {
+        "source_sha256": "435d5699030fbfe6edeaa5ff2b1a105d05822f1aa8dea24caac053114e11f093",
+        "olean_sha256": "1b7e48e0428a2437072221845f974d98adc59fdab537f055d9f0c0e1eb84f93d",
+        "setup_sha256": "043f4ee9397964c063e879e219e7547a95bb22421d4d97f20c19a852c1864a2f"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split07": {
+        "source_sha256": "a99256091d0fe3f4238efbb09587b5d80757c7842aecfadb83e1a08b2d465385",
+        "olean_sha256": "422ce3f829c495ee01b6107191e4267976d0e951726ec00fcc6855b2bdc06da8",
+        "setup_sha256": "5bd98af64b53b0293e4450031c1ec59f8a8d130cd526f1fbebc09651e62d5bee"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split08": {
+        "source_sha256": "4b28ac50d77870bf0e4aed6d1676853591e8538e44801fd3c11e8b48bed365d5",
+        "olean_sha256": "8ebcb9578c813e71f9828ad7c96e3c7410c6ce2ce1dcf05ca92bac6150518f7e",
+        "setup_sha256": "5bc82c3598e140b6c3bd5c19b934461c534778074aee88e4909dbf924d573b40"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split09": {
+        "source_sha256": "0b134fffb666db0d9944349fc88161451b4608913b22fdfa01ec8dc95bf657c4",
+        "olean_sha256": "eea8493ea96541a843c0dff56a4da57aed7be018ff7adea85d29553ee60b447c",
+        "setup_sha256": "38a79543bf4623495609fef48237d4156ec4e902f14af12c612ec8441b9699fc"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split10": {
+        "source_sha256": "111e87b7beaa00464d9e3da6cbb69af2f31c5c35b68719b293c90122b700c00b",
+        "olean_sha256": "046414775c724e9f29f03dfbe8268661db7a31d778be76446892179a6f6fa442",
+        "setup_sha256": "caeed5f1e7fbea5c597188f6936a386ee8a5532e9e1a7046ef4fc9f7439fbbf9"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split11": {
+        "source_sha256": "8c7196098c8a1f29cf821dc307384b5573201d5a4554215b67f87007271fc434",
+        "olean_sha256": "5b4fd2494a53d9015e471e0c645d36167e66eee44b7fc9e2aa5616dd56b2b615",
+        "setup_sha256": "a56d31d3255a8b3ce8b47d593ac95d0c97f750fc832b72e8b48bde7279a91020"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03": {
+        "source_sha256": "86cd9b752ca450787257b75139c8bd4c385e0b52850d17aa3591693e7875f89f",
+        "olean_sha256": "cf95f1638594aedc598a2d673017c6e5059513ec0cfb12772d3b2dff961c65f5",
+        "setup_sha256": "c9013798d84d0586ca29002eb2fac811a888a761dd905456fe5e851a96c87685"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part04": {
+        "source_sha256": "128f8b074b9416775b87141b2a8f05fbee2fbe8483a314e09a8e2f99dd0a7c5d",
+        "olean_sha256": "954d9d55477961e080b4fd69197d3d9774bf8767dec5bcf5456d57f2b0fd3158",
+        "setup_sha256": "2892b300d2a7e023f88ad5b3da21af361ce0e7b6bac5f45c356f641870672255"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part05": {
+        "source_sha256": "9e304e04c8d865420c5327f58e33bda81fd84c9fba0dbc435ffbaeae17b72ed6",
+        "olean_sha256": "287f877f88e4a2429c39bc1bfc8350074e2aba13d6cbb3a6b717d13487ea51ed",
+        "setup_sha256": "5a5fe2d9b781c6c08330faac9d36fb26898f5c2a540631a077dc7afed9e192d0"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part06": {
+        "source_sha256": "19cb1b52857ddbfe431305fc3bb230bf10d64fe4026966ff47ed5da8a9374f14",
+        "olean_sha256": "7df4e70f9429f919a394e5b4d64e25d0ae50b10d5c528c5c66589540bccdd7d3",
+        "setup_sha256": "d2c4ba2c1b536f0ec0d057b6dae9ab9fb6e717f8189b776bbddb10e9dc933602"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part07": {
+        "source_sha256": "95a7e57b2bf3a4a441bca077f4bd381b1e7ad2833a4b117dd56347d2b376701b",
+        "olean_sha256": "cc4b3184e56c6075ea1aef06cbeb2dd8ab7ce65e4f508465948af174a2002f7f",
+        "setup_sha256": "7643837b1ce606154a28a9d676f22c74e185a365400c2f16ffedf95c627c9a4c"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part08": {
+        "source_sha256": "6ebf4e7dececb798d6475526480e959329862423f35bfbf3de12044e0a5870d0",
+        "olean_sha256": "deeb7064181cd5967f037dcd444afe012f4a9017a49146e552200019a003f631",
+        "setup_sha256": "9895ded8337a1077cbd6f43d861a44ccde75869498dd32bcfceaf88b24ada7a6"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part09": {
+        "source_sha256": "376f6520547568a2db22cc51f8c50a8776d19a690976d99bb9cbcac5918caa1c",
+        "olean_sha256": "688df5d565674c7e4a04691dbe978f12825e54fe07cba6482168abf7d488596f",
+        "setup_sha256": "50ef4bbe96c91a32e49e689a1ae0cebc7c2f064a0f37a6b6cd0011fb8e990f27"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part10": {
+        "source_sha256": "eda99fe6a666c8321994866ee199254e0666980333ba91e7aed10b8ecb9f13e0",
+        "olean_sha256": "b4cf0eae70ac34b90e8ad061cce4c7b7d1344657a4665f0e8d2538444dc3ea9f",
+        "setup_sha256": "0bc3761b941eb01547ca19c699691363c3e65342772aeb9749ae72e3c9e5dfff"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part11": {
+        "source_sha256": "16e549341bcfc24c734fdc12492e87d34f5ba398d6ddba2d9b5cfa74a42bec2a",
+        "olean_sha256": "ac237aaadc95b880a3c23eb41f3eebc0ff8783d1856df387218d937fffe44a7f",
+        "setup_sha256": "422ba0fb979858429c1f912ff983ce76ba33f55b7329854dc268ec504344c7a1"
+      },
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604": {
+        "source_sha256": "b84907de73fe28c162907256188c4fb9c57d24fe7b0a6ea912f31ca012e4a238",
+        "olean_sha256": "e25b218ff10d94a625f93da5760c520ecb89a55ab5035f7ecadcc49c2a700f12",
+        "setup_sha256": "af7cd4d4f120018f145e93a5b68ad09413fd2cdfb3d4921888c6488b155f8c30"
+      }
+    },
+    "source_overrides": {
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03SplitData": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03SplitData.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split00": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split00.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split01": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split01.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split02": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split02.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split03": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split03.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split04": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split04.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split05": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split05.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split06": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split06.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split07": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split07.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split08": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split08.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split09": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split09.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split10": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split10.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03Split11": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03Split11.lean",
+      "MUB6Joint.SecondArithmetic.Precision96.Window0604.Part03": "overrides/MUB6Joint/SecondArithmetic/Precision96/Window0604/Part03.lean"
+    },
+    "common_artifacts": {
+      "KernelAtlas.SC175Replay.Numerics": [
+        [
+          "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+        ]
+      ],
+      "MUB6Joint.SecondArithmetic.Data": [
+        [
+          "e092951a4f6901ed92096644ef1d9992bda676a31355090933ecc8f0f7becc08"
+        ]
+      ],
+      "MUB6Joint.SecondArithmetic.Precision96.Tangent": [
+        [
+          "3a13de47acf55209fb9479695c9759e5d96bb0ee5e53219f50eb634824d15bff"
+        ]
+      ],
+      "MUB6Joint.SecondArithmetic.Precision96.Labels": [
+        [
+          "489e43c28b031d852a558f3d15bc2c2ee1ccf342ef7bcf802382505195680a0a"
+        ]
+      ]
+    },
+    "completed_at": "2026-12-05T19:32:04.178600+00:00"
+  }
+}

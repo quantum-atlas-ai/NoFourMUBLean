@@ -1,0 +1,30 @@
+{
+  "scope": "rounded reference source U/H2/W norms; true physical binding pending",
+  "packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "modules": {
+    "U": {
+      "module": "MUB6Joint.Seed3SharpSourceNorm.U",
+      "source_sha256": "3046232e1188327632fb3723b60b90b7a0b2226a6a2b0b23ca484c2bab53f0e1",
+      "bound": "1000000001/1000000000",
+      "actual_error": "1/2199023255552",
+      "ref_bound": "4294967300293014171/4294967296000000000",
+      "defect": "331416989832596357027829/4835703278458516698824704000000000000000000"
+    },
+    "H2": {
+      "module": "MUB6Joint.Seed3SharpSourceNorm.H2",
+      "source_sha256": "310660a3c58a2f40bf0d1fa5849e8d1e9e7641525b4bbd4d7af077927e6e8108",
+      "bound": "348607/250000",
+      "actual_error": "1/4294967296",
+      "ref_bound": "93578478994167/67108864000000",
+      "defect": "515962297468896297951277/154742504910672534362390528000000000000"
+    },
+    "W": {
+      "module": "MUB6Joint.Seed3SharpSourceNorm.W",
+      "source_sha256": "f9cb9f469efd8afd831ca1715fe14592680827c234239c87cb13c2766a41a194",
+      "bound": "13684009/10000000",
+      "actual_error": "1/1000000000",
+      "ref_bound": "1368400899/1000000000",
+      "defect": "7476595542011882144837370627/2417851639229258349412352000000000000000000"
+    }
+  }
+}

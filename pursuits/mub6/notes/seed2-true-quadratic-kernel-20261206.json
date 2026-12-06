@@ -1,0 +1,57 @@
+{
+  "scope": "Original Seed2 proposal quadratic tensor and exact finite checks, real physical residual, true quadratic normal action and source Hessian. Original full C1 not yet closed.",
+  "modules": {
+    "SeedAtlasSeedTwoQuadraticDataNumeric": {
+      "source_sha256": "0e10c861cc6a47244047dec4562051a2d9a7f965d3482f9cfe295392abdd3327",
+      "setup_sha256": "8e13d0fe3421ab36b0dcae3a99e08e7046f7fafa0d4e8708f2975d5946124c77",
+      "objects": {
+        ".olean": "b8a316318c295f75bb209f8753be518f10a306861b40a15931fef8b318b7f24f",
+        ".olean.server": "b509c301f119264a7469e9d707137b0386480167c25711efba242f72f529e35b",
+        ".olean.private": "5e23f77185ab465fbb7b59439dd56086d3ac1a18e013b34e5cb6387739a3145e",
+        ".ir.sig": "ef25b84cc33377ef709d2c671611142651bf10d29e60b8dbdb2f89b787d7a43f",
+        ".ir": "9d005d78a3921c7927af88632fcccaa4e817f3c8e633f7a5aba6d2e65998dbd8"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.squared_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=75.39 peak_KiB=3558396 exit=0\n"
+    },
+    "SeedAtlasSeedTwoQuadraticData": {
+      "source_sha256": "a04d6d18ca2acb5092e5c2b83dcca53fe0429f9ffa5f3c31aaed9c39bcd2a140",
+      "setup_sha256": "c61d8c896778ecdc8c09ee3fd640bf0239b49058a087ef6ae7273ca8247f7354",
+      "objects": {
+        ".olean": "cf433245aedb450fe05dd8a5f9c3a6de5356437246f669cf876f673295a92c6d",
+        ".olean.server": "dbbe6962ff81c054f63f637e18152ac99635dd82588ab020a87a949e4fdad897",
+        ".olean.private": "4d31e902388f042d0e28fac9bc1d54229079f535b0758701d5febe0980c76995",
+        ".ir.sig": "be10c6bdb82c14417db42f6aa8f0de1233488b6ccd59d5d205d0ceb639d41ffa",
+        ".ir": "6689a4aa4e8a6934a1de8248b1eb88db0dadb6db5aa8b2335aa3680e2d7a0541"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.squared_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=13.99 peak_KiB=1666520 exit=0\n"
+    },
+    "SeedAtlasSeedTwoQuadraticResidual": {
+      "source_sha256": "c6fea28e8f8d35a2c283cdb682f090bfdca735e69dfea712f587d7c8019725bc",
+      "setup_sha256": "f702e84d18b4c779cc6cbf2a8641fbd0d5c7239ad6c32c6e6e9e512dd3ff8c0a",
+      "objects": {
+        ".olean": "0da1ddd6a8803ea8569bdf43c1952de8f4cc4d778c4ca41c2ed7f1724847f94e",
+        ".olean.server": "6b6c753c992ca03ed449e94929bf8f637a7029ab33a5e2e71946068854ca2944",
+        ".olean.private": "46e461d85952a7a6695bce51eaebaa6ef5e9c15557584bb5e2e9a52a6ec1dd4b",
+        ".ir.sig": "87b38fd6a2c9d5dd23466311fd43e502b9a51d57c8b30be8de556a84b53647ec",
+        ".ir": "a9a768d8039940593fa02cdb568f334ebd5248a2af8ee4ae70e359cff47dd0fb"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.tensor_residual_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=19.16 peak_KiB=2074968 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTrueQuadratic": {
+      "source_sha256": "2160819d04ce86c24379ef4483ef33385ba141f8562c57ac98f9196f569f7314",
+      "setup_sha256": "d1d95974326264fc51f5de2f97a3454d2377f7ce7c2e15c5a71543e4e0d73027",
+      "objects": {
+        ".olean": "e3cafbe00de287259b7c10b75399dbf9c7f4184fbc0a92dd5b9a829594f1b90d",
+        ".olean.server": "8da2031891c8d084eaeacb564792c48299f7882ae3ff0da19501850bbb47c593",
+        ".olean.private": "934b1d50075c5da598b18754d846abce8581d4b88b3f01144b64836adf7e3719",
+        ".ir.sig": "e64e6492ed1cc8712448d2c2ab14b012ae7edaad4fbbaeaa4a4241910416d455",
+        ".ir": "fa897a81656a6f8edb3070ca2e927db90660c84dd6f5276dbd26bff8eb530f55"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.true_source_hessian' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=13.87 peak_KiB=1672380 exit=0\n"
+    }
+  }
+}

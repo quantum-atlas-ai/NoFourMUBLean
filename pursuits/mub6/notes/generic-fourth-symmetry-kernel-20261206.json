@@ -1,0 +1,48 @@
+{
+  "status": "kernel_checked_generic_fourth_coefficient_invariance",
+  "module": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFourthSymmetry",
+    "source_sha256": "464cb3b01bca20e2071a198a1e64c51eeeae3911ddade72771400a06dd8788c2",
+    "setup_sha256": "c0f335363be915318090b734c917e839fd0f0f96b77127dbb958b5603b0539e5",
+    "objects": {
+      ".olean": "042b86e999a7df9cf4ce13cea5bb56cc33ce776c51f994d9166e1cd45794836c",
+      ".olean.server": "5a222a19daa7747e608a53efab501778eef70b6d461215c125f711d5718dba17",
+      ".olean.private": "a00d2713cef2d67a4a754cb535f5e285938193aacacb82d68a337eace502aed5",
+      ".ir.sig": "f96aa10c02cb1ff4ccfb588488f255da491646df27cce2be6b5ddda3651dc890",
+      ".ir": "3d5305632f447025969e92126a91dfe31ad963d8692a72d2f222684c8c26ed9e"
+    },
+    "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FourthSymmetry.canonical_coeff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "time": "wall=14.25 peak_KiB=2149752 exit=0\n",
+    "selected_actual_imports": {
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuarticDirections": [
+        [
+          {
+            "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean",
+            "sha256": "4a6aa800ce81e32b0a9784159550999a4fe027cfc7ef6515f077cd8462052f41"
+          },
+          {
+            "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean.server",
+            "sha256": "ab12952a0d6e6964625816346f1236670db555a06bb6154f6d1f480c9301969c"
+          },
+          {
+            "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean.private",
+            "sha256": "8e0bcba97628eb1bc74e230e477a919982155fc94b7d770aa441d39c47010b70"
+          }
+        ],
+        [
+          {
+            "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.ir.sig",
+            "sha256": "48c7c686fce00227d3a5785ede277e4c86c977f057d179d6daefb395f22a808c"
+          },
+          {
+            "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.ir",
+            "sha256": "3fc5253d0dd7b8ced6f913007d64c23d4a4e89b0e5795414aa29f6b96828e44e"
+          }
+        ]
+      ]
+    }
+  },
+  "scope": "arbitrary u, symmetric h, both exact integer fourth coefficient polynomials; 256 ordered coordinates map to 35 canonical representatives",
+  "source_archive": "pursuits/mub6/formalization/generic-fourth-symmetry-20261206",
+  "remaining": "actual source h symmetry, literal rounded/error matrices and all 35 representatives per row must be verified"
+}

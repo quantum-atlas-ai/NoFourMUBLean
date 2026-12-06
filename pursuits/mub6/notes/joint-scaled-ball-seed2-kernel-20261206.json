@@ -1,0 +1,31 @@
+{
+  "scope": "actual exact ebInt_eq preserving all three min branches, and exact integer coefficients for all 8 original Seed2 radii; full joint O/U and actual row benchmark remain pending",
+  "modules": {
+    "KernelAtlas.X.SC175.UpperPairs.ScaledBall": {
+      "source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/X/SC175/UpperPairs/ScaledBall.lean",
+      "receipt": {
+        "source_sha256": "153f338c8ad5a1879e32d26d20e7aade8740ce195bf2954098edd70cbd544668",
+        "setup_sha256": "ee244c4b9f2cc494ddf6f7712ff73a44dd2318ce3e3e28161d470aacd90cf88c",
+        "object_sha256": "36c6d2bbd75f89903d79e201f521745a0773bfc7e090737b2a5db564e9b6cd40",
+        "log": "'NoFourMUBs.KernelAtlas.ScaledJoint.ebInt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "time": "wall=3.91 peak_KiB=1875040 exit=0\n"
+      }
+    },
+    "KernelAtlas.Seed2Check.ScaledJoint.BallTable": {
+      "source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/ScaledJoint/BallTable.lean",
+      "receipt": {
+        "source_sha256": "e4239d84c2d1d56b01f0d1d4d2a4ef63846f8721ce16be63c2d963f849b689ef",
+        "setup_sha256": "f2c15c696b583c8bc728657f5e82853e90062c362fc08d1976dfaae27e843a8e",
+        "object_sha256": "4daffe93b47ec12e4b03c5a31077050f3416009b0dbb3dceaa88f978eae3f442",
+        "log": "'NoFourMUBs.KernelAtlas.Seed2Check.ScaledJoint.valid_for' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "time": "wall=2.88 peak_KiB=1876316 exit=0\n"
+      }
+    }
+  },
+  "data_manifest_sha256": "769275a3c9effd17d653e46e163cc3866808132a717a04e176458292be7ef12b",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

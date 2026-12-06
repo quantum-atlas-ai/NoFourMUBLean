@@ -1,0 +1,50 @@
+{
+  "scope": "source-only exact original cap1/cap31 Taylor split on actual SourceData self-target frame/center, same actual phaseAt, true normal lift; pure aRef matrices, original same output root and AH2 still must be bound in final original Action. No kernel claim yet.",
+  "original_offset_source_sha256": "5a4dd64c7a23d2945df2eef2634e27c5c033487424afde0855f0a2a99c4c8bc6",
+  "original_templates": {
+    "1": {
+      "source": ".replay/flexgate-development-20261205/seed3-cap1-g12-light-algebra-candidate/src/MUB6Joint/Seed3Weighted/G12/LightCap1.lean",
+      "sha256": "c025a634c9f10af439734321feddacfa97352a5c69e33a773daa90133d047fb8"
+    },
+    "31": {
+      "source": ".replay/flexgate-development-20261205/seed3-cap1-g12-light-algebra-candidate/src/MUB6Joint/Seed3Weighted/G12/LightCap31.lean",
+      "sha256": "f28c64e8e7fcdb2d0e86ddb1da18f63c99fca42af1ede4a843b38899c59f361d"
+    }
+  },
+  "sources": {
+    "src/MUB6Joint/Seed3Pure/G12Affine.lean": {
+      "sha256": "0fc711a05eef361c39003723cd1472fc314d7ce9736a381b0515008815cc54fb",
+      "imports": [
+        "MUB6Joint.Seed3Pure.G12Physical",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "src/MUB6Joint/Seed3Pure/Cap1Taylor.lean": {
+      "sha256": "1cfc6c48d63afa633429e6d712f3473b7806f6fda2ee4091501e7a67178da1de",
+      "imports": [
+        "MUB6Joint.Seed3Pure.G12Affine",
+        "MUB6Joint.Seed3SharpLightGraph",
+        "MUB6Joint.SharpSourceCoordinates"
+      ]
+    },
+    "src/MUB6Joint/Seed3Pure/Cap31Taylor.lean": {
+      "sha256": "be550ead03ab17859dc1e50fe8e09453c01af81dce37c7cc8cfa61d731529ace",
+      "imports": [
+        "MUB6Joint.Seed3Pure.G12Affine",
+        "MUB6Joint.Seed3SharpLightGraph",
+        "MUB6Joint.SharpSourceCoordinates"
+      ]
+    }
+  },
+  "archive": "seed3-pure-original-g12-cap-taylor-source-20261206.tar.gz",
+  "archive_sha256": "93a76ab5aa624cf34487eb11f9ef876b6adbd0a36a1ba4746b0d1abc9e4a85e0",
+  "setup_receipts": {
+    "G12Affine.setup-receipt.json": "43d397c1ec9e18b19b046648fb09f50d6f9699749ec95757537ba95dce44d6ba",
+    "Cap1Taylor.setup-receipt.json": "6815bdb3b39e2969f161063b7c383cb56780b29d1171cd41a3292f9276da5880",
+    "Cap31Taylor.setup-receipt.json": "c17d6d171f31704796678cebc0a4ac8444a172895431e148de576a3b442c36d4"
+  },
+  "actual_pure_predecessors": [
+    "seed3-pure-original-g12-g40-coordinate-kernel-20261206.json",
+    "seed3-pure-original-g12-physical-frame-kernel-20261206.json"
+  ]
+}

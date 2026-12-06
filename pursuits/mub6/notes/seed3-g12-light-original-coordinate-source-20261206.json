@@ -1,0 +1,118 @@
+{
+  "scope": "source-only original LightT1Readout and two cap-local Taylor candidates; first actual light run remains in progress. Exact original physical formulas, genuine group/center/normal frame, original phaseAt. No atlas transfer or accepted new algebra theorem claimed.",
+  "light_readout": {
+    "scope": "source only; factor exact original T1 readout/parameter/error formulas into minimal imports, then separately consume exact original bridge; no kernel claims",
+    "source_original": {
+      "path": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/T1AffineTube.lean",
+      "sha256": "da126078c7b3d319638ef7826fe254862562531243635575d1bba76fdb7a83f1",
+      "body_sha256": "d66169f9229634cb729262a53abe13333cdfe4e8358c39eab56ad01cc6058605"
+    },
+    "physical_readout_original": {
+      "path": ".replay/flexgate-development-20261205/seed3-cap1-g12-readout-candidate/MUB6Joint/Seed3Weighted/PhysicalReadout.lean",
+      "sha256": "6b5db85c91940bbabcb83f8c772b6a806c0dc51353f0e7abbc5fbb26538b1479"
+    },
+    "sources": {
+      "src/MUB6Joint/Seed3Weighted/LightReadoutBridge.lean": {
+        "sha256": "e7490f0968a4a73dc7bdc1c6f82f636e739dd1bc476143f519ac8393549c8da0",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.LightT1Readout",
+          "MUB6Joint.Mixed.T1AffineTube",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      "src/MUB6Joint/Seed3Weighted/LightT1Readout.lean": {
+        "sha256": "0eb3cbad95c71b35999b5b45776ccb9f966cc473ebbfba3db5d8fa8148f3dd5e",
+        "imports": [
+          "MUB6Joint.Mixed.Core",
+          "NoFourMUBs.SeedAtlas.Seed",
+          "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Ring",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      "src/MUB6Joint/Seed3Weighted/PhysicalReadoutLight.lean": {
+        "sha256": "24aea96be8f6aead4d283d4ed89c550077401b9d722ac5439428e4fdfc68ae41",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.LightT1Readout",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasNormalGram",
+          "Mathlib.Logic.Equiv.Fin.Basic",
+          "Lean.Util.CollectAxioms"
+        ]
+      }
+    },
+    "next": "actual Core+Seed import pilot; exact bridge rfl independently verify only when original full EdgeXAtlas is available; later factor pure source shell binding out of selected boundary import and preserve original final kernel declaration"
+  },
+  "light_algebra": {
+    "scope": "source-only generic true original light frame/readout/offset and two exact original cap-local Taylor algebra candidates. Final same installed representative and original readout/geometry/semantic transfer must be independently bound.",
+    "originals": {
+      ".replay/flexgate-development-20261205/seed3-cap1-g12-readout-candidate/MUB6Joint/Seed3Weighted/PhysicalFrame.lean": "099ce5aca7be4fa47dbe6404b3f14d14d82a357be93bb6f0cf7714d5d894adfa",
+      ".replay/flexgate-development-20261205/seed3-cap1-g12-readout-candidate/MUB6Joint/Seed3Weighted/G12/Binding.lean": "802e6be30502261eb56510f78a41e762b18f024bad83f5f79e28e17fae7297fd",
+      ".replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Endpoint/Offset.lean": "5a4dd64c7a23d2945df2eef2634e27c5c033487424afde0855f0a2a99c4c8bc6"
+    },
+    "sources": {
+      "src/MUB6Joint/Seed3Weighted/G12/LightBinding.lean": {
+        "sha256": "67e2252c16544cc81eaa16ceb3d1b3f6b84a6d416bfb4a8b8089665aa1a5c0df",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.PhysicalFrameLight",
+          "MUB6Joint.Seed3Weighted.G12.Readout",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      "src/MUB6Joint/Seed3Weighted/PhysicalFrameLight.lean": {
+        "sha256": "031f9942938828039379527c546f582a9c89167f7a4e191bc61b6860dd1e97eb",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.PhysicalReadoutLight",
+          "MUB6Joint.Seed3Weighted.Frame",
+          "MUB6Joint.GenericSeedC1",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasDirectNormalDerivative"
+        ]
+      },
+      "src/MUB6Joint/Seed3Weighted/G12/LightCap1.lean": {
+        "sha256": "c025a634c9f10af439734321feddacfa97352a5c69e33a773daa90133d047fb8",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.G12.LightBinding",
+          "MUB6Joint.Seed3SharpLightGraph",
+          "MUB6Joint.Seed3Weighted.G12.TrueAH2",
+          "MUB6Joint.SharpSourceCoordinates"
+        ],
+        "cap": 1
+      },
+      "src/MUB6Joint/Seed3Weighted/G12/LightCap31.lean": {
+        "sha256": "f28c64e8e7fcdb2d0e86ddb1da18f63c99fca42af1ede4a843b38899c59f361d",
+        "imports": [
+          "MUB6Joint.Seed3Weighted.G12.LightBinding",
+          "MUB6Joint.Seed3SharpLightGraph",
+          "MUB6Joint.Seed3Weighted.G12.TrueAH2",
+          "MUB6Joint.SharpSourceCoordinates"
+        ],
+        "cap": 31
+      }
+    },
+    "cap_sources": {
+      "1": {
+        ".replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Endpoint/Geometry.lean": "55f45b51e0ecafa077b62b3a619b5bc1c58d71e1c37b921c107731892a53ceba",
+        ".replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Endpoint/Rim.lean": "a486f7907e3a0149c141068160c8d27c892b252d01b7c5bfda15a659d8a0edfe",
+        ".replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Endpoint/Action.lean": "eddad94def4715f260f2bc917f150abd354d2f91a9bb8b3686dcb1cb4d2c16eb",
+        ".replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Endpoint/PhysicalFit.lean": "3d9f526592593f6525f1165d5b6f6deca45354248a59be7c409a40d8c7c42fab"
+      },
+      "31": {
+        ".replay/flexgate-development-20261205/seed3-cap31-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Cap31/Geometry.lean": "a5288364ab1f5fe6c1e37eb7353279d1385cc56bf9c3412e098abdbb17b0a595",
+        ".replay/flexgate-development-20261205/seed3-cap31-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Cap31/Rim.lean": "160640fc4f7fda85fb94e17982eacb507a428c085942179033cd5d619c513e3a",
+        ".replay/flexgate-development-20261205/seed3-cap31-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Cap31/Action.lean": "3eb536407a9ccaac083b0dc187f0b8a2accfc2fcd546ff39dd238b879c19c7f5",
+        ".replay/flexgate-development-20261205/seed3-cap31-g12-endpoint-candidate/MUB6Joint/Seed3Weighted/G12/Cap31/PhysicalFit.lean": "5d6d2dffd590cee46dde85126fc7fa3f57959bd9e9daa6e3f45219828ba634c5"
+      }
+    },
+    "original_taylor_source_sha256": "53054729ad30b89e2c5b5558780073176cb341a6e4e48235f6f81108fadc8186"
+  },
+  "light_readout_setup": "98bedf1c03b6e4b7baa6dcaf9539e7683bde333fba3999767a880a735197fed9",
+  "algebra_setup": {
+    "PhysicalFrameLight.setup-receipt.json": "9414ac8213ab38fb0eeabc1fc525e8107e503ee1ba08a019caaf5c0a93c19426",
+    "G12.LightBinding.setup-receipt.json": "15edc27e5b24375905e10ca3a1f5679a6500279a43156fa93a45d594440afa19",
+    "G12.LightCap1.setup-receipt.json": "6b426042b8719ef43347955a0940353ac600a48c4b68b15f9501fe70a8bf6be0",
+    "G12.LightCap31.setup-receipt.json": "10ab74044f04a7e2aa74b074bc459163884b6816d1a063550fd0d89b8d33b616"
+  },
+  "archive": "seed3-g12-light-original-coordinate-source-20261206.tar.gz",
+  "archive_sha256": "05f189a43d52f3cfe4066b55190620c7f5db3f7d76297a2f276916ed080e2010"
+}

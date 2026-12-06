@@ -1,0 +1,32 @@
+{
+  "scope": "Exact original direct/joint numeric witness checks, no Lean row theorem yet",
+  "seed": 2,
+  "rows": [
+    0,
+    756
+  ],
+  "stats": [
+    {
+      "directO": 650,
+      "directU": 270,
+      "jointU": 169,
+      "keptU": 318,
+      "keptO": 80,
+      "jointO": 27
+    },
+    {
+      "directO": 1,
+      "directU": 1
+    }
+  ],
+  "source_sha256": {
+    "Data.lean": "dbedc803b4646957bb5d120dc53d6d8c99a00a55e8ba9f564f3f72f678fb0887",
+    "T2Data.lean": "e82bfdc2cf0cc2dc46f854b84aa916a33ce1e0bbdfef7ac5fb3e5b0149aae7a5",
+    "L2Data.lean": "e79252625f82db37c59aea2dc43a0d4d959f921fa50cf683d662f01d053fb248"
+  },
+  "witness_archive": "seed2-physical-rows-pilot-20261205.json.gz",
+  "witness_sha256": "bd914aff578c1a0de23791216f00809e6ebfb8580424401cfdf8bc0f8c9ff46a",
+  "physical_graph_manifest_sha256": "6f849aabbd508a89cc695c0398bd883e0a8f488ee30b938ca2a09ecdb64518f5",
+  "generator_sha256": "b28ba518ad14b12b57889b364e243db92555f21e921756a5e4672ee7dae4fa4b",
+  "input_identity": "all three source files byte-identical to previously checked Seed2 finite window input"
+}

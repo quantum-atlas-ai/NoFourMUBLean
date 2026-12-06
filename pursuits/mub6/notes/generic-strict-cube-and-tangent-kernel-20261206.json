@@ -1,0 +1,45 @@
+{
+  "scope": "Generic strictness cube (finite cells plus base trig hypotheses) and generic tangent proposal error theorem (left inverse and residual hypotheses). Independently of any particular seed; no actual seed C1 claim.",
+  "modules": {
+    "SeedAtlasGenericStrictCube": {
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Affine.GenericStrictCube.full_source_ellipsoid",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericStrictCube.lean",
+      "source_sha256": "e3b3f8558fd4514835d01aa3aad24879d1740d4c0db300ce4994a7df358a9dba",
+      "artifacts": {
+        "SeedAtlasGenericStrictCube.olean": "cdd758dd9f282ebf211a724963762912bd56d330afce27adf4d69c42f6511ce6",
+        "SeedAtlasGenericStrictCube.olean.server": "dbbecbe3f72a01973eb187573cc0d3aaed270da9968a9dfb9f6f28734cbc95a6",
+        "SeedAtlasGenericStrictCube.olean.private": "b564f592d7da12cf9495f089c1b4f8c4e9a77aa96e51f06669f9f47a02b73934",
+        "SeedAtlasGenericStrictCube.ir.sig": "990e4a9c4811f4c68ec3871bc74c8b3365913472ed4b312d875135d8e88fdb33",
+        "SeedAtlasGenericStrictCube.ir": "d538471af6608dc8b8e5c03407cb518b7f9727a551f4c735d210a785f7ac3cd2"
+      },
+      "setup_sha256": "c746adcf41b0e7de2c0ba5f07170af76f5bfec06f61a5ddf298501607cd835e3",
+      "time": "wall=11.22 peak_KiB=1542296 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.Affine.GenericStrictCube.full_source_ellipsoid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericTangent": {
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.GenericTangent.proposal_error",
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericTangent.lean",
+      "source_sha256": "efcbbc4875b438e63e1986e2fa51de40871a5d81e02cb41eab351009289126b6",
+      "artifacts": {
+        "SeedAtlasGenericTangent.olean": "2912a6d7428950f8bc10653f0377af8443df2810c41ddb430d0a3d1b1adfb012",
+        "SeedAtlasGenericTangent.olean.server": "b7e5f7c26caf33f36663e8bfc6190f3b04652c11db6720f6855ca84bb9b8b9fe",
+        "SeedAtlasGenericTangent.olean.private": "a07123dcfa12e629a4d314ca25571e8e454e5d5bc1755908e202f33e3057eccf",
+        "SeedAtlasGenericTangent.ir.sig": "3e22db64d12e981ff0b6927cdab909bea79973f133e6a795040ead4125ff49c8",
+        "SeedAtlasGenericTangent.ir": "0d5a71e944e2b73cb57d86da6d7f4c83c24b1bcff7c9b7adcf2ded83cf715a6f"
+      },
+      "setup_sha256": "4e21809d9e2463a007c5c8a7239100b7daad02d6142a914be751d2414b1d37bb",
+      "time": "wall=5.01 peak_KiB=1644736 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericTangent.proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

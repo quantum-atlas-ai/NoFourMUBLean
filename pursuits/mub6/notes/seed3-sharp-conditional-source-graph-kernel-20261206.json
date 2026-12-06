@@ -1,0 +1,57 @@
+{
+  "scope": "actual original-source graph interface on full original parameter ball with strict normal ball, conditional on true Jacobian and residual bounds; actual Gram implies true projected root",
+  "module_count": 2,
+  "modules": {
+    "SharpSourceGraph": {
+      "stem": "SharpSourceGraph",
+      "name": "MUB6Joint.Seed3SharpGraph.SourceGraph",
+      "deps": [
+        "SharpBudget"
+      ],
+      "source_sha256": "0dba22e7e1b0764f7012511158ce752d79314cc020f729fd6adde30946e8f7fd",
+      "identity": {
+        "source": "0dba22e7e1b0764f7012511158ce752d79314cc020f729fd6adde30946e8f7fd",
+        "setup": "3677b05a2ead2133d2cf55d75002b5c0ca5492ee5bc070b8e84b0ab9567aec1a",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {
+          "SharpBudget": "80b431082c04dd356955cb973902f1f566a429629d3306b90eccc1c5da4e7344"
+        }
+      },
+      "object": "4b886121f22d97cb4c47bf6eeb2c8ce39190358ee99481b15e486e5555261633",
+      "log": "941577cd6de44951d80489b7b9e8989fd4c2d03b3a45d769b35ceafa458a5236",
+      "time": "wall=10.41 peak_KiB=6993476 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpGraphRoot": {
+      "stem": "SharpGraphRoot",
+      "name": "MUB6Joint.Seed3SharpGraph.Root",
+      "deps": [
+        "SharpSourceGraph"
+      ],
+      "source_sha256": "bcd9c7ca899f0b3518e261b33005a0ff85e733e6b50a7c95733725888f78b427",
+      "identity": {
+        "source": "bcd9c7ca899f0b3518e261b33005a0ff85e733e6b50a7c95733725888f78b427",
+        "setup": "762a6c4062146797a070c742ece059f7b8f545c84d019e9ce3ccbc03e55306a6",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {
+          "SharpSourceGraph": "4b886121f22d97cb4c47bf6eeb2c8ce39190358ee99481b15e486e5555261633"
+        }
+      },
+      "object": "79a6b3eed6de5a28f06d09c2453bb271a08da45d912ee7741b26cb33a673a30e",
+      "log": "d2c7b9f93fee7442325861126bc3ff645985e09da5d436546467775f72d9260c",
+      "time": "wall=8.02 peak_KiB=6989848 exit=0\n",
+      "actual_return_code": 0
+    }
+  },
+  "archive": "seed3-sharp-conditional-source-graph-kernel-20261206.tar.gz",
+  "archive_sha256": "936114741663f3798048a0ad1bf0cda233254d44002eccc939a9141c2e62ec71",
+  "outstanding": [
+    "jacBound",
+    "resBound"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

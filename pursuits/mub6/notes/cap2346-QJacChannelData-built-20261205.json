@@ -1,0 +1,11 @@
+{
+  "scope": "First cold literal data module in Cap2346 forward closure, named Lean build; no physical-transfer theorem yet.",
+  "module": "MUB6Joint.PilotBox.QJacChannelData2346",
+  "source_sha256": "11f9b45e3c6348bd591629bee7430ff0f43030d255a0b0d7f5d4271af729d604",
+  "olean_sha256": "30860b6cf86f0ab17fa760e652dc7dd63ae6512ffe3286d97d3ad5aa031f9f77",
+  "project_manifest_sha256": "6e131ed770d7d5809900e1e6201b401c87998640cd794f9d21283c579b2b6fa5",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "source_archive": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "command": "qatlib-env --project . run --no-prepare --jobs 1 --lean-threads 1 --memory-budget 8GiB --local-pool-cpu 4 --local-pool-mib 24576 --module-timeout 900 --stage-timeout 1000 -- lake build MUB6Joint.PilotBox.QJacChannelData2346",
+  "execution": "wall=199.89 peak_KiB=1037104 exit=0"
+}

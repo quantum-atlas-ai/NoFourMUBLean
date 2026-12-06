@@ -1,0 +1,875 @@
+{
+  "status": "kernel_checked_equivalent_exact_cached_joint_evaluator_and_seed2_pilot",
+  "manifest": {
+    "seed": 2,
+    "trace_sha256": "aa816dbd19bc17060316ea8f0dbbc45404106cd5d84f8a3c9fad6b09d7c2e578",
+    "source_sha256": {
+      "Data.lean": "dbedc803b4646957bb5d120dc53d6d8c99a00a55e8ba9f564f3f72f678fb0887",
+      "T2Data.lean": "e82bfdc2cf0cc2dc46f854b84aa916a33ce1e0bbdfef7ac5fb3e5b0149aae7a5",
+      "L2Data.lean": "e79252625f82db37c59aea2dc43a0d4d959f921fa50cf683d662f01d053fb248"
+    },
+    "start": 0,
+    "stop": 32,
+    "pilot_rows": [
+      0
+    ],
+    "modules": [
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Data0000",
+        "source_sha256": "703a10781fe5e45d22860cb4f588de8400142eb7e6ad5e6fad41dd4a4b38f382"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Data0016",
+        "source_sha256": "3ec2d0973ba3c8cc25a5e2c46be60645381ce64b306d05bf3b83594110514e59"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Table",
+        "source_sha256": "17ec47682dfeedfe09f9a9c107d79e2b9cc3a4cae707ece4297ea01bd8be9e8a"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Check0000",
+        "source_sha256": "68a119386579d148f3a4e8818dcc3adf107edc9345d1ab1fcfe28d950d84ee3f"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Check0008",
+        "source_sha256": "1f99385e4e01f2987e7fa2935a3dec5968e9c572e1791fbb9ce0d5eb5e79e794"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Check0016",
+        "source_sha256": "bb02dbd2a783550088a5247502856a642efc3abe2233e54297f19208ca4a87c6"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Check0024",
+        "source_sha256": "e3cb538528627d1561965993c9fc9aac08806c3fd8a28c4b43c3cac170560a1b"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.Binding",
+        "source_sha256": "5ae43579c9adf6060189219dfc8c3b6db44bf62417b8ff148c4138aeb5ddc0fa"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000",
+        "source_sha256": "3a1cfc7a86acab41e2e3fd5b186c73007fa6bdd16aad6cd487715baf28c65166"
+      },
+      {
+        "module": "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000Direct",
+        "source_sha256": "b82bdb2e430299f652a93fa7cdbf84f57e83757bbc19787ec5efb6715eb3b465"
+      }
+    ]
+  },
+  "modules": {
+    "KernelAtlas.X.SC175.UpperPairs.CachedJoint": {
+      "source_sha256": "cf2b4a277929e708d8ab578e7561d7a8a43ed2806b06be7fc1e22ac9efa657e3",
+      "setup_sha256": "fc75c9cc43f26baa960202118486c124fc38bc81a9d2ffe47185988b95d20109",
+      "object_sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286",
+      "log": "'NoFourMUBs.KernelAtlas.CachedJoint.rowDecision_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=20.03 peak_KiB=1850468 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Data0000": {
+      "source_sha256": "703a10781fe5e45d22860cb4f588de8400142eb7e6ad5e6fad41dd4a4b38f382",
+      "setup_sha256": "4c57a58f378a9e4acc0de88513f53adb7ed7b4f8765b4f79f8a6a75a5a7a2d8a",
+      "object_sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db",
+      "log": "",
+      "time": "wall=5.95 peak_KiB=1883904 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Data0016": {
+      "source_sha256": "3ec2d0973ba3c8cc25a5e2c46be60645381ce64b306d05bf3b83594110514e59",
+      "setup_sha256": "e7d31889aa5de0951c90d032d2eccb19f04c7e4d37517895ccf2c4cc4d2f074b",
+      "object_sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160",
+      "log": "",
+      "time": "wall=5.84 peak_KiB=1886268 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Table": {
+      "source_sha256": "17ec47682dfeedfe09f9a9c107d79e2b9cc3a4cae707ece4297ea01bd8be9e8a",
+      "setup_sha256": "476d2b40588683889f853fa807114c8f05724c04ce95c96bd072ef22a041ee17",
+      "object_sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99",
+      "log": "",
+      "time": "wall=3.24 peak_KiB=1812176 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Check0000": {
+      "source_sha256": "68a119386579d148f3a4e8818dcc3adf107edc9345d1ab1fcfe28d950d84ee3f",
+      "setup_sha256": "2078db25d5e17eee625c9d9c95766f46c938fad41cbb789e4b3e4eedcbf3e5ae",
+      "object_sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2",
+      "log": "",
+      "time": "wall=6.46 peak_KiB=2008540 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Check0008": {
+      "source_sha256": "1f99385e4e01f2987e7fa2935a3dec5968e9c572e1791fbb9ce0d5eb5e79e794",
+      "setup_sha256": "77916ee624b3f84402255b6d40a1516f5e7ee0247f3aef41a879b9607d7a4f51",
+      "object_sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df",
+      "log": "",
+      "time": "wall=7.22 peak_KiB=2018844 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Check0016": {
+      "source_sha256": "bb02dbd2a783550088a5247502856a642efc3abe2233e54297f19208ca4a87c6",
+      "setup_sha256": "9753c1f7827601125ea0f990c44f4ac3fa2cc0e6523ed4c296674e06fbfd209b",
+      "object_sha256": "ddd8d84ef79e4e0df08d61f05239cc6e6998c591a27f7ccd611075a87ef2f068",
+      "log": "",
+      "time": "wall=5.39 peak_KiB=2020560 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0008": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0008.olean",
+              "sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Check0024": {
+      "source_sha256": "e3cb538528627d1561965993c9fc9aac08806c3fd8a28c4b43c3cac170560a1b",
+      "setup_sha256": "289f425dd17e83a2c26b7976ac28df2fee18e7245715d2bb2dab92340c693c67",
+      "object_sha256": "f6da9d464bff2482fb5bac9ef02afbdd4fb9461e75a5557612744e4febf6c60c",
+      "log": "",
+      "time": "wall=4.76 peak_KiB=2028816 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0008": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0008.olean",
+              "sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0016.olean",
+              "sha256": "ddd8d84ef79e4e0df08d61f05239cc6e6998c591a27f7ccd611075a87ef2f068"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.Binding": {
+      "source_sha256": "5ae43579c9adf6060189219dfc8c3b6db44bf62417b8ff148c4138aeb5ddc0fa",
+      "setup_sha256": "eef2531650364a61105e0512b97132fd0e7242499431bc3e2266b999cd678ea7",
+      "object_sha256": "24bdcb4cc1829bf454d7dc13239f58c69536d1cc20971b5c7d48ffbb5cb4523d",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Check.CachedLabels.binding_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=2.34 peak_KiB=1833268 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0008": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0008.olean",
+              "sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0016.olean",
+              "sha256": "ddd8d84ef79e4e0df08d61f05239cc6e6998c591a27f7ccd611075a87ef2f068"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0024": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0024.olean",
+              "sha256": "f6da9d464bff2482fb5bac9ef02afbdd4fb9461e75a5557612744e4febf6c60c"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000": {
+      "source_sha256": "3a1cfc7a86acab41e2e3fd5b186c73007fa6bdd16aad6cd487715baf28c65166",
+      "setup_sha256": "618306980b159783f8e41e0155ca7be245d5ad0c8cee7667ab575a09c59ddecc",
+      "object_sha256": "56a61b858ea53f380abbfc781081f5eb929f03993deb25bed5ad1516f086957a",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Check.CachedLabels.original_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=7.58 peak_KiB=2120904 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0008": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0008.olean",
+              "sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0016.olean",
+              "sha256": "ddd8d84ef79e4e0df08d61f05239cc6e6998c591a27f7ccd611075a87ef2f068"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0024": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0024.olean",
+              "sha256": "f6da9d464bff2482fb5bac9ef02afbdd4fb9461e75a5557612744e4febf6c60c"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Binding": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Binding.olean",
+              "sha256": "24bdcb4cc1829bf454d7dc13239f58c69536d1cc20971b5c7d48ffbb5cb4523d"
+            }
+          ]
+        ]
+      }
+    },
+    "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000Direct": {
+      "source_sha256": "b82bdb2e430299f652a93fa7cdbf84f57e83757bbc19787ec5efb6715eb3b465",
+      "setup_sha256": "b8aba5746c4177b86083667465226e16dae1189993cafd48bbc2112120ae2637",
+      "object_sha256": "b52b6e7dab602bf6bc17f1fdd9fb23830804d459026336dd4fe5e8adceca0994",
+      "log": "",
+      "time": "wall=10.96 peak_KiB=2274912 exit=0\n",
+      "selected_actual_imports": {
+        "KernelAtlas.Joint2K": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b09b3fce9acef71d.olean",
+              "sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.IndependentRows": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentRows.olean",
+              "sha256": "c5754ba2f62ae34f07c276df0cdc2796be6da2cc3f3fea54bf9fd50c8ca8dd56"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+              "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+            }
+          ]
+        ],
+        "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+              "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0000.olean",
+              "sha256": "7ca18ad25978c59516f078de787e33c21b11554fcfc2f540de10cc0421af45db"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Data0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Data0016.olean",
+              "sha256": "2207ad785681d4759637590ae953690e113cd99ad4c767cc2da93ed53c846160"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Table": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Table.olean",
+              "sha256": "f11e7e957ccda03acb9e913d0f61fad265da45fbb9919d344bd852bc29281f99"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0000.olean",
+              "sha256": "301c40eed2e98fbd91a21a4f1c0f9d2223ae3e0daf3b61f9e0b42cf92229afa2"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0008": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0008.olean",
+              "sha256": "8e09c134075568be3f9949597f5a42756cced58c17fdef57a46f02b827ef27df"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0016": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0016.olean",
+              "sha256": "ddd8d84ef79e4e0df08d61f05239cc6e6998c591a27f7ccd611075a87ef2f068"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Check0024": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Check0024.olean",
+              "sha256": "f6da9d464bff2482fb5bac9ef02afbdd4fb9461e75a5557612744e4febf6c60c"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.Binding": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Binding.olean",
+              "sha256": "24bdcb4cc1829bf454d7dc13239f58c69536d1cc20971b5c7d48ffbb5cb4523d"
+            }
+          ]
+        ],
+        "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/PilotRow0000.olean",
+              "sha256": "56a61b858ea53f380abbfc781081f5eb929f03993deb25bed5ad1516f086957a"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "source_archive": "pursuits/mub6/formalization/cached-joint-pilot-20261206",
+  "original_joint_source_sha256": "1fcfffb50a6e04769a12f6661ad526fa2dc9b8ae07251584478ec725cad6b32c",
+  "scope": "original Seed2 row0 indices0..31 only, 32 exact packed label records, generic exact row equality",
+  "timing": {
+    "cached_pilot_wall_sec": 7.58,
+    "original_pilot_wall_sec": 10.96,
+    "cached_peak_KiB": 2120904,
+    "original_peak_KiB": 2274912,
+    "setup_cost_excluded_from_pilot": true
+  },
+  "remaining": "validate full label caches and all physical row certificates; pilot is not a new complete row"
+}

@@ -1,0 +1,14 @@
+{
+  "module": "MUB6Joint.PilotBox.Cap2346WeightedCubic",
+  "scope": "Proof-only repair of sum over reordered coordinates; unchanged theorem statements and inputs.",
+  "original_source_sha256": "be28ebc1af795fe1889b21d0fc6588191b6615800d03a401c39f07cde21c49c8",
+  "patched_source_sha256": "5438ba8cec64bc3a88750af604c6bc08cdc51c2faeff7cbfa260d27bad6dd513",
+  "olean_sha256": "d3a54618b0b8d3706062b157390e1235c65f2245b44fd90c1263f1e63874eace",
+  "setup_sha256": "f25b6373a46b5cedb1536d98acab074eb1992f968d9b7e026e0e0409108ad985",
+  "time": "wall=16.94 peak_KiB=3127568 exit=0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

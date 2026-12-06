@@ -1,0 +1,100 @@
+{
+  "scope": "Actual independent generic projected inverse/jet/tube/ray and specific Seed2 tangent leaf proof checks; complete physical chart still pending.",
+  "modules": {
+    "SeedAtlasGenericDirectTube": {
+      "source_sha256": "3a40a350483f024a9d0c9aa9ec09975cb8dea9868f260565a56e2067b796934f",
+      "setup_sha256": "114a311a053305e323d58f0f72bd478f3c4e7a71ec237c534ca84e56a74b880e",
+      "objects": {
+        ".olean": "55b61e0a8ed12738daa85c1aa5dead4870b539e8e29b10efaf5a1d1053e0c419",
+        ".olean.server": "0a590f23d1381d05b3493960a62cdfd44785655fb22cdbe00177c49a08004f77",
+        ".olean.private": "2410f648e131b6935ed89ba03968c66a001168d82c2245a46016e788b396a68c",
+        ".ir.sig": "46583225fbb57ddc47b68cbaf6abff32b78a32d8b6b7208ad31f39a37c2fd2c1",
+        ".ir": "38f79f2b126c33c08698f0fada59bff4dee25f887bc1df6bcdcc4893093dc677"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.normalized_derivative_general' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=8.57 peak_KiB=1583652 exit=0\n"
+    },
+    "SeedAtlasGenericProjectedInverse": {
+      "source_sha256": "8f8dda1b92b86626ebcd6574ba8682a323692b1dccce03370217118e468a362d",
+      "setup_sha256": "be5456b2e0d3890468771343f4cee0dae4d292deec3837590de697a362ba479c",
+      "objects": {
+        ".olean": "87da6e3f0d866b17e49040919bee11ebf175f7c28232ba162410044b6c0cdae0",
+        ".olean.server": "1680b80bf19ce6f24cba9c25074515745eaa4a9c3b7718cf33622feb4a836858",
+        ".olean.private": "bad18000d882a39e8880c7eb49bc32df344826dda97e2fac5ed6dec004d215a7",
+        ".ir.sig": "5fc091eb6d5f0969d880410bf09495066de95ff873d949defaa644d5ebc06ee1",
+        ".ir": "fc920659f3fec227f26716690c855228d0fe46f1eb8079367a668f77057cbf81"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.GenericProjectedInverse.rounded_left_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.GenericProjectedInverse.projected_operator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=14.77 peak_KiB=1383340 exit=0\n"
+    },
+    "SeedAtlasGenericCubicVariation": {
+      "source_sha256": "9a9ed3a35577def56d078776653eb57b6d48c79948ad502b56cdafc68ddbcb77",
+      "setup_sha256": "3c801ba3369b81923f30574b5e4d36f0e13baf12637bf39d0b5de611a3611664",
+      "objects": {
+        ".olean": "db8e10a832c106502779fa0795bd794031914ba43e64592565b2c1518ba1d718",
+        ".olean.server": "4d99cf0f63395153f5a45443516fd80109877f4e1a6afa6d9acbbf15916cea01",
+        ".olean.private": "4674d45207722dc82b07dae018ae3a78e36c2e7169d3a017f19b270cf00ae7b5",
+        ".ir.sig": "65d246833c9db2870f1832c40d741a179f80903169a38c820a47f5b01a940673",
+        ".ir": "415f2645c67fa3d621323bebab204cbfcf16019bbfc2ce04f921cc7e699f352f"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericCubicVariation.cubic_direction_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=5.65 peak_KiB=1565484 exit=0\n"
+    },
+    "SeedAtlasGenericQuarticVariation": {
+      "source_sha256": "9e4d829b58b5379856748a378c7a613262478ff577fee28737069e0d91757b74",
+      "setup_sha256": "38b7ced4a29312b876373f5809394eed0da8ac2b9f44167e2a9ff5fb0ff92b03",
+      "objects": {
+        ".olean": "305ebc787ad9a623dbfc34f099283aa2e05c44057bc3bb42d9053f03c9bb6a8d",
+        ".olean.server": "accb4d0c3b30faa1e747d884f60b43c2f0412877f893d82f7771c2edff8a67ef",
+        ".olean.private": "0dd12aec1002e7f12fa9cb64dbb6cc0b109f6bc6e71f198f1204bc833df48ca1",
+        ".ir.sig": "c291b5452d9e8e545cfc34ef5934205f8863558c3524ccd39268726a851b57a0",
+        ".ir": "c3d0064d76ff0195c2b97a4889fadacb318d2d8dfe4115c75bfb478e68c48846"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericQuarticVariation.fourth_direction_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=10.91 peak_KiB=1597352 exit=0\n"
+    },
+    "SeedAtlasGenericPhysicalRay": {
+      "source_sha256": "0da37b0b8b68852000d4b27376755285ace7dd7797d0f28d4425148e62781a53",
+      "setup_sha256": "844f8fbf13b9d530d1aa88283e120a10f0079e0358de1bf18f3c556206aea7f5",
+      "objects": {
+        ".olean": "d0b2c9ba03443759a2affe1971331d271a034fc63414b29d8023c078935d1613",
+        ".olean.server": "2ca86538cf8294aa90dc2d58f75ce2c5dfc61a9f07186cd71b8f62b8d6657d9c",
+        ".olean.private": "c746158fb8150fa73cb345c08f09fa4246fa33b60c00d151848ae732ded8a41c",
+        ".ir.sig": "98ed7ef68341991f10a267c502daac694cc089d5e378bb808c34997f83bc366f",
+        ".ir": "d5bf2f38360a7c00e4081bbf5759f1f386d06d825bd34e9390cf5bb631fe7801"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericPhysicalRay.physical_ray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericPhysicalRay.line_deriv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.30 peak_KiB=1553500 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentStoredGap": {
+      "source_sha256": "0ef0d1353437d44f13db4c9b0463a836a9a9a656e74931b5d044d4b316e07f90",
+      "setup_sha256": "625095c4912fd61e64e36f95d547112ca6de95684ffaf914154d61a431b5d1a3",
+      "objects": {
+        ".olean": "0b739286cfa30b0574b88e679332eb7118e7092adedbfca216acec6269416d19",
+        ".olean.server": "7a77ea9d063f0cf05e3f81b8a23bc45a3a6becde69454586a1382992b18b2ae1",
+        ".olean.private": "73d07aafb09f073a3490387d10f38ffddb8abdac67a8a75ff24487c2daf41904",
+        ".ir.sig": "d0ed0b1d83c28dd1bf5161d1ea0b1145b67aeebaf4f83adae5aeaa02f2322950",
+        ".ir": "60f8951c7840aa9b428d4b375f9ea291d1a5296d338f8893ae79d5b654a4f8a9"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.stored_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=5.37 peak_KiB=1564968 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentResidualGap": {
+      "source_sha256": "8ee94358dc8da442a5ec318f4685fc7d382f94217752006405321c2c691c9611",
+      "setup_sha256": "5944be685aabaa26e1efd7fe3b157de195c1057488014a444e751c79d7bf6f30",
+      "objects": {
+        ".olean": "11508f543fae5f74a5688c05fe01c15474f243d8b439d98355429ebcf6c43b5e",
+        ".olean.server": "b690f7ec3ee95b5e73b05bca63fd0a089be0c7dd10c3d10e060460ebd4b739e3",
+        ".olean.private": "1ca84e5e786bcfb6ec80211fa933c9d9dc63d09c9040cd64dd817ae7946d1963",
+        ".ir.sig": "e91926a95ec24742062dfe705873578e8eb15aecdd1ab34b448a0ec39d8f2578",
+        ".ir": "dddac795dca1ddb0ceb2034ce1a868b66fe43963233c4bcc9fd458f4541b8400"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.residual_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=26.68 peak_KiB=1561496 exit=0\n"
+    }
+  },
+  "model_provenance": {
+    "SeedAtlasGenericPhysicalRay": "GLM-5.3; corrected physical equation Normal type and generic phaseColumns",
+    "SeedAtlasGenericQuarticVariation": "Kimi k3.1-pro telescoping row proofs plus local norm transport; GLM long attempt incomplete"
+  }
+}

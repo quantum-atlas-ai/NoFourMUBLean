@@ -1,0 +1,11 @@
+module
+
+import QatlibOpenQuestions.OpenQuestions.MUB6.T0Shard1147to1150
+import Lean.Util.CollectAxioms
+
+run_cmd do
+  for decl in [``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.all_entries, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.all_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.keys_eq, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1147cap0_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1147cap1_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1147cap5_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap1_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap3_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap4_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap6_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap11_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap37_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1148cap45_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap1_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap3_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap5_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap6_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap8_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap16_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap18_valid, ``QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1147to1150.row1149cap31_valid] do
+    let axs ← Lean.collectAxioms decl
+    Lean.logInfo m!"{decl}: {axs}"
+    for ax in axs do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do throwError "unexpected axiom {ax}"

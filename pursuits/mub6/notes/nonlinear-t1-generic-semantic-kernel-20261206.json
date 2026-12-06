@@ -1,0 +1,17 @@
+{
+  "scope": "Actual general T1 transfer consumer from source physical C1 and genuine target strict parameter bound and native side signs; no specific nonlinear numerical bound or cap is claimed",
+  "module": "MUB6Joint.Mixed.T1AffineTube",
+  "receipt": {
+    "source_sha256": "da126078c7b3d319638ef7826fe254862562531243635575d1bba76fdb7a83f1",
+    "setup_sha256": "b3fe72c49ec4ba6524dacd5c74324bc19079fb8a1ed5b387a9014ea99a90ae8b",
+    "object_sha256": "8c1dfe06e2c64498f33d53c9e5439feed04309d1d504303bdd12ca200027308b",
+    "log": "'NoFourMUBs.SeedAtlas.Mixed.T1AffineTube.transfer_of_parameter_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NoFourMUBs.SeedAtlas.Mixed.T1AffineTube.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "time": "wall=25.02 peak_KiB=6913760 exit=0\n",
+    "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/T1AffineTube.lean"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

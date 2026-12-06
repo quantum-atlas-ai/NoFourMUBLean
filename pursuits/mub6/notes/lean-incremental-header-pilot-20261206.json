@@ -1,0 +1,15 @@
+{
+  "scope": "Lean 4.35 built-in experimental snapshot pilot; not approved for proof reuse",
+  "header_snapshot_sha256": "cf5bae622c841664f4b02be71122610415afb43df8063e87f161c557568a2359",
+  "deps_sha256": "d27468e52ae496c08f0bacff65f43209ddb5ce393cd5a1948905645b0b71f85d",
+  "header_source_sha256": "a8b3f412a896017ce0edea94e2bf3a1af0da5b9009bce992b5cf100b166f8c59",
+  "target_source_sha256": "4213bfac4cc0c030bd4fa849b9f0111b161bdd14599ac81be3408df0b22f87a6",
+  "direct_olean_sha256": "1e57bc319967b42d5a57dd56d5360b244dcc855abde0d8ddd64cf0c59d0ef567",
+  "direct_log": "'SnapshotProbe.witness' does not depend on any axioms\n'SnapshotProbe.bit' does not depend on any axioms\n",
+  "header_time": "wall=7.05 peak_KiB=2149676 exit=0\n",
+  "direct_time": "wall=1.93 peak_KiB=1822316 exit=0\n",
+  "snapshot_time": "Command terminated by signal 11\nwall=1.40 peak_KiB=614764 exit=0\n",
+  "snapshot_log": "",
+  "result": "Header save succeeded; ordinary direct check succeeded; --incr-load SIGSEGV/exit 139 with no target olean. Do not use for promotion.",
+  "independent_review": "风险：`--incr-load` 会把快照的 `mainModule` 改成本次模块名，并重跑相关 initializer；因此跨模块复用可能受快照中模块索引、私有名、header 环境、options、插件、导入 artifact、trust 及 initializer 副作用影响，仅同 import 不足以安全。\n\n保守条件：锁定 `setup.map`、实际 `.olean`/IR 与 `.deps`、有效 options、目标 module 名、完整源码 header 哈希及编译器/环境版本；重用前后要求无错误且产物可被独立 plain Lean（不用 incr）导入消费，核对模块名、声明与 `#print axioms` 一致。\n\n当前 pilot 只做三编译、hash 与 `olean` 字节比较；能验证同一 `SnapshotB` 场景产物一致，但不能验证跨模块名重用，也未检查 axioms 一致。"
+}

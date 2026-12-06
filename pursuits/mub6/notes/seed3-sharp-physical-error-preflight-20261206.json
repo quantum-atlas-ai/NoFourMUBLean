@@ -1,0 +1,70 @@
+{
+  "scope": "exact finite rational proposal using desired actual physical H/U/H2/W comparison boxes; U and H2 source binding pending",
+  "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-actual-tensor-plan.json.gz",
+  "source_sha256": "17d98f3a04a91eb0207fe10f1f5b04648c16094007409ae40f7f742f9c470abf",
+  "script_sha256": "126c2ef214890d39f19c40421950a2282afcd7f597e4f6b711cde04ac6232aaf",
+  "budgets": {
+    "H": "1/1180591620717411303424",
+    "U": "1/2199023255552",
+    "H2": "1/4294967296",
+    "W": "1/1000000000",
+    "Wnorm": "141/100"
+  },
+  "matrices": {
+    "c": {
+      "width": 84,
+      "raw_error_scale": 1125899906842624,
+      "raw_error_sq": "455723935/316912650057057350374175801344",
+      "raw_error_bound": "21/549755813888",
+      "raw_reference_norm": "440344961601/68719476736",
+      "projection_error_sq": "195297736607028301339034497790994240317/1606938044258990275541962092341162602522202993782792835301376",
+      "projection_error_bound": "13/1099511627776",
+      "physical_projected_error_bound": "444858711601/68719476736000000000",
+      "physical_projected_error_approx": 6.473546259818249e-09
+    },
+    "d": {
+      "width": 441,
+      "raw_error_scale": 1125899906842624,
+      "raw_error_sq": "6615/633825300114114700748351602688",
+      "raw_error_bound": "1/1099511627776",
+      "raw_reference_norm": "14859170985447/1099511627776",
+      "projection_error_sq": "511337524600566792047951216246860250563/803469022129495137770981046170581301261101496891396417650688",
+      "projection_error_bound": "7/274877906944",
+      "physical_projected_error_bound": "14888580985447/1099511627776000000000",
+      "physical_projected_error_approx": 1.354108552318121e-08
+    },
+    "a2": {
+      "width": 336,
+      "raw_error_scale": 1125899906842624,
+      "raw_error_sq": "1910790802205921/1267650600228229401496703205376",
+      "raw_error_bound": "42689/1099511627776",
+      "raw_reference_norm": "4477330048247/549755813888",
+      "projection_error_sq": "392085475639545896897480656511015354479/803469022129495137770981046170581301261101496891396417650688",
+      "projection_error_bound": "25/1099511627776",
+      "physical_projected_error_bound": "34585575048247/549755813888000000000",
+      "physical_projected_error_approx": 6.291079452830127e-08
+    },
+    "t3": {
+      "width": 64,
+      "raw_error_scale": 1125899906842624,
+      "raw_error_sq": "212707929748693/79228162514264337593543950336",
+      "raw_error_bound": "56971/1099511627776",
+      "raw_reference_norm": "3568645899937/549755813888",
+      "projection_error_sq": "556558505611440773480535768059853525/6277101735386680763835789423207666416102355444464034512896",
+      "projection_error_bound": "11/1099511627776",
+      "physical_projected_error_bound": "43738700899937/549755813888000000000",
+      "physical_projected_error_approx": 7.956023346184702e-08
+    },
+    "t4": {
+      "width": 256,
+      "raw_error_scale": 1125899906842624,
+      "raw_error_sq": "14194985757964967/633825300114114700748351602688",
+      "raw_error_bound": "164545/1099511627776",
+      "raw_reference_norm": "3221411623897/274877906944",
+      "projection_error_sq": "599517200317118340160796581229184526373/1606938044258990275541962092341162602522202993782792835301376",
+      "projection_error_bound": "11/549755813888",
+      "physical_projected_error_bound": "61229024123897/274877906944000000000",
+      "physical_projected_error_approx": 2.2274989214164451e-07
+    }
+  }
+}

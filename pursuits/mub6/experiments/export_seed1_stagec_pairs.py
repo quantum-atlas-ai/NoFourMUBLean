@@ -98,6 +98,9 @@ def generate(output, numeric):
     template = template[:start] + """def segment (f : Nat → Bool) (start count : Nat) : Prop :=
   allNat count (fun k => f (start+k)) = true
 
+instance (f : Nat → Bool) (start count : Nat) : Decidable (segment f start count) :=
+  inferInstanceAs (Decidable (allNat count (fun k => f (start+k)) = true))
+
 /-- Join neighbouring ascending-pair intervals without reducing their checks again. -/
 theorem append_segment {f : Nat → Bool} {start a b : Nat}
     (left : segment f start a) (right : segment f (start+a) b) :

@@ -1,0 +1,425 @@
+{
+  "scope": "Parallel development and kernel checks on 2026-12-05; Cap2346 source comparison and polar receipt accounting are separate from mathematical acceptance.",
+  "baseline": "85f48979e4803ecc4e22dd403747caba73c092fe",
+  "source_archive_commit": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "main_lake_manifest_sha256": "e3212c8d273aeab6d5cc08ba1119d34580e5beb3488a6a353d0fca22d7354bca",
+  "dispatch": [
+    {
+      "task": "sc175",
+      "attempt": 1,
+      "model": "glm-5.3",
+      "provider": "zai-responses",
+      "exit": 0,
+      "worker_source_sha256": "e71031fdd99a90230134b55f8373f57a8bb3065b2f7456df041261d2894a7670",
+      "integrated_source_sha256": "e71031fdd99a90230134b55f8373f57a8bb3065b2f7456df041261d2894a7670"
+    },
+    {
+      "task": "seed1",
+      "attempt": 1,
+      "model": "glm-5.3",
+      "provider": "zhipu-team",
+      "exit": 0,
+      "worker_source_sha256": "5fbdf1195651dd60382993c63fbd87fc7c615ea5254866110d8fbabcecab9f54",
+      "integrated_source_sha256": "5fbdf1195651dd60382993c63fbd87fc7c615ea5254866110d8fbabcecab9f54"
+    },
+    {
+      "task": "polar",
+      "attempt": 1,
+      "model": "MiniMax-M4",
+      "provider": "minimax",
+      "exit": 1
+    },
+    {
+      "task": "cap2346",
+      "attempt": 1,
+      "model": "MiniMax-M4",
+      "provider": "minimax",
+      "exit": 1
+    },
+    {
+      "task": "polar",
+      "attempt": 2,
+      "model": "glm-5.3",
+      "provider": "zhipu-team",
+      "exit": 0,
+      "worker_source_sha256": "1c1c2404e16d88160bda824f4a180fb3000a82c7298cdd9a28f2d2287c75fed8",
+      "integrated_source_sha256": "d591501f3c9a46f61aeb455363fe93fe7a1c812057d1191f1c716c2c46123a83"
+    },
+    {
+      "task": "cap2346",
+      "attempt": 2,
+      "model": "glm-5.3",
+      "provider": "zai-responses",
+      "exit": 0,
+      "worker_source_sha256": "c3f48ad90c935fd8ddb8a0d7345c568ab431a25c2eb0fe7f6bb1b38ea49b8372",
+      "integrated_source_sha256": "9f413ca4cdde0fc0d8cf3bb6dd17100e1a9ea16849a3bcf94e02aa0a95f0f314"
+    }
+  ],
+  "initial_audit_attempts": "The two MiniMax-M4 dispatches hit the per-response output limit before creating scripts. The two narrower attempts used refreshed eligible accounts.",
+  "concurrent_compilers": {
+    "at": "2026-12-05T21:28:58.752344+08:00",
+    "compilers": [
+      {
+        "pid": 690975,
+        "source": "Part006.lean",
+        "scope": "qatlib-lean-build-687529-d791a26d.scope",
+        "cpu_max": "100000 100000",
+        "memory_max_bytes": 6442450944
+      },
+      {
+        "pid": 718386,
+        "source": "Row452.lean",
+        "scope": "qatlib-exec-695691-7005e79d.scope",
+        "cpu_max": "100000 100000",
+        "memory_max_bytes": 6442450944
+      }
+    ]
+  },
+  "sc175": {
+    "module": "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part006",
+    "source": "archive/replay-20261205:replay-snapshot/work/sc175-light-qa/KernelAtlas/X/SC175/PhysicalParts/Cell04_03/Part006.lean",
+    "source_sha256": "fed2be1e90abf33f02907dc1864bdeb4d02f4428cb9d0351d505c976fd2a8305",
+    "olean_sha256": "b86ac9d2e4c53fa8d014d609a3968263b3c0b00e252b670962289753a5482758",
+    "execution": {
+      "elapsed_s": 175.97,
+      "peak_rss_kib": 1300988,
+      "exit": 0
+    },
+    "actual_project_imports_sha256": {
+      "KernelAtlas.Pack": "c8e6889e4f5d3c8c15fbccd38d0f9edc343429f58fdc14676c8ed96dedeebe59",
+      "KernelAtlas.SC175Replay.Data": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+      "KernelAtlas.SC175Replay.Numerics": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256",
+      "KernelAtlas.X.SC175.HintData.Cell04_03": "7232dc36223f56fe5a2f21559825a84262965f429d72edbfc9a43c706bb45137",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Base": "8ae13b2b85f0f1b70e859e4859722d091f821ebcac0ba32891123d22ba66c1bd",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part000": "5f8bbebbac8b9b092b312b1d91b77605cb3d57b970f05ed3081c543d50c6ed73",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part001": "f629b5b35f911e4a2c1b8b8a75e9a5e505e53149abcf062c401faa93b2d73ff9",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part002": "f58134b2f21a3f1db68985710c235b1a7f2f221411bcf0d27c8430cbbd4843a5",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part003": "ac7ad84887125eb85ff373141218469d3a02b6d711ea0fc41561cdbb67ab6206",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part004": "72c08ba145694b3cd62869e513da3841c223758e98174df1ea87a864c2c3789c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part005": "ac75ecdcddf3ffd4b8d23c6aa2d4a1bb0d4f386097a8242823d7a2cc2bcea34a",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part006": "49107b15ac79061bcc3f5972084548da449d5c5e061a8e1600f922abfd5de5e4",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part007": "fa69f4ada7b8039eb4f84ee4a8e87626fc30bddc8cd0eee8107b439d9950cd21",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part008": "71f1cec1a5f80f4f6a43831ae1c4fd29de425dd7c568838a4061b2102c714708",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part009": "d2c3681c0299144a4a43c1bf96d6359d58e0343bc5a47620ca69ee5954e88af8",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part010": "5ac1e191d7293204ea4c3405c0feae6a0d8d96fd2f09b2581d2f0ce9b8e7ca57",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part011": "8dcc5920215332489bbda69b6c8cb9e5beb3812a31f95d4b0cf7b27c8116072f",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part012": "9f2950cb4265ac5776efadda15f18b52cd5c7cba03f88f511fdbadd4518ae31c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part013": "1f0a8ec4cd0fd098350bac371192adb5c0ba944d87b933caa93aa99b5b723a12",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part014": "076410a79b71e3098110d458aa62382458222eff8560fb2fd5a8ad12ac4fcbe5",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part015": "8416f90cf235b31405cc02f6c9bdcbdac0e9516e9f21ad218fe838f87f9eece4",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part016": "92376af36a0eed714089de3d3d3e235d371ddcc66124eba3296314ed68188cf9",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part017": "288a7852b0563aa43fc45c424917f9848335900f35fc53517539d57a756c306c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part018": "b8dacfbc2bd8429e6b82c208bda7a51cb75d064d244cdd69612d982ce50052a0",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part019": "c27804402e23fd68bf2f5091ad11283be4f2f16c802f5d7f0c93aefa4fb5b2a3",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part020": "a6a41588fbdd70186c5b303c61a6abb1874b16ac282bc748d0ec4bc6e5b42da8",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part021": "c67e5f37b606136d661c39b8546d322959715106e65e46c023e8580174607262",
+      "KernelAtlas.X.SC175.PackedSteps": "b9be7f8c54222c318615f603e9471020f42ce4cc527bbd2d953a5f0eacc6893b",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part000": "57caebcff5c7df8a8e29adc74f510a25d5946de125712d4cd1c579f6b9eaf784",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part001": "014e038914cb73093064f78f8f36179e6c729e626a800b72d4c7bd91664d6e9b",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part002": "1094ddb1b79eceaad9d92dd0b7a5ecce57cc23ee35c0eaf3fb7890d410b72ec7",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part003": "4f87cabf24fe427b0241c0c77e358606f7ae330622c14d5c891bb1b11e50ee95",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part004": "cf89154d509fd742787df0170a49dfebd9c56f88c32c0d1a874ae3940c6b3542",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part005": "21c0e12513311621577775f102b3551b2c47ed7a0065e6938811c665ef42ba53",
+      "KernelAtlas.X.SC175.ReplaySteps": "a893d904e8fc7c6de8c001c1270480399f329ff56dc744a0f7a78ef49fbc6c43"
+    },
+    "consumer": {
+      "module": "KernelAtlas.SC175Replay.Cell04_03Part006Audit",
+      "source": "pursuits/mub6/formalization/sc175-cover-20261205/KernelAtlas/SC175Replay/Cell04_03Part006Audit.lean",
+      "source_sha256": "e71031fdd99a90230134b55f8373f57a8bb3065b2f7456df041261d2894a7670",
+      "olean_sha256": "5e397643b6804d8680003dab9735d3541cdd692cf804f851104167c49e4d136f",
+      "execution": {
+        "elapsed_s": 11.7,
+        "peak_rss_kib": 782548,
+        "exit": 0
+      },
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.Replay04_03.bin_10_1_11_branch_18_checked",
+      "axioms": [
+        "propext"
+      ],
+      "scope": "Branches 11 through 18 checked by the consumer; its public equality covers branch 18, suffix8330 to suffix8930."
+    }
+  },
+  "seed1": {
+    "rows": [
+      {
+        "module": "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row452",
+        "source": "pursuits/mub6/formalization/seed1-physical-20261205/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Rows/Row452.lean",
+        "source_sha256": "362e3c93eb5eae37d3cd48aa30d27437df57aa1d28fbdc18e76c86e6f636bc04",
+        "olean_sha256": "807aae6e7f5064bd41c3732d8c868d50a90d2db6acfd271deabe659ee1379205",
+        "execution": {
+          "elapsed_s": 44.88,
+          "peak_rss_kib": 2199196,
+          "exit": 0
+        },
+        "public_theorem": "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row452.checked",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "module": "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row453",
+        "source": "pursuits/mub6/formalization/seed1-physical-20261205/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Rows/Row453.lean",
+        "source_sha256": "c346e722ee2a1dc0342e8ced3304d712588c3ca7988dcb9c71192715bcbb4ffb",
+        "olean_sha256": "3b873edff073e47cc7a122d43d6ee6a63a344f7dd4b1324d68cac1f0d4c577d6",
+        "execution": {
+          "elapsed_s": 48.62,
+          "peak_rss_kib": 2209828,
+          "exit": 0
+        },
+        "public_theorem": "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row453.checked",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "ordered_rows_import_sha256": "2a1d1c5e1dd61e55b8cb0f35cb44c70bf35602972f2ee961cd9844db66ab4a8c",
+    "consumer": {
+      "module": "Seed1Rows.Rows452455",
+      "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Rows452455.lean",
+      "source_sha256": "5fbdf1195651dd60382993c63fbd87fc7c615ea5254866110d8fbabcecab9f54",
+      "olean_sha256": "37a5f1d976160f65bb073a0c20260fe7cf6608554ca77af854390d40116bd38e",
+      "execution": {
+        "elapsed_s": 3.52,
+        "peak_rss_kib": 1845788,
+        "exit": 0
+      },
+      "theorem": "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Verification.rows_452_456",
+      "type": "Rows 452 456",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "input_handling": "The named builds read a private copy of the pinned compiled dependencies. The initial native Row452 build did not resolve Mathlib with inherited LEAN_PATH; including those dependencies in the private build directory resolved it.",
+    "actual_import_resolution": "Lake-generated row setup uses filesystem fallback in a private build/lib/lean. Both sources import the same KernelAtlas.Seed1Check.PhysicalPairs.OrderedRows. The private precompiled dependency set was verified in the previous round; see seed1-parallel-rows-454-455-20261205.json.",
+    "rechecked_input_artifacts": {
+      "count": 4782,
+      "source": "seed1-parallel-rows-454-455-20261205.json",
+      "sha256_of_sorted_sha256sum_lines": "9311ac8069d0922f2fb00019b26bc58d0c83b1afed5f347951f3a45408be632d"
+    }
+  },
+  "combined": {
+    "elapsed_s": 2.72,
+    "peak_rss_kib": 1841812,
+    "exit": 0,
+    "consumer_source_sha256": "d1f8f8530f6780d41c05738722d4a8eae67b75bf314c9fb04fa8792ea7399965",
+    "input_hash_manifest_sha256": "6c6594ea7719e9cda23bf1320e02038111f62f4811193519ec64791a56084f99",
+    "declared_modules": [
+      "KernelAtlas.SC175Replay.Cell04_03Part006Audit",
+      "Seed1Rows.Rows452455"
+    ],
+    "shared_input_artifacts_with_identical_hashes": 37,
+    "probe_source": [
+      "import KernelAtlas.SC175Replay.Cell04_03Part006Audit",
+      "import Seed1Rows.Rows452455",
+      "import Lean.Util.CollectAxioms",
+      "",
+      "set_option autoImplicit false",
+      "set_option warningAsError true",
+      "",
+      "open NoFourMUBs.KernelAtlas.X.SC175.Replay04_03",
+      "open NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs",
+      "",
+      "example : Rows 452 456 := Verification.rows_452_456",
+      "",
+      "run_cmd do",
+      "  for decl in #[``bin_10_1_11_branch_18_checked, ``Verification.rows_452_456] do",
+      "    let axs ← Lean.collectAxioms decl",
+      "    Lean.logInfo m!\"{decl} uses {axs}\"",
+      "    for ax in axs do",
+      "      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do",
+      "        throwError \"unexpected axiom {ax} in {decl}\""
+    ]
+  },
+  "progress": {
+    "sc175_windows": [
+      135,
+      144
+    ],
+    "cell04_03_verified_parts": [
+      7,
+      12
+    ],
+    "seed1_original_warm_rows": 330,
+    "seed1_distinct_verified_rows": [
+      334,
+      783
+    ],
+    "seed1_verified_blocks": [
+      14,
+      33
+    ],
+    "remaining_rows_in_block432": 18
+  },
+  "pool": {
+    "cpus": 4,
+    "memory_mib": 24576,
+    "per_lean_worker": {
+      "cpus": 1,
+      "memory_mib": 6144,
+      "lean_threads": 1
+    }
+  },
+  "commands": {
+    "sc175_project": "private sc175-light-qa with frozen archive predecessor sources and verified objects",
+    "sc175": "qatlib-env --project . run --no-prepare --jobs 1 --lean-threads 1 --memory-budget 6GiB --local-pool-cpu 4 --local-pool-mib 24576 --stage-timeout 900 --module-timeout 720 -- lake build KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part006",
+    "sc175_consumer": "Same bounded scheduler; lake build KernelAtlas.SC175Replay.Cell04_03Part006Audit",
+    "seed1": "Pinned private module/object copy, configures the two actual row roots; checked OrderedRows by import. In a 1 CPU/6144 MiB qatlib-env exec scope, ran lake build KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row452 and then lake build KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row453. Independently built lake build Seed1Rows.Rows452455 using the tracked consumer source.",
+    "combined": "From the repository root: (cd .replay/flexgate-development-20261205/integration && LEAN_PATH=\"$PWD/../seed1/.lake/build/lib/lean\" LEAN_NUM_THREADS=1 lake --no-build lean JointCheck.lean)",
+    "polar": "python3 -B pursuits/mub6/experiments/check_polar_local_coverage.py",
+    "cap2346": "python3 -B pursuits/mub6/experiments/check_cap2346_closure.py REFERENCE_GROUP00 RESTORED_GROUP00"
+  },
+  "source_locks": {
+    "reference_qatlib": "70cd56c9acc34b252bae8bc44fa8ed7329d655c2",
+    "reference_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "sc175_project_lake_manifest_sha256": "38c87af611c0f223fd9982142151d8b993ecada16bd34f4f211b9eea450d6668",
+    "source_arithmetic_lake_manifest_sha256": "ed8e1ac1a555524c2dbe6b9503fe3683191f64a801301028cc743d5a9d2c009c",
+    "isolated_seed_project_lake_manifest_sha256": "1f55ff299f69ad23f71bac3db2ab4ec78d1bb7091a7ab228b420852a79d1058d"
+  },
+  "next_preflight": {
+    "targets": [
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part007"
+    ],
+    "mode": "local",
+    "cold_or_rebuild_modules": 1,
+    "warm_modules": 36,
+    "reverse_invalidated_modules": 0,
+    "unresolved_imports": []
+  },
+  "polar": {
+    "scope": "Receipt reconciliation for direction coverage only, local batches 24–47 plus recorded baseline, using the released input inventory. No new sphere or transfer theorem built.",
+    "inventory_sha256": "4496525af10d62a46ac335887164c60edb18c6ab659d341f1ad4c81771fa79ab",
+    "result": {
+      "verified_distinct_spheres": 1979,
+      "released_spheres": 2776,
+      "verified_seed_intervals_half_open": [
+        [
+          0,
+          151
+        ],
+        [
+          513,
+          2332
+        ],
+        [
+          2346,
+          2347
+        ],
+        [
+          2569,
+          2570
+        ],
+        [
+          2598,
+          2599
+        ],
+        [
+          2634,
+          2635
+        ],
+        [
+          2747,
+          2748
+        ],
+        [
+          2762,
+          2765
+        ],
+        [
+          2772,
+          2773
+        ]
+      ],
+      "missing_seed_count": 796,
+      "missing_seed_intervals_half_open": [
+        [
+          151,
+          513
+        ],
+        [
+          2332,
+          2346
+        ],
+        [
+          2347,
+          2569
+        ],
+        [
+          2570,
+          2598
+        ],
+        [
+          2599,
+          2634
+        ],
+        [
+          2635,
+          2747
+        ],
+        [
+          2748,
+          2762
+        ],
+        [
+          2765,
+          2772
+        ],
+        [
+          2773,
+          2775
+        ]
+      ],
+      "verified_boundary_edge": false
+    },
+    "validation": "Rejected a substituted theorem, unsupported edge claim, and incorrect per-batch count. A synthetic successful batch 64 counted Edge0000 separately from missing seeds."
+  },
+  "cap2346": {
+    "scope": "Comparison in two local source namespaces, excluding external packages. No WholeBall or OriginalTransfer kernel result claimed.",
+    "reference_project": "2026-12-05 warm group00-geometry-qa",
+    "before": {
+      "changed": [
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/CenterDisplacement.lean",
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/Complete.lean",
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/OriginalTransfer.lean",
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/PhysicalPrediction.lean",
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/RealBound.lean",
+        "MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.lean",
+        "MUB6Joint/PilotBox/Cap2346Subdiv/TargetReadout.lean"
+      ],
+      "chunk_counts": {
+        "Cap2346AffineResidual": 169,
+        "Cap2346Subdiv": 0
+      },
+      "missing": [
+        "MUB6Joint/PilotBox/Cap2346AffineResidual/WholeBall.lean"
+      ],
+      "reachable": {
+        "MUB6Joint.Mixed.Group00Charts": false,
+        "MUB6Joint.SideSigns.Native": false
+      },
+      "reference_module_count": 645
+    },
+    "clean_replay_after": {
+      "changed": [],
+      "chunk_counts": {
+        "Cap2346AffineResidual": 169,
+        "Cap2346Subdiv": 0
+      },
+      "missing": [],
+      "reachable": {
+        "MUB6Joint.Mixed.Group00Charts": false,
+        "MUB6Joint.SideSigns.Native": false
+      },
+      "reference_module_count": 645
+    },
+    "source_overlay_manifest": "pursuits/mub6/formalization/cap2346-wholeball-sources-20261205.json",
+    "validation": "Materialized six projects from archive 65c4c3ee in an empty output directory. Rechecked the previous 55 overlays, seven local path bindings and eight new source digests. The loader rejects an unexpected predecessor. Checked missing-reference and nested-comment import cases."
+  },
+  "integration_review": "Verified both Lean consumers without edits. For the Python tools, the integrator corrected source-root lookup and Lean header parsing, added inventory and edge evidence checks, and ran positive/negative cases against the real snapshot."
+}

@@ -108,8 +108,9 @@ def phase_forms(base, slopes, cell):
                 Affine(sin_mid,tuple(cos_mid*x for x in slopes),error))
 
 
-def audit():
-    row=load_cert(ATLAS)["seeds"][0]
+def audit(seed=0, lower=19):
+    """Use the exact released seed data; the historical default remains Seed 0 and 19."""
+    row=load_cert(ATLAS)["seeds"][seed]
     radius=Q.from_float(float.fromhex(row["r"]))
     theta=[Q.from_float(float.fromhex(x)) for x in row["theta0"]]
     frame=[Q.from_float(float.fromhex(x)) for x in row["Mth"]]
@@ -119,10 +120,10 @@ def audit():
     for cell in itertools.product(range(4),repeat=DIM):
         phases=[phase_forms(coarse[i],slopes[i],cell) for i in range(DIM)]
         bound=polynomial(phases).lower()
-        if bound<=19:
+        if bound<=lower:
             raise ValueError(f"source cell {cell} fails the strict lower bound")
         answers.append((bound*2**32).__floor__())
-    return {"source_atlas_sha256":EXPECTED_SHA256,"source_index":0,"cells":len(answers),
+    return {"source_atlas_sha256":EXPECTED_SHA256,"source_index":seed,"cells":len(answers),
             "coarse_phases":[[int(x*COARSE) for x in value] for value in coarse],
             "coarse_denominator":COARSE,"lower_denominator":2**32,"lower_numerators":answers}
 
@@ -130,7 +131,9 @@ def audit():
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path)
+    p.add_argument("--seed",type=int,choices=range(2775),default=0,metavar="0..2774")
+    p.add_argument("--lower",type=Q,default=Q(19))
     args=p.parse_args()
-    report=audit()
+    report=audit(args.seed,args.lower)
     if args.output:args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
-    print("256 original cube cells with strict R>19, minimum dyadic lower numerator",min(report["lower_numerators"]))
+    print(f"Seed {args.seed}: 256 original cube cells with strict R>{args.lower}, minimum dyadic lower numerator",min(report["lower_numerators"]))

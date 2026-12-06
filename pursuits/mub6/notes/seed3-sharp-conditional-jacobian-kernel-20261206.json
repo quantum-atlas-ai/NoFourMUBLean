@@ -1,0 +1,26 @@
+{
+  "scope": "verified true F Jacobian on original source/normal closed balls, actual C/p3 and original norm bound, D and A2 Op conditional; D actual verified separately",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3SharpJacobianLocal",
+    "deps": [],
+    "source_sha256": "f0d00803da255e087f69eb6d692e86d2f040b3580331a9ce8916b22b2ec3f210",
+    "identity": {
+      "source": "f0d00803da255e087f69eb6d692e86d2f040b3580331a9ce8916b22b2ec3f210",
+      "setup": "17b03387a04d79dc1364223eab80149ba3ac77802ea4102ef084e09356ba0896",
+      "base": "50dfe50270642b34197217ba00e6e8d044172140be15064387e9aded2a0f9a8c",
+      "deps": {}
+    },
+    "object": "77b1a1afecf9ccff530d6160a8186bc5cbfea5a170d4a5e3f5918a1681ef10a6",
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "time": "wall=11.90 peak_KiB=3174680 exit=0\n",
+    "actual_return": 0
+  },
+  "terminal": "MUB6Joint.Seed3SharpJacobianLocal.jacBound_of_operators",
+  "remaining": [
+    "instantiate true D/A2 (D actual, A2 pending)",
+    "definitionally bind to original trueEquation"
+  ],
+  "archive": "seed3-sharp-conditional-jacobian-kernel-20261206.tar.gz",
+  "archive_sha256": "cce03691b8db98885a6da4db3347268e48a03d200d37e888537768d093ff3409"
+}

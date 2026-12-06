@@ -1,0 +1,193 @@
+{
+  "status": "kernel_checked_original_source_center_and_whole_ellipsoid_strictness",
+  "seed": 3,
+  "manifest": {
+    "seed": 3,
+    "bundle_sha256": "6301e8cb72a1dcccccc778cdbd98cbdfe983aeaab1827e69165c65e1ea12a0c1",
+    "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericGram",
+        "source_sha256": "34f574168d96df16313bd852b74f5922766436416b11bc9eb5686c135ee6817c",
+        "theorems": [
+          "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.good_box",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.enclosed_gram"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericCompletion",
+        "source_sha256": "da571c07239b989a1314ad97ad9461506c0888bdaeafa1449cf91fbad7e81aad",
+        "theorems": [
+          "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.residual_test",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_size",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_residual",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.forced_in_box"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericStoredJacobian",
+        "source_sha256": "026fe39b4325acb4955bd3bad1c989b85bd2b7822e7ff4da57577cd57573330d",
+        "theorems": [
+          "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.short_ok",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.angle_ok",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.reference_ok",
+          "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.left_ok"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Scalars",
+        "source_sha256": "342bfa5b0afc76c1c5c7c2f8ce508070dcf1580692a393ee81cf21d3dfae4c98",
+        "theorems": [
+          "QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed3.source_passes"
+        ]
+      }
+    ],
+    "inputs": {
+      "GramWitness.json.gz": "2283aaf728f69eb12c1c7cae8686752bc67e2086b0b658eb11107e4f7bb29d61",
+      "CompletionWitness.json": "ee9904e0c08671746a05026fb7191d26c171c41331202b51571b39be0b86f390",
+      "ScalarWitness.json": "cd0eb5d5b8de6dc87a7cadf3d0cc03307f4583a0106100202131ac8f68b60eb6"
+    }
+  },
+  "geometry_manifest": {
+    "seed": 3,
+    "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "templates": {
+      "SeedAtlasSeedTwoSourceData.lean": "84226b61484a908349b42bb8ecaef943cb1423553ea53771f78a70474da92718",
+      "SeedAtlasSeedTwoCenterGauge.lean": "f6a0f7e6df611f51957643dd7d7efd5a2b9595d839fa9fa9d63991b4b6057aa5",
+      "SeedAtlasSeedTwoStrict.lean": "942a7e1b8d64a0f430fc7f5bf38fe6d2323f6d8eb325ecc1ff310a98a6143ca6"
+    },
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData",
+        "source_sha256": "0b5e867121e68395bc94bc2f3dcdb558171f4d5287f4b4765b9cb3f28a237e54"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003CenterGauge",
+        "source_sha256": "68a2f16b3546c3aff3886fad66cbc2bf20b09493daa70917624be8c489f39fc2"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Strict",
+        "source_sha256": "4be0c55ddbbab32db5826c62238621dc8939acd20b52a21b9d86587ef3b23fd7"
+      }
+    ]
+  },
+  "modules": {
+    "SeedAtlasSeed0003NumericGram": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericGram",
+      "source_sha256": "34f574168d96df16313bd852b74f5922766436416b11bc9eb5686c135ee6817c",
+      "theorems": [
+        "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.good_box",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.enclosed_gram"
+      ],
+      "setup_sha256": "95ac9de85d1ed3042c69788e2d6f96efa96c60cede3026b3d9d5c9b853efb0bc",
+      "objects": {
+        ".olean": "0fb88e46c42adfe8c709aff824b840dd87f10628486d3a41490268a0a4b2ae75",
+        ".olean.server": "b920614a3469cb6d95f7937f13ae111595019c89080dfa35825fb0d5e7da30ba",
+        ".olean.private": "20f5104411a37398125f28e6f55ad250a6a1800fdf094d2356e6325e5c816ded",
+        ".ir.sig": "ef419a4f46afb1975796aac8526fc72816b3781afb80bece36e3335255868da1",
+        ".ir": "4cd424cbd9b95e28e5b1ffa7307f3659d1edcc9c9ec4b1e3acdacebe8a2df992"
+      },
+      "log": "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.good_box: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.enclosed_gram: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=36.95 peak_KiB=3208264 exit=0\n"
+    },
+    "SeedAtlasSeed0003NumericCompletion": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericCompletion",
+      "source_sha256": "da571c07239b989a1314ad97ad9461506c0888bdaeafa1449cf91fbad7e81aad",
+      "theorems": [
+        "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.residual_test",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_size",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_residual",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.forced_in_box"
+      ],
+      "setup_sha256": "c08e1174681d474a367e71a6afd7a432e4ee04c2cbe4ff9f2110ee4a423ff565",
+      "objects": {
+        ".olean": "001fe945364f25da0146bb372f3e35962f773f6160e19832645a4243bc517396",
+        ".olean.server": "ea60e0ce231601e451ce9fdf4a0af2f5d2534617f95cda286abcd75e3296e98c",
+        ".olean.private": "c645968dbad3011747a335d66d7c171f04bf2bc64d29b9a0fff4599a1d74cde3",
+        ".ir.sig": "061349c0252b523e4de0e0ef8edd60f0e9c8b1bfe81ccd7b65aca3f0e52b9ced",
+        ".ir": "4e2de0c0adc5485ffe8759dd446a1d0a31a81d086fe9290e226792c0a4fd36ff"
+      },
+      "log": "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.residual_test: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_size: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.inverse_residual: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed3.forced_in_box: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=4.55 peak_KiB=1518904 exit=0\n"
+    },
+    "SeedAtlasSeed0003NumericStoredJacobian": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003NumericStoredJacobian",
+      "source_sha256": "026fe39b4325acb4955bd3bad1c989b85bd2b7822e7ff4da57577cd57573330d",
+      "theorems": [
+        "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.short_ok",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.angle_ok",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.reference_ok",
+        "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.left_ok"
+      ],
+      "setup_sha256": "a7a56af837be477ac71d50ffc16563a803e525f92c07ef8a597a53765010723e",
+      "objects": {
+        ".olean": "b33734091baab3f79794be55e9f07dd5b65b46207b97a0801912978497567220",
+        ".olean.server": "6a9d73d08417dc9bac464390cbd3cbf1a41f9abbf55b5cf02ffd5916539a8c58",
+        ".olean.private": "7393447805dae2aa9d86f196f7e1a00d1e751b8e5e1a143fb150926dc12ad8cc",
+        ".ir.sig": "65f6aecd7ecb1f0f0a42e30883152f9961a77f95ba3a1d229ebf0f1d5d1af8d9",
+        ".ir": "7d2cb27123ab57a5b0a316455e3bccfbdb6b4c8e971b06827a024589e1cce8e5"
+      },
+      "log": "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.short_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.angle_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.reference_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed3.left_ok: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=53.76 peak_KiB=3286664 exit=0\n"
+    },
+    "SeedAtlasSeed0003Scalars": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Scalars",
+      "source_sha256": "342bfa5b0afc76c1c5c7c2f8ce508070dcf1580692a393ee81cf21d3dfae4c98",
+      "theorems": [
+        "QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed3.source_passes"
+      ],
+      "setup_sha256": "ea32498e3d78e940e167ac018263a649b7e6488e6866fe145da5e5939c63da62",
+      "objects": {
+        ".olean": "498ee9f7075b33c4a0afb8800cd4022feabf7e75816c3af815e2f8254f38d00f",
+        ".olean.server": "632bd934baf7c22bb025bd51dddfb8673f2f71c97dbae709f08cf6cd83001a86",
+        ".olean.private": "7ebd83a523c12c4108883d0f95953f318b93e6f5d371c9c7190c50b071287b20",
+        ".ir.sig": "1122f4a786cffafcf584c6d97e11e03909a3b7d3299dc327b8f96d5b9369c4a4",
+        ".ir": "04b2e0d83a521b9f4d9afb1173aa5b886bf8918dae0ea31245465137a6717138"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed3.source_passes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=47.23 peak_KiB=1311896 exit=0\n"
+    },
+    "SeedAtlasSeed0003SourceData": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData",
+      "source_sha256": "0b5e867121e68395bc94bc2f3dcdb558171f4d5287f4b4765b9cb3f28a237e54",
+      "setup_sha256": "f10467697315b5b5299d439e813c83a1dc67f12bed358834bc5d498c29ae49be",
+      "objects": {
+        ".olean": "b6b2834bb9656e090a7ed84ef8580a6c6bdeec4d9dd35a9f9ca7b6b0459dd4c4",
+        ".olean.server": "52e89810d6f9a64df9ae540e34883dde6e9c8eb76884a619f1f59725c64fadb2",
+        ".olean.private": "65f687c42ac486962827d9e183c688bf8ce7b07365ed7ced5f84ca8ca7c9319b",
+        ".ir.sig": "a8aff393e907f9006c0c11cc196a10b6349ee2cffdf2311c0a18fd702876ffee",
+        ".ir": "70b2b0062079fe00ac257341c278a252eaaffca45b1f2c40a3c86ff312b9ba0e"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.frame_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.theta_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.phase_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.radius_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.budget_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.radius_pos: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed3.frame_le: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=3.96 peak_KiB=1706956 exit=0\n"
+    },
+    "SeedAtlasSeed0003CenterGauge": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003CenterGauge",
+      "source_sha256": "68a2f16b3546c3aff3886fad66cbc2bf20b09493daa70917624be8c489f39fc2",
+      "setup_sha256": "49dface0e43e2c5174e6984b968a0711e9949e9aa90438bbf406fceb18138858",
+      "objects": {
+        ".olean": "2cecc8d0d195a313b6a4dd4610f53ccf2321f678a51e9774304839f1986b2693",
+        ".olean.server": "89d11ff22e3542fa3a83c71fa9a55a796e667c2e1c0c36f04f2c3cd3bbb1a33d",
+        ".olean.private": "d1fd18fa99fdecc01638cbdfebc10847b81b82089b28f54662b09870fcf89327",
+        ".ir.sig": "10a556b5255e3ac532ce7cc959dd3f45141aa48f02d86c36b76b4e0e197eff9c",
+        ".ir": "d13d9947d4ab41be9b89e3e572c1ea71b0f510bd30c2e097fb66ab29fe11d47a"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.CenterPhaseLift.Seed3.actual_phase_anchor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=9.81 peak_KiB=1779312 exit=0\n"
+    },
+    "SeedAtlasSeed0003Strict": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Strict",
+      "source_sha256": "4be0c55ddbbab32db5826c62238621dc8939acd20b52a21b9d86587ef3b23fd7",
+      "setup_sha256": "cc8f0d1f927ef6748f9a3de5861ab2e2ef903a3f4e067761d643c27839790a99",
+      "objects": {
+        ".olean": "f2ffb664410dd481ec09c7079e4f99ffde573a43215c9185770c6a6863f40cd2",
+        ".olean.server": "71937ee31584ffd95a1ded2442cf40154f6a9f659cb0a3af9884e7e2f626a811",
+        ".olean.private": "c1881588144de037daf6a372208423aed56553624ad94f0cc8f1a24017493a72",
+        ".ir.sig": "db26aafed77d470c88b5de0f29841bc7c8ae5c6daa701a65efd1d5b3877895a8",
+        ".ir": "cb3c900ba4a06ae1e461897a26af846401a0c60eb56a7053c43976134eb62335"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.Affine.Seed3.strict_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=235.32 peak_KiB=2920496 exit=0\n"
+    }
+  }
+}

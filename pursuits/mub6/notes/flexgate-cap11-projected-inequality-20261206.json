@@ -1,0 +1,6 @@
+{
+  "scope": "FlexGate independent mathematical review, not a Lean proof; original sketch contains sorry and is not integrated",
+  "result_sha256": "13f2070a7da89d0274f2c76bae06cd3c938120de97de9b6bbb41aed5e4f057ff",
+  "conclusion": "Projected Picard residual estimate valid if actual F root, domain, ordinary and separate projected Lipschitz bound kc; cannot replace kc by k without proof",
+  "result": "**结论**\n可以，但 `kc` 必须明确定义为投影 Picard 差商的 Lipschitz 常数；仅说“投影收缩”不足以推出该式。\n\n**推导**\n1. 设 `G(y)=y-F(y)`，且 `F(z)=0`。\n2. 因 `Gh-Gz = (h-z)-Fh`，故 `z-h = -Fh-(Gh-Gz)`。\n3. 因此 `C(z-h) = -C Fh - C(Gh-Gz)`。\n4. 由三角不等式：`‖C(z-h)‖ ≤ ‖C Fh‖ + ‖C(Gh-Gz)‖`。\n5. 若 `‖Gh-Gz‖ ≤ k‖h-z‖` 且 `0≤k<1`，标准 Picard 余项给出 `‖h-z‖ ≤ ‖Fh‖/(1-k)`。\n6. 若 `‖C(Gh-Gz)‖ ≤ kc‖h-z‖`，则得\n   `‖C(z-h)‖ ≤ ‖C Fh‖ + kc‖Fh‖/(1-k)`。\n7. 换成 `‖Fh‖≤ε` 即成数值形式。\n\n**需独立证明**\n- `F` 是原实际物理路径方程，而非冻结/近似读出方程。\n- `h` 属于该实际路径的适用域，`z` 是其真实根。\n- `k` 对实际 `G=y-F(y)` 在相关全局或包含 `h,z` 的域上成立，且 `k<1`。\n- `kc` 需精确定义为例如\n  `∀ x y, ‖C(Gx-Gy)‖ ≤ kc‖x-y‖`；\n  不能仅凭代码中的启发式公式、`cw` 估计或名称宣称已证。\n- 若 `C` 非线性或非加性，上述线性分解不能直接使用。\n\n"
+}

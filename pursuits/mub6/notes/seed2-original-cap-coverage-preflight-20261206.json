@@ -1,0 +1,431 @@
+{
+  "scope": "Original physical Seed2 C2 sphere coverage; cap targets are locators only. The historical kernel result and the new (not yet elaborated) consumer are distinct.",
+  "source_seed": 2,
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "radius_hex": "0x1.999999999999ap-4",
+  "radius_rational": "3602879701896397/36028797018963968",
+  "exact_polar_check": {
+    "caps": 24,
+    "vertices": 95,
+    "ridges": 190,
+    "strict_directed_edges": 380,
+    "unit_norm_vertices": 0,
+    "max_integer_bits": 144
+  },
+  "input_inventory": {
+    "lean_files": 5,
+    "sha256": "121bfcf7aebeaffe378ea9a83f8c7aed4db2d5f352705c12f0f078b4482bd9fe",
+    "source_bytes": 34053
+  },
+  "historical_result": {
+    "receipt": "pursuits/mub6/notes/phase-atlas-polar-kernel/18561-22305.json.gz",
+    "receipt_sha256": "c971ead975ed7cd7532fac7f03b4e51d115c455c32042f40bae1650c5f363e0c",
+    "verified_head": "811a48e02c4c4d30f23d29b05dc7c0d5a01cc1fb",
+    "remote_target_log": "2026-12-01T11:24:46.9708574Z MUB6_KERNEL_TARGET_PASSED QatlibOpenQuestions.OpenQuestions.MUB6.PolarAtlasBatch.Seed0002.Result",
+    "remote_theorem_log": [
+      "2026-12-01T11:13:32.1600689Z info: QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0002/Result.lean:16:0: 'QatlibOpenQuestions.MUB6.SeedAtlas.Polar.Generated.Seed0002.sphereCovered' depends on axioms: [propext,",
+      "2026-12-01T11:13:32.1601376Z  Classical.choice,",
+      "2026-12-01T11:13:32.1601517Z  Quot.sound]"
+    ]
+  },
+  "consumers": {
+    "MUB6Joint.Seed2CapHcover": {
+      "source_sha256": "87a6c97d560adea10d03254ef7d517f26f34d0537f0ee9d71e14d44e6375d82d",
+      "status": "candidate"
+    },
+    "MUB6Joint.Seed2ShellHcover": {
+      "source_sha256": "5ef9b73442bd613f954180aee68ff7731075697bdcb9a5aa2254c93a22716edd",
+      "status": "candidate"
+    }
+  },
+  "transfer_kinds": {
+    "T1": 15,
+    "T0": 9
+  },
+  "caps": [
+    {
+      "index": 0,
+      "integer_cap": [
+        -285708769,
+        -299181584,
+        -157418731,
+        978264651,
+        5672915248617419,
+        16777216
+      ],
+      "group": 3,
+      "kind": "T1",
+      "target": 5,
+      "source_cap_sha256": "b059d24331d78fc9e06ead901e060be7f2064f559b690fc8058372a9f5740990",
+      "source_transfer_sha256": "f8104a322ad1e2586ac95eb5004356a98a8833eec0f224e3b0741c2c9a700468"
+    },
+    {
+      "index": 1,
+      "integer_cap": [
+        121372111,
+        799381883,
+        347375365,
+        615231075,
+        2370404928724113,
+        4194304
+      ],
+      "group": 9,
+      "kind": "T0",
+      "target": 2428,
+      "source_cap_sha256": "95a31aadbac59dee62c6fb883050c31a054094eebbfcf64c1a18e1c185402875",
+      "source_transfer_sha256": "ff56cdbe1f4e1fe890adbe1bd410607c6ac0f7e8e7ad60ca5384ef8c039a53e5"
+    },
+    {
+      "index": 2,
+      "integer_cap": [
+        601488180,
+        345506404,
+        681589771,
+        -455185878,
+        5395568379903277,
+        8388608
+      ],
+      "group": 14,
+      "kind": "T0",
+      "target": 795,
+      "source_cap_sha256": "a83cd4002ceb1f84740f6595e128ea8bb06f4e3970e3bd69f0964375cb3c6b3d",
+      "source_transfer_sha256": "ab3993f9f7f54234e602cd39fcbde83c97864bb98b577b4961407eee88ad5788"
+    },
+    {
+      "index": 3,
+      "integer_cap": [
+        -902574895,
+        -576730045,
+        -73827172,
+        -14562560,
+        2257979978526271,
+        4194304
+      ],
+      "group": 1,
+      "kind": "T1",
+      "target": 591,
+      "source_cap_sha256": "4192c273d4d45601caac3ef9354dcc6a07860d5a84d31bb5a4bd01f456dc39a5",
+      "source_transfer_sha256": "09094f061e10bfc9cb0265e5d58a703aaaf68989ad1a596a2738d6563da9c9f0"
+    },
+    {
+      "index": 4,
+      "integer_cap": [
+        249039752,
+        -732039788,
+        -701317645,
+        -251340438,
+        6313109913040619,
+        8388608
+      ],
+      "group": 10,
+      "kind": "T0",
+      "target": 501,
+      "source_cap_sha256": "50e1462c683820bc237777e152d6316c96a30fa6b14977ce87ce3cb7eb0e18e5",
+      "source_transfer_sha256": "a10e57af216fea7b4a502b428f109af9cfe43e72ff2f07b4c6c7d76c68e1895e"
+    },
+    {
+      "index": 5,
+      "integer_cap": [
+        -521751949,
+        -18903983,
+        762415648,
+        -546865091,
+        6702336641947371,
+        8388608
+      ],
+      "group": 4,
+      "kind": "T0",
+      "target": 0,
+      "source_cap_sha256": "e8f3f4b0aa9d4aee90d513ed75cb4819f08d8aa61bbc9c7472219bcd21411256",
+      "source_transfer_sha256": "1d3819b8e7cd58f20c20c86e1e5dac805705c0720eff004198e25da5a8891b47"
+    },
+    {
+      "index": 6,
+      "integer_cap": [
+        -534224367,
+        -532199234,
+        -540488817,
+        -540519791,
+        832294527530305,
+        1048576
+      ],
+      "group": 0,
+      "kind": "T0",
+      "target": 228,
+      "source_cap_sha256": "551a46d075eb82303440ff50e7be5246609f8c7fa58d2be047c3aaedd1327a52",
+      "source_transfer_sha256": "279ad9bae0a8692edfb1c8795f149d471f8716a278b1cb969e231630ff862eb1"
+    },
+    {
+      "index": 7,
+      "integer_cap": [
+        948935044,
+        331398538,
+        -377517396,
+        9970530,
+        5228992532830623,
+        8388608
+      ],
+      "group": 22,
+      "kind": "T1",
+      "target": 795,
+      "source_cap_sha256": "1b15f0c005af90f1229766bb150dc518ad1099dcb3235151e53c2596d609f591",
+      "source_transfer_sha256": "471463f79d3fec57b77bf96d6ae2eed57dbc1482a4d481250b9e413c66d1918f"
+    },
+    {
+      "index": 8,
+      "integer_cap": [
+        592872798,
+        633992435,
+        -196213887,
+        -600813660,
+        6718279546973981,
+        8388608
+      ],
+      "group": 16,
+      "kind": "T0",
+      "target": 290,
+      "source_cap_sha256": "45e59a31b6c019e1b907be037f851260f127575b381ae0966db84c18e86f52a1",
+      "source_transfer_sha256": "eb18acc879eba17f05224cb35a54d68f2a502f760358a85f6ecbfd87e39aa6bf"
+    },
+    {
+      "index": 9,
+      "integer_cap": [
+        -508856212,
+        347513043,
+        -487749236,
+        -731657180,
+        1643011161710921,
+        2097152
+      ],
+      "group": 5,
+      "kind": "T1",
+      "target": 396,
+      "source_cap_sha256": "2a039a1fdcfe25ef63b7459008ee00d50539cbc1df8c3257a3c6b504ef6da40e",
+      "source_transfer_sha256": "b8f8bb3dbe48c2a88f959b215d73a8a08001296e804008c844c21b352221aa40"
+    },
+    {
+      "index": 10,
+      "integer_cap": [
+        772408552,
+        -589253269,
+        -385977364,
+        245170536,
+        5401065928156007,
+        8388608
+      ],
+      "group": 11,
+      "kind": "T1",
+      "target": 391,
+      "source_cap_sha256": "915c1a3a432269cd5792b1fe19937c8b3cc0af6f10f3b986231183716d26d199",
+      "source_transfer_sha256": "2cacd52af6dd1270a2ab5a40e9094f1fa551ba1e751a713c2d5f6015368faad0"
+    },
+    {
+      "index": 11,
+      "integer_cap": [
+        -443602573,
+        -218843177,
+        810585675,
+        501195360,
+        3962356404037977,
+        8388608
+      ],
+      "group": 27,
+      "kind": "T1",
+      "target": 5,
+      "source_cap_sha256": "e08d479c92007146efbde8afa2ba69dc8d66419d9ed146eeff8ae89e22085605",
+      "source_transfer_sha256": "e6c37e820248b0b03fdd66f9fe5951cf23174268efb8ac5582aba76a2edfd2e6"
+    },
+    {
+      "index": 12,
+      "integer_cap": [
+        -285499033,
+        726762674,
+        -732222558,
+        -84130540,
+        205616913013469,
+        262144
+      ],
+      "group": 6,
+      "kind": "T1",
+      "target": 461,
+      "source_cap_sha256": "894df0c4963411aaf448f795b9a217a2b039cb78d8f3961c92d03d370ee6202f",
+      "source_transfer_sha256": "71c6747c46d410e4d1b20276b4d75b8801c04d4a601e54ea5b215a890a50c95e"
+    },
+    {
+      "index": 13,
+      "integer_cap": [
+        -666491810,
+        752295040,
+        127297528,
+        355749468,
+        395668880156485,
+        524288
+      ],
+      "group": 8,
+      "kind": "T1",
+      "target": 6,
+      "source_cap_sha256": "07ba1687853c21a0da07410cdcab127a4e16ff746183a89081e54a0c376914d7",
+      "source_transfer_sha256": "a101b17d37b2deecf3b7867eb25b30a3d949ab2fa86fb123904009e39a100b81"
+    },
+    {
+      "index": 14,
+      "integer_cap": [
+        340147725,
+        743976021,
+        -475974184,
+        507118611,
+        1567557250508579,
+        2097152
+      ],
+      "group": 15,
+      "kind": "T1",
+      "target": 1,
+      "source_cap_sha256": "5f3ec3ed50aa1ae34fa3e8ec2b59111b1d586062995f477c9169a51f4476ea66",
+      "source_transfer_sha256": "64ea94eaaa578d915e1ee043ac75fb900a221430182d2dbad4d2d367f44a9790"
+    },
+    {
+      "index": 15,
+      "integer_cap": [
+        -11784624,
+        -49453383,
+        -16847417,
+        -1072405313,
+        431540411261191,
+        524288
+      ],
+      "group": 36,
+      "kind": "T0",
+      "target": 3,
+      "source_cap_sha256": "ee578f104e84dfc2900cf191739f4b60c7b12aeb90d658bd1fb537dfac34ffb7",
+      "source_transfer_sha256": "3ef41bbcb52d3235c2841cfde87ba2be72d7bfa07418467b754f9aa068e7a9ce"
+    },
+    {
+      "index": 16,
+      "integer_cap": [
+        422446097,
+        -910796338,
+        379794358,
+        25827832,
+        7292224042122511,
+        8388608
+      ],
+      "group": 39,
+      "kind": "T0",
+      "target": 445,
+      "source_cap_sha256": "686d9708cd0e2c795444d56b3ea4c72205399fc7169143c158d7ee9e4628d919",
+      "source_transfer_sha256": "4d69a77b082fa6b2d85dbda18215162772e04df3c4fb57bac13f2cb2da890411"
+    },
+    {
+      "index": 17,
+      "integer_cap": [
+        -126713866,
+        1039078848,
+        39140571,
+        -235898844,
+        6671000592373953,
+        8388608
+      ],
+      "group": 30,
+      "kind": "T0",
+      "target": 457,
+      "source_cap_sha256": "4853b24875686d6ead9510ecfaaf352bf9fe1627cbb1b24f229a861aec75ad8d",
+      "source_transfer_sha256": "b87e222457cdbf58222b254e97126dfb90badafe7825330e14c97f67b92e2ff5"
+    },
+    {
+      "index": 18,
+      "integer_cap": [
+        -32936268,
+        -645506688,
+        474511467,
+        -714140525,
+        7030540531130995,
+        8388608
+      ],
+      "group": 32,
+      "kind": "T1",
+      "target": 501,
+      "source_cap_sha256": "76804779e4d18898f96c388cf465715f782bc585442427dbbfd237fe6a12f486",
+      "source_transfer_sha256": "6913815fb6fb934e50fb188fb40e3dc275e632e73d45f78eecfb12e33381d608"
+    },
+    {
+      "index": 19,
+      "integer_cap": [
+        -182334147,
+        -86384200,
+        -1040785073,
+        170235033,
+        3072717280829549,
+        4194304
+      ],
+      "group": 25,
+      "kind": "T1",
+      "target": 0,
+      "source_cap_sha256": "1c2d9c881a795dc590f7b52cce5b7074614d0b4193bb2cc2e721cbc217bef3d3",
+      "source_transfer_sha256": "8b636add1f4685de5cfae93832425d1f2b937f2a01d0982b3302ecf9791950d0"
+    },
+    {
+      "index": 20,
+      "integer_cap": [
+        793168101,
+        274369067,
+        514694180,
+        428505991,
+        3097456266126099,
+        4194304
+      ],
+      "group": 23,
+      "kind": "T1",
+      "target": 2,
+      "source_cap_sha256": "e33fc7e233f3206d4a7a0da9dc3629462911b6375e5aa5399f0a78d60a2d9e8b",
+      "source_transfer_sha256": "1c688fabf6b219d0d135a9160b7a01dbc8b607d67677756c36f35abf1f1bf1b6"
+    },
+    {
+      "index": 21,
+      "integer_cap": [
+        130442793,
+        -68267655,
+        -633014310,
+        -854715504,
+        3444351837479327,
+        4194304
+      ],
+      "group": 35,
+      "kind": "T1",
+      "target": 3,
+      "source_cap_sha256": "125d16bfbb77f448ce9804435baf51a82602fb1bee2d7984d09c7ff8db5fbc26",
+      "source_transfer_sha256": "b3ee7c7e54cd0d0f1049faf2cddfa50f6230a57530444dd94e06bb3c281daa86"
+    },
+    {
+      "index": 22,
+      "integer_cap": [
+        902946423,
+        -225917244,
+        231481928,
+        -482687039,
+        6202609105775443,
+        8388608
+      ],
+      "group": 19,
+      "kind": "T1",
+      "target": 688,
+      "source_cap_sha256": "086c9140465358d4be62416af0dc4650013f747eaa88b1e56eac60b13fe4cd7f",
+      "source_transfer_sha256": "bad74a4d5e738b1fa9c5f3a3a8b43ee8dddd9fdf29b15699d4bd269f3ee87c45"
+    },
+    {
+      "index": 23,
+      "integer_cap": [
+        -482575552,
+        711321116,
+        384310562,
+        -516110457,
+        906374049617319,
+        1048576
+      ],
+      "group": 29,
+      "kind": "T1",
+      "target": 461,
+      "source_cap_sha256": "5b2810142d16062f6cf939beda3caa5d5bd5a47ccae45849315c6af654889f46",
+      "source_transfer_sha256": "1c47ed79b22950beebee1bd86cdab95241ce6b1cac5b414386171459ac29595d"
+    }
+  ]
+}

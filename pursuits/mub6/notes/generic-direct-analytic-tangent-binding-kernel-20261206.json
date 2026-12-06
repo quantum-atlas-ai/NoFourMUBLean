@@ -1,0 +1,85 @@
+{
+  "scope": "Actual generic spectral-defect upper bound, rectangular Jacobian box, direct derivative and source tangent binding passed source checks; independent import audit pending. No actual full C1 claim.",
+  "modules": {
+    "SeedAtlasGenericSpectralDefect": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericSpectralDefect.lean",
+      "source_sha256": "64e69a72291e314cb1e89b5a6d4dfc67093840d27514a9b038fc278468af9c2b",
+      "artifacts": {
+        "SeedAtlasGenericSpectralDefect.olean.server": "8b21a356d6b3084eb81710dba29f4b97ca1c0a128693224cab25ad6ab96f6514",
+        "SeedAtlasGenericSpectralDefect.olean": "7fdedc807c64999158d429361f06b0bf0c24c073eb10c3e92170e841462798b4",
+        "SeedAtlasGenericSpectralDefect.olean.private": "3b3dc6f9889f1986df165e38a8b3069f605468a5a54412eed0ccdff87c6dcff1",
+        "SeedAtlasGenericSpectralDefect.ir.sig": "a0c1c3719fb40a500538160cd53e295b33f9fb7471fbefec2535c21e02b70dc9",
+        "SeedAtlasGenericSpectralDefect.ir": "7dac702171ceee23e0e987d2c993b3ad31e8f18a5a2913ec945e3dd4a4021941"
+      },
+      "setup_sha256": "b927e046025e5f1eeeb5d1f62f158b76c23b5552b10f5096d87a6cd10763ec54",
+      "time": "wall=4.53 peak_KiB=1621708 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericSpectralDefect.spectral_operator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericJacobianBox": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericJacobianBox.lean",
+      "source_sha256": "c63f2eb60059a0a72941914c0a153c9cb16ea96c541ec02f0bafc19d457c64a2",
+      "artifacts": {
+        "SeedAtlasGenericJacobianBox.ir": "04b8ef7d0dabd0d4a3fa077d57a5e39955f95975ec07c81e1e672571c5c75cb6",
+        "SeedAtlasGenericJacobianBox.olean": "617fc03fcbd52f44962f71fb9b647ec8792e0fd8d507d77300538a7198c0f7ca",
+        "SeedAtlasGenericJacobianBox.olean.server": "6d1be7fba8715bd2730583bef3a9275cdbb9ae5dad35ddec1b714459cda63b8a",
+        "SeedAtlasGenericJacobianBox.ir.sig": "d3446e518a2c5272076be5c4e594c4c0828bcc035d139b9523ad1cf6f1fea471",
+        "SeedAtlasGenericJacobianBox.olean.private": "c901fcc0f01da457f8acbd67416c890e885b8dce25446a3593ea78d42d047045"
+      },
+      "setup_sha256": "12a07f71cfa937d52397cf646f9cc70721a6c9c489ba7ecc56ce714fcf9b22d5",
+      "time": "wall=3.33 peak_KiB=1578980 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericJacobianBox.physical_entry_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericDirectDerivative": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericDirectDerivative.lean",
+      "source_sha256": "a4838761c95075e02aeb9278851cc33620bc8b7d05caa15d83692826b807c174",
+      "artifacts": {
+        "SeedAtlasGenericDirectDerivative.olean": "edde052aae826cd0872be3ae67ad9fb19d4ee01e7680a361e40643380f60e441",
+        "SeedAtlasGenericDirectDerivative.olean.server": "b203b6c493846ff6a7e7ecae35b21dc059e0e03d08925515e1e74fa744a9bda7",
+        "SeedAtlasGenericDirectDerivative.olean.private": "cd8d7a9c90ec40a942f6b459edacc02f0449c56344454472cec615879d03cad9",
+        "SeedAtlasGenericDirectDerivative.ir.sig": "c17c73530d5c8f1ae2ebbc067f8bffb3e269289cdd9e688090cc2c6096ec4bd1",
+        "SeedAtlasGenericDirectDerivative.ir": "6b4df26278f478998076b74dba40c423e8699aa1488bfd104d6a7b89f325db10"
+      },
+      "setup_sha256": "43d1ed22ae1f37137cbdb26ed7d024723c7baf49f8f1131821c8cf8c2384ccda",
+      "time": "wall=4.26 peak_KiB=1621008 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.DirectDifference.generic_normalized_derivative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasSeedTwoTangentBinding": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoTangentBinding.lean",
+      "source_sha256": "c3e88535433698005f141d38e813244f01a3ea83f31688b02d2263edd6dbe799",
+      "artifacts": {
+        "SeedAtlasSeedTwoTangentBinding.ir.sig": "9152d7b736ff4fabe2ffb1d45058f2fcc7431530c44eca0714d966324d1d4dc8",
+        "SeedAtlasSeedTwoTangentBinding.ir": "7ce3170dcf69f45915f9454372a2934cf5a1451bbae44c74498b91071fde9225",
+        "SeedAtlasSeedTwoTangentBinding.olean.private": "23f247c9b430dc87b0d4269c5ccf0906c5c885630caf2da43be690d172aceb6d",
+        "SeedAtlasSeedTwoTangentBinding.olean": "b24c5e1931fe693d02fe7d4c8fe241958448f7db1fff9c66ae48ab8fa4664355",
+        "SeedAtlasSeedTwoTangentBinding.olean.server": "cb98cd6ed832536498da7ea16e073c2e91316edd5f3a3865df3f66c937cf8810"
+      },
+      "setup_sha256": "e2b7a81ced9a96ded8245fd857ea38e14d8473b8fd6582c9a58ed27f25e30fe3",
+      "time": "wall=4.40 peak_KiB=1627840 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.source_tangent_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.proposal_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "model_contributions": {
+    "SeedAtlasGenericSpectralDefect": "Kimi k3.1-pro, whitespace repair then Lean success",
+    "SeedAtlasGenericJacobianBox": "Kimi k3.1-pro, addition monotonic lemma repair then Lean success"
+  }
+}

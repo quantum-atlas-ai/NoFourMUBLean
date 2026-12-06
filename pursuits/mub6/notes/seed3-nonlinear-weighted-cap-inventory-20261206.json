@@ -1,0 +1,1363 @@
+{
+  "scope": "original exact cap source classification and independently read actual C1 constant references; no nonlinear transfer proof",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "seed": 3,
+  "counts": {
+    "T0": 14,
+    "mixed-corner": 9,
+    "opposite": 8,
+    "leading": 1
+  },
+  "rows": [
+    {
+      "cap": 0,
+      "group": 9,
+      "target": 643,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 643,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 9,
+        "v": [
+          -202918131,
+          608754394,
+          608754394,
+          -608754394
+        ],
+        "h": "0x1.1e5bdbddd4698p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.226800432e32fp+0",
+        "mu": "0x1.2268004535d49p+1",
+        "s": "0x1.ffef37b64099cp-1"
+      }
+    },
+    {
+      "cap": 1,
+      "group": 12,
+      "target": 3,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 3,
+        "g": "conj",
+        "rows": [
+          5,
+          2,
+          1
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 12,
+        "v": [
+          362692934,
+          322625976,
+          -517633546,
+          -805818423
+        ],
+        "h": "0x1.0da3dcf46a6f6p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.06cba0fa36fe3p+0",
+        "mu": "0x1.c6f875272bf7ap+0",
+        "s": "0x1.b89ff8827c500p-1"
+      }
+    },
+    {
+      "cap": 2,
+      "group": 3,
+      "target": 908,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 908,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 3,
+        "v": [
+          -929887697,
+          -309962566,
+          -309962566,
+          -309962566
+        ],
+        "h": "0x1.8313d5481e5c7p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.70f3efecf66aap+0",
+        "mu": "0x1.6593684178109p+1",
+        "s": "0x1.ffe43a911b350p-1"
+      }
+    },
+    {
+      "cap": 3,
+      "group": 11,
+      "target": 485,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 485,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 11,
+        "v": [
+          176179266,
+          -970527016,
+          26001642,
+          -423418937
+        ],
+        "h": "0x1.5243d87605cecp+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.18130aaeecf22p+0",
+        "mu": "0x1.5bea182154914p+1",
+        "s": "0x1.ffe5066826a8fp-1"
+      }
+    },
+    {
+      "cap": 4,
+      "group": 14,
+      "target": 0,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 0,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 14,
+        "v": [
+          469194920,
+          233496622,
+          773197982,
+          529548713
+        ],
+        "h": "0x1.793bd5e85f5c1p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.1cb4f50284779p+0",
+        "mu": "0x1.8cb1b13cd5397p+1",
+        "s": "0x1.ffe9133709b19p-1"
+      }
+    },
+    {
+      "cap": 5,
+      "group": 24,
+      "target": 3,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 3,
+        "g": "conj",
+        "rows": [
+          5,
+          3,
+          4
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 24,
+        "v": [
+          -175562994,
+          -211334931,
+          -942954366,
+          433905231
+        ],
+        "h": "0x1.082bdd509fc08p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.054c37a661530p+0",
+        "mu": "0x1.d9bbe146d99f1p+0",
+        "s": "0x1.cf4993464e094p-1"
+      }
+    },
+    {
+      "cap": 6,
+      "group": 2,
+      "target": 795,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 795,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 2,
+        "v": [
+          -485618012,
+          -161872671,
+          485618012,
+          809363353
+        ],
+        "h": "0x1.abb3d29ed2daep+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.749d269e47c3ep+0",
+        "mu": "0x1.d9756406c1564p+1",
+        "s": "0x1.ffd7765a0754fp-1"
+      }
+    },
+    {
+      "cap": 7,
+      "group": 0,
+      "target": 172,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 172,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 0,
+        "v": [
+          -589999301,
+          -630402043,
+          -192880339,
+          -608451123
+        ],
+        "h": "0x1.7d5bd5a5f0d9ap+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.205a0635fc725p+0",
+        "mu": "0x1.91b1c419cb2b0p+1",
+        "s": "0x1.ffdc46e177588p-1"
+      }
+    },
+    {
+      "cap": 8,
+      "group": 4,
+      "target": 126,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 126,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 4,
+        "v": [
+          -719263515,
+          -251483004,
+          717703812,
+          -239246814
+        ],
+        "h": "0x1.7c6bd5b5302e8p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.1489cc7a061c4p+0",
+        "mu": "0x1.8aa18c916c6dfp+1",
+        "s": "0x1.ffed733ce89e4p-1"
+      }
+    },
+    {
+      "cap": 9,
+      "group": 34,
+      "target": 4,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 4,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 34,
+        "v": [
+          12144427,
+          -578768229,
+          904091302,
+          -20500540
+        ],
+        "h": "0x1.83b3d5396ade5p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.191d23825d010p+0",
+        "mu": "0x1.94b39fc7961b3p+1",
+        "s": "0x1.fff29206b3836p-1"
+      }
+    },
+    {
+      "cap": 10,
+      "group": 20,
+      "target": 330,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 330,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 20,
+        "v": [
+          608997403,
+          826340104,
+          264000383,
+          -171783288
+        ],
+        "h": "0x1.8af3d4c010c59p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.277f13fcce70dp+0",
+        "mu": "0x1.a70386cb87c0bp+1",
+        "s": "0x1.ffed48b0168f7p-1"
+      }
+    },
+    {
+      "cap": 11,
+      "group": 40,
+      "target": 501,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 501,
+        "g": "conj",
+        "rows": [
+          5,
+          3,
+          4
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 40,
+        "v": [
+          -112242357,
+          861424077,
+          438703024,
+          453664385
+        ],
+        "h": "0x1.4d63d8c8f9d6ap+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.1f9d08a906879p+0",
+        "mu": "0x1.40b2b0de5208ap+1",
+        "s": "0x1.d861024720a16p-1"
+      }
+    },
+    {
+      "cap": 12,
+      "group": 17,
+      "target": 878,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 878,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 17,
+        "v": [
+          452009678,
+          -553123779,
+          435686418,
+          -672934013
+        ],
+        "h": "0x1.ac5bd28f8c213p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.20febd4f1b3cdp+0",
+        "mu": "0x1.c958eef06ddefp+1",
+        "s": "0x1.ffeaf8bfd352ap-1"
+      }
+    },
+    {
+      "cap": 13,
+      "group": 8,
+      "target": 249,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 249,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 8,
+        "v": [
+          -722748641,
+          736450644,
+          213483953,
+          206448436
+        ],
+        "h": "0x1.86f3d5018e588p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.394ec466e25a6p+0",
+        "mu": "0x1.ae450be360a59p+1",
+        "s": "0x1.ffdada6d6c9a0p-1"
+      }
+    },
+    {
+      "cap": 14,
+      "group": 51,
+      "target": 228,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 228,
+        "g": "conj",
+        "rows": [
+          5,
+          3,
+          4
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 51,
+        "v": [
+          678840607,
+          679040168,
+          -191980224,
+          440618860
+        ],
+        "h": "0x1.4653d941eef53p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.109795b515eccp+0",
+        "mu": "0x1.3b05e5d6eabc8p+1",
+        "s": "0x1.d74e6f77c1c9ep-1"
+      }
+    },
+    {
+      "cap": 15,
+      "group": 54,
+      "target": 396,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 396,
+        "g": "conj",
+        "rows": [
+          4,
+          3,
+          5
+        ],
+        "cols": [
+          4,
+          5,
+          3
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 54,
+        "v": [
+          843968340,
+          -505660388,
+          -165734046,
+          396835916
+        ],
+        "h": "0x1.2e3bdad4d5665p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.10d1586a1e145p+0",
+        "mu": "0x1.1b5e57f8df87bp+1",
+        "s": "0x1.d3256a8105c2ep-1"
+      }
+    },
+    {
+      "cap": 16,
+      "group": 47,
+      "target": 368,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 368,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 47,
+        "v": [
+          707095574,
+          -139328760,
+          715443600,
+          -348805541
+        ],
+        "h": "0x1.bd2bd174b67e3p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.2883261c418d8p+0",
+        "mu": "0x1.e50e28fbeb615p+1",
+        "s": "0x1.ffe5ef6ea7210p-1"
+      }
+    },
+    {
+      "cap": 17,
+      "group": 30,
+      "target": 501,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 501,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 30,
+        "v": [
+          -243428043,
+          383367536,
+          -623031714,
+          747345374
+        ],
+        "h": "0x1.b9bbd1aec69a8p+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.300b2eeee9c0fp+0",
+        "mu": "0x1.e161d09fefddap+1",
+        "s": "0x1.ffd7022f07d4bp-1"
+      }
+    },
+    {
+      "cap": 18,
+      "group": 6,
+      "target": 688,
+      "kind": "T1",
+      "corner": "leading",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 688,
+        "g": "id",
+        "rows": [
+          2,
+          1,
+          0
+        ],
+        "cols": [
+          2,
+          1,
+          0
+        ],
+        "wind": [
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 6,
+        "v": [
+          -828090458,
+          92801667,
+          170941057,
+          655251634
+        ],
+        "h": "0x1.83e3d53747a7dp+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.20dbc052878c8p+0",
+        "mu": "0x1.95d580bcf15f5p+1",
+        "s": "0x1.ffe0d2fb4c548p-1"
+      }
+    },
+    {
+      "cap": 19,
+      "group": 36,
+      "target": 3,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 3,
+        "g": "id",
+        "rows": [
+          0,
+          4,
+          3
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          0,
+          -1,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 36,
+        "v": [
+          126264359,
+          56091184,
+          -1039550423,
+          -230580818
+        ],
+        "h": "0x1.59ebd7f7581e9p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.0ac34277f6bbcp+0",
+        "mu": "0x1.473d805bf094ap+1",
+        "s": "0x1.ca1b7a1f11f21p-1"
+      }
+    },
+    {
+      "cap": 20,
+      "group": 52,
+      "target": 396,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 396,
+        "g": "id",
+        "rows": [
+          3,
+          4,
+          0
+        ],
+        "cols": [
+          4,
+          5,
+          3
+        ],
+        "wind": [
+          0,
+          -1,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 52,
+        "v": [
+          891817911,
+          -134876517,
+          -501056715,
+          -297208363
+        ],
+        "h": "0x1.757bd6265b63bp+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.0dd6c8204911bp+0",
+        "mu": "0x1.6bc87c5fc5ab0p+1",
+        "s": "0x1.d27c25427c539p-1"
+      }
+    },
+    {
+      "cap": 21,
+      "group": 27,
+      "target": 596,
+      "kind": "T0",
+      "corner": "T0",
+      "mode": "polynomial",
+      "weighted_target": false,
+      "source_transfer": {
+        "kind": "T0",
+        "target": 596,
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 27,
+        "v": [
+          -400646522,
+          -24702604,
+          349042336,
+          -932718124
+        ],
+        "h": "0x1.b083d24c5e0cfp+29",
+        "mode": "polynomial",
+        "weighted_target": false,
+        "lambda_": "0x1.35dbd303ccf00p+0",
+        "mu": "0x1.d19bd14e715c4p+1",
+        "s": "0x1.ffe083b97be1fp-1"
+      }
+    },
+    {
+      "cap": 22,
+      "group": 45,
+      "target": 461,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 461,
+        "g": "conj",
+        "rows": [
+          4,
+          3,
+          5
+        ],
+        "cols": [
+          4,
+          5,
+          3
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 45,
+        "v": [
+          535969484,
+          -546921953,
+          553926684,
+          509607519
+        ],
+        "h": "0x1.a40bd31ca78f3p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.1b2e3e38c0330p+0",
+        "mu": "0x1.a6b3b6ac019dbp+1",
+        "s": "0x1.e622addb73ed4p-1"
+      }
+    },
+    {
+      "cap": 23,
+      "group": 31,
+      "target": 563,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 563,
+        "g": "conj",
+        "rows": [
+          0,
+          4,
+          5
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 31,
+        "v": [
+          -903156120,
+          345992440,
+          -106855292,
+          -453984256
+        ],
+        "h": "0x1.a433d315db46fp+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.2ae198ec5b6b5p+0",
+        "mu": "0x1.c09cb1e748544p+1",
+        "s": "0x1.e284297c9caf7p-1"
+      }
+    },
+    {
+      "cap": 24,
+      "group": 32,
+      "target": 750,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 750,
+        "g": "conj",
+        "rows": [
+          5,
+          2,
+          1
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 32,
+        "v": [
+          -493027842,
+          815014198,
+          -494642207,
+          -30430184
+        ],
+        "h": "0x1.3ec3d9bf26299p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.190348298cba9p+0",
+        "mu": "0x1.26b994ce13ddcp+1",
+        "s": "0x1.be4e64a6a3134p-1"
+      }
+    },
+    {
+      "cap": 25,
+      "group": 23,
+      "target": 290,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 290,
+        "g": "conj",
+        "rows": [
+          5,
+          3,
+          4
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 23,
+        "v": [
+          -501508615,
+          -813404919,
+          196588897,
+          448481725
+        ],
+        "h": "0x1.666bd726ab6fep+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.12e38d363f6a4p+0",
+        "mu": "0x1.641b339f007f0p+1",
+        "s": "0x1.db7da6ae5b556p-1"
+      }
+    },
+    {
+      "cap": 26,
+      "group": 39,
+      "target": 16,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 16,
+        "g": "conj",
+        "rows": [
+          4,
+          3,
+          5
+        ],
+        "cols": [
+          4,
+          5,
+          3
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 39,
+        "v": [
+          -313855492,
+          23503504,
+          1008813592,
+          190155087
+        ],
+        "h": "0x1.8173d560c826fp+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.0d89975567a9dp+0",
+        "mu": "0x1.7f590cc4e6f15p+1",
+        "s": "0x1.dfbf7952a9297p-1"
+      }
+    },
+    {
+      "cap": 27,
+      "group": 38,
+      "target": 596,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 596,
+        "g": "conj",
+        "rows": [
+          5,
+          2,
+          1
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 38,
+        "v": [
+          -494955985,
+          -102016453,
+          484677005,
+          -814015308
+        ],
+        "h": "0x1.a40bd31b130e5p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.235edcf26317fp+0",
+        "mu": "0x1.aceaf0edb6e47p+1",
+        "s": "0x1.d8e57bd4c9c75p-1"
+      }
+    },
+    {
+      "cap": 28,
+      "group": 60,
+      "target": 544,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 544,
+        "g": "id",
+        "rows": [
+          3,
+          4,
+          0
+        ],
+        "cols": [
+          4,
+          5,
+          3
+        ],
+        "wind": [
+          0,
+          -1,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 60,
+        "v": [
+          1052364449,
+          173968690,
+          79236214,
+          94377367
+        ],
+        "h": "0x1.b18bd23582850p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.17cd5d47c53cbp+0",
+        "mu": "0x1.bbee66d2582d1p+1",
+        "s": "0x1.e0fd55d00f5cap-1"
+      }
+    },
+    {
+      "cap": 29,
+      "group": 55,
+      "target": 368,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 368,
+        "g": "conj",
+        "rows": [
+          5,
+          2,
+          1
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 55,
+        "v": [
+          750180963,
+          -43886588,
+          551300690,
+          -533189970
+        ],
+        "h": "0x1.d9ebcf93ba56ap+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.1ddea05fdf3b3p+0",
+        "mu": "0x1.f362ab74d95dfp+1",
+        "s": "0x1.eb510432830e4p-1"
+      }
+    },
+    {
+      "cap": 30,
+      "group": 58,
+      "target": 2,
+      "kind": "T1",
+      "corner": "opposite",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 2,
+        "g": "conj",
+        "rows": [
+          5,
+          3,
+          4
+        ],
+        "cols": [
+          3,
+          5,
+          4
+        ],
+        "wind": [
+          0,
+          -1,
+          -1,
+          -1
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 58,
+        "v": [
+          21350764,
+          12647915,
+          169360577,
+          1060010696
+        ],
+        "h": "0x1.793bd5ebf4936p+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.0dd5f40de0a9dp+0",
+        "mu": "0x1.7624bc4bad20fp+1",
+        "s": "0x1.def9a7abea70bp-1"
+      }
+    },
+    {
+      "cap": 31,
+      "group": 12,
+      "target": 3,
+      "kind": "T1",
+      "corner": "mixed-corner",
+      "mode": "polynomial",
+      "weighted_target": true,
+      "source_transfer": {
+        "kind": "T1",
+        "target": 3,
+        "g": "conj",
+        "rows": [
+          5,
+          2,
+          1
+        ],
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "wind": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      "source_cap": {
+        "group_index": 12,
+        "v": [
+          550347804,
+          328033568,
+          -348273222,
+          -788123430
+        ],
+        "h": "0x1.5e8bd7aa8f6cfp+29",
+        "mode": "polynomial",
+        "weighted_target": true,
+        "lambda_": "0x1.47c9cfff750c7p+0",
+        "mu": "0x1.04783c49efcefp+1",
+        "s": "0x1.c922c0af42105p-1"
+      }
+    }
+  ],
+  "source_proofs": {
+    "SeedAtlasSeed0003DirectBudget.lean": "0833b313c3171c16f486f19c26d10fe3da173e7a7e2376a8ab7a635b45be5e41",
+    "SeedAtlasSeed0003DirectEnvelope.lean": "96709d9cb745618e42a7d54ba7d9ad0e2c8ceb52382f49998650cb3a0fd92f37",
+    "SeedAtlasSeed0003UnitJets.lean": "7f8491a87a5e7646981a974196a3276d6d6d3e51c03325420bae6c310031d3b7",
+    "SeedAtlasSeed0003UnitJetsThird.lean": "8d6f313e02cbfdf5181fdd1d489a4bf05112775c86b7cb45e511d9a7c4c65e0e",
+    "SeedAtlasSeed0003TrueQuadratic.lean": "3be6cee5151831a360b6c3d6edb288365e9d2c13bfaabc513bf31719951183e9",
+    "SeedAtlasSeed0003RawThirdBound.lean": "db88a7894b9869eadf3b86fd559ffd4e874ff1bdb7a1e09e1cc52f040bbeda06"
+  },
+  "constants": {
+    "W": "141/100",
+    "unit_tangent": "1001/1000",
+    "quadratic": "699/500",
+    "frozen_tangent": "1000001/1000000",
+    "frozen_curvature": "2790000000279/2000000000000",
+    "quadratic_error": "552061912165206191211/250000000000000000000000",
+    "tangent_error": "97/500000",
+    "raw_rounded_operator": "341/100",
+    "raw_rounding_error": "137/125000",
+    "t3": "327/100",
+    "t4": "473/100",
+    "L5": "469",
+    "tau": "1381/1000000",
+    "frame_norm": "10000000001/10000000000",
+    "r": "3602879701896397/36028797018963968",
+    "rate": "1696447312546937662981451292412299585212847445618905470709/3169126500570573503741758013440000000000000000000000000000"
+  },
+  "qualification": "rounded_bound is for roundedReal 30x64, not true raw matrix; raw_error requires centerBox(1/2^18); actual output-specific C W and physical chart/side orientation remain. All 17 nonlinear caps weighted; cannot simply reuse Seed2 unweighted opposite scheme.",
+  "flexgate_review": {
+    "model": "MiniMax-M3.1-Flash",
+    "review_sha256": "111c8c17546f631fd7fa1bbb244a006917093a97c9c2ccd395643dd8daf1a77b",
+    "review_path": ".replay/flexgate-development-20261205/flexgate-20261206-flash-seed3-opposite-constants/result.txt"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "status": "kernel_checked_source_tangent_and_spectral_proposal",
+  "seed": 3,
+  "manifest": {
+    "seed": 3,
+    "base_sha256": "76c8d11c2e34f03b2ed95f431899a41a6196b10e4dee2c817c5f035389658004",
+    "bundle_sha256": "6301e8cb72a1dcccccc778cdbd98cbdfe983aeaab1827e69165c65e1ea12a0c1",
+    "basis_sha256": "a201d41d0579d79b6f67077b8b2222878a3f54cc781395feb29b7449e7c29cd3",
+    "residual": "137/1000000",
+    "proposal": "97/500000",
+    "gap": "1/4000",
+    "templates": {
+      "SeedAtlasSeedTwoTangentData.lean": "8e5fba384ca4c90bfa3b5100e4224a47e84d569346a2b908440ecd851e0d539a",
+      "SeedAtlasSeedTwoTangentResidual.lean": "62b19c9a38c8c52e301c36a9adfa4d718a9bf4a789b180ffe49153f0cb1fecf8",
+      "SeedAtlasSeedTwoTangentGap.lean": "0b455a884e2d3e2cc46d558142276054e4c87d38a4d7e8d069bbc27041ee5d8d",
+      "SeedAtlasSeedTwoTangentBinding.lean": "c3e88535433698005f141d38e813244f01a3ea83f31688b02d2263edd6dbe799",
+      "SeedAtlasSeedTwoTangentResidualGap.lean": "8ee94358dc8da442a5ec318f4685fc7d382f94217752006405321c2c691c9611",
+      "SeedAtlasSeedTwoTangentBoxProof.lean": "31f0ce3ba4004a0b39e432c6c9915ade72ba23ee9a8e89664c4f1e20c1e49f7e",
+      "SeedAtlasSeedTwoTangentProposalError.lean": "f58e870c9ca53285598dc6b40fd5deead0d53241932d8e483b0c68b4f5468673",
+      "SeedAtlasSeedTwoTangentStoredGap.lean": "0ef0d1353437d44f13db4c9b0463a836a9a9a656e74931b5d044d4b316e07f90",
+      "SeedAtlasSeedTwoTangentErrors.lean": "8c5206391fc1879521b79360a30a5f6772d7b9b293ac00052ee169fbb19ceb91",
+      "SeedAtlasSeedTwoTangent.lean": "65493d4f054367467a2ae1ea29d3bfad96e84ce4a1e38a51f888f628cd26a4d2",
+      "SeedAtlasSeedTwoTangentSpectral.lean": "72a03bc4aa39d8b024f80955b6bb3e55100340e729ce1056c5a745c16c459d69"
+    },
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentData",
+        "source_sha256": "30bb19aadd51da3d96609ac505583f1e3d5dff782d9e928afd10a600dcfe3d1b"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentResidual",
+        "source_sha256": "6ab1ff6044e3404a29af20c7c8ffe7b6a0f687869bc304d19480de002846c4d6"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentGap",
+        "source_sha256": "4dae5996fd24f1683c6871d34c2e77e9ce0de98e41c07b15f540f6da2a89edf8"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentBinding",
+        "source_sha256": "53e6e59762e3b1bebfc7c9613f87c80738248be8889f5326ad9638e5d4ffdafc"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentResidualGap",
+        "source_sha256": "d3029ceb0b69a0ff20d59e1f0eec1b577dd292d7cd1ff4e3579c8077bb6b28b6"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentBoxProof",
+        "source_sha256": "a069f8520e9f139177c47e21c6ecc743c27052e0244c20749441f9196205b2a7"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentProposalError",
+        "source_sha256": "d561bb4691b0987092ea9371ab8d1048e658dbf41e5104312dc1133a7980a66d"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentStoredGap",
+        "source_sha256": "9ed74fc5b2b1fb067509c1c0d3bac26bc40789d0e53ba631e0d7533855c4d979"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentErrors",
+        "source_sha256": "e7d5e39835b47ce6273f1066714bd29f11af72d3f5dc9ed6c2c2557a36ba0d89"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Tangent",
+        "source_sha256": "ec8ce56df8cf9beb35e5b349e787559a18fb32a469f4a8115750f21c1dc30980"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentSpectral",
+        "source_sha256": "fb3ef58b985f34ad3f8c8b08a531ff4fa4657b0d5aa145753cb4bdfbc5e4db81"
+      }
+    ]
+  },
+  "modules": {
+    "SeedAtlasSeed0003TangentPhysicalBridge": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentPhysicalBridge",
+      "source_sha256": "8c5d0ec0fadcb1f7b83aea9dcd4df946bb1fb5c6780e8c571cd1737f095c120e",
+      "setup_sha256": "9e82b3e3bf9a5a5485063ca89878187cd854524273d52551217d8c279bcc5aeb",
+      "objects": {
+        ".olean": "531239d56b739cdcb9edde8df9e9d9971f52ab14de1864b840af5da73d62d775",
+        ".olean.server": "b166ec0b7b4045a459a7d34eff76e174c28cc9f8653ce7d14bf3d93239043db3",
+        ".olean.private": "a4db3cc12eba4a7df1993bbdbbfdbc49039dfcd0dc8b77ce080bd284a6ae63d1",
+        ".ir.sig": "cbc360592126c7da70aba8b5c2a092b34173abef9cf10cacfe053460cb681729",
+        ".ir": "d65610532f0772997e2a6743a2eefe50f352f167eb0b293bcbd506873e80bc0d"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.TangentPhysicalBridge.physical_left' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.TangentPhysicalBridge.physical_inverse_norm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=2.97 peak_KiB=1697284 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentData": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentData",
+      "source_sha256": "30bb19aadd51da3d96609ac505583f1e3d5dff782d9e928afd10a600dcfe3d1b",
+      "setup_sha256": "32a8fada03527abf57e80def4ea37afc1971dcd532df21beef4c7e65d7b40bc4",
+      "objects": {
+        ".olean": "1a10acd56aec18d27f7d6d09147557b0609388b82c0d372d6c4b6da495d33999",
+        ".olean.server": "0f3841dfe65947ca4f4cbd1ebb7fae71d829d1b66e647d61b28a1703e880911e",
+        ".olean.private": "db02d70e2723f5b12c988e5a13c9937f14f499dcbab761e288b609c34a216def",
+        ".ir.sig": "c38d26e7df27df92b5ad20364c65772a9af5b6dc82f9111923fc80d31e1db09e",
+        ".ir": "4ec135d15761172dba0b645264d85b5690012bd7037c323769006a6772445266"
+      },
+      "log": "",
+      "time": "wall=20.40 peak_KiB=2096576 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentResidual": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentResidual",
+      "source_sha256": "6ab1ff6044e3404a29af20c7c8ffe7b6a0f687869bc304d19480de002846c4d6",
+      "setup_sha256": "7d4a5ddd402331b698371b0a587df4b9a360dcfde3e3e16d902f3f3d833b108d",
+      "objects": {
+        ".olean": "90d5d3d9a8b0abc4db4d114e9b190882335863f6af31e224eb6ee2384cdea8e6",
+        ".olean.server": "a9f9db5ba3c9179f01b91c962d43e4bbbf93da7e14197dda5f9050b73b92e0c5",
+        ".olean.private": "c1f310e4ed51d7f8983c57dcc3a3e347017d102f82354385b39d3914dfa780ec",
+        ".ir.sig": "a392e77be25abfd14bee461cb99afe0bf1aeaaf8efeddb0b1e9b08c83f5366da",
+        ".ir": "7d0bb5f8d27433112dae9224c131e8a1d9b3f1cfef251e50cd1553a3e739f50f"
+      },
+      "log": "",
+      "time": "wall=3.72 peak_KiB=1698516 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentGap": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentGap",
+      "source_sha256": "4dae5996fd24f1683c6871d34c2e77e9ce0de98e41c07b15f540f6da2a89edf8",
+      "setup_sha256": "5e2c689e030574569ffbecfbb4d1587a7d1d915c0c2575347304028232cc99db",
+      "objects": {
+        ".olean": "92f6af053acc8252d1efce378af084025e887922fb2780cf062b6c17ba3b7e38",
+        ".olean.server": "cafc0d438e409562f4a032ad8700228aebe362d19e53ec1a4a1c837ceafd2ca6",
+        ".olean.private": "cd7899bc7a3ebb232551d3438b65cefa8af0e8b4d811cb7e62216888f34e281a",
+        ".ir.sig": "7f53b5264cd4a5bc3e54e5cc478d770c004c969fe19b4803c2f6df0bb5d3dacf",
+        ".ir": "01f589c161a506911e0167852c6677cf8000c537a81cee95839c04bcdf313034"
+      },
+      "log": "",
+      "time": "wall=5.22 peak_KiB=1762244 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentBinding": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentBinding",
+      "source_sha256": "53e6e59762e3b1bebfc7c9613f87c80738248be8889f5326ad9638e5d4ffdafc",
+      "setup_sha256": "6dc6d3a19eae6b182972d653a51df775ff0f5cfb0f808fc9080ebf49daff1f4f",
+      "objects": {
+        ".olean": "35ebebc238640cd9daeef91cd2ac958bef1f15999f169b4e0373c8fa82fea0dc",
+        ".olean.server": "317cf6929a5fcef7ec8265e19538d822a7c1c90e153ef68cf7f210f6f3222633",
+        ".olean.private": "3236b7cba89332e89d0e653d33e6bc7d0d57efe1232006352ef9b0d1235eaf39",
+        ".ir.sig": "6c4a7e4639fe30b12502d8ec6c5e017bf1b12f4bd2464f884eb29b2fe532e2aa",
+        ".ir": "4f062b8a9223e77f085067456db555cba75c7b39ebc864944650d5eb4332763b"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.source_tangent_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.proposal_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.56 peak_KiB=1696052 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentResidualGap": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentResidualGap",
+      "source_sha256": "d3029ceb0b69a0ff20d59e1f0eec1b577dd292d7cd1ff4e3579c8077bb6b28b6",
+      "setup_sha256": "18bbf9745193b90e65044d7399e7a4a4cb4b0ce7fbd704d4d9cad62b77196a8b",
+      "objects": {
+        ".olean": "b2e56daa9e8c7d613cc4487f84e2ffb115f2a88850b62d52cac4fded80e1c99e",
+        ".olean.server": "ec2ffe839cb6341a6ee4b4be0c107ef0755ba7853e48d4a1bb1f243706fd362d",
+        ".olean.private": "f7891f0508455176adda5a1be5ab8390551881267aed45c63eaf326aad5e8e30",
+        ".ir.sig": "ed49007909be994ff724975c8e68ee5707b36911ccecddccef4ba46b355e36d0",
+        ".ir": "bb2a125d102f6eb55ff87c9d918a2d78a90d7215692c6a783ae8bb7c7dbc5bb7"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.residual_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.00 peak_KiB=1698460 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentBoxProof": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentBoxProof",
+      "source_sha256": "a069f8520e9f139177c47e21c6ecc743c27052e0244c20749441f9196205b2a7",
+      "setup_sha256": "b6cb1bc56fcd5c889a5ab58316b9cf9a03098fbcc44f4c9942e18941883ffd31",
+      "objects": {
+        ".olean": "32d125022f9546be3b61b56762cc4b7603d0441ef4f342b4926521693e2f9a73",
+        ".olean.server": "237cd3123fb02c059305b49acc76c771a6799c49ba4dbb0d13eb8494ff809c42",
+        ".olean.private": "8c00411e079b5320cb05a77fbe3dc90fe4b5e2f1a8789ac7971069d126f19377",
+        ".ir.sig": "0da6353468b446578c1f1792e55d0cec8acc8c6cbdc232e85ab5376b89f9dc89",
+        ".ir": "e7ff18ce3528edb1b88ece612998bbe63173f1942d65991715449fd22fc9884b"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.tangent_error_from_box' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=2.94 peak_KiB=1699652 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentProposalError": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentProposalError",
+      "source_sha256": "d561bb4691b0987092ea9371ab8d1048e658dbf41e5104312dc1133a7980a66d",
+      "setup_sha256": "9154d21195f9e7a0803a44a6760107e1558a627e912f450a5859245e189320b0",
+      "objects": {
+        ".olean": "888ea229aa75015bafe1e0e27efa3a1fb915e3455d45597b51d12047ec2438ca",
+        ".olean.server": "aef0972847a5bc5c54d5480ec4b1be964a143a8091fcf5669ef773704ef46c74",
+        ".olean.private": "12dff0c863eafc53a07664d41376efb8cc16f63daff04d6e94893081901fdc5d",
+        ".ir.sig": "25ba38a02be80cdbf4e727f6f68e99327e0f6c1e098e6de295ef4fd7e89e49a1",
+        ".ir": "b477bfdaeff1e211197555ae8e18f446251c84933fa86b82344582041c666b39"
+      },
+      "log": "[diag] Diagnostics\n  [reduction] unfolded reducible declarations (max: 23, num: 1):\n    [reduction] outParam \u21a6 23\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n[diag] Diagnostics\n  [reduction] unfolded declarations (max: 198, num: 36):\n    [reduction] RatCast.ratCast \u21a6 198\n    [reduction] max \u21a6 162\n    [reduction] NatCast.natCast \u21a6 156\n    [reduction] Fin.cases \u21a6 132\n    [reduction] Fin.cons \u21a6 132\n    [reduction] Fin.induction \u21a6 132\n    [reduction] Fin.rec \u21a6 132\n    [reduction] vecCons \u21a6 132\n    [reduction] SemilatticeSup.sup \u21a6 90\n    [reduction] OfNat.ofNat \u21a6 79\n    [reduction] Div.div \u21a6 78\n    [reduction] HDiv.hDiv \u21a6 78\n    [reduction] HMul.hMul \u21a6 78\n    [reduction] Mul.mul \u21a6 78\n    [reduction] Rat.div \u21a6 78\n    [reduction] Rat.ofInt \u21a6 78\n    [reduction] nndist \u21a6 72\n    [reduction] CauSeq.const \u21a6 66\n    [reduction] dist \u21a6 66\n    [reduction] List.rec \u21a6 66\n    [reduction] Quotient.mk \u21a6 66\n    [reduction] CauSeq.Completion.mk \u21a6 66\n    [reduction] CauSeq.Completion.ofRat \u21a6 66\n    [reduction] rationalPoint \u21a6 66\n    [reduction] Seed0.horizontalCenter \u21a6 66\n    [reduction] horizontalCenter \u21a6 66\n    [reduction] abs \u21a6 60\n    [reduction] Add.add \u21a6 60\n    [reduction] HAdd.hAdd \u21a6 60\n    [reduction] HSub.hSub \u21a6 60\n    [reduction] Neg.neg \u21a6 60\n    [reduction] Sub.sub \u21a6 60\n    [reduction] Quot.lift \u21a6 48\n    [reduction] Multiset.map \u21a6 36\n    [reduction] Multiset.ofList \u21a6 31\n    [reduction] LE.le \u21a6 26\n  [reduction] unfolded reducible declarations (max: 240, num: 9):\n    [reduction] Fin.val \u21a6 240\n    [reduction] Rat.cast \u21a6 198\n    [reduction] Nat.cast \u21a6 156\n    [reduction] Nat.casesOn \u21a6 139\n    [reduction] Fin.casesOn \u21a6 132\n    [reduction] List.casesOn \u21a6 66\n    [reduction] Quotient.mk'' \u21a6 66\n    [reduction] Quot.liftOn \u21a6 54\n    [reduction] outParam \u21a6 42\n  [def_eq] heuristic for solving `f a =?= f b` (max: 99, num: 16):\n    [def_eq] Rat.cast \u21a6 99\n    [def_eq] Nat.cast \u21a6 78\n    [def_eq] Fin.cases \u21a6 66\n    [def_eq] Fin.cons \u21a6 66\n    [def_eq] Fin.induction \u21a6 66\n    [def_eq] vecCons \u21a6 66\n    [def_eq] Fin.induction.go \u21a6 66\n    [def_eq] Rat.div \u21a6 39\n    [def_eq] Rat.ofInt \u21a6 39\n    [def_eq] CauSeq.const \u21a6 33\n    [def_eq] Quotient.mk \u21a6 33\n    [def_eq] CauSeq.Completion.mk \u21a6 33\n    [def_eq] CauSeq.Completion.ofRat \u21a6 33\n    [def_eq] rationalPoint \u21a6 33\n    [def_eq] abs \u21a6 30\n    [def_eq] instHAdd \u21a6 30\n  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 32, num: 1):\n    [reduction] Real.instAdd \u21a6 32\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.true_tangent_proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[diag] Diagnostics\n  [reduction] unfolded reducible declarations (max: 68, num: 1):\n    [reduction] Lean.Elab.Command.CommandElabM \u21a6 68\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n",
+      "time": "wall=2.99 peak_KiB=1693356 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentStoredGap": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentStoredGap",
+      "source_sha256": "9ed74fc5b2b1fb067509c1c0d3bac26bc40789d0e53ba631e0d7533855c4d979",
+      "setup_sha256": "fb470c4f6fb6bf184e9f6f9b010ff67c25dfc0c20f6ddafc4a185c9ee4ce3561",
+      "objects": {
+        ".olean": "68c32d133edf9d9d3b7c62b9d75412a2d643a9677731b9ebe4c1378381d175b9",
+        ".olean.server": "0ce4e612f1bd8c970d953e6f1fcb02a4ac8d6e0e873becf613f3e3501d0fb8e1",
+        ".olean.private": "987b8a698fbf4b953b0cb55564164e4d279fc1be1d7d83288a1ca1fc56fd8abc",
+        ".ir.sig": "36a5cd973afb7a9a2f20a213b24229bee500aa95ab06a6a80208dee43c3dc845",
+        ".ir": "a6408e4cd2b8dd9d33c7898f7971d11821fa56f4bc735a138560fd5eac465451"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.stored_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.05 peak_KiB=1696164 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentErrors": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentErrors",
+      "source_sha256": "e7d5e39835b47ce6273f1066714bd29f11af72d3f5dc9ed6c2c2557a36ba0d89",
+      "setup_sha256": "2f2e5d8fb85666fa1c12f150f4501855ef48108c34af31fce862736a05637456",
+      "objects": {
+        ".olean": "fa956f130f6ca897e6273622e92ccf45ebbd61661e954f7b9bad1e362f6bbcd1",
+        ".olean.server": "64a6f929210974ee4d5435d18f344c22dec6c205704c177ee1210fe36102904f",
+        ".olean.private": "7323a8173ec39740b78d9866e83233c709e678f36cf79b4ed1ac3dc4b8d445a8",
+        ".ir.sig": "cf2e20bb1a3fee7b9523e9949c7d0c2512360deed69d4388cff9de0471be64ba",
+        ".ir": "a818bb7b024bb158ae4e83a82178435df449a7e037e5f73853a4705718805964"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.true_tangent_proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.true_tangent_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.04 peak_KiB=1698240 exit=0\n"
+    },
+    "SeedAtlasSeed0003Tangent": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003Tangent",
+      "source_sha256": "ec8ce56df8cf9beb35e5b349e787559a18fb32a469f4a8115750f21c1dc30980",
+      "setup_sha256": "da828785b1e1f4d4d086e85f9e2b6fe0e627827290eca3f80e808392fd5d48a5",
+      "objects": {
+        ".olean": "1b466482f6eb1996a08c259ddf3b8510d02827bc6c366da0dbd8c8aa42d0beec",
+        ".olean.server": "b4ae13bde3ee9e42243b64e24cea9f3e175c0b4cc32d225ff85799be3b773a4c",
+        ".olean.private": "82d558a8e82e4bb2165d6bf77eb5ca5c14e857084dfd667467620d8dcf82e157",
+        ".ir.sig": "153c5b2bc5847c97b47dbd4a6b1fc605068cdd9ea0655927659e6845f0f80724",
+        ".ir": "88d0dbf2481e573665bdc84eab8ccd7574b0d099ced49f5b531cdd76ebae6e73"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed3.source_tangent_on_ball' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.87 peak_KiB=1693688 exit=0\n"
+    },
+    "SeedAtlasSeed0003TangentSpectral": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentSpectral",
+      "source_sha256": "fb3ef58b985f34ad3f8c8b08a531ff4fa4657b0d5aa145753cb4bdfbc5e4db81",
+      "setup_sha256": "39ba623d64e03c7ce9fb97a0e4f5a15c787eaeb5e179c1d8d4e5105f56f59f99",
+      "objects": {
+        ".olean": "d474778c8ee6ff6da2117299fae4b90db2e5f16d5cdb5babf1a1a2fc65de7abb",
+        ".olean.server": "eec56ae1b8612327c86f3e91c27065b6330de0f3707ba2efa4e86679f22ea7a5",
+        ".olean.private": "6d49592e7a7ae5569d08c5e34b77c103fee1fdcaa40c93c327ca638c174a7f3d",
+        ".ir.sig": "f60e3feac8bd12cefa5b5cf45d13b35203d55f49172c8b8dc07d6c739f93b9a7",
+        ".ir": "6cb01f79c6a632ee6abc341e2ebf3d786f6568f1df74314656fe200a5c2a4d52"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.Seed0003TangentSpectral.proposal_op' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=7.93 peak_KiB=1751636 exit=0\n"
+    }
+  }
+}

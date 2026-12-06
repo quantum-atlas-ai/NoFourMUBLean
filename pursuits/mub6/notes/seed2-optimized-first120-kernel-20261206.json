@@ -1,0 +1,99 @@
+{
+  "physical_interval": [
+    0,
+    120
+  ],
+  "original_graph_sha256": "21df1447238835a3f0aa499be1bd214276ee73aa2d3d4b4f3ae0f44ba61a15b7",
+  "optimized_graph_sha256": "414b8ea173098ae70b28fe6d61fc06197763081aa72ddd96836350cfaa229989",
+  "old_threshold_forward": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+  "actual_ascending_pairs": 83700,
+  "rows_outside_verified_contiguous_prefix": 637,
+  "previously_transported_original_rows": [
+    0,
+    24
+  ],
+  "fresh_optimized_original_rows": [
+    24,
+    120
+  ],
+  "new_parts_after_first48": 794,
+  "original_index_range_receipts": [
+    {
+      "interval": [
+        0,
+        48
+      ],
+      "sha256": "c690dd4bfb6324dd9e731e89f94a1ef341f47f91cbe4f3523e1ff2c69896b2e8",
+      "axioms": {
+        "KernelAtlas.Seed2Check.GrownConservative.Progress.First24": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "KernelAtlas.Seed2Check.GrownConservative.Progress.Next24": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "KernelAtlas.Seed2Check.GrownConservative.Progress.All48": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "interval": [
+        48,
+        72
+      ],
+      "sha256": "88678f09d9e3038125b124458cd6b5cad46ecab51e9904c6409c61339c0958c6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "interval": [
+        72,
+        96
+      ],
+      "sha256": "e5cbc95b4c2e06dca97bb543b492bdc91d08263de952cbdda0c2b020354e070a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "interval": [
+        96,
+        120
+      ],
+      "sha256": "9e9799f248293fd124ecec0881c8931b893c02ffb3f111fdb887b818b9ef6888",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "cumulative_module": "KernelAtlas.Seed2Check.GrownConservative.Progress.Through120",
+  "theorem": "NoFourMUBs.KernelAtlas.Seed2Check.GrownConservative.Progress.through120",
+  "source_sha256": "cd3c6a408433ae26df506899d0a8e33e3a9bb76b3e2cd526e318ad5246a786e9",
+  "object_sha256": "75b8617f2668d4bb7a071b0133a70004c12db23d23a4881bd04f442df681d894",
+  "producer_receipt_sha256": "157afa6a83734d705bc0ffc14ef5145d183dd77a1386e0870b1cf1d656d65066",
+  "log_sha256": "bd20c6d5670131fd3189a797a9b0506c5d9d6b1201aac6977815e0acfd914862",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "cgroup": {
+    "cpu.max": "100000 100000",
+    "membership": "0::/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-125721-67a75ab3.scope",
+    "memory.max": "4294967296"
+  },
+  "time": "wall=7.20 peak_KiB=2004748 exit=0"
+}

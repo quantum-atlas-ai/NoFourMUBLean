@@ -1,0 +1,509 @@
+{
+  "scope": "exact numerical raw reference and projection error; true physical interval-entry conditions excluded",
+  "source_packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "plan_sha256": "17d98f3a04a91eb0207fe10f1f5b04648c16094007409ae40f7f742f9c470abf",
+  "modules": {
+    "WRows": {
+      "module": "MUB6Joint.Seed3SharpActual.WRows",
+      "source_sha256": "50394cc207b2fd1e8d6f0b98c7208e820a564d9cbbb5e2acd03a9c4e9b305c97",
+      "deps": []
+    },
+    "CData": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Data",
+      "source_sha256": "aa05224cf3dbd03f96d3bbdd02e3af108141bd555103ed30f7b844fbcfdbde09",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "CProjection00": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection00",
+      "source_sha256": "d95b466f6adc32128c3a2315518c8055986fcfd182abcecbf243ae270446faeb",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection01": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection01",
+      "source_sha256": "374009bf5361356c0f8aa46e67b53087ab330c0c9ae7855a232fa0eedf4b9826",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection02": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection02",
+      "source_sha256": "269a57d5b1b77af602a5efc8bb4fac1db1d1507c156104b96f54fee1a57c6028",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection03": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection03",
+      "source_sha256": "74524cc27c2f4c6aa4565ab6fe52d9831d88ab8bfa846ab4d9827e72487b340b",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection04": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection04",
+      "source_sha256": "79f43e671fda5cbf5a76b6fc8a81dcf41b73194066864615478a43aed54bc4eb",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection05": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection05",
+      "source_sha256": "041b9149d7252c26a879c5980082bfb3d484db78c612469cf4e8f6a2cd95e980",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection06": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection06",
+      "source_sha256": "f29dfd9c81d520f064f9062168c6a0643b452f96f932eab0157b3f719faa968a",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CNumeric": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Numeric",
+      "source_sha256": "d13dba0438661236b9cafabb60ccd556349d67aa88b92b140bb71da88e60b194",
+      "deps": [
+        "CProjection00",
+        "CProjection01",
+        "CProjection02",
+        "CProjection03",
+        "CProjection04",
+        "CProjection05",
+        "CProjection06"
+      ]
+    },
+    "DDataValues": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data.Values",
+      "source_sha256": "ad4d6490cf3689b09298b105e4803e9b79c72032d35da2440d5bdccf7b1a7b5f",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "DDataLengthsRaw": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data.LengthsRaw",
+      "source_sha256": "959007b8f5928ce6aeed4be4e0eda2827168fb895ac0f4a547c566cb0bf5dca9",
+      "deps": [
+        "DDataValues"
+      ]
+    },
+    "DDataLengthsErr": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data.LengthsErr",
+      "source_sha256": "36057884feee63927d9ee832e171e2cee6dc6b14b2ee9835a6669445ad18af7b",
+      "deps": [
+        "DDataValues"
+      ]
+    },
+    "DDataRawMass": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data.RawMass",
+      "source_sha256": "0a582b491f897bf2e2d753e244674f610a52d5c4fffb4bc95264dcb373613cc7",
+      "deps": [
+        "DDataValues"
+      ]
+    },
+    "DDataErrMass": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data.ErrMass",
+      "source_sha256": "16b5371ed93cc7e9c893c7a93017b391ed498a9a3e3fe5b0c4d082d468677492",
+      "deps": [
+        "DDataValues"
+      ]
+    },
+    "DData": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data",
+      "source_sha256": "53801e6c0779d0a9de8511c6f38fde2632e170f312191a29d8edd4be66225b06",
+      "deps": [
+        "DDataValues",
+        "DDataLengthsRaw",
+        "DDataLengthsErr",
+        "DDataRawMass",
+        "DDataErrMass"
+      ]
+    },
+    "DProjection00": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection00",
+      "source_sha256": "d45c17344e045bb14613405f78e81d0bdb17d57c35471e1b28023c321a008ef8",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection01": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection01",
+      "source_sha256": "df0dbb0007a8be490f60b53235dc2f62f35292c52d4c3d248f65cc20aab28cfa",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection02": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection02",
+      "source_sha256": "096b65f3927aeaa6a604857a16e8580df7bc31144b123f3eec28fd6e1bf3be9b",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection03": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection03",
+      "source_sha256": "fdb35c2099b203ae18fc1e9a25f750a6394c57ed419a9c39cd7ee37888e21190",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection04": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection04",
+      "source_sha256": "d3ac3ec07f2b2df7064ad8a97addf9eb436de875529d41d38dd7f587fbd6b1e3",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection05": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection05",
+      "source_sha256": "a8fe69f61e06bab96d45c16aacb809e6c571abbd4bd9ea2cd1266e8a061a9bc5",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection06": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection06",
+      "source_sha256": "636a655afe173292b88967acffa7f5ca2b12e1cca7af8c842c46ed265ce102cd",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DNumeric": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Numeric",
+      "source_sha256": "b5b6192c1ccdef5a4b95088bbf5f278b0b101c094ec927468cb232645ffe4a63",
+      "deps": [
+        "DProjection00",
+        "DProjection01",
+        "DProjection02",
+        "DProjection03",
+        "DProjection04",
+        "DProjection05",
+        "DProjection06"
+      ]
+    },
+    "A2DataValues": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data.Values",
+      "source_sha256": "5f5027301c0440bd8cbba251c25682c9a12e980906ecf1c01a24847050a501cd",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "A2DataLengthsRaw": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data.LengthsRaw",
+      "source_sha256": "b0e13a5579ed5c4d94e4631b599263ce744bee51ee35c11128257846d37cc42a",
+      "deps": [
+        "A2DataValues"
+      ]
+    },
+    "A2DataLengthsErr": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data.LengthsErr",
+      "source_sha256": "c0a2d630eea595404f23ebdb050be037356b8f5e6056aed19164eff6acf48fea",
+      "deps": [
+        "A2DataValues"
+      ]
+    },
+    "A2DataRawMass": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data.RawMass",
+      "source_sha256": "868357b11ae47581330f90acccfc8feba8992e81e65a3961870595024a34da8e",
+      "deps": [
+        "A2DataValues"
+      ]
+    },
+    "A2DataErrMass": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data.ErrMass",
+      "source_sha256": "9c8b653943d39b1bdd503d22c95313b2a52fc483eddc57487db34b1fcf502d3e",
+      "deps": [
+        "A2DataValues"
+      ]
+    },
+    "A2Data": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data",
+      "source_sha256": "e084822c2acce18d20fe3552c9c3aeefd8518e4eeead91e1af58e8f647a34586",
+      "deps": [
+        "A2DataValues",
+        "A2DataLengthsRaw",
+        "A2DataLengthsErr",
+        "A2DataRawMass",
+        "A2DataErrMass"
+      ]
+    },
+    "A2Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection00",
+      "source_sha256": "36d04aecc2d6192f5a01962fac891fe08ffa69844de610e175de33a6db00de54",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection01",
+      "source_sha256": "102003c8bb01006afaf2bcccface6aa2145721f97c6fbe5df3e700429b94f4f7",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection02",
+      "source_sha256": "4ade0fa935952af16bbd1e8de0356b0f3c8ea0afa1ff9688733eecb36cdb899d",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection03",
+      "source_sha256": "a29877014ffffdb42df266aa221f565bcf6bd8e08209d9bf4b7a3e46ae66ec86",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection04",
+      "source_sha256": "3f4fc1a9341507aa578cf917994764dae779c33d70b8ffc57fbaf0a29af56eb4",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection05",
+      "source_sha256": "8981b1608b746f8c6291821595efece3cbb3f0d56472164efbd5974e6e70b21c",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection06",
+      "source_sha256": "a78fe879985b295239b005670c5363ae0fa23d811386bd7132054bbf4965bb3a",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Numeric",
+      "source_sha256": "a6e87db608939d955ea52b973d6eaeef015dbc8a14058b36cd192b381c7a68be",
+      "deps": [
+        "A2Projection00",
+        "A2Projection01",
+        "A2Projection02",
+        "A2Projection03",
+        "A2Projection04",
+        "A2Projection05",
+        "A2Projection06"
+      ]
+    },
+    "T3Data": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Data",
+      "source_sha256": "faae6fa2097f391509b2115e26f210dd7d003de3621f7a316c47807ad3a94d42",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "T3Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection00",
+      "source_sha256": "9eba0dc3a09c9cca410491a0060c59fe89104c9845dd14089d332e481159ee3d",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection01",
+      "source_sha256": "7c4b170402c0824a67a337c76aca1cf51398af53b1b8b1140094da119e95b113",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection02",
+      "source_sha256": "0a49707f88eaa115385dea10dac5327eb6ff0ce6df49751cb90a7a29497e944a",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection03",
+      "source_sha256": "ae987e2ebcea7f44f85278698e764ed55d4a12c69d6466a70dd03bb45cdaaada",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection04",
+      "source_sha256": "36875547aaf72081de57f42afe6bb8ed9c6f18c530cabbdd2eda59cc6f650cdf",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection05",
+      "source_sha256": "4160ba5a824bd22952730180ed74ad3f835f3f04ea26b271f307741015f4abb7",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection06",
+      "source_sha256": "0b2107f3f446c14bdfd2f5e048ef506a8e133c5028c2febd3e9a51743d0171a7",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Numeric",
+      "source_sha256": "91e62704a6eb395427b7d13f4164d4af5ce1a5699c17287ae90323bfddcb13a2",
+      "deps": [
+        "T3Projection00",
+        "T3Projection01",
+        "T3Projection02",
+        "T3Projection03",
+        "T3Projection04",
+        "T3Projection05",
+        "T3Projection06"
+      ]
+    },
+    "T4DataValues": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data.Values",
+      "source_sha256": "67b6f33a985cb5df6388f9b603386be8d2410880114168d39283959e082b25b4",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "T4DataLengthsRaw": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data.LengthsRaw",
+      "source_sha256": "43f59dce0ef36e6689d0929839d8f44ee3e6d24d7bb8a3349148054daf4ffd4e",
+      "deps": [
+        "T4DataValues"
+      ]
+    },
+    "T4DataLengthsErr": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data.LengthsErr",
+      "source_sha256": "751203bbb001ce1a170f21c396a4768e4dfd868ad7839f206f87cd0d67f79c90",
+      "deps": [
+        "T4DataValues"
+      ]
+    },
+    "T4DataRawMass": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data.RawMass",
+      "source_sha256": "0b96c7a5b6559cc29da6f3cf8a920c4d3a3cff6af99c90dae7d9b99006a20287",
+      "deps": [
+        "T4DataValues"
+      ]
+    },
+    "T4DataErrMass": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data.ErrMass",
+      "source_sha256": "c8e2cc901a21d352bdb8efcf46857a5e0fcb6f5a2a2bbd31b4c9104e853361ed",
+      "deps": [
+        "T4DataValues"
+      ]
+    },
+    "T4Data": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data",
+      "source_sha256": "cce6ab5d2e5c8f8768134a1014ffa69673924d72e6046abc84f3f5bdfe16be02",
+      "deps": [
+        "T4DataValues",
+        "T4DataLengthsRaw",
+        "T4DataLengthsErr",
+        "T4DataRawMass",
+        "T4DataErrMass"
+      ]
+    },
+    "T4Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection00",
+      "source_sha256": "08fc099169aab6c6c50f1305b02a6ac5ee1010b3315bab1f8509506064390f35",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection01",
+      "source_sha256": "778069a0f1bc6fa879608e13211554b15caaf75a35c59fe3a61335782e964e1a",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection02",
+      "source_sha256": "90e0e50b0a6f8ff60d0d7da729a22db7b220206925960e9c4a959d8fffed362c",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection03",
+      "source_sha256": "2c82d997393a6e35a2feed89041716e5b08afa4bab04fa66c4d4bacc7c3caf89",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection04",
+      "source_sha256": "bc88f145bc9075d67542f6d75348034b88d8f27814036d1715bd42c43f8a4d70",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection05",
+      "source_sha256": "f7957e13e6b215eedf955da9dd533cda8ec86b487123085930770ef042aa21fd",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection06",
+      "source_sha256": "e77da71868890ceb4417b6c151acd312835c3a7e7d60b26a55b7e748a23f55be",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Numeric",
+      "source_sha256": "477093aa9369f502f8f833183a870a6bdfed1c1e7087ae3228504456c97cd071",
+      "deps": [
+        "T4Projection00",
+        "T4Projection01",
+        "T4Projection02",
+        "T4Projection03",
+        "T4Projection04",
+        "T4Projection05",
+        "T4Projection06"
+      ]
+    }
+  },
+  "data_split_regression": {
+    "DData": {
+      "original": "51c0e3bdca74f36f0442c4f160b8b13b476b30f43d612de8c49c955c6e7d3777",
+      "recovered": "51c0e3bdca74f36f0442c4f160b8b13b476b30f43d612de8c49c955c6e7d3777",
+      "part_sha256": {
+        "DDataValues": "ad4d6490cf3689b09298b105e4803e9b79c72032d35da2440d5bdccf7b1a7b5f",
+        "DDataLengthsRaw": "959007b8f5928ce6aeed4be4e0eda2827168fb895ac0f4a547c566cb0bf5dca9",
+        "DDataLengthsErr": "36057884feee63927d9ee832e171e2cee6dc6b14b2ee9835a6669445ad18af7b",
+        "DDataRawMass": "0a582b491f897bf2e2d753e244674f610a52d5c4fffb4bc95264dcb373613cc7",
+        "DDataErrMass": "16b5371ed93cc7e9c893c7a93017b391ed498a9a3e3fe5b0c4d082d468677492"
+      }
+    },
+    "A2Data": {
+      "original": "43b2f1691f53be72e760d9df380ce006e71127ea148ee622f0707166f9a13c93",
+      "recovered": "43b2f1691f53be72e760d9df380ce006e71127ea148ee622f0707166f9a13c93",
+      "part_sha256": {
+        "A2DataValues": "5f5027301c0440bd8cbba251c25682c9a12e980906ecf1c01a24847050a501cd",
+        "A2DataLengthsRaw": "b0e13a5579ed5c4d94e4631b599263ce744bee51ee35c11128257846d37cc42a",
+        "A2DataLengthsErr": "c0a2d630eea595404f23ebdb050be037356b8f5e6056aed19164eff6acf48fea",
+        "A2DataRawMass": "868357b11ae47581330f90acccfc8feba8992e81e65a3961870595024a34da8e",
+        "A2DataErrMass": "9c8b653943d39b1bdd503d22c95313b2a52fc483eddc57487db34b1fcf502d3e"
+      }
+    },
+    "T4Data": {
+      "original": "4b7adabaa0ad4e1be8a7859e85c592c4bfdb5b87bc4851b444aa462b7e321e41",
+      "recovered": "4b7adabaa0ad4e1be8a7859e85c592c4bfdb5b87bc4851b444aa462b7e321e41",
+      "part_sha256": {
+        "T4DataValues": "67b6f33a985cb5df6388f9b603386be8d2410880114168d39283959e082b25b4",
+        "T4DataLengthsRaw": "43f59dce0ef36e6689d0929839d8f44ee3e6d24d7bb8a3349148054daf4ffd4e",
+        "T4DataLengthsErr": "751203bbb001ce1a170f21c396a4768e4dfd868ad7839f206f87cd0d67f79c90",
+        "T4DataRawMass": "0b96c7a5b6559cc29da6f3cf8a920c4d3a3cff6af99c90dae7d9b99006a20287",
+        "T4DataErrMass": "c8e2cc901a21d352bdb8efcf46857a5e0fcb6f5a2a2bbd31b4c9104e853361ed"
+      }
+    }
+  }
+}

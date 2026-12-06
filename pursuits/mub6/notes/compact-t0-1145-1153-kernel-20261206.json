@@ -1,0 +1,423 @@
+{
+  "scope": "Generic compact exact rational check, original named caps; conditional actual source/target SeedBallCert agreement remains",
+  "regression_count": 21,
+  "new_count": 6,
+  "entries": [
+    {
+      "scope": "exact zero-winding original T0 rows; actual Lean proof required",
+      "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+      "source_range": [
+        1145,
+        1150
+      ],
+      "entries": [
+        [
+          1145,
+          0,
+          16,
+          1416,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1145,
+          6,
+          21,
+          1374,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1146,
+          3,
+          50,
+          1009,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1147,
+          0,
+          3,
+          1113,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1147,
+          1,
+          7,
+          1337,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1147,
+          5,
+          12,
+          1228,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          1,
+          4,
+          1460,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          3,
+          1,
+          1455,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          4,
+          5,
+          2424,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          6,
+          0,
+          901,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          11,
+          8,
+          1286,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          37,
+          24,
+          1169,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1148,
+          45,
+          5,
+          2424,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          1,
+          7,
+          1206,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          3,
+          5,
+          1429,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          5,
+          8,
+          1096,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          6,
+          0,
+          960,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          8,
+          1,
+          1008,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          16,
+          18,
+          1195,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          18,
+          34,
+          1422,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1149,
+          31,
+          5,
+          1429,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "nonzero_winding_excluded": [],
+      "source_sha256": "90e84c75d8c72c74e310fba71c3b382b339d570ede2bdcf034effb116b409f02",
+      "geometry_sha256": [
+        "ab552dda4be0e3a43868508ba961238ea83d5f7839aab18556e2ce30c13e7d72",
+        "f9e99d206cd2fd608636e294bbcf6518163e106c06b5e8f3414bb512ec318b49",
+        "decdd11298440ff424f1cc15150304ae915933f23a91cc78393106f62c428868",
+        "61e6ab6fd2d22bdcbb1b237184658869b7d79b2daff0298d740c53c8c74af955",
+        "7c0433075be5d8d4b58cc633ef52ebc8ccd53d658003b5e4cb6c23d427150768",
+        "37f39bb07861940e9b8b4c7f3c8445c1cc27e1d8f14ae8f137cb08f0e45584e4",
+        "7b9b9eeebb934ff6c13dd1a745a64aa79b7d119df97866cce991654f3734f2a1",
+        "26703a736c302e4b41db98835c6be7ffe2f8b50bcec32b28c345cfb0ebc936cb",
+        "98b56aa2caaa0260043af134b18dc6d0411c62605ddd7bfc66c8fde6f97d57ff",
+        "41b97751cbbbe615ae66fd3ea152c3b12c9274f65f6cc2048a019e7b4fc413e4",
+        "942c4752b2610df88ca7df393f7beae96be99f314f56d3e1e0f0622411ac22c4",
+        "8b124505e5c511dd3e84ec207c669d73fbfc6f84b007f1ea0821a5c4f550e1d3",
+        "d7f30903aa69a0905ca5773f8811536eecdfc3238f73bc5f6e4ca941ab0f5fe8",
+        "2ade3f4dc0a2c395593593288ee746e3ead97d17d5bf15cfc787f916133fa2c2",
+        "1fd7fb67a72fd7810b56a917f75124f6ba2593ac8cb82ef1854aec9d3053d6d4",
+        "503bab2756d008475381bdf4b649ad191cc1185cd5afee41cd033a7cf74135f2",
+        "7bc8d9f0c7bcabb8358604e534455ec892470280e025bf7bc838881364015b85",
+        "9d25e0a017ea5b2c9de098f2955d1ee0f048d06523ff8be632c4d14747db5174",
+        "879e0b0bbeacc4756e60f339b5bb81f8f616434109bd22c4990dd22a972c4a8d",
+        "b0cb84ffed71396bae6f3fa16ca2cdb11fff2f3dfff8a49347ec36b359832ca9",
+        "de007e02364ef343b2599d62b86b1919e459b706b2f6076378462364887aad95"
+      ],
+      "theorem": "MUB6Joint.MixedFourier.AffineCaps.CompactT0.Shard1145to1150.all_valid",
+      "count": 21,
+      "kernel": {
+        "source_sha256": "90e84c75d8c72c74e310fba71c3b382b339d570ede2bdcf034effb116b409f02",
+        "setup_sha256": "4faa1eefa34e93db1f0468d7fe86a39e1659ab5e8d61b0bd4410fe5fc203fe3e",
+        "olean_sha256": "4918afb607733a5f48944383a6f70796efaac00425ec91efc06b54ec51bd4248",
+        "time": "wall=30.56 peak_KiB=2885676 exit=0\n",
+        "log": "'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Shard1145to1150.all_valid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      },
+      "common": {
+        "source_sha256": "3336281f1193f9466a4ab84c5eb4dc19cfdf275799ed4790f37518668c43cbb8",
+        "setup_sha256": "8ca6f62513bb33a1af1073ef46bb166d17f2c70f0e563d06bc8fd909cee18eff",
+        "olean_sha256": "f64300f88f1ea950b5a67daac5c4e5ece4b5f0d69b580daf28731287515f586b",
+        "time": "wall=11.16 peak_KiB=2763332 exit=0\n",
+        "log": "'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Row.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Row.named' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    {
+      "scope": "exact zero-winding original T0 rows; actual Lean proof required",
+      "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+      "source_range": [
+        1150,
+        1153
+      ],
+      "entries": [
+        [
+          1151,
+          7,
+          0,
+          2287,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1152,
+          0,
+          5,
+          1247,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1152,
+          1,
+          13,
+          1380,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1152,
+          6,
+          17,
+          1051,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1152,
+          12,
+          19,
+          881,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1152,
+          17,
+          34,
+          1115,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "nonzero_winding_excluded": [],
+      "source_sha256": "9113695c026d68c513c813830d2073553f5e0e4edd4c24a9ca80536718d86d8f",
+      "geometry_sha256": [
+        "38de0f6f1d952c6390b2e3af1c01aeb700fae7d52d0d0fe82a34b4a99e145bfd",
+        "ee3f88866226b80efc233e18a7ca6f2e9e198d63b4ab2d955f35e681eb3003f4",
+        "33f140e29b92a732ec2f13f81c44f45e4718550a7bb0f5a9e184a9c85a238c86",
+        "814b930fafbc15129d7fa639652ac491107701eddf1dcdd7e62d88763a1ac089",
+        "b6565a1cc26078706d12dc1141d7ea4d1b7c0527bc89362c42b21242a6301aaa",
+        "6575794f93ad11ffc6a27f4f6e4bccec659c0305393bfd1ae9200b296ebd3d20"
+      ],
+      "theorem": "MUB6Joint.MixedFourier.AffineCaps.CompactT0.Shard1150to1153.all_valid",
+      "count": 6,
+      "kernel": {
+        "source_sha256": "9113695c026d68c513c813830d2073553f5e0e4edd4c24a9ca80536718d86d8f",
+        "setup_sha256": "74dd4fc7009e59f70142c2abab8a41c50c2aff7f7506e046747881f1761e3d05",
+        "olean_sha256": "62d56d7d7c8d3ad406ed6a09869fbf636589815ea3d25d5f763a50d97f408945",
+        "time": "wall=13.94 peak_KiB=2823640 exit=0\n",
+        "log": "'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Shard1150to1153.all_valid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      },
+      "common": {
+        "source_sha256": "3336281f1193f9466a4ab84c5eb4dc19cfdf275799ed4790f37518668c43cbb8",
+        "setup_sha256": "8ca6f62513bb33a1af1073ef46bb166d17f2c70f0e563d06bc8fd909cee18eff",
+        "olean_sha256": "f64300f88f1ea950b5a67daac5c4e5ece4b5f0d69b580daf28731287515f586b",
+        "time": "wall=11.16 peak_KiB=2763332 exit=0\n",
+        "log": "'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Row.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.CompactT0.Row.named' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  ],
+  "old_21_wall_seconds": 72.61,
+  "new_21_wall_seconds": 30.56,
+  "shared_module_wall_seconds": 11.16,
+  "source_bytes_old": 302209,
+  "source_bytes_new": 211102
+}

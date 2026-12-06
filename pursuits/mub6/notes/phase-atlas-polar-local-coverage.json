@@ -7,9 +7,9 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "as_of_local_batch": 47,
+  "as_of_local_batch": 50,
   "released_spheres": 2776,
-  "verified_distinct_spheres": 1979,
+  "verified_distinct_spheres": 2086,
   "verified_seed_intervals_half_open": [
     [
       0,
@@ -17,11 +17,7 @@
     ],
     [
       513,
-      2332
-    ],
-    [
-      2346,
-      2347
+      2440
     ],
     [
       2569,
@@ -289,6 +285,36 @@
       "records": 48,
       "new_distinct": 48,
       "all_distinct_after": 1979
+    },
+    {
+      "batch": 48,
+      "source_interval": [
+        2332,
+        2374
+      ],
+      "records": 42,
+      "new_distinct": 41,
+      "all_distinct_after": 2020
+    },
+    {
+      "batch": 49,
+      "source_interval": [
+        2374,
+        2413
+      ],
+      "records": 39,
+      "new_distinct": 39,
+      "all_distinct_after": 2059
+    },
+    {
+      "batch": 50,
+      "source_interval": [
+        2413,
+        2440
+      ],
+      "records": 27,
+      "new_distinct": 27,
+      "all_distinct_after": 2086
     }
   ],
   "sources": {

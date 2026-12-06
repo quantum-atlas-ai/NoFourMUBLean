@@ -1,0 +1,63 @@
+{
+  "scope": "exact scalar contraction arithmetic only, real norm and derivative hypotheses separate",
+  "input_packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "rounded_budgets": {
+    "u": "1000000001/1000000000",
+    "x": "1000000001/1000000000",
+    "beta": "348607/250000",
+    "L3": "837971/125000",
+    "t3": "199663/62500",
+    "t4": "446821/100000",
+    "L5": "53809/500",
+    "c": "34251/20000",
+    "d": "31177/10000",
+    "a2": "521/250",
+    "L3a": "1179/25",
+    "r": "3602879701896397/36028797018963968",
+    "tau": "3199121894032037/4611686018427387904"
+  },
+  "b0": "50996913821488479565505345811596016043567276057637030704034441968291397977913374464709/91062604323081050199349776882352448748862820580569040058678706706511138368994148352000000",
+  "q": "8988671005195765624547147209233678894365144646230652016132258257398016380007801029/46768052394588893382517914646921056628989841375232000000000000000000000000000000000",
+  "strict_margin": "238731203137713068181985816168908784449884046648985795554227791253884088103708924715724630204678173231/678469272874899582559986240285280710077753816400237679918696781296365993984000000000000000000000000000000000",
+  "source_sha256": "25f03d2f8cce2e3430decd6f13f93c9aae2192ee4c2840b64083678aec6de00f",
+  "kernel": {
+    "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpScalarBudget.lean",
+    "setup_sha256": "6843ca21f30ccc413aa7ee16f85b95f57d6d7dbae7d675e963c5be4af115af1a",
+    "object_sha256": "ad0760edb83a547291d64a8e02c6cedf28837faf8135d7520d5c9ad8fd0d2fb6",
+    "time": "wall=8.34 peak_KiB=3085440 exit=0\n",
+    "log": "'MUB6Joint.Seed3SharpScalar.monomial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed3SharpScalar.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "independent_monomial": {
+    "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-normal-monomial-bounds.json",
+    "sha256": "2e17f5ca02219c8031264d6ccf926027e857bcd3283a66a88b3a8b7e749d8473",
+    "check_script_sha256": "7c46089266ad0d4c499df325bac8f6dde9f31504a02ab48391d5870d30884e5b",
+    "sum_approx": 47.15936524116758,
+    "count": 90
+  },
+  "independent_monomial_v2": {
+    "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-normal-monomial-bounds-v2.json",
+    "sha256": "79914ac53aeb72690395da564e968f9fe5fc150d8b0cd8f5361bdfc90f82627c",
+    "check_script_sha256": "78322b0cde4752b798a33da9122b804a8d01f04930a5ed664d36196d6c8d1a02",
+    "L3a_sum_approx": 47.15936524116758,
+    "L5_sum_approx": 107.61710759043895,
+    "count": 90,
+    "scope": "additional exact rational interval fifth envelope bound; real binding and fifth sum Lean pending"
+  },
+  "fifth_kernel": {
+    "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpFifthBudget.lean",
+    "source_sha256": "9b27a2a35f12c470d10ca0f991a6eb8d328d0e7b66dc96cdb61f70d0e962a054",
+    "setup_sha256": "f40773f9e338f377533ed613fa384f91d2bddde90d176a1e6827b0ae918e57ab",
+    "object_sha256": "4a150753edab7662a78552ab832470dc59b7359f1127da65f0b5f04a86c10dff",
+    "time": "wall=8.39 peak_KiB=3004696 exit=0\n",
+    "log": "'MUB6Joint.Seed3SharpScalar.fifth_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "revised_physical_budget": {
+    "scope": "T4 coefficient increases from 4.468210 to 4.468211 to allow fine reference error; same original r/tau and same q; exact strict scalar theorem only",
+    "source": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpScalarRevised.lean",
+    "source_sha256": "7ec78e0edbbbf7cf221b249de5f5d3daf3fff295989ddc855e29861de272b2c2",
+    "setup_sha256": "037b416c0c92adae1a1ca1c26e410b7521805521f415f8735463230c230cbc92",
+    "object_sha256": "be15d9885500e20d105d75e8a391d3524d36b67fc693225b676a1b6e30586f6a",
+    "log": "'MUB6Joint.Seed3SharpScalar.revised_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "time": "wall=4.88 peak_KiB=2788464 exit=0\n"
+  }
+}

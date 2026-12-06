@@ -1,0 +1,175 @@
+{
+  "status": "actual first 8 original winding rows and independent bound source binding verified; ChartMatches still explicit",
+  "row_count": 8,
+  "modules": {
+    "MUB6Joint.Mixed.RoundedT0Winding": {
+      "module": "MUB6Joint.Mixed.RoundedT0Winding",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "094515ad99083c9beb3a3d47e560f4d115d1a7aec50065b33f3fb14ddf808287",
+        "setup_sha256": "a14dae3d5b49e6ef4a481317c9b23994651bf9b07f2ced4eacd1b5fbb05d87bc",
+        "warm": {
+          "MUB6Joint.Mixed.RoundedLeadingT1": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/RoundedLeadingT1.olean": "8394ffe4c9ab97499d5741da0e0f3b917d8bd5e4ccba34f289b06667a24b644a"
+          },
+          "MUB6Joint.Mixed.PhysicalT0Semantic": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/PhysicalT0Semantic.olean": "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {},
+        "physical_manifest": null,
+        "actual_source_literal_audit": null
+      },
+      "olean_sha256": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Row.transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "e9db1858ecb9c5b1b32f83f3aca0f5174ff228b291d47bf0eff28480a1953854",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0Winding.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding.lean"
+      ],
+      "started_utc": "2026-12-06T00:26:53.540829+00:00",
+      "completed_utc": "2026-12-06T00:27:02.555354+00:00",
+      "time": "wall=9.00 user=5.39 sys=3.03 peak_KiB=6609232 exit=0\n"
+    },
+    "MUB6Joint.Mixed.RoundedT0OriginalBinding": {
+      "module": "MUB6Joint.Mixed.RoundedT0OriginalBinding",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "1a66f2e14c4b7b6e2c67f2c428f550fd38303ed8d25353784735424aeada7cb4",
+        "setup_sha256": "08816363bc70137f773daa5abbb6fe706cb728ffb8958fe5da3969a45e6a869c",
+        "warm": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {
+          "MUB6Joint.Mixed.RoundedT0Winding": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df"
+        },
+        "physical_manifest": null,
+        "actual_source_literal_audit": null
+      },
+      "olean_sha256": "a13e3429ee1a1f0b7be66adf91c04fb13321a251c3ada62aa7ff9b81087b24c9",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0OriginalBinding.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0OriginalBinding.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Original.SourceBinding.bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Original.SourceBinding.semantic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "582584781d07de599702b7d40c1bb78f4b4aa605fc927d16e8f89bd727b5dcae",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0OriginalBinding.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0OriginalBinding.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0OriginalBinding.lean"
+      ],
+      "started_utc": "2026-12-06T00:27:02.595062+00:00",
+      "completed_utc": "2026-12-06T00:27:10.062930+00:00",
+      "time": "wall=7.46 user=4.88 sys=2.37 peak_KiB=6599716 exit=0\n"
+    },
+    "MUB6Joint.Mixed.RoundedT0Winding.Shard000": {
+      "module": "MUB6Joint.Mixed.RoundedT0Winding.Shard000",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "ba17e359911bdcfc64a8844a4c8c1da85eb7e6f25c4bab55c9652e975baa2ea9",
+        "setup_sha256": "3b5ae16318783b5a47371293a2c2cd828fb524cc80f147e515208d8089802d81",
+        "warm": {
+          "Mathlib.Tactic.FinCases": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {
+          "MUB6Joint.Mixed.RoundedT0Winding": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df"
+        },
+        "physical_manifest": "5a8edb65f1def6cd952ba7e32b2ad21fc9508ab5246d463816c8159cd3a40a6b",
+        "actual_source_literal_audit": "9830d814f89dec772492b1bc5c4a439f5ea7dfe9ab991cd1c4df250ff7675196"
+      },
+      "olean_sha256": "9058f792356efd3dcdd2666856768ac4ecd6880756d78a21eb3b031d0735de8c",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding/Shard000.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding/Shard000.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Shard000.all_valid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "e449832ed7769006241a1af5e559b47f14ac6463721179cffdef554080866932",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0Winding/Shard000.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding/Shard000.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding/Shard000.lean"
+      ],
+      "started_utc": "2026-12-06T00:27:10.107166+00:00",
+      "completed_utc": "2026-12-06T00:27:32.872345+00:00",
+      "time": "wall=22.73 user=19.12 sys=3.59 peak_KiB=6688640 exit=0\n"
+    },
+    "MUB6Joint.Mixed.RoundedT0Audit.Shard000": {
+      "module": "MUB6Joint.Mixed.RoundedT0Audit.Shard000",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "a5105f3d3daa3593afc0bc8b475c1b48e85c4dfaf981054d9077391374fedd75",
+        "setup_sha256": "e49460f2b169cf3d804e50e5a5ede6995512e51ccbb6edaec490243e81f97863",
+        "warm": {
+          "Mathlib.Tactic.FinCases": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {
+          "MUB6Joint.Mixed.RoundedT0OriginalBinding": "a13e3429ee1a1f0b7be66adf91c04fb13321a251c3ada62aa7ff9b81087b24c9",
+          "MUB6Joint.Mixed.RoundedT0Winding": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df",
+          "MUB6Joint.Mixed.RoundedT0Winding.Shard000": "9058f792356efd3dcdd2666856768ac4ecd6880756d78a21eb3b031d0735de8c"
+        },
+        "physical_manifest": "5a8edb65f1def6cd952ba7e32b2ad21fc9508ab5246d463816c8159cd3a40a6b",
+        "actual_source_literal_audit": "9830d814f89dec772492b1bc5c4a439f5ea7dfe9ab991cd1c4df250ff7675196"
+      },
+      "olean_sha256": "c78c0783823fb1627eeaec45e299a28ffdcfc9ab76ae8676976e2a98d5d8459f",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0Audit/Shard000.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Audit/Shard000.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Original.Shard000.source_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "4421573dd02327e96fb532da70f2a6ba0de5d09bead926b75efe071f46d17834",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0Audit/Shard000.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Audit/Shard000.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0Audit/Shard000.lean"
+      ],
+      "started_utc": "2026-12-06T00:27:32.905794+00:00",
+      "completed_utc": "2026-12-06T00:27:45.192137+00:00",
+      "time": "wall=12.26 user=8.02 sys=4.23 peak_KiB=6631476 exit=0\n"
+    }
+  },
+  "source_directory": "pursuits/mub6/formalization/rounded-t0-winding-20261206"
+}

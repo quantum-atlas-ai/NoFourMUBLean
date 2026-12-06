@@ -1,0 +1,80 @@
+{
+  "scope": "Original positive orientation C1 consumer from the actual continuous physical family and normal-chart graph output, after actual import of checked sign, coordinate and C1 modules. Strict whole-ball seed and center sign and analytic graph are explicit hypotheses.",
+  "theorems": [
+    "MUB6Joint.GenericSeedC1.hC1_of_physical_family",
+    "MUB6Joint.GenericSeedC1.hC1_of_normal_chart"
+  ],
+  "source": "pursuits/mub6/formalization/joint/MUB6Joint/GenericC1FromEnclosure.lean",
+  "source_sha256": "d12826b58708d2bbe75c20af4a411af9dc8b6fd5da7e9bd1a7f1d3e9beed901d",
+  "olean_sha256": "17694fd1ca78e764019f39e275a67c55617bcc58312d374bef47f032cac6f89d",
+  "setup_sha256": "94e3e74a188f4d5acf5cafc0bb031141ebe13654bb87b100c2867c68e86e46b9",
+  "direct_import_artifacts": {
+    "MUB6Joint.GenericSeedC1": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/GenericSeedC1.olean",
+          "sha256": "539f88a70f149b3dd168108eaea9887521a43c231e7a5179b2f943a7d9f9265a"
+        }
+      ]
+    ],
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericSigns": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericSigns.olean",
+          "sha256": "ffd2e109c789ea41e80cea92e87a55adadfb7cbfb39bf6a83dbc3f1ad7f47b71"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericSigns.olean.server",
+          "sha256": "7a4bb40758ffbe0cfe4bf3fdfbe3ec835b7c6ec925754ee6e283fa7be982ed7a"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericSigns.olean.private",
+          "sha256": "d26164d8ae48e92c046102a02617c5e26b7c7ce3662654449c449d6c00a7db9f"
+        }
+      ],
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericSigns.ir.sig",
+          "sha256": "17b2432cf4457d264f13996bd661343a70b90dfa838c8ec0934a36fa981300b7"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericSigns.ir",
+          "sha256": "cf71ee2e132e64c2bc7919defb4bf534d59d8e37e97f814894759553dfe14146"
+        }
+      ]
+    ],
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericEnclosureBridge": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericEnclosureBridge.olean",
+          "sha256": "d3e267ceee7782c5c655fb5f7540c61680436a6a5fae39a8a5197ac90b6fa423"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericEnclosureBridge.olean.server",
+          "sha256": "d73f5d98051f5df8ba5f35c1456816ab2ac6037c8112feb3cd098b641d856d3e"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericEnclosureBridge.olean.private",
+          "sha256": "0002f4bf918f0b99c9c4667d6a66a6505bde312bcb7ebbea5b11dc6ba5f6496c"
+        }
+      ],
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericEnclosureBridge.ir.sig",
+          "sha256": "77c3f3f0c4a1250d12006b7ea6ba9d50ead1328ce79183edf6e368466995436f"
+        },
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasGenericEnclosureBridge.ir",
+          "sha256": "da7723924ede767eac8d8e8173babe96034403f8bdc960cfcb1a453dbb194af6"
+        }
+      ]
+    ]
+  },
+  "log": "'MUB6Joint.GenericSeedC1.hC1_of_normal_chart' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=816.15 peak_KiB=6711956 exit=0\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

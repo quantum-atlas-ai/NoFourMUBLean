@@ -1,0 +1,102 @@
+{
+  "status": "kernel_checked_conditional_original_qjac_physical_interval_and_jet",
+  "modules": {
+    "MUB6Joint.PilotBox.SplitJacobianBinding2346.Data": {
+      "source_sha256": "118474d09c1632f819933cd475fd57f4a0ba13f60674f3e85491e819f072cefd",
+      "setup_sha256": "4d8f53b7c8084a3e1424899ae72bbd065461b7452a5575bfdb8b71fd3ff79774",
+      "object_sha256": "ba23a063e3c7b3f657382ba387a309d61de58d9155945153d6be575cd02c47b1",
+      "log": "",
+      "time": "wall=74.58 peak_KiB=3092896 exit=0\n",
+      "selected_actual_imports": {
+        "MUB6Joint.PilotBox.FrobeniusSplitOperatorQJac2346": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-aggregate/MUB6Joint/PilotBox/FrobeniusSplitOperatorQJac2346.olean",
+              "sha256": "1df6b85dcddc75436505cd83a1b4527805a47f4ca9d792926631dbbff376a774"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.QuadraticJacobian": [
+          [
+            {
+              "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/QuadraticJacobian.olean",
+              "sha256": "391d58c6958fb539fdce719637f2d3720741f76cd47e9711d081f696a9e2c5c3"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.QJacChannelData2346": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-literals/.lake/build/lib/lean/MUB6Joint/PilotBox/QJacChannelData2346.olean",
+              "sha256": "30860b6cf86f0ab17fa760e652dc7dd63ae6512ffe3286d97d3ad5aa031f9f77"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.FactoredTensorEnclosures": [
+          [
+            {
+              "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/FactoredTensorEnclosures.olean",
+              "sha256": "84654b9d1a427c6424eab4ec2676a4db70c5b912f1f59c7c468e6d452bf3d90f"
+            }
+          ]
+        ]
+      }
+    },
+    "MUB6Joint.PilotBox.SplitJacobianBinding2346.Proof": {
+      "source_sha256": "aee3402da35aac72deab82fce305e52dd4922296a21785eb44a4098f1e0311c2",
+      "setup_sha256": "80d250ea620a5bfd1f0493b9f07cd2da112c74b8cb0dc3e10bd83c4bbee1267a",
+      "object_sha256": "e704c4f7dd28e90f4c8e1d01da848bb696fcdaa3dfbaa28d7956f927114a8569",
+      "log": "'MUB6Joint.PilotBox.SplitJacobianBinding2346.interval_of_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MUB6Joint.PilotBox.SplitJacobianBinding2346.jet_bound_of_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=46.78 peak_KiB=3101544 exit=0\n",
+      "selected_actual_imports": {
+        "MUB6Joint.PilotBox.FrobeniusSplitOperatorQJac2346": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-aggregate/MUB6Joint/PilotBox/FrobeniusSplitOperatorQJac2346.olean",
+              "sha256": "1df6b85dcddc75436505cd83a1b4527805a47f4ca9d792926631dbbff376a774"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.QuadraticJacobian": [
+          [
+            {
+              "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/QuadraticJacobian.olean",
+              "sha256": "391d58c6958fb539fdce719637f2d3720741f76cd47e9711d081f696a9e2c5c3"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.QJacChannelData2346": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-literals/.lake/build/lib/lean/MUB6Joint/PilotBox/QJacChannelData2346.olean",
+              "sha256": "30860b6cf86f0ab17fa760e652dc7dd63ae6512ffe3286d97d3ad5aa031f9f77"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.FactoredTensorEnclosures": [
+          [
+            {
+              "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/FactoredTensorEnclosures.olean",
+              "sha256": "84654b9d1a427c6424eab4ec2676a4db70c5b912f1f59c7c468e6d452bf3d90f"
+            }
+          ]
+        ],
+        "MUB6Joint.PilotBox.SplitJacobianBinding2346.Data": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-qjac-split-candidate/MUB6Joint/PilotBox/SplitJacobianBinding2346/Data.olean",
+              "sha256": "ba23a063e3c7b3f657382ba387a309d61de58d9155945153d6be575cd02c47b1"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "source_archive": "pursuits/mub6/formalization/cap2346-qjac-split-proof-20261206",
+  "remaining": [
+    "all original channelMatch facts 30x336",
+    "all original projectedMatch facts 21x336",
+    "actual interval and jet_bound wrapper",
+    "whole-ball and global transfer"
+  ]
+}

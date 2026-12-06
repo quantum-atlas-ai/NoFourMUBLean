@@ -1,0 +1,55 @@
+{
+  "scope": "actual ten original leading Seed2 T1 raw Gram/NamesCap and geometry/operation/target binding, conditional physical transfer theorem with true source and target ChartMatches and source radius/hit; shell and combined remainder cover not yet verified",
+  "caps": {
+    "0": 5,
+    "3": 591,
+    "7": 795,
+    "9": 396,
+    "10": 391,
+    "12": 461,
+    "13": 6,
+    "14": 1,
+    "20": 2,
+    "22": 688
+  },
+  "modules": {
+    "MUB6Joint.Mixed.RoundedLeadingT1": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/RoundedLeadingT1.lean",
+      "receipt": {
+        "source_sha256": "aa217141f9b2ac4387c42ec55ce4afcdbce99ea89ec6ad9b6b2fa85cad21bc9a",
+        "setup_sha256": "a7eb94767fa1660e34cd44a932d9ddcdba205f65ebce13fa80ae135c465be6c8",
+        "objects": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/RoundedLeadingT1.olean": "8394ffe4c9ab97499d5741da0e0f3b917d8bd5e4ccba34f289b06667a24b644a"
+        },
+        "log": "'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.named' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "time": "wall=5.35 peak_KiB=2827184 exit=0\n"
+      }
+    },
+    "MUB6Joint.Mixed.RoundedLeadingT1Seed2": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/RoundedLeadingT1Seed2.lean",
+      "receipt": {
+        "source_sha256": "c77af2c3f62ae28f1dfaa12472ba0515e4fa25480943021e7f666995ddd903b4",
+        "setup_sha256": "51999e4837638e90c80e4ed8405ffd9b3e4e51607bdcbc5201671900450e5383",
+        "objects": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/RoundedLeadingT1Seed2.olean": "cd1864b3db6fdd86e068c324a03362a61d706e1e1d38f78b261bc8cbe0f20df5"
+        },
+        "log": "",
+        "time": "wall=28.62 peak_KiB=2955840 exit=0\n"
+      }
+    },
+    "MUB6Joint.Mixed.Seed2LeadingT1": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Seed2LeadingT1.lean",
+      "receipt": {
+        "source_sha256": "7d71aa34da902250395b3ca0fab21e9e12ddafa1e39fd1ecb39c3a6e758b042e",
+        "setup_sha256": "8ba5f233967ec11f72bc1ff90096b8c045db04625dcb623e333841865a9c7bc3",
+        "objects": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/Seed2LeadingT1.olean": "cd550dfb638d9deeaa665c3c7ba1d3d1ca47d47c9e78e876c0a25e0222b7af7e"
+        },
+        "log": "",
+        "time": "wall=666.81 peak_KiB=7019920 exit=0\n"
+      }
+    }
+  },
+  "axiom_guard": "actual Seed2LeadingT1 run_cmd checks locators and transfer for only propext Classical.choice Quot.sound; exit 0",
+  "same_shell_anchor_setup_sha256": "6ac4aa401af48058322cc38488769de6f804771b3cd84a64af28cb18cb245739"
+}

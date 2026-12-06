@@ -1,0 +1,18 @@
+{
+  "scope": "Generic exact list dot products equal finite Gram sums and imply existing certificate checks. Concrete matrices still in replay.",
+  "modules": {
+    "SeedAtlasRoundedGramList": {
+      "source_sha256": "2ba6e89c0f0851b5b7789eaeefa3cec878115e37dec23c6c51332906bfb4f4b9",
+      "setup_sha256": "f776221850ff1b9a698383845e4313b7d5ea83b37bf7719c9906a4563ce54c52",
+      "objects": {
+        ".olean": "c69fa734af4e305e41c245710ed6b52ecf2f316fc0cba10f7e5ce5045ffc49cc",
+        ".olean.server": "5802f8eb0982f785b0a8dff18aeee83aee14c281b034e7fe34891a6bd1adbc67",
+        ".olean.private": "c0b39e91be295ec9b91b1d69b552d2ec61fc375d12f0c8b044d70e151d9139f8",
+        ".ir.sig": "b053094214a66fba01f98a9bc0e56b10ce009ef83866695170fa1bf92247e46f",
+        ".ir": "3e22d7a7cf9dcea9d346cf6cda0a35c395065d7a179723d24982939054c6e8dd"
+      },
+      "log": "Running as unit: qatlib-exec-1983473-1ff06bdc.scope; invocation ID: ba4e4e5e7e8448a59044af2eba645490\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.ListCertificate.checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=8.21 peak_KiB=1646516 exit=0\n"
+    }
+  }
+}

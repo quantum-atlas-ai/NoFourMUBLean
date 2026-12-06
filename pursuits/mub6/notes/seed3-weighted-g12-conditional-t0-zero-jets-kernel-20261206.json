@@ -1,0 +1,339 @@
+{
+  "scope": "actual original C/A2 zero-time jets and true original C, independent imported audit; conditional weighted T0 root with exact full 21-output F and original closed balls, requiring actual weighted A2,D,T4 ops (D already verified). No unconditional T0 cap transfer yet",
+  "module_count": 5,
+  "modules": {
+    "MUB6Joint.G12WeightedZeroJets": {
+      "module": "MUB6Joint.G12WeightedZeroJets",
+      "inputs": {
+        "source": "6e84557af41332f2de2caf161800dcd0f0c59c44fd1ef9f66b70a1f6bb4883e8",
+        "setup": "455e483338c0566255249b6a73733117b86863bce362f49c4b60bade36235ea1",
+        "direct_warm": {
+          "MUB6Joint.WeightedPad": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/WeightedPad.olean": "3604f0f36b56199f3c460d074cc51a6c2dcb3822912468de28f310d908b56484"
+          },
+          "MUB6Joint.SharpRawSeed3Line": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-true-inputs-candidate/objects/SharpRawSeed3Line.olean": "daeabe4b07e212b152b5c3bbdb88c225828cdaa92a4b2286ca33bb05ac4df266"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {},
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedZeroJets.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJets-20261206T051611008399/actual.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedZeroJets.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJets-20261206T051611008399/actual.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJets-20261206T051611008399/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedZeroJets.lean"
+      ],
+      "started": "2026-12-06T05:16:11.049064+00:00",
+      "ended": "2026-12-06T05:16:20.359645+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.ZeroJets.padded_a2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=9.24 user=3.38 sys=2.99 peak_KiB=3061696 exit=0\n",
+      "cgroup": "qatlib-exec-124268-b2d71843.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "464424960",
+      "object_sha256": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913"
+    },
+    "MUB6Joint.G12WeightedP1Physical": {
+      "module": "MUB6Joint.G12WeightedP1Physical",
+      "inputs": {
+        "source": "2a03b0341b2c3edc0bf930840ef0fba04a64fa882b1bfe6056b6cae37c8494bd",
+        "setup": "c32efd2f3ad7a53ad6663fce2bcb117930851de0dca72f4205e591314ee71e13",
+        "direct_warm": {
+          "MUB6Joint.Seed3Weighted.G12.TrueC": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12TrueC.olean": "809ba405bb9aa8b5aabaa9f386fc353c0e70e4f12372f6cde439263051f5e87a"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.G12WeightedZeroJets": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913"
+        },
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedP1Physical.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP1Physical-20261206T051620436440/actual.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedP1Physical.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP1Physical-20261206T051620436440/actual.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP1Physical-20261206T051620436440/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedP1Physical.lean"
+      ],
+      "started": "2026-12-06T05:16:20.480449+00:00",
+      "ended": "2026-12-06T05:16:26.831281+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.G12.p1_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.34 user=2.69 sys=2.82 peak_KiB=3087164 exit=0\n",
+      "cgroup": "qatlib-exec-124268-b2d71843.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "497795072",
+      "object_sha256": "849b56e18022d1db36a501e906628385664b29fad10a54fb0823e707e2495211"
+    },
+    "MUB6Joint.G12WeightedP2Conditional": {
+      "module": "MUB6Joint.G12WeightedP2Conditional",
+      "inputs": {
+        "source": "3186ec22b0b1d271901eb1504ee810077e1e56695fcc0509c932506abb4d98ef",
+        "setup": "23b2dde10484f32e01eaf01e536c47c83ff8540f04ffe11deb9c52d7cdf64072",
+        "direct_warm": {
+          "MUB6Joint.Seed3Weighted.G12.A2": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12A2.olean": "e775edd9ee53d3c6a9ef3476678b90e53758345df0a763b38bc3febd6c57f1c2"
+          },
+          "MUB6Joint.Seed3Weighted.G12.ReadoutNorm": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12ReadoutNorm.olean": "ecb8bc7dd6a7f459b770e54cca6d0023782667f2212242dec13a7d4b4e72cd90"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.G12WeightedZeroJets": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913"
+        },
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedP2Conditional.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP2Conditional-20261206T051626919996/actual.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedP2Conditional.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP2Conditional-20261206T051626919996/actual.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedP2Conditional-20261206T051626919996/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedP2Conditional.lean"
+      ],
+      "started": "2026-12-06T05:16:26.961086+00:00",
+      "ended": "2026-12-06T05:16:31.666091+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.G12.p2_at_zero_of_op' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=4.70 user=2.66 sys=2.01 peak_KiB=3064692 exit=0\n",
+      "cgroup": "qatlib-exec-124268-b2d71843.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "498896896",
+      "object_sha256": "dc772a69c1d48a9455ba645e9d9f4a42faa8566aba0ebc79eff2c4b09c6a9e27"
+    },
+    "MUB6Joint.G12WeightedZeroJetsAudit": {
+      "module": "MUB6Joint.G12WeightedZeroJetsAudit",
+      "inputs": {
+        "source": "be1bdd286abefd66349b6825cacb470a5c6b92d3d2192ced52c3ffd1d705a1f4",
+        "setup": "3e9634938eb225cdb15ce973b2e398a4705768ceceaae1c161fa76a9ec552e8e",
+        "direct_warm": {
+          "MUB6Joint.Seed3Weighted.G12.TrueC": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12TrueC.olean": "809ba405bb9aa8b5aabaa9f386fc353c0e70e4f12372f6cde439263051f5e87a"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.G12WeightedP1Physical": "849b56e18022d1db36a501e906628385664b29fad10a54fb0823e707e2495211",
+          "MUB6Joint.G12WeightedP2Conditional": "dc772a69c1d48a9455ba645e9d9f4a42faa8566aba0ebc79eff2c4b09c6a9e27",
+          "MUB6Joint.G12WeightedZeroJets": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913"
+        },
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedZeroJetsAudit.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJetsAudit-20261206T051714312953/actual.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedZeroJetsAudit.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJetsAudit-20261206T051714312953/actual.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedZeroJetsAudit-20261206T051714312953/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedZeroJetsAudit.lean"
+      ],
+      "started": "2026-12-06T05:17:14.366574+00:00",
+      "ended": "2026-12-06T05:17:30.333764+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.G12.zero_jets' depends on axioms: [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.G12.zero_jets [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.G12.p1_at_zero [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.G12.p2_at_zero_of_op [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.ZeroJets.readout_c_exact [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.ZeroJets.readout_a2_exact [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.ZeroJets.padded_c_raw [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.ZeroJets.padded_a2_raw [propext, Classical.choice, Quot.sound]\nG12 zero-jet audit MUB6Joint.Seed3Weighted.G12.true_weighted_C [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=15.96 user=5.18 sys=6.98 peak_KiB=3083620 exit=0\n",
+      "cgroup": "qatlib-exec-127712-f7450526.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "493973504",
+      "actual_direct_opens": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedP1Physical.olean": "849b56e18022d1db36a501e906628385664b29fad10a54fb0823e707e2495211",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedP2Conditional.olean": "dc772a69c1d48a9455ba645e9d9f4a42faa8566aba0ebc79eff2c4b09c6a9e27",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12TrueC.olean": "809ba405bb9aa8b5aabaa9f386fc353c0e70e4f12372f6cde439263051f5e87a"
+      },
+      "observed_main_object_count": 4580,
+      "observed_physical_ancestors": {
+        "MUB6Joint.SharpRawSeed3Line": "daeabe4b07e212b152b5c3bbdb88c225828cdaa92a4b2286ca33bb05ac4df266",
+        "MUB6Joint.WeightedPad": "3604f0f36b56199f3c460d074cc51a6c2dcb3822912468de28f310d908b56484",
+        "MUB6Joint.Seed3Weighted.G12.TrueC": "809ba405bb9aa8b5aabaa9f386fc353c0e70e4f12372f6cde439263051f5e87a",
+        "MUB6Joint.WeightedCError": "cc785bc02d10d5e6abac857e8c12f16e8ed806c3d3c545f1e900e146da16bd35",
+        "MUB6Joint.WeightedProjectedTransport": "d01655efd5fe195c82bc5b6503409a7ec23a4cfcb6bbf0b64c5fd87d42006d36",
+        "MUB6Joint.Seed3Weighted.G12.ReadoutNorm": "ecb8bc7dd6a7f459b770e54cca6d0023782667f2212242dec13a7d4b4e72cd90",
+        "MUB6Joint.WeightedRatMass": "13a183653e9ce33504b6353db130208b986a68311971411dfbbf3a23483c5cc7",
+        "MUB6Joint.Seed3Weighted.G12.Rows": "c77ffc55092c38c56f8fe8c49bf91ba3baf4a2141c9b875a94d3d45355666305",
+        "MUB6Joint.Seed3Weighted.G12.Readout": "5642820713ef61cc2f092c889dce0602c7449520c911989c02fdc42e497b110e",
+        "MUB6Joint.Seed3Weighted.Frame": "43ad051ac5cdce1eff83fd8e63a25b4b3672a6e2f50fda02017545e32ebeaa92",
+        "MUB6Joint.Seed3Weighted.G12.CProduct": "2cceff87ab63fa4bc9070d397424c7a92b0ac0ed3f5435a08d4f11632f55893e",
+        "MUB6Joint.Seed3Weighted.Reference.C": "480b3a37388bb9221dcf6be0e030d5fa0097b21af768c39c6db51c433c7ca6c8",
+        "MUB6Joint.Seed3Weighted.G12.C": "4c843da4d9fac577bb011cf834b7f65cad08025210b7675cbd6869e0d6113af3",
+        "MUB6Joint.Seed3Weighted.G12.A2": "e775edd9ee53d3c6a9ef3476678b90e53758345df0a763b38bc3febd6c57f1c2"
+      },
+      "object_sha256": "b726c79804404815c58b85686d531f922ff9eadd741c28fde47dd72c6082cc0e"
+    },
+    "MUB6Joint.G12WeightedT0Core": {
+      "module": "MUB6Joint.G12WeightedT0Core",
+      "inputs": {
+        "source": "0c0acd05490522b79ad0bc2fe981868cc35ca3558163ce721b13333d0ad99a37",
+        "setup": "d72137fc4b70bba9cf4c2710695b92448e070917753c2eed32351829de78f1df",
+        "direct_warm": {
+          "MUB6Joint.G12WeightedTrueJets": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-analytic-candidate/private-objects/MUB6Joint/G12WeightedTrueJets.olean": "a728d8eec568458c481035ef0b8c5cb7150e410b154170f2960a1042512b707b"
+          },
+          "MUB6Joint.G12WeightedNormalRemainder": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-analytic-candidate/private-objects/MUB6Joint/G12WeightedNormalRemainder.olean": "d5947c319859924f1126fa819a2e2d43d214165303703722a7eecec6a0651e4e"
+          },
+          "MUB6Joint.G12WeightedResidualCore": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/private-objects/MUB6Joint/G12WeightedResidualCore.olean": "753469604c952bb26f32d8a1a89306fbaae1b4ecb9c6b7729d8a1b8d0b55ae56"
+          },
+          "MUB6Joint.Seed3Weighted.G12.TrueT3": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12TrueT3.olean": "661fead89ae359bed919fc7da915c66e03734f5b0b2c5fe85d26baa94f6033d3"
+          },
+          "MUB6Joint.Seed3SharpTubeDirections": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpTubeDirections.olean": "7984a4533841ae7ba5cabcf86d150c661d91a9a124b590e04e64ad57680788c4"
+          },
+          "MUB6Joint.WeightedTubeRoot": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/WeightedTubeRoot.olean": "c025217fa524ca37ab2c442a6807992a481912dffac9ee2038132831be0e85a6"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.G12WeightedP1Physical": "849b56e18022d1db36a501e906628385664b29fad10a54fb0823e707e2495211",
+          "MUB6Joint.G12WeightedP2Conditional": "dc772a69c1d48a9455ba645e9d9f4a42faa8566aba0ebc79eff2c4b09c6a9e27",
+          "MUB6Joint.G12WeightedZeroJets": "4b69b5962d53367991cf9b00746f6478bffdb12f4b9d6012f592f4436a8c4913"
+        },
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedT0Core.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedT0Core-20261206T051631746648/actual.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/private-objects/MUB6Joint/G12WeightedT0Core.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedT0Core-20261206T051631746648/actual.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/runtime/MUB6Joint.G12WeightedT0Core-20261206T051631746648/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-t0-candidate/src/MUB6Joint/G12WeightedT0Core.lean"
+      ],
+      "started": "2026-12-06T05:16:31.784588+00:00",
+      "ended": "2026-12-06T05:16:38.329618+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.G12.normal_root_of_three_operators' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.54 user=4.12 sys=1.12 peak_KiB=3134676 exit=0\n",
+      "cgroup": "qatlib-exec-124268-b2d71843.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "572006400",
+      "object_sha256": "4a63af2ae1e4293153a245ec697c2f37a9234b23cdf9953054d55a081b153cfa"
+    }
+  },
+  "archive": "seed3-weighted-g12-conditional-t0-zero-jets-kernel-20261206.tar.gz",
+  "archive_sha256": "59ae64266d62a9e2ec090b9098b65753cadd3bc3f12571de58435a5816bf4640"
+}

@@ -1,0 +1,255 @@
+{
+  "scope": "numerical proposals and optional independent exact polar inputs; no new Lean coverage or graph deletion",
+  "range": [
+    0,
+    16
+  ],
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "tolerance": 1e-08,
+  "tested_seeds": 16,
+  "total_caps": 531,
+  "test_removals": 438,
+  "positive": 0,
+  "exact_positive": 0,
+  "rows": [
+    {
+      "seed": 0,
+      "caps": 34,
+      "center_uncovered": [
+        1,
+        2,
+        5,
+        6,
+        8,
+        12,
+        14,
+        18
+      ],
+      "candidates": [],
+      "original_min_support": 1.0006995021441658,
+      "tested_removals": 26
+    },
+    {
+      "seed": 1,
+      "caps": 29,
+      "center_uncovered": [
+        0,
+        1,
+        4,
+        9,
+        15,
+        18,
+        24
+      ],
+      "candidates": [],
+      "original_min_support": 1.0002863737816474,
+      "tested_removals": 22
+    },
+    {
+      "seed": 2,
+      "caps": 24,
+      "center_uncovered": [
+        1,
+        7,
+        9,
+        12,
+        18
+      ],
+      "candidates": [],
+      "original_min_support": 1.006358247911377,
+      "tested_removals": 19
+    },
+    {
+      "seed": 3,
+      "caps": 32,
+      "center_uncovered": [
+        0,
+        3,
+        4,
+        14,
+        15,
+        24,
+        25,
+        30
+      ],
+      "candidates": [],
+      "original_min_support": 1.004218101565566,
+      "tested_removals": 24
+    },
+    {
+      "seed": 4,
+      "caps": 33,
+      "center_uncovered": [
+        2,
+        4,
+        12,
+        13,
+        25
+      ],
+      "candidates": [],
+      "original_min_support": 1.002166712651784,
+      "tested_removals": 28
+    },
+    {
+      "seed": 5,
+      "caps": 27,
+      "center_uncovered": [
+        1,
+        2,
+        5,
+        10,
+        12,
+        13,
+        19,
+        24
+      ],
+      "candidates": [],
+      "original_min_support": 1.0030816328813383,
+      "tested_removals": 19
+    },
+    {
+      "seed": 6,
+      "caps": 24,
+      "center_uncovered": [
+        3,
+        23
+      ],
+      "candidates": [],
+      "original_min_support": 1.0015439373827464,
+      "tested_removals": 22
+    },
+    {
+      "seed": 7,
+      "caps": 43,
+      "center_uncovered": [
+        0,
+        1,
+        12,
+        16,
+        18,
+        34,
+        35,
+        39,
+        42
+      ],
+      "candidates": [],
+      "original_min_support": 1.000819799973423,
+      "tested_removals": 34
+    },
+    {
+      "seed": 8,
+      "caps": 34,
+      "center_uncovered": [
+        3,
+        27
+      ],
+      "candidates": [],
+      "original_min_support": 1.0010497318123297,
+      "tested_removals": 32
+    },
+    {
+      "seed": 9,
+      "caps": 46,
+      "center_uncovered": [
+        0,
+        5,
+        7,
+        14
+      ],
+      "candidates": [],
+      "original_min_support": 1.000120501026895,
+      "tested_removals": 42
+    },
+    {
+      "seed": 10,
+      "caps": 34,
+      "center_uncovered": [
+        0,
+        3,
+        6,
+        10
+      ],
+      "candidates": [],
+      "original_min_support": 1.000460024896701,
+      "tested_removals": 30
+    },
+    {
+      "seed": 11,
+      "caps": 47,
+      "center_uncovered": [
+        6,
+        10,
+        15,
+        17,
+        19,
+        20,
+        25,
+        41
+      ],
+      "candidates": [],
+      "original_min_support": 1.0000411184765534,
+      "tested_removals": 39
+    },
+    {
+      "seed": 12,
+      "caps": 30,
+      "center_uncovered": [
+        0,
+        2,
+        3,
+        4,
+        15
+      ],
+      "candidates": [],
+      "original_min_support": 1.001018832146848,
+      "tested_removals": 25
+    },
+    {
+      "seed": 13,
+      "caps": 25,
+      "center_uncovered": [
+        0,
+        3,
+        5,
+        6,
+        8,
+        12,
+        18
+      ],
+      "candidates": [],
+      "original_min_support": 1.0032529506271117,
+      "tested_removals": 18
+    },
+    {
+      "seed": 14,
+      "caps": 40,
+      "center_uncovered": [
+        2,
+        13,
+        20,
+        34
+      ],
+      "candidates": [],
+      "original_min_support": 1.0001185020016465,
+      "tested_removals": 36
+    },
+    {
+      "seed": 15,
+      "caps": 29,
+      "center_uncovered": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "candidates": [],
+      "original_min_support": 1.001497873873929,
+      "tested_removals": 22
+    }
+  ],
+  "script_sha256": "a6ef68d4da1ffc2ec86d7758b45a8b3b4209a259afe4bc341b35a95ee9fd393c",
+  "negative_scope": "no proposal on 16 seeds; not exhaustive or mathematical impossibility"
+}

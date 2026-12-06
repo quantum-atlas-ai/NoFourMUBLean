@@ -1,0 +1,166 @@
+{
+  "source_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "scope": "four selected caps, exact rational numeric screen; signs and Lean transfer unchecked",
+  "cases": [
+    {
+      "source": 0,
+      "cap": 8,
+      "target": 501,
+      "g": "conj",
+      "rows": [
+        5,
+        3,
+        4
+      ],
+      "cols": [
+        3,
+        5,
+        4
+      ],
+      "winding": [
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "normal_error_upper_millionths_of_target_radius": 391699,
+      "cap_triangle_upper_millionths_of_target_radius": 1436348,
+      "triangle_pass": false,
+      "positive_gram_at_pi_endpoints": [
+        false,
+        false
+      ],
+      "coarse_geometry_pass": false,
+      "normal_operator_budget_alone_precludes_this_uniform_test": false,
+      "verified_cap_point_obstruction_to_uniform_test": {
+        "normalized_source_direction": [
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        "predictor_plus_error_lower_millionths": 1094212
+      }
+    },
+    {
+      "source": 0,
+      "cap": 10,
+      "target": 330,
+      "g": "conj",
+      "rows": [
+        5,
+        2,
+        1
+      ],
+      "cols": [
+        0,
+        1,
+        2
+      ],
+      "winding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "normal_error_upper_millionths_of_target_radius": 381751,
+      "cap_triangle_upper_millionths_of_target_radius": 1407752,
+      "triangle_pass": false,
+      "positive_gram_at_pi_endpoints": [
+        false,
+        false
+      ],
+      "coarse_geometry_pass": false,
+      "normal_operator_budget_alone_precludes_this_uniform_test": false,
+      "verified_cap_point_obstruction_to_uniform_test": {
+        "normalized_source_direction": [
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        "predictor_plus_error_lower_millionths": 1128266
+      }
+    },
+    {
+      "source": 2346,
+      "cap": 1,
+      "target": 2711,
+      "g": "id",
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "cols": [
+        5,
+        1,
+        4
+      ],
+      "winding": [
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "normal_error_upper_millionths_of_target_radius": 8265461,
+      "cap_triangle_upper_millionths_of_target_radius": 9191525,
+      "triangle_pass": false,
+      "positive_gram_at_pi_endpoints": [
+        false,
+        false
+      ],
+      "coarse_geometry_pass": false,
+      "normal_operator_budget_alone_precludes_this_uniform_test": true,
+      "verified_cap_point_obstruction_to_uniform_test": {
+        "normalized_source_direction": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "predictor_plus_error_lower_millionths": 8880570
+      }
+    },
+    {
+      "source": 2346,
+      "cap": 2,
+      "target": 2346,
+      "g": "id",
+      "rows": [
+        2,
+        1,
+        0
+      ],
+      "cols": [
+        3,
+        2,
+        1
+      ],
+      "winding": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "normal_error_upper_millionths_of_target_radius": 8031702,
+      "cap_triangle_upper_millionths_of_target_radius": 9049007,
+      "triangle_pass": false,
+      "positive_gram_at_pi_endpoints": [
+        false,
+        false
+      ],
+      "coarse_geometry_pass": false,
+      "normal_operator_budget_alone_precludes_this_uniform_test": true,
+      "verified_cap_point_obstruction_to_uniform_test": {
+        "normalized_source_direction": [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "predictor_plus_error_lower_millionths": 8814772
+      }
+    }
+  ]
+}

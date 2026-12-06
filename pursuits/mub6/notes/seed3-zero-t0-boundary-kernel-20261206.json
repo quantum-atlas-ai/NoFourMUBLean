@@ -1,0 +1,83 @@
+{
+  "scope": "14 original Seed3 zero winding T0 conditional transfers with actual source shell; target ChartMatches and LocalMethod remain",
+  "original_caps": 32,
+  "T0_count": 14,
+  "manifest_sha256": "e943e58618464e3ad8657c23b6c0d6c48d709c7c6c093563e020e172a441973f",
+  "source_directory": "pursuits/mub6/formalization/seed3-zero-t0-20261206",
+  "modules": {
+    "MUB6Joint.Mixed.RoundedT0Seed3": {
+      "identity": {
+        "source_sha256": "196795570f727759c7b66e89fc1576c30947fa38d66ab5e4c173552f8b9bcec5",
+        "setup_sha256": "2ffeb3e5bd9f82a991a4a37d4eb80fe6d0eb597d71f8dd95a914f75588be5b7c",
+        "direct_objects": {
+          "MUB6Joint.Mixed.RoundedT0": [
+            [
+              "f388f4492e3c3637ea9d33ad55ac17e625f1519e4fa476da7724f54b47926e94"
+            ]
+          ],
+          "Mathlib.Tactic.FinCases": [
+            [
+              "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+              "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+              "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540"
+            ],
+            [
+              "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+              "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "81b0719cdedfe229090ed24cd2502bc3c1386dddd49db2668b3c5d2820135532",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.CompactT0.RoundedShard3to4.all_valid' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=50.60 peak_KiB=2842684 exit=0\n"
+    },
+    "MUB6Joint.Mixed.Seed3T0Boundary": {
+      "identity": {
+        "source_sha256": "cfc98f53c9d9233ec799735483306d2fcb4483c909102f0aead7cc58d06001cc",
+        "setup_sha256": "50e965457543ab135e1506707b4012d8066afc0d8fe8406281345ed8ac511427",
+        "direct_objects": {
+          "MUB6Joint.Mixed.RoundedT0Seed3": [
+            [
+              "81b0719cdedfe229090ed24cd2502bc3c1386dddd49db2668b3c5d2820135532"
+            ]
+          ],
+          "MUB6Joint.Mixed.PhysicalT0Semantic": [
+            [
+              "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4"
+            ]
+          ],
+          "MUB6Joint.Mixed.SelectedTargets.SeedBatch0000": [
+            [
+              "81d3cb68f19d878d56fa20f115c472fc0e6887945c503b1b468fa78a6a66876f"
+            ]
+          ],
+          "MUB6Joint.Seed3ShellHcover": [
+            [
+              "803b0a677bd71830f88d80015507c4f8647b5aed345b98df2fb2c12f7928510c"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "e078ff0b0940c83d253ec1feb210a6e91c87a1031d26b60ec720aad4c310b5a1",
+      "log": "'MUB6Joint.Seed3T0Boundary.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=448.43 peak_KiB=6658000 exit=0\n"
+    },
+    "MUB6Joint.Mixed.Seed3T0BoundaryAudit": {
+      "identity": {
+        "source_sha256": "c83a9b9b094ed3501380422ec9901f2033c4297fc0e9256d074a1f694218a059",
+        "setup_sha256": "f9463c63417becd53a46f72a8517690a1c942403ff106203feac6c5a26f92f64",
+        "direct_objects": {
+          "MUB6Joint.Mixed.Seed3T0Boundary": [
+            [
+              "e078ff0b0940c83d253ec1feb210a6e91c87a1031d26b60ec720aad4c310b5a1"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "75ce1a04c3b368bf6c85f37d7ad3af9e2a1f29641e47ae3d24e53f3dedfe17b9",
+      "log": "'MUB6Joint.Seed3T0Boundary.Audit.cap0_to643' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=8.97 peak_KiB=6815804 exit=0\n"
+    }
+  }
+}

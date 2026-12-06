@@ -1,0 +1,20 @@
+{
+  "scope": "Actual external GLM5.3 read-only review exit0; independent minimal pilot source and exact setup only. Uses existing checked arbitrary-count cached_segment, not new redundant lemma. Original Row000 Part000 all 64 original pairs; next real benchmark compares old exact 4\u00d716 same input. Structural count reduction not measured performance. In-flight tree unchanged.",
+  "external": {
+    "model": "glm-5.3",
+    "owner": "zhipu",
+    "note": "main",
+    "exit": 0,
+    "result_sha256": "0e35aa67ee174f256e3b340c1a1536a74c875c8dd05b500c638f31c06c24ebf4",
+    "log_sha256": "83916e0dc7a0b1818f7c15e0dab5a66d42809ff6c0fd022558038e2c43b2e250"
+  },
+  "pilot": {
+    "path": ".replay/flexgate-development-20261205/seed3-stagec-part64-candidate",
+    "source_plan_sha256": "a66b87e48f451009e74558360d7163e4a166ef5af185c4dadc7aa8486ddb96f4",
+    "source_sha256": "e4cccf39d594450d551a744c00dc44417021ed7f6d304f2a3909762476acbc4c",
+    "runner_sha256": "b045f1d36c33a7262a9ba422bc82832b7f04f3705a3cb592c12af8e7da760701",
+    "setup_sha256": "95314488f28b78e2670e5a34514ef66d41a9586eec9c54c7e2d4bf18076a64c3",
+    "old_actual_time": "wall=19.44 rss_kib=2101960 exit=0\n",
+    "new_actual": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Two actual isolated external read-only reviews, shared real zhouqi key with bounded admission; no new Lean proof from reviews alone. G12 exact pure Taylor and actual normal/Hessian internal kernels later independently passed. G40 true T4 running; retain all four original rows and 32 blocks.",
+  "quota_panel_sha256": "f7b845d6b5b982640a2bf4647855581aca81ac19b2c390bf46c80b6e293a95c0",
+  "workers": {
+    "pure-taylor-binding-review-1445": {
+      "model": "glm-5.3",
+      "provider": "zhipu-team",
+      "note": "zhouqi",
+      "worker_capacity": 3,
+      "active_workers_at_admission": 3,
+      "exit": 0,
+      "task_sha256": "e97c9d83398f1bbe52b6475675cabcc0a1f099207553aa4ecef521b6b7ddee2d",
+      "log_sha256": "7dd75469f97e93ce9a65d2790e05c5af69aba2800c12f6227e5fc4667467248f",
+      "result_sha256": "dda1ffcd528ca126cab120d4164e20c89ebb3cee0faa83d377d75f503ec75e8c",
+      "result_path": ".replay/flexgate-development-20261205/flexgate-20261206-pure-taylor-binding-review-1445/result.txt"
+    },
+    "t4-decomposition-review-1445": {
+      "model": "glm-5.3-flash",
+      "provider": "zhipu-team",
+      "note": "zhouqi",
+      "worker_capacity": 3,
+      "active_workers_at_admission": 2,
+      "exit": 0,
+      "task_sha256": "9ac55f13c4dfb8b4ddd0149dacfc6aeef2581e2354f0da15f516a7d543cafe08",
+      "log_sha256": "6db80da1ec2c7c2f9b4a95aeff80a75d2b84fcb8e32f5e9608e9a79859f2a80a",
+      "result_sha256": "a44816f7ceb988a6e7d41cc8e946d79656b146723e7c6f37f9c85d58aded0666",
+      "result_path": ".replay/flexgate-development-20261205/flexgate-20261206-t4-decomposition-review-1445/result.txt"
+    }
+  }
+}

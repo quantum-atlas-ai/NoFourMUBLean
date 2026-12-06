@@ -1,0 +1,38 @@
+{
+  "scope": "Seed 1 replay/physical Input definition equality. The three pure replay data modules were recompiled against the exact PhysicalPairs Input Numerics artifact, not mixed with the historical seed0 project object. Future all-windows consumer must use compatible artifacts; continuous coverage requires additional hypotheses.",
+  "modules": {
+    "MUB6Joint.SecondArithmetic.Data": {
+      "source_sha256": "2617ecf69d60c576f4b2dd1e4fc2b5b57cd203c394037e4eaf61db723d5aeb3b",
+      "olean_sha256": "e092951a4f6901ed92096644ef1d9992bda676a31355090933ecc8f0f7becc08",
+      "setup_sha256": "6ae6e52a2f50a0770bf850ecddcc4a3ad76bae21066bc87b38d7df6e05880523",
+      "time": "wall=5.72 peak_KiB=583968 exit=0"
+    },
+    "MUB6Joint.SecondArithmetic.Precision96.Tangent": {
+      "source_sha256": "823193afef3c7c340523b82172f1a1d45a8c76596b04be7a784cbf51a6220037",
+      "olean_sha256": "3a13de47acf55209fb9479695c9759e5d96bb0ee5e53219f50eb634824d15bff",
+      "setup_sha256": "85b8856f802269e65d42460ff9d18601324bdc1c24ceda1d60bfe3672bde53ae",
+      "time": "wall=0.96 peak_KiB=511632 exit=0"
+    },
+    "MUB6Joint.SecondArithmetic.Precision96.Labels": {
+      "source_sha256": "bb69b7d4fd395f2738866ea0515792bf91fd1991c9cf5aa9024f2ed05cc3476e",
+      "olean_sha256": "489e43c28b031d852a558f3d15bc2c2ee1ccf342ef7bcf802382505195680a0a",
+      "setup_sha256": "ad7b793e3db56437f1b908c45499f74a5bdb903297014963ce380f206dfb2702",
+      "time": "wall=11.26 peak_KiB=707712 exit=0"
+    },
+    "Seed1Geometry.InputBridge": {
+      "source_sha256": "6bc82fd46d24dd6411f7c2e3befad06ad6e8d25917b79d6b5a68a532121b0c4f",
+      "olean_sha256": "b6d17804a229798af06f975e47fdd4fb130d81e9913027edd64f29194638dfe8",
+      "setup_sha256": "da8a326ebef782e523c5633d4232ee12b303241f4ca412622963f96453d7ba53",
+      "time": "wall=41.06 peak_KiB=1839388 exit=0"
+    }
+  },
+  "merged_artifact_map_sha256": "804c2054a7bb195dd821ae44a780d015174128961a3d9d59d154a728a0891d98",
+  "merged_module_count": 9081,
+  "actual_axioms": [],
+  "declarations": [
+    "cfg_eq",
+    "tcfg_eq",
+    "t2cfg_eq",
+    "labels_eq"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Both real physical whole-ball analytic bounds, direct_residual and direct_jacobian, at original release radius and exact scalar budget. Final germ/source C1 consumer pending.",
+  "modules": {
+    "SeedAtlasSeedTwoDirectEnvelope": {
+      "source_sha256": "f2795a7d6410af463ca31cff10faf281b2ab972377a53aabf8926466b44be651",
+      "setup_sha256": "38dbaa162cb4cab78ee13a0f213b0a0c28a554cb2d34ef6981326285d15ebc6f",
+      "objects": {
+        ".olean": "6f6a8ba75d8d63ea1afb150f4c8b28acf9589d461910f9e72ad6a6a947d3b134",
+        ".olean.server": "50e55cee56253fb4bc858bd3b5d1b5689738192e6e89a7080ee7cfa177fd846a",
+        ".olean.private": "249daa926244b5f5acc565b40ba7ffa5cc66210845f5db303e96ae34215d8bd4",
+        ".ir.sig": "ecd0860852bc35ebada5d3c3b1769b814b9085e12679d0c3501923503fed96ff",
+        ".ir": "4e18ae71b48109464550f1959717c46eecace605294a58ed210040df743b74e0"
+      },
+      "log": "Running as unit: qatlib-exec-2088090-917ad998.scope; invocation ID: bd965ae87b044656b013b5af4dd8b028\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.direct_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed2.direct_jacobian' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=5.04 peak_KiB=1629636 exit=0\n"
+    }
+  }
+}

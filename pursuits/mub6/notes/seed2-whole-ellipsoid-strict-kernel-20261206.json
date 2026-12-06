@@ -1,0 +1,23 @@
+{
+  "scope": "Actual Seed2 strict discriminant throughout the original published closed ellipsoid; all four original trigonometric base checks and 256 finite cell witnesses discharged",
+  "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.Affine.Seed2.strict_at",
+  "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoStrict.lean",
+  "source_sha256": "942a7e1b8d64a0f430fc7f5bf38fe6d2323f6d8eb325ecc1ff310a98a6143ca6",
+  "artifacts": {
+    "SeedAtlasSeedTwoStrict.olean": "402309fb3e889131209b05d583663e12c89b3a9b77ead97ad2ed3f032feec625",
+    "SeedAtlasSeedTwoStrict.olean.server": "4ae2290fccb1ba86375edea8ed8f22c69c3df0184d4f755fd5e1d068dfbab7db",
+    "SeedAtlasSeedTwoStrict.olean.private": "03e88d7400f3456a172a55582a045e8f5731151a2d3aec232b9fda2becaa915b",
+    "SeedAtlasSeedTwoStrict.ir.sig": "adee1d7515356a8ce30de9691691bfb2b919ea893bc7821d786e75397d4f3aca",
+    "SeedAtlasSeedTwoStrict.ir": "c6b5bec2051634632cb340515c55d3cfe1606b4fce9b2372f40d2ec830f6a1e6"
+  },
+  "setup_sha256": "de567b834f8282b6867d884d1dd06c0a8b28faee942a9ff5e89a709cdd9ff9a8",
+  "time": "wall=239.71 peak_KiB=2902244 exit=0\n",
+  "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.Affine.Seed2.strict_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_data_receipt": "seed2-3-physical-germs-and-seed2-source-data-kernel-20261206.json",
+  "cells": 256
+}

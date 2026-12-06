@@ -1,0 +1,81 @@
+{
+  "scope": "Actual source module checks for direct scalar budget, exact tight Jacobian finite rational entry checks and generic strong higher jets; independent audit + physical box/derivative binding pending. Not whole-ball C1.",
+  "modules": {
+    "SeedAtlasSeedTwoDirectBudget": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoDirectBudget.lean",
+      "source_sha256": "1f1aa1f10a9245a017b3ed7416e1d8238131d2e4adade5b1c9a276ec7c1f8858",
+      "artifacts": {
+        "SeedAtlasSeedTwoDirectBudget.olean": "126f5e4ee82a962a0d5773a09fbc6cdde45ce6342eb92d3e34730b8b1800c4ce",
+        "SeedAtlasSeedTwoDirectBudget.olean.server": "7e2279f6079b1a3030fdb2d4d6c645ae26dde9695139a6e7eb552bd6a02bba34",
+        "SeedAtlasSeedTwoDirectBudget.olean.private": "bf89fde653c12e9cf972df1fd81acacda534b2cbec5943b93709480aa77356c1",
+        "SeedAtlasSeedTwoDirectBudget.ir.sig": "53b1e75aaf7c82b6cc2014c32d3c7bd9cc372eac3805c03f240c0c5e804abcbd",
+        "SeedAtlasSeedTwoDirectBudget.ir": "36d5a89a757c6570ac65cc799ec035ae727de1102fdbd5965b0e3cc052b2555e"
+      },
+      "setup_sha256": "700e0655decdcf00b141028075bcb42e293ead834bc121fd46391a5fcb5c01e3",
+      "time": "wall=2.72 peak_KiB=1490016 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed2.direct_budget_passes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasSeedTwoDirectBoxData": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoDirectBoxData.lean",
+      "source_sha256": "5ca1782b3ffb825fbfda338bf7edb36be395ee82759ce1488df566f314f61481",
+      "artifacts": {
+        "SeedAtlasSeedTwoDirectBoxData.olean": "b8e84e0df3de292f34cfe7b7ba0fa5854bd8d738434135b44f61d128eaf3a463",
+        "SeedAtlasSeedTwoDirectBoxData.olean.server": "b1188b2be141fb2fc2d474b7800119abdfb7fd109d168bc5a4c542b160fa94d6",
+        "SeedAtlasSeedTwoDirectBoxData.olean.private": "816cd30b5a7768b6a61fa54cdb900c24ef5d40180b53fd0c116d55572687e718",
+        "SeedAtlasSeedTwoDirectBoxData.ir.sig": "5c796882259eea836b24b19b30cc161fc6715917064ab883d4c0e376e5ee6a0b",
+        "SeedAtlasSeedTwoDirectBoxData.ir": "64a269fd12c0dd969d5c2bd164a9589b2619f32879e693940f7e1281017f9206"
+      },
+      "setup_sha256": "7b1a68894812193f2cd3c1fd8496c1da628dbd4f707ee924bb3985d13ec5f49f",
+      "time": "wall=34.24 peak_KiB=2892880 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed2.DirectBox.ref_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed2.DirectBox.all_entries' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasSeedTwoDirectBoxRational": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoDirectBoxRational.lean",
+      "source_sha256": "15fbc098e27027a1446b002e38d1e48338c9b1d8e8fb7814e56cd443d4d26107",
+      "artifacts": {
+        "SeedAtlasSeedTwoDirectBoxRational.olean": "25fa0542daa0d9f0c554ee54b3bf9825324c3fe7553b1da0ad270b6b3d0ed113",
+        "SeedAtlasSeedTwoDirectBoxRational.olean.server": "57a29e49e647d37b40cbc04b06ab4654f6f1c566d6c2922038294a9782ce6d3a",
+        "SeedAtlasSeedTwoDirectBoxRational.olean.private": "5359f76ed792ade43ed8d64f48a71ffdbb8ba4416b092539282937f811e1696e",
+        "SeedAtlasSeedTwoDirectBoxRational.ir.sig": "7b78ded469a90a99f0f4d23e3e25dd1cedd7e556843f85098dce0a184ab342c1",
+        "SeedAtlasSeedTwoDirectBoxRational.ir": "25a06ac5943c34c035291a11124f6b8c17bcbb0f83e28290c26dacf2f375ec67"
+      },
+      "setup_sha256": "7177d243c7f650b13d9098f778734a24cfd17c1940be31a5c555e9793af513e5",
+      "time": "wall=4.36 peak_KiB=1632268 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed2.DirectBox.rational_entry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericHigherJetsStrong": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericHigherJetsStrong.lean",
+      "source_sha256": "007708dd4efcf5be88f4619d1fe2acb80eeab3e166f0e28c9cf6f2a54094b996",
+      "artifacts": {
+        "SeedAtlasGenericHigherJetsStrong.ir.sig": "c3f7c522f03cbb584bbbec997ae5948d3683fdb494885b5175cd777dc11b7a64",
+        "SeedAtlasGenericHigherJetsStrong.ir": "260cf08549f667a5e570c1f318543f10747679362646cea131673a97c8e521b6",
+        "SeedAtlasGenericHigherJetsStrong.olean.private": "9e5e0fb4d2ef796d65109de9cd3ffa773aeaf0ea0af25e4c9c5d350c417267f1",
+        "SeedAtlasGenericHigherJetsStrong.olean": "9af35c012ad17827090f4abcea761bfcc3d44087fbf70bd4f69ff2a31678bf10",
+        "SeedAtlasGenericHigherJetsStrong.olean.server": "a6915effb29afd2a45c6941c2dbc13760edee4fd8eeccdac341e37c679488aa6"
+      },
+      "setup_sha256": "c4ee3f8abaa5831f474a5363b13c56d9f1b6bcd47a23fee6cc9b30554930150c",
+      "time": "wall=7.23 peak_KiB=1606036 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.HigherJets.strong_fourth_at_center' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.HigherJets.strong_fifth_on_interval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

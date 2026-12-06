@@ -1,0 +1,85 @@
+{
+  "scope": "Actual conditional Seed2 C2 of all 24 original cap slots from 9 real T0 + 10 real leading T1; 5 opposite physical transfers, LocalMethod and 17 external chart bindings remain explicit",
+  "modules": {
+    "MUB6Joint.Mixed.Seed2C2Assembly": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Seed2C2Assembly.lean",
+      "receipt": {
+        "source_sha256": "5cc8d3c1398711dbebed4fdee669a1c4b399061a7e1ac21527404cb349195d95",
+        "setup_sha256": "c8b9880406758352238c6de8241e22c46d474ae73067d266b510dca769f50547",
+        "objects": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/Seed2C2Assembly.olean": "8bad24dcc661f252062ba6e6b3fad9ce01ba793e055c3e55976a017b9ffff963"
+        },
+        "log": "",
+        "time": "wall=302.77 peak_KiB=6818236 exit=0\n"
+      }
+    },
+    "MUB6Joint.Mixed.Seed2C2AssemblyAudit": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Seed2C2AssemblyAudit.lean",
+      "receipt": {
+        "source_sha256": "09bebb84fb6c20c06a22b744df40936fd7ebdc159f0204f265598727174a767b",
+        "setup_sha256": "9541bb374b24d62743ce0172b87aea8c6fcf19d2202f44d764dafc2e9db68824",
+        "objects": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/Seed2C2AssemblyAudit.olean": "cf8427a3f1cfc48b706746b706e1a3aac4069360bba1fd6be5e711d14a1124f5"
+        },
+        "log": "'MUB6Joint.Seed2C2Assembly.Audit.all_24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed2C2Assembly.Audit.accepts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "time": "wall=119.10 peak_KiB=6615232 exit=0\n"
+      }
+    }
+  },
+  "same_shell_anchor_setup_sha256": "6ac4aa401af48058322cc38488769de6f804771b3cd84a64af28cb18cb245739",
+  "t0": {
+    "1": 2428,
+    "2": 795,
+    "4": 501,
+    "5": 0,
+    "6": 228,
+    "8": 290,
+    "15": 3,
+    "16": 445,
+    "17": 457
+  },
+  "leading": {
+    "0": 5,
+    "3": 591,
+    "7": 795,
+    "9": 396,
+    "10": 391,
+    "12": 461,
+    "13": 6,
+    "14": 1,
+    "20": 2,
+    "22": 688
+  },
+  "opposite": {
+    "11": 5,
+    "18": 501,
+    "19": 0,
+    "21": 3,
+    "23": 461
+  },
+  "external_targets": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    228,
+    290,
+    391,
+    396,
+    445,
+    457,
+    461,
+    501,
+    591,
+    688,
+    795,
+    2428
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_log": "'MUB6Joint.Seed2C2Assembly.Audit.all_24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed2C2Assembly.Audit.accepts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

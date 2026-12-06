@@ -1,0 +1,27 @@
+{
+  "scope": "Complete actual source Seed 2 C1: exact publication theta, frame, P, U, r, n and positive orientation; no external analytic certificate premise. Independent consumer source_exact checked. Local Stage C/exclusion and global transfer still pending.",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "SeedTwoC1": {
+      "source_sha256": "46e0e97a9f39614b1884cdafccb9231d7b52aaedea3f01eb620f60b2794a8ca9",
+      "olean_sha256": "3af1a4cdd89e86a3db9bf08b24b335a6b5d27c5108938a53e15dd84a31fb9731",
+      "setup_sha256": "9e62b14df4a0c7a5264dce0c68f434352748424771511f72e744836e0d8db019",
+      "log": "Running as unit: qatlib-exec-2131213-a017c009.scope; invocation ID: 01825f1390894a3999885cba99e38cee\n'MUB6Joint.GenericSeedC1.Seed2.hC1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=342.32 peak_KiB=6911628 exit=0\n"
+    },
+    "SeedTwoC1Audit": {
+      "source_sha256": "85017fd4cdcc917ca532a8469b9cae7b366255ba195cf2dbe2faade3e93065d6",
+      "olean_sha256": "4c8676ee981dd2211ac9ca24f6f43b4df81c06f3bb4b57eacd6680616fe96a27",
+      "setup_sha256": "8a314684e0f01c2511e10a75e91a1a8f2a47b9e27ac58f754a41374f5dc152ac",
+      "log": "Running as unit: qatlib-exec-2153178-53781cc6.scope; invocation ID: ba2a4843393647a1b4b108e7f3909a0e\n'MUB6Joint.SeedTwoC1Audit.source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.23 peak_KiB=6989224 exit=0\n"
+    },
+    "source_data_sha256": "84226b61484a908349b42bb8ecaef943cb1423553ea53771f78a70474da92718"
+  },
+  "private_recovery": "seed2-exact-private-import-recovery-20261206.json",
+  "analytic_envelope": "seed2-direct-whole-ball-envelope-kernel-20261206.json"
+}

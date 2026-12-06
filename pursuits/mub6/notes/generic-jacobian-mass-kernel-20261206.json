@@ -1,0 +1,19 @@
+{
+  "status": "kernel_checked_generic_pointwise_to_operator",
+  "module": {
+    "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericJacobianMass",
+    "source_sha256": "be1fd90b812950419e503f1905d44b968982d45e66290fa71ecf7e8147100605",
+    "setup_sha256": "3191045028ae9efd48f18b8cf7610633252cd54a32af89bcb16c16edb522728a",
+    "objects": {
+      ".olean": "d1a1c6a84af2ab24cc021e2b04b916aca6a028c29b5204fc1db4141a7e07425a",
+      ".olean.server": "efe4a2db0fa553bc83b21c2bde2f64ac283ca58080924915bd25ed2f981b9d0b",
+      ".olean.private": "184606c720b535c07617b22283fa1875e88a7c7bee5168e8e950f2f13cbf5026",
+      ".ir.sig": "cd1f0e07bd3c5792f64f0540b874413b1b1afa1be707c698fdee2a9c57017403",
+      ".ir": "9e230a024c924486db225eeadec246848fa114f9942de0866744efcde481545e"
+    },
+    "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericJacobianMass.physical_entry_error_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericJacobianMass.physical_op_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "time": "wall=3.71 peak_KiB=1677160 exit=0\n"
+  },
+  "worker_candidate_sha256": "3a0849f887a6be3d6179da77648d4ab31234d9c4037caae14ae5907d5ca5cbad",
+  "scope": "Exact generic pointwise rational interval to physical Frobenius operator transport, no seed-specific premise discharged yet."
+}

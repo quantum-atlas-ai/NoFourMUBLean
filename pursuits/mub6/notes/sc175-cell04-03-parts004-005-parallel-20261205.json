@@ -1,0 +1,245 @@
+{
+  "scope": "SC175 Cell04_03, canonical PhysicalParts.Part004 and Part005. Part004 completes the depth-3 bin at T3_10/T4_1/T5_10 (suffix866 to suffix7003). Part005 checks branches 0 through 10 at the next bin T3_10/T4_1/T5_11. The cell aggregate and continuous window are outside this run.",
+  "baseline": "85f48979e4803ecc4e22dd403747caba73c092fe",
+  "archive": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "archive_project": "replay-snapshot/work/sc175-light-qa",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "working_directory": "Private materialization of sc175-light-qa. Copy each repository consumer into its module path before its named build.",
+  "command_prefix": [
+    "qatlib-env",
+    "--project",
+    ".",
+    "run",
+    "--no-prepare",
+    "--jobs",
+    "1",
+    "--lean-threads",
+    "1",
+    "--memory-budget",
+    "6GiB",
+    "--local-pool-cpu",
+    "4",
+    "--local-pool-mib",
+    "24576",
+    "--module-timeout",
+    "720",
+    "--stage-timeout",
+    "780",
+    "--",
+    "lake",
+    "build"
+  ],
+  "builds": [
+    {
+      "started": "2026-12-05T20:48:48.509590865+08:00",
+      "finished": "2026-12-05T20:51:39.864439340+08:00",
+      "elapsed_s": 171.34,
+      "user_s": 206.86,
+      "system_s": 17.97,
+      "peak_rss_kib_gnu_time": 1351796,
+      "exit_code": 0,
+      "admission": {
+        "mode": "local",
+        "cold_or_rebuild_modules": 1,
+        "warm_modules": 33,
+        "reverse_invalidated_modules": 0,
+        "unresolved_imports": [],
+        "reasons": []
+      },
+      "target": "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part004",
+      "source_sha256": "413d2ee9036e07ca56d8ddbdcafbbdb260ad6bc528b594e3a7673eab45584bce",
+      "lake_olean_artifact": "64850f16fc3ddecd.olean",
+      "olean_sha256": "cf89154d509fd742787df0170a49dfebd9c56f88c32c0d1a874ae3940c6b3542",
+      "trace_sha256": "35ed9643366250ddd09f1ef2fe018676465bd93c515c02323edd38e4f11459ee"
+    },
+    {
+      "started": "2026-12-05T20:51:51.750371628+08:00",
+      "finished": "2026-12-05T20:52:04.994747207+08:00",
+      "elapsed_s": 13.23,
+      "user_s": 10.91,
+      "system_s": 0.88,
+      "peak_rss_kib_gnu_time": 782056,
+      "exit_code": 0,
+      "admission": {
+        "mode": "local",
+        "cold_or_rebuild_modules": 1,
+        "warm_modules": 34,
+        "reverse_invalidated_modules": 0,
+        "unresolved_imports": [],
+        "reasons": []
+      },
+      "target": "KernelAtlas.SC175Replay.Cell04_03Part004Audit",
+      "source_sha256": "1e36eb737d7ecea819cd6515deb8bb88ad2d2c6f86b4080c5a2c28396c3f36ad",
+      "lake_olean_artifact": "7dc62a7a068fe4f6.olean",
+      "olean_sha256": "71b6f3d98c4b10c29d4e1ab1cce532470fd338a3fae6d8a9a1b1d5f426b2b429",
+      "trace_sha256": "1afd27f3be4bfb88e3186e1b4d26a108d4051bb83a48518b48c5ae74872049a4"
+    },
+    {
+      "started": "2026-12-05T20:52:17.617965496+08:00",
+      "finished": "2026-12-05T20:55:16.569411838+08:00",
+      "elapsed_s": 178.94,
+      "user_s": 215.35,
+      "system_s": 20.74,
+      "peak_rss_kib_gnu_time": 1284168,
+      "exit_code": 0,
+      "admission": {
+        "mode": "local",
+        "cold_or_rebuild_modules": 1,
+        "warm_modules": 34,
+        "reverse_invalidated_modules": 0,
+        "unresolved_imports": [],
+        "reasons": []
+      },
+      "target": "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part005",
+      "source_sha256": "d373b8d759e2b68867725570e87cefa5fb02874a03dd026f1394651c8065a357",
+      "lake_olean_artifact": "ff6048502b2a4935.olean",
+      "olean_sha256": "21c0e12513311621577775f102b3551b2c47ed7a0065e6938811c665ef42ba53",
+      "trace_sha256": "f0ce8647c457cce3e5bcd1bf9145347726937b3c2bf991318d12f8b32c8a5e05"
+    },
+    {
+      "started": "2026-12-05T20:55:24.456013226+08:00",
+      "finished": "2026-12-05T20:55:37.203819081+08:00",
+      "elapsed_s": 12.36,
+      "user_s": 10.84,
+      "system_s": 0.8,
+      "peak_rss_kib_gnu_time": 782140,
+      "exit_code": 0,
+      "admission": {
+        "mode": "local",
+        "cold_or_rebuild_modules": 1,
+        "warm_modules": 35,
+        "reverse_invalidated_modules": 0,
+        "unresolved_imports": [],
+        "reasons": []
+      },
+      "target": "KernelAtlas.SC175Replay.Cell04_03Part005Audit",
+      "source_sha256": "d6ead6ad599d742ae1bc4daeeb3eb5a47c46b8242f24e5b9a6d2943710373024",
+      "lake_olean_artifact": "0cd0c565ef875c67.olean",
+      "olean_sha256": "fd01ddb4770ccee873b9ac74bac1d42fdb8dfe6c677a93adfbf1202436c7de3c",
+      "trace_sha256": "b0e62066e329ba07a7da608b5dc8446ea03aeb22556927e24d592f2427c3dd5b"
+    }
+  ],
+  "imports": {
+    "consumer_actual_part004_olean_sha256": "cf89154d509fd742787df0170a49dfebd9c56f88c32c0d1a874ae3940c6b3542",
+    "project_sources_archive_identical_including_targets": 35,
+    "part004_actual_olean_sha256_from_lake_setup": {
+      "KernelAtlas.Pack": "c8e6889e4f5d3c8c15fbccd38d0f9edc343429f58fdc14676c8ed96dedeebe59",
+      "KernelAtlas.SC175Replay.Data": "4478223cdb4bbb72709b80f5078fe58476638be51b3e8f758a8d36828b69378a",
+      "KernelAtlas.SC175Replay.Numerics": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256",
+      "KernelAtlas.X.SC175.HintData.Cell04_03": "7232dc36223f56fe5a2f21559825a84262965f429d72edbfc9a43c706bb45137",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Base": "8ae13b2b85f0f1b70e859e4859722d091f821ebcac0ba32891123d22ba66c1bd",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part000": "5f8bbebbac8b9b092b312b1d91b77605cb3d57b970f05ed3081c543d50c6ed73",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part001": "f629b5b35f911e4a2c1b8b8a75e9a5e505e53149abcf062c401faa93b2d73ff9",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part002": "f58134b2f21a3f1db68985710c235b1a7f2f221411bcf0d27c8430cbbd4843a5",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part003": "ac7ad84887125eb85ff373141218469d3a02b6d711ea0fc41561cdbb67ab6206",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part004": "72c08ba145694b3cd62869e513da3841c223758e98174df1ea87a864c2c3789c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part005": "ac75ecdcddf3ffd4b8d23c6aa2d4a1bb0d4f386097a8242823d7a2cc2bcea34a",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part006": "49107b15ac79061bcc3f5972084548da449d5c5e061a8e1600f922abfd5de5e4",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part007": "fa69f4ada7b8039eb4f84ee4a8e87626fc30bddc8cd0eee8107b439d9950cd21",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part008": "71f1cec1a5f80f4f6a43831ae1c4fd29de425dd7c568838a4061b2102c714708",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part009": "d2c3681c0299144a4a43c1bf96d6359d58e0343bc5a47620ca69ee5954e88af8",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part010": "5ac1e191d7293204ea4c3405c0feae6a0d8d96fd2f09b2581d2f0ce9b8e7ca57",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part011": "8dcc5920215332489bbda69b6c8cb9e5beb3812a31f95d4b0cf7b27c8116072f",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part012": "9f2950cb4265ac5776efadda15f18b52cd5c7cba03f88f511fdbadd4518ae31c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part013": "1f0a8ec4cd0fd098350bac371192adb5c0ba944d87b933caa93aa99b5b723a12",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part014": "076410a79b71e3098110d458aa62382458222eff8560fb2fd5a8ad12ac4fcbe5",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part015": "8416f90cf235b31405cc02f6c9bdcbdac0e9516e9f21ad218fe838f87f9eece4",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part016": "92376af36a0eed714089de3d3d3e235d371ddcc66124eba3296314ed68188cf9",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part017": "288a7852b0563aa43fc45c424917f9848335900f35fc53517539d57a756c306c",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part018": "b8dacfbc2bd8429e6b82c208bda7a51cb75d064d244cdd69612d982ce50052a0",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part019": "c27804402e23fd68bf2f5091ad11283be4f2f16c802f5d7f0c93aefa4fb5b2a3",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part020": "a6a41588fbdd70186c5b303c61a6abb1874b16ac282bc748d0ec4bc6e5b42da8",
+      "KernelAtlas.X.SC175.HintParts.Cell04_03.Part021": "c67e5f37b606136d661c39b8546d322959715106e65e46c023e8580174607262",
+      "KernelAtlas.X.SC175.PackedSteps": "b9be7f8c54222c318615f603e9471020f42ce4cc527bbd2d953a5f0eacc6893b",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part000": "57caebcff5c7df8a8e29adc74f510a25d5946de125712d4cd1c579f6b9eaf784",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part001": "014e038914cb73093064f78f8f36179e6c729e626a800b72d4c7bd91664d6e9b",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part002": "1094ddb1b79eceaad9d92dd0b7a5ecce57cc23ee35c0eaf3fb7890d410b72ec7",
+      "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part003": "4f87cabf24fe427b0241c0c77e358606f7ae330622c14d5c891bb1b11e50ee95",
+      "KernelAtlas.X.SC175.ReplaySteps": "a893d904e8fc7c6de8c001c1270480399f329ff56dc744a0f7a78ef49fbc6c43"
+    },
+    "part005_actual_imports": {
+      "sha256_identical_to_part004_for_all_common_imports": true,
+      "additional_import": "KernelAtlas.X.SC175.PhysicalParts.Cell04_03.Part004",
+      "additional_import_olean_sha256": "cf89154d509fd742787df0170a49dfebd9c56f88c32c0d1a874ae3940c6b3542"
+    },
+    "consumer_actual_part005_olean_sha256": "21c0e12513311621577775f102b3551b2c47ed7a0065e6938811c665ef42ba53"
+  },
+  "consumers": [
+    {
+      "module": "KernelAtlas.SC175Replay.Cell04_03Part004Audit",
+      "source": "pursuits/mub6/formalization/sc175-cover-20261205/KernelAtlas/SC175Replay/Cell04_03Part004Audit.lean",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.Replay04_03.bin_10_1_10_checked",
+      "applied_theorem": "NoFourMUBs.KernelAtlas.X.SC175.Replay04_03.ok_root_10_1_10",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "KernelAtlas.SC175Replay.Cell04_03Part005Audit",
+      "source": "pursuits/mub6/formalization/sc175-cover-20261205/KernelAtlas/SC175Replay/Cell04_03Part005Audit.lean",
+      "theorem": "NoFourMUBs.KernelAtlas.X.SC175.Replay04_03.bin_10_1_11_branch_10_checked",
+      "applied_theorem": "NoFourMUBs.KernelAtlas.X.SC175.Replay04_03.ok_root_10_1_11_b10",
+      "axioms": [
+        "propext"
+      ],
+      "additional_audits": "ok_root_10_1_11_b0 through ok_root_10_1_11_b9 satisfy the same three-axiom whitelist."
+    }
+  ],
+  "resource_enforcement": {
+    "pool_reservation_per_job": {
+      "cpu": 1,
+      "memory_mib": 6144
+    },
+    "observed_lean_compiler_flags": [
+      "-j1",
+      "-M6144"
+    ],
+    "observed_lean_num_threads": 1,
+    "observed_part005_cgroup": "/system.slice/system-herdr.slice/herdr@agony.service",
+    "dedicated_per_job_cgroup": false,
+    "cpu_affinity": "0-47",
+    "os_rlimit_as_rss_cpu": "unlimited",
+    "xdg_runtime_dir": "unset",
+    "scope": "Pool admission and compiler-level bounds; no dedicated OS CPU quota or per-job process-tree memory cap was observed."
+  },
+  "parallel_compiler_samples": [
+    {
+      "time": "2026-12-05T20:53:15.192574+08:00",
+      "processes": [
+        {
+          "pid": 552819,
+          "lane": "sc175",
+          "module_source": "Part005.lean",
+          "state": "S",
+          "cpu_ticks": 4821
+        },
+        {
+          "pid": 554659,
+          "lane": "seed1",
+          "module_source": "Row455.lean",
+          "state": "S",
+          "cpu_ticks": 46
+        }
+      ]
+    },
+    {
+      "time": "2026-12-05T20:53:29.363462+08:00",
+      "processes": [
+        {
+          "pid": 552819,
+          "lane": "sc175",
+          "module_source": "Part005.lean",
+          "state": "S",
+          "cpu_ticks": 6232
+        },
+        {
+          "pid": 554659,
+          "lane": "seed1",
+          "module_source": "Row455.lean",
+          "state": "S",
+          "cpu_ticks": 64
+        }
+      ]
+    }
+  ]
+}

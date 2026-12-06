@@ -1,0 +1,43 @@
+{
+  "scope": "Generic physical sign persistence at arbitrary closed-ball radius and strict discriminant >0, and exact chart continuity/coordinate/error bridge. No seed-specific strictness or actual analytic inputs asserted.",
+  "modules": {
+    "SeedAtlasGenericSigns": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericSigns.lean",
+      "source_sha256": "330cc53b8ee7ddd5aa07b9293f6edca5830ea6315f714730bfaceba35cf7282d",
+      "artifacts": {
+        "SeedAtlasGenericSigns.olean": "ffd2e109c789ea41e80cea92e87a55adadfb7cbfb39bf6a83dbc3f1ad7f47b71",
+        "SeedAtlasGenericSigns.olean.server": "7a4bb40758ffbe0cfe4bf3fdfbe3ec835b7c6ec925754ee6e283fa7be982ed7a",
+        "SeedAtlasGenericSigns.olean.private": "d26164d8ae48e92c046102a02617c5e26b7c7ce3662654449c449d6c00a7db9f",
+        "SeedAtlasGenericSigns.ir.sig": "17b2432cf4457d264f13996bd661343a70b90dfa838c8ec0934a36fa981300b7",
+        "SeedAtlasGenericSigns.ir": "cf71ee2e132e64c2bc7919defb4bf534d59d8e37e97f814894759553dfe14146"
+      },
+      "setup_sha256": "9f508d475c01763d0dba99441910451e76e58cc9da40e80c9324940cf9e0aa8e",
+      "time": "wall=12.75 peak_KiB=1663032 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericSigns.physical_signatures' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericSigns.physical_representative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericSigns.physical_signatures: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericSigns.physical_representative: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGenericEnclosureBridge": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericEnclosureBridge.lean",
+      "source_sha256": "1a89312f058ccc6278c827729ec65e47f68d56d67578d975484f280992fb3c90",
+      "artifacts": {
+        "SeedAtlasGenericEnclosureBridge.olean": "d3e267ceee7782c5c655fb5f7540c61680436a6a5fae39a8a5197ac90b6fa423",
+        "SeedAtlasGenericEnclosureBridge.olean.server": "d73f5d98051f5df8ba5f35c1456816ab2ac6037c8112feb3cd098b641d856d3e",
+        "SeedAtlasGenericEnclosureBridge.olean.private": "0002f4bf918f0b99c9c4667d6a66a6505bde312bcb7ebbea5b11dc6ba5f6496c",
+        "SeedAtlasGenericEnclosureBridge.ir.sig": "77c3f3f0c4a1250d12006b7ea6ba9d50ead1328ce79183edf6e368466995436f",
+        "SeedAtlasGenericEnclosureBridge.ir": "da7723924ede767eac8d8e8173babe96034403f8bdc960cfcb1a453dbb194af6"
+      },
+      "setup_sha256": "4bfa52e37419a75266f3829ce897000137b00ae0e4ff0b85da742c18ac1fbf0b",
+      "time": "wall=6.53 peak_KiB=1676652 exit=0\n",
+      "log": "QatlibOpenQuestions.MUB6.SeedAtlas.GenericEnclosureBridge.chart_continuousOn_closedBall: [propext,\n Classical.choice,\n Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericEnclosureBridge.chart_error_norm: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericEnclosureBridge.sourceAngles_sourcePoint: [propext,\n Classical.choice,\n Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericEnclosureBridge.sourcePoint_mem_closedBall: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

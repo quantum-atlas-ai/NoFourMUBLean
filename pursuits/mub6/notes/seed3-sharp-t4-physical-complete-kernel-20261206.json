@@ -1,0 +1,1893 @@
+{
+  "scope": "actual original T4 true projected operator bound, all7680 ordered columns using verified symmetry",
+  "module_count": 86,
+  "entries": 7680,
+  "canonical": 1050,
+  "transported": 6630,
+  "generic_symmetry_object_sha256": "f49ae06062d054aa93d9d6e5bab788ce0df10939c5c56edb50b3fd40220dbbe6",
+  "terminal": "MUB6Joint.Seed3SharpActual.T4.Physical.true_projected_bound",
+  "modules": {
+    "T4Check": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Check",
+      "source_sha256": "b27867a16453c3372932339e95c5f75f4a57850ae99e037040fd6518e17db79d",
+      "deps": [],
+      "identity": {
+        "source": "b27867a16453c3372932339e95c5f75f4a57850ae99e037040fd6518e17db79d",
+        "setup": "c67de25ee72228419538ffde6d1b7c8186e31f468afa8e6f5978c57a99c7385b",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {}
+      },
+      "object": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.19 peak_KiB=3135548 exit=0\n",
+      "actual_return": 0
+    },
+    "T4SymStep": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.SymStep",
+      "source_sha256": "c215d69f5e64973cf13628d7212f37899cbdae4c0c705bd382b2b0e91bea0681",
+      "deps": [
+        "T4Check"
+      ],
+      "identity": {
+        "source": "c215d69f5e64973cf13628d7212f37899cbdae4c0c705bd382b2b0e91bea0681",
+        "setup": "7b8485795f2aa944e057908edfb29821d7dc746b87df91abb8ca18bb14c2f874",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.21 peak_KiB=3324124 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym000": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym000",
+      "source_sha256": "90ac13f8f4a7ba4f07e5ce1b5dfa26486a3b9a58172807fe2fab1cf835723ec3",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "90ac13f8f4a7ba4f07e5ce1b5dfa26486a3b9a58172807fe2fab1cf835723ec3",
+        "setup": "2586992647e6eb793a1e7bfb6d2b43e73c6e7c466f5c402f24fc94e7b471da84",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "334518709ccf83e56eee7c645ac4578f71aabe6fbf45ec91c3bfe34c5c18c647",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.05 peak_KiB=3143816 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym001": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym001",
+      "source_sha256": "7a635bd1b39014ff8b56eb22b6e83e1789e7bbc2ac359106f35adc4831e75e74",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "7a635bd1b39014ff8b56eb22b6e83e1789e7bbc2ac359106f35adc4831e75e74",
+        "setup": "6b78f1d06237e668df3af183f81a624a08404a396e86b03446697c4bb0090874",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "69e48d3759c5eb57a4f3c259a96972eaddee21215ea59a371d6c963749ca0486",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.81 peak_KiB=3154608 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym002": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym002",
+      "source_sha256": "e8dbd5c474a3795c5e55f435744e4bfaeca3f35f2934beb2f245db62c2f790a4",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "e8dbd5c474a3795c5e55f435744e4bfaeca3f35f2934beb2f245db62c2f790a4",
+        "setup": "6429c54de15adb54a06314b26d2e3e95df7a8743c24b7e45bf9739ee28c3b4cf",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "3615783162dd1e6a115620c9c0ffe7b6b75a8d5233d5b0494746980a21074bec",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.44 peak_KiB=3181012 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym003": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym003",
+      "source_sha256": "f30aa7557def276dba86fc3c3271f98b4f1f7170933aa813d3d762a45a689fa9",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f30aa7557def276dba86fc3c3271f98b4f1f7170933aa813d3d762a45a689fa9",
+        "setup": "b5fee697ca1677dd02e75c56c455e7eee0f5d26d042703df6d58f7b235f283b8",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "03f65182849009b3e4d711e0642927716dc044bf74f51ddda6c996241c456824",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.48 peak_KiB=3194896 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym004": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym004",
+      "source_sha256": "b289d125fbb8e192c0091f7057894689556e8b407e1f71d2f756acdf0d175e4e",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "b289d125fbb8e192c0091f7057894689556e8b407e1f71d2f756acdf0d175e4e",
+        "setup": "ca271294d3100c95284f698d76c5e785c807edde11cb696f2572782daeae6ac7",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "49664857f69ddd3d8d2af614acc193e8f5936dca66a5fb5e7991e9b60b4a8902",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.98 peak_KiB=3163428 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym005": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym005",
+      "source_sha256": "0b62fdb6e05d215990576cd7989b0163c7744cf9bd343ddae84b919ad8aa4bce",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "0b62fdb6e05d215990576cd7989b0163c7744cf9bd343ddae84b919ad8aa4bce",
+        "setup": "9912841c287617aa2a88d18c4090edfe37f47eecc977338426098975f72d2d9a",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "50a580b5d583ceb0fdd2dd9233548d5c6748f3fcb42d3445b9c694a4fd4bbf15",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.12 peak_KiB=3166580 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym006": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym006",
+      "source_sha256": "1c52feac61a3e2fc62f2a1b6988bde4675bfa3a6940dbe23be8e2cc9639ccb7b",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "1c52feac61a3e2fc62f2a1b6988bde4675bfa3a6940dbe23be8e2cc9639ccb7b",
+        "setup": "6e28a0329b53a2e7079aefe9f97b6bb25e9a9274693884e5e6e64f857661c4c8",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "b3d414116f80ccd6981ad2610b2fce88f18022e917ca007b7d0d19f02f0d809b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.37 peak_KiB=3189144 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym007": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym007",
+      "source_sha256": "e9423f249dfd5ffc40919b37d2e1992d172f6cb57986d3855a4744089dd50072",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "e9423f249dfd5ffc40919b37d2e1992d172f6cb57986d3855a4744089dd50072",
+        "setup": "fffb1570b7222babc5f935fd64fb6e02fa9968bea619d66209b8d7394894adc9",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "0ec0e635028ce99b72f8ae13cc917992e4a571c6a22706c9eea9e8a1e9868be2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.91 peak_KiB=3213016 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym008": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym008",
+      "source_sha256": "c9465d1b977219a6b20b6e83edda709823a6c61d539f066b19cd9498f6866dbb",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "c9465d1b977219a6b20b6e83edda709823a6c61d539f066b19cd9498f6866dbb",
+        "setup": "217c63ab8b8394dd97af57575ae0b468d5b1d7167a922b7767c6e5776e6b8daf",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "7fcd410c4b63ce9f7becb67b1ce72e2edaa4eeda23c0b2405ac30177677d373f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.14 peak_KiB=3173304 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym009": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym009",
+      "source_sha256": "10c9c2b8064fdb177d6d947bce4f6b00cec7f6a2bc7a8261b1da1e516f2ac77f",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "10c9c2b8064fdb177d6d947bce4f6b00cec7f6a2bc7a8261b1da1e516f2ac77f",
+        "setup": "e086f6fc6cb2cfb19ba84af38022733d2495efdbe886ac59908f1f523d587630",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "f7a37eae7a6ae8df3e55bcaf3926183cb5a571d0e2097cd58e41c135b922791f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.91 peak_KiB=3192380 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym010": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym010",
+      "source_sha256": "f4ccbff75a46d2e005ed3c0d96dd8a9dc95e505b8045c976b9d23443fbe90be7",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f4ccbff75a46d2e005ed3c0d96dd8a9dc95e505b8045c976b9d23443fbe90be7",
+        "setup": "f7f7a0149bfd29aafdbc1bf05c524209fcdaabd85d524c1d0a0a8a72a943f3e0",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "94d3f04ec3031a46c79976207cdfc6a0c12b76df4514d85f3debffd906b39fe7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.65 peak_KiB=3196644 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym011": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym011",
+      "source_sha256": "b33f5dd61ba7e1eed43e1c5c8cdbba8c29bcef949281cb9c03c8c300714786ce",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "b33f5dd61ba7e1eed43e1c5c8cdbba8c29bcef949281cb9c03c8c300714786ce",
+        "setup": "76eb9861abdc9607beaf73827bc4608fe81645ef62294fc998df33c7991b5922",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "94c78cd8ae34447170e75423950dca97d1633db632782422071025d73f85a704",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.05 peak_KiB=3222076 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym012": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym012",
+      "source_sha256": "d7c70a2dbbb05212a0b132636102e88fc5e2bce8bf3e4c5100ef244a0253a722",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "d7c70a2dbbb05212a0b132636102e88fc5e2bce8bf3e4c5100ef244a0253a722",
+        "setup": "eebe9d0624ec7e670bd524e828cb53ce04a094e57d16785f74ce1167e411f219",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "e9413c7c68fc5746bfe4c0b1ae784db7e19df5fc2cf1271a117f673f5e4382e8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=20.14 peak_KiB=3182324 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym013": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym013",
+      "source_sha256": "be8f9ab95d0ef4d67ef772d4fa1eb7a6b7c87cbae0dff9ac708572d1e0838a70",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "be8f9ab95d0ef4d67ef772d4fa1eb7a6b7c87cbae0dff9ac708572d1e0838a70",
+        "setup": "6f600e2f58625ae80287dc21e71000d635d38b26230f42093344936ed88a8641",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "9ff1038db25508dd0152bc606512ce007a37768d57c4314836f9a934982dc887",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.40 peak_KiB=3213480 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym014": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym014",
+      "source_sha256": "ac87ead75854ae80ab1cdb0cda46c5ccccd553a7692461a19814d28c6b8dcb8d",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "ac87ead75854ae80ab1cdb0cda46c5ccccd553a7692461a19814d28c6b8dcb8d",
+        "setup": "59a347bd97c85674a0bf804f45af9d54d4399281dc7a1b30cd5699e3afeece29",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "030d000952fe101ca676c20f7bc31347d0050f43c6dcf6def0d485e78e4527fd",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.47 peak_KiB=3239316 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym015": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym015",
+      "source_sha256": "e28825ad94080cec366e82702fbeec83510e09467cd4e6a1eef25295804b61fd",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "e28825ad94080cec366e82702fbeec83510e09467cd4e6a1eef25295804b61fd",
+        "setup": "b72b65a03b44b81a22b0d75dd75125a75375ffd6292c43c96f3526331d0aab71",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "174155363499252f6ebf29eca8c8f6857870ffe02f1a8ad9bd33816c8c706dee",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.67 peak_KiB=3240732 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym100": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym100",
+      "source_sha256": "bdc2250e3fa97d592bca759f0da8ece5d3077c7e78731b32ee5b340cf41d3dc0",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "bdc2250e3fa97d592bca759f0da8ece5d3077c7e78731b32ee5b340cf41d3dc0",
+        "setup": "e5a01037694353a233a7690a55061bc0c2198b677ea3b381b838962211c2b0e6",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "07b77fd7632af6b2bc4fdc189cf3c116a49579ac949ee19e98d3db86c59909b4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.35 peak_KiB=3143160 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym101": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym101",
+      "source_sha256": "4ed9b0cea5bc4c67c74f86be31eb21df388f73201d042823f4d20080fc8ece51",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "4ed9b0cea5bc4c67c74f86be31eb21df388f73201d042823f4d20080fc8ece51",
+        "setup": "114c986285f34af3dcc71454e9534ef4f7440424b19b529db403c6a385914285",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "be7fb51f2a69bd4c106d3cbc12f924be714892c49926476f0e21f8a04f6bb6b1",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.07 peak_KiB=3140764 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym102": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym102",
+      "source_sha256": "afd43a47605c2fdd9424c2f9c1ae053bfb7891ae2effbea4b530783db20c229f",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "afd43a47605c2fdd9424c2f9c1ae053bfb7891ae2effbea4b530783db20c229f",
+        "setup": "114cd89497aeaf1a8e97bb1cf010e9cb7b9e464bd3b014703b940bc9a031ab50",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "86980e38ed822fc9297d7eeadc79f267d8ed438be40cc2b584dcd7e46e09fef0",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.33 peak_KiB=3158192 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym103": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym103",
+      "source_sha256": "f643d665eb0c56eb7779d7841322e21c0e5347fc7325d9016a108d7f1d810654",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f643d665eb0c56eb7779d7841322e21c0e5347fc7325d9016a108d7f1d810654",
+        "setup": "3f2a9885aad24653a45b0bfa75970fccfd1e3ddc6659a8b0d965eab93219595c",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "71f99ed6b169ac3dab8aa5ab01ba15337422b05cdf4d23c3c70b761aaafd9fac",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.22 peak_KiB=3159216 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym104": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym104",
+      "source_sha256": "e9891b2ec6b8caf5aed3f0d343d66949c9c424ddfe5d92d1933caa33a71e1bbf",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "e9891b2ec6b8caf5aed3f0d343d66949c9c424ddfe5d92d1933caa33a71e1bbf",
+        "setup": "e50249fbb3165e4a0b42c96513e9e7d53b4114544a4405e5db264e1c7d0ce0da",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "88ee5b5e557460bcfb8301a76d67558f1964ef3eb42ddfd2d44f652c78e0c918",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.92 peak_KiB=3167252 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym105": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym105",
+      "source_sha256": "f3f5d77d94fd52550d95f4821ba54acc3812a3cf69242ef88f97e667ca1bbbb4",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f3f5d77d94fd52550d95f4821ba54acc3812a3cf69242ef88f97e667ca1bbbb4",
+        "setup": "0224d08b697a6e2c389050e9c21bf473eee3d4373a5c05d07db62541044ee77e",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "ce2629e22527d3d3831b319532c1e5f412efce4fc3f0e33cbf41b64e79052b97",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.10 peak_KiB=3177856 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym106": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym106",
+      "source_sha256": "6bce319fd55b69460924762f2effbbec56c4133d108fe25e40a479e67ff18979",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "6bce319fd55b69460924762f2effbbec56c4133d108fe25e40a479e67ff18979",
+        "setup": "c9abf9b6487af359ab489bef6cb781b46c3e18bd0d55bbd351433ddb69499730",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "cec375e6db5602c80c1afe99f655c16fbfeff584602a2a2866391f5a2f7da3f1",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.03 peak_KiB=3170200 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym107": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym107",
+      "source_sha256": "6f521b49bdb4ab6949545319f2bd60c34300e64c243bc706ea049375962c4502",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "6f521b49bdb4ab6949545319f2bd60c34300e64c243bc706ea049375962c4502",
+        "setup": "b0cbe1a066518ebcd60899cadf983e547f43e6bcd20fa21a7f70a3b87ba5e853",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "30fab780a7377d6b2b328ebc6c0744b1b43fe96bc39d5607f27b2094c261f0ff",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.13 peak_KiB=3182508 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym108": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym108",
+      "source_sha256": "01a80b98bcb8b0433edb0d9467701518d4bd5a3fa52f80c3fdc000d861413a56",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "01a80b98bcb8b0433edb0d9467701518d4bd5a3fa52f80c3fdc000d861413a56",
+        "setup": "114016e0d9fbf7ea1b5e7cc0aac10d0af818f0f584554d8f509eb10eec40d479",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "e39e8e117a157c2d818aa77957a94dcec6c040fab62f0ceecbb4bfab5b034639",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.60 peak_KiB=3196600 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym109": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym109",
+      "source_sha256": "5fedf07e02686d6f908678b47e3bb4eb2f709da840aeb6bbc8e1f28df1b3641e",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "5fedf07e02686d6f908678b47e3bb4eb2f709da840aeb6bbc8e1f28df1b3641e",
+        "setup": "3b52e6f9497b095b46d87a773b617861eab64fd8f6142f04a74eba0f5c1989f8",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "d6bb374b449217c3bbb169f9493abfa8b17ec9ba61f2bc2ed15b350555186342",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.87 peak_KiB=3195380 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym110": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym110",
+      "source_sha256": "5bfd51bc577c16c9858e7bd1b7e6e8a198a77a847f6a0a19d9dc0e1e25a39f48",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "5bfd51bc577c16c9858e7bd1b7e6e8a198a77a847f6a0a19d9dc0e1e25a39f48",
+        "setup": "760d684e8349c6f21c6dace5fdc4094bb7bf81913fe732e4d55313b376f5cbc1",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "aa2704eb6d290a0a917c346fe98ee9b4569b388bcf688d01d6cb6b653ff4819f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.26 peak_KiB=3224404 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym111": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym111",
+      "source_sha256": "cc28c339342a7984aa654d79b4c694f5a84866aac6e1b91595ecfbc6687bd9e6",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "cc28c339342a7984aa654d79b4c694f5a84866aac6e1b91595ecfbc6687bd9e6",
+        "setup": "4a8df79ae1d43efbe4fe48d976b320be3317eaf79baa8ba57abe3ac5988758e3",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "377eab8d76d33311a8b1a22ff7b22f2b470f2279cecfb1e42bab48b147721390",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.32 peak_KiB=3227604 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym112": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym112",
+      "source_sha256": "6472540c60ddd949029d6ef8e29cbb2ba1ea69b893fe797994243193f521ce3a",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "6472540c60ddd949029d6ef8e29cbb2ba1ea69b893fe797994243193f521ce3a",
+        "setup": "08709617ce27fec2121cd4b6e68dd3f98baeb464f08ef6c7c1df1a9580e7346f",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "ddd7238319c722358c245ce648f39e382960d6f46d576804734343b0ebbff351",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=8.06 peak_KiB=3228380 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym113": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym113",
+      "source_sha256": "7992f62cdd44fffcae38a34363959ce67a3fd3dee7d6f2d18571193a3ba895f7",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "7992f62cdd44fffcae38a34363959ce67a3fd3dee7d6f2d18571193a3ba895f7",
+        "setup": "64d46ef64a62e6abc6f9dc7898c4f5bb6fe732f9dcc183d71e40a0a191924a3a",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "bbd76458e37c8121667c1be30b47d745e3f48e09a49899da707aff75f2c665c2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.15 peak_KiB=3240124 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym114": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym114",
+      "source_sha256": "c451cb38ee9d0081af6509f795bfc9d0e93d87f2393bd44668730006277c9c17",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "c451cb38ee9d0081af6509f795bfc9d0e93d87f2393bd44668730006277c9c17",
+        "setup": "4cc98a2592726aaec5ae54d736bd8b1030e8a9a843248df1a18021ccbbc368f0",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "f9153fb436b0813bf8e66b7513aec70659184de8f69200764f3c273ef04c4ffb",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.20 peak_KiB=3227644 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym115": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym115",
+      "source_sha256": "f5b1b2281708c3ba5f66dc4ccc403d9258dcf335920465178587b601e484a776",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f5b1b2281708c3ba5f66dc4ccc403d9258dcf335920465178587b601e484a776",
+        "setup": "65c9830a183e0da60dbdfbc83c5a8ac0794299e447bebbfc57a97c979bbde8ed",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "94c527a258b8688cfe3270e5fc9b8acb63e850a01896caaeb92e0bda00b2e3f6",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.33 peak_KiB=3237756 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym200": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym200",
+      "source_sha256": "af967b454052c0ffd9f96e869e674ad673b57307f87d4bf0a6989b1909ec2cae",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "af967b454052c0ffd9f96e869e674ad673b57307f87d4bf0a6989b1909ec2cae",
+        "setup": "e9b8ef202f908baffce340a3cdbef6db03e6b3606b1f16ecd4b0187afd5136fc",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "13816ef1aee4ca847604c705a54e1c8c6a74a0f5ca99343adc2529c9a398f5d7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.26 peak_KiB=3134104 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym201": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym201",
+      "source_sha256": "cc91a0134721b6ea5721634334c46c7236cd70a9474ddaf182d185ed4de0de1c",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "cc91a0134721b6ea5721634334c46c7236cd70a9474ddaf182d185ed4de0de1c",
+        "setup": "f47ec25da5f138b22d6893e6c81cc1cdc9a04bd918ae0ebffd94c8b9abf6724c",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "17cdf6ffbbceab54d4a6065afeebc5f97d5e250b6d6e225ccc998cf32737360c",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.90 peak_KiB=3139392 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym202": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym202",
+      "source_sha256": "224dc9a2582124323cb984d41103559d925d87443a2e8afeb53f2c48c29fc806",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "224dc9a2582124323cb984d41103559d925d87443a2e8afeb53f2c48c29fc806",
+        "setup": "7d7c49853eb0f20f5f82e6cbcb22c7cc7af44ba21ebdbd5c154ed8cf02e3e6b4",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "5c47084b8e08d4f089ce7d8914dab8e1ed2bdc6aec5ceb34b0a74fce2f744639",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.20 peak_KiB=3149648 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym203": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym203",
+      "source_sha256": "051f570078a00ec4d307d43c73354b175bedf9d7320b8c9da4ba9c2d0c40881a",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "051f570078a00ec4d307d43c73354b175bedf9d7320b8c9da4ba9c2d0c40881a",
+        "setup": "39f9a90a73d12d8ca0b2f01f6a6a3b04a519bf5a220cbea5b6c9eda69da49f13",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "d4feb0df8247a0f3c8985e1267c9bd732e7f9ce4052451dbe9607bb8d0b6431e",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.52 peak_KiB=3156308 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym204": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym204",
+      "source_sha256": "a9422e743384498aa18227fedf34cd7f79feb20da8974c71b14d9ae2f3c82290",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "a9422e743384498aa18227fedf34cd7f79feb20da8974c71b14d9ae2f3c82290",
+        "setup": "d2ed8b377e34b7a827312e073a614bb9312672f4cfbe33bd4d42507b5faccced",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "8e4c160a9a978a0997bd9c03ddeaebb0876756f5a3f9e531e823cfec2665bc66",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.73 peak_KiB=3152436 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym205": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym205",
+      "source_sha256": "c2a82387ec0b7c33effd2c61f316365551c48930a4760b29e57a16f27057ce88",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "c2a82387ec0b7c33effd2c61f316365551c48930a4760b29e57a16f27057ce88",
+        "setup": "350fffedd8fbca411c6603117f319374f781c619e49634884b93e6d0bf71d42a",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "bde696275546fb02ff9030b5df8064378b6cf483b77fb62c0f6add920babe044",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.22 peak_KiB=3171804 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym206": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym206",
+      "source_sha256": "6d41063ddcdd2479d50aa84ba38dede1e65e2cff899cdabf6ad14467aa8ba3a3",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "6d41063ddcdd2479d50aa84ba38dede1e65e2cff899cdabf6ad14467aa8ba3a3",
+        "setup": "3ba27586a10666466d239e3789c2c7211ba7111ef722b40ba82ae1903c89433d",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "7360ba1bd5d44f80cbc57794ae10b03a153b7c6aaa8d2bc41a146dc0331a9c9f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.55 peak_KiB=3199444 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym207": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym207",
+      "source_sha256": "580778a11160ea94e7cf3994da714a60875f8ae82d62e2e76f6d86dd55a03399",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "580778a11160ea94e7cf3994da714a60875f8ae82d62e2e76f6d86dd55a03399",
+        "setup": "a020408902de32030c35d2c6b73607c5a28f660bc58b05b8fc7ef5c5720112df",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "a77f8560487e3b128ca40f3da1a629153a8216b23b8392b52ade6110b477b1aa",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.39 peak_KiB=3183116 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym208": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym208",
+      "source_sha256": "ad217d051ec74f2609d80b8cce7086c4e0778dafa4c2e1b11fad7e63f005c027",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "ad217d051ec74f2609d80b8cce7086c4e0778dafa4c2e1b11fad7e63f005c027",
+        "setup": "25fe8076df1e21b4adea8cd614f62b0e1b97c82a7001ff2a763d09231facd529",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "32fa6dbc1de692f3e8c9b70208077fb9c4eb2d504815e50474265b3d8dedb6ef",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.76 peak_KiB=3188928 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym209": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym209",
+      "source_sha256": "dc6b9ab9452064ba0767f4d31f72f3496bc5bd2148c83ea0f02e5ab61ddca7bd",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "dc6b9ab9452064ba0767f4d31f72f3496bc5bd2148c83ea0f02e5ab61ddca7bd",
+        "setup": "a18f91893a85fba7ffed8b62d1844ad206c8ebf3d81707b37b2e7b3cab74a1e2",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "a2b84f7af395542a47871d771d1371f750ebbdf5fe93fb46bc5da0a5fecd0152",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.70 peak_KiB=3190640 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym210": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym210",
+      "source_sha256": "69c64e328e456f17ef532b4a841c5c8c9a58c42e40f2e05588df436370a4c530",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "69c64e328e456f17ef532b4a841c5c8c9a58c42e40f2e05588df436370a4c530",
+        "setup": "5405f31509c161a19b2a5ee9bfdd79fb4cba9cd4f24a6f2a2eff3564a5f0c813",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "72c82574d84c0e7360da891bf53153b2cc005faa03b3b02696765be0e224ccfe",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.23 peak_KiB=3197264 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym211": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym211",
+      "source_sha256": "f26d2f246f2276bd07a819930371087d2490a9acc84aee5911247d42aef32844",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f26d2f246f2276bd07a819930371087d2490a9acc84aee5911247d42aef32844",
+        "setup": "8ef355e4ae2bace0acf3c1b7f642f33ab8a31674a89a0f94dc23adaa55cec725",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "8fbd4dfe0ca9d96162cdacc01a356880274d1498e9d486bc96d24ae342503ec4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.61 peak_KiB=3206328 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym212": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym212",
+      "source_sha256": "9a3876ad3b7b4d6cd81f16280bf9b9e0e1a719f3527189a1d6a9e08c71d849d1",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "9a3876ad3b7b4d6cd81f16280bf9b9e0e1a719f3527189a1d6a9e08c71d849d1",
+        "setup": "d6a9c266c9f50dde317b1938681c3802aad72a789c120263c4ff7a2dc765d9ae",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "0ce4561601f3f0d26a3f9f7540d24c802bc693fd951adc0f78a7d83fba4c9b11",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.31 peak_KiB=3223496 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym213": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym213",
+      "source_sha256": "f43e0fd45a561ade9e7bd8e56aae29d7f971641a177c42003a01db0b19d8a2a3",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "f43e0fd45a561ade9e7bd8e56aae29d7f971641a177c42003a01db0b19d8a2a3",
+        "setup": "ac8fe86a362d0bbc945ca62136299f53cbe5ff1297d751531d86a9bad80a7de3",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "a1d662a7f00bc2335bcd205bb10d968735957437f8acebbd7188eff64e1b3069",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=8.02 peak_KiB=3215392 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym214": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym214",
+      "source_sha256": "cecad1d229bb57bdee9bceef824635a7df45f2c5d23f79fabb7226b331ba958e",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "cecad1d229bb57bdee9bceef824635a7df45f2c5d23f79fabb7226b331ba958e",
+        "setup": "3a8615d524980f61f3e0aa6ff81ad2b92fd175181ef1235e5e1e6113dcf273ac",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "98d9fc690ea203c3f351c5fd74317a711d819f82d673ec470928245d4a7ba0ce",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.80 peak_KiB=3216912 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Sym215": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Sym215",
+      "source_sha256": "736fa0cabd6c6debf3d98480d98628b2cbda9e33c97f6c5bf0b66619ca62aa21",
+      "deps": [
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "736fa0cabd6c6debf3d98480d98628b2cbda9e33c97f6c5bf0b66619ca62aa21",
+        "setup": "d07335a8c0c494017c82507d0c5389261ba8d16134be839a0f9d529e1966049a",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "97e3a98fb8bc7bffe4b9965c20687a9aa2cc8d8d7bffad123eaa6e2d7f9124b2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.83 peak_KiB=3228648 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Transport": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Transport",
+      "source_sha256": "1d0322e36357148a1269be2765180e2c13750c8f540ea111e56103382acc1dfe",
+      "deps": [
+        "T4Sym000",
+        "T4Sym001",
+        "T4Sym002",
+        "T4Sym003",
+        "T4Sym004",
+        "T4Sym005",
+        "T4Sym006",
+        "T4Sym007",
+        "T4Sym008",
+        "T4Sym009",
+        "T4Sym010",
+        "T4Sym011",
+        "T4Sym012",
+        "T4Sym013",
+        "T4Sym014",
+        "T4Sym015",
+        "T4Sym100",
+        "T4Sym101",
+        "T4Sym102",
+        "T4Sym103",
+        "T4Sym104",
+        "T4Sym105",
+        "T4Sym106",
+        "T4Sym107",
+        "T4Sym108",
+        "T4Sym109",
+        "T4Sym110",
+        "T4Sym111",
+        "T4Sym112",
+        "T4Sym113",
+        "T4Sym114",
+        "T4Sym115",
+        "T4Sym200",
+        "T4Sym201",
+        "T4Sym202",
+        "T4Sym203",
+        "T4Sym204",
+        "T4Sym205",
+        "T4Sym206",
+        "T4Sym207",
+        "T4Sym208",
+        "T4Sym209",
+        "T4Sym210",
+        "T4Sym211",
+        "T4Sym212",
+        "T4Sym213",
+        "T4Sym214",
+        "T4Sym215",
+        "T4SymStep",
+        "T4Check"
+      ],
+      "identity": {
+        "source": "1d0322e36357148a1269be2765180e2c13750c8f540ea111e56103382acc1dfe",
+        "setup": "0c683a0eda398c99f48555fb4dedd39acf6843a07ab46739ec7c2b8c4363826e",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Sym000": "334518709ccf83e56eee7c645ac4578f71aabe6fbf45ec91c3bfe34c5c18c647",
+          "T4Sym001": "69e48d3759c5eb57a4f3c259a96972eaddee21215ea59a371d6c963749ca0486",
+          "T4Sym002": "3615783162dd1e6a115620c9c0ffe7b6b75a8d5233d5b0494746980a21074bec",
+          "T4Sym003": "03f65182849009b3e4d711e0642927716dc044bf74f51ddda6c996241c456824",
+          "T4Sym004": "49664857f69ddd3d8d2af614acc193e8f5936dca66a5fb5e7991e9b60b4a8902",
+          "T4Sym005": "50a580b5d583ceb0fdd2dd9233548d5c6748f3fcb42d3445b9c694a4fd4bbf15",
+          "T4Sym006": "b3d414116f80ccd6981ad2610b2fce88f18022e917ca007b7d0d19f02f0d809b",
+          "T4Sym007": "0ec0e635028ce99b72f8ae13cc917992e4a571c6a22706c9eea9e8a1e9868be2",
+          "T4Sym008": "7fcd410c4b63ce9f7becb67b1ce72e2edaa4eeda23c0b2405ac30177677d373f",
+          "T4Sym009": "f7a37eae7a6ae8df3e55bcaf3926183cb5a571d0e2097cd58e41c135b922791f",
+          "T4Sym010": "94d3f04ec3031a46c79976207cdfc6a0c12b76df4514d85f3debffd906b39fe7",
+          "T4Sym011": "94c78cd8ae34447170e75423950dca97d1633db632782422071025d73f85a704",
+          "T4Sym012": "e9413c7c68fc5746bfe4c0b1ae784db7e19df5fc2cf1271a117f673f5e4382e8",
+          "T4Sym013": "9ff1038db25508dd0152bc606512ce007a37768d57c4314836f9a934982dc887",
+          "T4Sym014": "030d000952fe101ca676c20f7bc31347d0050f43c6dcf6def0d485e78e4527fd",
+          "T4Sym015": "174155363499252f6ebf29eca8c8f6857870ffe02f1a8ad9bd33816c8c706dee",
+          "T4Sym100": "07b77fd7632af6b2bc4fdc189cf3c116a49579ac949ee19e98d3db86c59909b4",
+          "T4Sym101": "be7fb51f2a69bd4c106d3cbc12f924be714892c49926476f0e21f8a04f6bb6b1",
+          "T4Sym102": "86980e38ed822fc9297d7eeadc79f267d8ed438be40cc2b584dcd7e46e09fef0",
+          "T4Sym103": "71f99ed6b169ac3dab8aa5ab01ba15337422b05cdf4d23c3c70b761aaafd9fac",
+          "T4Sym104": "88ee5b5e557460bcfb8301a76d67558f1964ef3eb42ddfd2d44f652c78e0c918",
+          "T4Sym105": "ce2629e22527d3d3831b319532c1e5f412efce4fc3f0e33cbf41b64e79052b97",
+          "T4Sym106": "cec375e6db5602c80c1afe99f655c16fbfeff584602a2a2866391f5a2f7da3f1",
+          "T4Sym107": "30fab780a7377d6b2b328ebc6c0744b1b43fe96bc39d5607f27b2094c261f0ff",
+          "T4Sym108": "e39e8e117a157c2d818aa77957a94dcec6c040fab62f0ceecbb4bfab5b034639",
+          "T4Sym109": "d6bb374b449217c3bbb169f9493abfa8b17ec9ba61f2bc2ed15b350555186342",
+          "T4Sym110": "aa2704eb6d290a0a917c346fe98ee9b4569b388bcf688d01d6cb6b653ff4819f",
+          "T4Sym111": "377eab8d76d33311a8b1a22ff7b22f2b470f2279cecfb1e42bab48b147721390",
+          "T4Sym112": "ddd7238319c722358c245ce648f39e382960d6f46d576804734343b0ebbff351",
+          "T4Sym113": "bbd76458e37c8121667c1be30b47d745e3f48e09a49899da707aff75f2c665c2",
+          "T4Sym114": "f9153fb436b0813bf8e66b7513aec70659184de8f69200764f3c273ef04c4ffb",
+          "T4Sym115": "94c527a258b8688cfe3270e5fc9b8acb63e850a01896caaeb92e0bda00b2e3f6",
+          "T4Sym200": "13816ef1aee4ca847604c705a54e1c8c6a74a0f5ca99343adc2529c9a398f5d7",
+          "T4Sym201": "17cdf6ffbbceab54d4a6065afeebc5f97d5e250b6d6e225ccc998cf32737360c",
+          "T4Sym202": "5c47084b8e08d4f089ce7d8914dab8e1ed2bdc6aec5ceb34b0a74fce2f744639",
+          "T4Sym203": "d4feb0df8247a0f3c8985e1267c9bd732e7f9ce4052451dbe9607bb8d0b6431e",
+          "T4Sym204": "8e4c160a9a978a0997bd9c03ddeaebb0876756f5a3f9e531e823cfec2665bc66",
+          "T4Sym205": "bde696275546fb02ff9030b5df8064378b6cf483b77fb62c0f6add920babe044",
+          "T4Sym206": "7360ba1bd5d44f80cbc57794ae10b03a153b7c6aaa8d2bc41a146dc0331a9c9f",
+          "T4Sym207": "a77f8560487e3b128ca40f3da1a629153a8216b23b8392b52ade6110b477b1aa",
+          "T4Sym208": "32fa6dbc1de692f3e8c9b70208077fb9c4eb2d504815e50474265b3d8dedb6ef",
+          "T4Sym209": "a2b84f7af395542a47871d771d1371f750ebbdf5fe93fb46bc5da0a5fecd0152",
+          "T4Sym210": "72c82574d84c0e7360da891bf53153b2cc005faa03b3b02696765be0e224ccfe",
+          "T4Sym211": "8fbd4dfe0ca9d96162cdacc01a356880274d1498e9d486bc96d24ae342503ec4",
+          "T4Sym212": "0ce4561601f3f0d26a3f9f7540d24c802bc693fd951adc0f78a7d83fba4c9b11",
+          "T4Sym213": "a1d662a7f00bc2335bcd205bb10d968735957437f8acebbd7188eff64e1b3069",
+          "T4Sym214": "98d9fc690ea203c3f351c5fd74317a711d819f82d673ec470928245d4a7ba0ce",
+          "T4Sym215": "97e3a98fb8bc7bffe4b9965c20687a9aa2cc8d8d7bffad123eaa6e2d7f9124b2",
+          "T4SymStep": "5602a8765ee8363a969b1a8d5a8ecac7be68578f6d74b1f3e5cd5d135b848a8c",
+          "T4Check": "a3bed1541be7ea8175b40613dea633d467c27eb28b8fb216cb071492cae3a6f2"
+        }
+      },
+      "object": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=34.96 peak_KiB=4236056 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry00": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row00",
+      "source_sha256": "30e6dd57d9ab6f44a79e60f80ff1cd9cf0d3282cb2c67901e5138fb6fd38fa66",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "30e6dd57d9ab6f44a79e60f80ff1cd9cf0d3282cb2c67901e5138fb6fd38fa66",
+        "setup": "4b4a091a27ff8e43ca6972203a09864bcf39e3b6f91b60c4f65d55711e4b36d4",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "202a078bd5da76f69d69717a6f28eb298426360802a3b916827f0a867796166e",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=57.05 peak_KiB=5228268 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry01": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row01",
+      "source_sha256": "cdcf805bf4c7d4ac0b1361e333d37f05fec8b59818dcd99bff47d73e8f9bc474",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "cdcf805bf4c7d4ac0b1361e333d37f05fec8b59818dcd99bff47d73e8f9bc474",
+        "setup": "cca632c6b8df6b8369b416cb36405e7a482bcc1881697952398996e0ecd55b03",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "22b994cbd7706cc1c6ca87096d30ff3dd9bf9adb54a9ac3cc4175483fa602ac4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=59.31 peak_KiB=5257564 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry02": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row02",
+      "source_sha256": "0b8f03a1fd3a44053191dd550361aba1c1812324f02d1c85989a23dbe32bef10",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "0b8f03a1fd3a44053191dd550361aba1c1812324f02d1c85989a23dbe32bef10",
+        "setup": "fc2228ed49f9be8b8bff0df0ddc3e73db7439fca54409a1eab73d35d65e0c9c6",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "077cc061c85636d056c5148da30fff32b4dad0d5a1832b42189c3b63addfc1cc",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=54.77 peak_KiB=5301632 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry03": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row03",
+      "source_sha256": "b35553ee5ef19a48f6f47a8ab39bb9d6fcc4e59e1ba6a93b7426126b44f4dec9",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "b35553ee5ef19a48f6f47a8ab39bb9d6fcc4e59e1ba6a93b7426126b44f4dec9",
+        "setup": "1dff8c2ed3b986487565d2bb693d3a93cc93a69dae4aa5a84585188e9176683b",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "7f8070db9d34765ba9b89363359bc9db3356f3d5aadb76f58ad43d31265bd62b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=52.09 peak_KiB=5334224 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry04": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row04",
+      "source_sha256": "a6327d555e674d86868138d20e2c5f8e10c2f3d6584fff8f06e6243511f833b0",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "a6327d555e674d86868138d20e2c5f8e10c2f3d6584fff8f06e6243511f833b0",
+        "setup": "430d4f7e405ce6e12b0eb957676e3b0d2d557ccc175784ea5aeb85ca28633b7f",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "575915bacda30a602a9f22cbd07914c1efce782289d2caa4afdc551205fda0cc",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.86 peak_KiB=5380740 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry05": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row05",
+      "source_sha256": "119c4922aa17d3202dd062648ef5a0f4012cd5a86d6b7e674cd86a148693dc36",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "119c4922aa17d3202dd062648ef5a0f4012cd5a86d6b7e674cd86a148693dc36",
+        "setup": "807ae45021bf25acb0eddf757196fe8be80cc847df287b5e35641ac715ee5f9c",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "9f1fb77cd41418c902c6809453254617255f88d4c85379acf48f7112bded1903",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.61 peak_KiB=5305692 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry06": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row06",
+      "source_sha256": "f4cf05e666ccb06d45369fe524e3390489b855d7bd3c003856b36f0c9ec60679",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "f4cf05e666ccb06d45369fe524e3390489b855d7bd3c003856b36f0c9ec60679",
+        "setup": "95f87ae2a92902981362e806f6b6ce56be65f9999f8fcfb07dad497bb3930314",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "0f2f0e49d0818f79e4b39d01db4ab46723ed9f679622a29386dffae812c24641",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.47 peak_KiB=5334688 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry07": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row07",
+      "source_sha256": "bcdf6d38a0197fdc66dd1f18eeaf034c108ff613d2748fe029ad0c4d580f7f9b",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "bcdf6d38a0197fdc66dd1f18eeaf034c108ff613d2748fe029ad0c4d580f7f9b",
+        "setup": "d897295abec7874c75001c86e872835a769eb84b0a360380e35da7c4e5e9e859",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "a7c20ec28d7dbe4bb01382a18bb99bbb0bdd18383340690b1908c93c9bfa972b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=54.86 peak_KiB=5364120 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry08": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row08",
+      "source_sha256": "1c2d074c8e0fa4ca460f8e2b2de3ff2f1c30af94ea1de8e05e50fde6ab34eb37",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "1c2d074c8e0fa4ca460f8e2b2de3ff2f1c30af94ea1de8e05e50fde6ab34eb37",
+        "setup": "b77b6795f4192a15f6dcbd6be32940501b7054043b320f21bff6fa96013b2e3f",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "19e258db296dd3090d6d6caae71fb493b1367b75e3801d3b6882f40fa6309985",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=60.57 peak_KiB=5402632 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry09": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row09",
+      "source_sha256": "c80e8b1c00c487140030fd891b17a48b548cf451ade453153bf4132f7ae4fd35",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "c80e8b1c00c487140030fd891b17a48b548cf451ade453153bf4132f7ae4fd35",
+        "setup": "bdcac5dcd7d7bed458308f25979e45ff14c43f49bf545253353fdeb0aaa1006c",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "e7da3f72754b8dddd28d6bce845b13caa0df221e8407a4c539138c8ca5b40d66",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=55.94 peak_KiB=5380440 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry10": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row10",
+      "source_sha256": "bedf3a6ae583a73f6c000df6f2668b0bee70242309830d962c3ffa1e93f65703",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "bedf3a6ae583a73f6c000df6f2668b0bee70242309830d962c3ffa1e93f65703",
+        "setup": "c1a5e8f7f64bad90581e7cec8259ae175b533c1f94a5cbb1ad4915d6479c87b1",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "bb0d29c3042ab0d4011d50021688213fe38e9be59b14d25a38fa117a051ef385",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=57.37 peak_KiB=5406908 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry11": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row11",
+      "source_sha256": "31e8f0b2cc05f3cb0703940e0e9ed6417ecaf703d7dbc1f8e656bbafb4ef68e8",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "31e8f0b2cc05f3cb0703940e0e9ed6417ecaf703d7dbc1f8e656bbafb4ef68e8",
+        "setup": "c82fe38d79e5b8da98358e45a133edb3c893d1e63f7a1353fafd00b4591c60f8",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "8cb446d76c1c3ad60aa777a47ec8b73765df9b06bd842b7fa7edca4e22dbcdea",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=55.04 peak_KiB=5439936 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry12": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row12",
+      "source_sha256": "675a11818df52824f5654ee1378242659565cda9c0b9116c73453fe53d19ef33",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "675a11818df52824f5654ee1378242659565cda9c0b9116c73453fe53d19ef33",
+        "setup": "c858951b91aa0c3e1f5de3083de3561376e6c97a6d49696dc35e0e6d5d698898",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "185291a19762ce0d772e27536827ebdb11656b03a18c5fdbcb0e9c313d80acf4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=51.69 peak_KiB=5440132 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry13": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row13",
+      "source_sha256": "7404ff27baf40f0780cdb040e7909cfc91bad048f7edc42f79f009f2d1db72b9",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "7404ff27baf40f0780cdb040e7909cfc91bad048f7edc42f79f009f2d1db72b9",
+        "setup": "a463d396d1770d20302b5b00b9d68c3c9a18232cf623afafa0278e3c05a20d00",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "ecd259afc83832e55ded79f8492127be1be1b012771c7d7484af46a62b02c681",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=52.90 peak_KiB=5461676 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry14": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row14",
+      "source_sha256": "fd9a286cba0a95d01a198ad963506c7a806fd16a79b0f3fe5eb57497264caabe",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "fd9a286cba0a95d01a198ad963506c7a806fd16a79b0f3fe5eb57497264caabe",
+        "setup": "0fb201b0fdf7d3680dddc0387441c2b023cbd208ca684ecf86f6b91f66ae4b62",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "fa3637f87cfb6b1df743e8e297dd9ae3c04ddfc1d093ea3146fd8a8102b829f6",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=71.15 peak_KiB=5485872 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry15": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row15",
+      "source_sha256": "e1d2c3f8744eb1ad853f0d8e99b07a56981e74ec0ff3a697eb2932a111ceb88f",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "e1d2c3f8744eb1ad853f0d8e99b07a56981e74ec0ff3a697eb2932a111ceb88f",
+        "setup": "6ea31f92bcd2fae7006546978ee73cd2ee9f5a60156ffa8844c91c89f2c3b74c",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "f8b8ef3e3e73eeb98aa6b78015828d21e0f95e04d6b9f3a2383737d3d20304ea",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=51.60 peak_KiB=5245280 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry16": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row16",
+      "source_sha256": "781d47e6a6ae9b2d619964bb6da42f6e8c914e0277f61dd160f88a00c29451e8",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "781d47e6a6ae9b2d619964bb6da42f6e8c914e0277f61dd160f88a00c29451e8",
+        "setup": "7949b846b8d8e4e5e286fa51d5a499d862f049b5dc3741a4231c39c1db064a22",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "7ff4baabbbc771ac7f18e1a2afbc5df299b5805f428fdafe6d99990b976c93b6",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=54.21 peak_KiB=5292660 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry17": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row17",
+      "source_sha256": "cdf8038b6fd371badb08498f6245936fd419becfc80be76cc762881220ea4d02",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "cdf8038b6fd371badb08498f6245936fd419becfc80be76cc762881220ea4d02",
+        "setup": "1b9bbd3c7971a2085bcc533b4826533ee3c44a11a519b968408f7ea3da6dfa9f",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "a4897ed2c2d6a3374eb024c34ca8361e8197c39ccbdaf870063fe642048ce339",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.14 peak_KiB=5324004 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry18": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row18",
+      "source_sha256": "931fae9f27d15234954284fddd3717b65816a357bd55456c9a3e7bd87f815d73",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "931fae9f27d15234954284fddd3717b65816a357bd55456c9a3e7bd87f815d73",
+        "setup": "9a597a76821370d13567933cc487190c08487ab0d229e3e5cce417833c31d8d6",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "30c95cc3145d86ed29fa4561f3c9ce7b073fc37c161884d773069114ed8e491b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=56.13 peak_KiB=5351544 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry19": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row19",
+      "source_sha256": "d217f636e313291e8299463a263c2c543f93f80928bc59ff9b1388bcf019fcd6",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "d217f636e313291e8299463a263c2c543f93f80928bc59ff9b1388bcf019fcd6",
+        "setup": "6251931ae5f7b50c82065f3071b904ae9184455209f8068965e2618c7377d942",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "7df8cbcf97beb31bb8d28f8a24f130590275c33add76f6f37d337eba76d62790",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=55.28 peak_KiB=5382304 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry20": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row20",
+      "source_sha256": "1671c72a7e55cebe1c617656d6b7ae41bd8be6d5f8e59a72bc52d0e266ca3119",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "1671c72a7e55cebe1c617656d6b7ae41bd8be6d5f8e59a72bc52d0e266ca3119",
+        "setup": "6c8d9fcd2231074c9ad9bac3ce02714d9adcd29e9262e7c89e6825049d0c65b8",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "1ec459205d5362efe508dad4e1bf527d11fde4ecf7e3b0c5931cc6c953b6930d",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=57.92 peak_KiB=5320428 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry21": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row21",
+      "source_sha256": "8eeccc2bd1d65b000c3b87df93edb19ca51e276e16e90ff52b4afa2d8328e93c",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "8eeccc2bd1d65b000c3b87df93edb19ca51e276e16e90ff52b4afa2d8328e93c",
+        "setup": "b53684baa21f29f4ae98331ee98fc82cbc65d0fcd1bb6e740621fe4f1630f11a",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "1f3ef727f77f0b485fe22a29675c84ef2294dfd8bd1727f460d356dc50e22170",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=58.09 peak_KiB=5348880 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry22": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row22",
+      "source_sha256": "f8df6ccc3226bdbe84dff97d55860cbdd6d6be34c3714724c6bb7d8aaae11c42",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "f8df6ccc3226bdbe84dff97d55860cbdd6d6be34c3714724c6bb7d8aaae11c42",
+        "setup": "334380ba32e5c0064b19d8e5d05fa2335f72833ac9c0972b86fb7854403df608",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "a422bebed28f56f1da9b0e62639352932cf0e7255c0ebef56526fcba2fb89636",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=55.87 peak_KiB=5380820 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry23": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row23",
+      "source_sha256": "d6c5548135d83a0f2eb1853fe438a3e8c04b9897ff67313d9fc7d7014356a889",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "d6c5548135d83a0f2eb1853fe438a3e8c04b9897ff67313d9fc7d7014356a889",
+        "setup": "ca9fff4c6a99bcb3789d46f928e8be33a33e5edb03372a8c644688347ab42f78",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "d3fa1bf58418c921589ce5acaaf0eb3d42053b6df042361b00da6e3b829dee6a",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.49 peak_KiB=5413976 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry24": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row24",
+      "source_sha256": "267706769354645aaef8cfeeabe1d5d76b34729524c90c1d9ae3c553d91208a3",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "267706769354645aaef8cfeeabe1d5d76b34729524c90c1d9ae3c553d91208a3",
+        "setup": "9c132666823127d27dd7b20e385446d06cb9c4487fd87c1bf252daf20df0c437",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "0a649a35c4d6f59a78e60407e388f648cbf74a3ec9edd8a331f0e71f76a3b83e",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=52.67 peak_KiB=5382912 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry25": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row25",
+      "source_sha256": "ceddafc1d130b6832b53fe01e517c6fcf42f55d924aa5b1293c36e9f7e512e4f",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "ceddafc1d130b6832b53fe01e517c6fcf42f55d924aa5b1293c36e9f7e512e4f",
+        "setup": "83cdca3ae7b551aa583bf30145492a0826f45e3790e672c77d5c25c34d9174fa",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "3b405c8a3b2ab900f5b05996829a25c34323759c4007766db6c5ca2ecbedc631",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=56.63 peak_KiB=5417132 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry26": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row26",
+      "source_sha256": "04252337dd3b879dcd6f734cdbb8e0b4d32cf0c2e988497fd4942e4a0299e39c",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "04252337dd3b879dcd6f734cdbb8e0b4d32cf0c2e988497fd4942e4a0299e39c",
+        "setup": "103f96ed438c43589b78eb20d1836fcdf17cee0668d9933413b638d61cfededa",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "009ed7941c4e28fed9b18579df926b2e52415c846394b3093cd83a3acd885000",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.65 peak_KiB=5446656 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry27": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row27",
+      "source_sha256": "3b56d8aad8c063055060ece735205ea9fad78b7f9e7906046bac162bf5cce114",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "3b56d8aad8c063055060ece735205ea9fad78b7f9e7906046bac162bf5cce114",
+        "setup": "71ffdb54e62c497c580184359759fabaac5ada2ee55209e99aa4104202a30fb6",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "341a0e4031cb1cda1d77234a0af29de72b44e1118e9ba8662ebc7c673a105a06",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=50.67 peak_KiB=5444160 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry28": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row28",
+      "source_sha256": "3101b1ac80c620f9f5b0aad29e5bdcfdcc9bd5940d8262fa5cff4ef32a959d4c",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "3101b1ac80c620f9f5b0aad29e5bdcfdcc9bd5940d8262fa5cff4ef32a959d4c",
+        "setup": "7bc8961980d12ffa127226f0bb6edcb9a1fbc504465ac579efc9513b00be94c2",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "74b5f5457b3500442bf0a42afc1d0644a8565b4d57e806070d0c729bd4f30ae8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=53.61 peak_KiB=5476464 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Entry29": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Row29",
+      "source_sha256": "20fa55dae109731775eede018dbd874ba130779814176571e1e4c4f27f4c9499",
+      "deps": [
+        "T4Transport"
+      ],
+      "identity": {
+        "source": "20fa55dae109731775eede018dbd874ba130779814176571e1e4c4f27f4c9499",
+        "setup": "cdf384ef4d0b4841cca16f3c36eb5e13e95c9769ed3669a03e7d2495e8ce1c90",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Transport": "e04f93c0f67889472b5fc866deac77fb9cffc0a411a5b6d9b8d44c1314f1c3ef"
+        }
+      },
+      "object": "53045533c8869dcbb259d53cf9bf2594fa24c7ebab6ca30b7cea3defca72af89",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=57.73 peak_KiB=5503968 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Checks": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.Checks",
+      "source_sha256": "cf89007c0cd77fc99508c4290256d713476a062039a37d3d308e36dc988c4c52",
+      "deps": [
+        "T4Entry00",
+        "T4Entry01",
+        "T4Entry02",
+        "T4Entry03",
+        "T4Entry04",
+        "T4Entry05",
+        "T4Entry06",
+        "T4Entry07",
+        "T4Entry08",
+        "T4Entry09",
+        "T4Entry10",
+        "T4Entry11",
+        "T4Entry12",
+        "T4Entry13",
+        "T4Entry14",
+        "T4Entry15",
+        "T4Entry16",
+        "T4Entry17",
+        "T4Entry18",
+        "T4Entry19",
+        "T4Entry20",
+        "T4Entry21",
+        "T4Entry22",
+        "T4Entry23",
+        "T4Entry24",
+        "T4Entry25",
+        "T4Entry26",
+        "T4Entry27",
+        "T4Entry28",
+        "T4Entry29"
+      ],
+      "identity": {
+        "source": "cf89007c0cd77fc99508c4290256d713476a062039a37d3d308e36dc988c4c52",
+        "setup": "5cba549b6a93cbf3bfff16ea30444f7f1d87bed217d3c030f443f4c20cfac779",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Entry00": "202a078bd5da76f69d69717a6f28eb298426360802a3b916827f0a867796166e",
+          "T4Entry01": "22b994cbd7706cc1c6ca87096d30ff3dd9bf9adb54a9ac3cc4175483fa602ac4",
+          "T4Entry02": "077cc061c85636d056c5148da30fff32b4dad0d5a1832b42189c3b63addfc1cc",
+          "T4Entry03": "7f8070db9d34765ba9b89363359bc9db3356f3d5aadb76f58ad43d31265bd62b",
+          "T4Entry04": "575915bacda30a602a9f22cbd07914c1efce782289d2caa4afdc551205fda0cc",
+          "T4Entry05": "9f1fb77cd41418c902c6809453254617255f88d4c85379acf48f7112bded1903",
+          "T4Entry06": "0f2f0e49d0818f79e4b39d01db4ab46723ed9f679622a29386dffae812c24641",
+          "T4Entry07": "a7c20ec28d7dbe4bb01382a18bb99bbb0bdd18383340690b1908c93c9bfa972b",
+          "T4Entry08": "19e258db296dd3090d6d6caae71fb493b1367b75e3801d3b6882f40fa6309985",
+          "T4Entry09": "e7da3f72754b8dddd28d6bce845b13caa0df221e8407a4c539138c8ca5b40d66",
+          "T4Entry10": "bb0d29c3042ab0d4011d50021688213fe38e9be59b14d25a38fa117a051ef385",
+          "T4Entry11": "8cb446d76c1c3ad60aa777a47ec8b73765df9b06bd842b7fa7edca4e22dbcdea",
+          "T4Entry12": "185291a19762ce0d772e27536827ebdb11656b03a18c5fdbcb0e9c313d80acf4",
+          "T4Entry13": "ecd259afc83832e55ded79f8492127be1be1b012771c7d7484af46a62b02c681",
+          "T4Entry14": "fa3637f87cfb6b1df743e8e297dd9ae3c04ddfc1d093ea3146fd8a8102b829f6",
+          "T4Entry15": "f8b8ef3e3e73eeb98aa6b78015828d21e0f95e04d6b9f3a2383737d3d20304ea",
+          "T4Entry16": "7ff4baabbbc771ac7f18e1a2afbc5df299b5805f428fdafe6d99990b976c93b6",
+          "T4Entry17": "a4897ed2c2d6a3374eb024c34ca8361e8197c39ccbdaf870063fe642048ce339",
+          "T4Entry18": "30c95cc3145d86ed29fa4561f3c9ce7b073fc37c161884d773069114ed8e491b",
+          "T4Entry19": "7df8cbcf97beb31bb8d28f8a24f130590275c33add76f6f37d337eba76d62790",
+          "T4Entry20": "1ec459205d5362efe508dad4e1bf527d11fde4ecf7e3b0c5931cc6c953b6930d",
+          "T4Entry21": "1f3ef727f77f0b485fe22a29675c84ef2294dfd8bd1727f460d356dc50e22170",
+          "T4Entry22": "a422bebed28f56f1da9b0e62639352932cf0e7255c0ebef56526fcba2fb89636",
+          "T4Entry23": "d3fa1bf58418c921589ce5acaaf0eb3d42053b6df042361b00da6e3b829dee6a",
+          "T4Entry24": "0a649a35c4d6f59a78e60407e388f648cbf74a3ec9edd8a331f0e71f76a3b83e",
+          "T4Entry25": "3b405c8a3b2ab900f5b05996829a25c34323759c4007766db6c5ca2ecbedc631",
+          "T4Entry26": "009ed7941c4e28fed9b18579df926b2e52415c846394b3093cd83a3acd885000",
+          "T4Entry27": "341a0e4031cb1cda1d77234a0af29de72b44e1118e9ba8662ebc7c673a105a06",
+          "T4Entry28": "74b5f5457b3500442bf0a42afc1d0644a8565b4d57e806070d0c729bd4f30ae8",
+          "T4Entry29": "53045533c8869dcbb259d53cf9bf2594fa24c7ebab6ca30b7cea3defca72af89"
+        }
+      },
+      "object": "a99fd654debdda104890450ddaa29a3e585f14d600b59505c822272bb320befe",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.03 peak_KiB=3158452 exit=0\n",
+      "actual_return": 0
+    },
+    "T4TrueEntry": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.TrueEntry",
+      "source_sha256": "7278d60f2fab9c81677c42071b691c8c2efefbdfc2e87adcb7365b7ad14699db",
+      "deps": [
+        "T4Checks"
+      ],
+      "identity": {
+        "source": "7278d60f2fab9c81677c42071b691c8c2efefbdfc2e87adcb7365b7ad14699db",
+        "setup": "b584026f01022337d4c08a79246e19c28e1d78ae5533a4c6fed629323063f4fb",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4Checks": "a99fd654debdda104890450ddaa29a3e585f14d600b59505c822272bb320befe"
+        }
+      },
+      "object": "438dead7f4285371c9c39996bc4d4d39b8d1d6173a487451e9731f694b9a948f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.69 peak_KiB=3138684 exit=0\n",
+      "actual_return": 0
+    },
+    "T4RawError": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.RawError",
+      "source_sha256": "3153d65c77d3632399cee111a6d48e8db4e3c33f754148002a01d02ffe6d3328",
+      "deps": [
+        "T4TrueEntry"
+      ],
+      "identity": {
+        "source": "3153d65c77d3632399cee111a6d48e8db4e3c33f754148002a01d02ffe6d3328",
+        "setup": "fa1f26c139809ea93fedfda69aa496ca9b286fb90ffa932c7ae942bba55eb1da",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4TrueEntry": "438dead7f4285371c9c39996bc4d4d39b8d1d6173a487451e9731f694b9a948f"
+        }
+      },
+      "object": "21881c87f12a310b8fdebe25a2fbd47bfc1924f556a060ff226c21e983d36ea8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.67 peak_KiB=3139232 exit=0\n",
+      "actual_return": 0
+    },
+    "T4RefOp": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical.RefOp",
+      "source_sha256": "c32f7681d8370c2ca5dde6fbc56de8dab4b2e756fe9af3e2646c5563023b79b0",
+      "deps": [],
+      "identity": {
+        "source": "c32f7681d8370c2ca5dde6fbc56de8dab4b2e756fe9af3e2646c5563023b79b0",
+        "setup": "6968823a42cbdec979569aa744d4ee3b706827e5a51831f01e7e8eda03e04e80",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {}
+      },
+      "object": "5d6f9b31a646c4881f8a6118072bb8dcb65f70d9dd78b54c056d6e66263ce9cd",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.61 peak_KiB=3126200 exit=0\n",
+      "actual_return": 0
+    },
+    "T4Physical": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Physical",
+      "source_sha256": "de6530de1b2faa68888002085ecb7c258138f078bc5f252b4e08fe99dd3dc4fa",
+      "deps": [
+        "T4RawError",
+        "T4RefOp"
+      ],
+      "identity": {
+        "source": "de6530de1b2faa68888002085ecb7c258138f078bc5f252b4e08fe99dd3dc4fa",
+        "setup": "cb304beaa96405cce8d9405e93e47c24d66a1996d917dd8cbaffe31c9491cb6f",
+        "base": "7104b8137866b7053ed09b32934b9794d0541f45cebd92217e7df86c409f8aeb",
+        "deps": {
+          "T4RawError": "21881c87f12a310b8fdebe25a2fbd47bfc1924f556a060ff226c21e983d36ea8",
+          "T4RefOp": "5d6f9b31a646c4881f8a6118072bb8dcb65f70d9dd78b54c056d6e66263ce9cd"
+        }
+      },
+      "object": "a4d25ed9d532780669fb07ef46ebc164eebcd53073b3e53f67443195a3719313",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.22 peak_KiB=3151236 exit=0\n",
+      "actual_return": 0
+    }
+  },
+  "archive": "seed3-sharp-t4-physical-complete-kernel-20261206.tar.gz",
+  "archive_sha256": "716409e3696a0a3c8e78efca923a5830202c13ce0623a0ba6957ac97554b4567"
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "Generic actual source RepO and leading corner orientation/permutation/winding transport and conditional physical cap consumer using exact Gram row; no actual named cap with fully instantiated original balls yet",
+  "modules": {
+    "MUB6Joint.Mixed.LeadingT1": {
+      "source_sha256": "883414dacd543167454a80816db1b9c2464e1b9207710bda96c729374e8df5ac",
+      "setup_sha256": "593d825ab65e189e7ac8de324fceb44a323b358e5300773df7a65c74b97869ce",
+      "object_sha256": "11a107a4e883ac40cbb7c98e900d63b3321efb2338f4172051ccee087b4e8b38",
+      "log": "",
+      "time": "wall=23.29 peak_KiB=6920776 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/LeadingT1.lean"
+    },
+    "MUB6Joint.Mixed.LeadingT1Cap": {
+      "source_sha256": "fad06c8209434c49c44f9567ec097b7288c32487204d1b2f17d287b2a5292bb8",
+      "setup_sha256": "b84180bca23b742fbd2e479c45a2fc43ef3519f7bc6a31978cf5e36c3c8d654c",
+      "object_sha256": "0d39be85e74bae37669b55087d8a534977b1110d0875df76720b9ef7f4c03308",
+      "log": "",
+      "time": "wall=8.19 peak_KiB=6908452 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/LeadingT1Cap.lean"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

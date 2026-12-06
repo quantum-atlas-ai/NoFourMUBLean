@@ -1,0 +1,63 @@
+{
+  "scope": "Actual named scalar relaxed_budget_passes, and independent combined consumer audited_relaxed_budget with exact external radius and budget equality; analytic bounds remain unproved, not full C1.",
+  "bounds": {
+    "r": "3602879701896397/36028797018963968",
+    "budget": "5433235584990809/576460752303423488",
+    "tau": "1/500",
+    "u": "1001/1000",
+    "x": "1000001/1000000",
+    "beta": "651/500",
+    "c": "3",
+    "d": "7",
+    "l3": "10",
+    "a2": "20",
+    "l3a": "60",
+    "t3": "16/5",
+    "t4": "120",
+    "l5": "600",
+    "gapP": "1/7500",
+    "gapU": "1/4000"
+  },
+  "rate": "118793896555383173778314957937838376430678798296715066737326698229/278759314981632789269196478408104518824755200000000000000000000000",
+  "self_map": "525308292540733460758265273154452762035532088432544233329720179740997288557408809066450291740950619/271387709149959833023994496114112284031101526560095071967478712518546397593600000000000000000000000000",
+  "self_map_margin": "17467125759186205289723719073771806026670964687645910605237245296095506629791190933549708259049381/271387709149959833023994496114112284031101526560095071967478712518546397593600000000000000000000000000",
+  "phase_error": "527444183437419355346863667662445256721/60847228810955011271841753858048000000000",
+  "phase_margin": "46050763968378916421690967601554743279/60847228810955011271841753858048000000000",
+  "candidate_sha256": "02926b8ffc7c55a8ada28fd179e5d7f8dabfea875797fde9df2a57f35feea4c9",
+  "source_sha256": "02926b8ffc7c55a8ada28fd179e5d7f8dabfea875797fde9df2a57f35feea4c9",
+  "artifacts": {
+    "SeedAtlasSeedTwoRelaxedBudget.olean": "b44ad8c896ffd8661c73469a6487c0ea968d5167e56ca087c98503552a1fb7e9",
+    "SeedAtlasSeedTwoRelaxedBudget.olean.server": "963424d17f68654f78dd91569f4df1c78dac288c8deda575cf1706be1dc975b1",
+    "SeedAtlasSeedTwoRelaxedBudget.olean.private": "f595703119918bf765945b83598e8968582d38a47539feff0712d5abef73540f",
+    "SeedAtlasSeedTwoRelaxedBudget.ir.sig": "877a134ab3e534b5263ef41b5e5645b3f47ab6813d88cb2b1373c892c2f446dc",
+    "SeedAtlasSeedTwoRelaxedBudget.ir": "fef71dd74e3db4256ecc6c28012463e7bcf15dd6676ff90f22841de056706365"
+  },
+  "setup_sha256": "c06205730a55debce7cb5820664e48cf6c44ca164037f1ef2ff5c830339edf33",
+  "time": "wall=72.24 peak_KiB=1425536 exit=0\n",
+  "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed2.relaxed_budget_passes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoRelaxedBudget.lean",
+  "independent_audit": {
+    "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericDerivativesAudit.lean",
+    "source_sha256": "020b1fb36f977f29b43759e72d36bba6be9d730e52bcfcaed49acee32d7fa419",
+    "setup_sha256": "8d3a214028012ff1634c24c6c2163e4a82a4514a549c94200c65d8563e9c7c14",
+    "artifacts": {
+      "SeedAtlasGenericDerivativesAudit.ir.sig": "80d7a7cc9684c7e843b35194ebcb22ea5586f11f7049e1baee91bd5247e16bf6",
+      "SeedAtlasGenericDerivativesAudit.ir": "3fbccc790647edd6d22dbec47591655782bc121df61ea74eaecb1d737353ef59",
+      "SeedAtlasGenericDerivativesAudit.olean.private": "9ccd8daeaff17326a26c7c33143a298a3569806dc3ba1d56da00fb51a71a9c27",
+      "SeedAtlasGenericDerivativesAudit.olean": "1433baab22779a01736a823a9079a4bdf0bd4c6e47b1299ff4fafd326b07b5a2",
+      "SeedAtlasGenericDerivativesAudit.olean.server": "5e5e30249a15123385b634a5550606a4e7aa28879beddc11a88dee96b2328892"
+    },
+    "time": "wall=23.31 peak_KiB=1572288 exit=0\n",
+    "log": "QatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.generic_correction_bound\n  (J : Matrix NormalGram.K NormalBasis.Cell \u211d) (W : Matrix NormalGram.N NormalGram.K \u211d) (z : NormalGram.N \u2192 \u211d)\n  (s s\u2080 : NormalGram.K \u2192 \u211d) (wx : W * (J * NormalBasis.frame) = 1) {R \u03b4 c : \u211d} (hc : 0 \u2264 c)\n  (op : \u2200 (x : NormalGram.K \u2192 \u211d), NormalGram.Seed0.length (W.mulVec x) \u2264 c * NormalGram.Seed0.length x)\n  (res : NormalGram.Seed0.length (J.mulVec (NormalBasis.frame.mulVec z) + s\u2080) \u2264 R)\n  (var : NormalGram.Seed0.length (s - s\u2080) \u2264 \u03b4) :\n  NormalGram.Seed0.length (-NormalBasis.frame.mulVec (W.mulVec s) - NormalBasis.frame.mulVec z) \u2264\n    \u2191NormalBasis.frameBound * (c * (R + \u03b4))\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.matrix_directions.{u_1, u_2} {m : Type u_1} {n : Type u_2}\n  [Fintype m] [Fintype n] (A : Matrix m n \u211d) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (A.mulVec x) \u2264 FirstTangent.magnitude A * NormalGram.Seed0.length x\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.calibrated_quadratic_difference (z : StoredJacobian.P \u2192 Fin 6 \u2192 \u2102)\n  (hz : \u2200 (p : StoredJacobian.P) (k : Fin 6), \u2016z p k\u2016 \u2264 1001 / 1000) (A B : GramVariation.Phase) (r : \u211d) (hr : 0 \u2264 r)\n  (gap : \u2016MatchedPhaseError.flatten (A - B)\u2016 \u2264 1 / 4000 * r) (base : \u2016MatchedPhaseError.flatten B\u2016 \u2264 2001 / 1000 * r) :\n  NormalGram.Seed0.length\n      (ExactCenterGram.pack (GramVariation.bilinear z A A) - ExactCenterGram.pack (GramVariation.bilinear z B B)) \u2264\n    7 / 2 * (1 / 4000) * (4002 / 1000 + 1 / 4000) * r ^ 2\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericQuadratic.spectral_upper.{u_1, u_2} {m : Type u_1} {n : Type u_2} [Fintype m]\n  [Fintype n] [DecidableEq n] (a : Matrix m n \u211d) (limit : \u211d) (h0 : 0 \u2264 limit)\n  (pos : (limit ^ 2 \u2022 1 - a.transpose * a).PosSemidef) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (a.mulVec x) \u2264 limit * NormalGram.Seed0.length x\nQatlibOpenQuestions.MUB6.SeedAtlas.GenericTangentOperator.tangent_operator_bound.{u_1, u_2} {m : Type u_1}\n  {n : Type u_2} [Fintype m] [Fintype n] [DecidableEq n] (U U0 : Matrix m n \u211d) (c \u03b4 : \u211d) (hc : 0 \u2264 c)\n  (pos : (c ^ 2 \u2022 1 - U0.transpose * U0).PosSemidef) (gap : FirstTangent.magnitude (U - U0) \u2264 \u03b4) (x : n \u2192 \u211d) :\n  NormalGram.Seed0.length (U.mulVec x) \u2264 (c + \u03b4) * NormalGram.Seed0.length x\n'QatlibOpenQuestions.MUB6.SeedAtlas.audited_relaxed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

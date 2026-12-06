@@ -1,0 +1,76 @@
+{
+  "scope": "Seed2 original center packet: exact Gram, forced completion and stored Jacobian arithmetic checks independently imported. Conditional real-matrix Gram and completion consumers; not a complete hC1.",
+  "seed": 2,
+  "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoC1Numeric.lean",
+  "source_sha256": "f78db422adc950ef4a8f209491a9232e725073e102430fee8117e810ea7b1d4d",
+  "c1_bundle": "pursuits/mub6/notes/seed2-original-c1-bundle-20261206.json.gz",
+  "c1_bundle_sha256": "cfc8d454f6df94e5abccbd70f6f6741d087ae57417eb4f8d6d31300d2a505f36",
+  "artifacts": {
+    "Seed0002C1Numeric.olean": "32dfe64c708951ce150ab320b9b136cfdd9e3d4ddd0383f72176a614e53d0eff",
+    "Seed0002C1Numeric.olean.server": "bfb3a4def1859772e8bbfd2c35122ff62e1c2feb64b1ae8e8a4f5c3308f0e0b0",
+    "Seed0002C1Numeric.olean.private": "e17d7cc6a1728924e463764735173d955187e520dbad3cebbeae1cef269bc9c1",
+    "Seed0002C1Numeric.ir.sig": "ccd58bfcf47f5e6dbf257bb6c2256ea2a7ff38307b4379bde9c3082460b6e0d4",
+    "Seed0002C1Numeric.ir": "f125baaadf5d7c15f9f564ef151c27abdfea4f2e8c9ac387e4c537cb21038047"
+  },
+  "setup_sha256": "091e8097083bea2d496d6fe304003ef0f0d38a18aa2bbb5b66a58e6e1f419d94",
+  "time": "wall=103.19 peak_KiB=3391712 exit=0",
+  "audit": {
+    "source": "pursuits/mub6/formalization/seed2-physical-row-migration-20261205/Seed2NumericAudit.lean",
+    "source_sha256": "0b0c0787370cc0e7d9460cce792713c1c088099d6ed4a075ff4595778ddfd12c",
+    "setup_sha256": "edebce9e8bc58cf8108d6b4ca6dab2f185c5d15ad5d516a3dde1d36ce47f7aea",
+    "time": "wall=22.83 peak_KiB=1614640 exit=0",
+    "actual_log": "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed2.good_box: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed2.enclosed_gram: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.residual_test: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.inverse_size: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.inverse_residual: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.forced_in_box: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.short_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.angle_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.reference_ok: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.left_ok: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "theorems": {
+    "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed2.good_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed2.enclosed_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.residual_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.inverse_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.inverse_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed2.forced_in_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.short_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.angle_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.reference_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed2.left_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

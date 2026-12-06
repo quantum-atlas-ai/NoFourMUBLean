@@ -1,0 +1,122 @@
+{
+  "status": "kernel checked original conditional physical shell; LocalMethod remains",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "modules": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003BallFrame": {
+      "identity": {
+        "source_sha256": "7b18223361c6dc15137a4ef1ee1c2ae2417acb004d31f40bb248a4b2cfa53749",
+        "setup_sha256": "12a9ba8a909acd68a72a6caa09bb84e1ca6dcff091d6ab0e39c77235cc5d2146",
+        "inputs": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean": "b6b2834bb9656e090a7ed84ef8580a6c6bdeec4d9dd35a9f9ca7b6b0459dd4c4",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.server": "52e89810d6f9a64df9ae540e34883dde6e9c8eb76884a619f1f59725c64fadb2",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.private": "65f687c42ac486962827d9e183c688bf8ce7b07365ed7ced5f84ca8ca7c9319b",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir.sig": "a8aff393e907f9006c0c11cc196a10b6349ee2cffdf2311c0a18fd702876ffee",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir": "70b2b0062079fe00ac257341c278a252eaaffca45b1f2c40a3c86ff312b9ba0e"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.TangentGramBounds": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b49bfd30c108028c.olean": "1ed0b9785fdb33d3a5907dc43409dac06eb6ca06e7a54d711006b4f0fe71815d",
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/59ede49113b8b3f4.olean.server": "8492e1a62705e2fc5dbf70e2bc7d1895501ca378be5dc01d45e8a962559f8761",
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/d0f1ae0b538fbb0f.olean.private": "7e50897978fdc5428298273dbb4d7a446c21745f704743a319e0f61d8032097e",
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9f62ceb8c3aa35a8.ir.sig": "fc421c5b939f58526dfb170c754839b57fd2d12a819622ce5d4126da6cdc80bd",
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/44af682c28f6bec7.ir": "5dd8ceee646ade7cb4dcc51a03d6c34dc61035f419cc0dfc734e3cacbd8c083c"
+          },
+          "Mathlib.Tactic.FinCases": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        }
+      },
+      "outputs": {
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean": "ef3892c81b2411aa24633af62ad004d04abd55de18f03564bcf9841819c14ea9",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean.server": "72c4fd0a345c5046ead1459250c6b914c9a66ddb2a2ebc140dbb11bf12b690e4",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean.private": "2ce7f179a7b1163c236bc0dcba4e815c0912528e17e34937bee1917f8e43c245",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.ir.sig": "6043b0cc1702b0eed0a1ac114f63153bf4ce7d6a856aba9d29b3a6ad51bd5870",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.ir": "6ab5642f43416b707c738145ff58c779dd09b233adc92707e83ab2779bbc141b"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.BallFrame.Seed3.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.BallFrame.Seed3.source_entries' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.BallFrame.Seed3.invertible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=18.63 user_s=5.42 sys_s=0.86 peak_KiB=1774460 exit=0\n"
+    },
+    "MUB6Joint.Seed3BallShell": {
+      "identity": {
+        "source_sha256": "f1e84fadaf3c971d7fe44ef3fb881cece8c5c2a06a5dfe504ba155cfb2bcc836",
+        "setup_sha256": "3c09fcba3d819f29ce824d6370681c241ede84b43d6fb791581cda5867f94a20",
+        "inputs": {
+          "MUB6Joint.Mixed.Core": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/52266f3a77653dd2.olean": "272319d0f59ddc989ca0478c8e301de703aa2d88509e0e9708b39ea9e46f9da0"
+          },
+          "MUB6Joint.SeedBallFrame": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed-ball-frame/SeedBallFrame.olean": "d4584e967364639450b281aa823b10d9d5059d7c223327ced34f1a0a81ff53d5"
+          },
+          "MUB6Joint.SeedThreeC1": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-direct-review-candidate/SeedThreeC1.olean": "e7baf429220bad06f9bc323030faf9b0e8ad0ee9ab167571e32468495e8cd16f"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003BallFrame": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean": "ef3892c81b2411aa24633af62ad004d04abd55de18f03564bcf9841819c14ea9",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean.server": "72c4fd0a345c5046ead1459250c6b914c9a66ddb2a2ebc140dbb11bf12b690e4",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.olean.private": "2ce7f179a7b1163c236bc0dcba4e815c0912528e17e34937bee1917f8e43c245",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.ir.sig": "6043b0cc1702b0eed0a1ac114f63153bf4ce7d6a856aba9d29b3a6ad51bd5870",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/SeedAtlasSeed0003BallFrame.ir": "6ab5642f43416b707c738145ff58c779dd09b233adc92707e83ab2779bbc141b"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        }
+      },
+      "outputs": {
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/Seed3BallShell.olean": "464988fbb4a37508155be1e014169fe60fc3536e8d7143f933f1d0192e296cde"
+      },
+      "log": "'MUB6Joint.Seed3BallShell.ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=40.95 user_s=5.79 sys_s=3.59 peak_KiB=6667228 exit=0\n"
+    },
+    "MUB6Joint.Seed3BallShellAudit": {
+      "identity": {
+        "source_sha256": "ae1efeb5d5bbc6d0d24d76c0b383fb81f6cb20881878c90b5a6df9557894af20",
+        "setup_sha256": "ce3f8273d67adef75dd9faaf5e65fc9dc4ecda9352846753ecd09f73bb1dd07b",
+        "inputs": {
+          "MUB6Joint.Seed3BallShell": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/Seed3BallShell.olean": "464988fbb4a37508155be1e014169fe60fc3536e8d7143f933f1d0192e296cde"
+          },
+          "MUB6Joint.SeedThreeC1Audit": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-direct-review-candidate/SeedThreeC1Audit.olean": "a8a4a63cf80961b66f3f256bd0605f54d37ab9991689c2c31af5e114ca990bc9"
+          },
+          "Mathlib.Tactic.NormNum": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        }
+      },
+      "outputs": {
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-ball-shell-candidate/private-build/objects/Seed3BallShellAudit.olean": "49e60b1eb12720a3e04d3bf46bfcd477329ef275a7c0529988a7d2ceb5510a9e"
+      },
+      "log": "'MUB6Joint.Seed3BallShellAudit.source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed3BallShellAudit.source_norms' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed3BallShellAudit.source_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=14.88 user_s=5.55 sys_s=2.83 peak_KiB=6682240 exit=0\n"
+    }
+  },
+  "source_directory": "pursuits/mub6/formalization/seed3-ball-shell-20261206",
+  "setup_lock": {
+    "lean": "leanprover/lean4:v4.35.0",
+    "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+    "source_geometry_note_sha256": "670442c7e7f2efa5fe5f9485efc4b05f41b15efe5b9896be351d234974d62f30",
+    "c1_audit_setup_sha256": "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569",
+    "frame_producer_setup_sha256": "fce4dc6d7ee0703e248def462d6a02e45dad0f049c4fed10e1c576aad5f30c51",
+    "shared_exact_module_mappings": 9343,
+    "checked_warm_paths": 46820,
+    "lake_manifest_sha256": {
+      "formalization/seed1-physical-20261205/sc175-upper-shared-geometry": "0978dd4926c16a90bc6e062d4ae1c3eb964d3fada59829ca7fdb6888dc23a102",
+      "formalization/joint": "4111a383305551a934726f8fdc5a56776a6c837a00cae348d3369ae0b32cde54"
+    }
+  }
+}

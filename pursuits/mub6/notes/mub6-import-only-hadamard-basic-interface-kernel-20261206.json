@@ -1,0 +1,233 @@
+{
+  "scope": "Actual narrowed private Lean rebuild of original unchanged proof/declaration bodies (Hadamard uses explicit linter.unusedTactic=false for exact historical body, no kernel trust or type change). Lean built both 26.00/10.98s. Direct .olean ModuleData comparison found exact 22/11 owned constants, theorem types/name/level params and non-theorem definitions value/structure, plus exact extra const names. Comparator selftest same exit0, different original Basic vs Hadamard exit1. Actual no original Mathlib umbrella nor old target object opens. Separate standard-axiom audit first attempt only generated auxiliary name linter, retry pending; dependency transport to downstream not claimed. Original artifacts untouched.",
+  "modules": {
+    "NoFourMUBs.Lib.Hadamard": {
+      "module": "NoFourMUBs.Lib.Hadamard",
+      "source_sha256": "31a1817b3463e1c6e5d605e6d4446330bc105f4b25e3eb83978abe805a6e9d01",
+      "old_source_sha256": "7e87d7f6d5826777b1231b712f438afa87d9c3a6783a3cb2f3e9fb5a0b158a85",
+      "body_sha256": "8856d4d9ebf04ee5f222a636e885f92e0e9bc4322a0dbfe3d7db56cd602a67b1",
+      "setup_sha256": "f6a356ceff144de6b8fc82e0b957ba4ff53d341e65b4e40c5c6ec2da06a37841",
+      "old_object_sha256": "7d8c695d65d79a1b7b0791c021344e5727768703cdf134aacc30b716d8db9587",
+      "direct": {
+        "Mathlib.Analysis.Real.Sqrt": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean": "dccf40c23b01c4af18501fcf9c482b9529bc558de2cbed92e9ab9eba7492a52f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean.server": "363564f6c40f6c815f8efb08a45f52f177ae14d81f536327646e1a6f94a72581",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean.private": "3937b5d7efa57ebd6bd8d32d5fabf4e83e1b3c99d09927dbfa413bbe4436d67f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.ir.sig": "b96ea1c0428a096be66fe70ddf656e00c410705d6d9e18c4e0218b75fa14d027",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.ir": "9eb9050bb5b9441f969de4b11a9ca44deb11b0aabff37ee88c942b681f8a5515"
+        },
+        "Mathlib.Basic.Complex.Basic": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.olean": "0bc4640ab09d0ec4173abd4ed0186150cc50bf49c18135f925788fd16d539f2e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.olean.server": "b23b193d85ca7c016377844153b324abf8e2bb2bb6c677a198929c9ab05503c6",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.olean.private": "0036707e302ab36aa835c7fdd6767f11e6d86551e13c08d94e9511dbbf36e2ab",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.ir.sig": "72554f5fdb52ef8fac60bd43b3dfb91c24a1b6b3d50d09d53f64d04a044b0b2f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.ir": "f1330d6bb0751ab3c675c13abb0c5c3448d8f0d2c2e4a31cad26554e436805aa"
+        },
+        "Mathlib.Data.Matrix.Block": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.olean": "58f46c729d99dc361f5b0f36a5e65e71900a6ed8c0bc3926bb8b8df963eeef37",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.olean.server": "4a85c365b4e328f2a602a7bf1d5218cab66ed72490519dab8b6219545521bc0a",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.olean.private": "ef2db54d9b4b6f4b62b026baf82afb28be985e2ac3624ca06aa607275aa14583",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.ir.sig": "009eed04bf3a35ccdbfc523b3be67a53ddc4cadc5ad0a283cabb3c196230e559",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.ir": "a31135daa14c4a271b94940199730281c4fc24cec1d00e53cf135320cb587bc1"
+        },
+        "Mathlib.LinearAlgebra.Matrix.Notation": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean": "7fe03c7b8614ccab879aed11d8a5b5495b8ae6a08b8bc6d5b02987df53ebe586",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean.server": "6a75538ab28ba6575de72e54b6f1b79a6fd4c2ee3171d53446e4e3aa2ac2d065",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean.private": "efb04cae7efa9f69ec19994f42f358d6c612ea4718e3d5dfb70b74c62b92d2cd",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.ir.sig": "47c2e5e35ebde4ee95232321764e16bb3bd7920856bcfc6f25effbbc0715ce22",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.ir": "6dc566a3252d35b3eaab3c3be04b4cae38f1a6dc7c13b152563321a0f2df3845"
+        },
+        "Mathlib.Tactic.FinCases": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+        },
+        "Mathlib.Tactic.NormNum": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+        },
+        "Mathlib.Tactic.Linarith": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean": "ff06a7dd7e1dad7f0b361e2d9a3ed46d9444c1be90cd656130cc8e41db0fdadb",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.server": "42d3ee9b5c551c586c25f9f935814a6dddf0877b59606c78da13abf15fcee511",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.private": "56a68d487fbce18c05ab717ff6ae5e7a48a1de040ff56b87af030de973b7bb86",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.ir.sig": "5c2fd4abe5b4baf0d08a2188ad41eb931abc5a96869355fa8c92f359ace6cd68",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.ir": "6d164d6205d36c7528b697daef497ecfce957ce3d999c3955e436481f4c9f56d"
+        },
+        "Mathlib.Tactic.LinearCombination": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.olean": "f0cdc23952823e919ae180b3390f92e4f9570728b9467480d57f521eaecba2e6",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.olean.server": "079fcdd3c88a3647b987e8e984b699dec7692d68dadcf11bd9b98d8aeee59ff9",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.olean.private": "fef416b9942edec5a8e1e6fd72621b7abf14e2eeb2e1837ec4106cb1f569153e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.ir.sig": "e7081ad56544cee832a9714311e8855199e4c9471bcb2a449507b1a2e618770f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.ir": "6d54ffe2556efb93fe21f1a773d28f41822c8d1cf3fda35c3491bda8b5feff70"
+        },
+        "Mathlib.Tactic.Ring": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server": "05df02c5243ff646f2ec87da2117c4f30f9fb9d5fc39007285827214d75b49eb",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private": "dbbb276d7fe776829e6ce7e41554a36ce52bbbb11d48d2c35a167a5d42ff4051",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir.sig": "35c95e5832ada6e47b4b29c1bba49a409fdd479df75b29bae9ccb5c4efefc82d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir": "815ab12b50792c67a2d939ee975431e596d53ff146e33af3e89df2318f49791a"
+        },
+        "Mathlib.Tactic.FieldSimp": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.olean": "b723e31f1be028b59f70a8085799ed4ba8af06b702a2691a796cc07a67ff73d2",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.olean.server": "3a3117a1a0f01391c8859b3e08ee0966697957dddd51fc5f096f79ccc5dacbb7",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.olean.private": "461eebb596f59d8b89e1ea7731771ab0397ef07a35aacc6ac1d21b0964c65cc9",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.ir.sig": "dfe824530c1c5300629635884970e26f3644fda16501576d0c010a25ef681618",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.ir": "e21c95159d15c188a36d9971cff88dd320915d6e884663108ed18f00090f237f"
+        },
+        "Hadamard6.BlockCompletion": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/e6ced207cd0c62b0.olean": "63ac2c587040e21568c8c2ad0d31464e25706310f92e699b59dde4ca1fed5542"
+        },
+        "Hadamard6.BlockGram": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/59cb270d4c43a435.olean": "3a0c5a0c6557fdb3a438d0fe1ba9baf7c195dc04f373f96e758743e415582a9e"
+        },
+        "Hadamard6.FiniteCornerFromBlocks": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/4021828b72029f0c.olean": "f9be640c8ae86bda8bdd74bed41d94d872206e5b6c776b253872d380d0a70c29"
+        },
+        "Hadamard6.PhaseEquivalence": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/c443fe1ac2e02881.olean": "db057b4caf46df3f40b6e3f3d99d48d5a0338cd2b3c9a3440a14eb50da286a7c"
+        },
+        "Hadamard6.TaoOrbit": {
+          "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b04ee2094bcc912c.olean": "c8e3307353d6ad2e71e1cf8cf10c350adc9d16d762cc05bf2fee65d2f8089517"
+        }
+      },
+      "lean_exit": 0,
+      "time": "wall=26.00 user=17.87 sys=5.77 peak_KiB=2517408 exit=0\n",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/usr/bin/time",
+        "-f",
+        "wall=%e user=%U sys=%S peak_KiB=%M exit=%x",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Lib.Hadamard/20261206T152331/time",
+        "/usr/bin/timeout",
+        "--kill-after=12s",
+        "1200s",
+        "/usr/bin/strace",
+        "-qq",
+        "-ff",
+        "-yy",
+        "-s",
+        "8192",
+        "-e",
+        "trace=open,openat,openat2",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Lib.Hadamard/20261206T152331/opened",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "-Dlinter.unusedTactic=false",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/setups/NoFourMUBs/Lib/Hadamard.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Lib.Hadamard/20261206T152331/out.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/src/NoFourMUBs/Lib/Hadamard.lean"
+      ],
+      "comparison_exit": 0,
+      "comparison": "MODULE_INTERFACE checked=22 old=22 new=22 mismatches=0\n",
+      "comparison_log_sha256": "cecdb685d6e97590d5ce123a9405ce4107a189b3a67421d0f6db3d6620955ae8",
+      "object_sha256": "668b1007adcd7461ba8a07d48fa31f52cacf3ebcdc3599184f658a1349c597f5",
+      "opened_direct": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/c443fe1ac2e02881.olean": "db057b4caf46df3f40b6e3f3d99d48d5a0338cd2b3c9a3440a14eb50da286a7c",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Matrix/Block.olean": "58f46c729d99dc361f5b0f36a5e65e71900a6ed8c0bc3926bb8b8df963eeef37",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/e6ced207cd0c62b0.olean": "63ac2c587040e21568c8c2ad0d31464e25706310f92e699b59dde4ca1fed5542",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/59cb270d4c43a435.olean": "3a0c5a0c6557fdb3a438d0fe1ba9baf7c195dc04f373f96e758743e415582a9e",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/LinearCombination.olean": "f0cdc23952823e919ae180b3390f92e4f9570728b9467480d57f521eaecba2e6",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Complex/Basic.olean": "0bc4640ab09d0ec4173abd4ed0186150cc50bf49c18135f925788fd16d539f2e",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b04ee2094bcc912c.olean": "c8e3307353d6ad2e71e1cf8cf10c350adc9d16d762cc05bf2fee65d2f8089517",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean": "7fe03c7b8614ccab879aed11d8a5b5495b8ae6a08b8bc6d5b02987df53ebe586",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FieldSimp.olean": "b723e31f1be028b59f70a8085799ed4ba8af06b702a2691a796cc07a67ff73d2",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/4021828b72029f0c.olean": "f9be640c8ae86bda8bdd74bed41d94d872206e5b6c776b253872d380d0a70c29",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean": "dccf40c23b01c4af18501fcf9c482b9529bc558de2cbed92e9ab9eba7492a52f",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean": "ff06a7dd7e1dad7f0b361e2d9a3ed46d9444c1be90cd656130cc8e41db0fdadb"
+      }
+    },
+    "NoFourMUBs.Basic": {
+      "module": "NoFourMUBs.Basic",
+      "source_sha256": "c6609cb7a4052ae0c3d7d5f61a3a677447b8ffa99b4fc483edd2478869c31893",
+      "old_source_sha256": "ddb39cb9288ab32df62a0afdfbb4df1767c3f254641c619777197ac48c0a1a43",
+      "body_sha256": "4657f7ee49ea6389b4144e2f11fcd14fee8871c7238d27dd4a7bf81727acf6db",
+      "setup_sha256": "9d4ec0e532f1aee25ff6d29fca5d2f43fc8800c7e6fc7eee2722973ec2c83562",
+      "old_object_sha256": "378e983bf739f24e098872aa4248d07a289217d23089a1251b37060ac1c33c46",
+      "direct": {
+        "Mathlib.Analysis.Real.Sqrt": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean": "dccf40c23b01c4af18501fcf9c482b9529bc558de2cbed92e9ab9eba7492a52f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean.server": "363564f6c40f6c815f8efb08a45f52f177ae14d81f536327646e1a6f94a72581",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean.private": "3937b5d7efa57ebd6bd8d32d5fabf4e83e1b3c99d09927dbfa413bbe4436d67f",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.ir.sig": "b96ea1c0428a096be66fe70ddf656e00c410705d6d9e18c4e0218b75fa14d027",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.ir": "9eb9050bb5b9441f969de4b11a9ca44deb11b0aabff37ee88c942b681f8a5515"
+        },
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.olean": "2c27b0445c6febdf59868e21b2c61b2e5fbd4e1404da32f1b9e82226374670d5",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.olean.server": "67ed71912ff475a5407f52abf81b31c55e8094f6a755e5ee13f141842fc2a01e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.olean.private": "8faa33db22812d7388c8bf11e332e380f800bbcb5a964a66190a570bdebdc04e",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.ir.sig": "a06c047923bee504c9ee8f05d4ea473b4c920b8ba4a4f9e90d6ecd6f3898d960",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.ir": "ea6dc9a291949f2816b2156f3a4bce89e7c1eeea0e4337590830a701626900f7"
+        },
+        "Mathlib.Tactic.NormNum": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server": "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private": "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig": "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir": "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+        },
+        "NoFourMUBs.Lib.Hadamard": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/objects/NoFourMUBs/Lib/Hadamard.olean": "668b1007adcd7461ba8a07d48fa31f52cacf3ebcdc3599184f658a1349c597f5"
+        }
+      },
+      "lean_exit": 0,
+      "time": "wall=10.98 user=4.99 sys=5.31 peak_KiB=2435176 exit=0\n",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/usr/bin/time",
+        "-f",
+        "wall=%e user=%U sys=%S peak_KiB=%M exit=%x",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Basic/20261206T152402/time",
+        "/usr/bin/timeout",
+        "--kill-after=12s",
+        "1200s",
+        "/usr/bin/strace",
+        "-qq",
+        "-ff",
+        "-yy",
+        "-s",
+        "8192",
+        "-e",
+        "trace=open,openat,openat2",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Basic/20261206T152402/opened",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/setups/NoFourMUBs/Basic.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/runtime/NoFourMUBs.Basic/20261206T152402/out.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/src/NoFourMUBs/Basic.lean"
+      ],
+      "comparison_exit": 0,
+      "comparison": "MODULE_INTERFACE checked=11 old=11 new=11 mismatches=0\n",
+      "comparison_log_sha256": "aad54a92088de31dd5a581b02cf0d4bac495974a8dd38cf4c2a72eaa1662f90f",
+      "object_sha256": "d517e094a366736d8e0bbfa0ab9339e6bfb596de8344ed5ee963474eab37eeb7",
+      "opened_direct": {
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ConjTranspose.olean": "2c27b0445c6febdf59868e21b2c61b2e5fbd4e1404da32f1b9e82226374670d5",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/mub6-import-only-olean-audit-candidate/objects/NoFourMUBs/Lib/Hadamard.olean": "668b1007adcd7461ba8a07d48fa31f52cacf3ebcdc3599184f658a1349c597f5",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean": "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Real/Sqrt.olean": "dccf40c23b01c4af18501fcf9c482b9529bc558de2cbed92e9ab9eba7492a52f"
+      }
+    }
+  },
+  "comparator_selftest_sha256": "51569a5a06b419ab2213e4cb9b83dc0dfeddcf49764573c4f528bf7c07f05073",
+  "archive": "pursuits/mub6/notes/mub6-import-only-hadamard-basic-interface-kernel-20261206.tar.gz",
+  "archive_sha256": "8e85c9a50984e4a5bccc6be467aed367115a221bb0f92acc704a9bf9f61718f9"
+}

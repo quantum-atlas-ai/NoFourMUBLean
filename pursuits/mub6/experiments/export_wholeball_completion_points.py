@@ -7,9 +7,9 @@ from check_seed_atlas_cap_rows import EXPECTED_SHA256
 from export_atlas_frozen_basis import vector
 
 
-def export(path):
+def export(path,seed_index=0):
     data=json.loads(path.read_text())
-    if (data["upstream_commit"],data["source_atlas_sha256"],data["seed_index"],data["scale"]) != (COMMIT,EXPECTED_SHA256,0,2**31):
+    if (data["upstream_commit"],data["source_atlas_sha256"],data["seed_index"],data["scale"]) != (COMMIT,EXPECTED_SHA256,seed_index,2**31):
         raise ValueError("unexpected completion center source")
     out=["""module
 
@@ -67,7 +67,10 @@ theorem forced_in_box (b c e : Mat) (hb : InBox bBox b) (hc : InBox cBox c)
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.ForcedCompletion.Seed0
 """)
-    return "\n".join(out)
+    result="\n".join(out)
+    if seed_index!=0:
+        result=result.replace("ForcedCompletion.Seed0",f"ForcedCompletion.Seed{seed_index}").replace("The first center's proposed full matrix",f"Seed {seed_index} proposed full matrix")
+    return result
 
 
 if __name__=="__main__":

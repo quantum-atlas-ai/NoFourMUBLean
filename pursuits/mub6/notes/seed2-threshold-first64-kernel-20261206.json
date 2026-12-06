@@ -1,0 +1,95 @@
+{
+  "scope": "Actual first 64 source-row 0 original increasing pairs checked with integer direct threshold and original joint cached transport, actual bridge axioms; not complete row or Stage",
+  "interval": [
+    0,
+    64
+  ],
+  "source_row": 0,
+  "modules": {
+    "KernelAtlas.Seed2Check.IndependentRows.Row000.Hints": {
+      "cgroup": {
+        "cpu.max": "100000 100000",
+        "membership": "0::/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-2961940-3639c4c4.scope",
+        "memory.max": "4294967296"
+      },
+      "direct_checkpoints": {},
+      "forward": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "KernelAtlas.Seed2Check.IndependentRows.Row000.Hints",
+      "object_sha256": "a0c734f8ff799f8c79212d26d4c219f1aad0f76c51bf04a76645191f8b91f0e5",
+      "setup_sha256": "c99945960ff6eb15e6d091f88ecb434900c722006e0fbdfc529b6336f78e5982",
+      "signature": "02f13a7ca8794571b5475dd16bc1850001032fee7c736df27f9cfeac44f72cf8",
+      "source": "dbb84295fdc2303e136187a927bc1ed85b1cfc13984889dc79e855df8849b6f1",
+      "tool": {
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "stdlib": {
+          "Init": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+          "Init.Data.Nat.Bitwise.Lemmas": "9e9a39101a3555c2993d2a28d476f79e603cf9c6de98363c0679a5fd056c3bf8",
+          "Lean": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1",
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        }
+      },
+      "wall_peak_exit": "wall=7.34 peak_KiB=1825620 exit=0"
+    },
+    "KernelAtlas.Seed2Check.IndependentRows.CacheBridge": {
+      "cgroup": {
+        "cpu.max": "100000 100000",
+        "membership": "0::/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-2961940-3639c4c4.scope",
+        "memory.max": "4294967296"
+      },
+      "direct_checkpoints": {},
+      "forward": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+      "log_sha256": "c4f609932996268d50024831dbcec35d44fc2bc0eb9925347a022cf5bb9cd638",
+      "name": "KernelAtlas.Seed2Check.IndependentRows.CacheBridge",
+      "object_sha256": "4911a22c49197b0a8e7cc5729e691530f501b1378c56443724510e65929a1245",
+      "setup_sha256": "89c5f2ee828d597c147affec3a0601eb05df0efe00891256e3c6d6361c9cd3ea",
+      "signature": "c1825853fc8bcd7eaaa26c5e166011487b47124787659fac2c4a18bc0301755e",
+      "source": "5e526db779422e0c139075e53ea3e18a7caad126e50ea9bb47b2655df3ad4820",
+      "tool": {
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "stdlib": {
+          "Init": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+          "Init.Data.Nat.Bitwise.Lemmas": "9e9a39101a3555c2993d2a28d476f79e603cf9c6de98363c0679a5fd056c3bf8",
+          "Lean": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1",
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        }
+      },
+      "wall_peak_exit": "wall=4.32 peak_KiB=1881584 exit=0"
+    },
+    "KernelAtlas.Seed2Check.IndependentRows.Row000.Part000": {
+      "cgroup": {
+        "cpu.max": "100000 100000",
+        "membership": "0::/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-2961940-3639c4c4.scope",
+        "memory.max": "4294967296"
+      },
+      "direct_checkpoints": {
+        "KernelAtlas.Seed2Check.IndependentRows.CacheBridge": "0297e15a4e81c7094df518a51fae7dcc8466e21260a0adb98aa3b030469beca0",
+        "KernelAtlas.Seed2Check.IndependentRows.Row000.Hints": "a5a12fd71a2e16b002ecd40f38f8c16e122efd1284efa32c6af8ee40b70ab44e"
+      },
+      "forward": "d092cab6fa12d830a064d7e43d31561e04b4fb70e37006b85e01d3a8aaee929e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "KernelAtlas.Seed2Check.IndependentRows.Row000.Part000",
+      "object_sha256": "07d29840e454b36e4232b594dbd7c2f652312033a248572d517a9eacfd8fd3a9",
+      "setup_sha256": "aad95e68c3e3c1bd58eadfecf53334cbf38d3be7039de3ae363a9e9413fbc252",
+      "signature": "774acad8a8f1bb77220f65b3066072c22c4164ab464952191bfd748bb44c0336",
+      "source": "7fafb04805c12c651c7a6fb5dff946a80202a6ae4d9b893a2ed8ef42825c0c1d",
+      "tool": {
+        "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "stdlib": {
+          "Init": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+          "Init.Data.Nat.Bitwise.Lemmas": "9e9a39101a3555c2993d2a28d476f79e603cf9c6de98363c0679a5fd056c3bf8",
+          "Lean": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1",
+          "Lean.Elab.Command": "faac24ec1517d3f518c256955c4c955ed11ac4e559b0128acbab3e2bacf26d00",
+          "Lean.Util.CollectAxioms": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+        }
+      },
+      "wall_peak_exit": "wall=14.24 peak_KiB=2101716 exit=0"
+    }
+  },
+  "bridge_log": "'NoFourMUBs.KernelAtlas.Seed2Check.IndependentRows.cached_segment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "actual_graph_sha256": "21df1447238835a3f0aa499be1bd214276ee73aa2d3d4b4f3ae0f44ba61a15b7",
+  "original_row_source_sha256": "d961e9598bb8a1c649e44c99aab2a4437af28011528741b7cec82adc2c89e808",
+  "next": "full rows000-023 using same private DAG; independent source_pair audit at each completed row"
+}

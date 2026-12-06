@@ -1,0 +1,144 @@
+{
+  "scope": "Generic original edge predicate equivalence + exact full Seed2 757 label radius bindings, 36 cuts, actual original Row0 first32 pairs, only standard three axioms. Timing is pilot not full row and includes same proof overhead.",
+  "modules": {
+    "KernelAtlas.X.SC175.UpperPairs.DirectThreshold": {
+      "source_sha256": "0a06ba8ca068fd97a523d5e61773f526c59b0febfd0470c026427debf2d165c1",
+      "setup_sha256": "5ca8285d67e4857e5d3b62d6ba7746125497fc0b98d98af7010b258c41a930a4",
+      "object_sha256": "4345262a8f93f2c0ddaedec6847bdc7bf1d7edade75f3a42a43beaf395fd7619",
+      "log": "'NoFourMUBs.KernelAtlas.DirectThreshold.rowDecision_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=3.01 peak_KiB=1848436 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/X/SC175/UpperPairs/DirectThreshold.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Table": {
+      "source_sha256": "e77d23ac687e3044bdd04bb98a0325d5cb78f54018239aec3a210232e9f459da",
+      "setup_sha256": "245f50655c633603e4859efde2ab3743debbd55599a6ddf82f01f7ce30789b28",
+      "object_sha256": "217630954a2fda1f546ed5c75e7161bd07763240e312e6a9033538a97979ad79",
+      "log": "",
+      "time": "wall=4.06 peak_KiB=1883416 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Table.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0000": {
+      "source_sha256": "e05a26b90173c12647652ca545ef8e0aa716291554f8b40a94fe7fa775fa7d31",
+      "setup_sha256": "0ee05e605717ebcae00c70aa82308a66e8c5e8c8f1fbec0efc2b5fa6fdfec2b4",
+      "object_sha256": "65bc20e25d1a312ec1c523f899e824e53f947dd36c186d2702c4bfaa84728e7a",
+      "log": "",
+      "time": "wall=2.47 peak_KiB=1844704 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0000.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0064": {
+      "source_sha256": "212403466b8cf34ee11ef197070889c746f3e23ec47efea3477d7179bd06b825",
+      "setup_sha256": "b6730c3718ca2b0dc7e4cc0b8ceec6a63628e7b5116bee5689c56f832ab7e04b",
+      "object_sha256": "4cb934bcbda5a707883df07ec2dd9d7e71946ec4b17aef94f73fc15d73084e94",
+      "log": "",
+      "time": "wall=3.25 peak_KiB=1880552 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0064.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0128": {
+      "source_sha256": "a38def6d539ebd88a10383d201bb9f044b29c2227081e05c31bef12dabd323c9",
+      "setup_sha256": "d39316dedcc7a0e383908e534eddf7a3614f88bf2aa18e70afdeb158a8c7d373",
+      "object_sha256": "e72fedf7fb6ecad0c69caf62f2b23fa11e32034a7b8b98d08e474814dd75fc04",
+      "log": "",
+      "time": "wall=3.64 peak_KiB=1920820 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0128.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0192": {
+      "source_sha256": "f4020819bf66e30dc83d0a1aa0ae1eca5606d677263818bf6cb18d3e02c6f1a6",
+      "setup_sha256": "1f018ae81f6838dc8f30f0ec6ed92cef41cd4e712a4133083726d6b08e56f39a",
+      "object_sha256": "96ee052f248143705b1a19cd7dc7029d13e6417b418a31078ca392cf0024530b",
+      "log": "",
+      "time": "wall=4.92 peak_KiB=1947848 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0192.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0256": {
+      "source_sha256": "9867fbda20c70643f1eb0b298aeed966e4699ddf3a6f83ea9572a840316c99f1",
+      "setup_sha256": "fc60288f88f4740aad70e3c08e5aa937b2c67fb89ae752866efe81c13f9d940c",
+      "object_sha256": "38a4d24a30007ad1162bcb192707601e526337ad58a802d70e3f712bf42d3b83",
+      "log": "",
+      "time": "wall=4.69 peak_KiB=1988056 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0256.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0320": {
+      "source_sha256": "6b9cd99ba348805980125dc34efc086e7ceeca234731f7745d030f30028f2c36",
+      "setup_sha256": "9768ee71664a9edc89668114ac8652c6e9cea6bc5c712d6722dabea75f43a701",
+      "object_sha256": "79f35ff92756490c03738c423fd1e5d7813ee7267928a4295800d76192122da6",
+      "log": "",
+      "time": "wall=4.01 peak_KiB=2040216 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0320.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0384": {
+      "source_sha256": "1d475627779052ed0dd953a748dc278536d9050d41b372b1e1fdd406218c38e1",
+      "setup_sha256": "15995ecbd499aae5ebe5607ba19b245cc4fb4baea845e5ba96bc39b3c6436c35",
+      "object_sha256": "b4e6824ec548d92108441718a96fcff0d69febb3d44cc53268cb88b6b5816c7b",
+      "log": "",
+      "time": "wall=4.82 peak_KiB=2075624 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0384.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0448": {
+      "source_sha256": "5f3cfa35dc12cd5defb52c8e8887c17719819a4c19bb64c84aa15d24a217a03f",
+      "setup_sha256": "f7a62934e32ba25560e65102e8f97c31669b08c72447de563ce7344c7e43217d",
+      "object_sha256": "1c1543ff70546b6eccc05a7839c989dd19adbad1d7e7eb219d127c2a3f962603",
+      "log": "",
+      "time": "wall=5.09 peak_KiB=2113852 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0448.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0512": {
+      "source_sha256": "ba5ddb251554843803cd7f888f852697573eacf8d7e05905a4b448f6e9a27da4",
+      "setup_sha256": "f45fa8503bec16b68e876f476edf73b95c6cc9a06ea6d3fe9d42aa141fa9cfc8",
+      "object_sha256": "383f72cbbcaef2712ae951fc7db5a770dc968c7bc2238e6d6d093d085b81ca8f",
+      "log": "",
+      "time": "wall=7.42 peak_KiB=2152568 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0512.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0576": {
+      "source_sha256": "633c5c30c1af5d6adc9d99175749914899ff2407592de683197be9ba1654584f",
+      "setup_sha256": "0a9c2a8f1b7ec8ad289c2ca3dd5e37fccd25a397a3905dfeacacda2ccc77e3de",
+      "object_sha256": "bfb617076ca446556ad2fa37987c1595b52d31028f56172e278b934488031750",
+      "log": "",
+      "time": "wall=9.24 peak_KiB=2183992 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0576.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0640": {
+      "source_sha256": "c1fb9e31c8d8d9234e3d07d9622472436bf929bc13d5dc8d25ae4a922fc2da72",
+      "setup_sha256": "682d8a4c7a1771fd600312488012bad7fc73b91aae8f35b29f2c2be1e8f7e5c6",
+      "object_sha256": "71077bc18ce4b879698bd14a31d2bbb7603fd0f67e2c0e4192b6e4d4b6d421db",
+      "log": "",
+      "time": "wall=9.58 peak_KiB=2216152 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0640.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Radius0704": {
+      "source_sha256": "a050c3495347935edcd88d971dc16316276be149403e8233f81ed8ae72242dfa",
+      "setup_sha256": "c5b332ca2d5356b9bfbf1ced7af7b444d07a8c8c9e44965c060393fb470a1fe1",
+      "object_sha256": "8d86ef506563951710aeef145b5e8c6f0cc30f2a4e4d6cc9a0ef0534a662c65e",
+      "log": "",
+      "time": "wall=6.88 peak_KiB=2182160 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Radius0704.lean"
+    },
+    "KernelAtlas.Seed2Check.DirectThreshold.Binding": {
+      "source_sha256": "9448bd25174ca2d76c26c11aaa22da1bcff5d2fe07707a15959abaac7ce7acff",
+      "setup_sha256": "b30d82d6a28e8f9da535d096c81c092d5dc6c51683973b8098580e070073406c",
+      "object_sha256": "e22ce0c6ad3859bc0b8b9ee3b6810c52fb476896da0471963e00b2cc2ef91d38",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Check.DirectThreshold.valid_for' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=3.52 peak_KiB=1849592 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/KernelAtlas/Seed2Check/DirectThreshold/Binding.lean"
+    },
+    "PilotThreshold32": {
+      "source_sha256": "dcbc9ae9a2b9f9203399bc409a6095adf793828398e9eb7deac494adf5b2160d",
+      "setup_sha256": "0ec37fdaf48f26de2b146502fc8e8e40b3116069609cd5a6ff593c1579a9dd71",
+      "object_sha256": "86e4e6f1e5a197480bcfeeee2faef97bdeefb663f2558d9308513988c6e11678",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Check.DirectThreshold.original_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=6.15 peak_KiB=2108624 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/cached-joint-pilot-20261206/PilotThreshold32.lean"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "comparison": {
+    "threshold_pilot_s": 6.15,
+    "previous_label_cache_pilot_s": 7.58,
+    "original_direct_pilot_s": 10.96
+  },
+  "full_rows_new": 0
+}

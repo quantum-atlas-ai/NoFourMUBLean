@@ -1,0 +1,136 @@
+{
+  "scope": "actual weighted residual full ball transport, zero/first/second cancellations and third/fourth original weighted operator hypotheses, actual fifth ray; T3 independently actual, T4 pending. Not fully instantiated b0 yet",
+  "module_count": 2,
+  "modules": {
+    "MUB6Joint.G12WeightedResidualTransport": {
+      "module": "MUB6Joint.G12WeightedResidualTransport",
+      "inputs": {
+        "source": "80853229d7514a99d3e9759f1eb5002a57d3a36ebd947316aab1cae4d12b32f5",
+        "setup": "09a80bf2f9e427803c56fc86c0b721881869a97d36ca2e8066c5f77b23a8f6fa",
+        "direct_warm": {
+          "MUB6Joint.WeightedPad": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/WeightedPad.olean": "3604f0f36b56199f3c460d074cc51a6c2dcb3822912468de28f310d908b56484"
+          },
+          "MUB6Joint.SharpRawSeed3Line": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-true-inputs-candidate/objects/SharpRawSeed3Line.olean": "daeabe4b07e212b152b5c3bbdb88c225828cdaa92a4b2286ca33bb05ac4df266"
+          },
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ProjectionCancellation": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-fourth-symmetry/SeedAtlasSeed0003ProjectionCancellation.olean": "d1b6d8f7900a0f37a926c2bf327c5014fd0e1e3b0b63a3592f46447762fc0d7f",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-fourth-symmetry/SeedAtlasSeed0003ProjectionCancellation.olean.server": "79d78f6311a978b60ab585d6beccc7c6cf3301da15a92089d69cc3a627da6cc1",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-fourth-symmetry/SeedAtlasSeed0003ProjectionCancellation.olean.private": "10c2aad0eccde4ffa9611511a08476a4ce9490d4b8a0c64abf0c4d1da2c928ed",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-fourth-symmetry/SeedAtlasSeed0003ProjectionCancellation.ir.sig": "bef2185decce887970bcd14c4bf738c840450e2af88be9c719f347ced861f000",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-fourth-symmetry/SeedAtlasSeed0003ProjectionCancellation.ir": "0c82d1eb01ebb41c925563a409c003b4f7138adcc93f66559bc0bc442e0f4435"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {},
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/src/MUB6Joint/G12WeightedResidualTransport.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/setups/G12WeightedResidualTransport.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/private-objects/MUB6Joint/G12WeightedResidualTransport.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/setups/G12WeightedResidualTransport.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/runtime/MUB6Joint.G12WeightedResidualTransport-20261206T051521447110/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/src/MUB6Joint/G12WeightedResidualTransport.lean"
+      ],
+      "started": "2026-12-06T05:15:21.447468+00:00",
+      "ended": "2026-12-06T05:15:28.186650+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.ResidualTransport.readout_full_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.73 user=3.18 sys=1.12 peak_KiB=3082988 exit=0\n",
+      "cgroup": "qatlib-exec-120737-be5e50d9.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "486244352",
+      "object_sha256": "fe310e52136af1ef1031806a39e9f68e84d2004b73f1ea8dafc8230b14a97865"
+    },
+    "MUB6Joint.G12WeightedResidualCore": {
+      "module": "MUB6Joint.G12WeightedResidualCore",
+      "inputs": {
+        "source": "430bbe5539908b934db0dd3a493782c17401d0cda3310724488f8b42c8821514",
+        "setup": "9047c49e90ca8f2d5ce087a3a177aa6241abad0447efc988aa0a687063f08a88",
+        "direct_warm": {
+          "MUB6Joint.G12WeightedTrueJets": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-analytic-candidate/private-objects/MUB6Joint/G12WeightedTrueJets.olean": "a728d8eec568458c481035ef0b8c5cb7150e410b154170f2960a1042512b707b"
+          },
+          "MUB6Joint.SharpSeed3PredictorLine": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-graph-candidate/objects/SharpSeed3PredictorLine.olean": "2a56722b34010765319e9f1f1ee5c5302ef8fdb51a09bcd56228194942b7e9c8"
+          },
+          "MUB6Joint.Seed3Weighted.G12.Budget": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-targets-first-group-candidate/objects/G12Budget.olean": "268c636d080dad23f34dc90aa7d1206919875ebed8428f0fe3a47fe575f41a36"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.G12WeightedResidualTransport": "fe310e52136af1ef1031806a39e9f68e84d2004b73f1ea8dafc8230b14a97865"
+        },
+        "seed3_sharp_base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+        "job_cpu": 1,
+        "job_mib": 4096,
+        "lean_M_mib": 3900
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/src/MUB6Joint/G12WeightedResidualCore.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/setups/G12WeightedResidualCore.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/private-objects/MUB6Joint/G12WeightedResidualCore.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/setups/G12WeightedResidualCore.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/runtime/MUB6Joint.G12WeightedResidualCore-20261206T051528263138/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-weighted-g12-residual-candidate/src/MUB6Joint/G12WeightedResidualCore.lean"
+      ],
+      "started": "2026-12-06T05:15:28.263444+00:00",
+      "ended": "2026-12-06T05:15:34.903472+00:00",
+      "returncode": 0,
+      "log": "'MUB6Joint.Seed3Weighted.G12.readout_residual_of_operators' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.63 user=3.36 sys=2.74 peak_KiB=3086672 exit=0\n",
+      "cgroup": "qatlib-exec-120737-be5e50d9.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "lean_threads": 1,
+      "lean_M_mib": 3900,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "lease_peak_bytes": "486244352",
+      "object_sha256": "753469604c952bb26f32d8a1a89306fbaae1b4ecb9c6b7729d8a1b8d0b55ae56"
+    }
+  },
+  "archive": "seed3-weighted-g12-conditional-residual-kernel-20261206.tar.gz",
+  "archive_sha256": "b1ae2e80068800a96e6b68425df17991c9908f4ee292a60e1eeb786d93bbdd8d"
+}

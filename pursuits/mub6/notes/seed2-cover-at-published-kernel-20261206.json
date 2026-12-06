@@ -1,0 +1,72 @@
+{
+  "status": "kernel_checked_original_radii_continuous_cover_consumer",
+  "scope": "Only the finite-window premise remains for continuous cover; not a full exclusion.",
+  "remaining": [
+    "finite windows"
+  ],
+  "modules": {
+    "Seed2Geometry.TableTrigonometry": {
+      "source_sha256": "8b34b5326c9381aeb7f6a4dfd94f81d75e8d70377a084c890accf98720a314ce",
+      "setup_sha256": "2a4a7bb18793acd9211de2450e16121524caf8237486df0a16f2e7ff294cdd9f",
+      "olean_sha256": "caf089d52c38af2c0a416713297b6e310ec91b032351c899c0f6bbcbafe9cf8e",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.eu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed2Geometry.eu_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed2Geometry.ep_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.29 peak_KiB=6950268 exit=0\n"
+    },
+    "Seed2Geometry.TableTree1": {
+      "source_sha256": "100825e147ca29c1e19b4d634a422f8277184c0dd66f07943ed0ffa4c1c9efb9",
+      "setup_sha256": "d507844aa6b6923560abf683f44529edd0716b830eb7a0df7ac1f3c352f09172",
+      "olean_sha256": "03a8ecaa4a4237e36515e8ec6be7e77905a99698b5ff919170b1c80603c79e8c",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tree1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.61 peak_KiB=6952864 exit=0\n"
+    },
+    "Seed2Geometry.TableTree2": {
+      "source_sha256": "1b1fb4d4e6e66243656d20804b8f8c9d98575f6aa8c97235d10656044cb7b1c9",
+      "setup_sha256": "5949b7a6089736c05e0d2b05526f4941830e28ec6781d79b1561e2eedaa2085e",
+      "olean_sha256": "7b04c500bb700a2510c7bc4232f5c563b06c0dc60edc6c4e8c3accdceb3997d3",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tree2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.48 peak_KiB=6947352 exit=0\n"
+    },
+    "Seed2Geometry.TableTree3": {
+      "source_sha256": "c073de2df9a5936d5430e1c91a6f5b6479c03468759d6fdeeb76eb0b4f0f821c",
+      "setup_sha256": "2240f9c96407a562fc60dd9ecdf40b6b1175739d8d43ba48d2ffff5b436b4f66",
+      "olean_sha256": "8ad62f6545c37fe2fe4ff2eec7008199f7f16ebe9c41fd556fc5c0e022dc2db3",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tree3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.15 peak_KiB=6945480 exit=0\n"
+    },
+    "Seed2Geometry.TableTree4": {
+      "source_sha256": "0292fe4b9835472839bd6ca5de5a317cf41a80ef8fb05ef66988b1003030f46d",
+      "setup_sha256": "58a8249143aa3eee91d7ab6a2ec11479b9b075e4271ffc34e31b5bf322d4aef8",
+      "olean_sha256": "f52a9a0232e0991b3ede402db1b91cae8367f5f994afa94c20d2ad123f3bcf60",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tree4' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.42 peak_KiB=6948608 exit=0\n"
+    },
+    "Seed2Geometry.TableTree5": {
+      "source_sha256": "e34bb69acdbfa50029bf44197010301f298e860dcd3d6265415dc3107936cb62",
+      "setup_sha256": "5dc2f28ff155a45e7a3d2ba5b999df4d698aa908cb1785c6dee3e4f0f25c13a8",
+      "olean_sha256": "949082c8db88284acadf177d75c14a163a48f928910bed3864da146b95a9f345",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tree5' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=10.83 peak_KiB=6943692 exit=0\n"
+    },
+    "Seed2Geometry.TableCheck": {
+      "source_sha256": "5b743a92e7a68dccea3a98d38a9fb8699a4a120b10ac3ef761046dcc25ac31eb",
+      "setup_sha256": "ac5ebd20112d0fc4f36cce63fc3f926b3a1172418f3a8f82526cfdc2e1e9fd7a",
+      "olean_sha256": "3a8a76776d25bf99481332deafa21b7a93c521578e213975021931027d1a471b",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.roots_ok' does not depend on any axioms\n'NoFourMUBs.KernelAtlas.Seed2Geometry.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.42 peak_KiB=6906604 exit=0\n"
+    },
+    "Seed2Geometry.OperatorRadii": {
+      "source_sha256": "3a2850ab9a6bb8a3370a2e0c51967165ef27378c4d47fe28ffb252a5ce6f1c43",
+      "setup_sha256": "27221855ccaf68daa376c89842b9cafad9546dfe1ad490542cba517dea646add",
+      "olean_sha256": "5845ad3d46aa6c475d7b1f1283da8d5eee8662ca3534db61a3fa2d926b4d3962",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.source_op' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed2Geometry.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=14.70 peak_KiB=7009420 exit=0\n"
+    },
+    "Seed2Geometry.CoverAtPublished": {
+      "source_sha256": "4044160c709998ea125730a2f30405775e0aac0b08835ad27ea59605005caf57",
+      "setup_sha256": "db0840124211d448f20141affca27fb041c9088cb35a3a08dd27df4bb946333f",
+      "olean_sha256": "c38b61a622fe9b8eee973ee19880a795a577a0607f62003b2ea715b2d875cf75",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.cover_at_published' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.68 peak_KiB=6909464 exit=0\n"
+    }
+  }
+}

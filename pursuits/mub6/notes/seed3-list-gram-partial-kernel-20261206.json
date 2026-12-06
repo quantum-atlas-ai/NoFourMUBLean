@@ -1,0 +1,86 @@
+{
+  "scope": "Four of five concrete rounded matrix operator checks; original identical packet; physical matrix binding pending. Old RawFourth stopped after 625.81 seconds; exact list variant passed in 304.29 seconds.",
+  "packet_sha256": "347f392696fa64998d4f2f6cbb3fc04b78c752abb68c45c07dfe1bc7123426ff",
+  "modules": {
+    "SeedAtlasSeed0003ListGramRawFourth": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ListGramRawFourth",
+      "source_sha256": "ec1bec938faf78026b88cdb755cf1ddab8d4909d65799a809e634dd877065f7f",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListRawFourth.rounded_bound",
+      "shape": [
+        30,
+        256
+      ],
+      "bound": "684/125",
+      "setup_sha256": "45d4dd56f79f1eefe129a11c88de231fee5152bfc26aad3e7d4f41f80214146c",
+      "objects": {
+        ".olean": "cfd9c7420c5b040694ee226303b2e3931d3b5a48d193a1d42134feec00621f61",
+        ".olean.server": "83e75d8d05b38e52f8596817842b3cd51591ffc3aa389965e6831ac1db3bdde5",
+        ".olean.private": "82d8156313142584d3708a86799f3ed8577a3b2346018b52840f5e7c2e79cd93",
+        ".ir.sig": "f7d2156e0fed9587f65d1ce2a1cff1992cbbafda2ae3e95220bb8df973190077",
+        ".ir": "7b92976d91eae329408958e0a9e71fe3952cf9f6013c653712a6895bf59a7683"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListRawFourth.rounded_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=304.29 peak_KiB=2136016 exit=0\n"
+    },
+    "SeedAtlasSeed0003ListGramLeftFactor": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ListGramLeftFactor",
+      "source_sha256": "fa80b2a53471c0d1e678b52e921fef8ab8f0d6387c72755027843dbaf6b7ac3d",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListLeftFactor.rounded_bound",
+      "shape": [
+        21,
+        21
+      ],
+      "bound": "15/8",
+      "setup_sha256": "c041acb07a70c5fd9e51620527845e6bb60a16aaa98cc3a5879e67ace5a1ca96",
+      "objects": {
+        ".olean": "95db64dd07474e6cf615308183421d615b849867bed449b5b1abee8dfeaa652a",
+        ".olean.server": "8c4897a56d3d2b230f0d12b9732439318007defda5a7a93e6dd5a58a5c6103e1",
+        ".olean.private": "51893f6179b65637780eb3efdf3ea4270b399031b500b24fa2aa2d184d29d377",
+        ".ir.sig": "6edd294e11d9d47bff5f11f601c68f9cadff0d075167d840e2bc931abac68917",
+        ".ir": "b481aab54a56c92bd5dbf7ed96f2db1bbeba3e253aa85ece0effb7f06f4e7611"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListLeftFactor.rounded_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=22.83 peak_KiB=1721004 exit=0\n"
+    },
+    "SeedAtlasSeed0003ListGramLeftRounded": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ListGramLeftRounded",
+      "source_sha256": "08e9522284a0909e7cc03fb11d11c436aca6a63b50279fe71dde5d3c288e4cc7",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListLeftRounded.rounded_bound",
+      "shape": [
+        21,
+        30
+      ],
+      "bound": "1371/1000",
+      "setup_sha256": "fdaf87569cd23fd9ab508a4376da22ae95b903f8c2640bc6d81ac554a5d85e7d",
+      "objects": {
+        ".olean": "b0a0e3ece328a505bd7a3fd44799bbfc26c1baf7cfddf70521c39ea0caec6158",
+        ".olean.server": "a908efacc0c5362c2f8c3b303f6f242e3134447739748f05829cc6b0da92a81a",
+        ".olean.private": "a884f9101b24408f0a48edd014b2f9dfab8436bf5200d648775fc3438f9a59e6",
+        ".ir.sig": "43cfe376f61e8a13bbf4c93a37a8b14cb17caab7918a939c666f3684b60f3c63",
+        ".ir": "f61c32d882c9aefc3f4e5305dfff25fd385debeda3448eab644cf3ad471ed6ba"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListLeftRounded.rounded_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=16.18 peak_KiB=1738512 exit=0\n"
+    },
+    "SeedAtlasSeed0003ListGramProjectedThird": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ListGramProjectedThird",
+      "source_sha256": "cb1667345b8301157e54706e19e532366ea5f17061aa519a3620147647e6d1cb",
+      "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListProjectedThird.rounded_bound",
+      "shape": [
+        21,
+        64
+      ],
+      "bound": "3197/1000",
+      "setup_sha256": "831daea531b8f4aacd2f9ab20831637902cdc216931880b61bb102874e7daec0",
+      "objects": {
+        ".olean": "d16c4967a8d0a9217784e801c796c85eb9e035f14b47a5cb05783039caa25ccd",
+        ".olean.server": "8af4837c8bc093dd717ec3211d35794d170a9ae62f958d762cacaf55c1525663",
+        ".olean.private": "04282a6ddc7f7564b6ebe7d127a31934596c22bc8a8056cb5640fa15a73839fb",
+        ".ir.sig": "707ac0c530ecd475909be781165f7312913a74e95531394279515f405398cddf",
+        ".ir": "98ff76cb01aaa3c48ffe42ecac5bb387fac78ea4467948c040e344dc89784dc7"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Seed0003.ListProjectedThird.rounded_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=29.52 peak_KiB=1792224 exit=0\n"
+    }
+  }
+}

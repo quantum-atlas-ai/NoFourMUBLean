@@ -1,0 +1,11 @@
+{
+  "status": "completed static independent review; no Lean verification by worker",
+  "model": "glm-5.3",
+  "source_hashes": {
+    "RoundedT0Winding.lean": "094515ad99083c9beb3a3d47e560f4d115d1a7aec50065b33f3fb14ddf808287",
+    "RoundedT0OriginalBinding.lean": "1a66f2e14c4b7b6e2c67f2c428f550fd38303ed8d25353784735424aeada7cb4"
+  },
+  "result_sha256": "515deb69c2ce92b2e356e6665e275a04af2271897455fc904712b107433fb26b",
+  "review": "**静态审计结论**\n- 未运行 Lean，不声称内核通过。仅凭本目录三份文件，未发现确定的 Lean 错误。\n- 角方向正确：`Geometry.sourceAt` 在 `RoundedT0Winding.lean:26` 使用 `source.center - target.center + 2*p*winding`，不是反向；`ℤ → ℚ` coercion 保留正负号。\n- `Row.valid` 的线性列在 `RoundedT0Winding.lean:63` 由 lower/upper 两个相同 `sourceAt` 值插值回 `sourceColumn`。常数列依赖 `pi_interval.2` 是精确的 π 插值等式、`pi_interval.1.1/.1.2` 是严格下/上界；若导入定义不是此形状，`rw` 或 `interpolate_inside` 会失败。\n- 严格性路径正确：`Row.Check` 分别提供 lower/upper `GramWitness`，`Row.valid` 在 `RoundedT0Winding.lean:80` 用 `transfer_of_approx_rat` 后交给 `interpolate_inside`。条件是 `GramWitness.Check` 与 `interpolate_inside` 确实给出严格椭球包含。\n- `Row.transfer` 在 `RoundedT0Winding.lean:87` 使用目标索引 `l`、原 winding、源 chart 匹配 `S j`、目标 chart 匹配 `S l`，并以源半径 `(S j).r` 约束球面与 cap hit。若 `physical_t0_of_charted` 语义要求源侧 hit，则正确；同一 chart 范围由 `Geometry.Check` 绑定同一对 charts、再由两个 `ChartMatches` 绑定实际 seed。\n- `SourceBinding.bound` 在 `RoundedT0OriginalBinding.lean:37` 正确用等式把 `p` 的 seed/cap/group/target/winding/charts/maps 转成 `r`；`SourceBinding.semantic` 再把输出 winding 从 `r.geometry.winding` 改写为 `p.winding`。\n- 唯一无法本地判定的潜在类型错误是 `BoundT0.source_id/target_id` 的等式方向。当前生成的是 `r.… = ids …`。若 `BoundT0` 声明为 `ids j = entry.seed`、`ids l = entry.target`，最小修复为：\n  ```lean\n  source_id := (h.source_id.trans hs.symm).symm\n  target_id := (h.target_id.trans ht.symm).symm\n  ```\n  若声明方向就是 `entry.… = ids …`，则无需修改。",
+  "verification": "BoundT0 source_id and target_id direction in actual PhysicalT0Semantic matches; generic and binding compilation progressed to Shard000, independent receipt pending."
+}

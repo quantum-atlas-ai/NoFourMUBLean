@@ -1,0 +1,72 @@
+{
+  "status": "kernel_checked_original_96bit_physical_parameters",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.Seed2Geometry.ordinary_parameters",
+    "NoFourMUBs.KernelAtlas.Seed2Geometry.tangent_parameters"
+  ],
+  "modules": {
+    "Seed2Geometry.OrdinaryLiteral": {
+      "source_sha256": "1d266e13daf0d4ae9a5171128d7743b1cf8ba89c86cadaf02a381709e7eb403e",
+      "olean_sha256": "88ba459dadfb5fd075fe48d2082d0bc6ba4eadb3ecba95ee914c11da0f6cb5af",
+      "setup_sha256": "2b31aaf326521590ba4bd78f1224906855a901ede6582df1e8c60d5559a962f2",
+      "log": "",
+      "time": "wall=2.57 peak_KiB=811884 exit=0\n"
+    },
+    "Seed2Geometry.BoundOrdinaryParams": {
+      "source_sha256": "6fea742f4631410a6636aa3a7f7a04f5d049050c9a2cb007e093c59c1f3767e3",
+      "olean_sha256": "3de7433228b3fa3f2139bdf8338f35bddb1b8daef90d56230dc58252b82044ff",
+      "setup_sha256": "cda91c5d2ec6c6ad6e99844815bdd9e756e7d0e2871a02d8a71b03aec08d2a40",
+      "log": "",
+      "time": "wall=7.34 peak_KiB=6898596 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Scalar": {
+      "source_sha256": "14c5da4f6da02ffcead39a7262ab977a7ce9565106a68189746b6bdd09790e9f",
+      "olean_sha256": "107ac014b872754bc6970776b27b4b4db8256108c4ccdf3b53d11ae38ef1836d",
+      "setup_sha256": "f28353fc7d8ccd6a0f38d208044dcb97dda869eb97a5629203f08e397d32f64e",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.scalar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.59 peak_KiB=6901204 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Columns": {
+      "source_sha256": "7cfce09fb01f69ecf6c28e4c8195b4ba4bece40fd591d4710bb517c6c0270e60",
+      "olean_sha256": "f1e2cb261d8209b3c0d71bd757ec49b3118bb8064023bc0e9a5d7b4759051541",
+      "setup_sha256": "a66ec3398519819613a4c90050fcb2145d4f10225a0500c682bd71cec67555e4",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=11.79 peak_KiB=6943872 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Level0": {
+      "source_sha256": "45be3527bc338e442ab2659c16d9542847c317d9e85f875312be87c8a60faefa",
+      "olean_sha256": "fb54c71fdd633c3225938492718b0db8897dc1047869286203bc276b6d4bc7b7",
+      "setup_sha256": "cdba6121c428bc457450c750bacec9327683122b94d1d2e09ca46a3a25a4f101",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.level0' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.06 peak_KiB=6908544 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Level1": {
+      "source_sha256": "36566eb9d4db35d5e6172b3a979ca5c1cdc964b096e598e8a210736ef87ef367",
+      "olean_sha256": "4b1227823aabb59cd90911540d68ac89f8fe1add8cf369e9dfb13282fc21ff6f",
+      "setup_sha256": "40e3bd2bcbe3fd4fd056d1d0aebaf5f98dc53a3f9877b6da0449dce7b8a106db",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.level1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.15 peak_KiB=6904052 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Level2": {
+      "source_sha256": "bf97dbf32b685ccf5553578626f64bff352c99cac68f6314a734d0dfc53efeea",
+      "olean_sha256": "e0c7eda24d0b1438f5c3fa433910025755bc23f97d1a2448efd3d7ff68035f93",
+      "setup_sha256": "29be6360449f4ed971dcaa9561d909ba6220874af74981ae024f7a99754b3c6f",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.level2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.23 peak_KiB=6908900 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.Level3": {
+      "source_sha256": "1c8fe78dd4ed2796f51998dbadf802348047c40f1f3eb8f66b7ca44488ac5c2e",
+      "olean_sha256": "b2c57566c7053e2254b78bb31c2eb20a54f0cd6db83765afe7211adad77bbbb0",
+      "setup_sha256": "a64e57001c43375610271fdfec43320c5f4a72393338a027cd8aea11687d2b28",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.level3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.63 peak_KiB=6907508 exit=0\n"
+    },
+    "Seed2Geometry.TangentParams.All": {
+      "source_sha256": "d231541925d125773096f17318a78a8a8ef2d8064b9e6fcead5f75cd8ad79078",
+      "olean_sha256": "52dbdcd46ba910c7a73af9c456b78bee51ceaf0e1300ae63c02561aee8af849a",
+      "setup_sha256": "f6bf348ceaa3975c4b19a29fee7cb204155d872036517f5deb820b5c30922bab",
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.tangent_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=6.85 peak_KiB=6896224 exit=0\n"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "module": "MUB6Joint.PilotBox.Cap2346WeightedMixed",
+  "scope": "Proof-only repair of mixed-tensor sum enumeration. All four row-block computations and unchanged mass_bound/operator_bound statements verified.",
+  "original_source_sha256": "cc5f967221c702949fff4f39a91cb88d1a86ba5ef90d463bf36b675afb8fa908",
+  "patched_source_sha256": "bad1cb75d9f271c71af767f95d79f820dcef22ed2a08a56ad2a05b6d05d772f9",
+  "olean_sha256": "71a4a8aaaf04515b865cbbd9feb213a06ac10b96b0788fbca4737f3ff22e3088",
+  "setup_sha256": "50cf6edfe6e987fc4c56faef2cf2babdf3340c1314be111318ea6ce9315ab4ec",
+  "time": "wall=3.94 peak_KiB=3124308 exit=0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

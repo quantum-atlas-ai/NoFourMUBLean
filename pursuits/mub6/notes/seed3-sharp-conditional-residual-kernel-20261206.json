@@ -1,0 +1,26 @@
+{
+  "scope": "actual original GenericPhysicalRay.F residual, same original sharpBudget and real Gram cancellation; conditional only on actual T3/T4 Op bounds",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3SharpResidualLocal",
+    "deps": [],
+    "source_sha256": "78f6cf93fb382dba154e420ca3da06bfded45a8ae310d9f5ef046af3b9aa537c",
+    "identity": {
+      "source": "78f6cf93fb382dba154e420ca3da06bfded45a8ae310d9f5ef046af3b9aa537c",
+      "setup": "94d762a476b14b41c1177d4c83c373d392f9b5fcab2192c5dcca5dd73821d4af",
+      "base": "036f0d006b165c23adc243eca78c417e6d0fe0530e119d3d346ad1f28440c741",
+      "deps": {}
+    },
+    "object": "3e1e01feca087634511562370c2fcfc5508b543c640f0860445f828207975bbe",
+    "log": "827d1f8c93a555a37a53be8bd382442dc4bfcdfe314b5b2d21efa1f1eabbf1d1",
+    "time": "wall=7.43 peak_KiB=3166076 exit=0\n",
+    "actual_return": 0
+  },
+  "terminal": "MUB6Joint.Seed3SharpResidualLocal.resBound_of_operators",
+  "remaining": [
+    "instantiate true T3/T4 operators (T3 checked, T4 pending)",
+    "definitional bridge to original trueEquation"
+  ],
+  "archive": "seed3-sharp-conditional-residual-kernel-20261206.tar.gz",
+  "archive_sha256": "e737c6c2c7f138680890d87efb81d0b2d48e03601c0c3dd7339d10e38bb376bc"
+}

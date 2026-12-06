@@ -1,0 +1,195 @@
+{
+  "status": "kernel_checked_generic_transport_and_ordered_tensor",
+  "modules": {
+    "SeedAtlasGenericRawJetMass": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericRawJetMass",
+      "source_sha256": "a9a2a7a6393abd357342e5283764d160f1560dee9de16f0b5b698426a6360ee9",
+      "setup_sha256": "ad176014efca9ad3f7d315b6255da1d5b2568c4917fd3095761b674669f4d577",
+      "objects": {
+        ".olean": "7a3e11d8c9eea5cc33d52b23af64a01cb61ab69c142d2852ef40d876795cb8ec",
+        ".olean.server": "a226ffc707a321ceabc3565a3fff6d8c5d5d37328e5dcf47d6ffd6dcb0e88b5c",
+        ".olean.private": "6aa903043f4749d8ce3e95a24f227df1bbdc42c5ce6bd882cea5bc8e379b3f68",
+        ".ir.sig": "801e10927ebbc7cf12f99cd63a00cc538d75d91c9c6c708b295200f771410606",
+        ".ir": "0bd5a8af07072d3a1405c8c12b44ce085d4660b5296a32f45fed9078fe35d7e8"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericRawJetMass.rounded_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=8.06 peak_KiB=1702536 exit=0\n",
+      "selected_actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicDirections": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/8e137c927c400039.olean",
+              "sha256": "b5d099c08d7c167ffd04adf440d77ff6edfa929bbc45a7261249237a5fa9f5ff"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/f8996dc12c4cc83c.olean.server",
+              "sha256": "b22b82d3d052da3926516907f97e2091b50fd4f002c0b4d5aad5d0f4e81dc663"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/8a0f1f3436ee102c.olean.private",
+              "sha256": "e400f86be0510282d2609ab48761a82d9ff0ce09a5a7151e2eda4b2b63d0be43"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/3bb4bcc9f8e53fb9.ir.sig",
+              "sha256": "ad723f66b93cdd6e31ecf82f52579d5296f611ee1b73190ae5ec2710c1cf6808"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b75ebb8856f371a4.ir",
+              "sha256": "da94a44a8e3e4e32edbcde372b01b3066cfffe1363c6042baf3be4639e2f9089"
+            }
+          ]
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectedInverse": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean",
+              "sha256": "87da6e3f0d866b17e49040919bee11ebf175f7c28232ba162410044b6c0cdae0"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean.server",
+              "sha256": "1680b80bf19ce6f24cba9c25074515745eaa4a9c3b7718cf33622feb4a836858"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean.private",
+              "sha256": "bad18000d882a39e8880c7eb49bc32df344826dda97e2fac5ed6dec004d215a7"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.ir.sig",
+              "sha256": "5fc091eb6d5f0969d880410bf09495066de95ff873d949defaa644d5ebc06ee1"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.ir",
+              "sha256": "fc920659f3fec227f26716690c855228d0fe46f1eb8079367a668f77057cbf81"
+            }
+          ]
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedDifference": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean",
+              "sha256": "e9bc6cb6ae0630b5fc0a7589886b01752bd9b3883cb97b5ab63574afec3ab63b"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean.server",
+              "sha256": "b3fe92c9b0708340d0293d7dd72015e836a61c24e93c1c2cfee238159fb1ac30"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean.private",
+              "sha256": "455d6b704da2ab0e10c688810b2e2cc082fa6b7a34c32165246324b57b7147cd"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.ir.sig",
+              "sha256": "79533b897d3be492e527657c272c22ba182b53614d6081569cb84e2c352b0059"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.ir",
+              "sha256": "92986fafd007072ebd2c264f1000b0e389d9151ce649752baa00e0183c581742"
+            }
+          ]
+        ]
+      }
+    },
+    "SeedAtlasQuarticDirections": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuarticDirections",
+      "source_sha256": "59c160d0508ed4e13dc5fca32351800512dfe4bb7ed2ea75edfc81347dbd39b5",
+      "setup_sha256": "f1db4d02399f13571bcd5ad071e5af9619b3c35f70fc10bbb65cbd3eee0b2c0e",
+      "objects": {
+        ".olean": "4a6aa800ce81e32b0a9784159550999a4fe027cfc7ef6515f077cd8462052f41",
+        ".olean.server": "ab12952a0d6e6964625816346f1236670db555a06bb6154f6d1f480c9301969c",
+        ".olean.private": "8e0bcba97628eb1bc74e230e477a919982155fc94b7d770aa441d39c47010b70",
+        ".ir.sig": "48c7c686fce00227d3a5785ede277e4c86c977f057d179d6daefb395f22a808c",
+        ".ir": "3fc5253d0dd7b8ced6f913007d64c23d4a4e89b0e5795414aa29f6b96828e44e"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.QuarticDirections.contract_coefficients' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=23.11 peak_KiB=2006072 exit=0\n",
+      "selected_actual_imports": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicDirections": [
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/8e137c927c400039.olean",
+              "sha256": "b5d099c08d7c167ffd04adf440d77ff6edfa929bbc45a7261249237a5fa9f5ff"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/f8996dc12c4cc83c.olean.server",
+              "sha256": "b22b82d3d052da3926516907f97e2091b50fd4f002c0b4d5aad5d0f4e81dc663"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/8a0f1f3436ee102c.olean.private",
+              "sha256": "e400f86be0510282d2609ab48761a82d9ff0ce09a5a7151e2eda4b2b63d0be43"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/3bb4bcc9f8e53fb9.ir.sig",
+              "sha256": "ad723f66b93cdd6e31ecf82f52579d5296f611ee1b73190ae5ec2710c1cf6808"
+            },
+            {
+              "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/b75ebb8856f371a4.ir",
+              "sha256": "da94a44a8e3e4e32edbcde372b01b3066cfffe1363c6042baf3be4639e2f9089"
+            }
+          ]
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectedInverse": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean",
+              "sha256": "87da6e3f0d866b17e49040919bee11ebf175f7c28232ba162410044b6c0cdae0"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean.server",
+              "sha256": "1680b80bf19ce6f24cba9c25074515745eaa4a9c3b7718cf33622feb4a836858"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.olean.private",
+              "sha256": "bad18000d882a39e8880c7eb49bc32df344826dda97e2fac5ed6dec004d215a7"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.ir.sig",
+              "sha256": "5fc091eb6d5f0969d880410bf09495066de95ff873d949defaa644d5ebc06ee1"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1-independent/SeedAtlasGenericProjectedInverse.ir",
+              "sha256": "fc920659f3fec227f26716690c855228d0fe46f1eb8079367a668f77057cbf81"
+            }
+          ]
+        ],
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedDifference": [
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean",
+              "sha256": "e9bc6cb6ae0630b5fc0a7589886b01752bd9b3883cb97b5ab63574afec3ab63b"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean.server",
+              "sha256": "b3fe92c9b0708340d0293d7dd72015e836a61c24e93c1c2cfee238159fb1ac30"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.olean.private",
+              "sha256": "455d6b704da2ab0e10c688810b2e2cc082fa6b7a34c32165246324b57b7147cd"
+            }
+          ],
+          [
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.ir.sig",
+              "sha256": "79533b897d3be492e527657c272c22ba182b53614d6081569cb84e2c352b0059"
+            },
+            {
+              "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-difference/SeedAtlasRoundedDifference.ir",
+              "sha256": "92986fafd007072ebd2c264f1000b0e389d9151ce649752baa00e0183c581742"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "source_archive": "pursuits/mub6/formalization/generic-raw-jet-mass-20261206",
+  "remaining": "actual physical coefficient boxes and projected jets"
+}

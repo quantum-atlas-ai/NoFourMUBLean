@@ -1,0 +1,66 @@
+{
+  "scope": "actual original F residual bound over full original parameter ball at actual root boxes and original Gram, with T3/T4 inputs fully instantiated",
+  "terminal": "MUB6Joint.Seed3SharpResidualLocal.resBound",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3SharpResidualPhysicalLocal",
+    "deps": [],
+    "source_sha256": "c90c3ce315353c195a82866a0c3b6672b13b82ea0195e70fc138fae93c2afc71",
+    "identity": {
+      "source": "c90c3ce315353c195a82866a0c3b6672b13b82ea0195e70fc138fae93c2afc71",
+      "setup": "5074d48543eaafc5fad4176584b138f962e2ebb570de3c1e97daecafa552921c",
+      "base": "33021453adca9aa93c954f94d1e29f21910cdfea26531255950b2790c7146bf7",
+      "deps": {}
+    },
+    "object": "356acae8f0f2f26a1f81d6c33064e9ebefb33eb88f38691dfdbeb411e9ecb59c",
+    "log": "fd2e9b612cfac8378a9f8bc6756654ef47f6ed05ccd7b465936ed62286d7923b",
+    "time": "wall=4.87 peak_KiB=3163644 exit=0\n",
+    "actual_return": 0
+  },
+  "actual_anchors": {
+    "Seed3SharpResidualLocal": {
+      "source": "78f6cf93fb382dba154e420ca3da06bfded45a8ae310d9f5ef046af3b9aa537c",
+      "object": "3e1e01feca087634511562370c2fcfc5508b543c640f0860445f828207975bbe",
+      "setup": "94d762a476b14b41c1177d4c83c373d392f9b5fcab2192c5dcca5dd73821d4af",
+      "return": 0
+    },
+    "T3Physical": {
+      "source": "8dfae48239c900894e1e49f5a828db40cc769e20a04517019a967fd4566ea15f",
+      "object": "6395b55261f6873c8e25fc730c455b058507d2318fc4aa3b27411cd0e7b8c8ef",
+      "setup": "8b191bc93af1e44c3e2d6a6f10339c0b99f85ea1c70baeb2c630a92b2bfb2e3f",
+      "return": 0
+    },
+    "T4Physical": {
+      "source": "de6530de1b2faa68888002085ecb7c258138f078bc5f252b4e08fe99dd3dc4fa",
+      "object": "a4d25ed9d532780669fb07ef46ebc164eebcd53073b3e53f67443195a3719313",
+      "setup": "cb304beaa96405cce8d9405e93e47c24d66a1996d917dd8cbaffe31c9491cb6f",
+      "return": 0
+    },
+    "Seed3SharpJacobianLocal": {
+      "source": "f0d00803da255e087f69eb6d692e86d2f040b3580331a9ce8916b22b2ec3f210",
+      "object": "77b1a1afecf9ccff530d6160a8186bc5cbfea5a170d4a5e3f5918a1681ef10a6",
+      "setup": "17b03387a04d79dc1364223eab80149ba3ac77802ea4102ef084e09356ba0896",
+      "return": 0
+    },
+    "DPhysical": {
+      "source": "e6abbab829285445eca0705a621835dce0f2cd76a4058dcb6edc11ad5dc2d383",
+      "object": "5157a6c3c2af3115b60e23e0b1f5fcf001543109bc0147c6a20066e8ae4174b3",
+      "setup": "52376ae8ebdf9676a1a6d3fe2d22c918523927244c50460b669fd119ae687eca",
+      "return": 0
+    },
+    "A2Physical": {
+      "source": "8586751505a18b627539c36b3137215a9b284d7e971ecb1eb19d2a27b1f773e4",
+      "object": "5df5d25f401ef3ff2dc920e1579ff978771ee9f5b3ccf5d7eb6858973bb8afa2",
+      "setup": "9d8c46b44a3f1479ea9c981fd41f4c1a4fc7fc94ab0fd7d4f6caaa1f2a2af95b",
+      "return": 0
+    },
+    "SharpSourceGraph": {
+      "source": "0dba22e7e1b0764f7012511158ce752d79314cc020f729fd6adde30946e8f7fd",
+      "object": "4b886121f22d97cb4c47bf6eeb2c8ce39190358ee99481b15e486e5555261633",
+      "setup": "3677b05a2ead2133d2cf55d75002b5c0ca5492ee5bc070b8e84b0ab9567aec1a",
+      "return": 0
+    }
+  },
+  "archive": "seed3-sharp-physical-residual-complete-kernel-20261206.tar.gz",
+  "archive_sha256": "b8eb375744d3219bd07dc559d4a9cdee2d324f472cf4646db0177604ff5aa57d"
+}

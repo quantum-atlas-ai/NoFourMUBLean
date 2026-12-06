@@ -1,0 +1,32 @@
+{
+  "status": "kernel-checked original 144-window continuous coverage; not pair exclusion or LocalMethod",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "window_count": 144,
+  "inputs": "pursuits/mub6/formalization/seed2-full-continuous-cover-20261206/all-window-inputs.json",
+  "inputs_sha256": "15347dd99d9a6c67d29f6857745bb5c590b0892497a78a18a643224e891e77ee",
+  "modules": {
+    "AllWindows": {
+      "hashes": {
+        ".lean": "ef495383e6706a76b5cb89c5f4aca2d3f70e05ab935b32cca9a9e5d1d5f80cee",
+        ".setup.json": "d99e11e5f7963878a2fa12344e41abf4ba069b3b3047ab34de97597895fd47e5",
+        ".olean": "342cb47a136e5d8def6fd0a4b6d9525bb639bf5eeb86c44642b275d1ec52bb81"
+      },
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.all_windows' depends on axioms: [propext]\n",
+      "time": "wall=1.72 peak_KiB=955032 exit=0\n"
+    },
+    "PublishedContinuousCover": {
+      "hashes": {
+        ".lean": "eca13932df81b5d5ae51e833edf08cbbfbe917aa9f06333370ac969ebb69b852",
+        ".setup.json": "910ccf00647bd13a7e8aaba8db3bcd3bedfeb3fdc2614d7f66821892a8bcf2b2",
+        ".olean": "5e870007dc17f05c52abaa894885f312cacbd19d7bc51fb8b77d3489cef10f00"
+      },
+      "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.published_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=12.54 peak_KiB=6716084 exit=0\n"
+    }
+  },
+  "source_directory": "pursuits/mub6/formalization/seed2-full-continuous-cover-20261206/Seed2Geometry",
+  "original_source_archive": "pursuits/mub6/formalization/seed2-full-continuous-cover-20261206/original-window-sources.tar.gz",
+  "original_source_archive_sha256": "8b2b439fb139d8a639b50a44f8b34bb2df247f6cacac3c4d32f9c51fa0c5ba88",
+  "original_source_modules": 2188,
+  "source_override_count": 182
+}

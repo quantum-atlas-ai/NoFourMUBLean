@@ -1,0 +1,172 @@
+{
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "declared_group_count": 179760,
+  "edge_owner": 2775,
+  "kernel_index_receipt_sha256": "51d7f038fd8b57e95422e0624cc492e4104b3e6451f636d62755a320a9cadfac",
+  "omitted_seed_indices": [
+    1892,
+    2747,
+    2748,
+    2751,
+    2760,
+    2762,
+    2763,
+    2764,
+    2765,
+    2766,
+    2767,
+    2768,
+    2769,
+    2770,
+    2771,
+    2772,
+    2773,
+    2774
+  ],
+  "ordered_row_digest": "84aa50c9d6abf52f7fdc0f31cff9b96f0e52f1c13cbffda824c6016d695028fd",
+  "original_cap_target_rows_sha256": "c9945d0dd60def7f5c5141c518c5d1d564f0a02f0ddfb0dc0a0ee923cf4b3ff3",
+  "original_seed_count": 2775,
+  "retained_seed_count": 2757,
+  "scope": "source-exact physical task ledger; no physical transfer, original sphere coverage, C1, local Stage C or global proof is implied",
+  "slot_counts": {
+    "T0": 13519,
+    "T1": 103452,
+    "T3": 161
+  },
+  "source_mode_counts": [
+    {
+      "count": 252,
+      "gauge": "hor",
+      "k": 3,
+      "orientation": 1
+    },
+    {
+      "count": 2505,
+      "gauge": "hor",
+      "k": 4,
+      "orientation": 1
+    }
+  ],
+  "strata": [
+    {
+      "count": 19611,
+      "kind": "T1",
+      "mode": "local_sphere",
+      "owner_kind": "edge",
+      "weighted": true
+    },
+    {
+      "count": 13519,
+      "kind": "T0",
+      "mode": "polynomial",
+      "owner_kind": "seed",
+      "weighted": false
+    },
+    {
+      "count": 4381,
+      "kind": "T1",
+      "mode": "local_sphere",
+      "owner_kind": "seed",
+      "weighted": true
+    },
+    {
+      "count": 22545,
+      "kind": "T1",
+      "mode": "polynomial",
+      "owner_kind": "seed",
+      "weighted": false
+    },
+    {
+      "count": 56915,
+      "kind": "T1",
+      "mode": "polynomial",
+      "owner_kind": "seed",
+      "weighted": true
+    },
+    {
+      "count": 161,
+      "kind": "T3",
+      "mode": "local_sphere",
+      "owner_kind": "seed",
+      "weighted": true
+    }
+  ],
+  "unused_group_count": 86396,
+  "used_group_counts": {
+    "T0": 12391,
+    "T1": 80892,
+    "T3": 81
+  },
+  "manifest_sha256": "2f3432313daa37980beae0277257285616b98e7466895447bac79b1915c1d354",
+  "actual_tag_module_count": 329,
+  "owner_count": 2758,
+  "generator_sha256": "96b3b3e59fe9dc18c5f1f6140b73f151764f89df3bed3160982eb5de464639b2",
+  "byte_exact_regeneration": true,
+  "negative_controls": {
+    "swap original cap slots": true,
+    "change T3 group SHA": true,
+    "invalid original group permutation": true,
+    "zero cap height": true,
+    "edge nonweighted cap": true
+  },
+  "flexgate_reviews": {
+    "global-c1-scaling-review-1524": {
+      "actual_exit": 0,
+      "selected": {
+        "owner": "minimax",
+        "note": "ywj",
+        "model": "MiniMax-M4",
+        "weekly_remaining": 69.0,
+        "five_hour_remaining": 100.0,
+        "urgent": true,
+        "worker_capacity": 3,
+        "active_workers": 1,
+        "available_slots": 2
+      },
+      "task_sha256": "25c7c973878420a6ec219d79f577886c452c5c1806288f2aafb77b9312f4ccf7",
+      "result_sha256": "26481141478cae661925087970659788328602c35716c3c83be8e0c196d95e17",
+      "dispatch_log_sha256": "26cb652c2c476c43750335066a1dde8b64d9ea8a96197ccea55c7e56e5d5f641",
+      "scope": "read-only proposal, not Lean proof"
+    },
+    "global-transfer-scaling-review-1524": {
+      "actual_exit": 0,
+      "selected": {
+        "owner": "zhipu",
+        "note": "main",
+        "model": "glm-5.3",
+        "weekly_remaining": 29.0,
+        "five_hour_remaining": 81.0,
+        "urgent": true,
+        "worker_capacity": 1,
+        "active_workers": 1,
+        "available_slots": 0
+      },
+      "task_sha256": "ecfd9ac4e8788416b69fe5f5e15ba198ed78d53687873a11f5f6d6c0c945632a",
+      "result_sha256": "912462d0382f63cd7c41298dd03aa02ce4847e4378d1e135ad8a5bd8a60d36a3",
+      "dispatch_log_sha256": "9061130c2eb00b589749c234cee4f887e33d833c2e19e6fdfb22fe84c007461f",
+      "scope": "read-only proposal, not Lean proof"
+    },
+    "raw-kernel-replay-review-1539": {
+      "actual_exit": 0,
+      "selected": {
+        "owner": "zhipu-team",
+        "note": "zhouqi",
+        "model": "glm-5.3-flash",
+        "weekly_remaining": 32.0,
+        "five_hour_remaining": 53.0,
+        "urgent": true,
+        "worker_capacity": 1,
+        "active_workers": 1,
+        "available_slots": 0
+      },
+      "task_sha256": "db80ccac3c6302482ecc4155ae3ca11b1f29b42165d8ff117243cbdfab2a9c91",
+      "result_sha256": "95596f0f5b34a434311a154a615b12cc44000accf3111f5bd43d97ec3ccc3a3f",
+      "dispatch_log_sha256": "02fb894f9f3564414c9d8025a39456edccc7a50cbc2d27cda9c818eb2986fe70",
+      "scope": "read-only proposal, not Lean proof"
+    }
+  },
+  "artifact": ".replay/flexgate-development-20261205/selected-atlas-physical-inventory-candidate",
+  "archive": "pursuits/mub6/notes/selected-atlas-original-physical-inventory-source-20261206.tar.gz",
+  "archive_sha256": "70a169842a472c31161e3f374b816f54680393fc529dac97836842a3151df719",
+  "remaining": "All physical obligations are distinct from this source ledger. Use original owner/group/slot for actual matching physical consumers. Edge is never a seed. No new kernel count."
+}

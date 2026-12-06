@@ -1,0 +1,178 @@
+{
+  "scope": "source and exact packet checks only",
+  "pinned_upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "retained_selection_sha256": "db45e88dfbb9eb30637b309c31c61e7506e8da6a90adb76ee9d1a57595524a0f",
+  "ordinary_records": 2775,
+  "retained_records": 2757,
+  "all_k": {
+    "4": 2506,
+    "3": 269
+  },
+  "retained_k": {
+    "4": 2505,
+    "3": 252
+  },
+  "all_shapes": {
+    "theta0": 4,
+    "Mth": 16,
+    "P": 36,
+    "U": 144,
+    "o": 1,
+    "gauge": "hor"
+  },
+  "exporters_before_sha256": {
+    "export_seed_c1_geometry.py": "fe143f23672f929e67f23e46f84e86df7acc8ab424ee133b0fb591c80c37a62e",
+    "export_seed_c1_verified_direct_assembly.py": "7cc808bb467dbbfa5230829349aea87d4a346663e4cf674b5442f8e21f574700"
+  },
+  "exporters_after_sha256": {
+    "export_seed_c1_geometry.py": "b85448810751e99e489c7e47d95f487be05c3f4247edfad3bc9792a85e9cb33d",
+    "export_seed_c1_verified_direct_assembly.py": "cfcda7aa6be4c60e104c7ce48c2ed95480b4cd991102c3308e26fc48efd1d1a8"
+  },
+  "Seed3_byte_regression_including_manifests": {
+    "geometry": {
+      "SeedAtlasSeed0003SourceData.lean": "0b5e867121e68395bc94bc2f3dcdb558171f4d5287f4b4765b9cb3f28a237e54",
+      "SeedAtlasSeed0003CenterGauge.lean": "68a2f16b3546c3aff3886fad66cbc2bf20b09493daa70917624be8c489f39fc2",
+      "SeedAtlasSeed0003Strict.lean": "4be0c55ddbbab32db5826c62238621dc8939acd20b52a21b9d86587ef3b23fd7",
+      "geometry-manifest.json": "275d00206ca221735e6e452c02756ff798c474296c59125ec1f71bca2a43291e"
+    },
+    "assembly": {
+      "SeedAtlasSeed0003DirectBudget.lean": "0833b313c3171c16f486f19c26d10fe3da173e7a7e2376a8ab7a635b45be5e41",
+      "SeedAtlasSeed0003ProjectionCancellation.lean": "841f91cdcaf6a9672cf7fe9883ccda26d9a4e43b17ed49a8885f89113d97b11e",
+      "SeedAtlasSeed0003UnitJetsThird.lean": "8d6f313e02cbfdf5181fdd1d489a4bf05112775c86b7cb45e511d9a7c4c65e0e",
+      "SeedAtlasSeed0003UnitJets.lean": "7f8491a87a5e7646981a974196a3276d6d6d3e51c03325420bae6c310031d3b7",
+      "SeedAtlasSeed0003DirectEnvelope.lean": "96709d9cb745618e42a7d54ba7d9ad0e2c8ceb52382f49998650cb3a0fd92f37",
+      "Seed0003C1.lean": "60a00900cdb628d62a1e649fa897a9113522db2361326c7cca67b467c4af92bb",
+      "Seed0003C1Audit.lean": "6b74e54d2e0d4ed4ea242cfd8e8d4b724db06d63275922dc26262cd43a90dd24",
+      "direct-assembly-manifest.json": "9c49d8f73b8e85c49348c42d008c147910835b824918021d175593ee19d7ee61"
+    }
+  },
+  "actual_Seed3_geometry_source_sha256": {
+    "SeedAtlasSeed0003SourceData.lean": "0b5e867121e68395bc94bc2f3dcdb558171f4d5287f4b4765b9cb3f28a237e54",
+    "SeedAtlasSeed0003CenterGauge.lean": "68a2f16b3546c3aff3886fad66cbc2bf20b09493daa70917624be8c489f39fc2",
+    "SeedAtlasSeed0003Strict.lean": "4be0c55ddbbab32db5826c62238621dc8939acd20b52a21b9d86587ef3b23fd7"
+  },
+  "invalid_inputs_rejected": {
+    "('k', 0)": "unexpected initial grid subdivision count",
+    "('k', 65)": "unexpected initial grid subdivision count",
+    "('k', True)": "unexpected initial grid subdivision count",
+    "('k', 3.0)": "unexpected initial grid subdivision count",
+    "('o', -1)": "positive-orientation horizontal seed required",
+    "('o', True)": "positive-orientation horizontal seed required",
+    "('gauge', None)": "positive-orientation horizontal seed required",
+    "('theta0', 3)": "unexpected released dimensions",
+    "('Mth', 15)": "unexpected released dimensions",
+    "('P', 35)": "unexpected released dimensions",
+    "('U', 143)": "unexpected released dimensions"
+  },
+  "actual_k3_pilot": {
+    "seed": 2346,
+    "retained": true,
+    "grid": 3,
+    "geometry": {
+      "seed": 2346,
+      "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+      "center_batch": "Record2346",
+      "germ_batch": "SeedAtlasGermRecord2346",
+      "templates": {
+        "SeedAtlasSeedTwoSourceData.lean": "84226b61484a908349b42bb8ecaef943cb1423553ea53771f78a70474da92718",
+        "SeedAtlasSeedTwoCenterGauge.lean": "f6a0f7e6df611f51957643dd7d7efd5a2b9595d839fa9fa9d63991b4b6057aa5",
+        "SeedAtlasSeedTwoStrict.lean": "942a7e1b8d64a0f430fc7f5bf38fe6d2323f6d8eb325ecc1ff310a98a6143ca6"
+      },
+      "modules": [
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed2346SourceData",
+          "source_sha256": "4c73cc0a327f6349f10f8ea53132873d94d54f318ca70620acc0be475aec461e"
+        },
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed2346CenterGauge",
+          "source_sha256": "f400f881a76c876c951ac841eea46cc19ef0316a8a903ffa1b8528724b7f04bd"
+        },
+        {
+          "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed2346Strict",
+          "source_sha256": "38e5c41aec7bc309ad0a730b17399700f4400b199b9601f4eda41582acc616d4"
+        }
+      ]
+    },
+    "actual_center_lean_sha256": "d4f88d4b20d296df85ff069eac1aa283bded6a751aa13dc85afdfa21ef3e44e7",
+    "source_archive_sha256": "8b61c3460b3326ee6affa7f5033e80a3015d728e3bb51bb8b91664b6fe70cb07",
+    "captured_bundle_sha256": "78baaa18bdaa3fc746fc8d636bf1a20fc33b0b9fb58b187019102a0bf3decc19",
+    "original_scalar_lean_sha256": "cefb61a554355f36f0a500f7e69792ff351955448771e46796e013a12eb347bb",
+    "source_germ_candidate_sha256": "576a3e69fd74248bd443b024e87ebb62bfca84404cf0c874394b917629e830bd",
+    "direct_packet_sha256": "b0ea6c9b7723d4d73a1a76e3310ea6cdd7d90e958a4f5527ccbb927aa8774463",
+    "projected_packet_sha256": "60648e2b7f493064713514d00310b58a98c2aae4e1a744f193ad74f5c48d86e6"
+  },
+  "new_Lean_jobs": 0,
+  "previous_assembly_rejection": {
+    "function": "generate",
+    "source": "assert a[\"o\"]==1 and a[\"gauge\"]==\"hor\" and a[\"k\"]==4"
+  },
+  "current_assembly_rejection": {
+    "function": "scalars",
+    "source": "d=p[\"direct\"];assert d[\"passes\"] is True"
+  },
+  "upstream_checkout": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "upstream_source_sha256": {
+    "proof/seed_atlas/cert/seedcert.py": "544cb00bddf252c9634752ea835f6fd86cefddcd9ac812131786d6c00aab8943",
+    "proof/seed_atlas/cert/wholeball.py": "0ed34421ccae9400dcd60cc58e34cc44a46575692748294e02b1de622f70e896",
+    "proof/seed_atlas/cert/certify_seed_atlas.py": "09cbf2496c2688786b956f8aede151d3c4258440b599df8c9fd5f36d4d29f33a",
+    "proof/seed_atlas/results/arb_receipt.json": "d2c542fb715b050afd4c53261a71af0bba47dde486c05e9b2bd254087a3a2884"
+  },
+  "upstream_seedcert_lines": {
+    "orientation_and_grid_stored_separately": 65,
+    "fixed_dimensions": 68,
+    "grid_validation": 72,
+    "horizontal_gauge": 82,
+    "whole_ball_call": 629,
+    "adaptive_fallback_definition": 640,
+    "initial_subdivisions": 653,
+    "four_coordinate_grid_product": 654
+  },
+  "actual_center_rows_rechecked": [
+    {
+      "side": "horizontal",
+      "center_coordinates": 6,
+      "theta_coordinates": 4
+    },
+    {
+      "side": "vertical",
+      "center_coordinates": 6,
+      "theta_coordinates": 4
+    }
+  ],
+  "source_regression_lean_count": 10,
+  "source_regression_manifest_count": 2,
+  "latest_upstream_record": {
+    "index": 2346,
+    "k": 3,
+    "r": 0.02,
+    "n": 0.0043210690772662805,
+    "n_cert": 0.004102870354514055,
+    "c1_boxes": 0,
+    "ok": true
+  },
+  "ordinary_actual_capture": {
+    "precision_bits": 224,
+    "scalar_witness_sha256": "0ae82819316623282dcedc52c9f2672abe3ddecaa378338f670d9039565064d0",
+    "fixed_gram_component": true,
+    "fixed_gram_left": false
+  },
+  "independently_verified_packets": {
+    "base": {
+      "passes": false,
+      "rate": "19158469917174658672207835108350737037374998517744674435341/12676506002282294014967032053760000000000000000000000000000",
+      "self_margin": "-39298082582101144048873172668308437958882296617110056743100138956919866959919313054803124077407848210159415641/27790101416955886901657036402085097884784796319753735369469820161899151113584640000000000000000000000000000000000"
+    },
+    "projected": {
+      "passes": false,
+      "rate": "19158469917174658672207835108350737037374998517744674435341/12676506002282294014967032053760000000000000000000000000000",
+      "self_margin": "-20015518683812468552925256922545946342243924970225737933348800771423929935919313054803124077407848210159415641/27790101416955886901657036402085097884784796319753735369469820161899151113584640000000000000000000000000000000000",
+      "phase_margin": "156641416064630607611739161110911687919053767/152118072027387528179604384645120000000000000000"
+    }
+  },
+  "pending": [
+    "Seed2346 ordinary Gram exporter rejects the fixed left bound even in stored-angles-only mode.",
+    "The independent projected direct packet does not satisfy the scalar envelope. No direct assembly was generated for Seed2346.",
+    "Three geometry source candidates were emitted; none was compiled."
+  ]
+}

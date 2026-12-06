@@ -1,0 +1,51 @@
+{
+  "theorem": "NoFourMUBs.KernelAtlas.Seed2Check.PhysicalPairs.Row756.checked",
+  "physical_graph_manifest_sha256": "6f849aabbd508a89cc695c0398bd883e0a8f488ee30b938ca2a09ecdb64518f5",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "KernelAtlas.Seed2Check.PhysicalPairs.Input": {
+      "source_sha256": "2b8d8b5a74c08fd38dabdf60399a2b11d55f38a1763161110532537be0bb5efd",
+      "olean_sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e",
+      "setup_sha256": "1dbe1f6e3881e4dbfa3b8658f0eeb617b020800ce86dd2bdf5353f516595cf04"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Graph": {
+      "source_sha256": "3871fb6db89a83cf763a239f74703b06989fd5dff781945a749c89f9e56b43f8",
+      "olean_sha256": "bbe6e54dcaa332f3a295dbbb176ae113e0d4895cb1daaf23265942622f8da873",
+      "setup_sha256": "9e29f084a05e1237d08d766c01a07214f9ce4572f6885dff6628fd7d0ea51c98"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.OrderedRows": {
+      "source_sha256": "62b969df80f975f9828ebb5214a415191d2e7addc4b1f83c12eb6a43aced6fc1",
+      "olean_sha256": "b5ff6cac969d0423df7b5d40d5d22aed9e60ed2a5d128121342f14e942634102",
+      "setup_sha256": "3b73e5281ba2415198097a51710597e6276731f358b20265969034f4f3319c26"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756.Hints": {
+      "source_sha256": "17c736b95693f74dbf649ffa99c9010a72827a42acbaddb033d798ae333b38d7",
+      "olean_sha256": "eb0e369162c4ce6ede01ce7bdd26be063bd092e171b143125f3317805cda5a9c",
+      "setup_sha256": "103f7cb432ff339d669a56bb83695b3470d18fb02a01ec82cec2c066f7a9b7ab"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756.Part000": {
+      "source_sha256": "2dc1693893dac4daa025f3a7f75db3cb5bc8df3f6e8b9760677e5201057c749f",
+      "olean_sha256": "9d6772eb53cc0936b18c85f59c8e90f4d080874fa0de179cba290fc2fd5f4ad4",
+      "setup_sha256": "b54ec0df5c38518c665166753117a706e14bff13c4d9c2d29a3ee23e10599656"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756": {
+      "source_sha256": "baeae010e48f3178a61e08ee375d21a10c20b18bad235a286604e34fafc7b229",
+      "olean_sha256": "5edde16e6bc7d073c5afa86638a18620063c794e29699174f0a79121130011b1",
+      "setup_sha256": "7e2e5e86eafe6e8b29ac50c7d3c9567892d6e89358971340f2b472004fd82b99"
+    }
+  },
+  "importArts_setup_sha256": "1ea85a086ec05c8a40c0c691b988bd01a96c9251b19fe344b4529d9782b60bb0",
+  "decision_olean_sha256": "1df435be3aadd9ad77727ca8b93fed9ad6e3b3f898cbc4efcf2a967614835ddf",
+  "numerics_olean_sha256": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256",
+  "joint2k_sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e",
+  "scope": "Actual kernel checked Row756 on a conservatively completed partial graph; exactly the diagonal pair (756,756), not the final full graph or Stage C exclusion",
+  "row": 756,
+  "source_archive": "pursuits/mub6/formalization/seed2-physical-row756-sources-20261205.tar.gz",
+  "source_archive_sha256": "00ba2155ac770e53694927dd6d1d9ed8992cb3993a164fbf2011e01aba3e688f",
+  "audit_source_sha256": "49ee208d46826d7b8772d15aac49ba071fc3cd41992993417d021dc15be31247",
+  "audit_log": "[propext, Classical.choice, Quot.sound]\n"
+}

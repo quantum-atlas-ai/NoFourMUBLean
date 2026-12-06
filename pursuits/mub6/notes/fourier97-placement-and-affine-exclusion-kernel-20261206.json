@@ -1,0 +1,33 @@
+{
+  "scope": "97 actual affine exclusions using all SC175 roots, original row placement and conditional maximum assembler; no claim of physical C1 or unconditional greatest.",
+  "partition_manifest": {
+    "original_sha256": "9f69c749be3845203e5bd7d714912de574e595edfd13e3908424b5f5881f2413",
+    "replacement_sha256": "f5ee55572f203aad7866664cfd51d6ba954eb4b4fa8ac5006f01daecdad09a20",
+    "scope": "97 unchanged row literals in original order, groupwise proof-only list assembly candidate",
+    "coverage_original_sha256": "1dbe6da7c35631ef2d2e28142db7078bf890df398e886fad062c58360c16a783",
+    "coverage_replacement_sha256": "1d7aa0a632bf2bb0729f53b1437b0941c42bfbbc975ad39af34c140ccdaa2537"
+  },
+  "modules": {
+    "Placed97FromRootChecks": {
+      "source_sha256": "f5ee55572f203aad7866664cfd51d6ba954eb4b4fa8ac5006f01daecdad09a20",
+      "setup_sha256": "9070009ee11c28a75c9c7604f646c7e49f76885ca4d8b161eac5af00a9e0fa11",
+      "olean_sha256": "d74a363ea22befc2150128e1b72e74820344e48ae35bec6e095ca55387ea275b",
+      "log": "'MUB6Joint.MixedFourier.SourceTube.Published.original_placement' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MUB6Joint.MixedFourier.SourceTube.Published.all_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=388.64 peak_KiB=7098272 exit=0\n"
+    },
+    "Coverage97FromRootChecks": {
+      "source_sha256": "1d7aa0a632bf2bb0729f53b1437b0941c42bfbbc975ad39af34c140ccdaa2537",
+      "setup_sha256": "729ba6a5b623aee5b04b8a57cf44fc5f2cea317bc85701c2616c1dc2fb6b4722",
+      "olean_sha256": "273709b4f741f8ea1332b4120383d5daf91174015bfd9fb4e8ffb0e68b6a55b8",
+      "log": "'MUB6Joint.MixedFourier.Checked97.excludes_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.Checked97.rows_at_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.Checked97.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=9.78 peak_KiB=7229400 exit=0\n"
+    },
+    "Coverage97FromAllRoots": {
+      "source_sha256": "329286613c419761e521dfdfedc8e1c7fb730f2470f175816d90b3c5002161aa",
+      "setup_sha256": "79234aca8e0f5093dbfdff69d05ebf62dce64ca8bf1665b5f25e08789944c793",
+      "olean_sha256": "a6d0eb9065469f3f6431565b952e41d816f2d03af1f45e2830711b61eab9458e",
+      "log": "'MUB6Joint.MixedFourier.Checked97.excludes_affine_all' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=57.91 peak_KiB=8016612 exit=0\n"
+    }
+  }
+}

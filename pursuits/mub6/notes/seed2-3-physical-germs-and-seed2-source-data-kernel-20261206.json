@@ -1,0 +1,68 @@
+{
+  "scope": "Actual original side tube germs at Seed2 and Seed3 and generic physical affine-frame completion, with Seed2 source theta, P, radius, budget and normal frame bound in the checked data module. Germs are local, not whole-ball C1.",
+  "modules": {
+    "SeedAtlasGenericGerm": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGenericGerm.lean",
+      "source_sha256": "fd90a475f793ec12aa9c0a2e34e0a539c1c65ddef7052a807e73fa7fefe3017f",
+      "artifacts": {
+        "SeedAtlasGenericGerm.olean": "98430891feb88863fa92c3d5d5bc64a1aa4865f3598408bc9976e063eeff208b",
+        "SeedAtlasGenericGerm.olean.server": "7de45d8563870870cc770384fc69ad41cf77a564980c760ad211a2ef23ad805d",
+        "SeedAtlasGenericGerm.olean.private": "6c58c18dd869168cc72132f24c4578d00f53ff2f84778b91c1f0f04895d2c99b",
+        "SeedAtlasGenericGerm.ir.sig": "09e1569a832781be9679e25258fef218b340c86366ec1c5286eeb932e1ca11de",
+        "SeedAtlasGenericGerm.ir": "1e4dda42ba8683b5bafcd18759e7ea2f2e39de377fdecdf637b8483149ddf8b2"
+      },
+      "setup_sha256": "880f1713dc36429a48c4a39760b38841bf25ac1dc29dd3f968f31b4a440d0978",
+      "time": "wall=11.86 peak_KiB=1677516 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericGerm.checked_germ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericGerm.join_germs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasSeedTwoSourceData": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoSourceData.lean",
+      "source_sha256": "84226b61484a908349b42bb8ecaef943cb1423553ea53771f78a70474da92718",
+      "artifacts": {
+        "SeedAtlasSeedTwoSourceData.olean": "802eacf17d2fad66f9170be1669cecb8633df4562d21961c462a76aa0adb72dd",
+        "SeedAtlasSeedTwoSourceData.olean.server": "608eb1ec68ab29eb75153c8afabb39df5869a6a4f56d68293279282a91aba30c",
+        "SeedAtlasSeedTwoSourceData.olean.private": "83a49a514e4c9238dbe39b1bac01c2afdb7b4df6dc4b51ea7e32da288ddc19b5",
+        "SeedAtlasSeedTwoSourceData.ir.sig": "d476d88c355867f5275ff1695e3bcb570449a7b03df8950a5e9b1eea8076aa35",
+        "SeedAtlasSeedTwoSourceData.ir": "4e4a2505bed644dd8fb824e7b2c179285c842496eb2e4b849ad4ad4522d5ed11"
+      },
+      "setup_sha256": "48105738ec898e77d268e8684452d4d7dfed957cbfb0aed81130dca2bebace50",
+      "time": "wall=4.38 peak_KiB=1692608 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.frame_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.theta_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.phase_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.radius_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.budget_matches: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.radius_pos: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.SourceData.Seed2.frame_le: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SeedAtlasGermBatch0002to0004": {
+      "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGermBatch0002to0004.lean",
+      "source_sha256": "259cf4c49b41b1de02682dda7c0b44c8b6baf56fd4e91ff84e378c12bc23f865",
+      "artifacts": {
+        "SeedAtlasGermBatch0002to0004.olean": "4f1216cb01009425ced4015ebe9068c5566d5a6f97ba34cc4ca537ef614ae723",
+        "SeedAtlasGermBatch0002to0004.olean.server": "533cac4982db2178bde29502bd82d2c0bfc45e2b87bc361e46a642273da10156",
+        "SeedAtlasGermBatch0002to0004.olean.private": "58ae18e28efde896cda9055dc358db94550c094cf129c9391f24c72961a2ae39",
+        "SeedAtlasGermBatch0002to0004.ir.sig": "40b6af2e3ad493b145233954ba04c5fd8bc85004646c89aa7cced06a1f98ce86",
+        "SeedAtlasGermBatch0002to0004.ir": "910a2f35586506a98259a438229190bfd58c3a6c1f98b0bfc16f5f5ab7d644ad"
+      },
+      "setup_sha256": "b785e2033f8474f00fc24299bf919560a6a1d8e9efc9e8cb0f499108919481e5",
+      "time": "wall=12.17 peak_KiB=1727992 exit=0\n",
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericGerm.Record0002.physical_germ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericGerm.Record0003.physical_germ' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "source_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "remaining": [
+    "actual center phase gauge and derivative bounds",
+    "whole-ball strictness",
+    "Stage C certificates"
+  ]
+}

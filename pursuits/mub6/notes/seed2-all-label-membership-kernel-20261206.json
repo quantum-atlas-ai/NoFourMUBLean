@@ -1,0 +1,14 @@
+{
+  "status": "kernel_checked",
+  "modules": {
+    "Seed2Geometry.LabelMembership": {
+      "source_sha256": "516c755682c80e12dd415f80f114ac63fabb5ab557235df7a67eeb84cafac217",
+      "olean_sha256": "a1a4a96d81fd3b3acc696bfc88f994168908f054b4ec521658491be0e5391b57",
+      "setup_sha256": "1a2d17bf9685f4c909e4b0e804d818a78010c1636069d07347e6d1e820e700c1"
+    }
+  },
+  "theorem": "NoFourMUBs.KernelAtlas.Seed2Geometry.all_labels",
+  "labels": 757,
+  "log": "'NoFourMUBs.KernelAtlas.Seed2Geometry.all_labels' depends on axioms: [propext, Quot.sound]\n",
+  "time": "wall=33.87 peak_KiB=1089620 exit=0\n"
+}

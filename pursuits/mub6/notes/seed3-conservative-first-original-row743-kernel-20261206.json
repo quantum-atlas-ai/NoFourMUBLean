@@ -1,0 +1,137 @@
+{
+  "scope": "actual original row743 at retained 744 labels, exact one ascending pair on conservative supergraph, both O/U graph directions bound to actual source decision; independent three-axiom consumer. Not remaining 743 physical row proof or new complete color proof.",
+  "terminal": "NoFourMUBs.KernelAtlas.Seed3Check.GrownConservative.PilotAudit.last_original_index",
+  "rows": [
+    743
+  ],
+  "ascending_pairs": 1,
+  "modules": {
+    "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743.Hints": {
+      "source": "04ee7073a1976e637c640e61a2871ec36aef5284759fb5eca1246b824a5f5b56",
+      "object": "67886c3e7eee15810550bc7dc7932f2d8cd4f054bb27485ef596f0d5de888bf4",
+      "setup": "067bfd81748cffebb176ee350f1995b7ae546eaf400b39ca25f26c5217e0649b",
+      "exit": 0,
+      "time": "wall=6.55 rss_kib=1823816 exit=0\n",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "source": "04ee7073a1976e637c640e61a2871ec36aef5284759fb5eca1246b824a5f5b56",
+        "map_sha": "19370e81999126b46bc41a34891e200efb9320d9cd8a64015e5a709777a9d118",
+        "direct": {
+          "KernelAtlas.Seed3Check.PhysicalPairs.Input": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/KernelAtlas/Seed3Check/PhysicalPairs/Input.olean": "0782f93ce8ece8a85532acbdd531e0a0546b443e45418b6c40d15525360f6c10"
+          },
+          "KernelAtlas.X.SC175.UpperPairs.IndependentSegments": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/independent-pairs/IndependentSegments.olean": "216a4d2bf224a432f499a26677b3ff2c0d57f25b1e079b116610588209fb0380"
+          }
+        },
+        "local": {},
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    },
+    "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743.Part000": {
+      "source": "fe41025f551e989887b943404398dff89ac22b774c4aeabfc933cbcbb4e9fa3a",
+      "object": "ae5f06547b1b530bd0e40933d8628e678fd6c8fb1943fdc726649a0033e13e4e",
+      "setup": "197a67b82275573cb50c8068d2bf7ab4dd054e859c4c10151cfe68137212e173",
+      "exit": 0,
+      "time": "wall=7.47 rss_kib=1825140 exit=0\n",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "source": "fe41025f551e989887b943404398dff89ac22b774c4aeabfc933cbcbb4e9fa3a",
+        "map_sha": "19370e81999126b46bc41a34891e200efb9320d9cd8a64015e5a709777a9d118",
+        "direct": {},
+        "local": {
+          "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743.Hints": "67886c3e7eee15810550bc7dc7932f2d8cd4f054bb27485ef596f0d5de888bf4"
+        },
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    },
+    "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743": {
+      "source": "4a49313b7930aa51ddce09366ab6374887b3ba44d5228986f403d54fd02bd409",
+      "object": "fa69c77c6508a83a2214509f6a25db82e81b427232c34b3a45ab3f1c41ae9085",
+      "setup": "a44e1166b239a8848be8109d391b9191b4d2bc5d7ebb428c341af72738e9087f",
+      "exit": 0,
+      "time": "wall=7.06 rss_kib=1821544 exit=0\n",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "source": "4a49313b7930aa51ddce09366ab6374887b3ba44d5228986f403d54fd02bd409",
+        "map_sha": "19370e81999126b46bc41a34891e200efb9320d9cd8a64015e5a709777a9d118",
+        "direct": {},
+        "local": {
+          "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743.Part000": "ae5f06547b1b530bd0e40933d8628e678fd6c8fb1943fdc726649a0033e13e4e"
+        },
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    },
+    "KernelAtlas.Seed3Check.GrownConservative.Color.Data": {
+      "source": "466db7b78ade72550d063deaede9f587239707ecd1292ab5568eff861c950680",
+      "object": "c78d52fd1f180b41af8cec8f18bf806144413ea409ea32e04308dcb0b5cb317c",
+      "setup": "7c30adb53d2b7e6601d27a997272d975836643ee28add719455517e2eb1b6f1a",
+      "exit": 0,
+      "time": "wall=9.03 rss_kib=565648 exit=0\n",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "source": "466db7b78ade72550d063deaede9f587239707ecd1292ab5568eff861c950680",
+        "map_sha": "4018bf0259738513aa69bf33a00fe44bc612ff95b7a0d9a499d356e123ce0443",
+        "direct": {},
+        "local": {},
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    },
+    "KernelAtlas.Seed3Check.GrownConservative.Rows.Binding.Row743": {
+      "source": "c5218af297dc40d62ed489b2995a9263e75785a949ac75e8d67834f3b3f32ddf",
+      "object": "74065af887cfa5028396e399ca734035fc050bb0c9ef6f29531e4918e2bfc454",
+      "setup": "08628bbde4dc0105c5babce0211be3e4d8299688cc708c2e915b76d63ac699c3",
+      "exit": 0,
+      "time": "wall=6.88 rss_kib=1830716 exit=0\n",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "source": "c5218af297dc40d62ed489b2995a9263e75785a949ac75e8d67834f3b3f32ddf",
+        "map_sha": "19370e81999126b46bc41a34891e200efb9320d9cd8a64015e5a709777a9d118",
+        "direct": {},
+        "local": {
+          "KernelAtlas.Seed3Check.GrownConservative.Rows.Row743": "fa69c77c6508a83a2214509f6a25db82e81b427232c34b3a45ab3f1c41ae9085",
+          "KernelAtlas.Seed3Check.GrownConservative.Color.Data": "c78d52fd1f180b41af8cec8f18bf806144413ea409ea32e04308dcb0b5cb317c"
+        },
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    },
+    "KernelAtlas.Seed3Check.GrownConservative.PilotAudit": {
+      "source": "793eeac9deea5385a2f2f21effd1fad7db1c938759f289d56dd8ce14d87b2cc9",
+      "object": "67e989649f0db318d937daf078830faaf77a1737e5bf0429289be032cd779974",
+      "setup": "c4d108a6829ea76cf24ea11d6140778b32fa92f0204023b17ee5e3302bc653ed",
+      "exit": 0,
+      "time": "wall=7.16 rss_kib=1828948 exit=0\n",
+      "log": "3c0dcca0e74935b6145192f66c8ef255f9fc6f6f57a20d769053ff7cba61547c",
+      "identity": {
+        "source": "793eeac9deea5385a2f2f21effd1fad7db1c938759f289d56dd8ce14d87b2cc9",
+        "map_sha": "19370e81999126b46bc41a34891e200efb9320d9cd8a64015e5a709777a9d118",
+        "direct": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local": {
+          "KernelAtlas.Seed3Check.GrownConservative.Rows.Binding.Row743": "74065af887cfa5028396e399ca734035fc050bb0c9ef6f29531e4918e2bfc454"
+        },
+        "tool": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296"
+    }
+  },
+  "audit": "'NoFourMUBs.KernelAtlas.Seed3Check.GrownConservative.PilotAudit.last_original_index' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "source_receipt_sha256": "e05dadd0fa059a0b48194eb97b44e48eda252bb38668f8d5729bd2dae13e0f93",
+  "graph_sha256": "33acac5bec6e74f546ef51c024d3f3c0fc5c55b6cc8155608c825149238468eb",
+  "archive": "seed3-conservative-first-original-row743-kernel-20261206.tar.gz",
+  "archive_sha256": "9c135a9593529a7e001fa73268bacf1a10d925f2a782f010a271e90377c7ddca"
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "Seed1 exclusion at published affine-ball radii, with only original finite root and ordered physical row witnesses as premises. Actual ranked graph noTwo is closed.",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.noTwo",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.excludes_with_witnesses"
+  ],
+  "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Seed1Geometry/ExcludesWithWitnesses.lean",
+  "source_sha256": "5e20537c3dc83282e89b30eaf13b407d7be7bcc81c5fb691087b83c830e3e2db",
+  "olean_sha256": "5902839e4a97e1ccf77e0c564abc52eb106b2c7c8f85c7dcf27a8bdede177c09",
+  "setup_sha256": "3fb26820c95fcca019e0ccc69629deca7fe64442a4a0ef325b92a19c1847d576",
+  "direct_import_artifacts": {
+    "Seed1Geometry.CoverAtPublished": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-geometry/Seed1Geometry/CoverAtPublished.olean",
+          "sha256": "c1b2bdd734cefbd818e72daf4ea74d60f3b5d9ae232db657da6bb1869ca24b94"
+        }
+      ]
+    ],
+    "KernelAtlas.X.SC175.UpperPairs.Stage": [
+      [
+        {
+          "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-shared-geometry/.lake/build/lib/lean/KernelAtlas/X/SC175/UpperPairs/Stage.olean",
+          "sha256": "f446854424731c0474f7b636af900c2b9f8e4b571a8fba3c8c24d0de217ea99b"
+        }
+      ]
+    ],
+    "KernelAtlas.Seed1Check.PhysicalColor.Six": [
+      [
+        {
+          "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-pure-edge-arithmetic/.lake/build/lib/lean/KernelAtlas/Seed1Check/PhysicalColor/Six.olean",
+          "sha256": "663b48ce1fc57064e0dc91404e8773427d560ff8b388a5e801a48ffa234f0a07"
+        }
+      ]
+    ]
+  },
+  "import_module_count": 9227,
+  "log": "'NoFourMUBs.KernelAtlas.Seed1Geometry.noTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NoFourMUBs.KernelAtlas.Seed1Geometry.excludes_with_witnesses' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "time": "wall=144.68 peak_KiB=6810756 exit=0\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "remaining": [
+    "hsubs: original 144 finite continuous-cover window witnesses",
+    "hed: all original ascending physical pair witnesses"
+  ],
+  "note": "h\u03b4 is the actual exclusion domain, not an unproved certificate."
+}

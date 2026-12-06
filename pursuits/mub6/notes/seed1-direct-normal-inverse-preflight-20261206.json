@@ -1,0 +1,44 @@
+{
+  "scope": "Exact arithmetic from the 36 original center rectangle midpoints and width. Transport from physical Lean matrices to these scalar bounds awaits a Lean proof. No high-order tensor or full bundle computed.",
+  "center_source_sha256": "8c28e1bb810acaedfa2f5d95f37680becc8883b718701333647c6e5399116a24",
+  "basis_sha256": "a201d41d0579d79b6f67077b8b2222878a3f54cc781395feb29b7449e7c29cd3",
+  "complex_component_center_radius": "1/67108864",
+  "reference_grid": 16384,
+  "maximum_component_error": "2728017365435220611356109007286802257379/89202980794122492566142873090593446023921664",
+  "spectral_error_bound": "35464225750657867947629417094728429345927/44601490397061246283071436545296723011960832",
+  "strict_gram_lower_candidate": "103/125",
+  "positive_leading_principal_minors": 21,
+  "rational_test_vector": [
+    -797,
+    140,
+    388,
+    828,
+    -1026,
+    -352,
+    -1566,
+    4,
+    -1073,
+    -469,
+    2006,
+    327,
+    1291,
+    -28,
+    1869,
+    -245,
+    -529,
+    454,
+    267,
+    -248,
+    -565
+  ],
+  "canonical_inverse_norm_lower": {
+    "exact": "87112285931760246646623899502532662132736000000000/71989354619012690133832522503588349207325461601347",
+    "decimal": 1.2100717723166465
+  },
+  "canonical_inverse_norm_upper": {
+    "exact": "5575186299632655785383929568162090376495104000/4589520482678476133662904287028721416563724821",
+    "decimal": 1.2147644444935428
+  },
+  "minimum_singular_value_midpoint_estimate": 0.8256017633749865,
+  "source_conditions_direct_screen": "sufficient_at_test_tau"
+}

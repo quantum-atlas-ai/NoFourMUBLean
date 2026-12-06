@@ -1,0 +1,11 @@
+{
+  "scope": "Continuous coverage at the exact published radii, geometry/table/operator/labels all discharged; only explicit finite hsubs premise remains",
+  "theorem": "NoFourMUBs.KernelAtlas.Seed1Geometry.cover_at_published",
+  "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Seed1Geometry/CoverAtPublished.lean",
+  "source_sha256": "efbc8e7bf9c274ef2c514d17fc1487b75cbaff90a6290b797ee37425edf05fed",
+  "olean_sha256": "c1b2bdd734cefbd818e72daf4ea74d60f3b5d9ae232db657da6bb1869ca24b94",
+  "setup_sha256": "335c68fb34887993fd0df0693b4ce952eb2404cf9491a1956cc95b7f20c184ad",
+  "log": "Running as unit: qatlib-exec-1296367-c56bf0c0.scope; invocation ID: 011dad3134634275ae9ea04186977ed4\n'NoFourMUBs.KernelAtlas.Seed1Geometry.cover_at_published' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time": "wall=59.48 peak_KiB=6845564 exit=0\n",
+  "premise": "forall original c1,c2 roots, exists hs satisfying subL; 98/144 distinct finite windows at publication"
+}

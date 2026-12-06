@@ -1,0 +1,84 @@
+{
+  "status": "generic conditional winding transfer and physical binding checked; actual rows pending",
+  "modules": {
+    "MUB6Joint.Mixed.RoundedT0Winding": {
+      "module": "MUB6Joint.Mixed.RoundedT0Winding",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "094515ad99083c9beb3a3d47e560f4d115d1a7aec50065b33f3fb14ddf808287",
+        "setup_sha256": "a14dae3d5b49e6ef4a481317c9b23994651bf9b07f2ced4eacd1b5fbb05d87bc",
+        "warm": {
+          "MUB6Joint.Mixed.RoundedLeadingT1": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-c2-19-candidate/objects/MUB6Joint/Mixed/RoundedLeadingT1.olean": "8394ffe4c9ab97499d5741da0e0f3b917d8bd5e4ccba34f289b06667a24b644a"
+          },
+          "MUB6Joint.Mixed.PhysicalT0Semantic": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/PhysicalT0Semantic.olean": "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {},
+        "physical_manifest": null,
+        "actual_source_literal_audit": null
+      },
+      "olean_sha256": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Row.transfer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "e9db1858ecb9c5b1b32f83f3aca0f5174ff228b291d47bf0eff28480a1953854",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0Winding.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0Winding.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-candidate/MUB6Joint/Mixed/RoundedT0Winding.lean"
+      ],
+      "started_utc": "2026-12-06T00:26:53.540829+00:00",
+      "completed_utc": "2026-12-06T00:27:02.555354+00:00",
+      "time": "wall=9.00 user=5.39 sys=3.03 peak_KiB=6609232 exit=0\n"
+    },
+    "MUB6Joint.Mixed.RoundedT0OriginalBinding": {
+      "module": "MUB6Joint.Mixed.RoundedT0OriginalBinding",
+      "identity": {
+        "C2_shell_setup_sha256": "9ecd2881304b7db1bbd1dded12d1e466a59dac94872e573575bf61df60e64703",
+        "source_sha256": "1a66f2e14c4b7b6e2c67f2c428f550fd38303ed8d25353784735424aeada7cb4",
+        "setup_sha256": "08816363bc70137f773daa5abbb6fe706cb728ffb8958fe5da3969a45e6a869c",
+        "warm": {
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "actual_predecessor_objects": {
+          "MUB6Joint.Mixed.RoundedT0Winding": "aeed9a5c71a8881a73034ed28fc94392d38d4defcb453877d09a0c2626c857df"
+        },
+        "physical_manifest": null,
+        "actual_source_literal_audit": null
+      },
+      "olean_sha256": "a13e3429ee1a1f0b7be66adf91c04fb13321a251c3ada62aa7ff9b81087b24c9",
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0OriginalBinding.lean",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0OriginalBinding.olean",
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Original.SourceBinding.bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.RoundedT0Winding.Original.SourceBinding.semantic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "log_sha256": "582584781d07de599702b7d40c1bb78f4b4aa605fc927d16e8f89bd727b5dcae",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M8192",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/setups/MUB6Joint/Mixed/RoundedT0OriginalBinding.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/private-build/objects/MUB6Joint/Mixed/RoundedT0OriginalBinding.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/rounded-t0-winding-review/src/MUB6Joint/Mixed/RoundedT0OriginalBinding.lean"
+      ],
+      "started_utc": "2026-12-06T00:27:02.595062+00:00",
+      "completed_utc": "2026-12-06T00:27:10.062930+00:00",
+      "time": "wall=7.46 user=4.88 sys=2.37 peak_KiB=6599716 exit=0\n"
+    }
+  },
+  "source_directory": "pursuits/mub6/formalization/rounded-t0-winding-20261206"
+}

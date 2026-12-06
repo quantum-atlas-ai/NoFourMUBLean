@@ -1,0 +1,125 @@
+{
+  "theorem": "NoFourMUBs.KernelAtlas.Seed2Check.PhysicalPairs.Row000.checked",
+  "physical_graph_manifest_sha256": "6f849aabbd508a89cc695c0398bd883e0a8f488ee30b938ca2a09ecdb64518f5",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "KernelAtlas.Seed2Check.PhysicalPairs.Input": {
+      "source_sha256": "2b8d8b5a74c08fd38dabdf60399a2b11d55f38a1763161110532537be0bb5efd",
+      "olean_sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e",
+      "setup_sha256": "1dbe1f6e3881e4dbfa3b8658f0eeb617b020800ce86dd2bdf5353f516595cf04"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Graph": {
+      "source_sha256": "3871fb6db89a83cf763a239f74703b06989fd5dff781945a749c89f9e56b43f8",
+      "olean_sha256": "bbe6e54dcaa332f3a295dbbb176ae113e0d4895cb1daaf23265942622f8da873",
+      "setup_sha256": "9e29f084a05e1237d08d766c01a07214f9ce4572f6885dff6628fd7d0ea51c98"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.OrderedRows": {
+      "source_sha256": "62b969df80f975f9828ebb5214a415191d2e7addc4b1f83c12eb6a43aced6fc1",
+      "olean_sha256": "b5ff6cac969d0423df7b5d40d5d22aed9e60ed2a5d128121342f14e942634102",
+      "setup_sha256": "3b73e5281ba2415198097a51710597e6276731f358b20265969034f4f3319c26"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756.Hints": {
+      "source_sha256": "17c736b95693f74dbf649ffa99c9010a72827a42acbaddb033d798ae333b38d7",
+      "olean_sha256": "eb0e369162c4ce6ede01ce7bdd26be063bd092e171b143125f3317805cda5a9c",
+      "setup_sha256": "103f7cb432ff339d669a56bb83695b3470d18fb02a01ec82cec2c066f7a9b7ab"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756.Part000": {
+      "source_sha256": "2dc1693893dac4daa025f3a7f75db3cb5bc8df3f6e8b9760677e5201057c749f",
+      "olean_sha256": "9d6772eb53cc0936b18c85f59c8e90f4d080874fa0de179cba290fc2fd5f4ad4",
+      "setup_sha256": "b54ec0df5c38518c665166753117a706e14bff13c4d9c2d29a3ee23e10599656"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row756": {
+      "source_sha256": "baeae010e48f3178a61e08ee375d21a10c20b18bad235a286604e34fafc7b229",
+      "olean_sha256": "5edde16e6bc7d073c5afa86638a18620063c794e29699174f0a79121130011b1",
+      "setup_sha256": "7e2e5e86eafe6e8b29ac50c7d3c9567892d6e89358971340f2b472004fd82b99"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Hints": {
+      "source_sha256": "7e1083bd2facc442b29c7f8512f944dc44e614d37d31cb2e6115b84add1f11a2",
+      "olean_sha256": "c42dfc1a820ddfa7f3f2e3e3e6c917929d1931d34425479edf1737f5b70e936f",
+      "setup_sha256": "aeafe1ba8ca51e66a1dd011e23934103889f8c798f30acfa20ed09e56e7e1c4e"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part000": {
+      "source_sha256": "5128c0204e4aca50021df64dc19ede3148105ebf26b2fee93d82a673ca41ad5b",
+      "olean_sha256": "111601efb1456215bc75add5cb370c45f96d63c90e3e6c11bbc9b4b201205d85",
+      "setup_sha256": "e881dd183025450cb6fd7aa118d0f19d3ce0afa1a4f8d35e2b9574749a9459c1"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part004": {
+      "source_sha256": "9ac440a1a45e84bdb7d9d08ed991944405cbe7b558b038f88c9ad63549334954",
+      "olean_sha256": "80bef4d9a4e1bfd5cf08f03c1074673ab09006ae0a1a828e134b7f3f5be49872",
+      "setup_sha256": "ac21f2dbd5f4952abeb04fbd0c549ba6a37868c6cd849f470352ea82f31f9fed"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part008": {
+      "source_sha256": "e3a8d24667924dbdf928bb36c9cdeaa965a7ca3aeb00994c13bab702a915f8f7",
+      "olean_sha256": "d80282ebf9c40a47e9789f59f90995ecce44bba5c956780452d798f0db860217",
+      "setup_sha256": "b4a84b6230ac12dacc1f8f3c437f0aad56745a9ee00775e5e568d56e48dac1e3"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part012": {
+      "source_sha256": "f7f60d8b8910f50826047987d529f06c8d102231bb363b48ebd388e288f0c989",
+      "olean_sha256": "01e8f00267ff6c0e46031121e504e5dce3553980ea4b34feb634ecbcba7131cc",
+      "setup_sha256": "41b6bb9d0ead0f561980748f172374299957313101a8ffd32cd5b6a40d78c4ab"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part016": {
+      "source_sha256": "d3801cf859071e95298b75ac2c32f1cb43935e4b6e1ea696f3453d8eb608007d",
+      "olean_sha256": "8efc0260006a14fd531d7316818c44be91faeb8fb0b55bcf516b842783fb2764",
+      "setup_sha256": "9fbc9747615a2f141b2949e13af962c9abca51cffc05890fa41ea07f768399f2"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part020": {
+      "source_sha256": "03361985bacfa189891f34e76987cda3ada63cc6e9fcf54ef10358983f0e92c9",
+      "olean_sha256": "6dea9d55fda560e3cc76fd0e8a9b6ff5a1f7b2bc708c66ed743f8ab265305d28",
+      "setup_sha256": "dab6fdecdd25c593a948c7b544b5a40c36509d7655d8a85afa1a0887a90c16a3"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part024": {
+      "source_sha256": "ec28d2800bb5f492eb113211d2ff2e201eb761667ca57d3bcf51f782a0ae7b80",
+      "olean_sha256": "de081fd58739d1a6f63d6cc8f25b494b30cc593fb2f2c1f5dbb2765b896e47c5",
+      "setup_sha256": "ab113fe41334e3d2df185889d820a03f72a63a75d97f432f2b2fe7d54119140a"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part028": {
+      "source_sha256": "f21e35111172ae697f2d1ec2af99912906c661fafe072ee4406acc912aa4508d",
+      "olean_sha256": "a9670b2e046e69401438d0121593166adb122e2011fb0e6ac4f3f6e8ab68aeb1",
+      "setup_sha256": "343fc8294c6ada2c855d8713bd70db768ac7d62ee8e83842205bb99d4ecb79c0"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part032": {
+      "source_sha256": "318717c66ae2c723f9694972230bba84702f81298be4d1bcda825712c67c133b",
+      "olean_sha256": "7b4a753eda4271afcc2d06375a058ec444ae8f9093533e597c7aea4a6be97d42",
+      "setup_sha256": "087a153f5da05737b6c837a4c9b52277009d945472c64c5ebc6e16086213eab9"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part036": {
+      "source_sha256": "4eac8b5df921d737d58cad18b466fff26043360eb09b7cecb65fb73df54918d9",
+      "olean_sha256": "cee13f51ead267ea4b247101a462e367d680699f7be6152dfb2a27741481e66b",
+      "setup_sha256": "e4ec0014a0b8be33d0b83a9d6471c833b37eeba32a7d949320bd68e0045aa7bf"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part040": {
+      "source_sha256": "6b90771cc8d34fadf4f04b1d5190f63972391b190915a866247877398d773873",
+      "olean_sha256": "5e6dbc93ce1b9f1f35ba500c7df76553c7c8985ac8ab9c219d568b8191a3f362",
+      "setup_sha256": "397ec9b72ff15ed100ead3d75db2bf61c998bc2295998955331c79f007fc4414"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000.Part044": {
+      "source_sha256": "1d2b8c58e0c81fe5c5bf1b29d2161c15ae20340c729cd0ed037cf661f55eaaa7",
+      "olean_sha256": "7690eb897be6b34a99bd5c2fa7013a8555bdcfe48576c31bbb0c88145dfbefbf",
+      "setup_sha256": "0a3a15e39f39030e34ccfbe04a15f6551d7b250c1010b318f28a14adc7d856cc"
+    },
+    "KernelAtlas.Seed2Check.PhysicalPairs.Rows.Row000": {
+      "source_sha256": "ffb3bcd8c0334ecfe7c0d3bf149c45202189305ba9ea00f69ee4bf998ce1cf0a",
+      "olean_sha256": "e62af2477a658cee9a1bd84faf21d22071ffbd37a055cc14560672e5d74b59c8",
+      "setup_sha256": "5ab40e54ef9f0aafd1a9af36f08a84b644a7dedb53ed433a9f6e6289c89f31e4"
+    }
+  },
+  "importArts_setup_sha256": "1ea85a086ec05c8a40c0c691b988bd01a96c9251b19fe344b4529d9782b60bb0",
+  "decision_olean_sha256": "1df435be3aadd9ad77727ca8b93fed9ad6e3b3f898cbc4efcf2a967614835ddf",
+  "numerics_olean_sha256": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256",
+  "joint2k_sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e",
+  "scope": "Actual kernel checked both Row000 and Row756 on a conservatively completed partial graph; 758 distinct ascending pairs, not yet bound to a full graph or Stage C exclusion",
+  "rows": [
+    0,
+    756
+  ],
+  "ascending_pairs": 758,
+  "source_archive": "pursuits/mub6/formalization/seed2-physical-rows000-756-sources-20261205.tar.gz",
+  "source_archive_sha256": "7be563171ec7bc848f62a659af186c716ea16151952c8559710067a3abb5b52d",
+  "audit_source_sha256": "f8d5529ff7a997609ae6cfca3ad1f8e6a7169b1e2064dd847db6c5ce9986f501",
+  "audit_log": "[propext, Classical.choice, Quot.sound]\n"
+}

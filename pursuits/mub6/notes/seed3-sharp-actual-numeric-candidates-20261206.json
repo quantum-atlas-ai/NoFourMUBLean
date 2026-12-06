@@ -1,0 +1,412 @@
+{
+  "scope": "exact numerical raw reference and projection error; true physical interval-entry conditions excluded",
+  "source_packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "plan_sha256": "17d98f3a04a91eb0207fe10f1f5b04648c16094007409ae40f7f742f9c470abf",
+  "modules": {
+    "WRows": {
+      "module": "MUB6Joint.Seed3SharpActual.WRows",
+      "source_sha256": "50394cc207b2fd1e8d6f0b98c7208e820a564d9cbbb5e2acd03a9c4e9b305c97",
+      "deps": []
+    },
+    "CData": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Data",
+      "source_sha256": "aa05224cf3dbd03f96d3bbdd02e3af108141bd555103ed30f7b844fbcfdbde09",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "CProjection00": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection00",
+      "source_sha256": "d95b466f6adc32128c3a2315518c8055986fcfd182abcecbf243ae270446faeb",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection01": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection01",
+      "source_sha256": "374009bf5361356c0f8aa46e67b53087ab330c0c9ae7855a232fa0eedf4b9826",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection02": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection02",
+      "source_sha256": "269a57d5b1b77af602a5efc8bb4fac1db1d1507c156104b96f54fee1a57c6028",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection03": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection03",
+      "source_sha256": "74524cc27c2f4c6aa4565ab6fe52d9831d88ab8bfa846ab4d9827e72487b340b",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection04": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection04",
+      "source_sha256": "79f43e671fda5cbf5a76b6fc8a81dcf41b73194066864615478a43aed54bc4eb",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection05": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection05",
+      "source_sha256": "041b9149d7252c26a879c5980082bfb3d484db78c612469cf4e8f6a2cd95e980",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CProjection06": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Projection06",
+      "source_sha256": "f29dfd9c81d520f064f9062168c6a0643b452f96f932eab0157b3f719faa968a",
+      "deps": [
+        "CData"
+      ]
+    },
+    "CNumeric": {
+      "module": "MUB6Joint.Seed3SharpActual.C.Numeric",
+      "source_sha256": "d13dba0438661236b9cafabb60ccd556349d67aa88b92b140bb71da88e60b194",
+      "deps": [
+        "CProjection00",
+        "CProjection01",
+        "CProjection02",
+        "CProjection03",
+        "CProjection04",
+        "CProjection05",
+        "CProjection06"
+      ]
+    },
+    "DData": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Data",
+      "source_sha256": "51c0e3bdca74f36f0442c4f160b8b13b476b30f43d612de8c49c955c6e7d3777",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "DProjection00": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection00",
+      "source_sha256": "d45c17344e045bb14613405f78e81d0bdb17d57c35471e1b28023c321a008ef8",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection01": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection01",
+      "source_sha256": "df0dbb0007a8be490f60b53235dc2f62f35292c52d4c3d248f65cc20aab28cfa",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection02": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection02",
+      "source_sha256": "096b65f3927aeaa6a604857a16e8580df7bc31144b123f3eec28fd6e1bf3be9b",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection03": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection03",
+      "source_sha256": "fdb35c2099b203ae18fc1e9a25f750a6394c57ed419a9c39cd7ee37888e21190",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection04": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection04",
+      "source_sha256": "d3ac3ec07f2b2df7064ad8a97addf9eb436de875529d41d38dd7f587fbd6b1e3",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection05": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection05",
+      "source_sha256": "a8fe69f61e06bab96d45c16aacb809e6c571abbd4bd9ea2cd1266e8a061a9bc5",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DProjection06": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Projection06",
+      "source_sha256": "636a655afe173292b88967acffa7f5ca2b12e1cca7af8c842c46ed265ce102cd",
+      "deps": [
+        "DData"
+      ]
+    },
+    "DNumeric": {
+      "module": "MUB6Joint.Seed3SharpActual.D.Numeric",
+      "source_sha256": "b5b6192c1ccdef5a4b95088bbf5f278b0b101c094ec927468cb232645ffe4a63",
+      "deps": [
+        "DProjection00",
+        "DProjection01",
+        "DProjection02",
+        "DProjection03",
+        "DProjection04",
+        "DProjection05",
+        "DProjection06"
+      ]
+    },
+    "A2Data": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Data",
+      "source_sha256": "43b2f1691f53be72e760d9df380ce006e71127ea148ee622f0707166f9a13c93",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "A2Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection00",
+      "source_sha256": "36d04aecc2d6192f5a01962fac891fe08ffa69844de610e175de33a6db00de54",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection01",
+      "source_sha256": "102003c8bb01006afaf2bcccface6aa2145721f97c6fbe5df3e700429b94f4f7",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection02",
+      "source_sha256": "4ade0fa935952af16bbd1e8de0356b0f3c8ea0afa1ff9688733eecb36cdb899d",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection03",
+      "source_sha256": "a29877014ffffdb42df266aa221f565bcf6bd8e08209d9bf4b7a3e46ae66ec86",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection04",
+      "source_sha256": "3f4fc1a9341507aa578cf917994764dae779c33d70b8ffc57fbaf0a29af56eb4",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection05",
+      "source_sha256": "8981b1608b746f8c6291821595efece3cbb3f0d56472164efbd5974e6e70b21c",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Projection06",
+      "source_sha256": "a78fe879985b295239b005670c5363ae0fa23d811386bd7132054bbf4965bb3a",
+      "deps": [
+        "A2Data"
+      ]
+    },
+    "A2Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.A2.Numeric",
+      "source_sha256": "a6e87db608939d955ea52b973d6eaeef015dbc8a14058b36cd192b381c7a68be",
+      "deps": [
+        "A2Projection00",
+        "A2Projection01",
+        "A2Projection02",
+        "A2Projection03",
+        "A2Projection04",
+        "A2Projection05",
+        "A2Projection06"
+      ]
+    },
+    "T3Data": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Data",
+      "source_sha256": "faae6fa2097f391509b2115e26f210dd7d003de3621f7a316c47807ad3a94d42",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "T3Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection00",
+      "source_sha256": "9eba0dc3a09c9cca410491a0060c59fe89104c9845dd14089d332e481159ee3d",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection01",
+      "source_sha256": "7c4b170402c0824a67a337c76aca1cf51398af53b1b8b1140094da119e95b113",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection02",
+      "source_sha256": "0a49707f88eaa115385dea10dac5327eb6ff0ce6df49751cb90a7a29497e944a",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection03",
+      "source_sha256": "ae987e2ebcea7f44f85278698e764ed55d4a12c69d6466a70dd03bb45cdaaada",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection04",
+      "source_sha256": "36875547aaf72081de57f42afe6bb8ed9c6f18c530cabbdd2eda59cc6f650cdf",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection05",
+      "source_sha256": "4160ba5a824bd22952730180ed74ad3f835f3f04ea26b271f307741015f4abb7",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Projection06",
+      "source_sha256": "0b2107f3f446c14bdfd2f5e048ef506a8e133c5028c2febd3e9a51743d0171a7",
+      "deps": [
+        "T3Data"
+      ]
+    },
+    "T3Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.T3.Numeric",
+      "source_sha256": "91e62704a6eb395427b7d13f4164d4af5ce1a5699c17287ae90323bfddcb13a2",
+      "deps": [
+        "T3Projection00",
+        "T3Projection01",
+        "T3Projection02",
+        "T3Projection03",
+        "T3Projection04",
+        "T3Projection05",
+        "T3Projection06"
+      ]
+    },
+    "T4Data": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Data",
+      "source_sha256": "4b7adabaa0ad4e1be8a7859e85c592c4bfdb5b87bc4851b444aa462b7e321e41",
+      "deps": [
+        "WRows"
+      ]
+    },
+    "T4Projection00": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection00",
+      "source_sha256": "08fc099169aab6c6c50f1305b02a6ac5ee1010b3315bab1f8509506064390f35",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection01": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection01",
+      "source_sha256": "778069a0f1bc6fa879608e13211554b15caaf75a35c59fe3a61335782e964e1a",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection02": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection02",
+      "source_sha256": "90e0e50b0a6f8ff60d0d7da729a22db7b220206925960e9c4a959d8fffed362c",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection03": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection03",
+      "source_sha256": "2c82d997393a6e35a2feed89041716e5b08afa4bab04fa66c4d4bacc7c3caf89",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection04": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection04",
+      "source_sha256": "bc88f145bc9075d67542f6d75348034b88d8f27814036d1715bd42c43f8a4d70",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection05": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection05",
+      "source_sha256": "f7957e13e6b215eedf955da9dd533cda8ec86b487123085930770ef042aa21fd",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Projection06": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Projection06",
+      "source_sha256": "e77da71868890ceb4417b6c151acd312835c3a7e7d60b26a55b7e748a23f55be",
+      "deps": [
+        "T4Data"
+      ]
+    },
+    "T4Numeric": {
+      "module": "MUB6Joint.Seed3SharpActual.T4.Numeric",
+      "source_sha256": "477093aa9369f502f8f833183a870a6bdfed1c1e7087ae3228504456c97cd071",
+      "deps": [
+        "T4Projection00",
+        "T4Projection01",
+        "T4Projection02",
+        "T4Projection03",
+        "T4Projection04",
+        "T4Projection05",
+        "T4Projection06"
+      ]
+    }
+  },
+  "archive": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-actual-numeric-candidates-20261206.tar.gz",
+  "archive_sha256": "2da514c75149caa59549d31b8f755d1828897b6edc8d55dd00c29930de5df15a",
+  "generator_sha256": "292ef635394fe3ee3330f3ae41fab5cfa236ee54f22b444030bd0980268201c0",
+  "runner_sha256": "8216cd09c00ceeae88e153324e4e898ae6cea9c1105ab9f50bf362d519bcaf6b",
+  "numeric_receipts_now": {
+    "WRows": {
+      "identity": {
+        "source": "50394cc207b2fd1e8d6f0b98c7208e820a564d9cbbb5e2acd03a9c4e9b305c97",
+        "setup": "2764c4a72ce6a13248e14770286fe03f345f227e2b631f2c28392339d649cbae",
+        "base": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134",
+        "anchors": {
+          "MUB6Joint.Seed3FineLeft": {
+            "object": "2a8c83b0b61b1ac06ffa837fce373cafbbfafc8156454db487c2ec725e153798",
+            "source": "85a310befc70e45cd2b6d0681ec369e900d97e96125fe1f75716ed55e4b8f58f",
+            "setup": "b8dbff3c7b6ab66d115e918de31dad24fac7ee1081cda6d96f0140bc7b884134"
+          },
+          "MUB6Joint.SharpRawRounded": {
+            "object": "eef95a3d993764bd9f5525ea0a484f1cf850b72caef4793d7202df0f0f6937d0",
+            "source": "a82ad4d5dd1f2e44b30a43960203f449bd0021d2301194f01f8acec28cdada9e",
+            "setup": "643cb265250aa3a6729529de3b8e36d20b91ea192f8c3362568f0a65fce77e14"
+          },
+          "MUB6Joint.Seed3SharpGram.C": {
+            "object": "a5b176c0fc913d9b2112ca2a6ebedc268c004b378b6bdee58785c48adde77a41",
+            "source": "2265f3326132b01ebdf87940c6f7711c4b0a3854553f927a3cf02354623151ad",
+            "setup": "a2f5c12ba62d6a2856fa04e80027e84a9dc6813faa28871b734be13cc7bfef46"
+          },
+          "MUB6Joint.Seed3SharpGram.D": {
+            "object": "2ea575fa0741c2d04360f75458cd1b198f54b91f9df5a1dc9b8e41ced4095bae",
+            "source": "32bc9e7b9bb2d4ea023e210d85804f71c9a2f75ecd1c2ccb7b6230919e763334",
+            "setup": "2131bfae6d5fca3b36b019ddc28c1bb67bebc141728c0c5b2567080badc087b2"
+          },
+          "MUB6Joint.Seed3SharpGram.A2": {
+            "object": "1f0ff4151d016bc06bf58614d86f2565c76c39616782d42a7bd75c2a6fce24f9",
+            "source": "806032903927d7f2ad7bcc19ae04fe794576c4ccf8ae527b1c8f5a6b79103d07",
+            "setup": "b29ef3f1ecc47b4688ecbb1e1cb7eeb843ade9a213ca8312e9f94e24b5a0cf2a"
+          },
+          "MUB6Joint.Seed3SharpGram.T3": {
+            "object": "6f72e755f2fe36d0d2ee68f21c196e6eb5d21cbe2e7c0af22171a4b365849aac",
+            "source": "5c0ea61d5c1665bc28fc8f9c967a8672bb08ccd9e84555c4ce12dba737550636",
+            "setup": "434a1c8aa2ff7cf86c7ac82482c42e2c1dad65a229e1d7e1b149909be54fb8ad"
+          },
+          "MUB6Joint.Seed3SharpGram.T4": {
+            "object": "f932cc62fa1d93e18848cbf569c1b35d5a157605cd99e3fb833394b28039f1ed",
+            "source": "11f3af3eefc251ac9c94bba72cd69413cb1695b3e2972f4b8e0cdd0d38c49f3c",
+            "setup": "9d042ada7e549ae700d66ddb302ec0fa2e8e920eb78a5c81c3c7348dd6e5b128"
+          }
+        },
+        "deps": {}
+      },
+      "object": "38d1043743b7f49cfc5dbb54b525e93dc4442033ade63e8e4c442a3c2cb5a6c7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=14.43 peak_KiB=3140868 exit=0\n",
+      "actual_return": 0
+    }
+  }
+}

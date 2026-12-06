@@ -1,0 +1,258 @@
+{
+  "scope": "actual 15 modules for original Seed2 frozen quartic source and Cap11 four-output coefficient/readout. Includes standard axiom audits in declared source; Normal and complete Audit11 remain. Not full nonlinear or source physical transfer.",
+  "source_archive": "pursuits/mub6/formalization/seed2-cap11-frozen-fourth-sources-20261206.tar.gz",
+  "archive_sha256": "fd3e668a31b6dead054c4485b3bab2516dde7d4761cb9df67b689c94c126214c",
+  "module_count": 15,
+  "verified_modules": {
+    "MUB6Joint.Mixed.Seed2Cap11QuarticTables": {
+      "source_sha256": "4d28996a13d24ae33e50cf8c78e44c12b904c8f7d34f996fc7c04799d0807473",
+      "setup_sha256": "c7084168e9138ef513af69ade0e351a9c7abf7b0379cc3ee6423b7186854c891",
+      "object_sha256": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+      "local_import_sha256": {},
+      "warm_sha256": {
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean": "7fe03c7b8614ccab879aed11d8a5b5495b8ae6a08b8bc6d5b02987df53ebe586",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean.server": "6a75538ab28ba6575de72e54b6f1b79a6fd4c2ee3171d53446e4e3aa2ac2d065",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.olean.private": "efb04cae7efa9f69ec19994f42f358d6c612ea4718e3d5dfb70b74c62b92d2cd",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.ir.sig": "47c2e5e35ebde4ee95232321764e16bb3bd7920856bcfc6f25effbbc0715ce22",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Notation.ir": "6dc566a3252d35b3eaab3c3be04b4cae38f1a6dc7c13b152563321a0f2df3845",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+      },
+      "time": "wall=27.06 user=10.54 sys=1.16 peak_KiB=2360504 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Data": {
+      "source_sha256": "abd14587872d632ed2f3c406109632d8b8729a3b03d5225312eaef2d28c7d5ce",
+      "setup_sha256": "57f997504a1df0abe9898246de2c43c5b416bec13f8e81065651c64b40ced566",
+      "object_sha256": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53"
+      },
+      "warm_sha256": {
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasSeedTwoRawCubicData.olean": "e8d4bc3a1c6f11bb88171afe1cbfb0108e798e229bf4c39f8e987f02dfef8df1",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasSeedTwoRawCubicData.olean.server": "bd2eead1fc7061685776d040f646abf0ef90279a066de7011dd6c793b4910639",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasSeedTwoRawCubicData.olean.private": "bc24606d528931e487a474564aa73caf6315211682621fa01854a39ce0a95949",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasSeedTwoRawCubicData.ir.sig": "b776e9f3e79325ef3a4578edcbc23da26e00df9d0e303f9e10bc78434b746a8e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/SeedAtlasSeedTwoRawCubicData.ir": "e8e31f7958538bb91cd091a0d52a5329b29e20e9ae33f49a3c1a6fef7db14b45",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean": "4a6aa800ce81e32b0a9784159550999a4fe027cfc7ef6515f077cd8462052f41",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean.server": "ab12952a0d6e6964625816346f1236670db555a06bb6154f6d1f480c9301969c",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.olean.private": "8e0bcba97628eb1bc74e230e477a919982155fc94b7d770aa441d39c47010b70",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.ir.sig": "48c7c686fce00227d3a5785ede277e4c86c977f057d179d6daefb395f22a808c",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasQuarticDirections.ir": "3fc5253d0dd7b8ced6f913007d64c23d4a4e89b0e5795414aa29f6b96828e44e",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+      },
+      "time": "wall=28.45 user=26.91 sys=1.49 peak_KiB=3358420 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Algebra": {
+      "source_sha256": "21bd6d68b79e0a7c007f4c96e74dfd3bd94de1766e477f555ad8e48feb5f541e",
+      "setup_sha256": "50edae2828a696256cd1117313768da8951e94e4346067c020867c6ad098e5d6",
+      "object_sha256": "b022773f7b7d639464d65aa72301f90087a2f79d4c9aee6dda9e01dfb88b73fe",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=356.15 user=335.98 sys=19.63 peak_KiB=4874872 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Compression": {
+      "source_sha256": "1302bb7dadf2e4c804f71a77974ba4782fcafb8b9344f7434b018220fae1e928",
+      "setup_sha256": "fd457e55ee15c8f7b9d05f603bd4758d2f9e2ae7499bbb4f2fd24537cc8ea11d",
+      "object_sha256": "d0ddf2017b2bfbb5c57103f3a3ab13782bf69cf428a70d322a9ae99d14482c58",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Algebra": "b022773f7b7d639464d65aa72301f90087a2f79d4c9aee6dda9e01dfb88b73fe",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=6.46 user=3.20 sys=1.45 peak_KiB=3080196 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions00": {
+      "source_sha256": "4e6f447917bbd51731cfceeaacbda1d681362ad317bf41b12ef9331a1b2a8c7f",
+      "setup_sha256": "e58295a5495d784df41f64ece330aaf5e8865727f29d2d62659dfac966a97b12",
+      "object_sha256": "eb5114a4c91cd5181335100180d712ea838efd846decd85e5d234b42a07a9359",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=252.17 user=221.06 sys=30.64 peak_KiB=6371484 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions05": {
+      "source_sha256": "b191592fedb3de1db55591e1a4ef56cb34e0ec2fc0e3ad7c9c84d5aa2a89aa76",
+      "setup_sha256": "e4ddbe25c87c9207b8b12c363af11972126e024b11ec1cdc5e7834c461c6e6aa",
+      "object_sha256": "0cb5e1f4ad393de45987c9237bd3000b003051f311a7da8ac75df9abc8e1bef6",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=260.05 user=226.42 sys=32.03 peak_KiB=6472104 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions10": {
+      "source_sha256": "10cf748a8603b8b990872047b3df3eeb85be33a35fb31bc786b5cd662e53eaf7",
+      "setup_sha256": "6634ef53589f4f7d6ef79912c9af699050273ae799b23a3aa77ef5fd8f6f74e8",
+      "object_sha256": "43fedac2d6107f2a3185333cc5a0cf0838c2981eb4c21011b8ee222a0e5f2256",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=267.95 user=227.94 sys=38.19 peak_KiB=6520220 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions15": {
+      "source_sha256": "3d50563ed50c4bde2a6da005697ddff29727fb72fa708979385b5f578cc7ed9c",
+      "setup_sha256": "896a32330eb337cba444efc1aac45201488f1756dc321afdeb11832e461eea48",
+      "object_sha256": "86f7aa457e71516b946e88ca979be8f5bc9dd5eefd468d266f403fa26343ddb8",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=269.64 user=233.52 sys=35.89 peak_KiB=6581712 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions20": {
+      "source_sha256": "8114669bf1279bd1a475254ccf9819eacf425572694fc1a68bb447c52f0ff356",
+      "setup_sha256": "483832f3308e3378256acc3241c95c9c7b08241c32c09e670580c9bdd540a346",
+      "object_sha256": "cb8e0776a6a1afe521d96978692ab26468eb3d907f6d5812c9919f2326c6ae97",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=280.13 user=240.40 sys=39.42 peak_KiB=6615460 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions25": {
+      "source_sha256": "03f6d647bb97a74578b854821d9aca04b78e6f1813d0250391552af0a2405d38",
+      "setup_sha256": "f4473d0fca240daaafc8575d3a0a151bd5b5d9d14948e4c983b3781e3c9e316d",
+      "object_sha256": "f494a8ad1b1b0759a2f2ab2d3db8dcf54866043f9e22871d103959dee6b255fc",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=296.35 user=241.17 sys=53.95 peak_KiB=6635844 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions30": {
+      "source_sha256": "5a6e2bff95346a1ffeee86f358ef35b2b206803fa8cc2cab9d11ab576f3e6df8",
+      "setup_sha256": "1678fee8bed82a3df915f83443575d7bcfe375ff9ecf3e6e70825c8a4507c81e",
+      "object_sha256": "98d3d2937d4d32a1c840dbc0791c0a8c7aac3a2569020fda5d1699939e3d962d",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {},
+      "time": "wall=292.06 user=240.41 sys=36.87 peak_KiB=6690228 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Directions": {
+      "source_sha256": "0cdef0797e88b24c18843f6135115fa489f9fe59779c21396beeb4750c345162",
+      "setup_sha256": "164189cc3e66693b4ceb149a08995e5cccc66cfeda25afc6cc505d0282f84c55",
+      "object_sha256": "e7954212487fdf728737f510b5ac252857033699686af2278282dc6aeb6886a4",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions00": "eb5114a4c91cd5181335100180d712ea838efd846decd85e5d234b42a07a9359",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions05": "0cb5e1f4ad393de45987c9237bd3000b003051f311a7da8ac75df9abc8e1bef6",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions10": "43fedac2d6107f2a3185333cc5a0cf0838c2981eb4c21011b8ee222a0e5f2256",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions15": "86f7aa457e71516b946e88ca979be8f5bc9dd5eefd468d266f403fa26343ddb8",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions20": "cb8e0776a6a1afe521d96978692ab26468eb3d907f6d5812c9919f2326c6ae97",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions25": "f494a8ad1b1b0759a2f2ab2d3db8dcf54866043f9e22871d103959dee6b255fc",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Directions30": "98d3d2937d4d32a1c840dbc0791c0a8c7aac3a2569020fda5d1699939e3d962d"
+      },
+      "warm_sha256": {
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": "f5de3ed4cd047c76af80c148016aa920093cd65617a0ea4131eb4e3044bd6216",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": "d55fe43d803f9613d83785dd99206ddfd89d1a96f687b1da3121f7336e16b086",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": "a831234326f0148f3ede053dfc36c277ec7d126132a1cccd4185adaa67b07540",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir.sig": "8b681241f039b1e5a406918105752d6d550ec0750c7ed1f6025f2b817da01b4f",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": "07cc62e8dcc0b577b65d7345b7bd78651c62fad845d3ed2cb3746c53f9b9ae66"
+      },
+      "time": "wall=5.50 user=2.90 sys=1.99 peak_KiB=3142636 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2Cap11FourthIdentity": {
+      "source_sha256": "b724c53cd86b945925762dd4f89dd510a0657718fcbcdc56fb5ee7d33fedaf7a",
+      "setup_sha256": "e67eeb1eda039829c514bc78cf7255d96d49227ebc5744661a6c3966b2d00835",
+      "object_sha256": "948dad38bc448e3543867828e78d825cc6aa498bf9b67c60315f5f99cf94d5a4",
+      "local_import_sha256": {},
+      "warm_sha256": {
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean": "f366e79ea30b1e4b2b34e9f057fe4d2bd7cd72e3fc05ce50267ea1738c5c2073",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.server": "6b5326e5148b55f0087f8d5fec3304436959a31034b29493cc11f8d313bb95e8",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.private": "ef57e0d306ce70ef81512dd431f58b9cf1a9c89a3fe6642ed46f73261d1dda12",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.ir.sig": "d287c4c6de70e0a8984c4e2c09e7af777435eb170f0438ced6c6a45d7de959d3",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.ir": "5cc379c7fc0154f8f402fa62c1d8805b0eeb335ed33bea1a2e8dd625adfcb96f",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server": "05df02c5243ff646f2ec87da2117c4f30f9fb9d5fc39007285827214d75b49eb",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private": "dbbb276d7fe776829e6ce7e41554a36ce52bbbb11d48d2c35a167a5d42ff4051",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir.sig": "35c95e5832ada6e47b4b29c1bba49a409fdd479df75b29bae9ccb5c4efefc82d",
+        "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir": "815ab12b50792c67a2d939ee975431e596d53ff146e33af3e89df2318f49791a",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+      },
+      "time": "wall=2.37 user=1.83 sys=0.52 peak_KiB=1756264 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Mass": {
+      "source_sha256": "00991549ebe5de73269eff953dcbf47a628d116c950740a04cfea31406b1d59f",
+      "setup_sha256": "bb979b7edc6b4963b571143d95490e1b68b6a40f01be8ecc3515ebe2b102fcb4",
+      "object_sha256": "c6829658d164dff241457f7e6aefcb13c50c1dc24995daeb70ecacabf92a681c",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11FourthIdentity": "948dad38bc448e3543867828e78d825cc6aa498bf9b67c60315f5f99cf94d5a4",
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93"
+      },
+      "warm_sha256": {
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasGenericRawJetMass.olean": "7a3e11d8c9eea5cc33d52b23af64a01cb61ab69c142d2852ef40d876795cb8ec",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasGenericRawJetMass.olean.server": "a226ffc707a321ceabc3565a3fff6d8c5d5d37328e5dcf47d6ffd6dcb0e88b5c",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasGenericRawJetMass.olean.private": "6aa903043f4749d8ce3e95a24f227df1bbdc42c5ce6bd882cea5bc8e379b3f68",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasGenericRawJetMass.ir.sig": "801e10927ebbc7cf12f99cd63a00cc538d75d91c9c6c708b295200f771410606",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-raw-jets/SeedAtlasGenericRawJetMass.ir": "0bd5a8af07072d3a1405c8c12b44ce085d4660b5296a32f45fed9078fe35d7e8"
+      },
+      "time": "wall=5.39 user=3.54 sys=1.14 peak_KiB=3155200 exit=0\n",
+      "actual_process_exit": 0
+    },
+    "MUB6Joint.Mixed.Seed2FrozenFourth.Cap11": {
+      "source_sha256": "c796b5d87d59f602e7fb7eaec70f07db141b6ff33529a8ec2b1f92e405dac810",
+      "setup_sha256": "76a6cf92b4f7d4ff7ab09e1c972db7d0760bfa52476d6d0488eab97b42c2d9cf",
+      "object_sha256": "fe6d80f81464cef310ba71af5d096209b06db6af82fa1fa2b2c1d78f486c1bf7",
+      "local_import_sha256": {
+        "MUB6Joint.Mixed.Seed2Cap11FourthIdentity": "948dad38bc448e3543867828e78d825cc6aa498bf9b67c60315f5f99cf94d5a4",
+        "MUB6Joint.Mixed.Seed2Cap11QuarticTables": "99a6524a38481c95a053d9973edd4f8a477eb1b56765d7c3b0503bb43ad8ff53",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Data": "f95fd4c1366e29a32c23756e1a30ec0d76a723a91eafb7394cffa05824cd0e93",
+        "MUB6Joint.Mixed.Seed2FrozenFourth.Mass": "c6829658d164dff241457f7e6aefcb13c50c1dc24995daeb70ecacabf92a681c"
+      },
+      "warm_sha256": {},
+      "time": "wall=40.97 user=37.55 sys=2.67 peak_KiB=3854296 exit=0\n",
+      "actual_process_exit": 0
+    }
+  },
+  "target": {
+    "source": 2,
+    "cap": 11,
+    "group": 27,
+    "target": 5,
+    "row_perm": [
+      4,
+      3,
+      5
+    ],
+    "col_perm": [
+      4,
+      5,
+      3
+    ],
+    "winding": [
+      0,
+      -1,
+      -1,
+      0
+    ]
+  },
+  "next": "Normal positivity source fixed after actual failure; independent data regression rerun, not yet kernel. Audit11 follows."
+}

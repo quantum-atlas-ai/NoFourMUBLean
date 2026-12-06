@@ -1,0 +1,57 @@
+{
+  "scope": "Actual two original nonzero winding leading T1 cap Gram/NamesCap certificates in the same warm semantic import lock, standard axioms; actual source/target balls and final semantic dispatch still conditional",
+  "caps": [
+    [
+      2569,
+      5,
+      4,
+      2695
+    ],
+    [
+      2634,
+      35,
+      1,
+      2678
+    ]
+  ],
+  "modules": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineApproxGram": {
+      "source_sha256": "726a39d946410d2bd85fb518d83331e7c0fc25e09d0ce444616f7ec8036749c8",
+      "setup_sha256": "71476aeff46a5894f7c7ac9928bea61e2cbbca0c7e6a3bfa23eb2393fff560d7",
+      "objects": {
+        ".olean": "2c29089fdb5f3c8db54fa151663a058b15693a103f5b52f7a27bc8f0d50021f7",
+        ".olean.server": "eb37d4793dd636d8a2c5df5ca9089763f9c708c763c1da80aa980139da73b002",
+        ".olean.private": "67f2e3fbcde331bcc2410d0aad2c617fd3e05e7eef42680522db7916bae16398",
+        ".ir.sig": "44911f48c6f69ffe41fe78ea4096a3a30cd2a3ca663a90e673bb60acf34b8ecb",
+        ".ir": "04ee97f431038e33a68f6a4e3c4d32e8c97a5be374b38086651c18c9db4af48a"
+      },
+      "log": "'QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.transfer_of_approx_rat' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.42 peak_KiB=1052860 exit=0\n"
+    },
+    "MUB6Joint.Mixed.RoundedLeadingT1": {
+      "source_sha256": "aa217141f9b2ac4387c42ec55ce4afcdbce99ea89ec6ad9b6b2fa85cad21bc9a",
+      "setup_sha256": "0ab395bc84ba8807e8d4ca80df99af8249c65ce11ba4858391809f3f95f5742e",
+      "objects": {
+        ".olean": "8394ffe4c9ab97499d5741da0e0f3b917d8bd5e4ccba34f289b06667a24b644a"
+      },
+      "log": "'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.MixedFourier.AffineCaps.LeadingT1.Row.named' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.53 peak_KiB=2830492 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/RoundedLeadingT1.lean"
+    },
+    "MUB6Joint.Mixed.RoundedLeadingT1Group00": {
+      "source_sha256": "29417cd221403f4747f7c58f1d8b14194caeb96c990e04be4f98e0035b75e62d",
+      "setup_sha256": "389eb48d51a6fe6d7aa80990c12067faa89276f9f97c36e99a7884dc9cf2136d",
+      "objects": {
+        ".olean": "23f99749c88af92614001e8179362112a004896bb80d1f88bc3a3a6897deac0e"
+      },
+      "log": "",
+      "time": "wall=7.82 peak_KiB=2878620 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/RoundedLeadingT1Group00.lean"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

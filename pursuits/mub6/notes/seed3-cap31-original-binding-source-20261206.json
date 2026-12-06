@@ -1,0 +1,62 @@
+{
+  "scope": "source-only; not elaborated or verified by Lean",
+  "fixed_original_locator": {
+    "seed": 3,
+    "cap": 31,
+    "group": 12,
+    "target": 3
+  },
+  "source_templates": {
+    "GraphRepresentative.lean": "8d9e2c433f0916b492fd0155f57e038987e6c14fe0780d142adca09a71da8303",
+    "OriginalCap.lean": "251e681acefb867145dfcca8ff9bfda3a7418ff0cc90cbcf3519b906a3464252",
+    "OriginalCapAudit.lean": "8580b1bef1167fa4d9366c712634edfcb557c334d0f04a0fd2a144a1c66b50a2",
+    "TaylorBinding.lean": "53054729ad30b89e2c5b5558780073176cb341a6e4e48235f6f81108fadc8186",
+    "TightGraph.lean": "654f17bf350995d4b2f4a5cf848e213a9e3ad7c383e58b21144927c59915da5f"
+  },
+  "cap31_geometry_receipt_sha256": "3ce7dbcfa8578c0c60c604d37c0db989c6dcbca2fb7181137e5742b2eefb47b3",
+  "sources": {
+    "OriginalCap.lean": {
+      "sha256": "133fd01404b6e60d041ce653b630be9a5fabc80aa884914971a6d031780f336e",
+      "imports": [
+        "MUB6Joint.Seed3Weighted.G12.Cap31.TaylorBinding",
+        "MUB6Joint.G12WeightedT0GraphAudit"
+      ]
+    },
+    "OriginalCapAudit.lean": {
+      "sha256": "0d92006669ecebc7beb845a3b69f228870fde153a6c4f8b9e7507d61f2c8b0bc",
+      "imports": [
+        "MUB6Joint.Seed3Weighted.G12.Cap31.OriginalCap",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "TaylorBinding.lean": {
+      "sha256": "6b36c9dbff01bf4931f294f092cc6c7aa8c0a7270237891d7a69b066d8c84586",
+      "imports": [
+        "MUB6Joint.Seed3Weighted.G12.Cap31.Action",
+        "MUB6Joint.Seed3Weighted.G12.Endpoint.GraphRepresentative",
+        "MUB6Joint.Seed3Weighted.G12.TrueAH2",
+        "MUB6Joint.SharpSourceCoordinates"
+      ]
+    }
+  },
+  "dependencies": [
+    "cap31 actual Action and original cap31 geometry",
+    "shared group12 actual Endpoint.physical_offset, tight graph and graph representative",
+    "actual G12 root and AH2",
+    "original Method and atlas signature context"
+  ],
+  "remaining": "Elaborate common cap1 TaylorBinding first, propagate any shared algebra repairs; cap31 actual action and pointwise audit required; no independent cap transfer claim.",
+  "archive": {
+    "path": "seed3-cap31-original-binding-source-20261206.tar.gz",
+    "sha256": "ca7de2e2087b961ea4a5d0e7324c656b3bf782c24921eaa612c2074d382c1263"
+  },
+  "geometry_fresh_recheck": {
+    "sha256": "634b8bd44f2b7e77d9539a2b9dbccd049a4e1b6adbba5b2dc3d8728975a1e5a5",
+    "observed_change": [
+      "original_sides",
+      "seal"
+    ],
+    "shared_source_changed": "Center (previous kernel repair)",
+    "exact_math_fields_unchanged": true
+  }
+}

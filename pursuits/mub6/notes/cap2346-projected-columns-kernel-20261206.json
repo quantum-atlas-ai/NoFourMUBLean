@@ -1,0 +1,833 @@
+{
+  "status": "kernel_checked_exact_projected_column_certificate",
+  "source_archive": "pursuits/mub6/formalization/cap2346-projected-columns-sources-20261206.tar.gz",
+  "source_archive_sha256": "57043c2d9523b4aa352a9dc03692e937f5a89760aca1509220d2710c44b00eb9",
+  "manifest": {
+    "scope": "Proof-only exact column transpose and list-dot projection; original statements/integers unchanged; actual Lean required",
+    "original": {
+      "QuarticChannelData2346.lean": "5a0f87ab36a577720fd83378c85a62e0639e04d78d7f227fcb04b0eb9b413d08",
+      "FrobeniusRowDataQuartic2346.lean": "34a24bc4afa0c3a9b9c090d68b85d9d197f3a3dd56ab3b4873e7f67b6161a194",
+      "TangentArithmetic2346.lean": "69b33fcccb93b4bf94d1bccadb8bcb229b29ec8fb138b9ed665956f139f9fa34",
+      "Data.lean": "890851600fcc8db7061e9963fb357a073a766484b6eda7ba0441ea1332b88944"
+    },
+    "modules": [
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastDotCommon",
+        "source_sha256": "3ef98a7b61e0334346f21ef976a43f725e01316595d27242f7f76f46a4b9acde"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Data",
+        "source_sha256": "54a3acc1d779f47e22ba162fdadac6f0ad777c215c6e5e222270498835bf4b12"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows00",
+        "source_sha256": "94c50bd12a5f6228209ccf076866fb8bfb2fd975eb654a9e0753135dcc0a0bd7"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows03",
+        "source_sha256": "f82d47cd02ef6ac246f7e62c9b4f5b15cb76177a9b367e1c082fa65001fcb89e"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows06",
+        "source_sha256": "bf00dfca28d7ad6d7b8285473c689ca1ec9e326ba6e4bdda8e51d8b9da4e93e2"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows09",
+        "source_sha256": "eef3d99ac5e02ee6fc68043888829bc84d215b0e8b7b3ec1b3a545fd31ef57a3"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows12",
+        "source_sha256": "bc17f3b1586dc503a18759e16c5cf1998544b3f9c8a2d398a4797541cc609b56"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows15",
+        "source_sha256": "567ab04cbc69f2a50ac8b32d0922d2b711b0b2c382abc507fe5048890f382c69"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows18",
+        "source_sha256": "43cec02de83896eb5c2eba17aad4e25b309e72983a78bd2019d7cad3029911f4"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Data",
+        "source_sha256": "4d8e1e88a00d64d7a1c8b15c778eb3f6609099c66fef5e1abd760af7d1414e43"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows00",
+        "source_sha256": "95a88587612d16509c7495b80734d59033a21e88f434e2095f550e58722670a5"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows03",
+        "source_sha256": "e0a196d6c79ec14505e7c2ad98a4b19f9cad1df2401a552cf79391eb436a85c7"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows06",
+        "source_sha256": "8de48345ceeac6cda46a49d97122f5b449e2c244bb7ce0e8a33580f80918f27e"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows09",
+        "source_sha256": "76ae58f89592bbff078217cd9963a299b0225b81f285c475389089553c634cf0"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows12",
+        "source_sha256": "11d0a0a623be214c25bb627c7342922af125ff31014e4c571caa0ffb5e167bbd"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows15",
+        "source_sha256": "308112c6d21a74f0abc2524fe2715cd8293feccda53e51fc82c5d87a84a4fd03"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows18",
+        "source_sha256": "bdd67fad9e4614000c73d0da41e899f44562311f77bc2964bdcc921075c75fe5"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Data",
+        "source_sha256": "f8899492e9a9c1d17486adea6f81c22f48743dcd20314d5b12f6a40df77a6428"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows00",
+        "source_sha256": "9cf4e95a63270dc0f52fbc2c5d414543a5686383d644e9f613844ded6a595a74"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows03",
+        "source_sha256": "b8bb18bf498de0630ac20fc8b9f211f377bcf1b9e19d99b617d27fd050b54eb2"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows06",
+        "source_sha256": "20a9715aa880f3ad7479126e56fc1fb6df206c2ed3c05a9dacaadcb1a20385ee"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows09",
+        "source_sha256": "4f45914e3298c29d48e9dee8aae9fb781f82b11463a73d359da950bb15f709a9"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows12",
+        "source_sha256": "7d3588c2309ec8ad638687c13e3be2233d82cef91ffaf87fa5f254ad522ce1b2"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows15",
+        "source_sha256": "44737a989ffe6fa0375ba3dd98f23fb19b3f17e28d92b5c8ed28333cd3109778"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows18",
+        "source_sha256": "8ee4d78414b47d491707d58652ad1eda07c0cef435591a7a33db0c6a13edd14c"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Data",
+        "source_sha256": "80e3fd001dfd9029ea62760a5b91dd7baa3b0ff23a05dcbcabdb824e09aac7b8"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows00",
+        "source_sha256": "f66f208851e538f39360dc5f47eaa0b926efd2279fa10c95c45192b20c8311c4"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows03",
+        "source_sha256": "b454faa267f0a1581b20d24f8fcea96879f5ed105c9d53b4205e81c149344dcf"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows06",
+        "source_sha256": "c40f6feac7102581c64f2c1f230c28288aa91e98f21176add928de29a51b9476"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows09",
+        "source_sha256": "20eb3cb473d143da71735f2c051040f9d0de378fff5d33e355ccbc96ac37fef5"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows12",
+        "source_sha256": "0794510266bd942a2e89468ac0e0099fc6f5f9a08741ced662c23db3395fe0e3"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows15",
+        "source_sha256": "ad018b58cda8adf47ab2bb5abf1e3e6dcabddfa3df8ba473d6f42774095898da"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows18",
+        "source_sha256": "6f278c8d53007c755e2dc6a1a9299f9228fadcdef058f2dcbf7c1a9ca6d3c9ba"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Data",
+        "source_sha256": "98d75bdfbb18f0b103c17170c214d9472df5fe23a324cbb9c895d4442432774b"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows00",
+        "source_sha256": "1fb7a29fe932a38d1dd18347cb0365cf16a994c6aeb18e53e29c7c9abd705d37"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows03",
+        "source_sha256": "972f60e2c4e97b0319f5bdaaccc23dd653619bf3b1642f9d18d90fd9b7efc8d3"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows06",
+        "source_sha256": "b25ff0615f73db012d8b840a65bb28bf13f0125538f284b4af0f2196d91b5084"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows09",
+        "source_sha256": "6d98011da885f22228c1b0d90271a6f6c890be86ed0df2963cb7242ac497dcca"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows12",
+        "source_sha256": "3fea2c95cfc64213ab49005d7fbd1b570cc97e872c02232ca48fbe8de6fbbb6a"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows15",
+        "source_sha256": "212d379193d5622a2272959dcf3f80b9be94a1813197594f3e455e24134ce5e5"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows18",
+        "source_sha256": "b443e725ed7985a42d7c58b8abbd8848eb77a56e3d2e9adc8931d88f8d602fbd"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Data",
+        "source_sha256": "10ab742c31bf17b5412b7ebdfe84b9e52760707e06c6b5f74a2ead9a9811c047"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows00",
+        "source_sha256": "6da5c7ad7f5908980864f07dc480242a94a65a1fcddc54a5dcfa8e528176e0e8"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows03",
+        "source_sha256": "2b6cd6a6a26c1882c0887ba94507d281efa29e62854c2c3db848891f1049c01d"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows06",
+        "source_sha256": "15dc81065deff32bb5cf65caab0d7b6666692cd984d784dea2f47aa2fd78074a"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows09",
+        "source_sha256": "625bcbbd35efae33e817871c2649975617738f25c03a4d87b2dbf97fe0175f7c"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows12",
+        "source_sha256": "94e0b26eb4bac35c1e7f02f5108e24f522b2f3a7290fc05add2bd16fa8130e90"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows15",
+        "source_sha256": "96441af28f2ca18f85f63fbe70467da6682e13e680739cc9ead1f6f30eb6a0cc"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows18",
+        "source_sha256": "52866f61d44feb89069a24f400fba873195c8d2c43f1f26f55e4f9bd720f9973"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Data",
+        "source_sha256": "41ed0c6f121c72be87747ac451867f63345648cb7a4028eb3380eb96c24ada1c"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows00",
+        "source_sha256": "af7922f7706894f28ba95a1148bdfc5d8198b0d1bf279ea07dd50970d1d01647"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows03",
+        "source_sha256": "63823e361593ef7a2377eb868674d8d7addd9d51b223473b580a6991b75267c0"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows06",
+        "source_sha256": "a15baee13f9ffcdda10f0049ab6bcbc77f32105dd41ef6fcc9cd734384034f59"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows09",
+        "source_sha256": "713a1d118f9d849fc037953a2b3c0185bdb10d0c09d598c7cfd29548aecc5d3e"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows12",
+        "source_sha256": "9429982dbaa272679d3a24d6a1de0a4e054da0eaa3d08c8d1d4c30b9a4af58c1"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows15",
+        "source_sha256": "83ba3c2aec4cd61ae0538ee63eb9aacb5e6cad79272f4b637632809ad93a95dd"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows18",
+        "source_sha256": "87a4a67000fb5062eba7972ea7bb1c9b1a41f8dcb2449dbc1e0b6c65cba53868"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Data",
+        "source_sha256": "b1ca21357f5824a348caebeb5f02a98ebafc8d4a5d54202f648c71b1061bd0e4"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows00",
+        "source_sha256": "787dff4674c5b0596e72db6e806a791d41d39b1d1ba806401b256b2a4f9b4ae1"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows03",
+        "source_sha256": "305a59dd21e178c2caa6384fbc573a5f4abddc08fd19869a396e8865b4e610bf"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows06",
+        "source_sha256": "ebd6a94230cc21058ad3e34764bd2649acc466b617c7f4db50c30088c03f5f04"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows09",
+        "source_sha256": "4b045602c60bd44a383c9a9b7b6db178d39a8dc3f832db263848dafbff6f8230"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows12",
+        "source_sha256": "364f1b78b3ca8d92011a5e5fb6d0955c9a5857a3857a5274d316915b642cbf43"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows15",
+        "source_sha256": "dfefef22dfc5b084de01f8a4fa8a86cb94ec046d8803b9bcb4e2da3fcd2f82a8"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows18",
+        "source_sha256": "e3f129a10b25df84f25341a5af6d8b5a9fd6dbe4f148dfa1db1576191f711211"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedRows",
+        "source_sha256": "ffc0899f1abff27f5603297b3e919a9019c88d6828fd9c4745dcb2b3aac270a2"
+      },
+      {
+        "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346",
+        "source_sha256": "d63ad290eb4b5b1022e5f9603de014b3ee2144ab96f686fb5f3326cd57f0471a"
+      }
+    ],
+    "exact_projection_entries": 5376,
+    "final_consumer": {
+      "original_source_sha256": "f2f1fad7dd7ccf8137777d6f369cdccc8cd39d390e615976133a7886a01e30e5",
+      "replacement_source_sha256": "d63ad290eb4b5b1022e5f9603de014b3ee2144ab96f686fb5f3326cd57f0471a",
+      "body_sha256": "5cc9860327cf07232b18574ce769444b90628ba9a0fa967dc5f1bdf10b915528"
+    }
+  },
+  "modules": {
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastDotCommon": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastDotCommon",
+      "source_sha256": "3ef98a7b61e0334346f21ef976a43f725e01316595d27242f7f76f46a4b9acde",
+      "olean_sha256": "1498f36ec4b7ea002e773a535adcb1332057b218a755e3a173761c5bd6c44ae5",
+      "setup_sha256": "8f8445502223954d849be31546b921fb91f88536e35dc635220ace333536f743",
+      "log": "",
+      "time": "wall=12.41 peak_KiB=3138192 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Data",
+      "source_sha256": "54a3acc1d779f47e22ba162fdadac6f0ad777c215c6e5e222270498835bf4b12",
+      "olean_sha256": "c39b4b646611f8eac057f1643ef41334a28a6e2d33192be549983a171d502b0b",
+      "setup_sha256": "ab2a64804aed072d6b1172adf556ae525d9170bd6b5b4e71842514ba3a8127c5",
+      "log": "",
+      "time": "wall=142.75 peak_KiB=3200768 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows00",
+      "source_sha256": "94c50bd12a5f6228209ccf076866fb8bfb2fd975eb654a9e0753135dcc0a0bd7",
+      "olean_sha256": "2cb886b56a2ccc3b3f5521fbb291e593ab0acbefa02cde5161ce8934a8ee7eee",
+      "setup_sha256": "ef2e2a2082bc35666c42cccf3cbb04a0de916a8cb6b45d0e597a2c5eea14c224",
+      "log": "",
+      "time": "wall=10.98 peak_KiB=3117472 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows03",
+      "source_sha256": "f82d47cd02ef6ac246f7e62c9b4f5b15cb76177a9b367e1c082fa65001fcb89e",
+      "olean_sha256": "674a19dd5731f05d74212312b88481c9623c5d371c0f7a4734497c6cb6d7833f",
+      "setup_sha256": "553cb2b5625daee798b7c75ed740d966a3bdc353b55a53e7d2f861646bef3e7d",
+      "log": "",
+      "time": "wall=11.11 peak_KiB=3117304 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows06",
+      "source_sha256": "bf00dfca28d7ad6d7b8285473c689ca1ec9e326ba6e4bdda8e51d8b9da4e93e2",
+      "olean_sha256": "9225b0600f8b1668036c287e91d572b6e5a773840a6bcd8a3d5cc8ab896c82db",
+      "setup_sha256": "5c971cb4e0b2c8a94567191306cd12273ae50f360549778f0f4235fc22b7a1b1",
+      "log": "",
+      "time": "wall=11.00 peak_KiB=3116504 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows09",
+      "source_sha256": "eef3d99ac5e02ee6fc68043888829bc84d215b0e8b7b3ec1b3a545fd31ef57a3",
+      "olean_sha256": "68128a15bd0e1cf36d2a2584cc7b87a42b6c3ec0668d35a5f09ee1b4c02d6b0b",
+      "setup_sha256": "bcb702036a6ca5197b80ecd5770853a6a5fe51aad3f663b9078c34a87ec7dd45",
+      "log": "",
+      "time": "wall=10.64 peak_KiB=3118776 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows12",
+      "source_sha256": "bc17f3b1586dc503a18759e16c5cf1998544b3f9c8a2d398a4797541cc609b56",
+      "olean_sha256": "b23ab61d5b1867e44f5699fcf0922c6308f77a3c2a7209ec03b7551fae8c3ffb",
+      "setup_sha256": "37bc0a8fd32d66f343d096ad147dea79bbbd73b8d35dabc970c869f8fb23fef9",
+      "log": "",
+      "time": "wall=10.77 peak_KiB=3117304 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows15",
+      "source_sha256": "567ab04cbc69f2a50ac8b32d0922d2b711b0b2c382abc507fe5048890f382c69",
+      "olean_sha256": "949561bdc162bd74084177c444e83703262b070a90468b34db1beb7e08d08833",
+      "setup_sha256": "783eca3ff314cdf0744daac167cdb08402d367e89bfd78f8d7ba1be2e280a47a",
+      "log": "",
+      "time": "wall=10.66 peak_KiB=3116820 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup00Rows18",
+      "source_sha256": "43cec02de83896eb5c2eba17aad4e25b309e72983a78bd2019d7cad3029911f4",
+      "olean_sha256": "a2f6864ab928ededef624d0660fd8de73acc331728765e7c153d9bab218dbdf9",
+      "setup_sha256": "844c9e85187821bd0e19db4ab5788fe99cd9f6dfa291f54a16321674008ba464",
+      "log": "",
+      "time": "wall=10.79 peak_KiB=3118856 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Data",
+      "source_sha256": "4d8e1e88a00d64d7a1c8b15c778eb3f6609099c66fef5e1abd760af7d1414e43",
+      "olean_sha256": "52bc52bd099a139b73d9a7d706f1ccde9f218526b5cc02fd03fe70871cf305c7",
+      "setup_sha256": "727edacc443fcc245815b442dde3e96daa08e0136ae350c20d87d7b0adfb33ad",
+      "log": "",
+      "time": "wall=156.49 peak_KiB=3249788 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows00",
+      "source_sha256": "95a88587612d16509c7495b80734d59033a21e88f434e2095f550e58722670a5",
+      "olean_sha256": "5430f4d88be3c5a428bcd3152f44bf08e19a1070312b7c30ebc8e1893b9849d0",
+      "setup_sha256": "5eeb68258659d9ae04b6755288e6809ce9738c1c5784802868fc604501b03f01",
+      "log": "",
+      "time": "wall=11.61 peak_KiB=3141392 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows03",
+      "source_sha256": "e0a196d6c79ec14505e7c2ad98a4b19f9cad1df2401a552cf79391eb436a85c7",
+      "olean_sha256": "68396bd2eb38f5f4f0a4c8b21d2c5aa8f61e2979b762171568ddaf9ebb7fc83c",
+      "setup_sha256": "098f211fb3925ef0e6e8aa231f5d64a044905b13cea784b71492571f2a4568a2",
+      "log": "",
+      "time": "wall=12.30 peak_KiB=3137316 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows06",
+      "source_sha256": "8de48345ceeac6cda46a49d97122f5b449e2c244bb7ce0e8a33580f80918f27e",
+      "olean_sha256": "510343377c5b9a8283adc38b2d4c675f69f0d7897314476f483b055780156ba0",
+      "setup_sha256": "47747600a5dd71ae1cadce9a95788af4e03738e930c3825360e860f9fdb85b92",
+      "log": "",
+      "time": "wall=12.32 peak_KiB=3137768 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows09",
+      "source_sha256": "76ae58f89592bbff078217cd9963a299b0225b81f285c475389089553c634cf0",
+      "olean_sha256": "7a1b005a0d900f212769f49c65923a561498d7ce15b0229120f28193ae13074d",
+      "setup_sha256": "ea13a55560d71ec5291d1717c76b1fe1a58042f8d633a0c7fddf121eb54f130f",
+      "log": "",
+      "time": "wall=12.34 peak_KiB=3141764 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows12",
+      "source_sha256": "11d0a0a623be214c25bb627c7342922af125ff31014e4c571caa0ffb5e167bbd",
+      "olean_sha256": "e7d5f998e8523966ad1a15886329884433f4e8178f0f8dfa661fdf8204ca4156",
+      "setup_sha256": "330ad1b19fcee91ffbae9b5a52647dfa5b63729b67096efaea21b955fffb44ab",
+      "log": "",
+      "time": "wall=12.24 peak_KiB=3139324 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows15",
+      "source_sha256": "308112c6d21a74f0abc2524fe2715cd8293feccda53e51fc82c5d87a84a4fd03",
+      "olean_sha256": "d1e185e49bbf1fc4017172d9bf39972c5327c39d5cf0cc433b9c37b9da96bb60",
+      "setup_sha256": "38c8f5ff38ae93331372615bd2cdd4f32f57d84ff46470774f666f68b1c686d0",
+      "log": "",
+      "time": "wall=12.04 peak_KiB=3143220 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup01Rows18",
+      "source_sha256": "bdd67fad9e4614000c73d0da41e899f44562311f77bc2964bdcc921075c75fe5",
+      "olean_sha256": "8b48652d311562ca54d4e70694f4962f41afcac89c4e148d1c9611d4fc0a7c68",
+      "setup_sha256": "4893ef80c57d874ba9328805771f7d55a140e98b429932a9e18a85eed3751ce5",
+      "log": "",
+      "time": "wall=12.15 peak_KiB=3139276 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Data",
+      "source_sha256": "f8899492e9a9c1d17486adea6f81c22f48743dcd20314d5b12f6a40df77a6428",
+      "olean_sha256": "26a7cee4795a7beb699f213ae094b741ad70942e3ecc3a73cb91acb412c24659",
+      "setup_sha256": "938e1afdd53b31189497c4ee35c13ce8630cff1b314bea6b61caa3a29d1a1b9f",
+      "log": "",
+      "time": "wall=173.33 peak_KiB=3258400 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows00",
+      "source_sha256": "9cf4e95a63270dc0f52fbc2c5d414543a5686383d644e9f613844ded6a595a74",
+      "olean_sha256": "a4e6cf2c315fd21efaf881bf359d060fafe5bcb8356fd9bb7d834d294d055a7c",
+      "setup_sha256": "809424ce69882a2af0d779197408449bc86755f86fb43067c2ac6efce7f9e9b9",
+      "log": "",
+      "time": "wall=13.18 peak_KiB=3152484 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows03",
+      "source_sha256": "b8bb18bf498de0630ac20fc8b9f211f377bcf1b9e19d99b617d27fd050b54eb2",
+      "olean_sha256": "f01351bb7252f1cd6b43deb3f8b49d659dee7fd14c14f5ee3b799f1388dc7089",
+      "setup_sha256": "dc07629956d7285f7cdb7b095fb426fd82857b592719134d242a0fc05e913619",
+      "log": "",
+      "time": "wall=12.72 peak_KiB=3153836 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows06",
+      "source_sha256": "20a9715aa880f3ad7479126e56fc1fb6df206c2ed3c05a9dacaadcb1a20385ee",
+      "olean_sha256": "2d4688b801d3a1beb059e76e5f685e22db675690b3d0ec8e96dd4fe545d3f89e",
+      "setup_sha256": "2768a2f11e8a15536cc886c8dc504841d1f42ab640955a71b1020b28b3b84110",
+      "log": "",
+      "time": "wall=13.17 peak_KiB=3152916 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows09",
+      "source_sha256": "4f45914e3298c29d48e9dee8aae9fb781f82b11463a73d359da950bb15f709a9",
+      "olean_sha256": "0f77b9b74c4f2e8449742d0dc8ff577a7c71d0c0c464c3f292a465eb03c1d30c",
+      "setup_sha256": "03f726dcb1164f3d7b188aaad9258e9eff0613bc4b30218e16638f360b582794",
+      "log": "",
+      "time": "wall=12.90 peak_KiB=3152680 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows12",
+      "source_sha256": "7d3588c2309ec8ad638687c13e3be2233d82cef91ffaf87fa5f254ad522ce1b2",
+      "olean_sha256": "ca1a2bb8b41586cb0258ad310e13b4ed43f69a8e6e346bc428f1e6b2f82c4714",
+      "setup_sha256": "30459991d0201d78a70689328e30b40ebdbd0c8a7df0ad9e0ea9f11d325fdbec",
+      "log": "",
+      "time": "wall=12.66 peak_KiB=3152684 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows15",
+      "source_sha256": "44737a989ffe6fa0375ba3dd98f23fb19b3f17e28d92b5c8ed28333cd3109778",
+      "olean_sha256": "4a17a8c473871219d6bf5fb1b3a4a001760145a55035ca8c30d75e8c966d07ec",
+      "setup_sha256": "5fbd5a107bd75d3951278c913d66faaaae1e429694057c542c65ccd987a8b8d4",
+      "log": "",
+      "time": "wall=12.60 peak_KiB=3153900 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup02Rows18",
+      "source_sha256": "8ee4d78414b47d491707d58652ad1eda07c0cef435591a7a33db0c6a13edd14c",
+      "olean_sha256": "2707adf4a98c3492fe9951790dad1f35799a7e9e6fc798e4e4190f34fd77cad0",
+      "setup_sha256": "0ca2c60bd50c0ecc1439ff14e16d1bf7991228c3b5142740848f1a1c5c7d2695",
+      "log": "",
+      "time": "wall=13.40 peak_KiB=3150628 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Data",
+      "source_sha256": "80e3fd001dfd9029ea62760a5b91dd7baa3b0ff23a05dcbcabdb824e09aac7b8",
+      "olean_sha256": "3a2a04d90ada07ca7b4b3e7fda8f966d24836f53c1c6c708169b6f74f632bb56",
+      "setup_sha256": "2590289f6e43a75bdea019cefa4956f3f026d37e3ebdb7f30a758d98f1f9d03f",
+      "log": "",
+      "time": "wall=187.18 peak_KiB=3271792 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows00",
+      "source_sha256": "f66f208851e538f39360dc5f47eaa0b926efd2279fa10c95c45192b20c8311c4",
+      "olean_sha256": "9717c394c164afd5c8bfb87642d37054a5fd09aedb159608d148e6a0c3988d69",
+      "setup_sha256": "96ceb09e1587b5c4b6e0edf5edc655c26bd349d5cd00a76f87d0b6dadc2684eb",
+      "log": "",
+      "time": "wall=14.16 peak_KiB=3180768 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows03",
+      "source_sha256": "b454faa267f0a1581b20d24f8fcea96879f5ed105c9d53b4205e81c149344dcf",
+      "olean_sha256": "18f1d32e39eee92dca0aeba45f1fd8fe58079d3026454c9bccd333a5e6cbb700",
+      "setup_sha256": "ac952ecc2faac9be3b303c35700cf2654484ae92864eb5375b2a9a1ca31732a4",
+      "log": "",
+      "time": "wall=13.71 peak_KiB=3178968 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows06",
+      "source_sha256": "c40f6feac7102581c64f2c1f230c28288aa91e98f21176add928de29a51b9476",
+      "olean_sha256": "ca89e7860af99a94b5c572c5b3e417fc12ef0ca09760614579a013e2b6c17b87",
+      "setup_sha256": "6911fa8f1eaff2258e9c84faab3d2c2df00af220d86d814d931ca2b6c9fdf1ea",
+      "log": "",
+      "time": "wall=13.68 peak_KiB=3180004 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows09",
+      "source_sha256": "20eb3cb473d143da71735f2c051040f9d0de378fff5d33e355ccbc96ac37fef5",
+      "olean_sha256": "4f0a0a708554b00278240748ec99665f2a606df95ead34a5282eaae7f8c83845",
+      "setup_sha256": "60c3dfd0df95a6c0fbe54de07011476bfd79bd31a224565b8784bd8ba5ace417",
+      "log": "",
+      "time": "wall=14.28 peak_KiB=3178092 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows12",
+      "source_sha256": "0794510266bd942a2e89468ac0e0099fc6f5f9a08741ced662c23db3395fe0e3",
+      "olean_sha256": "3de83ea6fac2bc354327a569f186a2c22cccdcfb168939211f2b5c5f1a09c944",
+      "setup_sha256": "5f1055b0d7b1ba754cc85559a13676f5df50eb5d97192a0e0dfd592f014ea3f8",
+      "log": "",
+      "time": "wall=14.10 peak_KiB=3179816 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows15",
+      "source_sha256": "ad018b58cda8adf47ab2bb5abf1e3e6dcabddfa3df8ba473d6f42774095898da",
+      "olean_sha256": "3da0ffb628829905b2b85d74336805f32997c58e79ce75f7f9593a4684ea0963",
+      "setup_sha256": "db7e8825e4f856d16280952ef41e86e2a00c1904b164c0683a8b204be0612e08",
+      "log": "",
+      "time": "wall=14.21 peak_KiB=3185064 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup03Rows18",
+      "source_sha256": "6f278c8d53007c755e2dc6a1a9299f9228fadcdef058f2dcbf7c1a9ca6d3c9ba",
+      "olean_sha256": "2838a799ceb88d6e37c9209e0899479fbd9ffa07cb708da93c62542725873d70",
+      "setup_sha256": "43611f65fcfd015a5cfa8b4eeed3348b41ceedf8602f9defab3f9abe2f5842a9",
+      "log": "",
+      "time": "wall=14.30 peak_KiB=3185080 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Data",
+      "source_sha256": "98d75bdfbb18f0b103c17170c214d9472df5fe23a324cbb9c895d4442432774b",
+      "olean_sha256": "fa8a42535579eb2b01908586b51cfd292249d649a9338d4edb954345f8944e28",
+      "setup_sha256": "1e312eb918873a1e50c68515ef69280e12528e00e8370500abe237dbafbb8e32",
+      "log": "",
+      "time": "wall=200.89 peak_KiB=3292120 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows00",
+      "source_sha256": "1fb7a29fe932a38d1dd18347cb0365cf16a994c6aeb18e53e29c7c9abd705d37",
+      "olean_sha256": "aae43c6285ed173f1158918ad931a18b402d2af4231303fb9aed402426e8101d",
+      "setup_sha256": "48f1ccdd9c2cb553a3329ae9d948f147bb223bc55b3187df3419e3d84116d0d1",
+      "log": "",
+      "time": "wall=15.49 peak_KiB=3185384 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows03",
+      "source_sha256": "972f60e2c4e97b0319f5bdaaccc23dd653619bf3b1642f9d18d90fd9b7efc8d3",
+      "olean_sha256": "03bf72270c841f3ab4bf1dd78146316a0d44450f39fcd4b8cee364ce39f12f2c",
+      "setup_sha256": "f390b01c0942ce813a046179fe72c501404497120e9791ee6a5a675764ca1ceb",
+      "log": "",
+      "time": "wall=15.46 peak_KiB=3184656 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows06",
+      "source_sha256": "b25ff0615f73db012d8b840a65bb28bf13f0125538f284b4af0f2196d91b5084",
+      "olean_sha256": "652d38358f2fb5df259826c0bdf85653983caf2635a687e20988d1c9fbb951c2",
+      "setup_sha256": "39f6467f5aa3def12b99909f92fdde9088d12ced649597f4d701ccdc7b87ebe4",
+      "log": "",
+      "time": "wall=15.21 peak_KiB=3184252 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows09",
+      "source_sha256": "6d98011da885f22228c1b0d90271a6f6c890be86ed0df2963cb7242ac497dcca",
+      "olean_sha256": "0451a59ce81a58546623b5281c7d13061350968fcd42ae011fd7ccf362c6927d",
+      "setup_sha256": "eb673519c6a016e6058ba7e0f0a5ff205b730a26393657a79fea14f572e6a3ae",
+      "log": "",
+      "time": "wall=15.59 peak_KiB=3184204 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows12",
+      "source_sha256": "3fea2c95cfc64213ab49005d7fbd1b570cc97e872c02232ca48fbe8de6fbbb6a",
+      "olean_sha256": "a45eb262392e7710765ffab89e066aeca09bc4686f6fd3f385721e4d13b20c87",
+      "setup_sha256": "115863b2d034d59f57969aa26569ad1467e0eeb70456163c98c13bcef32a0f47",
+      "log": "",
+      "time": "wall=14.95 peak_KiB=3185576 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows15",
+      "source_sha256": "212d379193d5622a2272959dcf3f80b9be94a1813197594f3e455e24134ce5e5",
+      "olean_sha256": "bbae3f211de9f9e1801619104cd4813e1e167fa0edff482d6d78bfc77deaa18c",
+      "setup_sha256": "7113120c61a1baddb61901666859c2a44564a4f0cc093570ac3542a47c489df3",
+      "log": "",
+      "time": "wall=15.34 peak_KiB=3183588 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup04Rows18",
+      "source_sha256": "b443e725ed7985a42d7c58b8abbd8848eb77a56e3d2e9adc8931d88f8d602fbd",
+      "olean_sha256": "83f577a95d8497c1f90acfeb12ebf2457ccae08f90351f96471048b446a12a6c",
+      "setup_sha256": "4319a1883caba43edcfbcd6605eaf17794c6c04a1389e0f0f27df75ff8e9ba14",
+      "log": "",
+      "time": "wall=14.82 peak_KiB=3186440 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Data",
+      "source_sha256": "10ab742c31bf17b5412b7ebdfe84b9e52760707e06c6b5f74a2ead9a9811c047",
+      "olean_sha256": "2e481a8e9315dbdf0905e50dd545c19dcb2beba49a55aac7916ee63e0c610b18",
+      "setup_sha256": "8e67f1096e8f78122a187f6ea4643ad2b627d18698b8ef2d72f3556d0951c828",
+      "log": "",
+      "time": "wall=218.80 peak_KiB=3321044 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows00",
+      "source_sha256": "6da5c7ad7f5908980864f07dc480242a94a65a1fcddc54a5dcfa8e528176e0e8",
+      "olean_sha256": "47de34d17f27723932247879417154fd5faa64f56deeb452c3f8e3e3e6b2d1c3",
+      "setup_sha256": "fb736530d1dedc57cb76d49628f41f5844172406abb127106523e5b33ca97767",
+      "log": "",
+      "time": "wall=16.45 peak_KiB=3211540 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows03",
+      "source_sha256": "2b6cd6a6a26c1882c0887ba94507d281efa29e62854c2c3db848891f1049c01d",
+      "olean_sha256": "ffe4d8655c02e216ac7d684c4b609e2413a6b77efd180372a888883ebc135fa2",
+      "setup_sha256": "ffc31e1b8749b804dcf5258946fb839e1f27d1f3164b20a71ef8b1987d00609e",
+      "log": "",
+      "time": "wall=16.25 peak_KiB=3212732 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows06",
+      "source_sha256": "15dc81065deff32bb5cf65caab0d7b6666692cd984d784dea2f47aa2fd78074a",
+      "olean_sha256": "0f64ab1705adc56f41ef6201ab2351cd71c7c342bbcbc368edd00f0fa4ccd003",
+      "setup_sha256": "9cecbb0bd706ce1e2cd01508860d7fafaea804e01f51036cbf1ad75a159f186b",
+      "log": "",
+      "time": "wall=15.85 peak_KiB=3214708 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows09",
+      "source_sha256": "625bcbbd35efae33e817871c2649975617738f25c03a4d87b2dbf97fe0175f7c",
+      "olean_sha256": "7898c0e3194c492019a08a7c21179ade9b4c597e8a923fe0a638843026c71ffe",
+      "setup_sha256": "b2ff9d990055822921f72ea6dfbe30c19f714de069aed7e2df04af603f20e6b9",
+      "log": "",
+      "time": "wall=16.92 peak_KiB=3213712 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows12",
+      "source_sha256": "94e0b26eb4bac35c1e7f02f5108e24f522b2f3a7290fc05add2bd16fa8130e90",
+      "olean_sha256": "ab9386afc55871def8cdcd24571d58f36d5b16a3dadc0928ef61db5dea7e6b8f",
+      "setup_sha256": "4f5093a13f467175b237f346b479bb94aba0b4f4f40137c100892d378e927cfa",
+      "log": "",
+      "time": "wall=16.66 peak_KiB=3212948 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows15",
+      "source_sha256": "96441af28f2ca18f85f63fbe70467da6682e13e680739cc9ead1f6f30eb6a0cc",
+      "olean_sha256": "16c4b7e91846d157e9cb0542fcb0f68a153d21de2960a1f97b9482f48b6539a5",
+      "setup_sha256": "00fba955d1272f428a399befd0c0d62cc8b5cbecd75dad4e345adc004a2017b7",
+      "log": "",
+      "time": "wall=16.23 peak_KiB=3210448 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup05Rows18",
+      "source_sha256": "52866f61d44feb89069a24f400fba873195c8d2c43f1f26f55e4f9bd720f9973",
+      "olean_sha256": "55bf56a0ad986a5e2191715463eef7a45245eea9e60ab38fb74b59c9d3c47aeb",
+      "setup_sha256": "5245293a9e14ed9976e2afada8abcbf11ac1e0d3d949c2c220ff9cb247f9baa3",
+      "log": "",
+      "time": "wall=15.69 peak_KiB=3206844 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Data",
+      "source_sha256": "41ed0c6f121c72be87747ac451867f63345648cb7a4028eb3380eb96c24ada1c",
+      "olean_sha256": "645ecf3992034c01b4985495bd2e6215f65cc375df9afad4cf1557d05df5ec5b",
+      "setup_sha256": "5164854a88653c5566d719107292fdbe3df991d3b467d2d5fd031cd68b13f710",
+      "log": "",
+      "time": "wall=240.22 peak_KiB=3328280 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows00",
+      "source_sha256": "af7922f7706894f28ba95a1148bdfc5d8198b0d1bf279ea07dd50970d1d01647",
+      "olean_sha256": "9b5180ce10b95790968480e128648ce483b234a8e9202116e6b41bf41085a438",
+      "setup_sha256": "0f88f3b2a3f6b799ea14c06548a727837390679e49e14423ceb825359387482c",
+      "log": "",
+      "time": "wall=17.17 peak_KiB=3214160 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows03",
+      "source_sha256": "63823e361593ef7a2377eb868674d8d7addd9d51b223473b580a6991b75267c0",
+      "olean_sha256": "2f8b0f389aed327fda2a9e2c3077f9c6a38be1c34507d9979a8475a28405ad52",
+      "setup_sha256": "4fb7a5493645f0ddfe23eff0ba5b9a43eb5d199cab0b74916dcfcc8bccb66e70",
+      "log": "",
+      "time": "wall=16.73 peak_KiB=3213072 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows06",
+      "source_sha256": "a15baee13f9ffcdda10f0049ab6bcbc77f32105dd41ef6fcc9cd734384034f59",
+      "olean_sha256": "e855b05e00eca037235d5a9a71d11ef06ba3a2bbe931ab66c56f38a2b90a133f",
+      "setup_sha256": "1191a8eddfa116baf707cf88366f67ae5385a643a13e94f0f25899cac7e2ecba",
+      "log": "",
+      "time": "wall=17.85 peak_KiB=3211052 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows09",
+      "source_sha256": "713a1d118f9d849fc037953a2b3c0185bdb10d0c09d598c7cfd29548aecc5d3e",
+      "olean_sha256": "62da86984051a16eff7a3440acb5ea6381db679a62cbe6c75d6748d8e5c361ae",
+      "setup_sha256": "ea52ab271dee525235b14bf8f2677a29a58af7af142bcc8c28ffa2bd9cd14039",
+      "log": "",
+      "time": "wall=18.55 peak_KiB=3210604 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows12",
+      "source_sha256": "9429982dbaa272679d3a24d6a1de0a4e054da0eaa3d08c8d1d4c30b9a4af58c1",
+      "olean_sha256": "e09ac3615a307e20754bcd8e6f46c4a0b7b5261a34141792879ab842081977f7",
+      "setup_sha256": "2b9afd73a78b798f9a28b90c27353542b2fba92e4091085dd564a486cff6e868",
+      "log": "",
+      "time": "wall=19.03 peak_KiB=3207020 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows15",
+      "source_sha256": "83ba3c2aec4cd61ae0538ee63eb9aacb5e6cad79272f4b637632809ad93a95dd",
+      "olean_sha256": "7c8c9b1c6929c0c43e381770005e390f6e371260a00d67a402f8210225a68bdd",
+      "setup_sha256": "5cb731712543ba7095788f6cb411387e025446609297c9ab926599008866513c",
+      "log": "",
+      "time": "wall=18.80 peak_KiB=3202424 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup06Rows18",
+      "source_sha256": "87a4a67000fb5062eba7972ea7bb1c9b1a41f8dcb2449dbc1e0b6c65cba53868",
+      "olean_sha256": "475f8e29d0773d50b6759ed3e98e6f9ed8c75ce7c9a3fd63843587d1992bd2db",
+      "setup_sha256": "2a6b38aa09d5082a734011de8f42819fbe0a7b1c96d43f22c746022964d9dce2",
+      "log": "",
+      "time": "wall=19.93 peak_KiB=3210020 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Data": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Data",
+      "source_sha256": "b1ca21357f5824a348caebeb5f02a98ebafc8d4a5d54202f648c71b1061bd0e4",
+      "olean_sha256": "168183ffc5a7c07e46e5f4a30d9006db525a52536ef1eaa84cc7f4ced9792de9",
+      "setup_sha256": "4e0459ace6b35784a6b19e6203d0b1c7c302c168470d9b7085cd35159fb8c512",
+      "log": "",
+      "time": "wall=264.75 peak_KiB=3337004 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows00": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows00",
+      "source_sha256": "787dff4674c5b0596e72db6e806a791d41d39b1d1ba806401b256b2a4f9b4ae1",
+      "olean_sha256": "a8c0837b188d540ca7d0a1e5385e8d05d7f463a0810b1139790fa48e0746b7fd",
+      "setup_sha256": "fb727156a2c20d7661c68a1571fa6a2576826d84f68e8be6b3489ebf13c09b51",
+      "log": "",
+      "time": "wall=20.48 peak_KiB=3243932 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows03": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows03",
+      "source_sha256": "305a59dd21e178c2caa6384fbc573a5f4abddc08fd19869a396e8865b4e610bf",
+      "olean_sha256": "c35965d8f1f01deace491dd9319f0f7e22bd9a968da00b3ef1f192a742a53af6",
+      "setup_sha256": "d8115eff7e0334d118d93abb6d607dbf2cba5245f41474d763dd584250aed2e1",
+      "log": "",
+      "time": "wall=18.67 peak_KiB=3245020 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows06": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows06",
+      "source_sha256": "ebd6a94230cc21058ad3e34764bd2649acc466b617c7f4db50c30088c03f5f04",
+      "olean_sha256": "c16cbfe2c3421460356dd2e2b37a5b72fd4b24da7d665f987e583538edeeb630",
+      "setup_sha256": "db989bac09591a4895c85bd7a9f22da3a4168888d88cd0b800172307492d2f73",
+      "log": "",
+      "time": "wall=18.01 peak_KiB=3245028 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows09": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows09",
+      "source_sha256": "4b045602c60bd44a383c9a9b7b6db178d39a8dc3f832db263848dafbff6f8230",
+      "olean_sha256": "6e9e7ed660887ceb30e67fd61f6f95882594fefb6c420c1a1b879b1d6cb78d42",
+      "setup_sha256": "72414191c18867ec6efcfee6f8fc1892c4030bfffa502718055de54891b47460",
+      "log": "",
+      "time": "wall=18.00 peak_KiB=3242476 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows12": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows12",
+      "source_sha256": "364f1b78b3ca8d92011a5e5fb6d0955c9a5857a3857a5274d316915b642cbf43",
+      "olean_sha256": "a60ad13a50d8b22fd75793abd61e3d107b841cd10f2cf4eec0dfe40d728fbf1c",
+      "setup_sha256": "cc684dc21db7d8cce65480dd895341254d5f2623632f599bb65f1bebbf333bf3",
+      "log": "",
+      "time": "wall=18.34 peak_KiB=3237724 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows15": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows15",
+      "source_sha256": "dfefef22dfc5b084de01f8a4fa8a86cb94ec046d8803b9bcb4e2da3fcd2f82a8",
+      "olean_sha256": "905a85e93e7de550a3f526119e248901d75b7930403c14fc857522748b6034d3",
+      "setup_sha256": "27b544ea109c53870769292bd4f2a46da4c0cde45c83c895796b507d6eac33cd",
+      "log": "",
+      "time": "wall=17.80 peak_KiB=3244436 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows18": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedGroup07Rows18",
+      "source_sha256": "e3f129a10b25df84f25341a5af6d8b5a9fd6dbe4f148dfa1db1576191f711211",
+      "olean_sha256": "667f4c92f0847eba15275e897260917886a1775497d14e76689b6d7340a1525a",
+      "setup_sha256": "9b97ee23d4637ffb7e5c0cef252c9dfc230c7d598d55afeea6bde9839730e945",
+      "log": "",
+      "time": "wall=17.58 peak_KiB=3244336 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedRows": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346.FastProjectedRows",
+      "source_sha256": "ffc0899f1abff27f5603297b3e919a9019c88d6828fd9c4745dcb2b3aac270a2",
+      "olean_sha256": "d4aadbdfa3817c97773035e4f1fd7d568135360dc02a73efa472c3fcb5b63dd6",
+      "setup_sha256": "d3e1b9470815b80a186b6de28ea86e0b22263b4639964e9551d7a36b17dd1923",
+      "log": "'MUB6Joint.PilotBox.SplitQuarticBinding2346.projected_row20' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=5.41 peak_KiB=3147996 exit=0\n"
+    },
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346": {
+      "module": "MUB6Joint.PilotBox.SplitQuarticBinding2346",
+      "source_sha256": "d63ad290eb4b5b1022e5f9603de014b3ee2144ab96f686fb5f3326cd57f0471a",
+      "olean_sha256": "097deb96545afa5c0e44d9d3935e46ea7db7708d9a071ab07f7b4d5a62630370",
+      "setup_sha256": "59482d98b7b1c1c9a43a1932f2065610c531e2e809fe7af67cd8ad347162b873",
+      "log": "'MUB6Joint.PilotBox.SplitQuarticBinding2346.interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.PilotBox.SplitQuarticBinding2346.jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=5.31 peak_KiB=3109504 exit=0\n"
+    }
+  },
+  "final": [
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.interval",
+    "MUB6Joint.PilotBox.SplitQuarticBinding2346.jet_bound"
+  ],
+  "remaining": "WholeBall and OriginalTransfer assembly"
+}

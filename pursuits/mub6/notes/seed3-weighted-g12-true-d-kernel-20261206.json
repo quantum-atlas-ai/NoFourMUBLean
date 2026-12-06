@@ -1,0 +1,80 @@
+{
+  "scope": "actual original G12 D reference all 21x441 original entries, rounded product, physical perturbation and true readout D bound; no cap closure",
+  "terminal": "MUB6Joint.Seed3Weighted.G12.true_weighted_D",
+  "module_count": 4,
+  "original_reference_entries": 9261,
+  "modules": {
+    "ReferenceD": {
+      "module": "MUB6Joint.Seed3Weighted.Reference.D",
+      "source_sha256": "b1e69967afd6baab55382c81665a1a826a7d22278b41fde19446f43b263b339a",
+      "deps": [],
+      "identity": {
+        "source": "b1e69967afd6baab55382c81665a1a826a7d22278b41fde19446f43b263b339a",
+        "setup": "67e151fd8a7be3f432ac32943726327e46f5135ad79089558cde03944cf66431",
+        "base": "4004d62d5fbe1da8c5537b5c0cb18912dbce2c3d010ad8c6a5c7e74b974bfa3f",
+        "deps": {}
+      },
+      "object": "af692639339bb4b56d41725cff732c114af5cf01c423c10f2381d6a133bfdba8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=905.98 peak_KiB=5709368 exit=0\n",
+      "actual_return": 0
+    },
+    "G12DProduct": {
+      "module": "MUB6Joint.Seed3Weighted.G12.DProduct",
+      "source_sha256": "e79709837507a436c4a1fe8a7e42099ccac889efeaa170574a6dfb9415476242",
+      "deps": [
+        "ReferenceD"
+      ],
+      "identity": {
+        "source": "e79709837507a436c4a1fe8a7e42099ccac889efeaa170574a6dfb9415476242",
+        "setup": "525e6bcb6e9bff5f14584ccf15af8aafff215c50dc4fca53e18545c03858f0a6",
+        "base": "4004d62d5fbe1da8c5537b5c0cb18912dbce2c3d010ad8c6a5c7e74b974bfa3f",
+        "deps": {
+          "ReferenceD": "af692639339bb4b56d41725cff732c114af5cf01c423c10f2381d6a133bfdba8"
+        }
+      },
+      "object": "55b0f566aac9c9974ff507fc34a0532e99a3deec961f96d6bcff5b67328e9130",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=179.31 peak_KiB=5606320 exit=0\n",
+      "actual_return": 0
+    },
+    "WeightedDError": {
+      "module": "MUB6Joint.WeightedDError",
+      "deps": [],
+      "source_sha256": "11b3bc9f7fb9b8acd96670dfffa6d4b9b4acf4cbef41f674a4df035a3a8bd976",
+      "identity": {
+        "source": "11b3bc9f7fb9b8acd96670dfffa6d4b9b4acf4cbef41f674a4df035a3a8bd976",
+        "setup": "1a4e9ebb3f114cde3c9db1006273ae4b1c3f9e74b304c61da32bcf7b64529667",
+        "base": "4004d62d5fbe1da8c5537b5c0cb18912dbce2c3d010ad8c6a5c7e74b974bfa3f",
+        "deps": {}
+      },
+      "object": "f30f1e231058037c0f030c7cde8208ab209ee4ec59266d87a34573f23f110ada",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=8.81 peak_KiB=3113848 exit=0\n",
+      "actual_return": 0
+    },
+    "G12TrueD": {
+      "module": "MUB6Joint.Seed3Weighted.G12.TrueD",
+      "deps": [
+        "WeightedDError",
+        "G12DProduct"
+      ],
+      "source_sha256": "4b42df4143fc064feecb98df2d8360aff8e6f26c91244e90c40276da0a414b34",
+      "identity": {
+        "source": "4b42df4143fc064feecb98df2d8360aff8e6f26c91244e90c40276da0a414b34",
+        "setup": "19441050c639acf3eba083386d9369f11cc266de0cf5337b2cbc21ab89b0f84e",
+        "base": "4004d62d5fbe1da8c5537b5c0cb18912dbce2c3d010ad8c6a5c7e74b974bfa3f",
+        "deps": {
+          "WeightedDError": "f30f1e231058037c0f030c7cde8208ab209ee4ec59266d87a34573f23f110ada",
+          "G12DProduct": "55b0f566aac9c9974ff507fc34a0532e99a3deec961f96d6bcff5b67328e9130"
+        }
+      },
+      "object": "c24c0fd2b1deef09e8f5378689cfaccfe1d9508e911ff1e9d6e442d3f5ef68e9",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.86 peak_KiB=3121836 exit=0\n",
+      "actual_return": 0
+    }
+  },
+  "archive": "seed3-weighted-g12-true-d-kernel-20261206.tar.gz",
+  "archive_sha256": "38cd443ddcd5c736d8f83c48b486c9b8b5d80f849da83747da76fae813879833"
+}

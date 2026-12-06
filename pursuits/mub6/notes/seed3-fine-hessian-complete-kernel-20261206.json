@@ -1,0 +1,413 @@
+{
+  "scope": "actual same-root Hessian operator error \u22642^-32, true source and canonical left; standard three axioms",
+  "process_return": 0,
+  "module_count": 19,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_archive": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-fine-hessian-complete-sources-20261206.tar.gz",
+  "archive_sha256": "d723fa967135d0f601e0d21efa32aaa7467d02c43a3094001f72a65373f9b2c5",
+  "manifest_sha256": "1f4005ab6981a65e7cc3f2ceb7bfb18ac5b72ec4cd61f8a68b627cc5bfa32f28",
+  "modules": {
+    "Data": {
+      "stem": "Data",
+      "name": "MUB6Joint.Seed3FineHessian.Data",
+      "source_sha256": "f5f899c59ed26d92fa6070bbe69eef236fef2ed8fdaaba820c4b1d5e0ee5b861",
+      "deps": [],
+      "identity": {
+        "source": "f5f899c59ed26d92fa6070bbe69eef236fef2ed8fdaaba820c4b1d5e0ee5b861",
+        "setup": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {}
+      },
+      "object": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.97 peak_KiB=3143228 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual00": {
+      "stem": "Residual00",
+      "name": "MUB6Joint.Seed3FineHessian.Residual00",
+      "source_sha256": "3076138d1c85f64c9c8228cc404400c0e52f014088cd32346fddfbab02d01f40",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "3076138d1c85f64c9c8228cc404400c0e52f014088cd32346fddfbab02d01f40",
+        "setup": "596fb4f8279dd05880b1474b8a3976b7338b20d61456e3cd6e34624cd4e1a698",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "fd23c4d2e58af12a3e1262519d2993db5a9d93fea827fd4de27abc29a82befa1",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=38.11 peak_KiB=3480180 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual01": {
+      "stem": "Residual01",
+      "name": "MUB6Joint.Seed3FineHessian.Residual01",
+      "source_sha256": "a4e9ac715024246a48a090a8f56d43ce422d29803acfa0aafa4f852355edbdc6",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "a4e9ac715024246a48a090a8f56d43ce422d29803acfa0aafa4f852355edbdc6",
+        "setup": "daed52968a8b7375fa9859f46ae87faad271d9b7a11645ee4f0819dcdf37ce64",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "204f43a3b2617c3a60f40998f41164708c5a4fb5caa8ced5ef3d3e762d2cf849",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=34.45 peak_KiB=3488676 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual02": {
+      "stem": "Residual02",
+      "name": "MUB6Joint.Seed3FineHessian.Residual02",
+      "source_sha256": "474e48ed55a2abd184739356e24a2a53257773a120a5bf71059adfe5e0ac1c85",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "474e48ed55a2abd184739356e24a2a53257773a120a5bf71059adfe5e0ac1c85",
+        "setup": "038ccd1e6a0b92b5751b00ac60c4ca3ce1aa92e7bca644c6f2e752e1cc7ca790",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "95e04f76cd47e78ec59dcc0a69f9378411077bc42c99b168eeb835a88dd72aa6",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=27.99 peak_KiB=3528212 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual03": {
+      "stem": "Residual03",
+      "name": "MUB6Joint.Seed3FineHessian.Residual03",
+      "source_sha256": "2ce26cd859a573142018f9d9c71ce26f1ccb12daf9c396943e64f08fface30bc",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "2ce26cd859a573142018f9d9c71ce26f1ccb12daf9c396943e64f08fface30bc",
+        "setup": "8e1579b118c6bdfa0e79746a343d9c42f74a8d5c6e65e16a3aaed57ee43d518b",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "b0bfcc45ea7b56aff21091b6a2d3b50048f19bf462241fccd63e3762b7991f60",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=27.75 peak_KiB=3500968 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual04": {
+      "stem": "Residual04",
+      "name": "MUB6Joint.Seed3FineHessian.Residual04",
+      "source_sha256": "f43bc749d0077c3e9770046a5fb9db9cd93db3acba01e3d2d8720290241bf098",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "f43bc749d0077c3e9770046a5fb9db9cd93db3acba01e3d2d8720290241bf098",
+        "setup": "c5f977230c5ab589269137f821e73d2e28fa91a9adb3468419027b314e09d63e",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "aabdd17ef42b886f252a16fa0d6d9805958ce6ef05199543bdbb74a8e73569b7",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=29.31 peak_KiB=3515788 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual05": {
+      "stem": "Residual05",
+      "name": "MUB6Joint.Seed3FineHessian.Residual05",
+      "source_sha256": "490700eac727d7a3762465fc796814d4eedef9e9a4d3b1fa3d8a858d2561cf42",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "490700eac727d7a3762465fc796814d4eedef9e9a4d3b1fa3d8a858d2561cf42",
+        "setup": "819be8467bcbf1fe0fbc57f892a1f9e626e9f8a96f1e47fd5a769625b45132ea",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "d5df6a79c0c7f1eb06257f5c52da13c8ba88c4881f24202eecea5ca68fe4cea8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=32.83 peak_KiB=3518196 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap00": {
+      "stem": "Gap00",
+      "name": "MUB6Joint.Seed3FineHessian.Gap00",
+      "source_sha256": "ff966a97abfee16f8c5b0adac4f8a681814e95d6da2301e2450813ae2d36c1bb",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "ff966a97abfee16f8c5b0adac4f8a681814e95d6da2301e2450813ae2d36c1bb",
+        "setup": "037ea92c2381ec6a448f5d65c1e95db5b1df66187697a85bba028e42896899a5",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "473fcf030948b29a84f076b57af95b22eafcf123161f2ef6aac5d51ee1fc49c3",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=8.93 peak_KiB=3465348 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap01": {
+      "stem": "Gap01",
+      "name": "MUB6Joint.Seed3FineHessian.Gap01",
+      "source_sha256": "7741c265cdc9560a9c4ee965d8332914ed9e5004afd9761334e5c797a9d1cecb",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "7741c265cdc9560a9c4ee965d8332914ed9e5004afd9761334e5c797a9d1cecb",
+        "setup": "0174b843447ff313fa57347bf463b50840e217f88092dfd7417cad3d1edddd2f",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "5f4f7d1fdafbaeb94735f5b9ed49c3abaa9adb1b0669cef6ab9965ec5ef4b13c",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.13 peak_KiB=3466348 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap02": {
+      "stem": "Gap02",
+      "name": "MUB6Joint.Seed3FineHessian.Gap02",
+      "source_sha256": "ba18a5e7a92a8a52645095646b5e86235d4c0260c6960fc719c3982262078774",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "ba18a5e7a92a8a52645095646b5e86235d4c0260c6960fc719c3982262078774",
+        "setup": "ca3bdaef7b9d9a522b70b5942b00daace23c2392ddd7ab6e69e7903f68fe52b3",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "048155165250e4f413ca61114377a577e52d45c2104602ad1b5f18fbcb2744be",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=7.86 peak_KiB=3471760 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap03": {
+      "stem": "Gap03",
+      "name": "MUB6Joint.Seed3FineHessian.Gap03",
+      "source_sha256": "91654bc33dce65bdb177f575531c6930632419ececba2255ea65882b2b11d506",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "91654bc33dce65bdb177f575531c6930632419ececba2255ea65882b2b11d506",
+        "setup": "3ab35cce5fc0f06b6643f6d96566e32aa7039395c1b091ab6b465f0edbdc5a26",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "158594b82d020f7ea74c500c07857641e4d0aa9d2e8ed257267248d6b96bf8f3",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.07 peak_KiB=3471064 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap04": {
+      "stem": "Gap04",
+      "name": "MUB6Joint.Seed3FineHessian.Gap04",
+      "source_sha256": "9f578fbb6d38913ec220bc4753cebe17b0b7add4d84fa996d0283bb99267a604",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "9f578fbb6d38913ec220bc4753cebe17b0b7add4d84fa996d0283bb99267a604",
+        "setup": "cbab795fb5e4b12aa4b17cd646cc7096555d742879e232c4a1d8066a3088e825",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "8a577eb947de8bf951a67943584771cb4275c91e26ed330e0e8ca5828feb8856",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=10.27 peak_KiB=3475492 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap05": {
+      "stem": "Gap05",
+      "name": "MUB6Joint.Seed3FineHessian.Gap05",
+      "source_sha256": "286a6ebb62116ba9ad8200aead9573286211e8068df91bc8d546ce1bda05a1de",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "286a6ebb62116ba9ad8200aead9573286211e8068df91bc8d546ce1bda05a1de",
+        "setup": "67fa5661ef172799c70508fa0ab362fe959f7219849499601ba0630a52b4aaf7",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "f5923c91ad3625dc91c76bca5880c9fbb7899d3aaa51a6463b9f19eabbf5ea75",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=12.74 peak_KiB=3471964 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SourceMem": {
+      "stem": "SourceMem",
+      "name": "MUB6Joint.Seed3FineHessian.SourceMem",
+      "source_sha256": "a3af6272f9197c1ab0dab45874c52ff9aabd411ac12c365fe3784e451b3be37b",
+      "deps": [
+        "Data"
+      ],
+      "identity": {
+        "source": "a3af6272f9197c1ab0dab45874c52ff9aabd411ac12c365fe3784e451b3be37b",
+        "setup": "34c274143ed53398c90a306e641f9c6af8596094bf7ea21cd9bb1e6381c6a27d",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Data": "bec042a7f19e1a032d52a19aaaae9964dca12d02aa24806a7d3cdfb3a5f319bf"
+        }
+      },
+      "object": "884ddf7859dfa64fce3bff9e89e13e6baca8716c85d5ccee82cc09e74bf04432",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.86 peak_KiB=3115412 exit=0\n",
+      "actual_return_code": 0
+    },
+    "ResidualOp": {
+      "stem": "ResidualOp",
+      "name": "MUB6Joint.Seed3FineHessian.ResidualOp",
+      "source_sha256": "5ca12f4c515f6d2367a0bc55e489b136d510d4eab3daebc8b175e81fc9e4785e",
+      "deps": [
+        "SourceMem",
+        "Residual00",
+        "Residual01",
+        "Residual02",
+        "Residual03",
+        "Residual04",
+        "Residual05"
+      ],
+      "identity": {
+        "source": "5ca12f4c515f6d2367a0bc55e489b136d510d4eab3daebc8b175e81fc9e4785e",
+        "setup": "45192022d07cf99138469ee0e38fe7219f57725db2eeb82ace7c925bfd212c7f",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "SourceMem": "884ddf7859dfa64fce3bff9e89e13e6baca8716c85d5ccee82cc09e74bf04432",
+          "Residual00": "fd23c4d2e58af12a3e1262519d2993db5a9d93fea827fd4de27abc29a82befa1",
+          "Residual01": "204f43a3b2617c3a60f40998f41164708c5a4fb5caa8ced5ef3d3e762d2cf849",
+          "Residual02": "95e04f76cd47e78ec59dcc0a69f9378411077bc42c99b168eeb835a88dd72aa6",
+          "Residual03": "b0bfcc45ea7b56aff21091b6a2d3b50048f19bf462241fccd63e3762b7991f60",
+          "Residual04": "aabdd17ef42b886f252a16fa0d6d9805958ce6ef05199543bdbb74a8e73569b7",
+          "Residual05": "d5df6a79c0c7f1eb06257f5c52da13c8ba88c4881f24202eecea5ca68fe4cea8"
+        }
+      },
+      "object": "3e8aecdebc23c6474803c73c40a657026b0ca0a8d4bae342192ac9cef7c4e8f2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.76 peak_KiB=3146668 exit=0\n",
+      "actual_return_code": 0
+    },
+    "GapOp": {
+      "stem": "GapOp",
+      "name": "MUB6Joint.Seed3FineHessian.GapOp",
+      "source_sha256": "53d1c09cd222a9b901231b293e222024d03f24b0efd7247c2ace6c7b7a523158",
+      "deps": [
+        "Gap00",
+        "Gap01",
+        "Gap02",
+        "Gap03",
+        "Gap04",
+        "Gap05"
+      ],
+      "identity": {
+        "source": "53d1c09cd222a9b901231b293e222024d03f24b0efd7247c2ace6c7b7a523158",
+        "setup": "a1ce4119ca109b64cee17c5bd6ae718e8260fc7dbff7d75e7b59ce626fe5a91f",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Gap00": "473fcf030948b29a84f076b57af95b22eafcf123161f2ef6aac5d51ee1fc49c3",
+          "Gap01": "5f4f7d1fdafbaeb94735f5b9ed49c3abaa9adb1b0669cef6ab9965ec5ef4b13c",
+          "Gap02": "048155165250e4f413ca61114377a577e52d45c2104602ad1b5f18fbcb2744be",
+          "Gap03": "158594b82d020f7ea74c500c07857641e4d0aa9d2e8ed257267248d6b96bf8f3",
+          "Gap04": "8a577eb947de8bf951a67943584771cb4275c91e26ed330e0e8ca5828feb8856",
+          "Gap05": "f5923c91ad3625dc91c76bca5880c9fbb7899d3aaa51a6463b9f19eabbf5ea75"
+        }
+      },
+      "object": "bea0dfcc177ba1b4fe8a785d269997e69d3c586256c6f658a014e6360d43f0cc",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.23 peak_KiB=3147592 exit=0\n",
+      "actual_return_code": 0
+    },
+    "AbstractCorrection": {
+      "stem": "AbstractCorrection",
+      "name": "MUB6Joint.Seed3FineHessian.AbstractCorrection",
+      "deps": [],
+      "source_sha256": "67458b2305726980b1ca17a3d8cb0ea03fbbc97b4ece7f85ac9d6c08286c2221",
+      "identity": {
+        "source": "67458b2305726980b1ca17a3d8cb0ea03fbbc97b4ece7f85ac9d6c08286c2221",
+        "setup": "1ee780e59b0d8e18b6298de4ab3985fdf85fbc7ab2ff45744bd003206bee06bb",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {}
+      },
+      "object": "309f74709b32b732547fdd20fc12aa39a60d39f7bc82f03cc660e07f8781fb38",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.04 peak_KiB=3086520 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Correction": {
+      "stem": "Correction",
+      "name": "MUB6Joint.Seed3FineHessian.Correction",
+      "deps": [
+        "ResidualOp",
+        "AbstractCorrection"
+      ],
+      "source_sha256": "33f925f57be572d0c8ac93877647e84697d24bce54db76b48a4aaa143011ca21",
+      "identity": {
+        "source": "33f925f57be572d0c8ac93877647e84697d24bce54db76b48a4aaa143011ca21",
+        "setup": "5f0e2376e0d604ca5445e084c009235228452c34d7e7530191e31107dc7fe4e9",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "ResidualOp": "3e8aecdebc23c6474803c73c40a657026b0ca0a8d4bae342192ac9cef7c4e8f2",
+          "AbstractCorrection": "309f74709b32b732547fdd20fc12aa39a60d39f7bc82f03cc660e07f8781fb38"
+        }
+      },
+      "object": "13bb79e51f432d28009c5c8581840c780c4e0857c15a1a2c193330f3be472129",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.96 peak_KiB=3122748 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Final": {
+      "stem": "Final",
+      "name": "MUB6Joint.Seed3FineHessian",
+      "deps": [
+        "Correction",
+        "GapOp"
+      ],
+      "source_sha256": "894530bbe19db5c9eb772c907e3be386cbb5550f6668eb3458bda518d5184e69",
+      "identity": {
+        "source": "894530bbe19db5c9eb772c907e3be386cbb5550f6668eb3458bda518d5184e69",
+        "setup": "3b9c03a9724c7969fa2856daafa5d0d0cc7dc7b313b7ac69fa7a597a1d31d915",
+        "base": "1513a3428df9b29edcf36714e4ebf52d5eb48c41e4665a062ecfdf85b04011cf",
+        "deps": {
+          "Correction": "13bb79e51f432d28009c5c8581840c780c4e0857c15a1a2c193330f3be472129",
+          "GapOp": "bea0dfcc177ba1b4fe8a785d269997e69d3c586256c6f658a014e6360d43f0cc"
+        }
+      },
+      "object": "edc0b8dee393e3a423651d8d44f27bcbec8e15d4422056159664fff9ca10171c",
+      "log": "6433ca02b11cf9422c2240157cfd238af4e1cd8b21e0222d52a9ceae13110535",
+      "time": "wall=5.85 peak_KiB=3126564 exit=0\n",
+      "actual_return_code": 0
+    }
+  }
+}

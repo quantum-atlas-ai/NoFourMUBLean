@@ -1,0 +1,67 @@
+{
+  "scope": "Actual original center roots and physical Hadamard center consumers for seed2 and seed3, independently imported and audited; Seed2 exact scalar passes, not full C1",
+  "bundle_sha256": "0c1f95515080e3cc98b3d31a9caf7942e71b68f25a13c5c2feae3ffd944af6f2",
+  "interval": [
+    2,
+    4
+  ],
+  "source_sha256": "d600770b9cb7541a8f20ccb3d01c606d8f9144a76873f354fddca991fbffdc8d",
+  "records": {
+    "2": {
+      "record_line_sha256": "afda187e207d03afba104322fa06efadcdfc37d9f6c33c44785b159195bab9ff",
+      "original_source_sha256": "cc390cc72723b5317c4d2602e3c25a8cc97a20047f0f321c65c1230299423a8e",
+      "original_source_bytes": 182718
+    },
+    "3": {
+      "record_line_sha256": "de74ffa18037575f0562bbeb482036a3a0ad81c6eb8fb9a886268b6f85800af2",
+      "original_source_sha256": "b4a12d071a938ba5de1fdb2d92eab918b2adca88bee1aef047cf0d552de5f1a4",
+      "original_source_bytes": 182715
+    }
+  },
+  "declarations": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0002.horizontal_oriented_root",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0002.vertical_oriented_root",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PhysicalCenter.Record0002.physical",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0003.horizontal_oriented_root",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0003.vertical_oriented_root",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.PhysicalCenter.Record0003.physical"
+  ],
+  "source": "QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Batch0002to0004.lean",
+  "artifacts": {
+    "Batch0002to0004.olean": "f54178763e275dcab9dda9448cc3c52730e0930a818b4df7c28d07e53f377bc1",
+    "Batch0002to0004.olean.server": "4e2505da7371cd18d33ad12d6ba2f5b7f3e52c190cc6b743ec52bbebefed0d99",
+    "Batch0002to0004.olean.private": "ff03084da6451fdb52bc14a3c4e46378935d737a4ee44151698d207076c0e30c",
+    "Batch0002to0004.ir.sig": "239c90520a9ee2c5a161fbf464649ec3f62d7517732cd81fada4295ff5385435",
+    "Batch0002to0004.ir": "49aabf37437c1ff26cb2d26c2815828b18cecdb3d136511fd8dc23863dd37152"
+  },
+  "setup_sha256": "ce019975d17803c53a7c29c88bc8f6196f171e4ff4a418e4a44eff87f3e0432e",
+  "time": "wall=125.41 peak_KiB=1540276 exit=0\n",
+  "audit": {
+    "source": "pursuits/mub6/formalization/seed2-physical-row-migration-20261205/CenterAndScalarAudit.lean",
+    "source_sha256": "528875a6102598770fe57807507b69e84b883f5bc0b0dfe4d16d1f9103943433",
+    "setup_sha256": "b0414dd0eda5d0f4fdcf1df365a9cf88961d08355cd711918746b610f06e2074",
+    "actual_log": "QatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0002.horizontal_oriented_root: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0002.vertical_oriented_root: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.PhysicalCenter.Record0002.physical: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0003.horizontal_oriented_root: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.Trig.Record0003.vertical_oriented_root: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.PhysicalCenter.Record0003.physical: [propext, Classical.choice, Quot.sound]\nQatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed2.source_passes: [propext, Classical.choice, Quot.sound]\n",
+    "time": "wall=17.50 peak_KiB=1388052 exit=0\n"
+  },
+  "scalar": {
+    "source": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedTwoScalars.lean",
+    "source_sha256": "4e0634aedc587a230feb6c0ae0b00f8f1e3fc65d0838218db9e7412f5fc7e8b5",
+    "artifacts": {
+      "Seed0002ScalarBounds.olean": "2e28f0de16b60e2bc63708cc8f7f403bbd6fcb72c3c2294e029f95ff9aee6160",
+      "Seed0002ScalarBounds.olean.server": "c37f6a3ba31df20a1385f1db6cbc32eaad67c32ee01d5e3ae369dc2be57b590b",
+      "Seed0002ScalarBounds.olean.private": "9f57f58721bfa55726ddfdf4444cf87c0d2caddc82f3861b1cc6ed71edb66d17",
+      "Seed0002ScalarBounds.ir.sig": "493421674b04a155742e3a10a42f5e9fc3299b2730d50f3c54314e584ec90dc9",
+      "Seed0002ScalarBounds.ir": "68ec9f539286e879e5ed8adde35dbff2d672b98a702749c142584b5eb7dac618"
+    },
+    "theorem": "QatlibOpenQuestions.MUB6.SeedAtlas.WholeBall.Seed2.source_passes",
+    "setup_sha256": "2f024a70fa7ce522169d9b38539f810337d2d1dc01a20db42bff2a26ee2e58dc",
+    "time": "wall=3.47 peak_KiB=1315952 exit=0\n"
+  },
+  "c1_packet": {
+    "file": "seed2-original-c1-bundle-20261206.json.gz",
+    "sha256": "cfc8d454f6df94e5abccbd70f6f6741d087ae57417eb4f8d6d31300d2a505f36",
+    "actual_center_sides_byte_value_match": true,
+    "source_line_sha256": "afda187e207d03afba104322fa06efadcdfc37d9f6c33c44785b159195bab9ff",
+    "gram_fixed_bounds_passed": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "source-only exact arithmetic preflight, not kernel checked",
+  "kernel_modules": 0,
+  "archive": "seed3-weighted-products-and-predictor-symmetry-source-only-20261206.tar.gz",
+  "archive_sha256": "4edf214c3ccb9e80cc194ec7dc1d22e69a7d0b02cc9d2a80558453ad01f5788f",
+  "families": {
+    "products": {
+      "module_count": 135,
+      "manifest_sha256": "bf15b28628650d90420def7f2b00eab6584e98fb861ea1db5b173b829d4e325d",
+      "counts": {}
+    },
+    "seed3-sharp-physical-t3-symmetry-candidate": {
+      "module_count": 34,
+      "manifest_sha256": "1e0544f9067c94827cece85ca090c9d3dd7805b4d5a5518cae0b23cf607e7133",
+      "counts": {
+        "original_ordered_checks": 1920,
+        "canonical_checks": 600,
+        "transported_checks": 1320
+      }
+    },
+    "seed3-sharp-physical-t4-symmetry-candidate": {
+      "module_count": 34,
+      "manifest_sha256": "3b986ef1049b9859acd4be6064c3f740125e9bcf98e6d4645365cf070a58717e",
+      "counts": {
+        "original_ordered_checks": 7680,
+        "canonical_checks": 1050,
+        "transported_checks": 6630
+      }
+    }
+  }
+}

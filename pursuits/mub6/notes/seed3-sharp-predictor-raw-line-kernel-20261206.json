@@ -1,0 +1,84 @@
+{
+  "scope": "actual T3/T4 raw analytic line identities, no physical entry error or complete graph",
+  "module_count": 4,
+  "modules": {
+    "SharpPredictorRawScalar": {
+      "stem": "SharpPredictorRawScalar",
+      "name": "MUB6Joint.SharpPredictorRawScalar",
+      "deps": [],
+      "source_sha256": "5d9188f14751db6b702533614cc55155f7ca7b6e095cca129186400f744a9ace",
+      "identity": {
+        "source": "5d9188f14751db6b702533614cc55155f7ca7b6e095cca129186400f744a9ace",
+        "setup": "e7b979bd74b38f9549ca519316027ef6f31a05f3fa459ae290bce0ee076be4b3",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {}
+      },
+      "object": "20dcd2c900699a87f32f50e50ad87cebad73bc1787678a54a531f3ae23d67d48",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.63 peak_KiB=3082176 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpPredictorRawCoefficients": {
+      "stem": "SharpPredictorRawCoefficients",
+      "name": "MUB6Joint.SharpPredictorRawCoefficients",
+      "deps": [
+        "SharpPredictorRawScalar"
+      ],
+      "source_sha256": "1375614e26e8b43f02be97755b7a12e610d91a9463494af26160aafcff938955",
+      "identity": {
+        "source": "1375614e26e8b43f02be97755b7a12e610d91a9463494af26160aafcff938955",
+        "setup": "a4fe12224bb3e8d7ef1f224c3d34c38acfb06dec02d2eb472ab056b3a67c792a",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {
+          "SharpPredictorRawScalar": "20dcd2c900699a87f32f50e50ad87cebad73bc1787678a54a531f3ae23d67d48"
+        }
+      },
+      "object": "dbfce0b7b47770005bc2072f8fe51610f585888dd6db393077b42c62c5f20dd2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.19 peak_KiB=3089936 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpPredictorRawLine": {
+      "stem": "SharpPredictorRawLine",
+      "name": "MUB6Joint.SharpPredictorRawLine",
+      "deps": [
+        "SharpPredictorRawCoefficients"
+      ],
+      "source_sha256": "51c6400ba821a10e9dc90a5481ad27e49a3c8a77965fb9b5f3cbdfa81a253e54",
+      "identity": {
+        "source": "51c6400ba821a10e9dc90a5481ad27e49a3c8a77965fb9b5f3cbdfa81a253e54",
+        "setup": "57f3751a4147a7ad5a41bfa7a02f5e8e59535ae81124320663af7ca81f66f255",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {
+          "SharpPredictorRawCoefficients": "dbfce0b7b47770005bc2072f8fe51610f585888dd6db393077b42c62c5f20dd2"
+        }
+      },
+      "object": "243e47c6eb506467e78e18c53f77fa9303bbfb13075a6c49f882fcdff0f856f0",
+      "log": "38102f541cd3bc2c4d039817ed29e060956417f1e33e8b6edd283ca7874c5ec8",
+      "time": "wall=4.69 peak_KiB=3089940 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpSeed3PredictorLine": {
+      "stem": "SharpSeed3PredictorLine",
+      "name": "MUB6Joint.SharpSeed3PredictorLine",
+      "deps": [
+        "SharpPredictorRawLine"
+      ],
+      "source_sha256": "c341a5b9403677c52466d93ad9a6db899853446aea302824a7461e59631b91a2",
+      "identity": {
+        "source": "c341a5b9403677c52466d93ad9a6db899853446aea302824a7461e59631b91a2",
+        "setup": "b609b648151b9ea977e62ef54779c8aff70119224533f70f9b8b3b125aede471",
+        "base": "ca83c532754fbaa8877c4c036b2ac2f09d0f96724ebde31e4ad926aa25d2eaf5",
+        "deps": {
+          "SharpPredictorRawLine": "243e47c6eb506467e78e18c53f77fa9303bbfb13075a6c49f882fcdff0f856f0"
+        }
+      },
+      "object": "2a56722b34010765319e9f1f1ee5c5302ef8fdb51a09bcd56228194942b7e9c8",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=3.53 peak_KiB=3158800 exit=0\n",
+      "actual_return_code": 0
+    }
+  },
+  "archive": "seed3-sharp-predictor-raw-line-kernel-20261206.tar.gz",
+  "archive_sha256": "6e246a8eed4eaf40d66e9ed1433d8b051c2dcb6cacd15d0caafccd3f4097d67b"
+}

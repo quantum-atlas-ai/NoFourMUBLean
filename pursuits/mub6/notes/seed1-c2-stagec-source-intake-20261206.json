@@ -1,0 +1,532 @@
+{
+  "scope": "source-only; Python finite selection and rational output checks and historical object identity. No new Lean invocation, CPU lease, local method, C2 cap transfer or boundary result counted.",
+  "seed": 1,
+  "archive": "pursuits/mub6/notes/seed1-c2-source-chart-candidates-20261206.tar.gz",
+  "archive_sha256": "27b3cad7aefcaa972ebe0e91671b04d6e2364df9ff8c703c2c6b567b651aca72",
+  "archive_files": 37,
+  "candidate_lean_sources": 23,
+  "working_root": ".replay/flexgate-development-20261205/seed1-source-chart-c2-intake",
+  "original_atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+  "original_C1": {
+    "module": "MUB6Joint.Seed0001C1",
+    "declaration": "MUB6Joint.GenericSeedC1.Seed1.hC1",
+    "independent_declaration": "MUB6Joint.Seed0001C1Audit.source_exact",
+    "name_correction": "pursuits/mub6/notes/seed1-c1-declaration-erratum-20261206.json",
+    "correction_sha256": "c16850caf2753c6fb1f959072e6158d393adbe1de90e179704bd2b24a4825579",
+    "native_receipt": "pursuits/mub6/notes/seed1-complete-c1-source-kernel-20261206.json",
+    "native_receipt_sha256": "d07f4f6d849c376ff3842d29c5cfe215ac031505da9b5a572de7231e933a8715",
+    "original_physical_parameters": {
+      "orientation": 1,
+      "gauge": "hor",
+      "radius": "3602879701896397/36028797018963968",
+      "normal_budget": "4991031574980313/576460752303423488",
+      "canonical_left_target_bound": "123/100"
+    },
+    "tau": "2093/1000000"
+  },
+  "stage_c": {
+    "observed_original_rows": 496,
+    "observed_original_blocks": 21,
+    "current_complete_intervals": [
+      [
+        0,
+        1
+      ],
+      [
+        288,
+        783
+      ]
+    ],
+    "current_missing_total": 287,
+    "sealed_next_interval": [
+      264,
+      288
+    ],
+    "after_next_still_missing": [
+      1,
+      264
+    ],
+    "after_next_missing_rows": 263,
+    "after_next_missing_blocks": 11,
+    "final_original_all_join": {
+      "path": "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Rows/All.lean",
+      "sha256": "2b8d79a625e0a01c58e6b4530763ec22f35644ce127fa90abae0d38c6170fdcb"
+    },
+    "windows_receipt_sha256": "8a5e67e624d962c3946f2853661693edd32433f9367c1f3290d8f72609a48ffd",
+    "color_receipt_sha256": "e59a7c80a5387c35bfe948417de0852d2f31dbabcad529b3f8a67adfa740e705"
+  },
+  "groups": {
+    "T1": 25,
+    "T0": 25
+  },
+  "used_groups": 29,
+  "unique_target_charts": 19,
+  "original_caps": {
+    "T0": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      17,
+      21,
+      25
+    ],
+    "leading_T1": [
+      10,
+      11,
+      24,
+      28
+    ],
+    "weighted_nonleading_T1": [
+      13,
+      14,
+      16,
+      18,
+      19,
+      20,
+      22,
+      23,
+      26,
+      27
+    ]
+  },
+  "per_cap_group_target": [
+    [
+      0,
+      14,
+      431
+    ],
+    [
+      1,
+      3,
+      795
+    ],
+    [
+      2,
+      9,
+      457
+    ],
+    [
+      3,
+      7,
+      461
+    ],
+    [
+      4,
+      12,
+      650
+    ],
+    [
+      5,
+      6,
+      5
+    ],
+    [
+      6,
+      11,
+      413
+    ],
+    [
+      7,
+      17,
+      0
+    ],
+    [
+      8,
+      27,
+      472
+    ],
+    [
+      9,
+      31,
+      4
+    ],
+    [
+      10,
+      16,
+      6
+    ],
+    [
+      11,
+      44,
+      32
+    ],
+    [
+      12,
+      13,
+      197
+    ],
+    [
+      13,
+      35,
+      461
+    ],
+    [
+      14,
+      28,
+      32
+    ],
+    [
+      15,
+      32,
+      510
+    ],
+    [
+      16,
+      26,
+      0
+    ],
+    [
+      17,
+      21,
+      6
+    ],
+    [
+      18,
+      24,
+      4
+    ],
+    [
+      19,
+      41,
+      472
+    ],
+    [
+      20,
+      36,
+      5
+    ],
+    [
+      21,
+      42,
+      2388
+    ],
+    [
+      22,
+      20,
+      457
+    ],
+    [
+      23,
+      45,
+      413
+    ],
+    [
+      24,
+      19,
+      2428
+    ],
+    [
+      25,
+      22,
+      837
+    ],
+    [
+      26,
+      46,
+      584
+    ],
+    [
+      27,
+      47,
+      290
+    ],
+    [
+      28,
+      2,
+      290
+    ]
+  ],
+  "weighted_groups": [
+    [
+      13,
+      35,
+      461,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      14,
+      28,
+      32,
+      "conj",
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        0,
+        -1,
+        -1,
+        0
+      ]
+    ],
+    [
+      16,
+      26,
+      0,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      18,
+      24,
+      4,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      19,
+      41,
+      472,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      20,
+      36,
+      5,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      22,
+      20,
+      457,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      23,
+      45,
+      413,
+      "conj",
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      26,
+      46,
+      584,
+      "conj",
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        -1,
+        0,
+        -1,
+        0
+      ]
+    ],
+    [
+      27,
+      47,
+      290,
+      "conj",
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        0,
+        -1,
+        -1,
+        0
+      ]
+    ]
+  ],
+  "all_original_modes": "polynomial",
+  "native_polar_history": {
+    "caps": 29,
+    "short_vertices": 119,
+    "source_record": {
+      "lean_files": 5,
+      "source_bytes": 41872,
+      "sha256": "b5f741e83c999cb2f5a814d1d80231de2ff9d0c630c96ef73840e97158569c19"
+    },
+    "receipt": "pursuits/mub6/notes/phase-atlas-polar-kernel/18561-22305.json.gz",
+    "receipt_sha256": "c971ead975ed7cd7532fac7f03b4e51d115c455c32042f40bae1650c5f363e0c"
+  },
+  "finite_source_numeric_candidates": {
+    "T0": 15,
+    "leading_T1": 4,
+    "leading_exact_comparison": true
+  },
+  "required_after_same_lock_source_compile": [
+    "actual all_pairs : Rows 0 783 across 33 ordered blocks",
+    "actual 19 named selected target chart matches and other selected balls",
+    "10 original weighted strict target parameter bounds at actual physical representatives and both real signed corners",
+    "same-lock polar import for the original 29-cap source and independent joint consumer"
+  ],
+  "files_in_archive": {
+    "MUB6Joint/Mixed/RoundedLeadingT1Seed1.lean": "2b91d111611b0daf4dc244f9b100bb055b0ed50929d1f2942340865edc998e82",
+    "MUB6Joint/Mixed/RoundedT0Seed1.lean": "c87963d9c5a0b707665132b421e0a8107745966fa8134ef38acd91fcb34f095e",
+    "MUB6Joint/Mixed/Seed1LeadingT1.lean": "03c6faabdf275e5c9775505bfa8b01cd732f2015f148b4d9dfb529c88e963683",
+    "MUB6Joint/Mixed/Seed1LeadingT1Shell.lean": "998973b99d221ed88587be39b6ab01a6f9752c9a3c2e17f562df1e47a9b659de",
+    "MUB6Joint/Mixed/Seed1T0Boundary.lean": "b23c01e5d80c1fef34d7eb395f4b46e4a8dbc89187b0654cdb4e42a5b11fcc15",
+    "MUB6Joint/Mixed/SelectedCapAssembly.lean": "a98420862653a744dcba5d343ee70be87dbb54edd4a42fd3bee4fda754cf4a0f",
+    "MUB6Joint/Seed1BallShell.lean": "0d3a050cc184310589a28d91b7c04b2aeede18957a6ed9eafd8e9ace7fbcfc2e",
+    "MUB6Joint/Seed1BoundaryFromCategories.lean": "9f5899bf18a84452c72457c7e3b8da7e3d793d40ecb13b59d8e9b6e5b0bbf83c",
+    "MUB6Joint/Seed1CapHcover.lean": "1dcad383453bf97cf787008dfdaed3175126c2db87fa6e697f6201bfdf28f3f0",
+    "MUB6Joint/Seed1CapRoutes.lean": "60e98a87b83aafebd0939070e7b81835b3fc891a7491d47c7a9e585b9db93381",
+    "MUB6Joint/Seed1ChartFromRows.lean": "18364690b9869e726dc27f7396a2b0661e8c078046374b11ebe9396b2e16e8f5",
+    "MUB6Joint/Seed1LocalMethod.lean": "7d7f052c2093676e4eb24b85194f9c634f26a767d6866f0c69b7e5d6d2ae9d6c",
+    "MUB6Joint/Seed1PhysicalSource.lean": "512a8c74e9731b420c46fd257deda6d6196d4329760aa5f1b9c0f0fa1a0c6e5c",
+    "MUB6Joint/Seed1ShellChart.lean": "a05f7251254efe79fe31e471535f03fde84ebe44a9fe592fab137e825472aa82",
+    "MUB6Joint/Seed1Weighted.lean": "d4f9696bc9f35dbe837d1ac61b48dd8900517540484dfdac195edc26f3b38974",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0001/CapChunk0000.lean": "b9a9c2a2e32765b01f2a50c042cd39a6145c942aba3bf3606deea5fccfa6266b",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0001/Proof0000.lean": "a522e064b2e00c361e033c5e0ecd46934d0f17d912d92302c29b207811a7f57f",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0001/Result.lean": "48424479af00506dfee34bdf1f4f926184413e97d80ac217302a933d935399f7",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0001/Tables.lean": "e7fb54ba1cee1cd999f2d0b78dc35dd7f7e75c33a020c5260ce7c3a30c91cf30",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/PolarAtlasBatch/Seed0001/VertexChunk0000.lean": "cbea1ad35f6b17743cc95050cff2c39fdcd64f54ae9aa536e00ccd160039e86a",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001BallFrame.lean": "1c174d25bbb4239372d9b9b3e187fe39d037ee2f17a47429712aef18ac5cf9b0",
+    "README.md": "f46b179e07574c6799f3d377bca04afe8bfa3a70a734aa909cb19df0eb8ca16c",
+    "Seed1Geometry/PublishedFrame.lean": "c195fcc9b2aace53d9dd6782b18fca9d2f1c2f43e9f01982cd9df8f1ef79cb93",
+    "Seed1Geometry/StageWithOrderedEdges.lean": "9979d753568269ca0e8565c0a9f2e02cbf5230f5812aea410cb0a08751cb5c5f",
+    "dag.json": "ef175e79b634c40f04a195e27c7a47dd6f4ee8249720a5a5443eb29eec8fa79c",
+    "emit_routes.py": "501acd43adc338bff73e3db6e4dc9ec6d138cf3903c535ec109402c457c84e22",
+    "frame.json": "82f8e84528599930c079d8ba01183a9881ebbea1640c110b28f415fba4dcc263",
+    "inventory.py": "d58da781db886baf53c30cf5e6b742dd6e95447fe0809c17783a84a338e48a17",
+    "leading-candidates.json": "6d29ad5f5778e054e1260bf8edda83d80c03ec2d85819a2ebd402d4b69166db3",
+    "original-rows.json": "58cdf1dba43423341a36d63120322f2d34751636ed6838d9c05c5e3133246b1b",
+    "plan.py": "49942d8de9e83ec8ffb7767ed61fe468254d653c9c3f9467800ad1a6211af6e7",
+    "polar-source.json": "c3a5ff1a19d895a53cb8ebb3a5cf83505903ebddfa83745ec2f3483997be4c7b",
+    "prepare_cover.py": "1a426ad0fc347a4da9be4833791736c3678a14edb4403ffa767b01c302620abc",
+    "prepare_leading.py": "e75ae36d59cc94d8f122e1c4f22ba6423f89c3480b56cf4521e1f16cafbdd98b",
+    "prepare_t0.py": "3fbbc1b4df66dca62e101d37bfaab962130d28a96c9b4864ec0e044162d65ec5",
+    "stage-state.json": "32d40af28a61f9efeb6aa5ef8e9ff89f6baef630fb148e7e25b50070813a58e1",
+    "t0-candidates.json": "0c9ed34f14ec905fc3aed2bd024abc60c43ff8487e54b73b17e86f982ff14007"
+  }
+}

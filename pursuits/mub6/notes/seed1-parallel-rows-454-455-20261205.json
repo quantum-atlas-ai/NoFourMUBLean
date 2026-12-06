@@ -1,0 +1,177 @@
+{
+  "scope": "Seed 1 adjacent physical-pair rows checked in an isolated parallel development trial.",
+  "baseline_git": "85f48979e4803ecc4e22dd403747caba73c092fe",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "arithmetic_lake_manifest_sha256": "ed8e1ac1a555524c2dbe6b9503fe3683191f64a801301028cc743d5a9d2c009c",
+  "bounded_execution": {
+    "scheduler": "qatlib-env exec with a systemd user scope",
+    "shared_pool_cpus": 4,
+    "shared_pool_mib": 24576,
+    "per_lane_cpus": 1,
+    "per_lane_memory_mib": 6144,
+    "per_invocation_timeout_seconds": 480,
+    "lean_threads": 1
+  },
+  "imports": {
+    "reference": "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row440 (same single direct source import as Row454/455)",
+    "reference_setup_sha256": "88fbd1ad0bfb0c4d011545cc61390af2b35810651857e3ec0be5888006601b45",
+    "direct_import": "KernelAtlas.Seed1Check.PhysicalPairs.OrderedRows",
+    "project_dependencies": [
+      {
+        "module": "KernelAtlas.Joint2K",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "1fcfffb50a6e04769a12f6661ad526fa2dc9b8ae07251584478ec725cad6b32c",
+        "olean_sha256": "ed3cba90aa41e91e74384b710524315682528d46d3b0b3c6319a9420e718df7e"
+      },
+      {
+        "module": "KernelAtlas.SC175Replay.EdgeBase",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "de096f7d85e3f7338e890ab3e3cdebd115444d5153e7a84b195ac2b7b09e3820",
+        "olean_sha256": "1f882554afdc27eaa2b9b4fbbc5de89d16a58e444378bb83138668caebcd0b68"
+      },
+      {
+        "module": "KernelAtlas.SC175Replay.Numerics",
+        "source_package": "sc175-light-qa",
+        "source_sha256": "b4962a89087e6bd2a692a4b6eafc7623731e2a19982e60bd1946a6c5f4e85a2a",
+        "olean_sha256": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+      },
+      {
+        "module": "KernelAtlas.Seed1Check.PhysicalColor.Data",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "4a728937aebdecab1c6a43afcfc7b037550e360287b70f0936b6a3626f673b44",
+        "olean_sha256": "dfe9bc6f904b2bc2568d0bfba6cfd83c7cf999e562e59e084ad02c8f3622c8aa"
+      },
+      {
+        "module": "KernelAtlas.Seed1Check.PhysicalPairs.Input",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "357fcaaa1a5154c55c2ceac77fefe95daaa2c9cc93069359b95c38fad9db8853",
+        "olean_sha256": "fb963ae1ead88ec1de94009d44d481aac555f7df5e529914bd79a8625a8c3a76"
+      },
+      {
+        "module": "KernelAtlas.Seed1Check.PhysicalPairs.OrderedRows",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "f8b54bedba3907c82985ef0c13e916f6fdfb541d51b9a4a555d5d9788c6eae50",
+        "olean_sha256": "2a1d1c5e1dd61e55b8cb0f35cb44c70bf35602972f2ee961cd9844db66ab4a8c"
+      },
+      {
+        "module": "KernelAtlas.X.SC175.UpperPairs.Decision",
+        "source_package": "sc175-pure-edge-arithmetic",
+        "source_sha256": "8b3b2e146b8274cdd636385f409ec4e9967f6837c9eddf37dd6a0b7a78640da5",
+        "olean_sha256": "1df435be3aadd9ad77727ca8b93fed9ad6e3b3f898cbc4efcf2a967614835ddf"
+      }
+    ],
+    "precompiled_non_toolchain_inputs": {
+      "digest_sha256": "9311ac8069d0922f2fb00019b26bc58d0c83b1afed5f347951f3a45408be632d",
+      "format": "sha256sum lines (lowercase digest, two spaces, LF), sorted by module-relative artifact path",
+      "module_count": 962,
+      "artifact_count": 4782,
+      "bytes": 718626992
+    },
+    "materialization": "Each referenced artifact was cloned with FICLONE to a separate inode at its module-relative path. Row454 used the sibling setup import map; Row455 resolved those inputs in its private library directory with Lake artifact caching disabled."
+  },
+  "rows": {
+    "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row454": {
+      "public_theorem": "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row454.checked",
+      "type": "Rows 454 455",
+      "source": "pursuits/mub6/formalization/seed1-physical-20261205/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Rows/Row454.lean",
+      "source_sha256": "0ad78afa5517f8c77c036ac9061f00fb508302caad10ccb39e9bd42f6f89f621",
+      "olean_sha256": "4e0f69c1a0bc8f78d3998158aa5b837b199a15d7f7f86cb026148b58008ae9bc",
+      "build_method": "Lean compiler with sibling Lake setup import map",
+      "build": {
+        "start_utc": "2026-12-05T12:51:43.477756+00:00",
+        "finish_utc": "2026-12-05T12:52:32.180513+00:00",
+        "wall_seconds": 48.703,
+        "user_seconds": 45.96,
+        "system_seconds": 2.55,
+        "max_rss_kib": 2219436,
+        "exit_code": 0
+      },
+      "independent_import_check": {
+        "start_utc": "2026-12-05T12:52:32.186762+00:00",
+        "finish_utc": "2026-12-05T12:52:35.030506+00:00",
+        "wall_seconds": 2.844,
+        "user_seconds": 1.38,
+        "system_seconds": 0.56,
+        "max_rss_kib": 1821524,
+        "exit_code": 0
+      },
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row455": {
+      "public_theorem": "NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row455.checked",
+      "type": "Rows 455 456",
+      "source": "pursuits/mub6/formalization/seed1-physical-20261205/sc175-pure-edge-arithmetic/KernelAtlas/Seed1Check/PhysicalPairs/Rows/Row455.lean",
+      "source_sha256": "b771258883c7513d26aa205e5d01af225fc97383f148316157791762516214f6",
+      "olean_sha256": "598a81ffc5b38752f333d5a896d1c87e0ac01c0304cea6674f9bda0ec427e20e",
+      "build_method": "Fresh named Lake target with private precompiled dependencies",
+      "build": {
+        "start_utc": "2026-12-05T12:52:52.044919+00:00",
+        "finish_utc": "2026-12-05T12:55:52.232165+00:00",
+        "wall_seconds": 180.187,
+        "user_seconds": 49.48,
+        "system_seconds": 3.47,
+        "max_rss_kib": 2344948,
+        "exit_code": 0
+      },
+      "independent_import_check": {
+        "start_utc": "2026-12-05T12:55:52.233223+00:00",
+        "finish_utc": "2026-12-05T12:55:54.501819+00:00",
+        "wall_seconds": 2.268,
+        "user_seconds": 1.48,
+        "system_seconds": 0.6,
+        "max_rss_kib": 1834352,
+        "exit_code": 0
+      },
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "joint_consumer": {
+    "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Rows454455.lean",
+    "sha256": "46a64af081f1f65095df49d3a9289426691b04be84b411e58325972ad3c73312",
+    "expected_type": "Rows 454 456",
+    "run": {
+      "start_utc": "2026-12-05T12:56:07.924342+00:00",
+      "finish_utc": "2026-12-05T12:56:10.307214+00:00",
+      "wall_seconds": 2.383,
+      "user_seconds": 1.63,
+      "system_seconds": 0.63,
+      "max_rss_kib": 1831764,
+      "exit_code": 0
+    }
+  },
+  "recheck_in_prepared_arithmetic_project": {
+    "build_argv": [
+      "lake",
+      "build",
+      "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row454",
+      "KernelAtlas.Seed1Check.PhysicalPairs.Rows.Row455"
+    ],
+    "consumer_argv": [
+      "lake",
+      "--no-build",
+      "lean",
+      "<repository>/pursuits/mub6/formalization/seed1-physical-20261205/verification/Rows454455.lean"
+    ]
+  },
+  "coverage": {
+    "row_count_in_original_warm_tree": 330,
+    "row_count_in_original_warm_tree_at_end": 330,
+    "newly_checked_only_in_trial": [
+      454,
+      455
+    ],
+    "distinct_rows_across_original_tree_and_trial": 332,
+    "total_rows": 783,
+    "aggregate_blocks_in_original_warm_tree": 14,
+    "block_432_assembled_in_trial": false,
+    "stage_or_exclusion_checked_in_trial": false
+  }
+}

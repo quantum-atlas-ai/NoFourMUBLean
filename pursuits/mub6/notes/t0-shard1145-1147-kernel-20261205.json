@@ -1,0 +1,83 @@
+{
+  "scope": "Three exact T0 affine charted rows with release index/winding/geometry digests. Shard compiled under the historical Group00 lock; named independent axiom audit accepted. Not the global SeedTargetEHolds binding.",
+  "manifest": {
+    "source_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "source_seeds": [
+      1145,
+      1147
+    ],
+    "entries": [
+      [
+        1145,
+        0,
+        16,
+        1416,
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        1145,
+        6,
+        21,
+        1374,
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        1146,
+        3,
+        50,
+        1009,
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "input_geometry_sha256": [
+      "ab552dda4be0e3a43868508ba961238ea83d5f7839aab18556e2ce30c13e7d72",
+      "f9e99d206cd2fd608636e294bbcf6518163e106c06b5e8f3414bb512ec318b49",
+      "decdd11298440ff424f1cc15150304ae915933f23a91cc78393106f62c428868"
+    ],
+    "module": "T0Shard1145to1147.lean",
+    "module_sha256": "b453de2f1c14bc8bd2012e08fe12637eda09aa685d13a4deed306e9c918bf5e9",
+    "theorem": "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.all_entries",
+    "charted_theorem": "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.all_valid"
+  },
+  "module_name": "QatlibOpenQuestions.OpenQuestions.MUB6.T0Shard1145to1147",
+  "olean_sha256": "b3059a6bbe38cf888317edf6aa3c31865b0aadb9d551a912ffcebb8217265bbf",
+  "artifact_sha256": {
+    "T0Shard1145to1147.olean": "b3059a6bbe38cf888317edf6aa3c31865b0aadb9d551a912ffcebb8217265bbf",
+    "T0Shard1145to1147.olean.server": "dd6f8e4f4e3aea1910bf564782ebc2eb87456e2fd987ca61e1d2721aedf11355",
+    "T0Shard1145to1147.olean.private": "1d7a2b33b13f5732cfc682467a77f9cb345649a72c193f4efe8ed81eb6c1f55e"
+  },
+  "setup_sha256": "cfeb2b02ab795352166efc40bf3f26a9c676b05f6184ccdce3e3e018032efb37",
+  "consumer_source": "pursuits/mub6/formalization/t0-shards-20261205/T0Audit1145to1147.lean",
+  "consumer_source_sha256": "c895c65145ed0c5771372320319120da781c9c2aa1fd1cfeeccc6f5f419e749a",
+  "consumer_setup_sha256": "dfa2bf40957f2e5566710724c18a3521a262d3d5078b21e77ae2ea1d549916a3",
+  "audit_log_sha256": "6466e64f0ba3a92828c2a3db988bb8f2784f9b10480a2d14264de99ecfccf3c1",
+  "declarations": [
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.all_entries",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.all_valid",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.keys_eq",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.row1145cap0_valid",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.row1145cap6_valid",
+    "QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.Shard1145to1147.row1146cap3_valid"
+  ],
+  "axiom_whitelist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "time": "wall=13.73 peak_KiB=1595300 exit=0"
+}

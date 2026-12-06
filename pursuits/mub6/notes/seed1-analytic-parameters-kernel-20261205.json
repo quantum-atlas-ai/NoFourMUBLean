@@ -1,0 +1,32 @@
+{
+  "scope": "Actual KernelAtlas physical input ParOK and T2ParOK bound to exact literal parameter proofs; no continuous cover claim",
+  "theorems": [
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.ordinary_parameters",
+    "NoFourMUBs.KernelAtlas.Seed1Geometry.tangent_parameters"
+  ],
+  "source": "pursuits/mub6/formalization/seed1-physical-20261205/verification/Seed1Geometry/AnalyticParams.lean",
+  "source_sha256": "575440ee6e62948900bc325646fdf9e9b86ab75a2b8ff58b6298d7ad3899fc43",
+  "olean_sha256": "558beb80ca1e3e542ec7135115920cd4771136b645ce5fe54585963f32407cde",
+  "setup_sha256": "ef67fa37f46cb2c8526ed8716fb32f9d691d8e066bcfd66558e8ae943ba5a43d",
+  "literal_inputs": {
+    "Seed1Geometry.LiteralParams": [
+      [
+        "94b25216c62c8d4ce4eb26804f36e6736c7d8918a7240f97784ca213983b0953"
+      ]
+    ],
+    "Seed1Geometry.OrdinaryLiteral": [
+      [
+        "f00cd2b30d78defd6c9674f57116fe1cc411c6e50e86f4b9208ee585b51c26c1"
+      ]
+    ],
+    "KernelAtlas.Seed1Check.PhysicalPairs.Input": [
+      [
+        "fb963ae1ead88ec1de94009d44d481aac555f7df5e529914bd79a8625a8c3a76"
+      ]
+    ]
+  },
+  "axiom_audit": "source run_cmd checked both declarations against {propext, Classical.choice, Quot.sound}, actual compile exit 0",
+  "log": "Running as unit: qatlib-exec-1140626-8667d02a.scope; invocation ID: 5ac3e7bba689465386001e63733c39e8\n",
+  "time": "wall=1408.29 peak_KiB=6897716 exit=0\n",
+  "first_attempt_failure": "Nat DT type and literal Bool conjunction; fixed and rerun"
+}

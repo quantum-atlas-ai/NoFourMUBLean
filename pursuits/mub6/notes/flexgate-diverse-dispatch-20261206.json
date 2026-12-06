@@ -1,0 +1,74 @@
+{
+  "skill_commit": "59da47f4f9ab68040dc1a4c12339ad53a7e597ab",
+  "jobs": [
+    {
+      "job": "minimax-packed-gram-repair",
+      "model": "MiniMax-M4",
+      "provider": "minimax",
+      "policy": {
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "five_hour_headroom": 81.998,
+        "weekly_remaining": 100.0,
+        "headroom": 100.0
+      },
+      "status": "failed output limit; source unchanged; separate local corrected generic actually kernel checked",
+      "log": ".replay/flexgate-development-20261205/evidence/flexgate-minimax-packed-gram-repair.log",
+      "log_sha256": "a634d5d205ea3b2acbec799a99b5f6b0fc62f6e079c68899b1fa73c4f51c83f9",
+      "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": {
+        "PackedAffineGram.lean": "8f2a1859fd6a7287c9a101ee8e9f8368cd51e43e900fc712966972a0610bbae2",
+        "AtlasAffineApproxGram.lean": "726a39d946410d2bd85fb518d83331e7c0fc25e09d0ce444616f7ec8036749c8",
+        "CompactT0.lean": "3336281f1193f9466a4ab84c5eb4dc19cfdf275799ed4790f37518668c43cbb8",
+        "RoundedT0.lean": "33169622d963ba4ccdc5ca4f3ba532f16c4191a1b3a13a2a64f5b0508dcf194d"
+      }
+    },
+    {
+      "job": "glm-seed3-leading",
+      "model": "glm-5.3",
+      "provider": "zhipu-team",
+      "policy": {
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "five_hour_headroom": 25.0,
+        "weekly_remaining": 97.0,
+        "headroom": 54.1429
+      },
+      "status": "worker exit 0 but invented unavailable interfaces, rejected; actual Seed3 template locally generated",
+      "log": ".replay/flexgate-development-20261205/evidence/flexgate-glm-seed3-leading.log",
+      "log_sha256": "6a39df92737b550331333ed0597366de010de3e4864f23f45652f00053c4e487",
+      "result_sha256": "b64080498b34f72da4fdfdead824e0fb0a400bb0b5dc5ed609fd0e2f88fe688f",
+      "candidate_sha256": {
+        "Seed2LeadingT1.lean": "7d71aa34da902250395b3ca0fab21e9e12ddafa1e39fd1ecb39c3a6e758b042e",
+        "RoundedLeadingT1Seed3.lean": "b0dce50f2308e8c99e2c6aad9183902e51296991dc8503884eac472846dbf79c",
+        "Seed3BallShell.lean": "f1e84fadaf3c971d7fe44ef3fb881cece8c5c2a06a5dfe504ba155cfb2bcc836",
+        "Seed3CapHcover.lean": "3f360c2e0cae08aa9a3b4a39690add6810f627b4ebcbed4bd6721bb057102df2",
+        "scratch/Seed3LeadingT1.lean": "95f4e0a5717e1af581f6834c532c92da656fd6cfa098ab9f5f7a20d253832629"
+      }
+    },
+    {
+      "job": "kimi-cap11-root-feedback",
+      "model": "k3.1-pro",
+      "provider": "kimi-responses",
+      "policy": {
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "five_hour_headroom": 73.5822,
+        "weekly_remaining": 79.0,
+        "headroom": 7.5714
+      },
+      "status": "worker exit0; API fixes, prerequisite norm triangle correction, actual projected_of_derivative_bounds verified standard axioms",
+      "log": ".replay/flexgate-development-20261205/evidence/flexgate-kimi-cap11-root-feedback.log",
+      "log_sha256": "96b9800a6a8dbc1567d4d36a792c5dcb605b81aa598ac72abec65a30b2facd87",
+      "result_sha256": "cc261130ddec871ee12abf4688094cca46d21536e33b9b41915d17e7a148b35d",
+      "candidate_sha256": {
+        "ProjectedTrialFeedback.lean": "942f88e572daae7d4e5ba0c865c4f6baf18c7b82637f49ff348174652aefcc07",
+        "ProjectedDerivativeFeedback.lean": "ecaf23d53a6a0880eb948c09535afaac51b93565a4ef86e145b0809a51868ffc"
+      },
+      "kernel_receipt": "projected-derivative-feedback-kernel-20261206.json"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Source-only original installed seed2725/2752 semantic bridge to original Mixed.SeedGroup.Physical / SeedBoundaryCoverE, original 23 cap slots, exact original group/action/tag/destination/winding. No actual new stage/coverage/cap transfer. Explicit typed LocalMethod, Matched C1, installed radius and physical hit premises.",
+  "source_root": ".replay/flexgate-development-20261205/selected-polar-installed-semantic-candidate",
+  "source_receipt": {
+    "scope": "Source, original action indices, signed radius and setups verified; five private modules await native acceptance.",
+    "global_original_inputs": [
+      "NoFourMUBs.SeedAtlas.Mixed.Selected.PublishedPolar.Sparse.Seed2725.global_original_slot",
+      "NoFourMUBs.SeedAtlas.Mixed.Selected.PublishedPolar.Sparse.Seed2752.global_original_slot"
+    ],
+    "verified_original_sparse_modules": 8,
+    "rows": {
+      "Seed2725": {
+        "slots": 11,
+        "groups": 10,
+        "t3_alignment_cells": 108
+      },
+      "Seed2752": {
+        "slots": 12,
+        "groups": 12,
+        "t3_alignment_cells": 36
+      }
+    },
+    "negative_controls_rejected": {
+      "T1 change conjugate-transpose operation to transpose": true,
+      "T0 change the source's exact four turns": true,
+      "reuse another group's original T3 alignment at slot 10": true
+    },
+    "kernel_jobs_started": 0,
+    "setup_plan_sha256": "92e230c9a7496ddc52142d2915ec2f3fb6d5d51aee1221177fb1c26c3d1fd14d",
+    "action_receipt_sha256": "610b356dc8d95989e8dbddfa25c02dff515b614efaf6eda8b4253fee83e45e7f",
+    "scripts": {
+      "generate.py": "8c5ff17b47a37735230e6267254ecd9d469ddb3dc9b82fcba2ad7f6c926ad6af",
+      "prepare.py": "256c575224a9e30378c2c94ca30c291902041507af97b4407d519d3f786b5768",
+      "run.py": "095ec1e39b12cbdd3dc957a76cdd67f01acb845118270a43c70b07c61c7a83ff",
+      "verify.py": "e18565208d7aba8dbf0db491ade94dacdec3100186bc53f024b9e156816e4178"
+    },
+    "sources": {
+      "MUB6Joint.Mixed.SelectedCapAssembly": {
+        "source": "a98420862653a744dcba5d343ee70be87dbb54edd4a42fd3bee4fda754cf4a0f",
+        "setup": "7df5c86680f1da74c77e4ab1621b4ec3c0c83049c0a9f459ad2cfcde1666753d"
+      },
+      "MUB6Joint.Mixed.SelectedPolar.Installed.Core": {
+        "source": "a48a95304672f7f297ba01f6f9bb2df3479fc4db859bca969459ddf002f3d0f3",
+        "setup": "f6413b7483727b14a755dcfb7f3396a4a48dec391381e09da6c55b227c80bd65"
+      },
+      "MUB6Joint.Mixed.SelectedPolar.Installed.Seed2725": {
+        "source": "dd95c37ca0230cb0a8ff941e2448911df297b48beb287d79973434bc3a45370e",
+        "setup": "8f474987e1e9290cdfa50ec39020bc72850a78411168dae45671a071ecd07d44"
+      },
+      "MUB6Joint.Mixed.SelectedPolar.Installed.Seed2752": {
+        "source": "df9949f42fb5623b97362ee8501e3e868638dbd130c3f576b62526ff6d96e663",
+        "setup": "abf847bcbe8a0e59c6dc0b871c7cf0e94023427711f2751340cded657a4aeeb6"
+      },
+      "MUB6Joint.Mixed.SelectedPolar.Installed.Audit": {
+        "source": "abcd625867640c77cb124c3896fcd9b6b7c61ce35c80324315a1f75e7f3638da",
+        "setup": "df78c4c31762d69d540096334fd4fc504a8a02b5e0eef15f082f27ad9818f41b"
+      }
+    },
+    "conditional_inputs": [
+      "Named original Fourier chart Matched C1; LocalMethod at its original P/U/r/n/t/lamF.",
+      "Installed target radii on named seed and edge targets.",
+      "For each of the 23 actual cap hits, the corresponding original SeedGroup.Physical for the installed family and cap-specific alignment."
+    ],
+    "native_complete_row_covers": 0
+  },
+  "source_receipt_sha256": "470b16fa0304f26e5884c455b147aedf965246c10e0c2db9625cc2d32936785d",
+  "setup_plan_sha256": "92e230c9a7496ddc52142d2915ec2f3fb6d5d51aee1221177fb1c26c3d1fd14d",
+  "actions_sha256": "610b356dc8d95989e8dbddfa25c02dff515b614efaf6eda8b4253fee83e45e7f",
+  "archive": "pursuits/mub6/notes/selected-polar-two-installed-original-semantic-source-20261206.tar.gz",
+  "archive_sha256": "9a638e37567012c779f2c2b8814f9c46050ec13a828652cbb4bb645fee81bcd5"
+}

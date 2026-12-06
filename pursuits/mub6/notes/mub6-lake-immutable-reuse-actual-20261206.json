@@ -1,0 +1,11 @@
+{
+  "scope": "actual old G40.Rows originally accepted proof revalidation, source/setup/direct/ancestor and output SHA identical to actual later replay, 285 ctime-only cache content hash verified, original receipt unmodified, fast subsequent path accepted. New optional entrypoints for future runners; no changes to active runners and no new mathematical proof.",
+  "actual_index_count": 285,
+  "actual_log_sha256": "cfcb4597347a14cb0eaa907f135b247b2c5488b5cd8014028bfd57c6f6e6c592",
+  "archive": "mub6-lake-immutable-reuse-actual-20261206.tar.gz",
+  "archive_sha256": "657718f65913177c6d6572323c559429098bfe4fdbfcb02844a192b812c1ec9d",
+  "optional_runners": [
+    "seed3-weighted-group-replay/replay_revalidate.py",
+    "seed3-conservative-stagec-candidate/replay_revalidate.py"
+  ]
+}

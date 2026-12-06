@@ -1,0 +1,40 @@
+{
+  "scope": "Source-only overlay for the group00-geometry-qa WholeBall forward closure. Sources are from the local 2026-12-05 warm research tree. Kernel acceptance is tracked separately.",
+  "base_archive_commit": "65c4c3ee7c3ae46cdf1a36ce029b23327de5660f",
+  "archive": "cap2346-wholeball-sources-20261205.tar.gz",
+  "archive_sha256": "2c3e6b6d0862b2b2de897e2cbb40f6f403caa668275011ac0db4350b8d9fa250",
+  "contents": {
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/CenterDisplacement.lean": {
+      "archived_source_sha256": "6e937983a512ee445e466ebc2cd215fe430ac78ec9b22abc2b33c5a620f49d44",
+      "source_sha256": "f2e0ef657f9d36a9f0f7355e5a3774d6ee8474313cd2bbb5cae204deb152eafe"
+    },
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/Complete.lean": {
+      "archived_source_sha256": "a8a69134f920d0cafbbd1a9589c0b696c259dc0350764a91450af0b049401c78",
+      "source_sha256": "7841faa3bb9fa539963e306292bc7f47b4dcdab3fe3b685cb894ed4d71310a3d"
+    },
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/OriginalTransfer.lean": {
+      "archived_source_sha256": "62ac12d50f98e17b01862b4071fb58ab56d12008140a50a05644ce700adde905",
+      "source_sha256": "7dad6bd32696caafc09a745997adf3ef2fc7af81e647811233a2bbb6ff128f69"
+    },
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/PhysicalPrediction.lean": {
+      "archived_source_sha256": "8ef98b6a89090c037c72abd36c86aa56ab352b5be0e7b5ad58cf6ca1385520a1",
+      "source_sha256": "22236a6a7b7bb6a0f48ee258593c79eef69adc5ccf0f05cba369e52dde293220"
+    },
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/RealBound.lean": {
+      "archived_source_sha256": "836a3ca9d82d80dbba7f2ad8ae08abd3d68b3b0d33c3a34ed9f50e8a457c83cc",
+      "source_sha256": "ab71b243c0e27651e49e9974c3f008095635b5807ec75f60cba19806b5d2299c"
+    },
+    "MUB6Joint/PilotBox/Cap2346AffineResidual/WholeBall.lean": {
+      "archived_source_sha256": null,
+      "source_sha256": "065aef89b6105e0c374016d07b416e003fff3eba706316fa3a306df9543b6b07"
+    },
+    "MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.lean": {
+      "archived_source_sha256": "7f9036009fd5bd76b7edb6c166d0fa41fb3169ac6429512dfdac3865c272e880",
+      "source_sha256": "c837ae1ffb0edda062d1c58e5694b4f047069c6dc8f7d11e634730b8421c3d8d"
+    },
+    "MUB6Joint/PilotBox/Cap2346Subdiv/TargetReadout.lean": {
+      "archived_source_sha256": "172803db030429deea1be3e6da7bc7ce3a615ef562f7c3400255f9e2ef0a6bc4",
+      "source_sha256": "314a999c5bd2608dd306d407f843e60c1fc1e4819a67386799be552d38e01a12"
+    }
+  }
+}

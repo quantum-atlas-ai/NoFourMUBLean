@@ -1,0 +1,41 @@
+{
+  "scope": "source-only generic pure matrix algebra with no NoFourMUBs/Mixed imports on reusable first module. Exact original I3/I6, gphase/cornerD/cornerTheta, rational lift, original map with explicit actual M/theta; one final bridge must consume actual original T1AffineTube. No Lean yet.",
+  "origins": {
+    "/home/agony/.qatlas-lean-lib/tmp/mub6-intake-20261201/no-four/lean/NoFourMUBs/SeedAtlas/Seed.lean": "d32ec3b2940c1c5e97b2d207b6a56f086d73564394581e2a1750dbd768fcbe2a",
+    "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/T1AffineTube.lean": "da126078c7b3d319638ef7826fe254862562531243635575d1bba76fdb7a83f1",
+    ".replay/flexgate-development-20261205/seed3-cap1-g12-readout-candidate/MUB6Joint/Seed3Weighted/PhysicalReadout.lean": "6b5db85c91940bbabcb83f8c772b6a806c0dc51353f0e7abbc5fbb26538b1479",
+    "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/hadamard6_formal/Hadamard6/Basic.lean": "3103079b18ae8340e5b544a85a68c19bc0ea6558070bb8e82ce92f16a4e6a5d4",
+    "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalGram.lean": "97e62f671554b1379e9330f6563aa91e3037cd303f86f1b4a728f2df18117e54"
+  },
+  "sources": {
+    "src/MUB6Joint/PureCornerReadout.lean": {
+      "sha256": "5a63b7ea15e26f39056c06e5ca3a3550bf29ff59ae8a86a56d18e3d05a10c80f",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Data.Fin.Tuple.Basic",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Abel",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "src/MUB6Joint/PureCornerOriginalBridge.lean": {
+      "sha256": "e7c628a641bae87bc806edd5fb4fd58ebb0d9a61cf2454d45d8baa9671508956",
+      "imports": [
+        "MUB6Joint.PureCornerReadout",
+        "MUB6Joint.Mixed.T1AffineTube",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasNormalGram",
+        "Lean.Util.CollectAxioms"
+      ]
+    }
+  },
+  "setup_receipts": {
+    "pure-setup-receipt.json": "5649ff112cbc2451d12d95fa7f62631a92108cf3d6d2ed9d8247d37c66ae6384",
+    "bridge-setup-receipt.json": "91325a7b10fbd0cb96cc9e8efb01ed2395588229f15bbe95d2b75ce1d55ba592"
+  },
+  "archive": "generic-pure-original-corner-readout-source-20261206.tar.gz",
+  "archive_sha256": "40f99712ec432e26baa220e90815c1156e11fb14184f9cb47ea128f798c40a57"
+}

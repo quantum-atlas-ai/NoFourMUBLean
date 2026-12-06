@@ -1,0 +1,114 @@
+{
+  "scope": "two actual external model runs successful; static review only, no Lean claims",
+  "workers": [
+    {
+      "model": "glm-5.3",
+      "account_note": "zhangsiyi",
+      "observed_dispatch": {
+        "owner": "zhipu-team",
+        "key_index": 3,
+        "note": "zhangsiyi",
+        "provider": "zhipu-team",
+        "wire": "anthropic",
+        "model": "glm-5.3",
+        "weekly_remaining": 88.0,
+        "five_hour_remaining": 89.0,
+        "reset_at": "2026-12-07T16:17:25+08:00",
+        "five_hour_reset_at": "2026-12-06T13:52:10+08:00",
+        "five_hour_window_hours": 5.0,
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "days_left": 2,
+        "day_index": 6,
+        "daily_cumulative_limit": 85.7143,
+        "reserve": 14.2857,
+        "headroom": 73.7143,
+        "five_hour_timing": "paced",
+        "five_hour_effective_reserve": 10.0,
+        "five_hour_headroom": 79.0,
+        "five_hour_remaining_seconds": 552,
+        "blocked_by": [],
+        "status": "ready",
+        "bottleneck_score": 0.86,
+        "available_models": [
+          "glm-5.3"
+        ],
+        "weekly_remaining_seconds": 95667.204385,
+        "urgent": true,
+        "urgent_pressure": 2.77390232,
+        "worker_capacity": 3,
+        "active_workers": 3,
+        "available_slots": 0
+      },
+      "session": 48361,
+      "actual_return": 0,
+      "result_sha256": "d3490799488be9a641acbdbd5ab1f0398564ace2b60a37aeb34e040da29f33b0",
+      "log_sha256": "e05923a68bcabe06f99cb41b0cc1c2353a61382e886d2d0cf5b8bcf9910b8406",
+      "result": "**静态结论**\n- `TaylorBinding.lean` 和 `OriginalCap.lean` 目前不能直接登记为原 cap31 绑定：二者仍位于 `MUB6Joint.Seed3Weighted.G12.Endpoint` 命名空间，`original_cap1` 仍消费 `publishedCaps 1` 和 `cap1_of_actual_remainder`（`OriginalCap.lean:28`）。\n- 更关键的是，`TaylorBinding.lean:10` 在 `Endpoint` 命名空间内未限定地引用 `rSeed`、`centre`、`physicalK`、`homogeneousPoint`、`evalReal` 等名字；这些名字会优先落到 Endpoint 侧同名定义，而不是兄弟命名空间 `Cap31` 的定义。即使导入链中已有 cap31 文件，也不足以保证解析到 cap31。\n- 正确重用方式不是重写 Taylor 分解，而是把其 cap 相关常数显式绑定到 `MUB6Joint.Seed3Weighted.G12.Cap31`，再把最终消费者和 cap hit 从 cap1 换成 cap31。紧根家族 `original_tight_family`、`strict_graph_root`、`graphPhase`、`graph_rep`、`graph_error` 应保持同一来源，不应换成 stored phase 或 `Kref`。\n\n**精确命名空间**\n- cap1 候选：\n  - `MUB6Joint.Seed3Weighted.G12.Endpoint.actual_split`：`TaylorBinding.lean:159`\n  - `MUB6Joint.Seed3Weighted.G12.Endpoint.original_cap1`：`OriginalCap.lean:28`\n- cap31 已有接口：\n  - 几何与定位：`MUB6Joint.Seed3Weighted.G12.Cap31`，见 `Geometry.lean:10`\n  - 实际物理矩阵：`MUB6Joint.Seed3Weighted.G12.Cap31.physicalK`，见 `PhysicalFit.lean:41`\n  - 齐次坐标与求值：`MUB6Joint.Seed3Weighted.G12.Cap31.homogeneousPoint`、`.evalReal`，见 `Action.lean:20`\n  - 余项与最终消费者：`MUB6Joint.Seed3Weighted.G12.Cap31.residual_of_quadratic_and_root`、`.cap31_of_actual_remainder`，见 `Action.lean:91`、`Action.lean:110`\n  - offset 别名：`MUB6Joint.Seed3Weighted.G12.Cap31.offset` 是 `MUB6Joint.Seed3Weighted.G12.Endpoint.offset` 的 `abbrev`，见 `Offset.lean:7`\n\n**应重用的定义**\n- `Cap31.rSeed`、`Cap31.centre`、`Cap31.Kref`：`Geometry.lean:15`、`Geometry.lean:29`、`Geometry.lean:30`\n- `Cap31.offsetCol` 与 `Cap31.physicalK`：`PhysicalFit.lean:36`、`PhysicalFit.lean:41`\n- `Cap31.homogeneousPoint` 与 `Cap31.evalReal`：`Action.lean:20`\n- `Endpoint.trueRows` 与 `Endpoint.targetHessian` 可随 `actual_split` 一起迁移或在 cap31 命名空间下重建别名；其数学定义不需要改动（`TaylorBinding.lean:31`、`TaylorBinding.lean:33`）。\n\n**关键一致性**\n- **centre/displacement**：cap31 的 `PhysicalFit` 全部使用 `Cap31.centre` 构造 `hval`、`svalAt` 和 `physicalK`（`PhysicalFit.lean:24`–`PhysicalFit.lean:41`）。`TaylorBinding` 的私有 `ctr` 必须显式定义为 `Cap31.centre`，且 `HessianTensorTransport.displacement w` 必须表示同一个 `w - Cap31.centre`。现有 `zero_phase_entry` 已经把 `dyad (displacement w)` 归结为 `pol B (w-ctr) (w-ctr)`（`TaylorBinding.lean:81`），因此数学桥已在证明内；问题是命名空间必须改成显式 cap31，否则会静默使用 Endpoint 中心。\n- **真实目标参数**：`Cap31.original_locator` 固定 tag 31 为 `originalGroup=12`、`.T1`、`targetIndex=3`、`op=1`、`winding=![0,0,0,0]`（`Geometry.lean:32`）。因此 cap31 版 `actual_split` 和最终 `SeedTargetEHolds` 必须实例化这组参数。`sigma`、`tau` 在这些文件中没有数值展开，只能沿用真实 `targetParameter` 与 `.seed (.t1 source op sigma tau)` 中的同一 ambient 值；不能从 cap1 侧另行替换。\n- **physical_offset**：cap31 没有新的数值 offset；`Cap31.offset` 定义等价于 `Endpoint.offset`，`physicalK` 的最后一列通过 `offsetCol = offset/rSeed` 进入（`PhysicalFit.lean:36`）。`TaylorBinding.k_last` 和 `affine_readout` 也把同一 `offset/rSeed` 还原为仿射常数（`TaylorBinding.lean:110`、`TaylorBinding.lean:115`）。因此只要 `actual_split` 证明中 rewrite 的 `physical_offset` 是关于同一 `targetParameter` 且产出同一 `Endpoint.offset` 的引理，链路一致；该引理本体不在当前文件中，登记前应显式命名或桥接，不能只凭未限定名认定。\n- **紧根来源**：`original_cap1` 的根来自 `original_tight_family` 的同一 `h,v,q,f,g`，并用 `strict_graph_root` 以 `g.base`、`g.baseGram`、`f p` 得到（`OriginalCap.lean:32`–`OriginalCap.lean:36`）。cap31 复用时应原样保留这组见证；`publishedCaps 31` 只进入 hit、rim/dyad 界和 cap31 consumer，不应改变紧根家族。\n\n**最小修改清单**\n1. 将 cap31 版 Taylor 模块的声明命名空间改为 `MUB6Joint.Seed3Weighted.G12.Cap31`，或保留模块但新增 cap31 命名空间下的具名迁移；不要把 `Endpoint.actual_split` 原名误标为 cap31。\n2. 在 `actual_split` 中显式使用 `Cap31.rSeed`、`Cap31.centre`、`Cap31.physicalK`、`Cap31.homogeneousPoint`、`Cap31.evalReal`。不要依赖未限定名或仅依赖传递 import。\n3. 保留 `trueRows`、`targetHessian` 和 `dyad (displacement w)` 分解；新增或显式化桥 `displacement w = w - Cap31.centre`。现有 `zero_phase_entry` 已是该桥的使用点。\n4. 用 `Geometry.original_locator` 固定 cap31 目标：group 12、target index 3、`op=1`、winding 全零；确保 `sigma`、`tau` 与最终 `.seed (.t1 source op sigma tau)` 是同一实参。\n5. 将 `OriginalCap` 的 hit 从 `(publishedCaps 1).Hits ...` 改为 `(publishedCaps 31).Hits ...`，并把定理改名为 `original_cap31`。\n6. 将 `residual_of_quadratic_and_root` 调用显式指向 `Cap31.residual_of_quadratic_and_root`，最终 apply 显式指向 `Cap31.cap31_of_actual_remainder`。\n7. 保持 `original_tight_family`、`strict_graph_root`、`graphPhase`、`graph_rep`、`graph_error` 及 `ν = Q-(P+tang U w)` 的构造不变；只替换 cap 界和消费者。\n8. 若 `(ball m).r` 与 `(Cap31.rSeed:ℝ)` 不是定义性相等，应新增显式半径桥；`Geometry.exact_geometry` 已证明 `Cap31.rSeed = SourceData.Seed3.radius`（`Geometry.lean:36`）。\n\n**重用后的证明形态**\n- `actual_split` 继续证明：真实 `targetParameter` 减去 `rSeed • evalReal physicalK homogeneousPoint` 等于二次 Hessian 位移项加 normal root lift。\n- `original_cap31` 从同一个 `original_tight_family` 取 `h,v,q,f,g`，用 `strict_graph_root` 提供根界，用 `graphPhase` 构造 `Q`，再调用 `Cap31.residual_of_quadratic_and_root` 和 `Cap31.cap31_of_actual_remainder`。\n- `installed_chart3` 不需要因 cap31 而改名：cap31 的 `targetIndex` 仍是 3，chart3 与 cap 发布索引 31 是两个不同概念。"
+    },
+    {
+      "model": "glm-5.3-flash",
+      "account_note": "zhouqi",
+      "observed_dispatch": {
+        "owner": "zhipu-team",
+        "key_index": 2,
+        "note": "zhouqi",
+        "provider": "zhipu-team",
+        "wire": "anthropic",
+        "model": "glm-5.3-flash",
+        "weekly_remaining": 43.0,
+        "five_hour_remaining": 92.0,
+        "reset_at": "2026-12-07T11:48:31+08:00",
+        "five_hour_reset_at": "2026-12-06T13:52:41+08:00",
+        "five_hour_window_hours": 5.0,
+        "rate": 1.0,
+        "five_hour_mode": "paced",
+        "five_hour_reserve": 10.0,
+        "days_left": 1,
+        "day_index": 7,
+        "daily_cumulative_limit": 100.0,
+        "reserve": 0.0,
+        "headroom": 43.0,
+        "five_hour_timing": "paced",
+        "five_hour_effective_reserve": 10.0,
+        "five_hour_headroom": 82.0,
+        "five_hour_remaining_seconds": 468,
+        "blocked_by": [],
+        "status": "ready",
+        "bottleneck_score": 0.43,
+        "available_models": [
+          "glm-5.3-flash"
+        ],
+        "weekly_remaining_seconds": 79418.826818,
+        "urgent": true,
+        "urgent_pressure": 1.94915999,
+        "worker_capacity": 3,
+        "active_workers": 1,
+        "available_slots": 2
+      },
+      "session": 87475,
+      "actual_return": 0,
+      "result_sha256": "45340153c858aadb7c2e2d521945a4fe1e9792de7d83ddca2d6b26f0b77b06de",
+      "log_sha256": "0bab20ab5e04436c4fa4f0055c7f0b0a533324d70d4165e8c48a0f7dfdd67255",
+      "result": "静态审计完成；未运行 Lean、未写入文件、未访问目录外资源。\n\n**确定问题**\n- `TaylorBinding.lean:176` 的 rewrite 顺序有确定 elaboration 问题：`z, smul_zero, add_zero, zero_sub` 中，`add_zero` 先于 `zero_sub` 执行，但此时可见表达式只含有 `0 - theta0`，没有 `x + 0`。严格 `rw [add_zero]` 会失败，导致后面的 `zero_sub` 与 `physical_offset` 不会执行。\n- 最小修补：\n```lean\nrw [inc,parameter_normal_increment,target_linear_affine _ _ _ _ _ aRef (true_product m) q0,\n    z,smul_zero,zero_sub,physical_offset]\n```\n\n**静态可证事实**\n- Taylor 中心化代数正确：`affineCell` 的中心修正与 `1/2 * B(w-c,w-c)` 合并后得到 `horizontal + linear + 1/2 B(w,w)`，见 `TaylorBinding.lean:37`、`TaylorBinding.lean:72`。\n- `k_first` / `k_last` 与 `physicalK` 的前 4 列和第 5 列一致；offset 只进入 homogeneous last column，且除以 `rSeed` 后在 `affine_readout` 中被乘回，见 `TaylorBinding.lean:107`、`TaylorBinding.lean:115`、`PhysicalFit.lean:36`。\n- `Fin 4/16` 索引一致：`bRow n i j = trueRows n (order (i,j))`，`symmetric_cell` 补足 packed index 的对称性，随后 `centered` 和 `dyad_order` 消费同一 `order`，见 `TaylorBinding.lean:31`、`TaylorBinding.lean:42`。\n- 矩阵乘法方向正确：`frame * trueNormalTensor` 给出 `36 × 16` 的 `trueRows`；`actualA * trueRows` 给出 `4 × 16` 的 `targetHessian`；`actual_split` 中 `mulVec_add → mulVec_smul → mulVec_mulVec` 的顺序与目标代数一致，见 `TaylorBinding.lean:177`。\n- normal increment 绑定结构正确：`parameter_normal_increment` 正是加入 `lift cRef * y`，与 `actual_split` RHS 第二项一致，见 `Binding.lean:64`、`TaylorBinding.lean:163`。\n- offset 绑定结构正确：`physical_offset` 将 `M⁻¹ *ᵥ (-theta0)` 变成 `offset`；`actual_split` 在 `zero_sub` 后应消费它，见 `Offset.lean:13`。\n\n**仍需 Lean 验证**\n- 导入依赖中的 `cast_actualA`、`target_readout`、`normal_readout`、`actual_normalLift`、`chart_correction`、`flat_convert` 等 exact statement 与数值绑定无法仅由当前 6 个文件验证。\n- 修补上述 rewrite 后，整个 `TaylorBinding.lean:159` 的 elaboration、`#print axioms` 与 `run_cmd` 公理检查仍必须由 Lean 确认。"
+    }
+  ],
+  "independent_source_check": "PhysicalReadout.target_linear_affine produces lift A *ᵥ flat Q + T.Mth⁻¹ *ᵥ ((2*π) • cast wind - T.theta0). Binding.parameter_normal_increment adds C y. After zero wind, smul_zero yields 0 - theta0 and no add_zero occurrence; remove add_zero before zero_sub and physical_offset. Cap31 local displacement uses its own centre; cap31 offset abbrev Endpoint.offset; original cap31 candidate has separate namespace and reuses only named shared graph/offset. Still require actual elaboration.",
+  "patches": [
+    {
+      "path": ".replay/flexgate-development-20261205/evidence/TaylorBinding-Endpoint-remove-invalid-add-zero.patch",
+      "sha256": "d0dbb85d94a96b8cddd886527bfc90a36adab94291dfef52fc7abac70962ef9e",
+      "source_sha256": "53054729ad30b89e2c5b5558780073176cb341a6e4e48235f6f81108fadc8186",
+      "new_source_sha256": "743eec8884514a4c9ddcf814687e2ede696780d54a55d8e6ff6e7c7e4c2a15ea",
+      "scope": "source-only patch, deferred until active DAG checkpoint permits re-admission"
+    },
+    {
+      "path": ".replay/flexgate-development-20261205/evidence/TaylorBinding-Cap31-remove-invalid-add-zero.patch",
+      "sha256": "8d4ca34d414d0b694c1c985cc5d934610c526bcec0ad03aeca71aaeff6112fcc",
+      "source_sha256": "6b36c9dbff01bf4931f294f092cc6c7aa8c0a7270237891d7a69b066d8c84586",
+      "new_source_sha256": "3dd3a20f3d17cbe6ea198482e47a8bb7a044bfb56678ce3ff451ff1993b9a010",
+      "scope": "source-only patch, deferred until active DAG checkpoint permits re-admission"
+    }
+  ]
+}

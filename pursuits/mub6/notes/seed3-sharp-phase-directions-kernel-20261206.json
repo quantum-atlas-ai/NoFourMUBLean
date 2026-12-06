@@ -1,0 +1,255 @@
+{
+  "scope": "actual source phase norms, zero/nonzero direction normalization, actual center Jacobian identity, normal shift/remainder and full original-ball Jac bound conditional on D and p1/p2/p3",
+  "module_count": 5,
+  "modules": {
+    "MUB6Joint.Seed3SharpPhaseNorms": {
+      "module": "MUB6Joint.Seed3SharpPhaseNorms",
+      "inputs": {
+        "source": "a851b16d4d9843905372a6613d984df9c81f8df3d3507912a8c8a077d8a09ed8",
+        "setup": "5218d6332c69680a1661c63408277cfcd38e8fe82e2b3b6bd08d00cf0718c375",
+        "direct_warm": {
+          "MUB6Joint.SourceNormBinding": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-true-inputs-candidate/objects/SourceNormBinding.olean": "f02156ed6b77425d84964decb66f1d8aba5578d09ad889706255d1d2e1d5caaf"
+          },
+          "MUB6Joint.SharpRawSeed3Line": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-true-inputs-candidate/objects/SharpRawSeed3Line.olean": "daeabe4b07e212b152b5c3bbdb88c225828cdaa92a4b2286ca33bb05ac4df266"
+          },
+          "MUB6Joint.Seed3SharpScalarBudget": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-gram-candidate/SharpScalarBudget.olean": "ad0760edb83a547291d64a8e02c6cedf28837faf8135d7520d5c9ad8fd0d2fb6"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {},
+        "seed3_sharp_base": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c"
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpPhaseNorms.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpPhaseNorms.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpPhaseNorms.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpPhaseNorms.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/runtime/MUB6Joint.Seed3SharpPhaseNorms-20261206T035231639833/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpPhaseNorms.lean"
+      ],
+      "started": "2026-12-06T03:52:31.640134+00:00",
+      "ended": "2026-12-06T03:52:37.872764+00:00",
+      "returncode": 0,
+      "log": "",
+      "time": "wall=6.23 user=4.35 sys=1.84 peak_KiB=3157436 exit=0\n",
+      "cgroup": "qatlib-exec-3946852-7f812077.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "object_sha256": "c765d895606edb864657bac958c1c5a511c6faac8d1c5ddf20a8674c69beefd2"
+    },
+    "MUB6Joint.Seed3SharpDirections": {
+      "module": "MUB6Joint.Seed3SharpDirections",
+      "inputs": {
+        "source": "623db4cea2627503b555cd585f32e465577aa7a16bb000b38250a46730afc238",
+        "setup": "f5ff24ef153974b11f178b3d6eb8c066a7435a7b700902e07241f00994c53ebf",
+        "direct_warm": {
+          "MUB6Joint.SharpRayConsumer": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/sharp-normal-phase-candidate/SharpRayConsumer.olean": "34f0369009740899e4fd74e538a13b8831ddb7fa5d7b94d067a44afa2a2eb98b"
+          },
+          "Mathlib.Analysis.Normed.Lp.PiLp": {
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Lp/PiLp.olean": "525aa81198b4c357deed3f12492ef8cebabbc23c27f8b1193817b527736bb847",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Lp/PiLp.olean.server": "69c4f797ed8ff9cdd12238e12c8dc114cf9bc397fea50e16a76904c15c33fa06",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Lp/PiLp.olean.private": "d0f6425e91b8c4032f846b92d7017c2e7645b3b867bb23afd21ece1f42521f1e",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Lp/PiLp.ir.sig": "ad2b7f5e4e53f9971bbec6aa7bec94a81b1ecc312dd9664ffd2516cfe121a5a5",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Lp/PiLp.ir": "ccfd3d024a8dfb10f12d57f71b9a67c28d809b8121367445d1fa597b92f02718"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {},
+        "seed3_sharp_base": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c"
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpDirections.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpDirections.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpDirections.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpDirections.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/runtime/MUB6Joint.Seed3SharpDirections-20261206T035237979453/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpDirections.lean"
+      ],
+      "started": "2026-12-06T03:52:37.979871+00:00",
+      "ended": "2026-12-06T03:52:42.741698+00:00",
+      "returncode": 0,
+      "log": "",
+      "time": "wall=4.75 user=3.19 sys=1.54 peak_KiB=3091132 exit=0\n",
+      "cgroup": "qatlib-exec-3946852-7f812077.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "object_sha256": "3838a91621642e078c6c8886e2f3a5d46d14053725239277b8a78d0f1834c172"
+    },
+    "MUB6Joint.Seed3SharpNormalShift": {
+      "module": "MUB6Joint.Seed3SharpNormalShift",
+      "inputs": {
+        "source": "0e726da9bd69150d150a2bc58ebc6fd62eecb57ddd8d67174681fb71f1982d4b",
+        "setup": "cfac198a9c150e92d307937b76cff3fc46dc7175b0fb135e53dbf1c53202143e",
+        "direct_warm": {
+          "MUB6Joint.SharpNormalRemainder": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/sharp-analytic-joint-candidate/objects/SharpNormalRemainder.olean": "10a45891cb26e3719e90912ac6929c6adf6e042c27b85273626ce26318386445"
+          },
+          "MUB6Joint.WBinding": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/sharp-analytic-joint-candidate/objects/WBinding.olean": "481e11cbaf805fe6e14e2ce8d4ab66252ad063bc196424c09051728239be0ed8"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.Seed3SharpPhaseNorms": "c765d895606edb864657bac958c1c5a511c6faac8d1c5ddf20a8674c69beefd2"
+        },
+        "seed3_sharp_base": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c"
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpNormalShift.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpNormalShift.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpNormalShift.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpNormalShift.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/runtime/MUB6Joint.Seed3SharpNormalShift-20261206T035417876235/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpNormalShift.lean"
+      ],
+      "started": "2026-12-06T03:54:17.876536+00:00",
+      "ended": "2026-12-06T03:54:23.997636+00:00",
+      "returncode": 0,
+      "log": "",
+      "time": "wall=6.11 user=4.51 sys=1.55 peak_KiB=3168072 exit=0\n",
+      "cgroup": "qatlib-exec-3953479-37ac90d8.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "object_sha256": "1e980f2c3050b965dc86f17d093b9a5fdd8e88aaf749ce12af259e0ed4f7e5ce"
+    },
+    "MUB6Joint.Seed3SharpTubeDirections": {
+      "module": "MUB6Joint.Seed3SharpTubeDirections",
+      "inputs": {
+        "source": "bd67fd595d43e5e6663b4ff4980abd57a5d4f1792eb702fd265b9ef8c07fc5cd",
+        "setup": "dc3938fcae48e4e3280cd097dc739d9202936153bc837b96048c48dce5654551",
+        "direct_warm": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003TangentPhysicalBridge": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-tangent/SeedAtlasSeed0003TangentPhysicalBridge.olean": "531239d56b739cdcb9edde8df9e9d9971f52ab14de1864b840af5da73d62d775",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-tangent/SeedAtlasSeed0003TangentPhysicalBridge.olean.server": "b166ec0b7b4045a459a7d34eff76e174c28cc9f8653ce7d14bf3d93239043db3",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-tangent/SeedAtlasSeed0003TangentPhysicalBridge.olean.private": "a4db3cc12eba4a7df1993bbdbbfdbc49039dfcd0dc8b77ce080bd284a6ae63d1",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-tangent/SeedAtlasSeed0003TangentPhysicalBridge.ir.sig": "cbc360592126c7da70aba8b5c2a092b34173abef9cf10cacfe053460cb681729",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-tangent/SeedAtlasSeed0003TangentPhysicalBridge.ir": "d65610532f0772997e2a6743a2eefe50f352f167eb0b293bcbd506873e80bc0d"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.Seed3SharpDirections": "3838a91621642e078c6c8886e2f3a5d46d14053725239277b8a78d0f1834c172",
+          "MUB6Joint.Seed3SharpNormalShift": "1e980f2c3050b965dc86f17d093b9a5fdd8e88aaf749ce12af259e0ed4f7e5ce",
+          "MUB6Joint.Seed3SharpPhaseNorms": "c765d895606edb864657bac958c1c5a511c6faac8d1c5ddf20a8674c69beefd2"
+        },
+        "seed3_sharp_base": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c"
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpTubeDirections.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpTubeDirections.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpTubeDirections.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpTubeDirections.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/runtime/MUB6Joint.Seed3SharpTubeDirections-20261206T035459445084/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpTubeDirections.lean"
+      ],
+      "started": "2026-12-06T03:54:59.445403+00:00",
+      "ended": "2026-12-06T03:55:07.598873+00:00",
+      "returncode": 0,
+      "log": "",
+      "time": "wall=8.14 user=6.27 sys=1.49 peak_KiB=3181004 exit=0\n",
+      "cgroup": "qatlib-exec-3956607-69a19edf.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "object_sha256": "7984a4533841ae7ba5cabcf86d150c661d91a9a124b590e04e64ad57680788c4"
+    },
+    "MUB6Joint.Seed3SharpPhaseDirectionAudit": {
+      "module": "MUB6Joint.Seed3SharpPhaseDirectionAudit",
+      "inputs": {
+        "source": "b8830727807e55831b157aae31368595263b81244fbd752358ff0dd7a69ad1c2",
+        "setup": "52c8164035709eb501710bbef7a4a7a367e17e7255b62df379251d969d9d3cc9",
+        "direct_warm": {
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003SourceData": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean": "b6b2834bb9656e090a7ed84ef8580a6c6bdeec4d9dd35a9f9ca7b6b0459dd4c4",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.server": "52e89810d6f9a64df9ae540e34883dde6e9c8eb76884a619f1f59725c64fadb2",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean.private": "65f687c42ac486962827d9e183c688bf8ce7b07365ed7ced5f84ca8ca7c9319b",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir.sig": "a8aff393e907f9006c0c11cc196a10b6349ee2cffdf2311c0a18fd702876ffee",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.ir": "70b2b0062079fe00ac257341c278a252eaaffca45b1f2c40a3c86ff312b9ba0e"
+          },
+          "Lean.Util.CollectAxioms": {
+            "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e"
+          }
+        },
+        "local_ancestor_objects": {
+          "MUB6Joint.Seed3SharpDirections": "3838a91621642e078c6c8886e2f3a5d46d14053725239277b8a78d0f1834c172",
+          "MUB6Joint.Seed3SharpNormalShift": "1e980f2c3050b965dc86f17d093b9a5fdd8e88aaf749ce12af259e0ed4f7e5ce",
+          "MUB6Joint.Seed3SharpPhaseNorms": "c765d895606edb864657bac958c1c5a511c6faac8d1c5ddf20a8674c69beefd2",
+          "MUB6Joint.Seed3SharpTubeDirections": "7984a4533841ae7ba5cabcf86d150c661d91a9a124b590e04e64ad57680788c4"
+        },
+        "seed3_sharp_base": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c"
+      },
+      "source": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpPhaseDirectionAudit.lean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpPhaseDirectionAudit.setup.json",
+      "object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpPhaseDirectionAudit.olean",
+      "argv": [
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean",
+        "-j1",
+        "-M3900",
+        "-DwarningAsError=true",
+        "--setup",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/setups/Seed3SharpPhaseDirectionAudit.setup.json",
+        "-o",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/runtime/MUB6Joint.Seed3SharpPhaseDirectionAudit-20261206T035507680448/result.olean",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/src/MUB6Joint/Seed3SharpPhaseDirectionAudit.lean"
+      ],
+      "started": "2026-12-06T03:55:07.680759+00:00",
+      "ended": "2026-12-06T03:55:21.642562+00:00",
+      "returncode": 0,
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.SharpRawLine.Seed3.PhaseAudit.physical_jet_consumer' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=13.95 user=6.23 sys=7.44 peak_KiB=3137264 exit=0\n",
+      "cgroup": "qatlib-exec-3956607-69a19edf.scope",
+      "cpu_max": "100000 100000",
+      "memory_max": "4294967296",
+      "actual_direct_opens": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-c1-geometry/SeedAtlasSeed0003SourceData.olean": "b6b2834bb9656e090a7ed84ef8580a6c6bdeec4d9dd35a9f9ca7b6b0459dd4c4",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-phase-directions-candidate/private-objects/MUB6Joint/Seed3SharpTubeDirections.olean": "7984a4533841ae7ba5cabcf86d150c661d91a9a124b590e04e64ad57680788c4"
+      },
+      "observed_main_object_count": 4521,
+      "object_sha256": "8971b435986caa9af35df5fd1f22ef4e48af862a34bd3393a31ba67adb247103"
+    }
+  },
+  "outstanding": [
+    "original true D projection",
+    "original true A2 projection",
+    "p3 monomial physical consumer (producer already verified)",
+    "true Jacobian binding to graph trueEquation"
+  ],
+  "archive": "seed3-sharp-phase-directions-kernel-20261206.tar.gz",
+  "archive_sha256": "ca414f0322bb5caafea78f6fa7590074f66f97af53015b9f95c1923cc0e770c5"
+}

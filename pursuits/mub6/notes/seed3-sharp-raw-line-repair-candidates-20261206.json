@@ -1,0 +1,235 @@
+{
+  "scope": "source candidate only. No Lean, native build or pool lease launched; zero new checked declarations.",
+  "base_git": "85f48979e4803ecc4e22dd403747caba73c092fe",
+  "lean_toolchain": {
+    "path": "lean-toolchain",
+    "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "lake_manifest": {
+    "path": "lake-manifest.json",
+    "sha256": "e3212c8d273aeab6d5cc08ba1119d34580e5beb3488a6a353d0fca22d7354bca"
+  },
+  "reference_sources": [
+    {
+      "path": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpRawTensor.lean",
+      "sha256": "35ece961883ac5cf0393f592dd883675211701c21505b897af6d497175b8a709"
+    },
+    {
+      "path": "pursuits/mub6/formalization/sharp-normal-rate-20261206/ScalarNormalPhaseJets.lean",
+      "sha256": "c39ef9484ca9aacc220974a7604fd200c281d2733be180ec65d54816bdf51f54"
+    },
+    {
+      "path": "pursuits/mub6/formalization/sharp-normal-rate-20261206/SharpRayConsumer.lean",
+      "sha256": "3d1c29750248831b320cef0a6264d7dfb9b75bc49e5546b79ed7c643be01534d"
+    },
+    {
+      "path": "pursuits/mub6/formalization/sharp-normal-rate-20261206/RayNormalBinding.lean",
+      "sha256": "1c19dea87611882fad2d30231cbe4863a7d9fad422aa95cd7c2f994aefc54d20"
+    },
+    {
+      "path": "pursuits/mub6/formalization/sharp-normal-rate-20261206/NormalPathBinding.lean",
+      "sha256": "f9306aa09c0c206e09e62a1ec806c7987178cfc80d04949fbcad8b85320748d2"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasNormalInverseBound.lean",
+      "sha256": "b64daf2b3d37d0e3fa7486b249646311f2482841297cb89c23e3d686f7c02b79"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasCubicDirections.lean",
+      "sha256": "3347d9fc6e2ab5364efb5d44a3a5636111a14a4f284f4c6150e66da8c7dd1090"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasQuarticDirections.lean",
+      "sha256": "59c160d0508ed4e13dc5fca32351800512dfe4bb7ed2ea75edfc81347dbd39b5"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorCoordinates.lean",
+      "sha256": "1f4d814560a83d36c9ea9e63655cf35b4a5d1d821e3b828424bf275e738f2875"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPredictorJets.lean",
+      "sha256": "a28252d701de5082fa00a87e088d34905e25eb70e8755413f51c636a5f63ec99"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasProjectedPredictor.lean",
+      "sha256": "31b7788dac5c71a0c7e2fd470282f4417bf93df34455c00c16c09c32341ace9f"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPhysicalNormalMap.lean",
+      "sha256": "6c3bcc5cb7d44c14d6a7951f044bd80e7f9199ce07cae8d730d52f5f1921aa47"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasPublishedProjection.lean",
+      "sha256": "d042549c635b2cf42f36d4310d768f5432e0af5d3a3352c8158f05a93fc27b90"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasGramVariation.lean",
+      "sha256": "8a35a8b580e9bff929344a0dfb47de27425eeecce5c417f5dbe465d1ca57a2bc"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasRowPairs.lean",
+      "sha256": "be0468eb1e238e49bac756cd9316a9e2bddb61ea0c74292e3af413f506bc9a68"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasDirectNormalDerivative.lean",
+      "sha256": "71ed14317394e12bc40e0624f01a228b2da17b9d8f334e90fb3bdf8d2f446356"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003TrueQuadratic.lean",
+      "sha256": "3be6cee5151831a360b6c3d6edb288365e9d2c13bfaabc513bf31719951183e9"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0003TangentBinding.lean",
+      "sha256": "53e6e59762e3b1bebfc7c9613f87c80738248be8889f5326ad9638e5d4ffdafc"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasExactCenterGram.lean",
+      "sha256": "3d44193c391c484db8d97339bb6dd8f67221da3ee8c566468f6b759fc4180f4e"
+    },
+    {
+      "path": "QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasInversePerturbation.lean",
+      "sha256": "7c394d068f8c8cc7b2a7f609fd564aece09b7b441853c244c90c35c93d219d52"
+    },
+    {
+      "path": ".replay/flexgate-development-20261205/sharp-raw-tensor-generic-candidate/SharpPhysicalInputs.lean",
+      "sha256": "85d4ae2cedde78051dda4e009ed92a1d9cee0ed711f6be356dd6f2d6b45a99cc"
+    },
+    {
+      "path": ".replay/flexgate-development-20261205/seed3-sharp-physical-entries-candidate/CPhysical.lean",
+      "sha256": "f1e9318d19620fc2d95394b4efa919536448137e172dd75f7616c32dfb09a4b6"
+    },
+    {
+      "path": ".replay/flexgate-development-20261205/seed3-sharp-physical-entries-candidate/A2Physical.lean",
+      "sha256": "0af9e7f01aa79d7c6c1422b9ead4c066487c17dfbc72a49bd6d1f1a09fe92f64"
+    },
+    {
+      "path": ".replay/flexgate-development-20261205/seed3-sharp-physical-entries-candidate/DPhysical.lean",
+      "sha256": "d3a1bad0e6adb94234eaf9f6a7b621d87dbc2536b060411ae8ee4dec0ec75071"
+    }
+  ],
+  "rejected_old_candidate": {
+    "path": ".replay/flexgate-development-20261205/flexgate-20261206-raw-line-1039/SharpRawLine.lean",
+    "sha256": "bd284cfdc4d3c9bb3442b85421968f3e1e394e9d4470f41b4f2def9d29981731"
+  },
+  "sources": [
+    {
+      "module": "MUB6Joint.SharpRawCoefficients",
+      "sha256": "57b3eedbb8c8268db69cae34c622c64e312edfea049f8e885f4351749cb3ddff",
+      "imports": [
+        "MUB6Joint.SharpRawScalarContraction",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalNormalMap"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpRawDirections",
+      "sha256": "db743fdcb51ce8131766696f39ba90397ec99173674741475919e4dde8b023e0",
+      "imports": [
+        "MUB6Joint.SharpRawTensor",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasNormalInverseBound",
+        "Mathlib.Tactic.Ring",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpRawLine",
+      "sha256": "55470275385f66f23ab7df4e41483bec27e3123d9b2cf3b6cc90107d2d918866",
+      "imports": [
+        "MUB6Joint.SharpRawCoefficients",
+        "MUB6Joint.SharpRayConsumer"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpRawScalarContraction",
+      "sha256": "7061ac7720b81b5eb720f5b07249fd24d96bb151a5bcd4ca971bbb12bf49c7c1",
+      "imports": [
+        "MUB6Joint.SharpRawDirections",
+        "MUB6Joint.ScalarNormalPhaseJets"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpRawSeed3Line",
+      "sha256": "8217394fa5a9cf654c13b1dc91c7ad13c6dd0300ff80bac4f005d8925af67679",
+      "imports": [
+        "MUB6Joint.SharpRawLine",
+        "MUB6Joint.SharpPhysicalInputs"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpSeed3A2RayBound",
+      "sha256": "302bfb812b2d66726640a013348bd66fc3af4cadc426575016888fd5c05b1f0e",
+      "imports": [
+        "MUB6Joint.SharpRawSeed3Line",
+        "MUB6Joint.Seed3SharpActual.A2.Physical"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpSeed3CRayBound",
+      "sha256": "c0b534f688e6a7b7c8d7147d63278836ff49182d05ca5663365f59affa9f0bc6",
+      "imports": [
+        "MUB6Joint.SharpRawSeed3Line",
+        "MUB6Joint.Seed3SharpActual.C.Physical"
+      ]
+    },
+    {
+      "module": "MUB6Joint.SharpSeed3DRayBound",
+      "sha256": "f3142cf1d831fd425624d195248482073ba5f898a839e69c34b1645d91fb215f",
+      "imports": [
+        "MUB6Joint.SharpRawSeed3Line",
+        "MUB6Joint.Seed3SharpActual.D.Physical"
+      ]
+    }
+  ],
+  "native_dag": [
+    [
+      "MUB6Joint.SharpRawDirections"
+    ],
+    [
+      "MUB6Joint.SharpRawScalarContraction"
+    ],
+    [
+      "MUB6Joint.SharpRawCoefficients"
+    ],
+    [
+      "MUB6Joint.SharpRawLine"
+    ],
+    [
+      "MUB6Joint.SharpRawSeed3Line"
+    ],
+    [
+      "MUB6Joint.SharpSeed3CRayBound",
+      "MUB6Joint.SharpSeed3A2RayBound",
+      "MUB6Joint.SharpSeed3DRayBound"
+    ]
+  ],
+  "integer_regression": {
+    "scope": "integer regression with fixed nonphysical sample and dense 21x30 projection; does not instantiate any proof hypothesis",
+    "all_scalar_coordinates": 30,
+    "complex_rows": 15,
+    "terms_per_row": 6,
+    "widths": {
+      "C": 84,
+      "A2": 336,
+      "D": 441
+    },
+    "flat_columns": {
+      "C": "21i+l",
+      "A2": "84i+21j+l",
+      "D": "21i+l"
+    },
+    "all_three_length_squares_equal_products": true,
+    "all_three_projected_vectors_equal": true,
+    "sha256_dense_projection_results": "e8886b196103e821defa6d04b45b90df9242416749c605a8c8db882e4e77f50f"
+  },
+  "independent_endpoints": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.SharpRawLine.paramCurve_c",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.SharpRawLine.paramCurve_a2",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.SharpRawLine.normalCurve_d_zero"
+  ],
+  "remaining": [
+    "compile first 4 generic nodes on the common donor lock, separately import/check three endpoints",
+    "reconcile actual physical inputs, fine tangent/Hessian and canonical left under same lock; validate the fifth source_binding node",
+    "verify each C, A2, D published physical norm producer and its rounded arithmetic/entry modules before importing each of the three bound endpoints",
+    "nonzero parameter shift in the normal derivative needs a separate verified amplitude/phase difference giving L*x^2*base; paramCurve n=3 on [0,r] and normalCurve n=2 on [0,tau] still need their actual upper bounds",
+    "combine only at the same physical source and root-box inputs for sharp_applied_bound and the scalar rate consumer"
+  ]
+}

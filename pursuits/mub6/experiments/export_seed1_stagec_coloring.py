@@ -70,16 +70,7 @@ def combined(predicate, chunks):
     return "\n".join(lines)
 
 
-def export(output, physical=False, standalone=True):
-    if physical:
-        graph, _, _ = physical_graph()
-        orth, cross, domains, masks = ([int(x, 16) for x in graph[k]]
-                                       for k in ("orth", "cross", "domains", "masks"))
-        ranks, choices = graph["ranks"], graph["choices"]
-    else:
-        orth, cross = source_graph()
-        ranks, domains, masks, choices = ranked_cover(orth, cross)
-    prefix = PHYSICAL_PREFIX if physical else PREFIX
+def _write_graph(output, orth, cross, ranks, domains, masks, choices, prefix, standalone):
     namespace = f"NoFourMUBs.{prefix}"
     order, rounds = len(orth), len(domains)
     dest = output / prefix.replace(".", "/")
@@ -133,6 +124,32 @@ theorem no_two_six : ¬ ∃ A B : Fin 6 → Fin {order},
     (dest / "Six.lean").write_text(proof.replace("(levels 6)", f"(levels {rounds})"))
     return {"vertices": order, "round_sizes": [d.bit_count() for d in domains],
             "independent_masks": len(masks), "checked_modules": len(imports)}
+
+
+def export_graph(output, orth, cross, prefix, standalone=False):
+    order = len(orth)
+    if not order or len(cross) != order:
+        raise ValueError("nonempty equal graph orders required")
+    for graph in (orth, cross):
+        if any(not isinstance(row, int) or row < 0 or row >> order for row in graph):
+            raise ValueError("row bits outside original index range")
+        if any((graph[i] >> j & 1) != (graph[j] >> i & 1)
+               for i in range(order) for j in range(i, order)):
+            raise ValueError("asymmetric physical graph")
+    ranks, domains, masks, choices = ranked_cover(orth, cross)
+    return _write_graph(output, orth, cross, ranks, domains, masks, choices,
+                        prefix, standalone)
+
+
+def export(output, physical=False, standalone=True):
+    if physical:
+        graph, _, _ = physical_graph()
+        orth, cross, domains, masks = ([int(x, 16) for x in graph[k]]
+                                       for k in ("orth", "cross", "domains", "masks"))
+        ranks, choices = graph["ranks"], graph["choices"]
+        return _write_graph(output, orth, cross, ranks, domains, masks, choices,
+                            PHYSICAL_PREFIX, standalone)
+    return export_graph(output, *source_graph(), PREFIX, standalone)
 
 
 if __name__ == "__main__":

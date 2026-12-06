@@ -1,0 +1,2223 @@
+{
+  "status": "kernel verified original Seed 1 whole-ball hC1 and independent imported-source theorem",
+  "seed": 1,
+  "theorems": [
+    "MUB6Joint.Seed0001C1.hC1",
+    "MUB6Joint.Seed0001C1Audit.source_exact"
+  ],
+  "independent_result_type": "(w : Fin 4 → ℝ) (hw : wnorm w ≤ (SourceData.Seed1.radius:ℝ)) :\n    0 < seedR (seedOf (rationalPoint SourceData.Seed1.theta +\n      lift SourceData.Seed1.frame *ᵥ w)) ∧\n      ∃ Q : RMat6, ∃ N : Matrix Hadamard6.I6 Hadamard6.I6 ℤ,\n        RepO 1 (seedOf (rationalPoint SourceData.Seed1.theta +\n          lift SourceData.Seed1.frame *ᵥ w)) (phaseMat Q) ∧\n          frob (Q - convertMatrix (lift SourceData.Seed1.storedPhase) -\n            tang (fun k => convertMatrix (lift (SourceData.Seed1.storedU k))) w - wind N)\n            ≤ (SourceData.Seed1.budget:ℝ)",
+  "independent_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "original_semantics": {
+    "theta_count": 4,
+    "Mth_count": 16,
+    "P_count": 36,
+    "U_count": 144,
+    "orientation": 1,
+    "gauge": "hor",
+    "radius": "3602879701896397/36028797018963968",
+    "normal_budget": "4991031574980313/576460752303423488",
+    "canonical_left_target_bound": "123/100",
+    "packed_taylor": {
+      "tau": "2093/1000000",
+      "beta": "609/500",
+      "t3": "129/50",
+      "t4": "83",
+      "l5": "354",
+      "rate": "1477314669678412133725643977248575875231193915227406208681/3169126500570573503741758013440000000000000000000000000000",
+      "self_margin": "132300368921700657212199841502530515633465770594883658715444925138973552191098983125784101996979599814207/424043295546812239099991400178300443798596135250148549949185488310228746240000000000000000000000000000000000",
+      "phase_margin": "1505618608526160899019336262879705862696137/4753689750855860255612637020160000000000000000"
+    },
+    "left_norm_bound": "123/100",
+    "hybrid_comparison": {
+      "primary_modules": 59,
+      "fully_projected_modules": 91,
+      "removed_modules": [
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFourthSymmetry",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramProjectedFourth",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramRawFourth",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductFourth",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductFourthData",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthBound",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck00",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck03",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck06",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck09",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck12",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck15",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck18",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck21",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck24",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthCheck27",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthChecks",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthData",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthHessianSymmetry",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthLine",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMass",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows00",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows03",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows06",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows09",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows12",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows15",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows18",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows21",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows24",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthMassRows27",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawFourthSymmetry"
+      ],
+      "full_dag_sha256": "6bdec7db8818e42a40f6268ba3c28f7a86c2251d1339fb64c33389be869512a6",
+      "third": "actual projected third bound",
+      "fourth": "actual generic mixed-operator estimate at the true center",
+      "fifth": "full-template actual along-ray estimate (unaltered)"
+    }
+  },
+  "native_closure_size": 59,
+  "actual_external_boundaries": 54,
+  "build_anchor_sha256": "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569",
+  "generated_dag_sha256": "56952de14df1c9757eeb6d819732120e9ad704adbf04bbc4fe6cdc33dba84871",
+  "setup_index_sha256": "9507b90c73bdc16c491e4cc8a4f0ce8cb7a28cd9215e6c8f0e1584ba3026c078",
+  "source_archive": "seed1-c1-certified-sources-20261206.tar.gz",
+  "source_archive_sha256": "8f0b6f70cee2051c37f69cbc5ca533c1aac7a346fb8bb4eaf388996e925a03c5",
+  "setup_only_previous_archive": "seed1-c1-physical-source-candidates-20261206.tar.gz",
+  "strict_coverage": {
+    "original_4x4x4x4_cells": 256,
+    "original_cells_discharged_without_refinement": 244,
+    "original_cells_refined_on_fourth_axis": 12,
+    "rational_bisection_children": 24,
+    "total_accepted_whole_cube_leaves": 268,
+    "original_failed_native_log_sha256": {
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Strict.log.778c1de5e626b212": "778c1de5e626b212ce8ebe99bdbefa736664b48039133f1ff91f089ae53d5b82",
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Strict.log.b09727ab795c11b5": "b09727ab795c11b513c3fe2a19031826f55290c170ca976726db495139f28be7"
+    },
+    "proof": "Both children cover each original cell; full original cube and ellipsoid are retained."
+  },
+  "numeric_inputs": {
+    "seed1-c1-direct-packet-20261206.json.gz": "fa55361f050aa33153d267199158bc3bd67398af95cfbec97b79737eff33c6c0",
+    "seed1-c1-direct-bundle-20261206.json.gz": "8a640ef89c9539570d8912a01fa272283a27b33739bfac7562dabad4241384f9",
+    "seed1-c1-projected-packet-20261206.json.gz": "b4047fa67ec2d725253724584a8fc4256035c8b980966141083235727a80ffbc",
+    "seed1-c1-numeric-independent-20261206.json": "a4c1832607fefef3c20195f2b25d6ac7ba1d723f9f7258cdb3bb56b6457f644c",
+    "seed3-complete-c1-source-kernel-20261206.json": "a946c1316f148a3d198dc2dd723b129656ea2040ffe636849f021f49d1b19340"
+  },
+  "actual_endpoint_imports": {
+    "MUB6Joint.Seed0001C1": {
+      "MUB6Joint.GenericC1FromEnclosure": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/generic-c1/GenericC1FromEnclosure.olean"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "17694fd1ca78e764019f39e275a67c55617bcc58312d374bef47f032cac6f89d"
+          ]
+        ]
+      },
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectEnvelope": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean.server",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean.private"
+          ],
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.ir.sig",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.ir"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "1d20667ea7433981daf5a20e0e9fdd018c1f5fbcd6c2cbcba18095a73137530a",
+            "c8a281b871869e4380a4ad12837e85c09536275f5a4eade82c2d1affa9569349",
+            "c7b6134214d077da7095da764b94ee5c4c1346dc959b8e62f4fe3e98f79dc5e4"
+          ],
+          [
+            "acbce32f9bea9f514792bd59b6976182bb1b077d587fa8ad4f9d4f83d080c3cb",
+            "add33e051b965fd59745527c7f13c35d79a4536ba6a94f5568b68dd9cca4a1c6"
+          ]
+        ]
+      },
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectBudget": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean.server",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean.private"
+          ],
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.ir.sig",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.ir"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "f594a718826e4d8eb1de52c3a267bb96a0eb84c7ad540d0b3ee674abf3cbeda1",
+            "475fc3815a9ad9293f9683cd157997a049d5474fdc0834bd5555ea481c378d7c",
+            "b40a9e3ced0c684fa49dc0804be8b141b6c15cb2124d6baa1a1639934c1a76df"
+          ],
+          [
+            "c5fcfba14d4db6f911a76599807d94cf26a35abd515c34be166ab6fff51b229b",
+            "3ba803a31e8a100e8b38891b0d975e60f8d40d821174ae9d5c448f44247ee8e2"
+          ]
+        ]
+      },
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Strict": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean.server",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean.private"
+          ],
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.ir.sig",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.ir"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "1ece3976e428e9bffcc8f0f52e311508e533fb6ba90ab94cb50913bcb4830053",
+            "8487546bd53065ba2aca047a316305948d2eb5edf5ee4c21979b5eba6278f997",
+            "c1694c3ab072828306980abf095b097804165b99db0106c7052e54d165703abe"
+          ],
+          [
+            "901194a3b4d7e3f8be1274c7bccf52bfe9f3f20a82f58d96ff6c31b708a11a1f",
+            "1428e405536756ee2f25d7db58a7ece186de9d7209d3843aa85c4985c5559cee"
+          ]
+        ]
+      },
+      "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneGerm": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean.server",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean.private"
+          ],
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.ir.sig",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.ir"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "64d7f6c332d5ec350ac05bcd7f0268aad5cafa1b219f9706921ab13427bf6330",
+            "6187172947b30050ed4e72902e01ba53c3e9ddab24586a4b4e5e280f91e027f1",
+            "c7e34ba569ca229ed6d306aa5abc85f440be54050491d8d142e7d6a52b7a630b"
+          ],
+          [
+            "9188ac57e93eb62ebe97502bda9c42a5170151a8662cead9e759cd622bee89ca",
+            "8194874ad3bf181eda5939b444d56360a9ed0ebd7112dc1c2a050fed746d80e5"
+          ]
+        ]
+      },
+      "Mathlib.Tactic.NormNum": {
+        "paths": [
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.server",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.olean.private"
+          ],
+          [
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir.sig",
+            "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/sc175-upper-four-source-joint-70cd56c9/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/NormNum.ir"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "237296d90fb725e34c25c0d55c847e088390519130318c09a73fd7cda6ca5120",
+            "db7f80de9966033f8317f6301242f97a8f275fb11a5209cb5b917b6baf735f7d",
+            "786c50b1b1098b5a1aa13aa7488116ade5bc7aaec625dba7cd7414ecc0ee7c6d"
+          ],
+          [
+            "1af04cca5a39fcbbb0ded0fe70a0d0fe18444d9b530cddcb908f8439c3f735f3",
+            "b4ff6366f53938ad5dcb7d573fa268f8de64c658e87301af371145bb652a6f63"
+          ]
+        ]
+      }
+    },
+    "MUB6Joint.Seed0001C1Audit": {
+      "MUB6Joint.Seed0001C1": {
+        "paths": [
+          [
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/MUB6Joint/Seed0001C1.olean"
+          ]
+        ],
+        "role_sha256": [
+          [
+            "8baff4286fccb186ce0c3daf7e300ebc96d9a1a40f559249513a0ac17c804014"
+          ]
+        ]
+      }
+    }
+  },
+  "all_native_wall_seconds_sum": 1920.03,
+  "largest_module_peak_KiB": 6970576,
+  "consumer_resource_scope": {
+    "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3538828-a2bd22a1.scope",
+    "cpu": "1",
+    "memory_bytes": 8589934592
+  },
+  "native_cgroups": [
+    "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+    "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3538828-a2bd22a1.scope"
+  ],
+  "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "modules": {
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericGram": {
+      "source_sha256": "ff8ebf32ce224885231d1018bf5be2454f96c6bd59511e525790a2a85be8ee10",
+      "setup_sha256": "1f38e3205fab6aa787732c02fb048a688b957dba69b0283215e8b2d4bd61ce18",
+      "object_sha256": [
+        "671a1937a7ba223a5fad855588fb8b49768208d5dbed49d6b358a735f28967d9",
+        "1d5f234af9e9e7e96ed47171de1c33c5869f6d8d90e609faeb667fbb3e6cfdd9",
+        "7108f0caf0651c06118f877837bf455673208fa410c15edd39755e5ff9a16e6e",
+        "717cb85e0a83ae3dc6682a9fd05a97c14c44f3a0b620c1993dec79b9b52c79e1",
+        "6a424dfba2263d070a225606c458051ea99dd85b6da7da32eaf2078938da5698"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericGram.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericGram.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericGram.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericGram.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericGram.ir"
+        ]
+      ],
+      "native_receipt_sha256": "30225a6c79fda2447cd947069ffcdf5e2ce25ff5411a26f7cfbf54b3b7e07dd3",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=31.32 peak_KiB=3235400 exit=0",
+      "log_sha256": "e4dd5aa1bb7c6e1fffc6e711babd6cd717025a3864933c8920bd0a846ef32827"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericCompletion": {
+      "source_sha256": "0b3f22e7b988943f781bc180a4b3baea2cc9a60e206c6a154322f625486c47f7",
+      "setup_sha256": "05bdeba08ebd2865bd7edbcbe033bf7182a360db0fcde66db13051c7c19e3c19",
+      "object_sha256": [
+        "9d74718fab60954b07f5503bb89cd1d6b00d94c5fb9796ee6a0360e962f52058",
+        "3d7b6c5ad33acbc26337ff5046d973232e6d5f467015f50450193989ab5f5993",
+        "0088b7756b90d109beeb9fcdaf02e87ddc6b494e351dfea530cd07b7e4973ba4",
+        "57122e0cd8d9891064ef43cee54e7ed44c0e389c2743e84f5cff01517442562b",
+        "27e2d66f67c0cca89a2bb290b71c2ada6eabc33028c5205d894c9b3b306124d2"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericCompletion.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericCompletion.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericCompletion.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericCompletion.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericCompletion.ir"
+        ]
+      ],
+      "native_receipt_sha256": "7cfc1e506901636a5a0da3e5a616b7e39d33e2ad59553a7c955b761e8ce65838",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=4.65 peak_KiB=1529848 exit=0",
+      "log_sha256": "548e00bcf1bc7973a38cebb3820d9cfe7eef34a92bd1fadc19a822dc1bc77a5c"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001JacobianMassData": {
+      "source_sha256": "c84a7e83429844b7680d5b1a028b20c36e86ffcd49e2d760bcfe46d0334660ee",
+      "setup_sha256": "62e5b989c00c08a57f1aa5ebc2bf2fa60b8f74355148435e57c0595fd8d0c4b4",
+      "object_sha256": [
+        "6d9684e4df2ce760ebefecccf1fd5e24f71d9461dcbd98398d9352c44245a5ba",
+        "79cbc0eaf2f93dc3e92f62ceaecd107718f1a3d7978541382190d8530d86307a",
+        "f5ac28c3423fee185bb6a724450040c78115f0431edd2f6446395b85cfe9f0a0",
+        "23d84483e388120d36dd3e73ab711c1b6e6a6a0745cd5d66b7bc845ec85678d4",
+        "dac93e08a62077e62291e04c54d2f0986af423f1b27593ab4479f9c9bab00bb3"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "7cfb9dd699f8d45d86d11d630af32a5877ad83014ac808cfcddc8d2f4b96b629",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericGram": "30225a6c79fda2447cd947069ffcdf5e2ce25ff5411a26f7cfbf54b3b7e07dd3",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericCompletion": "7cfc1e506901636a5a0da3e5a616b7e39d33e2ad59553a7c955b761e8ce65838"
+      },
+      "time": "wall=51.94 peak_KiB=1970028 exit=0",
+      "log_sha256": "4ac3ac59b918d336044b799f2e5d194b26a55c5adc93be08a05e2323b818d8ac"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001JacobianMassRational": {
+      "source_sha256": "7a3234c77e9a0ab2e3f04b910f928345261078602529d6a5cf18f886e4341407",
+      "setup_sha256": "d383486392177f5b4e87876ec438af5f5d8219aaa406b121138f4e9de6eb5c57",
+      "object_sha256": [
+        "dec22dd308f7ac787a8160887745ee8d7e5a7f545a0c9f9f58613c6818524996",
+        "57200463e39dd1842d1e09ec3e9bf8ffff408f26832f985775b6b14ccd526ec6",
+        "df0f6a93fcb3b5fc589b679b637b7b491f6634ce5f5c7d8e273a124a804793b2",
+        "8f12bf862edc75cedca658b8d1d01b5e7392272d897e178f5d68cef04919b3b3",
+        "f7129d035655916a4d366814881e458a997c8741b92c18af1877370185a9241d"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassRational.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassRational.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassRational.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassRational.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001JacobianMassRational.ir"
+        ]
+      ],
+      "native_receipt_sha256": "7d2d49716a3fdb0668fc728197ae081ed8a739b3f72afc6e19a5ecccb664b8fd",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001JacobianMassData": "7cfb9dd699f8d45d86d11d630af32a5877ad83014ac808cfcddc8d2f4b96b629"
+      },
+      "time": "wall=4.63 peak_KiB=1680728 exit=0",
+      "log_sha256": "4f89f398542d963dd8142410c1bc7c64a33ceca168de67e64da30701a4987dc7"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericStoredJacobian": {
+      "source_sha256": "41eca22c9a778e4fdafd95730833b072864cfb063264e61941ac736162317fc7",
+      "setup_sha256": "08a89ea07e560422ba5b4b62efcb89ef30633f1bc086570e1b8082cef118cfcf",
+      "object_sha256": [
+        "0217ab696c33e6eceb01dc354b50266e60c0042e3495d711b015377cf41a3f83",
+        "898c961267d1d35c6d643039293c525640605d90e1805e802916f585733423c1",
+        "32c47e8a81e9d6322bd0d3a100180cd1715cd6636d52743c27b3195dcbf8d649",
+        "3416cc361001917c2b73a9313efdd18eed96ca86088462b7a188aa167a4943ef",
+        "bae03e163bdef590a1fc81d54d45832541788f32cf92d0a47a11681611269f7a"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericStoredJacobian.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericStoredJacobian.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericStoredJacobian.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericStoredJacobian.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001NumericStoredJacobian.ir"
+        ]
+      ],
+      "native_receipt_sha256": "bdba07cbfdd2d53499bec47b4307e46f925b82dc3b2d6a4b5fd6feb349ff73cf",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=21.41 peak_KiB=2114128 exit=0",
+      "log_sha256": "b0f25894de06df09e5a3e6f5cedc6de6e55b78e2279ed88afd37c613d7014d61"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record0001": {
+      "source_sha256": "bff26c9f817be480150c740b9a11afb01872eeef26f7edcf13a85fcce78781e2",
+      "setup_sha256": "e23b5d6a1880ea6d33f7f7c272b31fb662a0678f009391b40ff7f68f5564ece7",
+      "object_sha256": [
+        "a8fb8b476bab37abab472509e48f69cc8dc6f5c797315ee492a8cacef0939dfd",
+        "a6216ad35037a17c4f2d5de7eb38e7866e4d03752ec128db6b73c5a853e99ce3",
+        "479e0ff468cd941609860c84c3d1c57f966ef656a172b5ece0a17ad72b6f070a",
+        "bc6586b78b07f93ec650a2e58c35f8c40543c5cc10b447273ff3e3919e91d0ad",
+        "c41842557b4ecd38d5a005280171147a1c9467bfc3a9dfccbbc32f1c4e99aca0"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record0001.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record0001.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record0001.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record0001.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/CenterAtlasBatch/Record0001.ir"
+        ]
+      ],
+      "native_receipt_sha256": "b1f223a2755cb1d30312a933b27ab29e0116e84896cbeda356d903c44790ab95",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=22.06 peak_KiB=1736756 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneGerm": {
+      "source_sha256": "85601fb4de53b43d0866c1a607fdb636663c9730536edcde3f21e421d85cd6b1",
+      "setup_sha256": "77565ac9488dbde2e6e6a0ffb2654688e5034c23077660431fde043bca0e5a1c",
+      "object_sha256": [
+        "64d7f6c332d5ec350ac05bcd7f0268aad5cafa1b219f9706921ab13427bf6330",
+        "6187172947b30050ed4e72902e01ba53c3e9ddab24586a4b4e5e280f91e027f1",
+        "c7e34ba569ca229ed6d306aa5abc85f440be54050491d8d142e7d6a52b7a630b",
+        "9188ac57e93eb62ebe97502bda9c42a5170151a8662cead9e759cd622bee89ca",
+        "8194874ad3bf181eda5939b444d56360a9ed0ebd7112dc1c2a050fed746d80e5"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneGerm.ir"
+        ]
+      ],
+      "native_receipt_sha256": "b432bbdb141091c41eb8389a41657f1cfd32247bdbac8f1231345bcbe5d04b5c",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record0001": "b1f223a2755cb1d30312a933b27ab29e0116e84896cbeda356d903c44790ab95"
+      },
+      "time": "wall=7.83 peak_KiB=1763096 exit=0",
+      "log_sha256": "e3f0a82ba4aaf9b15cd97b1b0732c00529098364238050d3a81edbe22badce7d"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001CenterGauge": {
+      "source_sha256": "2ffe2592ac6418ca33b2f67b868e99cdfd84bd9c329efdf78df684abf69974c2",
+      "setup_sha256": "67a49c9c6a6e0886c641ca1a8bf287f51caf4acd8c25e66c6d18e018b7a6f2bc",
+      "object_sha256": [
+        "c36a73d7139a848617d1ea70c736b73a76a48abe5ea01cdba110d31b80348953",
+        "d51ded92d8c6b698bcbb2e9cd476b5764822c3b74129558c650e4e6e32ba5f18",
+        "8350c0809e42ae6261b1ed26efb90850612ad07b8a06a4876051a7da93d9c0c9",
+        "81dd98ad2f98f162e0c3f0be9b006007467efcb84e5302a545b0952f630bbadd",
+        "88d30a698fbae4031c11b5862d70b9a95bb5d9673e26f25c7f95944ed9106483"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001CenterGauge.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001CenterGauge.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001CenterGauge.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001CenterGauge.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001CenterGauge.ir"
+        ]
+      ],
+      "native_receipt_sha256": "167f5757ff4fc97737c7cb60a8c060fa434a3e1e7dbc28ece99fe9e893371e41",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericGram": "30225a6c79fda2447cd947069ffcdf5e2ce25ff5411a26f7cfbf54b3b7e07dd3",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericCompletion": "7cfc1e506901636a5a0da3e5a616b7e39d33e2ad59553a7c955b761e8ce65838",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericStoredJacobian": "bdba07cbfdd2d53499bec47b4307e46f925b82dc3b2d6a4b5fd6feb349ff73cf",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record0001": "b1f223a2755cb1d30312a933b27ab29e0116e84896cbeda356d903c44790ab95",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneGerm": "b432bbdb141091c41eb8389a41657f1cfd32247bdbac8f1231345bcbe5d04b5c"
+      },
+      "time": "wall=9.35 peak_KiB=1798788 exit=0",
+      "log_sha256": "88ffa60be80d20ad18118a93ea103830f6ae4901b52d3a13702746b84087d086"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ReferenceLowerDefect": {
+      "source_sha256": "d435a7677bf981f9e39b384305dc3b7353d0db14d32839d71ab4b5db62b4579c",
+      "setup_sha256": "3257be2850cc4f5fcd95beed483664654a949a61bfb018293dbcb3dbee321178",
+      "object_sha256": [
+        "95bc16019b95764d30428624b18f069e49318a00c60d1ee53fecc5705e0ec8f4",
+        "f476dbb2db4272a4d10aec970f66ba297230b74793d0c06d1c9a80f8a834f72c",
+        "8a43fa8c8e94a4a09ae218fac93193b1e63cc5fee0998700909e4c2d8f495bbf",
+        "a52fc48d95d842f72d84a34787899e70d56e505834f642cfac68c3fabd1d2440",
+        "4e4a55257da18b1baf7fbdbeece266963e7dca87994cf8eb07a2ed77ad06bcc3"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ReferenceLowerDefect.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ReferenceLowerDefect.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ReferenceLowerDefect.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ReferenceLowerDefect.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ReferenceLowerDefect.ir"
+        ]
+      ],
+      "native_receipt_sha256": "afb6289528c502b6ed082f31d0887676eac545c1c53dc48f189a846d8e96412b",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001JacobianMassData": "7cfb9dd699f8d45d86d11d630af32a5877ad83014ac808cfcddc8d2f4b96b629"
+      },
+      "time": "wall=19.68 peak_KiB=2751128 exit=0",
+      "log_sha256": "4056b7d12d799ec83d00201f3ff67b3e8e3de78f3008d97f1c1541581c3db40f"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedLeftExact": {
+      "source_sha256": "f4a743021a8f08b9ed27713de84b3c64006d85738a1a18e5bbd8d8a40f057ef6",
+      "setup_sha256": "cfcf012299c731e3804ae81b383fc4f9db9f3871ef853d021f474584e612944d",
+      "object_sha256": [
+        "214090c36a77e07b736f60ee3b009f714567b2d96e85fb2dc44b99654c3fb484",
+        "8b0cd7b9f2530a1af35986de44b73cf22c67d986b08c07163a765b95693744ad",
+        "437aed890c9d1a04cbf8f597e364c39477a85c82eb6c1afd6a120e9468439866",
+        "269843c9026f785dd4fecb9008c336003ef3e5ef9ab729fcfb93f21f6ea9e43f",
+        "bf2e975efc09395b8987e092c343970c9bc053cb6d4f2fef0ec123f16ea8d39e"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedLeftExact.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedLeftExact.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedLeftExact.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedLeftExact.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedLeftExact.ir"
+        ]
+      ],
+      "native_receipt_sha256": "79ec586a8b8da7fa0299c36e47c6eba3b4ba15a15ccd8428cab8e6cf364e3246",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=4.52 peak_KiB=1714200 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramLeftFactor": {
+      "source_sha256": "17e4db63edad481e05e51401b958a6f2a7586bac943bae21d612a19add4512d6",
+      "setup_sha256": "eb348a130b9b6f18be98bb82510a1740ee447094b34956038b62567ba2089ddc",
+      "object_sha256": [
+        "b3a8b91021b9c9e43e9410ee371261f49bc59018a2020137e8c791f57dd82d48",
+        "219e63673608759b30ab31a6335634a66d09ddecdcfde054dc88abd9addde2e3",
+        "af65ba407ad1b8c0fa181ce9fdb722793cbdb6173c065e4c58d417138a4e4d2f",
+        "7a2d38db1add85241c19035fa048ca6b11a504feeb07fe0f26321a99a2930226",
+        "63040275fa0c3b4988e8847f42e250c6a245744418d2af0f11be27a43c45804b"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftFactor.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftFactor.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftFactor.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftFactor.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftFactor.ir"
+        ]
+      ],
+      "native_receipt_sha256": "d4745b821bb6294827071d7738d70a0b13d8859fe54ef1506a7886fd5b08c5af",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=14.93 peak_KiB=1770372 exit=0",
+      "log_sha256": "899f7f9bde8e82b26a198954b28a06ba5500d2cad14a4fcc654739b3a302f4e7"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramLeftRounded": {
+      "source_sha256": "930ec8084dd00d479c527dd57432616dd1b167cf9987b773364d616dc25f754f",
+      "setup_sha256": "81411f27376d31e9a86c53ae8d84e8c19aab3cbb30c869f0c8145383d5f0a1c3",
+      "object_sha256": [
+        "805700a5099d17f0247b5886aeb840f552e194ab19c6cca1dbef045332fd00dd",
+        "41bf18f401c88f72b6e8d075c0ba0bf239a4aeb67b2da198a928e9889e0595c8",
+        "10297adfdb588f777fbd13c932ee33c31b5bf8ee840a4685b237d7c410c89c6e",
+        "fa72e3342c4a20422d28c36205b9c4ee953a7e7ce4165f4075bd4c188d869248",
+        "4eae6d7fb2df1ccd43e83407fa741554c755c658d951efdb3426d03520cf0a05"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftRounded.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftRounded.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftRounded.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftRounded.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramLeftRounded.ir"
+        ]
+      ],
+      "native_receipt_sha256": "0c157ddd93c1c8e7dfe01060cc0e98614f4a573688629a9f3e09e379423c4994",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=18.15 peak_KiB=1775396 exit=0",
+      "log_sha256": "6ecad4770dc9ecac1d2d820f0d8830f363ea8ed95c767bb58d00983c8720583f"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001LeftReferenceData": {
+      "source_sha256": "5f99a2e5d459ccdf5a419ab95e55eb3ab8678e540d17fc2939d8a834e0807c5b",
+      "setup_sha256": "130354fbcf75cefb450ec02ca8f248e3bbc5c7ea5160ca747051555ac91c2a75",
+      "object_sha256": [
+        "113caeafd3fa4f4486005bfabbff11b374dd0e7ed7c90c405b8d37c3fe78e49f",
+        "c642dfcf365f5b047e2170578edd7d8c61b74533d58e97b54b17c4be8cc7f4dc",
+        "f3049577b1c5205955fb3d2e6386bcc09e82553ec71894072f50309a9ed2404e",
+        "238d779cd2b85d4a16c3e5b308f7d54f80ddfc65d66695d9eeef3fd3d14ee520",
+        "11b304bad36d88edab2ee5f2745a88b1d4690cfc63340dc3de68af58a3bd4107"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "e92cdb841335b8b9c34ccbab6485ae3cece9194b25a09ee19586ce2724bb6457",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedLeftExact": "79ec586a8b8da7fa0299c36e47c6eba3b4ba15a15ccd8428cab8e6cf364e3246",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramLeftFactor": "d4745b821bb6294827071d7738d70a0b13d8859fe54ef1506a7886fd5b08c5af",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramLeftRounded": "0c157ddd93c1c8e7dfe01060cc0e98614f4a573688629a9f3e09e379423c4994"
+      },
+      "time": "wall=26.13 peak_KiB=2191068 exit=0",
+      "log_sha256": "2e40cc510d2b418f137c1b7b0ecf232ee2da58a2e7e8709b948e96b86bedc45c"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001LeftReferenceBinding": {
+      "source_sha256": "4db6ac8d46aca8c56f7f95fbadeaf1fb324bb9a7e76bb2e2997064de8c799452",
+      "setup_sha256": "7d2fc9f6f568ad145317553c544d802a70e20bd5cb3124536ffae317bcea6f1d",
+      "object_sha256": [
+        "17a8e49abb6c36eeec473c5569a774fc220359f868fbed4b641e935bd12f93e9",
+        "75bec65d230b285d55dbdae056626ba5966e17b5039fcf72fc6a1d8b8fea220c",
+        "dbd3c839db2ebb1c56c2ff4902a9af718348edcad414e594942d9dda62affdb2",
+        "b4068e0777997bcec58fe467313d03395909d505a51119406be9e9d0e5fc4202",
+        "1af1b1dfc4b33c01d154b05fb01b28247356a3a3d1a3d75aae958f1e07700583"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceBinding.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceBinding.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceBinding.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceBinding.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001LeftReferenceBinding.ir"
+        ]
+      ],
+      "native_receipt_sha256": "738c8b59f90273ed3467f6ec0a9fcfcc7d31e17e900c1a9db7da2c2c5398fa31",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001LeftReferenceData": "e92cdb841335b8b9c34ccbab6485ae3cece9194b25a09ee19586ce2724bb6457"
+      },
+      "time": "wall=4.20 peak_KiB=1711908 exit=0",
+      "log_sha256": "79eb58937828f40dbf43437d1fb16892e672d0b26813581e6f03074ce1bd4d13"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001PhysicalJacobian": {
+      "source_sha256": "0df7d396e9319711043ca630c6e0474dd7de9d053c9c5f20212db80cecfe9086",
+      "setup_sha256": "f224af94c3d43212a4b4e523bfa1c94541498f0e0e9c93bb6717cdef40303188",
+      "object_sha256": [
+        "bce1e5d189acc5eca1eda5135e937d6318c73968cb65dbb39f8efb6815f932d7",
+        "4f08f93a08956cc7cab11f5221959dcc5491bea79c4704dd51f576b38d71738c",
+        "b2e1f7187bede1b5bd6db2f5415efc0e4f3e5861d24fdb15f21cdd8dbe0867ed",
+        "e87a73d2205790e2f7e57d10aa5f8daee2f6283f683b1df32933bf5e0e80ddd8",
+        "2dc77c1029c91e744c82bed10633f150ee71892f02f284be0e7bb7dd8f6dd7bc"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001PhysicalJacobian.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001PhysicalJacobian.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001PhysicalJacobian.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001PhysicalJacobian.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001PhysicalJacobian.ir"
+        ]
+      ],
+      "native_receipt_sha256": "e090085d2740fdbe885acfe0b476bc89f5841cf845bd71ffb19863bf62de1557",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001JacobianMassRational": "7d2d49716a3fdb0668fc728197ae081ed8a739b3f72afc6e19a5ecccb664b8fd",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001CenterGauge": "167f5757ff4fc97737c7cb60a8c060fa434a3e1e7dbc28ece99fe9e893371e41",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ReferenceLowerDefect": "afb6289528c502b6ed082f31d0887676eac545c1c53dc48f189a846d8e96412b",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001LeftReferenceBinding": "738c8b59f90273ed3467f6ec0a9fcfcc7d31e17e900c1a9db7da2c2c5398fa31"
+      },
+      "time": "wall=7.53 peak_KiB=1731756 exit=0",
+      "log_sha256": "76a34d9b577801aa088fe3e0c72525048bdfba77155397d8f327e6c2b1515b61"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentPhysicalBridge": {
+      "source_sha256": "d7fd4a7dd063a6f2069609772ff15647fb87ef64d2a4c9e09d50b568bbfa49dd",
+      "setup_sha256": "54d45ae0ebe8a5de407e53ef7ccc50b88a081247bc37537cde10b7ad71263288",
+      "object_sha256": [
+        "1bbd20e0951c836393bc817bb25fd0eac17951f0a776e4d91825aceba7345031",
+        "1312b3333bfdf74eec353289f903ada7410a5c1029138c45eeda106447935535",
+        "57ba27eee24bfb53bb5126640550c57abf1e1e221f5192ed72d959ccb7bfce13",
+        "7712f568eae0011e36619ced1e4a25230a19ffddfd48b63da08a2b2d55423ba6",
+        "c4382b888d7401d6a8d411320be9880aa72b99ca3e1d1c91f6f89f6874a199b4"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentPhysicalBridge.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentPhysicalBridge.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentPhysicalBridge.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentPhysicalBridge.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentPhysicalBridge.ir"
+        ]
+      ],
+      "native_receipt_sha256": "f6479d59efb871acd554f2c74b13524b78013dfe0c6d7a3ace19451be5245cfa",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001PhysicalJacobian": "e090085d2740fdbe885acfe0b476bc89f5841cf845bd71ffb19863bf62de1557"
+      },
+      "time": "wall=3.05 peak_KiB=1716420 exit=0",
+      "log_sha256": "bf40db5f99c2b69bdba58f5789d219a334422cc9dd3a45bc36dccf583cd437c3"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneScalars": {
+      "source_sha256": "d5b60d1ad8d3034b5980504fdd5c93a793906450d56ba108adaf1237cb166112",
+      "setup_sha256": "1dd37d0adb2bb95a1021737bc12ec09927ea1fd49d398bd31b4afa712a1c5533",
+      "object_sha256": [
+        "d872886d2cc2f8928fe7229c28262dc9e1eb4c2ddc7565490dcfd1932aafe911",
+        "383b861707c433047eb4311346dfa9887728b91c78c90d5e7dd50decd9a0b422",
+        "64cb1a2507ba8a1da13ea3971d0b63ec6755eceb8a29f329ec9e387147e0ba00",
+        "778aa7cb2014f516cb254163d66431f92a84a9744b71e7f59dcd9ffd59efdf02",
+        "5b5933560068599b948d6fdc18e46754ba3267b63dc7a3ea8c74c51af0c3ed5d"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneScalars.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneScalars.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneScalars.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneScalars.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeedOneScalars.ir"
+        ]
+      ],
+      "native_receipt_sha256": "43bdf4595b936d5f7ef67e745772dd6e182715dc5a49a026c662655bfbb98f74",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=2.77 peak_KiB=1558656 exit=0",
+      "log_sha256": "1527d2e8275164b8d0570919133ac1cf536d6f6c8fa9f8e6302c9e850cb34157"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001SourceData": {
+      "source_sha256": "cac87ade18352f07c1a887d9dc09088a91f1b0e2e52dba57851d6af59f911a71",
+      "setup_sha256": "b9ef1cf99f7f9a44beb33963b49640e00e03d6ab40dbf164e441785b5f76adce",
+      "object_sha256": [
+        "ef7e2d79d912d2bfb74b314baf09d2605f77b8c39944df3d3bd3e6492603fc85",
+        "60e1c66b244964462431746e0bd0a979ae427f56376a1db31af209635a6d892f",
+        "b8f52ad1dc652c3e98a10e8d221c052bb0af4b6c6aa092640b335f791d37891a",
+        "babe739c23606f25cc0ceed8371b0fbe9733fb16eab0c322e8c199ee4f578fb7",
+        "4ad53b148746f11fb732eacc11bbd56292bdb1c8638affa84541f97e5c69ef05"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001SourceData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001SourceData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001SourceData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001SourceData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001SourceData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "86be8d509ab120bc25ff3181e45eeabf677bfccbbac3f9af5d290f87deacf51f",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Record0001": "b1f223a2755cb1d30312a933b27ab29e0116e84896cbeda356d903c44790ab95",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericGram": "30225a6c79fda2447cd947069ffcdf5e2ce25ff5411a26f7cfbf54b3b7e07dd3",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericCompletion": "7cfc1e506901636a5a0da3e5a616b7e39d33e2ad59553a7c955b761e8ce65838",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001NumericStoredJacobian": "bdba07cbfdd2d53499bec47b4307e46f925b82dc3b2d6a4b5fd6feb349ff73cf",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneScalars": "43bdf4595b936d5f7ef67e745772dd6e182715dc5a49a026c662655bfbb98f74"
+      },
+      "time": "wall=4.05 peak_KiB=1687552 exit=0",
+      "log_sha256": "55dbfeee3c40b1435546191ef0c3da6337f0ab44979636214dc7f557ca04c43b"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentData": {
+      "source_sha256": "682acb770b16a9833dcdd6b8d8284d504803e32a2e491ffa53cfb3e9b3d4a420",
+      "setup_sha256": "388847601d9a714b7a3cf1555fa2d6a6a521c519bafd8fcbffe26fd64a28c1f8",
+      "object_sha256": [
+        "ce8217418cc1443fc3656f3a5f7d5a987469e98caec1920b9c6c63a5d9fa6a4d",
+        "463ea7f3417302818f1f0c8265dd3c16fc12b678c153d6dff1ecc5b2aff93953",
+        "bc5fc3f42648c076218285dd8ae859743d034007362539e2772c6ac388f024f0",
+        "bc0a3352e815865d781b607dceb8d831fa9fc8812ef3159e7ca2c7f9ea4d7123",
+        "3a315d2ffd62b2bb068527a664713d838ba2064f3907a37f4b172d9306b8c4b0"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "3b48515f3583828301d92c1e53e23de13903dfe055ec98bcda29038e2ca9b136",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentPhysicalBridge": "f6479d59efb871acd554f2c74b13524b78013dfe0c6d7a3ace19451be5245cfa",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001SourceData": "86be8d509ab120bc25ff3181e45eeabf677bfccbbac3f9af5d290f87deacf51f"
+      },
+      "time": "wall=19.94 peak_KiB=2115428 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentGap": {
+      "source_sha256": "c350dedda8bd750b8dc7279cdaee902cc41d77779232c1d6045828f4fc908845",
+      "setup_sha256": "6b6a31875905efcd056fc41dee42d4bf6693c89eafd9eeb996007a175a032144",
+      "object_sha256": [
+        "f3eb8f13afd2fcc9abfcad9bd7b0bc2ed72c77fe97de941533c7cab3530bcba5",
+        "bedca42004337f15428d75a8b78d7632c692cda7d491bdac9e5c35c172cf2874",
+        "9f0f689914f9b54fa54ce4380f502e4081d984b49e9af4fa59969b234b53f43e",
+        "ec443bb6292f2f79baa9a1b85bfc8dc72b54c5f9d50d7418a35256adf28fa2e6",
+        "bbc5f9a31095c695952dc764d6b01d6903764f2a356e9a3c223b738a2522f66a"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentGap.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentGap.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentGap.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentGap.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentGap.ir"
+        ]
+      ],
+      "native_receipt_sha256": "a6121804075329a9ac7e9e46b12d39ddbdbc45023bbf0ec65af78e97569c3b76",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentData": "3b48515f3583828301d92c1e53e23de13903dfe055ec98bcda29038e2ca9b136"
+      },
+      "time": "wall=5.71 peak_KiB=1786264 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentResidual": {
+      "source_sha256": "6dd5f43b429fecf768702a920d8fcaf2461e0abe98e14ee830df00752329af6c",
+      "setup_sha256": "eed6823571e016fbff111a6f307e3ba7138bf220bb98209baec79c7e42d8da91",
+      "object_sha256": [
+        "69bed7a17c81755819eff254d1ebc72175a211317a6c12a56146e433f5d88b14",
+        "dfb2ec9cf9337ab7046a29e7fb9628d8dae5b7abc23dc3f7574951e778d75d24",
+        "70122ac2f8005621495007137b0056039af439169f3924872b06b04ec1eede87",
+        "e99a19492c8b8670cae854bdc9b762b3b1f2f73dc7a51f108023eb736f6e817f",
+        "b695f0b937265c98568f4452d65d1bcde838dc7d9960b95ee0ed219fea860e4c"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidual.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidual.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidual.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidual.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidual.ir"
+        ]
+      ],
+      "native_receipt_sha256": "1f5f0854f0f1a043ab47be258175db0f2b41461b9d200131dd30c43a209d02c8",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentData": "3b48515f3583828301d92c1e53e23de13903dfe055ec98bcda29038e2ca9b136"
+      },
+      "time": "wall=4.18 peak_KiB=1714740 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": {
+      "source_sha256": "ca2b12208be243b7f3f7713d089028a4cae6c7b1e0b2a7016b88f07a6cadfcf4",
+      "setup_sha256": "f799cfb6bffa1437e50691cc30f1fc9264f9fef29cc28ad1d4b8e195feb3b346",
+      "object_sha256": [
+        "a97b7e4a5a58fb27b15bac86875ac2df673b70efc06a00e4cb5fc6b947cb1dd4",
+        "52eb40328381475be9b78c61eec4b45751a7387f29ecd352d789daaa0ce3e58d",
+        "d04d09847e54ae2909b1c98e5aeb568ac2df5c9f56ab9a54b96b7e3ca4a23497",
+        "079a9786666f6dd567cc273f24e3aef578e888c145d588e53982b4f29b26a432",
+        "d8ae2652ebe01fff6c7a6ec7e783a2ff1428f931d3a8ddef66c1bc43fbbbd336"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBinding.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBinding.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBinding.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBinding.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBinding.ir"
+        ]
+      ],
+      "native_receipt_sha256": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentData": "3b48515f3583828301d92c1e53e23de13903dfe055ec98bcda29038e2ca9b136",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentGap": "a6121804075329a9ac7e9e46b12d39ddbdbc45023bbf0ec65af78e97569c3b76",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentResidual": "1f5f0854f0f1a043ab47be258175db0f2b41461b9d200131dd30c43a209d02c8"
+      },
+      "time": "wall=3.56 peak_KiB=1714868 exit=0",
+      "log_sha256": "ab88d746d4fac5342cdc2b3b0ed019fdf7935a5bcb8d96902902426fda1cb159"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentStoredGap": {
+      "source_sha256": "6b21f2210ef45c7fb05a7ba93a3038615fe2a60f3904c21f8fcc9c99baf38e53",
+      "setup_sha256": "f1321255a61a280dedc9f8461924bf911eac118f07a48309c5548bc45b281ae7",
+      "object_sha256": [
+        "fc9ed655c493ad376bfa2893c4ceee8bf9412273b6bf9135a84beb0227357aad",
+        "f134ea892360d31f7c1d771368d8b69919364b46d47dae94ab368bbab6ad067f",
+        "ea17ac7ef44438aefb1fad1aad9f32ee81cec6bfc28ef3b527af630f84c5ec33",
+        "536650553f94ee5ec85db712a438908affdabfeb85973afaf137c2ac10791c48",
+        "48716e90ee913aa4cfc2bb7003d341d89397251141b9570e5237298171e469b2"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentStoredGap.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentStoredGap.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentStoredGap.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentStoredGap.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentStoredGap.ir"
+        ]
+      ],
+      "native_receipt_sha256": "d5733fee70ed0eb2534343ed12f9bc554db8c5ae8b4da4b4cc736ab5f83d86a6",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb"
+      },
+      "time": "wall=2.92 peak_KiB=1714928 exit=0",
+      "log_sha256": "ce2db050339003c3bec0616174155df0f0cad869c2eb13ad63a5f9068dad38d6"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentResidualGap": {
+      "source_sha256": "876238731de35baf2f23060d24b94d65ce48d9d539c60a38944baa22a1d7b1f1",
+      "setup_sha256": "696b90e464f17b23cff3e6be8b7d35360295a7f02fc37b870dbd2b99348b7ec9",
+      "object_sha256": [
+        "0b31562067b3400f49ae40990ac889ad91882da2b7e8970a363a1f79027332f1",
+        "a82ad6a73c78b524b637267e44c14914c1589e276186bb7af31e03a2a85baac4",
+        "1eb322998b0cdc3fbced11af7ac1baca6a8f88a3b32ae009bf49a1dc3f7077a9",
+        "7de4f9ef9b5df63eeff27640c38f7c44c5d65eb067a59dfdf5f3f199e375dcee",
+        "e0335420852843fbd010df2fb4437df87702d41831f43343c5a651cba92c6ed0"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidualGap.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidualGap.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidualGap.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidualGap.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentResidualGap.ir"
+        ]
+      ],
+      "native_receipt_sha256": "6a69a19a7377819134feeaddcffc33cc0e05a0cfa7c552affad933f592f8b3d0",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb"
+      },
+      "time": "wall=2.95 peak_KiB=1715492 exit=0",
+      "log_sha256": "f47e0760dc5874f25361a2a5d374d4ede68b87b7bbeaa202f37b263677a2457a"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBoxProof": {
+      "source_sha256": "e5a353ee6b70f76361cab71000880b79cc4a9c9051e23a34b92fe1dc297cbc4b",
+      "setup_sha256": "2e2fb5bec2fd5c4ad2769544c523f22db233064a9cbebc388d8a94ebecf6bc51",
+      "object_sha256": [
+        "4b9ffdacbd5d1a32c7048f75f4e95bc922e4cc929f3f26e1774aa1fb26f9d656",
+        "cdae6d4b9eef0f9023d1e548826c5d5820f07c8a9be6936aad6a194e80f2ca20",
+        "97b207cfa901cf3f028f87c13baef8f2384c80d0c3af12712e5f3965a520be9e",
+        "7ff177051752989d4996e147623dfdc0e2bfe9304da91bade8c6f982102fa430",
+        "c4209b361a34576e22ab23dea10c80bdab85f6609c5dd6e7c8a761929cd290b8"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBoxProof.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBoxProof.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBoxProof.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBoxProof.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentBoxProof.ir"
+        ]
+      ],
+      "native_receipt_sha256": "52dbe57d6eae6848777784179a6698d25a76fce267759af445b2f37425e13a97",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentResidualGap": "6a69a19a7377819134feeaddcffc33cc0e05a0cfa7c552affad933f592f8b3d0"
+      },
+      "time": "wall=3.15 peak_KiB=1715936 exit=0",
+      "log_sha256": "a2a13670ff410c5c0f7eb334faf4632e8c57c4d02f0178d9b0d2d1f8a50c621e"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentProposalError": {
+      "source_sha256": "bf14159efa84e63cf14d8f10e22f78169b0179f9896486a8b4a208d2395fa783",
+      "setup_sha256": "13d1aa251f8e674e8d01a2598b0df96c76be0a6d08da3c04819d6838c2a98dc6",
+      "object_sha256": [
+        "c82604eea59614fe53beab74f3b266329560eecd15e7d2d4efd26578d2b13d69",
+        "cbf8f8de3f146945666553bc422496497cd57997280d997ccc4102b8e218d3bc",
+        "b95c45d00f41182e2e2eed52bb3b6763e7effd276ff6c5825e1c11982ee916f1",
+        "b5fc5bf9ae8cc2a160ac3ae190a54ef81deae5ddef98fd4307928f88a4c767ad",
+        "2ed5855ba1977ed21a78c6b52d4274f2a0e49e9a59c15a09aaa08fa8426a515f"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentProposalError.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentProposalError.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentProposalError.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentProposalError.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentProposalError.ir"
+        ]
+      ],
+      "native_receipt_sha256": "a6337afb9b822a0e1523b33143d4e2f5372886eb890a3cbedd910d1e43cd0eef",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentResidualGap": "6a69a19a7377819134feeaddcffc33cc0e05a0cfa7c552affad933f592f8b3d0",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBoxProof": "52dbe57d6eae6848777784179a6698d25a76fce267759af445b2f37425e13a97"
+      },
+      "time": "wall=2.98 peak_KiB=1711316 exit=0",
+      "log_sha256": "295572b8c023420432ef1a992d0e95bc0cead97fc89d3fdfce3796eaa4ca3899"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentErrors": {
+      "source_sha256": "f3491a217d1360add006d900ffb34b9c3564227c389920986c077fcfd57ecf89",
+      "setup_sha256": "a6d68920f9e2852c4c0e0936f010ab875c5f2f0e69b45a5ab4b25e863503d3fa",
+      "object_sha256": [
+        "e049dcc33a10f1d56fccd4caf9121d85af6d7665e2ca454501120d7d9ab70ec6",
+        "64ef3c36cc406c6e8cd9aabc387ddc8b7e23a793592e72d5179167483ec486aa",
+        "c1b322378bd1b935b34112e6ed8f866611ddf45cb89e0e44cf7fa31b03c23518",
+        "4a1ec6a153bd02be44c49823c158d81d2c3db7e59b6496f1992ed695f4e127b1",
+        "294b1c9a2d29b9522d3b6464b10305fbd53cb65e3fc30988a8f457e2622de455"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentErrors.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentErrors.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentErrors.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentErrors.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentErrors.ir"
+        ]
+      ],
+      "native_receipt_sha256": "4e78d4f1c5ece54f36a6b3d7ed5ed66e5839d6f654a89a26756cbf86ae3918af",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentBinding": "4b6fa50618c0cf4982cd65d9c7f99d9f02bf1fe167603946698ab5bef2f02bfb",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentStoredGap": "d5733fee70ed0eb2534343ed12f9bc554db8c5ae8b4da4b4cc736ab5f83d86a6",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentProposalError": "a6337afb9b822a0e1523b33143d4e2f5372886eb890a3cbedd910d1e43cd0eef"
+      },
+      "time": "wall=3.06 peak_KiB=1715584 exit=0",
+      "log_sha256": "06892f865fd7ad1c74ed3fd3ad5c742738185684415189c23d7571c22930b09b"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Tangent": {
+      "source_sha256": "7069d703875fcde79342363319dd93f4d6a2e22e81f208a975054643eb9de66e",
+      "setup_sha256": "c58036b61c11d491aa22cf0f8ece1da25c539bdd5ebd999619b1f96d2e9bd954",
+      "object_sha256": [
+        "463953bf3c226c35fa30e20f633ef207709ac12134035d9991cd2bb27c10e2a6",
+        "594acc5dde5dc855bacd942cdaf3140e0c00deb0c234b06987810959dcc8e754",
+        "0f2c30761938afa3df58c231665ddc2acbaf60b820af6237d3260f8ec3e45bfc",
+        "bca05cb94a0176bf5ba5782c9d95d9e22c8a562c8445f5039c56e58772c95708",
+        "16b233a04f614c5460e209ae0d3aeb6ab5ef893b1720cf4046479faa4dc30ffb"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Tangent.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Tangent.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Tangent.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Tangent.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Tangent.ir"
+        ]
+      ],
+      "native_receipt_sha256": "e13d9f9a0f328736faf0af6f02637a6a5a8f101791331db1f5ac779597869741",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentErrors": "4e78d4f1c5ece54f36a6b3d7ed5ed66e5839d6f654a89a26756cbf86ae3918af"
+      },
+      "time": "wall=3.75 peak_KiB=1705216 exit=0",
+      "log_sha256": "9155f995a45417de1152d330aa5cba7197de4e8b090caf3402d9673898ce7b19"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticDataNumeric": {
+      "source_sha256": "94155353f5c588701c377e0a4dec2b8022baac4056c5a3713c6972c9fb328596",
+      "setup_sha256": "6e3b309dacf63b0467404c8494b2566a8443ab9c33f51214b51832de8c7657cc",
+      "object_sha256": [
+        "8921c10650aeedb646fc87fff36068cf8133fe4132919bff89f5c4ea6b559ad1",
+        "2cf92b5320915d728eeb9def6a3b6a2a50a3de2915ed919aa65df1693b7396ea",
+        "c78bd1a79c216144762ca7cba322d047d63e72119807924c2815daf7b2d49082",
+        "1de57bf407be448a06e4e723ccea651d477e559ba8f7bb24c64a594b6f28cfb5",
+        "a7b8372c6fed3e4261010fd8b57d5f1b27c2ccf0380a7c0945a5f28bac3a68ae"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticDataNumeric.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticDataNumeric.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticDataNumeric.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticDataNumeric.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticDataNumeric.ir"
+        ]
+      ],
+      "native_receipt_sha256": "ade73dd4152967fa8889ab21331fb421a737e0f5683366725a64a3c0506d3166",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Tangent": "e13d9f9a0f328736faf0af6f02637a6a5a8f101791331db1f5ac779597869741"
+      },
+      "time": "wall=81.34 peak_KiB=2657204 exit=0",
+      "log_sha256": "97edc9d232f5aac8d8518cc4b24390dbfa82594dce1e7f0ff50a9d6e9ae0e864"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticData": {
+      "source_sha256": "067f2d4438293e9313803fa4ecdd6d6a51a0e7d68a5fe13014a0965c653f9342",
+      "setup_sha256": "fe1dbf7d4d4f227f10b68b78a9442792b8c90171f2debcab53ec6b3ac89ab54a",
+      "object_sha256": [
+        "c0d89c64d9f43d45e3da33fb0156c769f93e9bd3a8d99637f21cd7ce62b71b97",
+        "6b0b003a46e1dc37bf8af4784eaee377397374b3a3b08446ac40cbbec2459e08",
+        "353895f8eca56274dafcf614b5afdefaaed8e83caca37f0ea3cb5dccf440fc3c",
+        "c633d6afe13b5f2485a5b97ee4f802583fed15e4aa4dee6b1402116596a2330d",
+        "8dc8f92562c266ebdb3fc1b77f9b1626c78f72437376284a6ae21aa2660a7e9c"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "c82d7027849a071bc80df00c324d4f8d8d5e3d79b392606ae1c8bb9831d04aba",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticDataNumeric": "ade73dd4152967fa8889ab21331fb421a737e0f5683366725a64a3c0506d3166"
+      },
+      "time": "wall=3.98 peak_KiB=1717344 exit=0",
+      "log_sha256": "97edc9d232f5aac8d8518cc4b24390dbfa82594dce1e7f0ff50a9d6e9ae0e864"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticResidual": {
+      "source_sha256": "754488e95cac35780111f5c007fbd19b794989668d18cf97d6883699df539a5a",
+      "setup_sha256": "115f10c0d4e89d43a2100707c2543f4a18655be170f9accce7c48216aad0a1cd",
+      "object_sha256": [
+        "4649552330c025e3de2a2dd796777708f0ef1d0f75bf8bef4633fdcaef76fe03",
+        "5cacf5dfc7403f8c1eefba5953a92e6909713206eea07c6537b9dc4c7c6eb368",
+        "3a00a65393b7bd579fdbfb7085bae6bd7280072eebd7ae82c2d1648c472fb687",
+        "9df02a528a5b59b08a71ce2821c419db7a142589bee79ddd0e23577d056e77bd",
+        "c4078291fd136686835dba6b799880de1c0ee9666a2c6fa479e9a98398e3acce"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticResidual.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticResidual.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticResidual.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticResidual.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001QuadraticResidual.ir"
+        ]
+      ],
+      "native_receipt_sha256": "78d42aaff0d6a2300b6cd1b09a8f1ad95adf9af04bb33cb71ea19b3b7a981e7f",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticData": "c82d7027849a071bc80df00c324d4f8d8d5e3d79b392606ae1c8bb9831d04aba"
+      },
+      "time": "wall=11.22 peak_KiB=2148512 exit=0",
+      "log_sha256": "b667b66cdf4b7c3473a0472f289c531e426251b8d4bd9bb05ac918e4d0ef07ac"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentSpectral": {
+      "source_sha256": "ccb7731bcfcd6c6faf80c5022dc78f67d54e301d8607d75cebda12e40dff735e",
+      "setup_sha256": "9ff288452b64cff10a099feda21d73ee54c6474d40edac259201f3f147d4262a",
+      "object_sha256": [
+        "22fcb0948090d553faf20bb8792d0e3db404bc4aa09a626352c14bb777a7d07f",
+        "efd52822e3ab594d08991a8c202a4f26792807a7fcc730395da8d731b7383eab",
+        "9bb14be117d38406f77fb320a1b4dcd4b0c3f1df0772c966cdb5b34b20cc27d7",
+        "720decd2938a7c720f26ad4031d4c0530b7f29bc54c676d28c118cbd64032344",
+        "05f2baa682a25091bbe76df9cbcebfbff1f074d417489fad594aebe153a25f0e"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentSpectral.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentSpectral.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentSpectral.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentSpectral.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TangentSpectral.ir"
+        ]
+      ],
+      "native_receipt_sha256": "23183dd1f9b2b2cdfb53816f81146cb4a5da5254f257c56ebd36574aead52597",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Tangent": "e13d9f9a0f328736faf0af6f02637a6a5a8f101791331db1f5ac779597869741"
+      },
+      "time": "wall=7.30 peak_KiB=1779508 exit=0",
+      "log_sha256": "01a4597ca7c575397032322a6ca40bec3c68bd37fd032cef29bd6335058483a5"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TrueQuadratic": {
+      "source_sha256": "3b18d4651503aa8ee4900d95e3b02cb3ef4006c35814aa77aebd0a5ae0aa8ae6",
+      "setup_sha256": "9520a6f7fe5da6208bcc480689cce0fb0af224d74344732e45906558a14d940f",
+      "object_sha256": [
+        "696cd5fc620104aadb35bb1423361c622246ac742da8e0653d714940ed7dd5a1",
+        "140308b03d3fb9317f4e3142e8d9bd7e975d1f199940476703419b851c3906b6",
+        "d24919cb279f186466217599c2d489ea783bb335b4c2786ef883358db570c2a2",
+        "bb819553eb7d4ae685c7294d1fa554e40d79253c67cb13190c8e6ab43270ca2d",
+        "622a7735f2a3b018bd4912738b84da0426f3b6e7dda318df9a3c1c2bd9397c83"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TrueQuadratic.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TrueQuadratic.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TrueQuadratic.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TrueQuadratic.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001TrueQuadratic.ir"
+        ]
+      ],
+      "native_receipt_sha256": "d4e0407dbb0d5a23315ca10cafe9edc0857b64cc97d741a4c62a777f916595a0",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticResidual": "78d42aaff0d6a2300b6cd1b09a8f1ad95adf9af04bb33cb71ea19b3b7a981e7f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentSpectral": "23183dd1f9b2b2cdfb53816f81146cb4a5da5254f257c56ebd36574aead52597"
+      },
+      "time": "wall=5.26 peak_KiB=1732916 exit=0",
+      "log_sha256": "435a7624ae38d171565169648fd46864e5c7077bdd7c5e3d20c1c3bee1bc3093"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectionCancellation": {
+      "source_sha256": "a8fc3cf601662d7aa3a68d831811397b57a3f8dbc60950a5b0a33d711e619e9b",
+      "setup_sha256": "bd49cf209cdf75c221eef3897065e2ff32b6ee0a76a892d1535c18a914da8ffe",
+      "object_sha256": [
+        "5cc6238f5e5d0b4bd7c20a59b2635700e1bedd6f7e42ce5da7279085db886bac",
+        "5e8f19c39992ed811e5337caedb011cce5c661290bec9e42e1114c90e3c43f3d",
+        "91dcf2663d1880288387293de6819b90074f5671a8e3c79f6fb8465ba34bba08",
+        "1bd23fc04643da13832e9ef3fb98facb5b030e795a50406e2d2e5b251384221d",
+        "629d7ee31eb84faa3a708b4df2c107df03ea48a675b06a5387173206c5b0f5d8"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectionCancellation.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectionCancellation.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectionCancellation.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectionCancellation.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectionCancellation.ir"
+        ]
+      ],
+      "native_receipt_sha256": "4b58eae87de090fb7aa44dae1b788d9e273dba1efa9af5d57499eb30da524e1a",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TrueQuadratic": "d4e0407dbb0d5a23315ca10cafe9edc0857b64cc97d741a4c62a777f916595a0"
+      },
+      "time": "wall=3.46 peak_KiB=1710608 exit=0",
+      "log_sha256": "7955fd9da37ccc66ccc728356219f10d3d27675ce8fb033d210db014e3680ccb"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramRawThird": {
+      "source_sha256": "4cd286859efe6378ef92e8098b1bd4297daf3e41bb7fdefff9733c90b3668afd",
+      "setup_sha256": "807b60c89973cc4fca7a6af0ec22d6472a140c48e6255240d441a9abc4235551",
+      "object_sha256": [
+        "8e6169cb901ae14ebc6081167cb9d92f7646d551120bba3cb0747d133ad127b6",
+        "3fcd253f03c8d9191e06d9bc844b9faa874789da255c578acdd4f63bcbcfa304",
+        "874de420b170e48afa6ecaae8cf10b9ec8987b4369b618a7b9fd5644fc428a03",
+        "1876a2835a35cd1da2c0b9734d8f63849c505fce1b6e9c2a8b6d2de9cd7907ae",
+        "3c2bc340a8bf2f073f19b3ed0d2c2968d0e1834be0569bf12bfa68e320264495"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramRawThird.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramRawThird.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramRawThird.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramRawThird.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramRawThird.ir"
+        ]
+      ],
+      "native_receipt_sha256": "d919e6a9072be853d0a59f9ed84c8045303e72e911bc6d92d64fc3e26eacdead",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=50.72 peak_KiB=1900248 exit=0",
+      "log_sha256": "2e75fea66c31f1a07210a76f42fa382f504a3bdf52071446a23e3b65665f7da5"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": {
+      "source_sha256": "66153f4d3239290ec67ac4f6e27e70857aef234981878cf01fb7658f943c83c6",
+      "setup_sha256": "f7c000e9abbe41fb79bc3da597b4e1087f1b9f48d7e5138a31a700118d3dbb13",
+      "object_sha256": [
+        "af403f49da740d5e47f1c2845f917493c2f9ab3aee137abe1b5488063df1bb95",
+        "37441ae82dc9a61147cb83c63500543731fbb8b0afc64a6ae2f6a9b994890145",
+        "86b6f0806e9e1264978e70b41393cfee0fa0eb6d12d2e21c966492c8a95448a4",
+        "6f1c14d8f2cc1b6873ff2b598e1344ffec509801e28fc956dddfd0af40df832f",
+        "e9de0b559348033c71948a21fabc9aafbb2f8fa7c2fc8e8b0e7cdcfe89b5c546"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticData": "c82d7027849a071bc80df00c324d4f8d8d5e3d79b392606ae1c8bb9831d04aba",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramRawThird": "d919e6a9072be853d0a59f9ed84c8045303e72e911bc6d92d64fc3e26eacdead"
+      },
+      "time": "wall=6.41 peak_KiB=1768032 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck00": {
+      "source_sha256": "2b2ee5b77743966e5cd5e3be7f37c7d220189201fc170d3ea4862309d23254e9",
+      "setup_sha256": "53731bfcdcf6aa01c14e20f3fdc883c1031a459c885f536224425baeb91ba2cd",
+      "object_sha256": [
+        "bdfbc0da429a457bf1a954611dfeb87a3ac598112a391ffb5016a2ba41d784f1",
+        "ed51b3dc816268c94f12c97e0a5444d71c653ed5cf4f3bec446c822ee91225da",
+        "d2a21af792bed33b7948caebe9bf34366a8a56d4e068bd3830a5698bae2ff101",
+        "13fd678b25c6b8bf68ac39794469b7257d20ab0fab9ef1147a56eee8a507f4c9",
+        "96a8e6b0a4b544f34689bf78f5717b92c5e4c990914eaef81f1dc5b6cd43f229"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck00.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck00.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck00.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck00.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck00.ir"
+        ]
+      ],
+      "native_receipt_sha256": "cd3fcf0e7782ac798c6289b12afee3ea0a627efef7a0622941ef4d11c443948c",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=37.40 peak_KiB=2523104 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck03": {
+      "source_sha256": "d5aef8f17774a84cebfe38c3b91c5f7c2b25f287fe6baaf30f8f2fdf0a64aa31",
+      "setup_sha256": "2ba6a40e2e06f9f7cccd0039b843acc9ef76e23e2de9ad8b12c878fc657de951",
+      "object_sha256": [
+        "79da0660882bd599dad3c1f73dfee5e5d02735eb16d8eb0ee732acb6915fc5a2",
+        "c05156d3026923c029271777d6023115db80daefe69fa7b8779c663a5a49ab23",
+        "bfdfb6744643db613ead2bd49abbe46a8b31e7def5cadb558dad8eeb4a44b504",
+        "1aa03697602c09fa794289bc6c9eb5bca1faed8f647b74d3e3e310f01e2e8cae",
+        "9a080fd647bf4449ef039d4b2f5df2f430b658922526fdcc69fa9663ce21f42d"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck03.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck03.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck03.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck03.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck03.ir"
+        ]
+      ],
+      "native_receipt_sha256": "758ace3af2c6a12d2b2adb6fdf12377981cd7883c7873fbce8533262033bf7e4",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=48.70 peak_KiB=2585064 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck06": {
+      "source_sha256": "b5a1247a50d3879f784b0f0e5140bc08deed9059ae1cf1e3246dc32c0cb13ef3",
+      "setup_sha256": "9a8479fb8dcf937a8a7869687a6011d2b8f44ace3fa136d8c4469256787a078a",
+      "object_sha256": [
+        "79bbf29573c431352d4d9a632fcc1440d9599a6af5708f01d0cedc738e729dad",
+        "6db70fc54c598f9b78a627ba5b17a664527b2be1387152b594563eb8f86930cc",
+        "953271a451a1f0579562355390084b35e7b75274f8bee61c6191a27b8cf764af",
+        "9844de6646fccb74ba550aa46338504edc3e2fc6f4d674e5320097e8e9828335",
+        "f19b9bdac35380e1829dc9d474ed3701f6a0715d91781aa00d5ab7d38177400d"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck06.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck06.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck06.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck06.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck06.ir"
+        ]
+      ],
+      "native_receipt_sha256": "7c41fd49400d4e8ef685c71a11dad72fa41fc3a339aa474be8d8fa0ed5902760",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=45.07 peak_KiB=2626768 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck09": {
+      "source_sha256": "a19f96f02cc1f941d33f2a780d18b7cacbc70d91a0e106bfc4f566fc85434c24",
+      "setup_sha256": "4506136ef3f120e5e4583a2e54b02e2154e51157de8054aba085978e065b70db",
+      "object_sha256": [
+        "0603c5bb8e70149dad6dba913392baffc57bd68b235489d5346322d629ec3184",
+        "d7430518bfafe1e32d10172c61c65fb5ed47ed181700873dd0ec75557364dc7e",
+        "be78fef6aa6f30ef11a9915270ad51c55c936c5d8a3bad2c33b65f88af29b54d",
+        "e8cbb29c9b0a344c6be4a95681808f6e5e4bdad458921df51f74e3ffc2f4f8c2",
+        "d88731df4cf4b55c710e7bf0f0bda42f74839b225e130c39c5ac5ce4ec2fd3f2"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck09.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck09.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck09.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck09.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck09.ir"
+        ]
+      ],
+      "native_receipt_sha256": "0408dc008d583ec8662f981388a0dcbff9f0029513e1aed8499b3ee466bc949e",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=53.36 peak_KiB=2677812 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck12": {
+      "source_sha256": "599387a41d3bcec9c5d2f8f91e79e09a313784572ba1b3790fa320b633752415",
+      "setup_sha256": "f4119e0551e8142258146ba04eaaeb37e122662c680d69733ea4efc35217b8f9",
+      "object_sha256": [
+        "f37552b47baeb9d867de737b41b7d754ad1d6a4b39c7c6a574812b429c524ece",
+        "814ade55f6ed621838e9b30d493536d1339e0421adeeb7f88347c222678cad9d",
+        "ba4aeaba7f3f590c96a4009a090efe64c79580278894bd2a1c006decb6902fb0",
+        "ad5583edd82c955d24565cb76a410d9fb6b35e716968d9b94e0a7a153e97c9bc",
+        "350dfcc9c9c479116e4293d999b2b93f06f0ce92c0970170fbd603fe371add04"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck12.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck12.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck12.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck12.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck12.ir"
+        ]
+      ],
+      "native_receipt_sha256": "0f8d5d15b8ad70bbc9450294ccf008030cd84c32f0d48846d5ff66aecb57cdb3",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=57.72 peak_KiB=2741192 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck15": {
+      "source_sha256": "1b0227bfc66736e5eca6b2d5192f4952982cbd813896760748e7dbfb71ac5478",
+      "setup_sha256": "5061656c5c3df578a57a9bf87e5502c611c125d9a061047a37f6c5272a85badd",
+      "object_sha256": [
+        "022899edf573537b22ee50ce771887fbcfad3f9dfb73931121c5f1c5d9c1d281",
+        "620adb6beaf518101f434821e881161f2bcb6a734c87f2dd436884503c005503",
+        "f9d0369a9251eb0531a233260426a418cb8badd78fa2d8f24f2e08368c3a7c7f",
+        "9bf91d73c587c203d8287cf0ffa960d9db1f528d5f218f51a7f5a89b0924085c",
+        "8c016a125bbc9cd6d2e12e733fba1cc3978bf0330541c40e5698fb8a4bfc16df"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck15.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck15.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck15.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck15.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck15.ir"
+        ]
+      ],
+      "native_receipt_sha256": "71624998ff1c0850d11eafe8798ed3b61a38728a2430ef2176932b9aaddeeffd",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=46.01 peak_KiB=2540368 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck18": {
+      "source_sha256": "18bfe1b8c167387010216f09a48a14df9739e46e8f5ee09ebc1eb2ba27d45ba8",
+      "setup_sha256": "7108cdf04d9614891be60a2406a80e621c257a26b874d76aeae271d0d3f7efcb",
+      "object_sha256": [
+        "6eb74d9105785b72661b533f40e39704ca2fb1081c6258873c8950fdf4e04bd2",
+        "29ba1bff44e1bcdb54cc31efa65a814828bd6496d58a545c14ecc13484d34a97",
+        "848836bb86f8b71f88b610815bc14e18923bb33c7f843708cf11565d2c9cb775",
+        "62b212f11521c5ed61af05ab6a3b7d0d7808c3c1c442bb0a524b8d1c0eba8dc3",
+        "5c2de2c6d412c88644d85c705cd9702d9fabf5733895d30d5a88738504487c06"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck18.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck18.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck18.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck18.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck18.ir"
+        ]
+      ],
+      "native_receipt_sha256": "7b15b5a7a9f03cbb129c95b50306e42f0e18c19b84eb3b0b9d8b841967b962ba",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=50.40 peak_KiB=2592156 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck21": {
+      "source_sha256": "5c0365beeb1f8a010d7000336eda11be5f120f0a472b256cd543aa67c6d61216",
+      "setup_sha256": "eccbb15c35c74cb39200aa9e2e65138d9da445e9927afc41b55cec96df864c0c",
+      "object_sha256": [
+        "74d72101ef6a5e054e3543c68ec0ba636eb083e9f106105149f52b6ab6ee5982",
+        "a2d3c99cb02e26a60902f2bfda698fdef3d53b55a3fce3db737bfcbb85418990",
+        "22801565aa70c736354522901d058a59fb0607f8373e6cc46480eef1e33fceed",
+        "ea054799b3774db66eb8d0e0572fb28d6fe6a0116f2c8babe0573f141058aadb",
+        "b31b9a66b9cbf0eedd8a74d73ec0fb38309b06e626eee10255abf98ae1b61401"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck21.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck21.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck21.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck21.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck21.ir"
+        ]
+      ],
+      "native_receipt_sha256": "0a147adf67d3655f080eb992b6704abe784ef285f3491b1bf7ae5543f159ba63",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=55.12 peak_KiB=2628860 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck24": {
+      "source_sha256": "d273966818890be29e57a9a6269ee8940bbd26d76d4cb92df16d78b9716f0823",
+      "setup_sha256": "1acdfb91eb0ff97d723ddd2f068da929b3ebeed1ba993c3300cd2de4b2044142",
+      "object_sha256": [
+        "a71fd264d806ce082ebb0fd02ad542850f3eb771f86db3463527cd8d19b41a7e",
+        "98535d7e43677313d33d9fa84b3d95e7ee849c9c42fefd06d90662f3b8007727",
+        "5c0db59614cc588fb53252ba51e06b7577980c4d2d2ab30e873a75d03aac99b9",
+        "8679cfb2e0b5dfc8f53b9e17c8dd04db577a14b726e19658eefe0a2336c84026",
+        "7ba01439485b540deedf1892e9698b88719786b1ba19beec35150eff0ebbb831"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck24.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck24.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck24.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck24.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck24.ir"
+        ]
+      ],
+      "native_receipt_sha256": "4167ce285dece11bdcaf792632df46e1c804f6a64ef92227bbaa5437bd0df8b9",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=53.95 peak_KiB=2690448 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck27": {
+      "source_sha256": "10cc74c63d9e233537e7b4449e502662ee4782009b691f767b591c8d2326cc11",
+      "setup_sha256": "53a19d3f1ba9fc482504972b5c255911feb3f2545341a5bf023af5ba3e0f19a4",
+      "object_sha256": [
+        "ad3f4c1bc2b14d73b78e45742c760dfe4768d42f7b6736a7934795d39c9dd2de",
+        "d15d2a48b32f745f2cc55d10f2964f0398432b6dd1f06b996bd6887d0a76bd62",
+        "1bdff243e74855afb0145f588fc7b4252ea699d3b5678328157c5fada69199e0",
+        "f96a166e863eee5440c46966ffb577d00262b94b2cd8dac1627c17052a4a910a",
+        "98f87dc6bcc8cf351dd36e25d5576d3378096a9685993d3f1ddf4b6e0fb297c0"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck27.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck27.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck27.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck27.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdCheck27.ir"
+        ]
+      ],
+      "native_receipt_sha256": "3e4113422be04b1c68e981ad74fa55abaaaf8c55de50522f134309afce3732ee",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdData": "b745641d4f980d14686b1625b37954086e6cd0e7e1d199c66faaae5a7d49ecec"
+      },
+      "time": "wall=57.79 peak_KiB=2756552 exit=0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdChecks": {
+      "source_sha256": "cbacf6adb70c94e6c4216b7f64c7f7a3e93f2eee40fa849004037a20d8db4dae",
+      "setup_sha256": "bc9dcede12d702b2db61dc121a596d7dc1335d9ea38b9fd29eb8f3c119115138",
+      "object_sha256": [
+        "1808f89d0f89fc09f0076bdbe28d57159050dc75807afaf489e4ee43492fa8c4",
+        "fd2374a057dadd5e13dbef798aa24c65e938753520303e54f751e29b6e7f027d",
+        "c179df6478bf0c000f9e26454d3fb397b3eb2c6630b322e32ec5cb171d7db0ce",
+        "4fe2bf4f1652b0f8adcaa6f75d7199c76ced959e71db33674f813542d60d9cf8",
+        "94bd968ec15ba558b3b039652d78a47896087ffd6432919d1a20f5a3abf5bc31"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdChecks.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdChecks.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdChecks.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdChecks.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdChecks.ir"
+        ]
+      ],
+      "native_receipt_sha256": "cbd9f4a9fe9025a16ff77eaaa208f15ffcea801c4daa467db0cb93969d49ab16",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck00": "cd3fcf0e7782ac798c6289b12afee3ea0a627efef7a0622941ef4d11c443948c",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck03": "758ace3af2c6a12d2b2adb6fdf12377981cd7883c7873fbce8533262033bf7e4",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck06": "7c41fd49400d4e8ef685c71a11dad72fa41fc3a339aa474be8d8fa0ed5902760",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck09": "0408dc008d583ec8662f981388a0dcbff9f0029513e1aed8499b3ee466bc949e",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck12": "0f8d5d15b8ad70bbc9450294ccf008030cd84c32f0d48846d5ff66aecb57cdb3",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck15": "71624998ff1c0850d11eafe8798ed3b61a38728a2430ef2176932b9aaddeeffd",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck18": "7b15b5a7a9f03cbb129c95b50306e42f0e18c19b84eb3b0b9d8b841967b962ba",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck21": "0a147adf67d3655f080eb992b6704abe784ef285f3491b1bf7ae5543f159ba63",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck24": "4167ce285dece11bdcaf792632df46e1c804f6a64ef92227bbaa5437bd0df8b9",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdCheck27": "3e4113422be04b1c68e981ad74fa55abaaaf8c55de50522f134309afce3732ee"
+      },
+      "time": "wall=31.45 peak_KiB=3066712 exit=0",
+      "log_sha256": "5fcbe35f344f79d78b150643df9f2f8b9b1df8c90da6231e43ee482cb76645e3"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramProjectedThird": {
+      "source_sha256": "c372e7d3805ebd3f09fb2e44839c3c6a3759ff4a8bf675544476acb411b5749d",
+      "setup_sha256": "36948687a62722cda7198dfead2d8cab87f24bbe9ffa52dffbbc632f605191da",
+      "object_sha256": [
+        "3f953818307b6ade400ba69abcc395066aedefac17b4a79c4be3e599fc58e718",
+        "9da41de773c33910fcfd78b8f1f9908734aa79b14f62cceadbd7ff7435deb889",
+        "539d796def4ad5f603b358d1980e19f696d10be111d4ba7450db0018b4f35922",
+        "f5db96f4c4c7108f6479cc8fb30201cd4b9c12ad400a332c760fa51454c4efec",
+        "bc75ed8c11b5bc8c8c9c4029dfa95edbc5c485eb958fead3edd6421f229386cb"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramProjectedThird.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramProjectedThird.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramProjectedThird.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramProjectedThird.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ListGramProjectedThird.ir"
+        ]
+      ],
+      "native_receipt_sha256": "3190a6d5bced2bc1e5d4c47a85b62a6e184d87464a1e583d89cfd1dc5ba3dd24",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {},
+      "time": "wall=30.98 peak_KiB=1804956 exit=0",
+      "log_sha256": "8dde3560c58eff484b0de7e488c82076264981534e63bd369f5d1c12a0ad1983"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductThirdData": {
+      "source_sha256": "bb1650434da170e779ef846d84a49a5f422bb55686822b709fb1a803cdcc6363",
+      "setup_sha256": "408346607f6b496f664744f3ab7254d8a15fd7ef013e24ded75ef5fae7eccbfd",
+      "object_sha256": [
+        "5af834fe8833659f3bfca495c4fc3640fb80107e45c82d08c3e31dcd0e2ef74d",
+        "3fa9e5dadd4be2f1a78b2b9625bc25ac27a57492b8753982710d3bc67d1b7ba3",
+        "5edda2b0bba618b05ac8a254eece4b5396d63c072a1942aff7d0d9d9ac9bed25",
+        "1af45e40e63e0b09d25c357fa86cc5e991e614572d90163c691a0311a356a50b",
+        "d47d73c00bfed33bfad04295ccb8cbd90e8828a1ada0d22e2d3786807417978c"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThirdData.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThirdData.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThirdData.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThirdData.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThirdData.ir"
+        ]
+      ],
+      "native_receipt_sha256": "daaf8f05a022e9816c7ef76a782bbd15f9c2337f9040023a9bef9bea707a863a",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedLeftExact": "79ec586a8b8da7fa0299c36e47c6eba3b4ba15a15ccd8428cab8e6cf364e3246",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramRawThird": "d919e6a9072be853d0a59f9ed84c8045303e72e911bc6d92d64fc3e26eacdead",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ListGramProjectedThird": "3190a6d5bced2bc1e5d4c47a85b62a6e184d87464a1e583d89cfd1dc5ba3dd24"
+      },
+      "time": "wall=44.28 peak_KiB=1855584 exit=0",
+      "log_sha256": "4f1207a3f30dc7a91f44f207fc8315a6e73810cdf26031a9afe080889cea0a43"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductThird": {
+      "source_sha256": "0db4b782694133dda018f07aa07dbaed399bd65347302728b83611e2e9075cba",
+      "setup_sha256": "9aeec000d4f1ab545c6ce28f5d8c83eb05a42bfdef0b3b4914a0848aa65d3676",
+      "object_sha256": [
+        "ab9c5db0480e9f9bf20ab702ac713142132b86be8785db0e78599e70bd82105c",
+        "cff983e531f2e46ecfb82a4c7566f4bb4bb6fbe9c69bc7600916723113846631",
+        "5f68b6869429b122db89975de161dbd11895b6b566db61d4111d9b6a1d5fed6b",
+        "f60e96524eede172f30867a06e0d05bc6412cedd23e03952ace083ad5467d97d",
+        "1c445241cc74f27a511277338574e1676c566bf903719ba103861cf404bc7021"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThird.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThird.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThird.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThird.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001ProjectedProductThird.ir"
+        ]
+      ],
+      "native_receipt_sha256": "2536488c4d721c4dc7e10fbf0b22827d7d2908b3e759a26a066b8104293aaa65",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductThirdData": "daaf8f05a022e9816c7ef76a782bbd15f9c2337f9040023a9bef9bea707a863a"
+      },
+      "time": "wall=4.64 peak_KiB=1675812 exit=0",
+      "log_sha256": "c920b760af2174fe634fd5e116f319d622d04cedecac706485556ddb161bd35e"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdBound": {
+      "source_sha256": "5164e011f34f2bef31f27f1c4ef6032637329db9f89bab920149e500b9240782",
+      "setup_sha256": "4849c5904d33baf5e4fb359507544c85c06dd8bb8060b504f16cd77658cb51cc",
+      "object_sha256": [
+        "f06641b77f948852a7dd91012bb78972dcf6524cc5b3c14247215240e94a89d5",
+        "1f194336aec63f3ad091202c40452e0d532dedd7bd814497dd276c98c8fddf49",
+        "f60fbaa398135995cf479ba78ede36bff7b1b612a02bdc65367938a19bfea318",
+        "4798346164c7e1b93d12c5b052056c2b0676f08e4f6905cfee4a619eac48df44",
+        "ed295ff61b40162ff5bbeab2a877a011240b11a2126923f13b202428d1c21325"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdBound.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdBound.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdBound.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdBound.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdBound.ir"
+        ]
+      ],
+      "native_receipt_sha256": "d8746b0146922751e6a676dc02b51d4cf8d7bb113d7820d14a2a4d7d36f738bf",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdChecks": "cbd9f4a9fe9025a16ff77eaaa208f15ffcea801c4daa467db0cb93969d49ab16",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001QuadraticResidual": "78d42aaff0d6a2300b6cd1b09a8f1ad95adf9af04bb33cb71ea19b3b7a981e7f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001PhysicalJacobian": "e090085d2740fdbe885acfe0b476bc89f5841cf845bd71ffb19863bf62de1557",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectedProductThird": "2536488c4d721c4dc7e10fbf0b22827d7d2908b3e759a26a066b8104293aaa65"
+      },
+      "time": "wall=5.78 peak_KiB=1720780 exit=0",
+      "log_sha256": "7d3d6c6b4f83b1fbf60caa1fb15622b18bedc8818591e4596f2e73401ba1647d"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdLine": {
+      "source_sha256": "1b19b4812588bfe5cf5dc021a3a1423bd198e12cfdd122932b53fb25645a8564",
+      "setup_sha256": "e11aa75385352ccaa6ecf6ccd6fc78c43447e0cf3137062302652aed868b5461",
+      "object_sha256": [
+        "2872f3d48a3ad72e42dd7c74776566f4ead12d9a6dbc0d004cb91d8855b60c03",
+        "20910fcc5e13630dc8ae4b2d9e8f9fdfcd266e209c0ca9ff6a2ee7c5f0447283",
+        "7b6aa6dcf4250531414be425c31c0de5aeb57f5eb281ee4543e52d954755fc21",
+        "b56d104b91422fb95c20a35bd04f50719a3299a491474f2af0a05a98c018347e",
+        "62f36b3d41425ecfaffaed6cfa68d6a783f2fc1a962b3a22b81c8aabec16c5ed"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdLine.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdLine.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdLine.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdLine.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001RawThirdLine.ir"
+        ]
+      ],
+      "native_receipt_sha256": "70c73f686688fd5890f4aa07409a9232d8044f4f51f17e86142e503e669a6750",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdBound": "d8746b0146922751e6a676dc02b51d4cf8d7bb113d7820d14a2a4d7d36f738bf"
+      },
+      "time": "wall=6.70 peak_KiB=1734604 exit=0",
+      "log_sha256": "b1275fd4474af7db9b399d513eef1342f5d5af752db0946b6254341533fdfbf5"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJetsThird": {
+      "source_sha256": "efec52f5fdef4545efecd3cfa0028e022ccea41a365fe12f7892eacff349d3cb",
+      "setup_sha256": "7a525d5cc3be274d4473cd763e0046eaec81f48d818d4983267a61f319d09290",
+      "object_sha256": [
+        "cc89ed91d3b16cf2602e0373e90939f84b068a1c0ef63afebcaa1052bde22477",
+        "d131d6b943ea8a9b1ed11df8c06f885804009ebd6a672a7888e1db3cc7520c4b",
+        "8228e41be4db1ffea5d7e92856b00481578ef9810785b12eb17f723d6577a472",
+        "ff84964b462016387db004b12db2b4a31444193b64865b1ce165f2901b301f4a",
+        "f585b34acaa9a24dc9d237849d37eab532de713a4a5c6ad8d898a90997dd634e"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJetsThird.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJetsThird.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJetsThird.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJetsThird.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJetsThird.ir"
+        ]
+      ],
+      "native_receipt_sha256": "4a0b31fd9c56be6ac27cffd502425c05e6040e74295659e91151319dd0507c70",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TrueQuadratic": "d4e0407dbb0d5a23315ca10cafe9edc0857b64cc97d741a4c62a777f916595a0",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001TangentSpectral": "23183dd1f9b2b2cdfb53816f81146cb4a5da5254f257c56ebd36574aead52597",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001RawThirdLine": "70c73f686688fd5890f4aa07409a9232d8044f4f51f17e86142e503e669a6750"
+      },
+      "time": "wall=5.46 peak_KiB=1725812 exit=0",
+      "log_sha256": "e591c0612b25c628fa48324b550a96010969947ac78619d55ca23c5f03e46a44"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJets": {
+      "source_sha256": "84e0638efcfbdd683fafabee1e7fd3457fdc73ad6903a2c87aa0f53ca3b651d1",
+      "setup_sha256": "6da65f5b150c5ade91c6399f28ba523d2d64b620771c4091a5f0574d15406267",
+      "object_sha256": [
+        "98f120f0122794db0423b14e13f942301a442fa09d418e85c59a0a4fe5950486",
+        "bcd816c4aa83ae1c189275178c8fba4f70842574b4ee27a353152fc38c74e278",
+        "a671e8c13281abb6b0e17a6e896596bf970b3104cd4a2340e077c765e097e73c",
+        "0a3fa4e4ceb753081ec8b188f3377759ab45a9a94cdb0e25a31811659ee182c2",
+        "80decd3f6c5ada3b2fc521a7b74b46f6a63f9cad0b648d8337bbd1679594fd0e"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJets.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJets.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJets.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJets.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001UnitJets.ir"
+        ]
+      ],
+      "native_receipt_sha256": "42320ffd7612c502b3d78c543392207de70e809603c10c5993a95400ab06f70c",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJetsThird": "4a0b31fd9c56be6ac27cffd502425c05e6040e74295659e91151319dd0507c70"
+      },
+      "time": "wall=7.82 peak_KiB=1727024 exit=0",
+      "log_sha256": "0b8a11c992b6cf13c91bfc76477da29e298c07bdda2ab6c9e40de50f1fdfa43b"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectBudget": {
+      "source_sha256": "60bbe22d600c79b1c58db1ab005f130b231c02ad9c28f106ba0101c5d659bd5a",
+      "setup_sha256": "d661f3c072f72ac74413f19d2cc24a06154a1bc17a38f272d5fc827849e19f61",
+      "object_sha256": [
+        "f594a718826e4d8eb1de52c3a267bb96a0eb84c7ad540d0b3ee674abf3cbeda1",
+        "475fc3815a9ad9293f9683cd157997a049d5474fdc0834bd5555ea481c378d7c",
+        "b40a9e3ced0c684fa49dc0804be8b141b6c15cb2124d6baa1a1639934c1a76df",
+        "c5fcfba14d4db6f911a76599807d94cf26a35abd515c34be166ab6fff51b229b",
+        "3ba803a31e8a100e8b38891b0d975e60f8d40d821174ae9d5c448f44247ee8e2"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectBudget.ir"
+        ]
+      ],
+      "native_receipt_sha256": "1f7e4605e795a5964732f6e7f823e70a84b9cefc18ddda649f35c701bad37a0f",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001SourceData": "86be8d509ab120bc25ff3181e45eeabf677bfccbbac3f9af5d290f87deacf51f"
+      },
+      "time": "wall=3.60 peak_KiB=1665440 exit=0",
+      "log_sha256": "3cb46aafafdf1f79970b074377f5ed1d533981b8136e0eb04aacffb12b05a625"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectEnvelope": {
+      "source_sha256": "4fd4cfc5ba815fd67203679729ab3d87a3aa809d1a9d16efbc0123a8d8fa96ee",
+      "setup_sha256": "26e5fb2a90b1eeb82e24c7cfaa67e42b6d9e4b54e953ca8e614f58793ca02793",
+      "object_sha256": [
+        "1d20667ea7433981daf5a20e0e9fdd018c1f5fbcd6c2cbcba18095a73137530a",
+        "c8a281b871869e4380a4ad12837e85c09536275f5a4eade82c2d1affa9569349",
+        "c7b6134214d077da7095da764b94ee5c4c1346dc959b8e62f4fe3e98f79dc5e4",
+        "acbce32f9bea9f514792bd59b6976182bb1b077d587fa8ad4f9d4f83d080c3cb",
+        "add33e051b965fd59745527c7f13c35d79a4536ba6a94f5568b68dd9cca4a1c6"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001DirectEnvelope.ir"
+        ]
+      ],
+      "native_receipt_sha256": "da590014fe9c9fe1b94b4ab3a3ef17205af7c6a9cf9752adfdcf421cfbc8da41",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3371498-b42a88c3.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001ProjectionCancellation": "4b58eae87de090fb7aa44dae1b788d9e273dba1efa9af5d57499eb30da524e1a",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001UnitJets": "42320ffd7612c502b3d78c543392207de70e809603c10c5993a95400ab06f70c",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectBudget": "1f7e4605e795a5964732f6e7f823e70a84b9cefc18ddda649f35c701bad37a0f"
+      },
+      "time": "wall=6.44 peak_KiB=1727136 exit=0",
+      "log_sha256": "a0fc051d8d16401c1a934052fd6e37ed1cfb05878929c72a16549969fbb3a0a6"
+    },
+    "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Strict": {
+      "source_sha256": "3c33bd94c7997cc0ee55d8c5adb17d5c6e02c32466b56a3b7f9c68bf49efb1ed",
+      "setup_sha256": "5d4c5aae1e82aa7e959eb06b10cb03883f4f9033bce14c763e466b490255bfbc",
+      "object_sha256": [
+        "1ece3976e428e9bffcc8f0f52e311508e533fb6ba90ab94cb50913bcb4830053",
+        "8487546bd53065ba2aca047a316305948d2eb5edf5ee4c21979b5eba6278f997",
+        "c1694c3ab072828306980abf095b097804165b99db0106c7052e54d165703abe",
+        "901194a3b4d7e3f8be1274c7bccf52bfe9f3f20a82f58d96ff6c31b708a11a1f",
+        "1428e405536756ee2f25d7db58a7ece186de9d7209d3843aa85c4985c5559cee"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean.server",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.olean.private"
+        ],
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.ir.sig",
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/QatlibOpenQuestions/OpenQuestions/MUB6/SeedAtlasSeed0001Strict.ir"
+        ]
+      ],
+      "native_receipt_sha256": "491b373c8045ad73e98eea48626d6f41be1dcf7bdc2a05d59ae63d3afd3f34c1",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3538828-a2bd22a1.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001SourceData": "86be8d509ab120bc25ff3181e45eeabf677bfccbbac3f9af5d290f87deacf51f"
+      },
+      "time": "wall=301.19 peak_KiB=3125696 exit=0",
+      "log_sha256": "f233c942ce2f1f57bcae6b4820d4b0724044466c93d21197cba8be593ea64b22"
+    },
+    "MUB6Joint.Seed0001C1": {
+      "source_sha256": "95acc2dc886377637f286dab0f9da64a3a47d5bc5bf1d2d6b80a02a5c17a8573",
+      "setup_sha256": "80e6d93da7953e7056af0032eb1bd8bd852c46c5d0f5d60348809a8a4d472663",
+      "object_sha256": [
+        "8baff4286fccb186ce0c3daf7e300ebc96d9a1a40f559249513a0ac17c804014"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/MUB6Joint/Seed0001C1.olean"
+        ]
+      ],
+      "native_receipt_sha256": "dd705d42ce7a8364ea0a3a71a2fc5cdb17fb8fe7089fa8f21a528c6d7cd94def",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3538828-a2bd22a1.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectEnvelope": "da590014fe9c9fe1b94b4ab3a3ef17205af7c6a9cf9752adfdcf421cfbc8da41",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001DirectBudget": "1f7e4605e795a5964732f6e7f823e70a84b9cefc18ddda649f35c701bad37a0f",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0001Strict": "491b373c8045ad73e98eea48626d6f41be1dcf7bdc2a05d59ae63d3afd3f34c1",
+        "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeedOneGerm": "b432bbdb141091c41eb8389a41657f1cfd32247bdbac8f1231345bcbe5d04b5c"
+      },
+      "time": "wall=476.56 peak_KiB=6868828 exit=0",
+      "log_sha256": "6ce6db5fc388cdc7ab748a037f43d2437d3844bee0f8d26ef8f214b327422a7a"
+    },
+    "MUB6Joint.Seed0001C1Audit": {
+      "source_sha256": "0df1fff6c6ce2c47971544a747284fc5c8c0d5a19e2eae1dd4da64e1c13b57f1",
+      "setup_sha256": "33290bf6dced85d31e52bec7f95c7fbbfd6dd503fa35b1f3d15f7ce7fd0c68d1",
+      "object_sha256": [
+        "bdaeda444019be2b8bedf0b62fe859a63166763698d569799daf48a8187bbd57"
+      ],
+      "actual_roles": [
+        [
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/MUB6Joint/Seed0001C1Audit.olean"
+        ]
+      ],
+      "native_receipt_sha256": "4f7262fbd11756e400ac45f19cf226b60650bef0990a6e5a7dadee52ef93765a",
+      "cgroup": {
+        "scope": "/user.slice/user-1002.slice/user@1002.service/qatlib.slice/qatlib-lean.slice/qatlib-exec-3538828-a2bd22a1.scope",
+        "cpu": "1",
+        "memory_bytes": 8589934592
+      },
+      "direct_receipts": {
+        "MUB6Joint.Seed0001C1": "dd705d42ce7a8364ea0a3a71a2fc5cdb17fb8fe7089fa8f21a528c6d7cd94def"
+      },
+      "time": "wall=9.52 peak_KiB=6970576 exit=0",
+      "log_sha256": "3c90177d360150011d300b23cf51ab8de6d11549d8ceb41bbb0562d97dcbce71"
+    }
+  },
+  "public_consumer_log": "'MUB6Joint.Seed0001C1Audit.source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "scope": "Seed 1 C1. The local-method, transfer, and global assembly are separate consumers."
+}

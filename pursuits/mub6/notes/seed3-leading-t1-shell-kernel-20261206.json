@@ -1,0 +1,84 @@
+{
+  "scope": "actual original Seed3 cap18/group6/target688 with original source shell and explicit target ChartMatches+LocalMethod",
+  "source_directory": "pursuits/mub6/formalization/seed3-leading-t1-20261206",
+  "modules": {
+    "MUB6Joint.Mixed.RoundedLeadingT1Seed3": {
+      "identity": {
+        "source_sha256": "b0dce50f2308e8c99e2c6aad9183902e51296991dc8503884eac472846dbf79c",
+        "setup_sha256": "8a00d9f3146b7a1b1bafb62c236742ebd4ee4e5f715c0a9120941c245c11e9ba",
+        "direct_hashes": {
+          "MUB6Joint.Mixed.RoundedLeadingT1": [
+            [
+              "8394ffe4c9ab97499d5741da0e0f3b917d8bd5e4ccba34f289b06667a24b644a"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "a49f8b2a9e84e4804001ad1dd9c7d4a88d9438e44167e8c4723785774ec9af8b",
+      "log": "",
+      "time": "wall=7.52 peak_KiB=2860212 exit=0\n"
+    },
+    "MUB6Joint.Mixed.Seed3LeadingT1": {
+      "identity": {
+        "source_sha256": "e70be73123eff487cf1e9ae33ab9dddf17e818281d71e1e68e6f90904c2a50b7",
+        "setup_sha256": "92beac9d3d04f0af2b118e43718840063a599c6e5d25099bdedf06c54c2dc03d",
+        "direct_hashes": {
+          "MUB6Joint.Mixed.RoundedLeadingT1Seed3": [
+            [
+              "a49f8b2a9e84e4804001ad1dd9c7d4a88d9438e44167e8c4723785774ec9af8b"
+            ]
+          ],
+          "MUB6Joint.Mixed.LeadingT1Cap": [
+            [
+              "0d39be85e74bae37669b55087d8a534977b1110d0875df76720b9ef7f4c03308"
+            ]
+          ],
+          "MUB6Joint.Mixed.PhysicalT0Semantic": [
+            [
+              "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4"
+            ]
+          ],
+          "MUB6Joint.Mixed.RecordFree": [
+            [
+              "fa21c8cb1fdf4bea71134a4462a8074fd9a2fd563505d0e15e50273ce78ad646"
+            ]
+          ],
+          "MUB6Joint.Mixed.SelectedTargets.SeedBatch0000": [
+            [
+              "81d3cb68f19d878d56fa20f115c472fc0e6887945c503b1b468fa78a6a66876f"
+            ]
+          ],
+          "MUB6Joint.Seed3CapHcover": [
+            [
+              "58faff17f979ed4502c8eced79dcdd55ad05be96bf979fba63d37b8604542157"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "3dd7a50b25e4e25ec21279f621d757277a84290dfb64781af6a958710155f8e5",
+      "log": "",
+      "time": "wall=342.96 peak_KiB=6756552 exit=0\n"
+    },
+    "MUB6Joint.Mixed.Seed3LeadingT1Shell": {
+      "identity": {
+        "source_sha256": "a00287e3d9bbf3e6aba08a8b4663e3b64c1dd49a4f6c5a1a1ba73d11713f8488",
+        "setup_sha256": "3cc82a9ddc10ca8283f328989e211fdd5f7eb900a6bad642cb7eb6166906043f",
+        "direct_hashes": {
+          "MUB6Joint.Mixed.Seed3LeadingT1": [
+            [
+              "3dd7a50b25e4e25ec21279f621d757277a84290dfb64781af6a958710155f8e5"
+            ]
+          ],
+          "MUB6Joint.Mixed.Seed3T0Boundary": [
+            [
+              "e078ff0b0940c83d253ec1feb210a6e91c87a1031d26b60ec720aad4c310b5a1"
+            ]
+          ]
+        }
+      },
+      "object_sha256": "91384bae632ab2e70f8623a14054f266dc0404f6317af60a1c8b2fb0b2312e01",
+      "log": "'MUB6Joint.Seed3LeadingT1.cap18_to688' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=37.90 peak_KiB=6971588 exit=0\n"
+    }
+  }
+}

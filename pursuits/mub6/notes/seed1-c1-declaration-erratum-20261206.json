@@ -1,0 +1,21 @@
+{
+  "scope": "Declaration spelling correction obtained from existing native producer and independent importer. The original 59/59 native result and receipts are preserved.",
+  "original_receipt": "pursuits/mub6/notes/seed1-complete-c1-source-kernel-20261206.json",
+  "original_sha256": "d07f4f6d849c376ff3842d29c5cfe215ac031505da9b5a572de7231e933a8715",
+  "field": "theorems[0]",
+  "previous": "MUB6Joint.Seed0001C1.hC1",
+  "correct_declaration": "MUB6Joint.GenericSeedC1.Seed1.hC1",
+  "import_module": "MUB6Joint.Seed0001C1",
+  "original_native_output": "'MUB6Joint.GenericSeedC1.Seed1.hC1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "independent_declaration": "MUB6Joint.Seed0001C1Audit.source_exact",
+  "original_59_module_result": "kernel verified original Seed 1 whole-ball hC1 and independent imported-source theorem",
+  "files": {
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/logs/MUB6Joint.Seed0001C1.log": "6ce6db5fc388cdc7ab748a037f43d2437d3844bee0f8d26ef8f214b327422a7a",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/sources/MUB6Joint/Seed0001C1Audit.lean": "0df1fff6c6ce2c47971544a747284fc5c8c0d5a19e2eae1dd4da64e1c13b57f1",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/sources/MUB6Joint/Seed0001C1.lean": "95acc2dc886377637f286dab0f9da64a3a47d5bc5bf1d2d6b80a02a5c17a8573",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/MUB6Joint/Seed0001C1.olean": "8baff4286fccb186ce0c3daf7e300ebc96d9a1a40f559249513a0ac17c804014",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/objects/MUB6Joint/Seed0001C1Audit.olean": "bdaeda444019be2b8bedf0b62fe859a63166763698d569799daf48a8187bbd57",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/receipts/MUB6Joint.Seed0001C1.json": "dd705d42ce7a8364ea0a3a71a2fc5cdb17fb8fe7089fa8f21a528c6d7cd94def",
+    ".replay/flexgate-development-20261205/seed1-direct-c1-hybrid/verification/receipts/MUB6Joint.Seed0001C1Audit.json": "4f7262fbd11756e400ac45f19cf226b60650bef0990a6e5a7dadee52ef93765a"
+  }
+}

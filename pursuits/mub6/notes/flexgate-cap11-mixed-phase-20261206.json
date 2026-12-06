@@ -1,0 +1,16 @@
+{
+  "scope": "FlexGate scalar mixed phase tail candidate, independently derived exact factorized version and packed weighted arbitrary-dimensional operator candidate; no kernel verification yet",
+  "worker_result_sha256": "46b561f47ce64a44226d311157804a7426ff22288d5d5b4fec5eed42a928391a",
+  "worker_source_sha256": "0a672f6b34796d7b6750e917ed668645c87b7f0d57c2992e7c8515df9a770681",
+  "worker_report": "已写入 `MixedPhaseTail.lean:1`。\n\n- 定理：`mixed_phase_tail`，覆盖所有实数 `a b c`，采用 `u = a + b / 2`。\n- 证明结构：精确复数分解、`I² = -1` 环等式、复数范数乘法/三角不等式、两个 Taylor 余项及实数项界。\n- 审计：在 `MixedPhaseTail.lean:69` 加入 `#print axioms mixed_phase_tail`。\n- 静态检查：未包含 `sorry`、`admit`、新增公理或 `native_decide`。\n- 遵守要求：未运行 Lean、未访问网络或目录外资源。\n- 待验风险：`phase_taylor_remainder` 的实际命名空间、`Complex.I_mul_I` 与若干范数引理名需由 Lean 确认；`#print axioms` 的三公理结果也待编译输出确认。",
+  "second_factor_worker": "terminated output limit, no usable file; local exact factor candidate instead",
+  "local_source_manifest": {
+    "scope": "candidate exact mixed term factorization and arbitrary-output packed norm estimate; no Lean executed",
+    "sources": {
+      "MUB6Joint/Mixed/MixedPhaseFactor.lean": "037ccb1bc1b90646f15f5d3936c285594d0e156778a5c01231e91b20b733dab7",
+      "MUB6Joint/Mixed/MixedPhasePacked.lean": "3c8981386209f79a135d80592c5bf1c780e1dc6d7aef5e1ed29565ffe6bee5b5"
+    }
+  },
+  "source_bound": "original PhaseTaylor.phase_taylor_remainder and GramVariation.mixed_bound; factor exact weights ≤1/2; no assumption replacing desired analytic inequality",
+  "actual_cap11_gate": "requires real source binding and true root Picard projected derivative separately"
+}

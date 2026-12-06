@@ -1,0 +1,42 @@
+{
+  "scope": "actual original F Jacobian bound on original parameter and normal balls; no independent Op hypotheses remaining; only original h/v root-box and flatness assumptions",
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.Seed3SharpJacobianPhysicalLocal",
+    "deps": [],
+    "source_sha256": "465ac87e6ecd2ad6419a1b06670b97707d3dec2b095d3b968dfe2ec3ebc35c03",
+    "identity": {
+      "source": "465ac87e6ecd2ad6419a1b06670b97707d3dec2b095d3b968dfe2ec3ebc35c03",
+      "setup": "189a86451ee311d0a050420435d67332e607d3a72c27fd920e6df3385550c712",
+      "base": "487d1aeeab3e0f641c912193c0c5437e91d4b19171ec994eae6bdd13d7b056fc",
+      "deps": {}
+    },
+    "object": "f86b28ea880b13a64403718913f831ac40311a11224f471858e828cbb59ddfd9",
+    "log": "40ee5020fa664c2173addd4bdc997bfe56e96849e470e293bb5b701fcca0947d",
+    "time": "wall=9.99 peak_KiB=3256152 exit=0\n",
+    "actual_return": 0
+  },
+  "actual_anchors": {
+    "Seed3SharpJacobianLocal": {
+      "source": "f0d00803da255e087f69eb6d692e86d2f040b3580331a9ce8916b22b2ec3f210",
+      "object": "77b1a1afecf9ccff530d6160a8186bc5cbfea5a170d4a5e3f5918a1681ef10a6",
+      "setup": "17b03387a04d79dc1364223eab80149ba3ac77802ea4102ef084e09356ba0896",
+      "return": 0
+    },
+    "DPhysical": {
+      "source": "e6abbab829285445eca0705a621835dce0f2cd76a4058dcb6edc11ad5dc2d383",
+      "object": "5157a6c3c2af3115b60e23e0b1f5fcf001543109bc0147c6a20066e8ae4174b3",
+      "setup": "52376ae8ebdf9676a1a6d3fe2d22c918523927244c50460b669fd119ae687eca",
+      "return": 0
+    },
+    "A2Physical": {
+      "source": "8586751505a18b627539c36b3137215a9b284d7e971ecb1eb19d2a27b1f773e4",
+      "object": "5df5d25f401ef3ff2dc920e1579ff978771ee9f5b3ccf5d7eb6858973bb8afa2",
+      "setup": "9d8c46b44a3f1479ea9c981fd41f4c1a4fc7fc94ab0fd7d4f6caaa1f2a2af95b",
+      "return": 0
+    }
+  },
+  "terminal": "MUB6Joint.Seed3SharpJacobianLocal.jacBound",
+  "archive": "seed3-sharp-physical-jacobian-complete-kernel-20261206.tar.gz",
+  "archive_sha256": "115038478adc442b6570288a973b1b0b7d3f4e44c8b852ee7e18206967dc55a0"
+}

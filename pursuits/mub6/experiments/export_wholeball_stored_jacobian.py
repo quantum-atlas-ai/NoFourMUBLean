@@ -12,7 +12,7 @@ SCALE = 2**16
 D = 2**84
 
 
-def data(raw=None, *, jacobian_scale=1, left_denominator=64):
+def data(raw=None, *, jacobian_scale=1, left_denominator=64, require_rank=True):
     """Return a dyadic left preconditioner for the rescaled physical Jacobian."""
     if raw is None:
         raw = load_cert(ATLAS)["seeds"][0]
@@ -37,6 +37,8 @@ def data(raw=None, *, jacobian_scale=1, left_denominator=64):
         for (i,l), row in zip(pairs,angles):
             coeff = [traces[z][2][0] if imag else -traces[z][2][1] for z in row]
             bare.append([(int(i==a)-int(l==a))*(6*coeff[b]-sum(coeff)) for a,b in free])
+    if not require_rank:
+        return p,pairs,angles,unique,traces,bare,None
     scaled = [[F(x,6*SCALE) for x in r] for r in bare]
     mt = list(zip(*scaled))
     gram = [[sum(x*y for x,y in zip(a,b)) for b in mt] for a in mt]
@@ -49,8 +51,9 @@ def data(raw=None, *, jacobian_scale=1, left_denominator=64):
     return p,pairs,angles,unique,traces,bare,left
 
 
-def export():
-    p,pairs,angles,unique,traces,bare,left=data()
+def export(seed_index=0, *, angles_only=False):
+    if not 0<=seed_index<2775:raise ValueError("invalid original seed")
+    p,pairs,angles,unique,traces,bare,left=data(None if seed_index==0 else load_cert(ATLAS)["seeds"][seed_index], require_rank=not angles_only)
     out = ["""module
 
 public import QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasStoredJacobian
@@ -77,7 +80,8 @@ open QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram
         out.append(f"def a{i} : Short := ⟨{frac(z)}, {pair(first)}, {pair(last)}, {pair(coarse)}⟩")
     tab("angles","Matrix (Fin 15) (Fin 6) Short",[[f"a{unique.index(z)}" for z in row] for row in angles])
     tab("bareInt","Matrix K N ℤ",bare)
-    tab("leftInt","Matrix N K ℤ",left)
+    if not angles_only:
+        tab("leftInt","Matrix N K ℤ",left)
     out.append("""
 def reference (i : K) (j : N) : ℚ := (bareInt i j:ℚ)/(6*65536)
 def left (i : N) (j : K) : ℚ := (leftInt i j:ℚ)/64
@@ -93,11 +97,23 @@ theorem left_ok : good left reference := by decide +kernel
 
 end QatlibOpenQuestions.MUB6.SeedAtlas.StoredJacobian.Seed0
 """)
-    return "\n".join(out)
+    result="\n".join(out)
+    if angles_only:
+        # The direct C1 route proves rank at its actual physical center with
+        # a different certificate. Here we retain only the stored P and trig
+        # trace facts consumed by the center gauge, without claiming left_ok.
+        result=result.replace("def left (i : N) (j : K) : ℚ := (leftInt i j:ℚ)/64\n","")
+        result=result.replace("theorem left_ok : good left reference := by decide +kernel\n","")
+        assert "leftInt" not in result and "left_ok" not in result
+    if seed_index!=0:
+        result=result.replace("StoredJacobian.Seed0",f"StoredJacobian.Seed{seed_index}").replace("The genuine first stored phase matrix and its 76 distinct short angle traces",f"Seed {seed_index} stored phase matrix and its {len(unique)} distinct short angle traces")
+    return result
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("output",type=Path)
+    p.add_argument("--seed",type=int,default=0)
+    p.add_argument("--angles-only",action="store_true",help="emit the physical stored-angle facts only; no stored rank claim")
     args=p.parse_args()
-    args.output.write_text(export())
+    args.output.write_text(export(args.seed,angles_only=args.angles_only))

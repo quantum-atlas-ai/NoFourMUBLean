@@ -1,0 +1,111 @@
+{
+  "status": "kernel_checked_actual_physical_jacobian_and_left_perturbation",
+  "seed": 3,
+  "jacobian_manifest": {
+    "seed": 3,
+    "base_sha256": "76c8d11c2e34f03b2ed95f431899a41a6196b10e4dee2c817c5f035389658004",
+    "bundle_sha256": "6301e8cb72a1dcccccc778cdbd98cbdfe983aeaab1827e69165c65e1ea12a0c1",
+    "projected_sha256": "347f392696fa64998d4f2f6cbb3fc04b78c752abb68c45c07dfe1bc7123426ff",
+    "atlas_sha256": "33ad9798eb7a5585c486f2427a6b223867a43b308b7f184467b4cd5956bd8baf",
+    "basis_sha256": "a201d41d0579d79b6f67077b8b2222878a3f54cc781395feb29b7449e7c29cd3",
+    "bound": "967/500000",
+    "scale": 47852207848256971424537054170092404736,
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003JacobianMassData",
+        "source_sha256": "43644390f5cf450cbac466651c8796823192d039704da8b95a0e59a1ce743822"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003JacobianMassRational",
+        "source_sha256": "4dbd420b5f150d3522cb530ada3934fcdf3580db00866219b3ca9eb076bfe1fc"
+      }
+    ]
+  },
+  "lower_manifest": {
+    "seed": 3,
+    "base_sha256": "76c8d11c2e34f03b2ed95f431899a41a6196b10e4dee2c817c5f035389658004",
+    "bundle_sha256": "6301e8cb72a1dcccccc778cdbd98cbdfe983aeaab1827e69165c65e1ea12a0c1",
+    "template_sha256": "a6c3984c34d6f4447bf51f5ac017f178e26570336c7ebfad2b4c99b9139a7700",
+    "lower": "18/25",
+    "factor_shift": "289/400",
+    "defect": "1/100000",
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ReferenceLowerDefect",
+        "source_sha256": "bc69a19c1d78b7294082a9f30884905f6397c22cc27e7dee20d61876a8ff59c5"
+      }
+    ]
+  },
+  "modules": {
+    "SeedAtlasGenericJacobianMass": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericJacobianMass",
+      "source_sha256": "be1fd90b812950419e503f1905d44b968982d45e66290fa71ecf7e8147100605",
+      "setup_sha256": "3191045028ae9efd48f18b8cf7610633252cd54a32af89bcb16c16edb522728a",
+      "objects": {
+        ".olean": "d1a1c6a84af2ab24cc021e2b04b916aca6a028c29b5204fc1db4141a7e07425a",
+        ".olean.server": "efe4a2db0fa553bc83b21c2bde2f64ac283ca58080924915bd25ed2f981b9d0b",
+        ".olean.private": "184606c720b535c07617b22283fa1875e88a7c7bee5168e8e950f2f13cbf5026",
+        ".ir.sig": "cd1f0e07bd3c5792f64f0540b874413b1b1afa1be707c698fdee2a9c57017403",
+        ".ir": "9e230a024c924486db225eeadec246848fa114f9942de0866744efcde481545e"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericJacobianMass.physical_entry_error_at' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.GenericJacobianMass.physical_op_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.71 peak_KiB=1677160 exit=0\n"
+    },
+    "SeedAtlasSeed0003JacobianMassData": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003JacobianMassData",
+      "source_sha256": "43644390f5cf450cbac466651c8796823192d039704da8b95a0e59a1ce743822",
+      "setup_sha256": "66957ab2587cca317d0372d4e0733004bbaf31e2ef47a6279d533f649510989b",
+      "objects": {
+        ".olean": "c478d557dad493a781a4a3b85f2cc1d8aeed58cdfaf53952bdf7262b5e4233c6",
+        ".olean.server": "c6bf4b68b1f07999a5fb5e5bda9ff36cdb3b6294a37745e2f49d512d21f6d1c8",
+        ".olean.private": "73184baccccff44571d63d2e978ebfc9cfb49de83f046e93468e0b32143118da",
+        ".ir.sig": "d8bec314290b207c7b73e546c7c9d821478f1a9d6ce617b01defbe16376a94d4",
+        ".ir": "4a7b974226759d059877d0063f97e7c0adcb07c6bb5c169eaf7fcfc349383f2b"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.source_raw_binding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.error_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.mass_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=49.19 peak_KiB=1957008 exit=0\n"
+    },
+    "SeedAtlasSeed0003JacobianMassRational": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003JacobianMassRational",
+      "source_sha256": "4dbd420b5f150d3522cb530ada3934fcdf3580db00866219b3ca9eb076bfe1fc",
+      "setup_sha256": "71e98359eeac205b80b6086b77177a9d459c06e82cd43a6a23af4d980cf85d68",
+      "objects": {
+        ".olean": "bbd518463e2a6e3047e73ab61dc358a2d5da215bb0c444795009a62808cb3963",
+        ".olean.server": "599560ccd13047ce74ff152ac7392eb28d3adf29326455695ed6df23351145c8",
+        ".olean.private": "2ec2b59a8e4d2b19e898bd93a1a0c8b9a9ec196424da7177209f7e9f7211721a",
+        ".ir.sig": "c42ad717d51186e4c45e64cadb1f2c4bc650ebd7b8cbc40bcda94e859ea2ba8f",
+        ".ir": "861e54af16bfb6d87660bb6be9739a69958fb46e84b018356c286faa22f16178"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.rational_entry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.rational_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.20 peak_KiB=1664020 exit=0\n"
+    },
+    "SeedAtlasSeed0003ReferenceLowerDefect": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003ReferenceLowerDefect",
+      "source_sha256": "bc69a19c1d78b7294082a9f30884905f6397c22cc27e7dee20d61876a8ff59c5",
+      "setup_sha256": "b68001fdb31aff190c750cff8d92b31f5989cec38b691bf8a588fc31b7b1d582",
+      "objects": {
+        ".olean": "3d4f5176db68745923932c8ad171123a7a914d7333ab8c186aa6eb6e1bae4471",
+        ".olean.server": "95cd9e7b91b47fd2cc1c375f8b0cf661a69ba35ab5041a7416596232f6101dff",
+        ".olean.private": "66ff0c5c03f37f1042a4c902538f7e57f5f21d147352c054f405d2773b6d6ccd",
+        ".ir.sig": "8f7dfdce28e108a5a6dfcd02c7574141237f3378a26c389491276e9a92e3e8fe",
+        ".ir": "5dd04a5607e354d42f79b41973dc716143d298019f682f467a8bac0bfdc8c03a"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.NormalGram.Seed3.reference_expands' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=26.96 peak_KiB=2729920 exit=0\n"
+    },
+    "SeedAtlasSeed0003PhysicalJacobian": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003PhysicalJacobian",
+      "source_sha256": "1ee4c89b31c9c4d9a42a384dbf71d8a3fdb8ce4864182567ac975a67a758f4be",
+      "setup_sha256": "022b0d24397eb72da70ffa6475f52fd03280d9d5f94423e3be94d852fbc6df54",
+      "objects": {
+        ".olean": "cdb5a168da8aeaed432600ff6c3a5b4fa870623c5523a8a0a6eaa5f95655cd2e",
+        ".olean.server": "03e04319e7631ae43dead81efb7bca5fef0225560bcd282aa40159da1fbcbe34",
+        ".olean.private": "0399d52f34c202393b204a1ac52e9bd2c306c37bcea9e35d341c45a894d0ec7f",
+        ".ir.sig": "5de7aa5d6cf3bea5159698e5d0ff8b7a5c05f5fdc443331ba6cfe03c7fa35af8",
+        ".ir": "c7ea9760458a159e094d4b97d7c8531918154fb92ed79003c53485600d5df5d2"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.ExactCenterGram.Seed3.JacobianMass.actual_left_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=9.05 peak_KiB=1696008 exit=0\n"
+    }
+  }
+}

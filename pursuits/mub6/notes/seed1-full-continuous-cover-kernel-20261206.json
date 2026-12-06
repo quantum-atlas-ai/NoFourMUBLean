@@ -1,0 +1,25 @@
+{
+  "status": "kernel_checked_original_published_continuous_cover",
+  "windows": 144,
+  "modules": {
+    "AllWindows": {
+      "hashes": {
+        ".lean": "130557de7e142d0d07de892ab470d915f64dc5275509fa9bd8daf4e9cee89772",
+        ".setup.json": "cf2edfae1647a52bd7902d81aec052d13dd9db4f505f25ef2700fa38d251ce72",
+        ".olean": "1352bc23318fc72d45e5536992b5d37c69401cd0bac77fd7f7937aa29e921dae"
+      },
+      "log": "'NoFourMUBs.KernelAtlas.Seed1Geometry.all_windows' depends on axioms: [propext]\n",
+      "time": "wall=1.41 peak_KiB=932544 exit=0\n"
+    },
+    "PublishedContinuousCover": {
+      "hashes": {
+        ".lean": "274be5f00d451d5af48b557979b1573a63f135bbcfbdf35a3f98c9911df82046",
+        ".setup.json": "b0810e1f1342c38d84fc51269f33c18d488e378eacb26ece995287cd6e671634",
+        ".olean": "c8795939ce7d09b7dc78b75708b48056bbf63489c4bf0341065a1bbbd49e7f1d"
+      },
+      "log": "Running as unit: qatlib-exec-2203787-e2d2d280.scope; invocation ID: 17f925c77c9b44c9b8eb398004ad4f4b\n'NoFourMUBs.KernelAtlas.Seed1Geometry.published_covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "time": "wall=7.37 peak_KiB=7069340 exit=0\n"
+    }
+  },
+  "all_window_inputs_sha256": "4a8280bc9771ce6cb23d90f154e0987bfde65f3f4085a09102bc7ea7d15930eb"
+}

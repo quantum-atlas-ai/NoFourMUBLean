@@ -1,0 +1,22 @@
+{
+  "scope": "generic true Picard root conditional posterior bound from separate operator derivative bounds on same convex region; physical cap11 still requires both actual derivative and residual bounds",
+  "source_directory": "pursuits/mub6/formalization/projected-derivative-feedback-20261206",
+  "modules": {
+    "ProjectedTrialFeedback": {
+      "source_sha256": "6f7885d1cbd4c0a78c34a8905b351f1f29fedf318d3b03fd01afc83dbe102fb1",
+      "object_sha256": "5c29ff58f6afa019a6b64cb3860320e36f960c649f267586d0cd1bf3440b5ebd",
+      "setup_sha256": "acc29e6129ea7d3053a288af071f1e4846f53eae6d8dcca49a1e5ec965b557b1",
+      "time": "wall=98.30 peak_KiB=2537392 exit=0\n",
+      "log": ""
+    },
+    "ProjectedDerivativeFeedback": {
+      "source_sha256": "621110d53fb394cef7c289dfe5918ce007596b1cd0d34925524ffec1e1b36864",
+      "object_sha256": "d7c30fda283b87e97f8c09fb1b3bb9dc2423b47cac2ba408d3420686b8ee64d1",
+      "setup_sha256": "655d8dff953aaf349d542c7994fc14c98d8c305c62ae145d980194d47f8d0055",
+      "time": "wall=84.74 peak_KiB=2671688 exit=0\n",
+      "log": "'MUB6Joint.ProjectedDerivativeFeedback.projected_of_derivative_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  },
+  "flexgate_model": "k3.1-pro",
+  "worker_source_sha256": "ecaf23d53a6a0880eb948c09535afaac51b93565a4ef86e145b0809a51868ffc"
+}

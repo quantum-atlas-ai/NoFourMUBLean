@@ -1,0 +1,26 @@
+{
+  "scope": "Actual Selected.Id count and conditional global maximum wrapper on retained subtype, not verification of all cap indexes or physical covers. Assumptions still require complete selected seed certs, all actual boundary coverage/transfers, edge cover, Fourier anchor and Tao exclusion.",
+  "modules": {
+    "MUB6Joint.Mixed.SelectedTargets.Core": {
+      "source_sha256": "c97c66663a483118cd2e8ad02dc6a4fde9aed1f6221f86cd96dd5095c9660ffd",
+      "setup_sha256": "efc88e43e40bfbacea430b96edfe2a769f17383e4df0aa1a96ac2f327da2b6b5",
+      "object_sha256": "162ccb2e55e6718c575c48995000373ddadba54b95e7f4372ef442c6b5212b78",
+      "log": "'NoFourMUBs.SeedAtlas.Mixed.Selected.RowClosed.tag_valid' depends on axioms: [propext, Quot.sound]\n",
+      "time": "wall=9.04 peak_KiB=1323616 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/SelectedTargets/Core.lean"
+    },
+    "MUB6Joint.Mixed.SelectedGreatest": {
+      "source_sha256": "50249b04e42280a9564ba1154a290ba3504be551df566d437e943f37e29bf75e",
+      "setup_sha256": "c9588afe99f46f03d9074dc2ddcf3fbfa840a2c067ce0e5837bee2d37491b60f",
+      "object_sha256": "a68079d31221f6533c2ff61f42cdb06b96cc51a4548572c85f9ea5b5b241a4d5",
+      "log": "'NoFourMUBs.SeedAtlas.Mixed.Selected.greatest_of_selected_covers' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=11.59 peak_KiB=6940280 exit=0\n",
+      "archived_source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/SelectedGreatest.lean"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

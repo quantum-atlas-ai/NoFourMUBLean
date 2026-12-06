@@ -1,0 +1,130 @@
+{
+  "scope": "Original complete cubic interval and jet_bound with all finite channel/projected rows, independently imported and both named theorem consumers audited; WholeBall htransfer remains.",
+  "original_source_sha256": "5a09f82f0b2120f5776a1c0cc91e90523aa08db150a9409e8f7b8193007c6307",
+  "modules": {
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.Data": {
+      "source_sha256": "fe76d331648e163d0f052d4582b1ed9fc62bd460193e3ba2f68b406e954c8106",
+      "olean_sha256": "262df102cb675c80a6ea9eec9fc49b446d76393a8646df2eeeb6ce703797a751",
+      "setup_sha256": "20750ef254b259c3e9b6e35ee0e686c03abe7bcaaf8bdef2580d5199c165adfe",
+      "time": "wall=169.24 peak_KiB=3017968 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.Proof": {
+      "source_sha256": "f472c9e74aa1f394843ca872b2902d301f4e0807ec0bcb758c40bf09599c848a",
+      "olean_sha256": "9d7ce4b82bd8e4cd97ebea5bd23564e9205ff4c4a2a0ed00289060962b71e4f4",
+      "setup_sha256": "c1abcf2c7d830aa265f2cf7e96586ffca7d3abe59c01cbc9d48ff5b2465b9ade",
+      "time": "wall=217.56 peak_KiB=3004440 exit=0\n",
+      "log": "'MUB6Joint.PilotBox.SplitCubicBinding2346.interval_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.PilotBox.SplitCubicBinding2346.jet_bound_of_checks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch00": {
+      "source_sha256": "ed16d06b8c3afd850e714548943fbddcd22633e5b56c1b7ece02b8078f8ca5ab",
+      "olean_sha256": "4ea5977725f8ca2ed2ef6424560740cf97ee91606f58a9dff7070d2efad8e0e1",
+      "setup_sha256": "8bfc91b07ef68b1a9967616d218aad7afc02c0bcb47c7607c1694402a73bd6ac",
+      "time": "wall=59.46 peak_KiB=3345860 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch05": {
+      "source_sha256": "977160f65addd37d3dd6a19793efa422d80a3d05c7d333d71fc8d1d0aa0e366e",
+      "olean_sha256": "d504d8dadead42c8a7de9c0b370a52684dec00c0880d2863ff5f62ff36b1f94f",
+      "setup_sha256": "f4b56ee625c8fd3c43b94bf31ef9d8b0d64df46d8dd66f11c8e5004516416ea7",
+      "time": "wall=55.43 peak_KiB=3368344 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch10": {
+      "source_sha256": "0ecb4ebc9a13c0e120f721c1021e90d53d356467870e580982e2a3a001cc965a",
+      "olean_sha256": "8fb7df1a8c8c9d716e59386ce102ac5f6318be635435bf1c3b318ae9fcc8e0fa",
+      "setup_sha256": "dfa41a3bfa35d64dc7535cd4fdb6fa330c8e6006218c313f541e25017fc2dc1a",
+      "time": "wall=55.74 peak_KiB=3381764 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch15": {
+      "source_sha256": "6a5347d4d0e17582242767557ff0745a632aa36ad60b94a3c3f2051fd3e84040",
+      "olean_sha256": "d966657f1645fc3ecc67ed4b3c8773f71c4b3994f19f5c52949d2f2a4bd96ac6",
+      "setup_sha256": "3dca344ffb03ec64c0eca02d27fa5518e4deb1cc5aefd74730ce66a4b8269d88",
+      "time": "wall=56.78 peak_KiB=3377384 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch20": {
+      "source_sha256": "a39632c3b4701cdac4fd85b6fb6d9b39e361437cf214c724713eca02d3dbd184",
+      "olean_sha256": "8f4699c848ce1066cd8388ac0e81fb72a592349aec2353ce6b69cfba40567493",
+      "setup_sha256": "f295439d1214eb1f3dd5f561988c664a8df7a740eadb73184af16e39070e4fd1",
+      "time": "wall=57.52 peak_KiB=3370076 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ChannelsBatch25": {
+      "source_sha256": "45c846b00fe306dbfa49de39989049f5dfd0d7e56f5110211c0f18ea69053804",
+      "olean_sha256": "e341f6d9b2d2695decaa4a9d987baec058308fff97d901afd1eea7a8e5335d46",
+      "setup_sha256": "dbb600b94ba637fd2b47ccb90cb845c88211e68c38dee8efce08b63b6b299b93",
+      "time": "wall=62.44 peak_KiB=3380500 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ProjectedBatch00": {
+      "source_sha256": "4c510662898313977c57124eed2b2705f286d9b0a369416771b1960c60b5da15",
+      "olean_sha256": "d54e1deb59d81210feb4ab08f792a8d54371fd0692d37f36574fabbdebff0781",
+      "setup_sha256": "f31c715bd2dcb30d3627b71ac2eb50dd4999303cbe3b008cb7da70f05406b381",
+      "time": "wall=184.21 peak_KiB=4082528 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ProjectedBatch05": {
+      "source_sha256": "de5d0dfaf0770ac47624b98a0cd58e26aebce3a9bbc8cfb87dcb7cfe9a891417",
+      "olean_sha256": "f4fbb1d10f94192ecdbce1d1173583e17035bb13431c3c6c7964523896de4435",
+      "setup_sha256": "ace515b9f460c953bbd0c02d7b78db478ef1d1d65ebbea0c594878534f1e1d61",
+      "time": "wall=216.73 peak_KiB=4084016 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ProjectedBatch10": {
+      "source_sha256": "92f0a61a62e6dc49304f6ff285047c6ca399f3aca3cfb1573a7fc35b463f571f",
+      "olean_sha256": "05bc9963ad2a00d2557ae979d141e70b28bac5b476e65f11cbae8e80e922fc3b",
+      "setup_sha256": "49d3377dce8cc2a756b1bb66459e62d6e3cec1dffa10c10bf82a1eaf7b67ece9",
+      "time": "wall=234.06 peak_KiB=4082508 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ProjectedBatch15": {
+      "source_sha256": "80a8e8bf41aa854606ef958183aa28009bc9d782a9b45c5df76aa4e8326626e0",
+      "olean_sha256": "0df60dd4b1938fd7261564bce3a33c8ce0fb0f752f0ed6b71de010d0fa78422a",
+      "setup_sha256": "d4e479261e13c3fdd7f4ddd5b3450c291b968bc653a88df7ace8bf872cf03dab",
+      "time": "wall=239.98 peak_KiB=4083940 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.ProjectedBatch20": {
+      "source_sha256": "531e511e431183ee4996a343ae37093cd4d293b64b509094af0168f9cd43f8d8",
+      "olean_sha256": "d03d753bdeac02c54074622f64a070520ee047a0cf8018a5502a863078531746",
+      "setup_sha256": "2db2ca2887fd866e418a837f472fb3059223a7d2d34312afc1283533d16f0160",
+      "time": "wall=64.16 peak_KiB=3968644 exit=0\n",
+      "log": ""
+    },
+    "MUB6Joint.PilotBox.SplitCubicBinding2346": {
+      "source_sha256": "4aebc0d93000052e7734d94ef878aa184b8ec5633c28e9614380bae3e9c2333f",
+      "olean_sha256": "433e7bb76e7bef24b7976f085821e50f12eb8dba453906e9cac755774f551883",
+      "setup_sha256": "333e53cfa08e9e15920c35494f4af48fbb392af2360827ba02e87f32ab7db3f6",
+      "time": "wall=19.10 peak_KiB=3087984 exit=0\n",
+      "log": "'MUB6Joint.PilotBox.SplitCubicBinding2346.interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.PilotBox.SplitCubicBinding2346.jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "theorems": [
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.interval",
+    "MUB6Joint.PilotBox.SplitCubicBinding2346.jet_bound"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "finite_counts": {
+    "channels": 1920,
+    "projected": 1344
+  },
+  "audit": {
+    "source": "pursuits/mub6/formalization/joint/MUB6Joint/PilotBox/Cap2346CubicIndependentAudit.lean",
+    "source_sha256": "a0a2fd0db460934c9769edea2fa892c93c8a5681849f8d933ceee57d24f90149",
+    "olean_sha256": "cbfa6cff8c34a3721049c10fe30b8cd3aa5a8a1b1ecd94c69923b84c394eb35b",
+    "setup_sha256": "bf3ffddf2dad167ca93053d3bcae1be8babef0ff27491e6cc2db25fc9abd26e4",
+    "time": "wall=258.10 peak_KiB=3085956 exit=0\n",
+    "log": "'MUB6Joint.PilotBox.SplitCubicBinding2346.IndependentAudit.audited_interval' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MUB6Joint.PilotBox.SplitCubicBinding2346.IndependentAudit.audited_jet_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

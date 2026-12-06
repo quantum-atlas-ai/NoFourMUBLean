@@ -1,0 +1,153 @@
+{
+  "status": "kernel verified and independently imported; no performance adoption: 32-pair elapsed time not lower than prior threshold pilot",
+  "seed": 2,
+  "scope": {
+    "row": 0,
+    "original_column_range_half_open": [
+      0,
+      32
+    ],
+    "original_pairs": 32,
+    "physical_radii": 8,
+    "physical_radius_sums": 36,
+    "coverage": "one segment of one row",
+    "speedup_benchmark": "not measured by this run"
+  },
+  "resource_admission": {
+    "driver": "qatlib-env exec",
+    "threads": 1,
+    "cpu": 1,
+    "memory_mib": 4096,
+    "pool_cpu": 4,
+    "pool_mib": 24576
+  },
+  "original_capture_sha256": {
+    "Data.lean": "dbedc803b4646957bb5d120dc53d6d8c99a00a55e8ba9f564f3f72f678fb0887",
+    "T2Data.lean": "e82bfdc2cf0cc2dc46f854b84aa916a33ce1e0bbdfef7ac5fb3e5b0149aae7a5",
+    "L2Data.lean": "e79252625f82db37c59aea2dc43a0d4d959f921fa50cf683d662f01d053fb248"
+  },
+  "original_runtime_inputs": {
+    "KernelAtlas.Seed2Check.CachedLabels.PilotRow0000": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/PilotRow0000.olean",
+          "sha256": "56a61b858ea53f380abbfc781081f5eb929f03993deb25bed5ad1516f086957a"
+        }
+      ]
+    ],
+    "KernelAtlas.Seed2Check.CachedLabels.Binding": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/Seed2Check/CachedLabels/Binding.olean",
+          "sha256": "24bdcb4cc1829bf454d7dc13239f58c69536d1cc20971b5c7d48ffbb5cb4523d"
+        }
+      ]
+    ],
+    "KernelAtlas.X.SC175.UpperPairs.CachedJoint": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cached-joint/KernelAtlas/X/SC175/UpperPairs/CachedJoint.olean",
+          "sha256": "5a4333d74869eb8017f9e025f1634eb41774495c5780d142defea90d092ed286"
+        }
+      ]
+    ],
+    "KernelAtlas.Seed2Check.PhysicalPairs.Input": [
+      [
+        {
+          "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-physical-proof/KernelAtlas/Seed2Check/PhysicalPairs/Input.olean",
+          "sha256": "0d95992c24c459b907b6d948fa7a3ee39a6d4d200006e9f693e4624bd813e19e"
+        }
+      ]
+    ]
+  },
+  "full_manifest_sha256": "8de6d4526520868eee397b1d63be1bc72fa803bf4cef1f89a5de55c5883eb7c4",
+  "module_receipt_sha256": "1c08154ad35a38ab2417c47dcb0b56dfd0f13325ee4fd61c08c345172e6c6089",
+  "modules": {
+    "KernelAtlas.X.SC175.UpperPairs.ScaledBall": {
+      "source_sha256": "153f338c8ad5a1879e32d26d20e7aade8740ce195bf2954098edd70cbd544668",
+      "setup_sha256": "ee244c4b9f2cc494ddf6f7712ff73a44dd2318ce3e3e28161d470aacd90cf88c",
+      "object_sha256": "36c6d2bbd75f89903d79e201f521745a0773bfc7e090737b2a5db564e9b6cd40",
+      "time": "wall=3.91 peak_KiB=1875040 exit=0\n"
+    },
+    "KernelAtlas.Seed2Check.ScaledJoint.BallTable": {
+      "source_sha256": "e4239d84c2d1d56b01f0d1d4d2a4ef63846f8721ce16be63c2d963f849b689ef",
+      "setup_sha256": "f2c15c696b583c8bc728657f5e82853e90062c362fc08d1976dfaae27e843a8e",
+      "object_sha256": "4daffe93b47ec12e4b03c5a31077050f3416009b0dbb3dceaa88f978eae3f442",
+      "time": "wall=2.88 peak_KiB=1876316 exit=0\n"
+    },
+    "KernelAtlas.X.SC175.UpperPairs.ScaledJoint": {
+      "source_sha256": "43d328f5b24719b6d035904c2d66416427837ee245c5acfa2d0c782f058e5ffc",
+      "setup_sha256": "70696f88ff793479cfc5e66cdfc548fd0d34d04372274ccab2bfb642ce136d85",
+      "object_sha256": "3ed527ddf49b3fa94952b190c109521a29c423275dee5bd4cf2a879df5bb273f",
+      "time": "wall=7.86 peak_KiB=1937432 exit=0\n"
+    },
+    "KernelAtlas.Seed2Check.ScaledJoint.JointTable": {
+      "source_sha256": "d724fc358daf116e332e14f93aadba17212864baf647782edc5dc688564a855b",
+      "setup_sha256": "8802456a04c4689bedd7888090ebcc438ff6b6ba1083ad27ad6c7408813e4bf9",
+      "object_sha256": "602f6f7b0b75a7c7e80069127bf2341035bc3bade02fc9ac7c941889d059bf56",
+      "time": "wall=5.61 peak_KiB=1923540 exit=0\n"
+    },
+    "PilotScaledJoint32": {
+      "source_sha256": "5be6a446f6cb6fd3e5b45b9adf4edfb9415acc09060abc173768ad8b53f8bf03",
+      "setup_sha256": "058247581b5d668847d61b3d8b9563398050d689e3a5e46d5034b55e3338b332",
+      "object_sha256": "e400b56997f7adc49ccf762abe143edf239de1e3580c58c859f1e0d471efa7e9",
+      "time": "wall=10.16 peak_KiB=2133344 exit=0\n"
+    },
+    "AuditScaledJoint32": {
+      "source_sha256": "b07444bdfb907f0802bce6485fa86cf24b5363c6267c447aa39c91329e49bed9",
+      "setup_sha256": "7801425194cbdff31892a609d836d95338b3af43bd3292d7a09fd1f40b36af05",
+      "object_sha256": "3b0bffbff363bb6bb911631329a0559148ef0f0883c0b5adea8f0f6f2c3d9fbb",
+      "time": "wall=2.43 peak_KiB=1910644 exit=0\n"
+    }
+  },
+  "independent_axioms": {
+    "NoFourMUBs.KernelAtlas.ScaledJoint.jointOBInt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.ScaledJoint.jointUBInt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.ScaledJoint.rowDecisionInt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.Seed2Check.ScaledJoint.table_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.Seed2Check.ScaledJoint.checked_fast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.Seed2Check.ScaledJoint.original_checked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NoFourMUBs.KernelAtlas.Seed2Check.ScaledJoint.Audit.original_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diagnostics": {
+    "archived_failures": {
+      "AuditScaledJoint32.log.317cbbba2f908868": "317cbbba2f908868417a79a81d9b4e85ce5714f8977637535f24db498425d53a",
+      "KernelAtlas.X.SC175.UpperPairs.ScaledJoint.log.48f14e35ba2caa15": "48f14e35ba2caa15d5126fe0156126c270f067b36b866be8a46ae33cacf6983e",
+      "KernelAtlas.X.SC175.UpperPairs.ScaledJoint.log.573aaa73893017c6": "573aaa73893017c6978ccc5f181d239abb1efb62db856ad245fe347d2d731b4a",
+      "KernelAtlas.X.SC175.UpperPairs.ScaledJoint.log.934a59eda4324cb7": "934a59eda4324cb716a9789bfdb89ccc3c583c40451ab30db178accd6625dcf7",
+      "KernelAtlas.X.SC175.UpperPairs.ScaledJoint.log.a2fd6a5b28212d00": "a2fd6a5b28212d0067e3f3a3945241e59449f79a361e60d7567b8277ffe18ca5",
+      "KernelAtlas.X.SC175.UpperPairs.ScaledJoint.log.a9e017fb031e1916": "a9e017fb031e1916aec6c14bd054494d7e1a010c2e91297ab8aad1c0b27739ab",
+      "PilotScaledJoint32.log.1837a0e380297fe7": "1837a0e380297fe7db26dd0bd047a80c0c5b6d7961388442dc8c62dbfa35d1b8"
+    }
+  },
+  "verified_utc": "2026-12-06T00:31:11.429645+00:00",
+  "source_directory": "pursuits/mub6/formalization/joint-scaled-full-20261206"
+}

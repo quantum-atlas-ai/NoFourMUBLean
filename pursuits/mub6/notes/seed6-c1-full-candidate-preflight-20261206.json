@@ -1,0 +1,1166 @@
+{
+  "scope": "Actual original Seed6 numeric/source preflight and candidate DAG, not Lean validation. Seed3 verified-template byte regression passed. Older stored phase Gershgorin preconditioner fails; new angles-only branch intentionally has no stored rank theorem, actual physical canonical left rank must be separately proved from source Jacobian. Original source fields unchanged.",
+  "seed": 6,
+  "module_count": 89,
+  "module_manifest_sha256": "f3a59ad51c0e9dfb5e806bcba229aa7b7b1bb62bd3a4a179917895101d0ef03b",
+  "module_manifest": {
+    "scope": "candidate only, verified template and exact source-specific numeric packets; actual kernel required",
+    "seed": 6,
+    "base_setup_sha256": "f9012bdc54a7383253a635c52fbe891dff46ab1a036ec4171475710897533569",
+    "unresolved_external_imports": [],
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Batch0006to0007",
+        "source": "center/Batch0006to0007.lean",
+        "source_sha256": "dc99145097d3ebb54576834c27f54d2165dad5f64a58eb0a5b0fc94ee4c0fe03",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasOrientedRootFromChecks",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.FourierPilotPhysicalCenters",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramLeftFactor",
+        "source": "list-gram/SeedAtlasSeed0006ListGramLeftFactor.lean",
+        "source_sha256": "c1554dd86a3eeacb6af48208e111b5264dd0c0728d3231b5633f38e3cb326f0d",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramLeftRounded",
+        "source": "list-gram/SeedAtlasSeed0006ListGramLeftRounded.lean",
+        "source_sha256": "92b65da067b0c57f38087b836c543464d8cd15ec5ae02425d77ab667efde205f",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramProjectedFourth",
+        "source": "list-gram/SeedAtlasSeed0006ListGramProjectedFourth.lean",
+        "source_sha256": "fd32ebcf27f738d6dbbc3f78bfb51a595152ccc5c624a375c8f316c8a2df6e53",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramProjectedThird",
+        "source": "list-gram/SeedAtlasSeed0006ListGramProjectedThird.lean",
+        "source_sha256": "a8a9613c35163903d011051a069690905be855f030286ade2a44f1e2e3990c80",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawFourth",
+        "source": "list-gram/SeedAtlasSeed0006ListGramRawFourth.lean",
+        "source_sha256": "40fad787a1653c3dc7aaefdb4cd9803bca0a0fd5e817f2aa0a39d1b732ad6b7b",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawThird",
+        "source": "projected-product/SeedAtlasSeed0006ListGramRawThird.lean",
+        "source_sha256": "7611032da2c970d56bbbe94f27226a687b2a7b769e79f10f96262ff8fbae08d4",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedGramList",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericCompletion",
+        "source": "geometry/SeedAtlasSeed0006NumericCompletion.lean",
+        "source_sha256": "2e50c8071b3f995364cac2cacc2f5f3c8b0003b208383394e74a9cfc8f9510c6",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasForcedCompletion",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericGram",
+        "source": "geometry/SeedAtlasSeed0006NumericGram.lean",
+        "source_sha256": "a70757829d8e492b0e9480beeecdcc4d8a4396d7662edb1263fd06f67f9cd6ff",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasNormalGram",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericStoredJacobian",
+        "source": "geometry/SeedAtlasSeed0006NumericStoredJacobian.lean",
+        "source_sha256": "813f18e394a913afe7c5f1b4594bb15347c98e3d167a1e5d36bfbd319a79681c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasStoredJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenBasis",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedLeftExact",
+        "source": "projected-product/SeedAtlasSeed0006ProjectedLeftExact.lean",
+        "source_sha256": "7249ea7863d32433cb8dd8c5dbe995393ee138c5927d5f3e800eb34308a4fdaf",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedCrossProduct",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Scalars",
+        "source": "geometry/SeedAtlasSeed0006Scalars.lean",
+        "source_sha256": "ac617df30760e19d3bdcaea6945e7284e2324c67037e0b13d8ad4302c4843f01",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasWholeBall",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGermBatch0006to0007",
+        "source": "center/SeedAtlasGermBatch0006to0007.lean",
+        "source_sha256": "8eab8e4f1d00e4aa732e1386bc636d925cdc881a9c57749d671e141ad4c7734c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericGerm",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Batch0006to0007",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006JacobianMassData",
+        "source": "jacobian/SeedAtlasSeed0006JacobianMassData.lean",
+        "source_sha256": "ddfbc1a017679e4e0b961ba26d9d9814b9b304a74ce404b937a9e2d9ad5b1d7c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericGram",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericCompletion",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericJacobianBox",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006LeftReferenceData",
+        "source": "left/SeedAtlasSeed0006LeftReferenceData.lean",
+        "source_sha256": "b33b4e355947e50dc93a567ec5b63aeee9794f5526408b1f522c86918d6a7cf6",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasRoundedDifference",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedLeftExact",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramLeftFactor",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramLeftRounded",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductFourthData",
+        "source": "projected-product/SeedAtlasSeed0006ProjectedProductFourthData.lean",
+        "source_sha256": "c71639a07211993b089c1d51d38f0f2f5ee7a198bb3f57d1200c3c55afaf4036",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedLeftExact",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawFourth",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramProjectedFourth",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductThirdData",
+        "source": "projected-product/SeedAtlasSeed0006ProjectedProductThirdData.lean",
+        "source_sha256": "5d51fd9f142e5555004816eb69e920c81fe8c1b80f2c51ba640cdaaf4aa80101",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedLeftExact",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawThird",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramProjectedThird",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006SourceData",
+        "source": "geometry/SeedAtlasSeed0006SourceData.lean",
+        "source_sha256": "1fbf23b5a68dd1a1f9bfcd2486e18dc4df6c55dc4225af8dfb377325ee6c02c8",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Batch0006to0007",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericGram",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericCompletion",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericStoredJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Scalars",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFrozenFrameNorm",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Mathlib.Data.Rat.Cast.Order",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006CenterGauge",
+        "source": "geometry/SeedAtlasSeed0006CenterGauge.lean",
+        "source_sha256": "fad35743ab45c8efbc94c832ff2c98f76cfa2fa073f3f79a831d07c28cc65948",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericGram",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericCompletion",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006NumericStoredJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.CenterAtlasBatch.Batch0006to0007",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGermBatch0006to0007",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasActualCenterBlocks",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCenterGauge",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasAnchoredSignatures",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSignedEnclosure",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSideGram",
+          "Mathlib.Logic.Equiv.Fin.Basic",
+          "Mathlib.LinearAlgebra.Matrix.Block",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Ring",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006DirectBudget",
+        "source": "assembly/SeedAtlasSeed0006DirectBudget.lean",
+        "source_sha256": "84d724055b1b758b218754776959c3a0da5641c82811b2bcc50dcbbe705e0a14",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006SourceData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006JacobianMassRational",
+        "source": "jacobian/SeedAtlasSeed0006JacobianMassRational.lean",
+        "source_sha256": "9acbad64b64256649c89727fd6fde9657cbf78c4e4960c3e201f7861d60a6cff",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006JacobianMassData",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Mathlib.Tactic.Ring",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006LeftReferenceBinding",
+        "source": "left/SeedAtlasSeed0006LeftReferenceBinding.lean",
+        "source_sha256": "4a015ee1edcc1f43d245ffbaeb29f845df083b308450033227bc0d8067398e1f",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006LeftReferenceData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectedInverse",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductFourth",
+        "source": "projected-product/SeedAtlasSeed0006ProjectedProductFourth.lean",
+        "source_sha256": "e7046b32cb1bf731d94de80a6ac8bc7049d5e8caa140c96909ed9e7f34d2bc38",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductThird",
+        "source": "projected-product/SeedAtlasSeed0006ProjectedProductThird.lean",
+        "source_sha256": "0ae5d94fd621f6fa0cf1861e3208d4383f96f19a27fc0a3a0502722e7a5ef5c8",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ReferenceLowerDefect",
+        "source": "lower/SeedAtlasSeed0006ReferenceLowerDefect.lean",
+        "source_sha256": "e44cf1336106fb5c9a95df1ee6bed23c7880ccccb258d3733e3fbc8d44f4ddb6",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericLowerDefect",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006JacobianMassData",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Strict",
+        "source": "geometry/SeedAtlasSeed0006Strict.lean",
+        "source_sha256": "7e983a175da140a196c94b91f962935c3f9c75df381c0dfa7705c1540d0fd079",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericStrictCube",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006SourceData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSourceEnclosure",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006PhysicalJacobian",
+        "source": "physical/SeedAtlasSeed0006PhysicalJacobian.lean",
+        "source_sha256": "842845f22171e26aef29855c6d93d293d8b755b8b4c735d46eb01e3146d53790",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006JacobianMassRational",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericJacobianMass",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006CenterGauge",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ReferenceLowerDefect",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006LeftReferenceBinding",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentPhysicalBridge",
+        "source": "physical/SeedAtlasSeed0006TangentPhysicalBridge.lean",
+        "source_sha256": "09fdc4a0cacc576f97241867ee58d982ba701b710d95a9d43e54e160e6948cf2",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006PhysicalJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangent",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentData",
+        "source": "tangent/SeedAtlasSeed0006TangentData.lean",
+        "source_sha256": "e2f0a56cd18abba43a879d7d5ff014b8845bbe1eaa60fb4fbff4a4a8aba287d8",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentPhysicalBridge",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006SourceData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangent",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstSourceTangent",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentGap",
+        "source": "tangent/SeedAtlasSeed0006TangentGap.lean",
+        "source_sha256": "511dca96e7867df6f4941066c0f482d68a609f3bb4a1bb070bfc8936827ccf97",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentData",
+          "Mathlib.Tactic.FinCases"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentResidual",
+        "source": "tangent/SeedAtlasSeed0006TangentResidual.lean",
+        "source_sha256": "c24d942a14e00d35e7c5c7a607cb2065186880f1bd89a580dc28ade0de6385fc",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentData",
+          "Mathlib.Tactic.FinCases"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+        "source": "tangent/SeedAtlasSeed0006TangentBinding.lean",
+        "source_sha256": "87b08b5ebfa67fde0e5103537f7a28c31a770c8ef7ab11a31e1deed5176a1d9d",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentGap",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentResidual",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentResidualGap",
+        "source": "tangent/SeedAtlasSeed0006TangentResidualGap.lean",
+        "source_sha256": "6c11dce5389e0afccf24117ba332f63845c3127fbb01d415dc25de1a795390dd",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentNumerics",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentStoredGap",
+        "source": "tangent/SeedAtlasSeed0006TangentStoredGap.lean",
+        "source_sha256": "793980705fd7eb07ff2e476de083676bd92a8d1f7fed6d9eac5fad37eadec16d",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentNumerics",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBoxProof",
+        "source": "tangent/SeedAtlasSeed0006TangentBoxProof.lean",
+        "source_sha256": "0ca7f8235a0936d6c4d6aa29b224cf63ee8f50f7a015290abf496b7882c33cea",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentNumerics",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentResidualGap",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentBudget",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentProposalError",
+        "source": "tangent/SeedAtlasSeed0006TangentProposalError.lean",
+        "source_sha256": "a041e09f5395464cd21816d79df0be802dbec5df16e5cd86d4302a8fb2b8f98c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentNumerics",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentResidualGap",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBoxProof",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentErrors",
+        "source": "tangent/SeedAtlasSeed0006TangentErrors.lean",
+        "source_sha256": "b7c6b8f42320676bf8881ffd443565a6a490d5850e4e8291e6b2d9d2f2d6a2e8",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentBinding",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentNumerics",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentStoredGap",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentProposalError",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Tangent",
+        "source": "tangent/SeedAtlasSeed0006Tangent.lean",
+        "source_sha256": "b575e457355c57323fb7f57e149dbd14ba0de2ee292b68c1457059ee8e8db776",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentErrors",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticDataNumeric",
+        "source": "hessian/SeedAtlasSeed0006QuadraticDataNumeric.lean",
+        "source_sha256": "400d8f1e7bda04eaa6d8f4498eb49cbe8a1f54801874862b21dcba7fd20b349c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Tangent",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericQuadratic",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPackedHessianTensor",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalQuadraticResidual",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.FinCases",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentSpectral",
+        "source": "tangent/SeedAtlasSeed0006TangentSpectral.lean",
+        "source_sha256": "069567776e5e0a0854cb2c4338fb528d33a7e96ca87991c57575e3a19d0da478",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Tangent",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericQuadratic",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticData",
+        "source": "hessian/SeedAtlasSeed0006QuadraticData.lean",
+        "source_sha256": "75bafe3c7ba8469960fcda7afb1845b79a25592171ea7474f116b6eb23d65d65",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticDataNumeric",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericQuadratic",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPackedHessianTensor",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalQuadraticResidual",
+          "Mathlib.LinearAlgebra.Matrix.Notation",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticResidual",
+        "source": "hessian/SeedAtlasSeed0006QuadraticResidual.lean",
+        "source_sha256": "7286f7eb754e01d485669086fb8620dc11d61a26b04784cf32f9544b282c1c9e",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPackedHessianTensor",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasPhysicalQuadraticResidual",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+        "source": "raw-4/SeedAtlasSeed0006RawFourthData.lean",
+        "source_sha256": "2986ad28a1045d161e6678184a5ec93aaaf4443f962422d1a0f53266898b9772",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawFourth",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasQuarticDirections",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdData.lean",
+        "source_sha256": "dd6526dfca6122d9e7ffc9a8e0bcce590c973bb562dddd58698b05b20619eadb",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticData",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ListGramRawThird",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasCubicDirections",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows00",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows00.lean",
+        "source_sha256": "ea4c89b0630ea75161a6c89aab04612dd7170a1344d3e444e213ee124b9b6f71",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows03",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows03.lean",
+        "source_sha256": "fcfa0f3ae1e79bfc51843ccf0c42eaa68a0b9e214f6d5903d8248209ada092b0",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows06",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows06.lean",
+        "source_sha256": "380d459cae3c1d85af198942f100282422975ab7b51d0cbe81baaf8f4e6f4d54",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows09",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows09.lean",
+        "source_sha256": "152e319b89beffd3b28ed5b12032cd4ccbe23307b6b1609835a3e7503a3fd391",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows12",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows12.lean",
+        "source_sha256": "72fa0914b4089e5d5cd54627a66a9f400640c928a3f4559fe2f865a059b9ce16",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows15",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows15.lean",
+        "source_sha256": "166c6929892e0c5e32fe8f7e08d964b7b35e0ce7c7b676679d523a4d4946ce4c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows18",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows18.lean",
+        "source_sha256": "e9039840e160cce9858a44c3220641ed32f3dfe8777c70cfbc48f4811c025c7f",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows21",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows21.lean",
+        "source_sha256": "dccdcc174e33c1ffa9ba17292d778a3fbdbf7d837be8b5da1673a39a90259cab",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows24",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows24.lean",
+        "source_sha256": "2c4e2446ef4c3f6b2ccddf9253ca7adf2416a6bf4b77810d9ee4ac499e937738",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows27",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMassRows27.lean",
+        "source_sha256": "53b7544bc707dcef7ce7a4352cbc35057e2777cfcac12caebdef55bd07e52624",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthSymmetry.lean",
+        "source_sha256": "ad5fe429b88d5403cef5b9f3d3b3bf845c389d3cf8421b5e2dff9bcd2f5d35f1",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFourthSymmetry",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck00",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck00.lean",
+        "source_sha256": "849d16a7becd1e2e2189dca6cb78e31a5fd775ce575767c720e671548ecca4c1",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck03",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck03.lean",
+        "source_sha256": "21d5be8c6c276203551916be6c70905cb8a0561f6a5cfdc4a9661d99771d1c3d",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck06",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck06.lean",
+        "source_sha256": "e6e7fd2a3774d71f3f6863cf10c1b392e31099055b829357ec7c644f16836d31",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck09",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck09.lean",
+        "source_sha256": "c6fc8868122cd4fd1eb4e83ca4504d91fe71dabae2c17432b04d6fd9da62088c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck12",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck12.lean",
+        "source_sha256": "d14ca0b71035915ff2412efb9e9fb84ee3065b422c90fbf888dfe281f4883d38",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck15",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck15.lean",
+        "source_sha256": "01995dd0f8a0e8c5eae0c055ab929aa9a925aaf60b4c8d8d934e0bb69d90aaa1",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck18",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck18.lean",
+        "source_sha256": "06e60274b72454424c61ec38c3e2f10fe6b556b19c0a7d7e45798f18a9a0fc64",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck21",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck21.lean",
+        "source_sha256": "eb7f1ec887aaa267c2b4279e0a235ce4d5816c5cdedbf87adc8ff979e5c59936",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck24",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck24.lean",
+        "source_sha256": "9f0f45988643f8ad5dcc9720d5e67ea80236e77c9a4749111eb0c015d31f0c8d",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck27",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdCheck27.lean",
+        "source_sha256": "7aa013e4046311dcacc6ba88b0df403b102c0617aec6f15982381183427e7498",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdData",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TrueQuadratic",
+        "source": "hessian/SeedAtlasSeed0006TrueQuadratic.lean",
+        "source_sha256": "ae1bf5116093a0a5b320fbcdaffe5879f63cd4c71ee325b2d8b6eaba3384ce17",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticResidual",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentSpectral",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasHessianTensorTransport",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Abel",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectionCancellation",
+        "source": "assembly/SeedAtlasSeed0006ProjectionCancellation.lean",
+        "source_sha256": "e9ce1b1581521cc3774cd1d32afe809a25a7510c6d7662cdd3ae7eaa64ecf36e",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TrueQuadratic",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectionCancellation",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericPhysicalResidual",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck00",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck00.lean",
+        "source_sha256": "6f90bb58e27195665109711c67883ac72771a83e8fd649121bd083876a4b8d2c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck03",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck03.lean",
+        "source_sha256": "03e9a8b955e113b76ca427e6df873c781c51ae0cfb025a92acf1ed96025e3e55",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck06",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck06.lean",
+        "source_sha256": "bcf0f05b2496b27e939231dfcc711b6d390608bfed3d22302fe2a63bf84a7de8",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck09",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck09.lean",
+        "source_sha256": "f185aec0a6c8174b87bf169cce38769d1e943f94399bdc5da5734af54203e2a7",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck12",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck12.lean",
+        "source_sha256": "4371a4c3be26e053a4690dd2ab404bfd64c0962633ae2bca7ca946c8176b2794",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck15",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck15.lean",
+        "source_sha256": "1a42995d8d9b3dd7c219ddb16dd6c2fe5b85a1bea09245502876b1ca2d2c16e5",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck18",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck18.lean",
+        "source_sha256": "c377da48cac8737681990507fa78f470db8468866d53c57e3cd7ea5752b105b5",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck21",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck21.lean",
+        "source_sha256": "454d67ee1b1911b7a63f437d60f5f26e1b9818cedcda95c238faf6956bc66062",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck24",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck24.lean",
+        "source_sha256": "43d03f3b1156adae9c2fd068ab1bddb5db6ea98e5cee355260af5f42cbbf6766",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck27",
+        "source": "fourth-symmetry/SeedAtlasSeed0006RawFourthCheck27.lean",
+        "source_sha256": "c3a03bdfd7b543f80b1eb850f89a69640cc11e45e1a524e8500603757815804e",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthSymmetry",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMass",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthMass.lean",
+        "source_sha256": "4cef98bb10cbe5b92469c455130f7dda231d920cae6b3d7bbb11d013437a8e99",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows00",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows03",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows06",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows09",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows12",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows15",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows18",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows21",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows24",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMassRows27",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdChecks",
+        "source": "raw-3/SeedAtlasSeed0006RawThirdChecks.lean",
+        "source_sha256": "cdc123c4b463d59a15e686ae70402ec16cd609fc118dff2dd77a104ef118672c",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck00",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck03",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck06",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck09",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck12",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck15",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck18",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck21",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck24",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdCheck27",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthChecks",
+        "source": "fourth-mass/SeedAtlasSeed0006RawFourthChecks.lean",
+        "source_sha256": "d6aaa4415ebd2fb96093237dd0e547a9498acf4f8c1a86d7e67a7772fdf87731",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthMass",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck00",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck03",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck06",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck09",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck12",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck15",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck18",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck21",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck24",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthCheck27",
+          "Mathlib.Tactic.FinCases",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdBound",
+        "source": "physical/SeedAtlasSeed0006RawThirdBound.lean",
+        "source_sha256": "80ccd7fe95eaf79e3f42ab7a44785be5fa509514fb337eb406c45ef53b068a73",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdChecks",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticResidual",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006PhysicalJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductThird",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericRawJetMass",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectedInverse",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthBound",
+        "source": "physical/SeedAtlasSeed0006RawFourthBound.lean",
+        "source_sha256": "b3c4797fa3fc5bed31665c17a33be66515cce8d2f925f5f32d6c55526e92a78b",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthChecks",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006QuadraticResidual",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006PhysicalJacobian",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectedProductFourth",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericRawJetMass",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericProjectedInverse",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Abel",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Algebra.BigOperators.Field",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdLine",
+        "source": "physical/SeedAtlasSeed0006RawThirdLine.lean",
+        "source_sha256": "6c07cc429ec53910722c35775ef74e5cb6e08d2e3f1e4618fbf96e96659036eb",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdBound",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicPhysical",
+          "Mathlib.Tactic.Ring",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthLine",
+        "source": "physical/SeedAtlasSeed0006RawFourthLine.lean",
+        "source_sha256": "6caed470e2b212f89f9944c8ae925599a1494b56e85b66d24f3473013f8fb402",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthBound",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasFirstCubicPhysical",
+          "Mathlib.Tactic.Ring",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006UnitJetsThird",
+        "source": "assembly/SeedAtlasSeed0006UnitJetsThird.lean",
+        "source_sha256": "11ab3f2288bb7d9928a89461acd8e76b9a8920051d4c803dccbdebff819cd7d4",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TrueQuadratic",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006TangentSpectral",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawThirdLine",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericCubicVariation",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericTangentOperator",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006UnitJets",
+        "source": "assembly/SeedAtlasSeed0006UnitJets.lean",
+        "source_sha256": "70a53feead3449a464e23485d3fa1c34d8b0cadec389755ef8ac331c5d519553",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006UnitJetsThird",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006RawFourthLine",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericQuarticVariation",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericHigherJetsStrong",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.GCongr",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006DirectEnvelope",
+        "source": "assembly/SeedAtlasSeed0006DirectEnvelope.lean",
+        "source_sha256": "e29297ca451f15ff4ddacfd535a7935a038855c2ab11410b163137e99617db36",
+        "isModule": true,
+        "imports": [
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006ProjectionCancellation",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006UnitJets",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGenericDirectTube",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006DirectBudget",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "MUB6Joint.Seed0006C1",
+        "source": "assembly/Seed0006C1.lean",
+        "source_sha256": "d1f0be0b9ba85ac988aba3fbab24203af2e408aebd343735815188566da3f239",
+        "isModule": false,
+        "imports": [
+          "MUB6Joint.GenericC1FromEnclosure",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006DirectEnvelope",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006DirectBudget",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0006Strict",
+          "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasGermBatch0006to0007",
+          "Mathlib.Tactic.NormNum",
+          "Lean.Util.CollectAxioms"
+        ]
+      },
+      {
+        "module": "MUB6Joint.Seed0006C1Audit",
+        "source": "assembly/Seed0006C1Audit.lean",
+        "source_sha256": "9aa107dc04548c823718aef1b84a389602f876bb7528d744eac844bb89b7ecf0",
+        "isModule": false,
+        "imports": [
+          "MUB6Joint.Seed0006C1",
+          "Lean.Util.CollectAxioms"
+        ]
+      }
+    ]
+  },
+  "scalar_checks": {
+    "W": "119/100",
+    "W7_2": "833/200",
+    "W7": "833/100",
+    "W10": "119/10",
+    "W5": "119/20",
+    "direct": {
+      "u": "1001/1000",
+      "x": "10000000001/10000000000",
+      "beta": "229/200",
+      "tau": "1661/1000000",
+      "t3": "59/25",
+      "t4": "297/100",
+      "l5": "296",
+      "gapP": "1/7500",
+      "gapU": "1/4000",
+      "r": "3602879701896397/36028797018963968"
+    },
+    "a0": "1000001/1000000",
+    "da": "167/1000000",
+    "hop": "1143/1000",
+    "rc": "10001/100000",
+    "speed": "279/250",
+    "db": "3260835097916083509759/2000000000000000000000000",
+    "upper_third": "941916223306379459843180431887741/400000000000000000000000000000000",
+    "upper_fourth": "11851157447465284722334803246573481480563/4000000000000000000000000000000000000000",
+    "upper_fifth": "22168077355545723/78125000000000"
+  },
+  "original_input_sha256": {
+    "base": "534a7ce5a2271e1058b03132bb92c8b082806edd94fb0e13c86168f86d66857d",
+    "packet": "bf9759992c50c1e922175c1d767bacb604aa615b17cd6d32aa115bde47c5a9c0",
+    "bundle": "9196789b92a8ec1843c5c4ef3df1a93cf2952f3fbbda8aa2bc3077e7c270c880"
+  },
+  "regressions": [
+    "Seed3 seven direct assembly modules exact byte identity modulo joint filename",
+    "Seed3 six physical transport shapes exact byte identity",
+    "Seed3 four original numeric modules exact byte identity",
+    "Seed3 fourth raw line generator exact byte identity",
+    "Seed3 tangent/Hessian modules exact byte identity"
+  ],
+  "next": "actual same-lock build of center/germ, numeric and physical rank, all projection data, direct envelope, exact source C1 audit"
+}

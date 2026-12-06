@@ -1,0 +1,212 @@
+{
+  "scope": "actual unchanged original theorem sources compiled with isolated same-lock objects; a family consumer audit is separate",
+  "original_release": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_169_olean_count": 89,
+  "remaining_original_169": 80,
+  "completed": {
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel01": {
+      "original_source": "MUB6Joint/PilotBox/Cap2346NormalMass/Channel01.lean",
+      "source_sha256": "26ffa287e352e7ad8b28d62d59979770bdc98fa2762b30d42d92c702092a36eb",
+      "object_sha256": "adcbd55c4305042c6a711b68015c454e63dcf1cdbcad537c376e7fa793431b63",
+      "setup_sha256": "e0a0ac9c04cef852c4192a400ae7be8930bc4c747ad66550edce1d1e1ab300ab",
+      "actual_object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/objects/MUB6Joint/PilotBox/Cap2346NormalMass/Channel01.olean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/setups/MUB6Joint/PilotBox/Cap2346NormalMass/Channel01.setup.json",
+      "public_theorems": [
+        "channel01"
+      ],
+      "elapsed": "wall=75.52 user=62.40 sys=12.97 peak_KiB=3568800 exit=0",
+      "started_utc": "2026-12-06T01:27:28.720812+00:00",
+      "completed_utc": "2026-12-06T01:28:44.250972+00:00",
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346NormalMass.ChannelData": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.olean": "e7735247cc1037ff4a646721a40fd09ecc424cb5e3845a8522bb2cd3668bba70"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle": "normal-leaves/verified/Channel01-adcbd55c4305042c.tar.gz",
+      "bundle_sha256": "f650bf3caf89c30ebe8dc2ba360bd2252ccadbdfa4c69b0deb2cda21715f05fe",
+      "durable_bundle": "pursuits/mub6/formalization/cap2346-normal-channel-20261206/Channel01-adcbd55c4305042c.tar.gz"
+    },
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel02": {
+      "original_source": "MUB6Joint/PilotBox/Cap2346NormalMass/Channel02.lean",
+      "source_sha256": "58a2ae0d3fccc23df925aa408f60d7eb4d50906263f56743ae7ac1bec7921dd6",
+      "object_sha256": "ca4fb5f6d7a7b84f07c5e298c1503599705b045928fb6fde244d1c7ca350a54c",
+      "setup_sha256": "3fd2d3d5368991273124e824749628e3ae8f6ccd607dfc4133532a349a2e5859",
+      "actual_object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/objects/MUB6Joint/PilotBox/Cap2346NormalMass/Channel02.olean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/setups/MUB6Joint/PilotBox/Cap2346NormalMass/Channel02.3fd2d3d53689912731.setup.json",
+      "public_theorems": [
+        "channel02"
+      ],
+      "elapsed": "wall=89.47 user=63.23 sys=23.27 peak_KiB=3567312 exit=0",
+      "started_utc": "2026-12-06T01:48:11.508569+00:00",
+      "completed_utc": "2026-12-06T01:49:40.987409+00:00",
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346NormalMass.ChannelData": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.olean": "e7735247cc1037ff4a646721a40fd09ecc424cb5e3845a8522bb2cd3668bba70"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle": "normal-leaves/verified/Channel02-ca4fb5f6d7a7b84f.tar.gz",
+      "bundle_sha256": "ce4aa8659afa63e2fa3122b4a771e60c90bc07cafe2376e95d65986f3f4116b6",
+      "durable_bundle": "pursuits/mub6/formalization/cap2346-normal-channel-20261206/Channel02-ca4fb5f6d7a7b84f.tar.gz"
+    },
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel03": {
+      "original_source": "MUB6Joint/PilotBox/Cap2346NormalMass/Channel03.lean",
+      "source_sha256": "40ef46dc8aaaffa727d485a3af9f272447dfa94012f3e4e4f6d19e478f29011f",
+      "object_sha256": "efb5a0bba648bac199aa9cd4a6953098a22315f28a3481e7fa8e927d80661c19",
+      "setup_sha256": "13bcccc8e84a160967f4e4b640162c5898da22d2f6afe30b4d93dd9d8fda274e",
+      "actual_object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/objects/MUB6Joint/PilotBox/Cap2346NormalMass/Channel03.olean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/setups/MUB6Joint/PilotBox/Cap2346NormalMass/Channel03.13bcccc8e84a160967.setup.json",
+      "public_theorems": [
+        "channel03"
+      ],
+      "elapsed": "wall=92.11 user=63.45 sys=26.48 peak_KiB=3564544 exit=0",
+      "started_utc": "2026-12-06T01:50:21.790894+00:00",
+      "completed_utc": "2026-12-06T01:51:53.912554+00:00",
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346NormalMass.ChannelData": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.olean": "e7735247cc1037ff4a646721a40fd09ecc424cb5e3845a8522bb2cd3668bba70"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle": "normal-leaves/verified/Channel03-efb5a0bba648bac1.tar.gz",
+      "bundle_sha256": "0a33dc1a8e3f6c6afb5a9bed335f6fed36bc1bbc25c96f4b2838af3e19c55814",
+      "durable_bundle": "pursuits/mub6/formalization/cap2346-normal-channel-20261206/Channel03-efb5a0bba648bac1.tar.gz"
+    },
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel04": {
+      "original_source": "MUB6Joint/PilotBox/Cap2346NormalMass/Channel04.lean",
+      "source_sha256": "b8e658e87ba1fce372dcae4ce39e72543fa2e9ce634ba6ad2e229e78c6482f20",
+      "object_sha256": "d8b2f105c94383eba5c6d051a8bbfadf81e69578291e292a6017c35044d114ba",
+      "setup_sha256": "2fb9e9da04504a4644c4a82a885e3e92f156d22356086783688038949f474869",
+      "actual_object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/objects/MUB6Joint/PilotBox/Cap2346NormalMass/Channel04.olean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/setups/MUB6Joint/PilotBox/Cap2346NormalMass/Channel04.2fb9e9da04504a4644.setup.json",
+      "public_theorems": [
+        "channel04"
+      ],
+      "elapsed": "wall=102.09 user=63.60 sys=24.79 peak_KiB=3573868 exit=0",
+      "started_utc": "2026-12-06T01:51:54.250622+00:00",
+      "completed_utc": "2026-12-06T01:53:36.348909+00:00",
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346NormalMass.ChannelData": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.olean": "e7735247cc1037ff4a646721a40fd09ecc424cb5e3845a8522bb2cd3668bba70"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle": "normal-leaves/verified/Channel04-d8b2f105c94383eb.tar.gz",
+      "bundle_sha256": "5b7fa8f79554309209c237339c8c65780e65a8a738a2efd55b5abfa798f575a0",
+      "durable_bundle": "pursuits/mub6/formalization/cap2346-normal-channel-20261206/Channel04-d8b2f105c94383eb.tar.gz"
+    },
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel05": {
+      "original_source": "MUB6Joint/PilotBox/Cap2346NormalMass/Channel05.lean",
+      "source_sha256": "48e812786aba12768f9486efd6e67b4e595defba1ff03f069cea790b856b8d1f",
+      "object_sha256": "4451af82353298da87ef2115c0499fdb49c8d9a249775780c72afbf60189e37f",
+      "setup_sha256": "64c5758022db5813a85949870d5c62f04eef51dc2d688b8c37a4751001559a16",
+      "actual_object": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/objects/MUB6Joint/PilotBox/Cap2346NormalMass/Channel05.olean",
+      "setup": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/cap2346-wholeball-consumer/private-build/setups/MUB6Joint/PilotBox/Cap2346NormalMass/Channel05.64c5758022db5813a8.setup.json",
+      "public_theorems": [
+        "channel05"
+      ],
+      "elapsed": "wall=65.26 user=60.72 sys=4.51 peak_KiB=3597184 exit=0",
+      "started_utc": "2026-12-06T01:53:37.319839+00:00",
+      "completed_utc": "2026-12-06T01:54:42.587804+00:00",
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "actual_imports": {
+        "MUB6Joint.PilotBox.Cap2346NormalMass.ChannelData": {
+          "/home/agony/.qatlas-lean-lib/tmp/mub6-replay-1946-dec03/group00-geometry-qa/.lake/build/lib/lean/MUB6Joint/PilotBox/Cap2346NormalMass/ChannelData.olean": "e7735247cc1037ff4a646721a40fd09ecc424cb5e3845a8522bb2cd3668bba70"
+        }
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle": "normal-leaves/verified/Channel05-4451af82353298da.tar.gz",
+      "bundle_sha256": "4175e47b896d0d4a8539c36cc3d7a8c8f8054bbc78937294b4c56eabd5898133",
+      "durable_bundle": "pursuits/mub6/formalization/cap2346-normal-channel-20261206/Channel05-4451af82353298da.tar.gz"
+    }
+  },
+  "remaining_independent_leaves": [
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection00",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection01",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection02",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection03",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection04",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel06",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection05",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel07",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection06",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row0Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel08",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection07",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel09",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection08",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel10",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection09",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel11",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection10",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel12",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection11",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel13",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection12",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel14",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection13",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row1Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel15",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection14",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel16",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection15",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel17",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection16",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel18",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection17",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel19",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection18",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel20",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection19",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel21",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Projection20",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row2Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel22",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block0",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel23",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block1",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel24",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block2",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel25",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block3",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel26",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block4",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel27",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block5",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel28",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Row3Block6",
+    "MUB6Joint.PilotBox.Cap2346NormalMass.Channel29"
+  ],
+  "initial_schedule_sha256": "ce9d4436fc39232d54ef6fedae4ae4ada588a158ca625637d25a7c73d75e9d80",
+  "original_receipt_sha256": "74be1ae20c46a4ef9a95f292471c50a4fd47788876c78ef661cc14b60ca77ea0",
+  "status": "actual five unchanged Channel01..05 (02..05 new), individual original cold leaves kernel-compiled; family aggregate not yet"
+}

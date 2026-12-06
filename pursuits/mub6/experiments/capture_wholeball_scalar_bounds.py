@@ -28,6 +28,10 @@ def replay(checkout, index):
             ctx.prec = old
 
     details = capture(checkout, index, atlas=atlas, wholeball_return=capture_original)
+    return scalar_witness(row, details, enclosed)
+
+def scalar_witness(row, details, enclosed):
+    index = details["seed_index"]
     if set(enclosed) != set(SCALARS):
         raise ValueError("missing an input from the original source")
     hi = {k: rational(v[1]) for k, v in enclosed.items()}

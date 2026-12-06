@@ -1,0 +1,54 @@
+{
+  "scope": "actual published source Seed3 direct residual and direct Jacobian analytic bounds, final consumer with exact original theta/Mth/P/U/r/n not yet verified",
+  "modules": {
+    "SeedAtlasSeed0003RawFourthLine": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003RawFourthLine",
+      "source_sha256": "a9e2c280e529b93b400153542cf8c33540e308bef6a1d5edfcd5e717b3fce804",
+      "setup_sha256": "27280e3ca579b86baf99b87ed8dbd62f4ae79d2401bacef3b6a2270aa508509b",
+      "objects": {
+        ".olean": "cba3355530891c312b1ebf0e0d2f0cb73c6e3943ce6f7e99a022dec55cbcec15",
+        ".olean.server": "07d68aca64d3eed3116e0904e6fa687070c798350f3ac907b58c1e5fecce13cd",
+        ".olean.private": "43b5b7877d485e1f289003156df8789c002e8495bf627fbdee70229dfad9f6fb",
+        ".ir.sig": "d0fa2089091dc428663d408d0c1a1e12812ac4ead99f4f98c0bea7241a3c998e",
+        ".ir": "33aecd4a21906cbf700c2e1e67476f8197f367b854440d09211b101cf8609a4e"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.RawFourth.proposal_fourth_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=5.62 peak_KiB=1720552 exit=0\n"
+    },
+    "SeedAtlasSeed0003UnitJets": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003UnitJets",
+      "isModule": true,
+      "source_sha256": "7f8491a87a5e7646981a974196a3276d6d6d3e51c03325420bae6c310031d3b7",
+      "setup_sha256": "ff0cbb0c57f498493365262d0c799c1f95de47b6866cf8d5cd1ba9fb090bf693",
+      "objects": {
+        ".olean": "4827cb20dc19f808be8fdb7eaa03ed1818b3aaa450527626f09a03ece66a0214",
+        ".olean.server": "b9bdd1b21ac62e96ea03823b329724d135e21b3f994b5c5579af129c99c22a31",
+        ".olean.private": "2da5c5491ade86b7262ad5047b49bfa625d903f73711442442b2b4388f0c3147",
+        ".ir.sig": "f3a4cca2568b8ddc725d1fba1f34fed2b3b04759c89f9fbeecfa8ae7f931a648",
+        ".ir": "56f7c6a5b539e6f9a53e7f21b533120fe36e67a3a081ed047dbe1378cf478454"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.UnitJets.fourth_fifth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=6.10 peak_KiB=1710400 exit=0\n"
+    },
+    "SeedAtlasSeed0003DirectEnvelope": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003DirectEnvelope",
+      "isModule": true,
+      "source_sha256": "96709d9cb745618e42a7d54ba7d9ad0e2c8ceb52382f49998650cb3a0fd92f37",
+      "setup_sha256": "d81f8f6a8aa69d919eec8a7b5ca28096330c7c4dd8de7b7943b70cb61f76f1e2",
+      "objects": {
+        ".olean": "9d45b21de9546e35ab62d9ea7599d6249a53f3489b5a2113970f317cb30e041c",
+        ".olean.server": "07cc5fedf614e5ab900c84b45d228d021a035115b58262bfd8177b76b6ada571",
+        ".olean.private": "8f52a242b15fce0545580bb6b0c476595c4d6140b058e7d4a7cbf53fb2c54471",
+        ".ir.sig": "b9bcde20dc6228f8e456fa6e9e609fcfb23ec60481c72bd37effb22bec5bd546",
+        ".ir": "1ea00bb6da74e33ec5a8fee142ed42fd091f6879674af6e5a910668ffa588120"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.direct_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstHessian.Seed3.direct_jacobian' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=6.60 peak_KiB=1706244 exit=0\n"
+    }
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

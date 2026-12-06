@@ -1,0 +1,553 @@
+{
+  "scope": "exact rational cuts from pinned original data, not Lean verification",
+  "seeds": {
+    "1": {
+      "scope": "exact rational threshold witnesses only, generic Lean equality and original radius binding still pending",
+      "source_sha256": {
+        "Data.lean": "413696c5f5d44b04c5f262135f46f463d85bb091d7d91a3917d2be26603a92ff",
+        "L2Data.lean": "7cbf375f983785bee02684e953341d401a8b897cc574eacb366de14cd7ac8dc0"
+      },
+      "precision": 28,
+      "label_count": 783,
+      "radii": [
+        12294817,
+        22505106,
+        25209924,
+        25993357,
+        28112528,
+        31121659,
+        32715394,
+        33219682
+      ],
+      "thresholds": [
+        {
+          "sum": 24589634,
+          "orth_floor": 8951487073087802,
+          "cross_hi_floor": 565717881304906021,
+          "cross_lo_ceil": 316876221147270757,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 34799923,
+          "orth_floor": 17928650841495974,
+          "cross_hi_floor": 626357975501610214,
+          "cross_lo_ceil": 274190454508474212,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 37504741,
+          "orth_floor": 20823962928955620,
+          "cross_hi_floor": 642939366813193955,
+          "cross_lo_ceil": 263399687377397081,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 38288174,
+          "orth_floor": 21703028950942743,
+          "cross_hi_floor": 647782516963870406,
+          "cross_lo_ceil": 260314669272313205,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 40407345,
+          "orth_floor": 24171949008033018,
+          "cross_hi_floor": 660974207349857592,
+          "cross_lo_ceil": 252060819004884123,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 43416476,
+          "orth_floor": 27906166157998345,
+          "cross_hi_floor": 679934293767835689,
+          "cross_lo_ceil": 240569166893052616,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45010211,
+          "orth_floor": 29992532097525428,
+          "cross_hi_floor": 690084782126046547,
+          "cross_lo_ceil": 234591410417188085,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45010212,
+          "orth_floor": 29992533430224419,
+          "cross_hi_floor": 690084788518634679,
+          "cross_lo_ceil": 234591406689997938,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45514499,
+          "orth_floor": 30668361053968411,
+          "cross_hi_floor": 693312252457168009,
+          "cross_lo_ceil": 232715597999994294,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 47715030,
+          "orth_floor": 33705551326612787,
+          "cross_hi_floor": 707483885639147142,
+          "cross_lo_ceil": 224618345367849530,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 48498463,
+          "orth_floor": 34821460535463668,
+          "cross_hi_floor": 712563878976687352,
+          "cross_lo_ceil": 221770170449629412,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 50419848,
+          "orth_floor": 37635188497019253,
+          "cross_hi_floor": 725099602033677704,
+          "cross_lo_ceil": 214861903319719219,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 50617634,
+          "orth_floor": 37931036798188958,
+          "cross_hi_floor": 726396225568309552,
+          "cross_lo_ceil": 214156976387835345,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 51203281,
+          "orth_floor": 38813840074377671,
+          "cross_hi_floor": 730242337739725450,
+          "cross_lo_ceil": 212076470770006639,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 51986714,
+          "orth_floor": 40010664572053451,
+          "cross_hi_floor": 735403246366090559,
+          "cross_lo_ceil": 209309211140611421,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 53322452,
+          "orth_floor": 42093133221396176,
+          "cross_hi_floor": 744244401215640866,
+          "cross_lo_ceil": 204632993592505787,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 53626765,
+          "orth_floor": 42574958001634961,
+          "cross_hi_floor": 746266016039768325,
+          "cross_lo_ceil": 203575028329484514,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 54105885,
+          "orth_floor": 43339115114435521,
+          "cross_hi_floor": 749454467237369539,
+          "cross_lo_ceil": 201914891358474133,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 55220500,
+          "orth_floor": 45143133204259604,
+          "cross_hi_floor": 756898313661076744,
+          "cross_lo_ceil": 198079081116717544,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 55724788,
+          "orth_floor": 45971415755352226,
+          "cross_hi_floor": 760278237586847845,
+          "cross_lo_ceil": 196355722294173392,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 56225056,
+          "orth_floor": 46800535453456233,
+          "cross_hi_floor": 763638657905287162,
+          "cross_lo_ceil": 194653541372975487,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 56331583,
+          "orth_floor": 46978045047000622,
+          "cross_hi_floor": 764355182309258081,
+          "cross_lo_ceil": 194292036156313398,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 57115016,
+          "orth_floor": 48293828311551638,
+          "cross_hi_floor": 769635049702498425,
+          "cross_lo_ceil": 191643735293793415,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 57925318,
+          "orth_floor": 49673856829490244,
+          "cross_hi_floor": 775115116510431480,
+          "cross_lo_ceil": 188923725523411407,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 58429606,
+          "orth_floor": 50542526016746940,
+          "cross_hi_floor": 778535427072366654,
+          "cross_lo_ceil": 187240753337031329,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 58708751,
+          "orth_floor": 51026609202008361,
+          "cross_hi_floor": 780431953011638926,
+          "cross_lo_ceil": 186312393768858527,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 59213039,
+          "orth_floor": 51906976116627833,
+          "cross_hi_floor": 783863961300936876,
+          "cross_lo_ceil": 184641119309841224,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 59234187,
+          "orth_floor": 51944060000448802,
+          "cross_hi_floor": 784008051720292500,
+          "cross_lo_ceil": 184571196658171222,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 60827922,
+          "orth_floor": 54776841607622528,
+          "cross_hi_floor": 794904955746150003,
+          "cross_lo_ceil": 179339855849953335,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 61332210,
+          "orth_floor": 55688850646830958,
+          "cross_hi_floor": 798368606160036911,
+          "cross_lo_ceil": 177700223515524991,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 62243318,
+          "orth_floor": 57355688483397970,
+          "cross_hi_floor": 804645549471254438,
+          "cross_lo_ceil": 174756955879323556,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 63837053,
+          "orth_floor": 60330466775452410,
+          "cross_hi_floor": 815684450181992654,
+          "cross_lo_ceil": 169667611755986383,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 64341341,
+          "orth_floor": 61287406260578842,
+          "cross_hi_floor": 819193031041797564,
+          "cross_lo_ceil": 168072909867476040,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 65430788,
+          "orth_floor": 63380451193986011,
+          "cross_hi_floor": 826798557019210032,
+          "cross_lo_ceil": 164653473759128372,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 65935076,
+          "orth_floor": 64361187324796904,
+          "cross_hi_floor": 830330934524699402,
+          "cross_lo_ceil": 163082568516302489,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 66439364,
+          "orth_floor": 65349453165916552,
+          "cross_hi_floor": 833870841740497529,
+          "cross_lo_ceil": 161519192983785363,
+          "cross_lo_enabled": true
+        }
+      ],
+      "num_radius_sums": 36
+    },
+    "2": {
+      "scope": "exact rational threshold witnesses only, generic Lean equality and original radius binding still pending",
+      "source_sha256": {
+        "Data.lean": "dbedc803b4646957bb5d120dc53d6d8c99a00a55e8ba9f564f3f72f678fb0887",
+        "L2Data.lean": "e79252625f82db37c59aea2dc43a0d4d959f921fa50cf683d662f01d053fb248"
+      },
+      "precision": 28,
+      "label_count": 757,
+      "radii": [
+        12294817,
+        22505106,
+        25209924,
+        25993357,
+        28112528,
+        31121659,
+        32715394,
+        33219682
+      ],
+      "thresholds": [
+        {
+          "sum": 24589634,
+          "orth_floor": 8951487073087802,
+          "cross_hi_floor": 565717881304906021,
+          "cross_lo_ceil": 316876221147270757,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 34799923,
+          "orth_floor": 17928650841495974,
+          "cross_hi_floor": 626357975501610214,
+          "cross_lo_ceil": 274190454508474212,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 37504741,
+          "orth_floor": 20823962928955620,
+          "cross_hi_floor": 642939366813193955,
+          "cross_lo_ceil": 263399687377397081,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 38288174,
+          "orth_floor": 21703028950942743,
+          "cross_hi_floor": 647782516963870406,
+          "cross_lo_ceil": 260314669272313205,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 40407345,
+          "orth_floor": 24171949008033018,
+          "cross_hi_floor": 660974207349857592,
+          "cross_lo_ceil": 252060819004884123,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 43416476,
+          "orth_floor": 27906166157998345,
+          "cross_hi_floor": 679934293767835689,
+          "cross_lo_ceil": 240569166893052616,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45010211,
+          "orth_floor": 29992532097525428,
+          "cross_hi_floor": 690084782126046547,
+          "cross_lo_ceil": 234591410417188085,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45010212,
+          "orth_floor": 29992533430224419,
+          "cross_hi_floor": 690084788518634679,
+          "cross_lo_ceil": 234591406689997938,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 45514499,
+          "orth_floor": 30668361053968411,
+          "cross_hi_floor": 693312252457168009,
+          "cross_lo_ceil": 232715597999994294,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 47715030,
+          "orth_floor": 33705551326612787,
+          "cross_hi_floor": 707483885639147142,
+          "cross_lo_ceil": 224618345367849530,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 48498463,
+          "orth_floor": 34821460535463668,
+          "cross_hi_floor": 712563878976687352,
+          "cross_lo_ceil": 221770170449629412,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 50419848,
+          "orth_floor": 37635188497019253,
+          "cross_hi_floor": 725099602033677704,
+          "cross_lo_ceil": 214861903319719219,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 50617634,
+          "orth_floor": 37931036798188958,
+          "cross_hi_floor": 726396225568309552,
+          "cross_lo_ceil": 214156976387835345,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 51203281,
+          "orth_floor": 38813840074377671,
+          "cross_hi_floor": 730242337739725450,
+          "cross_lo_ceil": 212076470770006639,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 51986714,
+          "orth_floor": 40010664572053451,
+          "cross_hi_floor": 735403246366090559,
+          "cross_lo_ceil": 209309211140611421,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 53322452,
+          "orth_floor": 42093133221396176,
+          "cross_hi_floor": 744244401215640866,
+          "cross_lo_ceil": 204632993592505787,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 53626765,
+          "orth_floor": 42574958001634961,
+          "cross_hi_floor": 746266016039768325,
+          "cross_lo_ceil": 203575028329484514,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 54105885,
+          "orth_floor": 43339115114435521,
+          "cross_hi_floor": 749454467237369539,
+          "cross_lo_ceil": 201914891358474133,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 55220500,
+          "orth_floor": 45143133204259604,
+          "cross_hi_floor": 756898313661076744,
+          "cross_lo_ceil": 198079081116717544,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 55724788,
+          "orth_floor": 45971415755352226,
+          "cross_hi_floor": 760278237586847845,
+          "cross_lo_ceil": 196355722294173392,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 56225056,
+          "orth_floor": 46800535453456233,
+          "cross_hi_floor": 763638657905287162,
+          "cross_lo_ceil": 194653541372975487,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 56331583,
+          "orth_floor": 46978045047000622,
+          "cross_hi_floor": 764355182309258081,
+          "cross_lo_ceil": 194292036156313398,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 57115016,
+          "orth_floor": 48293828311551638,
+          "cross_hi_floor": 769635049702498425,
+          "cross_lo_ceil": 191643735293793415,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 57925318,
+          "orth_floor": 49673856829490244,
+          "cross_hi_floor": 775115116510431480,
+          "cross_lo_ceil": 188923725523411407,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 58429606,
+          "orth_floor": 50542526016746940,
+          "cross_hi_floor": 778535427072366654,
+          "cross_lo_ceil": 187240753337031329,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 58708751,
+          "orth_floor": 51026609202008361,
+          "cross_hi_floor": 780431953011638926,
+          "cross_lo_ceil": 186312393768858527,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 59213039,
+          "orth_floor": 51906976116627833,
+          "cross_hi_floor": 783863961300936876,
+          "cross_lo_ceil": 184641119309841224,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 59234187,
+          "orth_floor": 51944060000448802,
+          "cross_hi_floor": 784008051720292500,
+          "cross_lo_ceil": 184571196658171222,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 60827922,
+          "orth_floor": 54776841607622528,
+          "cross_hi_floor": 794904955746150003,
+          "cross_lo_ceil": 179339855849953335,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 61332210,
+          "orth_floor": 55688850646830958,
+          "cross_hi_floor": 798368606160036911,
+          "cross_lo_ceil": 177700223515524991,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 62243318,
+          "orth_floor": 57355688483397970,
+          "cross_hi_floor": 804645549471254438,
+          "cross_lo_ceil": 174756955879323556,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 63837053,
+          "orth_floor": 60330466775452410,
+          "cross_hi_floor": 815684450181992654,
+          "cross_lo_ceil": 169667611755986383,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 64341341,
+          "orth_floor": 61287406260578842,
+          "cross_hi_floor": 819193031041797564,
+          "cross_lo_ceil": 168072909867476040,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 65430788,
+          "orth_floor": 63380451193986011,
+          "cross_hi_floor": 826798557019210032,
+          "cross_lo_ceil": 164653473759128372,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 65935076,
+          "orth_floor": 64361187324796904,
+          "cross_hi_floor": 830330934524699402,
+          "cross_lo_ceil": 163082568516302489,
+          "cross_lo_enabled": true
+        },
+        {
+          "sum": 66439364,
+          "orth_floor": 65349453165916552,
+          "cross_hi_floor": 833870841740497529,
+          "cross_lo_ceil": 161519192983785363,
+          "cross_lo_enabled": true
+        }
+      ],
+      "num_radius_sums": 36
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Actual pinned Python/Arb source numeric trace capture, not Lean Stage C",
+  "seed": 3,
+  "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+  "stats": {
+    "bins": 20653,
+    "labels": 744,
+    "steps": 2721437,
+    "O": 40560,
+    "U": 111609
+  },
+  "expected_windows": 144,
+  "expected_ascending_pairs": 277140,
+  "observed_trace": {
+    "path": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-stagec-plan/future/trace.json.gz",
+    "sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+    "labels": 744,
+    "bins": 20653,
+    "result": {
+      "O": 40560,
+      "U": 111609,
+      "bins": 20653,
+      "labels": 744,
+      "ok": true,
+      "steps": 2721437
+    },
+    "subfields_sha256": {
+      "labels": "854ba44b8d4fbc16e2c779e6990abe0d114f0544d9fda2e1f30a811d11b83f5e",
+      "terminal_bins": "01070c3000ce30bc505039a76cb59afc76d4107c14d615f347cb54fbeb388a03",
+      "O_hex": "0002cc0fe1c0b342fd64e77178d4bd2bc87c5eb8101a4a940297af898d23cb7e",
+      "U_hex": "442f0a0305c50fb9c79f59bee9e76811ed33ea9f5d6dea73523d8c039dc1f2fb",
+      "args_hex": "d68fef375c109f531b830b3d861514e0ef02f243c97f90dcc429fed4a028386a"
+    }
+  },
+  "source_input_sha256": "6a981fdedcaebe0882164f0dfd3969b75342600509aedb3d01abf674bee8abd0",
+  "checker_args_sha256": "8da868fb5251b27f4bf9a476f94e8429aa2505abe4c40f8fe18e33c4b8d1e16a",
+  "capture": "seed3-stagec-trace-run.log",
+  "admission": "seed3-stagec-trace-final-admission.log"
+}

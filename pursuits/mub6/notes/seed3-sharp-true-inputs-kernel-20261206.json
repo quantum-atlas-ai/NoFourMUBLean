@@ -1,0 +1,87 @@
+{
+  "scope": "same actual root H, true U/H2/X/W physical boxes, actual global U/H2/X bounds, actual raw C/A2/D ray bindings; finite entry budgets separate",
+  "process_return": 0,
+  "module_count": 4,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_archive": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-true-inputs-sources-20261206.tar.gz",
+  "archive_sha256": "b6be2bef57b151ab0e1332db53a3d2612163e57fa47cee6555a461b5ab1f78b5",
+  "manifest_sha256": "bc794be466a3275a0c2e29097932c0432d7c863b197cb76c1f706793b6c03579",
+  "modules": {
+    "SharpPhysicalInputs": {
+      "stem": "SharpPhysicalInputs",
+      "name": "MUB6Joint.SharpPhysicalInputs",
+      "deps": [],
+      "source_sha256": "85d4ae2cedde78051dda4e009ed92a1d9cee0ed711f6be356dd6f2d6b45a99cc",
+      "identity": {
+        "source": "85d4ae2cedde78051dda4e009ed92a1d9cee0ed711f6be356dd6f2d6b45a99cc",
+        "setup": "ed8671908df35a824da89aa7754d84de1a607ab8d5231665149b1412b3aa77ea",
+        "base": "89583c2c342d2d9afd656ea42754df16027f9a7487f8493ef37d38c20ff4d44b",
+        "deps": {}
+      },
+      "object": "2ae343b5f088f38bfd2a8e264c8d33851bd13965a7b015bb8e8b44c371e6d6fb",
+      "log": "0f62a98c5947760aa310eea0a3ca6aa3cbc28bb2cdf4f00318863fa92e3265a1",
+      "time": "wall=7.11 peak_KiB=3137148 exit=0\n",
+      "actual_return_code": 0
+    },
+    "PhysicalMonomialInputs": {
+      "stem": "PhysicalMonomialInputs",
+      "name": "MUB6Joint.PhysicalMonomialInputs",
+      "deps": [
+        "SharpPhysicalInputs"
+      ],
+      "source_sha256": "ee692f0ab8a62e4554e9b82ba0cbf21ad78cf85755610ec367a6f5039ea14268",
+      "identity": {
+        "source": "ee692f0ab8a62e4554e9b82ba0cbf21ad78cf85755610ec367a6f5039ea14268",
+        "setup": "bee0fbeae2a4c15af3f012c79f083038d7d558ce84eb9f8f0434e7ef9caf4089",
+        "base": "89583c2c342d2d9afd656ea42754df16027f9a7487f8493ef37d38c20ff4d44b",
+        "deps": {
+          "SharpPhysicalInputs": "2ae343b5f088f38bfd2a8e264c8d33851bd13965a7b015bb8e8b44c371e6d6fb"
+        }
+      },
+      "object": "496771390ae87b422f4f3084b3c0aaea84bd7f183b18787475d1b1ee5342ebd4",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.68 peak_KiB=3131380 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SourceNormBinding": {
+      "stem": "SourceNormBinding",
+      "name": "MUB6Joint.SourceNormBinding",
+      "deps": [],
+      "source_sha256": "375b688cd88b8b06010c2b7712e4730257c3eea76902c2ee8aa33c651b1a6538",
+      "identity": {
+        "source": "375b688cd88b8b06010c2b7712e4730257c3eea76902c2ee8aa33c651b1a6538",
+        "setup": "4e4c83d2bad42832ad39b4dca3af350e134c4574fbc709d88e214582903c0cad",
+        "base": "89583c2c342d2d9afd656ea42754df16027f9a7487f8493ef37d38c20ff4d44b",
+        "deps": {}
+      },
+      "object": "f02156ed6b77425d84964decb66f1d8aba5578d09ad889706255d1d2e1d5caaf",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=9.94 peak_KiB=3178628 exit=0\n",
+      "actual_return_code": 0
+    },
+    "SharpRawSeed3Line": {
+      "stem": "SharpRawSeed3Line",
+      "name": "MUB6Joint.SharpRawSeed3Line",
+      "deps": [
+        "SharpPhysicalInputs"
+      ],
+      "source_sha256": "8217394fa5a9cf654c13b1dc91c7ad13c6dd0300ff80bac4f005d8925af67679",
+      "identity": {
+        "source": "8217394fa5a9cf654c13b1dc91c7ad13c6dd0300ff80bac4f005d8925af67679",
+        "setup": "95bc4207c8ee7df48e16f71113ac74f1034d0a770c9fac66faca21dd6a451e1c",
+        "base": "89583c2c342d2d9afd656ea42754df16027f9a7487f8493ef37d38c20ff4d44b",
+        "deps": {
+          "SharpPhysicalInputs": "2ae343b5f088f38bfd2a8e264c8d33851bd13965a7b015bb8e8b44c371e6d6fb"
+        }
+      },
+      "object": "daeabe4b07e212b152b5c3bbdb88c225828cdaa92a4b2286ca33bb05ac4df266",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.36 peak_KiB=3155028 exit=0\n",
+      "actual_return_code": 0
+    }
+  }
+}

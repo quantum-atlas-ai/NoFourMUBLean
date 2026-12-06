@@ -1,0 +1,49 @@
+{
+  "packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "scope": "rounded projected matrix and packet interval arithmetic; no true physical operator bound claim",
+  "matrices": {
+    "c": {
+      "width": 84,
+      "numerator_rows": 21,
+      "entry_count": 1764,
+      "scale": 1099511627776,
+      "bound": "17125499/10000000",
+      "total_budget": "34251/20000",
+      "interval_error_budget": "1/10000000",
+      "interval_error_squared": "3355270186718785603996722013028123727324822946577/27606985387162255149739023449108101809804435888681546220650096895197184",
+      "gram_s": "17125489/10000000",
+      "gram_delta": "1/1073741824",
+      "max_gram_defect": "14652132886465808017197/3689348814741910323200000000000000",
+      "source_sha256": "2265f3326132b01ebdf87940c6f7711c4b0a3854553f927a3cf02354623151ad"
+    },
+    "d": {
+      "width": 441,
+      "numerator_rows": 21,
+      "entry_count": 9261,
+      "scale": 1099511627776,
+      "bound": "31176999/10000000",
+      "total_budget": "31177/10000",
+      "interval_error_budget": "1/10000000",
+      "interval_error_squared": "9211635647062405687709195681612426226842610058475304645/14474011154664524427946373126085988481658748083205070504932198000989141204992",
+      "gram_s": "31176989/10000000",
+      "gram_delta": "1/1073741824",
+      "max_gram_defect": "67425185625768763681769/7378697629483820646400000000000000",
+      "source_sha256": "32bc9e7b9bb2d4ea023e210d85804f71c9a2f75ecd1c2ccb7b6230919e763334"
+    },
+    "a2": {
+      "width": 336,
+      "numerator_rows": 21,
+      "entry_count": 7056,
+      "scale": 1099511627776,
+      "bound": "20839999/10000000",
+      "total_budget": "521/250",
+      "interval_error_budget": "1/10000000",
+      "interval_error_squared": "52624130211208974320151230528675508845666235281/107839786668602559178668060348078522694548577690162289924414440996864",
+      "gram_s": "20839989/10000000",
+      "gram_delta": "1/1073741824",
+      "max_gram_defect": "40505461900710585215269/7378697629483820646400000000000000",
+      "source_sha256": "806032903927d7f2ad7bcc19ae04fe794576c4ccf8ae527b1c8f5a6b79103d07"
+    }
+  },
+  "generator_sha256": "2de39c57c4ab6de8e9aad29b90e2d40aa7035e9894e7cd749894b1ed4f9b5132"
+}

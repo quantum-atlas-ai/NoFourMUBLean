@@ -1,0 +1,75 @@
+{
+  "scope": "Actual original Seed3 G12 cap1/cap31 exact 40 entry coefficient boxes, real physicalK identity, original true_fit, paid fit, single actual tight AnchoredFamily for both caps. 5 actual modules, 11 independent declared audit names standard three axioms. Strict full target norm and native sides/transfer still pending.",
+  "actual_modules": 5,
+  "modules": {
+    "MUB6Joint.Seed3Pure.G12FitModel": {
+      "receipt_sha256": "9d8da8d9a1df4475405340d15c12aef2dd074920b2ecef5783114043979d45dd",
+      "source_sha256": "e7d55d76e62a396940d3bf87795263d73b7c88ff6e9795e93b406f4f569f1fa1",
+      "object_sha256": "df8fb69c1b0a8138bfeaba45006d404b934a55bfb83dee4d077fc3ebdc009daa",
+      "setup_sha256": "c519e74443f65d4b70bf2da82f6edff3857b6bd32324aa3d05a8a3cbc492d98a",
+      "log_sha256": "fcdb9ceab3c25dda5348ebe03ac1578d16bde31e57a8478730e04771c4b25d52",
+      "time": "wall=19.82 peak_KiB=2957740 exit=0\n",
+      "actual_direct_imports": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/6efcff20d6c1124d.olean": "2d35224761c906e3c972fde1ee2a7add454bbdaf4068fc3f11c848ca56425c1b",
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-original-taylor-candidate/objects/MUB6Joint/Seed3Pure/G12Affine.olean": "83c44941b4ee7f43730c597c9c59304da5a18004e22b07b5c15c1feed39761b2",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-sharp-true-inputs-candidate/objects/SharpPhysicalInputs.olean": "2ae343b5f088f38bfd2a8e264c8d33851bd13965a7b015bb8e8b44c371e6d6fb"
+      }
+    },
+    "MUB6Joint.Seed3Pure.Cap1AffineFit": {
+      "receipt_sha256": "5c75dabbb966ab9533ad9487e92047c3c51a07287eb53e20fc92f214e9175a0f",
+      "source_sha256": "20c2ef6101bf421b64afa3dd2f18b73f53bf6581fab712d1662b2cdd73490af6",
+      "object_sha256": "55514c0331dc7f8b61613aa93f09c7ac7adfcd241de534155e104849809450fd",
+      "setup_sha256": "209690773531d6bc85820ab1c9c3e701de7d3257772ee676eeaa941a29111a87",
+      "log_sha256": "ed4e68246632d5213e27e59f4f27b91ef10eef42a177c01859acc5ecab7d795c",
+      "time": "wall=136.50 peak_KiB=3913284 exit=0\n",
+      "actual_direct_imports": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-cap-affine-fit-candidate/objects/MUB6Joint/Seed3Pure/G12FitModel.olean": "df8fb69c1b0a8138bfeaba45006d404b934a55bfb83dee4d077fc3ebdc009daa",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-original-taylor-candidate/objects/MUB6Joint/Seed3Pure/Cap1Taylor.olean": "ed3f3e7b953946ff62946e66414f6b6d945616ad5de03e50f40f25a10601b01e"
+      }
+    },
+    "MUB6Joint.Seed3Pure.Cap31AffineFit": {
+      "receipt_sha256": "bc7dfe7b04ab35ec76e0f821f7de25a3cacd720ae113c371676083bbbd2ca39e",
+      "source_sha256": "a6efc8be75639133d1fa28f2f80cbc7c9fdb2cc00d04dd7773a36b39cc9977af",
+      "object_sha256": "0a38c099317d83f1b0960622b314dc3943b7ef1e5e22d7d672fef287051c4f1c",
+      "setup_sha256": "451cf7186156925dfec2bc575fb98a176a6dd8a8b7714e1613420c7e8689ddbb",
+      "log_sha256": "212aa10aca67a766fe16baef16b83cc64d4a5ce515fa884a6ea1bb551b47ddb7",
+      "time": "wall=170.68 peak_KiB=3906404 exit=0\n",
+      "actual_direct_imports": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-cap-affine-fit-candidate/objects/MUB6Joint/Seed3Pure/G12FitModel.olean": "df8fb69c1b0a8138bfeaba45006d404b934a55bfb83dee4d077fc3ebdc009daa",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-original-taylor-candidate/objects/MUB6Joint/Seed3Pure/Cap31Taylor.olean": "fb004fdf18939411ccb440d78612d065c345791391a8769a14bfeb6a0bcd8d5f"
+      }
+    },
+    "MUB6Joint.Seed3Pure.G12AnchoredAffineFit": {
+      "receipt_sha256": "b8d6abb1577d1d7bd67b6b59eadc74e4c01a7d9d12a6a8db28a9c04ba49b7f1f",
+      "source_sha256": "580e238a04659a59d587c290021b0a58a0b248ecb637746749d819f94830f064",
+      "object_sha256": "a58525cb110ade1a146531a09d98c58e3da03faa8b6858a4adb0170bbf987262",
+      "setup_sha256": "a6a30adcdc5ecdc677bd6be0e5f8c76cb56d8fbb2a231f803f65a6e563d9adb2",
+      "log_sha256": "8ca588f4928291bf3243ef4d4641438b6614c25aa3fde9746a9813e837161992",
+      "time": "wall=48.24 peak_KiB=3108932 exit=0\n",
+      "actual_direct_imports": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-cap1-g12-endpoint-replay/private-objects/MUB6Joint/Seed3Weighted/G12/Endpoint/TightGraph.olean": "98cbc991309109071198e05a0e7fd3ddc69c9e4916073f5636ef471b552afacb",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-cap-affine-fit-candidate/objects/MUB6Joint/Seed3Pure/Cap1AffineFit.olean": "55514c0331dc7f8b61613aa93f09c7ac7adfcd241de534155e104849809450fd",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-cap-affine-fit-candidate/objects/MUB6Joint/Seed3Pure/Cap31AffineFit.olean": "0a38c099317d83f1b0960622b314dc3943b7ef1e5e22d7d672fef287051c4f1c"
+      }
+    },
+    "MUB6Joint.Seed3Pure.G12AffineFitAudit": {
+      "receipt_sha256": "ef322dc8d9244ec6fa69f0a00565ed4ebe60655d782f208986f56e5ed4debe03",
+      "source_sha256": "bf4284bfe4260c6eff801b06146966df855f92b2645bd37beeaf1a5752b78e7d",
+      "object_sha256": "0c4bf61fac904ff5858bf61c81aaa3887adfbe772287d43996acb20064a3ebe3",
+      "setup_sha256": "19a407f43bb78b802e53ff8b0756052e2932158cd40e4b80b114da6f583bfec4",
+      "log_sha256": "737b6b012773369c6226d76dc10337d13a5e4524f810d6dfd847e537ed2731cf",
+      "time": "wall=12.95 peak_KiB=3113144 exit=0\n",
+      "actual_direct_imports": {
+        "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lib/lean/Lean/Util/CollectAxioms.olean": "dd9af656e6d42c262715c601abdf9200f750bedb81e0e099e21e4f851ae7596e",
+        "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-pure-cap-affine-fit-candidate/objects/MUB6Joint/Seed3Pure/G12AnchoredAffineFit.olean": "a58525cb110ade1a146531a09d98c58e3da03faa8b6858a4adb0170bbf987262"
+      }
+    }
+  },
+  "terminal_log": "PURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap1.physicalK_model [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap31.physicalK_model [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap1.original_coefficient_boxes [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap31.original_coefficient_boxes [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap1.original_coefficient_fit [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap31.original_coefficient_fit [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap1.paid_fit [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Cap31.paid_fit [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Fit.on_original_family [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Pure.G12.Fit.exists_joint_fit [propext, Classical.choice, Quot.sound]\nPURE_FIT_AUDIT MUB6Joint.Seed3Weighted.G12.Endpoint.original_tight_family [propext, Classical.choice, Quot.sound]\n",
+  "archive": "pursuits/mub6/notes/seed3-pure-g12-two-cap-affine-fit-kernel-20261206.tar.gz",
+  "archive_sha256": "858ab48996854f1113511aa2e60c18436f899d43919ef58f04c459a60082f1ea"
+}

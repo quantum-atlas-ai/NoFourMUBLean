@@ -1,0 +1,49 @@
+{
+  "status": "kernel_checked_conditional_physical_left_error",
+  "manifest": {
+    "seed": 3,
+    "base_sha256": "76c8d11c2e34f03b2ed95f431899a41a6196b10e4dee2c817c5f035389658004",
+    "bundle_sha256": "6301e8cb72a1dcccccc778cdbd98cbdfe983aeaab1827e69165c65e1ea12a0c1",
+    "packet_sha256": "347f392696fa64998d4f2f6cbb3fc04b78c752abb68c45c07dfe1bc7123426ff",
+    "modules": [
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003LeftReferenceData",
+        "source_sha256": "bb742670a02a0aa4d2708c1f311ef7d78fbecd6ba988fa2b9bb6991bcb848e47"
+      },
+      {
+        "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003LeftReferenceBinding",
+        "source_sha256": "372dd462f5e82bc534a4c6f3e22deab0e53101c65879b916a99478d57b40bc68"
+      }
+    ]
+  },
+  "modules": {
+    "SeedAtlasSeed0003LeftReferenceData": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003LeftReferenceData",
+      "source_sha256": "bb742670a02a0aa4d2708c1f311ef7d78fbecd6ba988fa2b9bb6991bcb848e47",
+      "setup_sha256": "9cc7db963de539d957d4ff55a0d2f436bef3a43f952aaadcfc4ab8eae8b42512",
+      "objects": {
+        ".olean": "b7f52207b53fee06dfb376c317ea61b01dcc911a6090c4e9844089bc37546461",
+        ".olean.server": "2b4db6aad728093edce28cb5f712a3a5e9753e73566eccac81b114706bb09d86",
+        ".olean.private": "63a0a72469c47410b81134e32fb0f75eb5df7f9bae453ea83ddf4d8f8aa39e89",
+        ".ir.sig": "93bd9f1167a12b539406fb88708c19233459c5137526835880f4f7001f26ec98",
+        ".ir": "6b1775ea57a482a26a84c32657c9a91c9c319fb18605eb6e7f7ff175b2729ca0"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.LeftBinding.rounding_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.LeftBinding.defect_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=25.43 peak_KiB=2159548 exit=0\n"
+    },
+    "SeedAtlasSeed0003LeftReferenceBinding": {
+      "module": "QatlibOpenQuestions.OpenQuestions.MUB6.SeedAtlasSeed0003LeftReferenceBinding",
+      "source_sha256": "372dd462f5e82bc534a4c6f3e22deab0e53101c65879b916a99478d57b40bc68",
+      "setup_sha256": "44b2564f9e1ea7e1b9918c2cb3a530c4b9e206d71f38e62434be7ea34c34525b",
+      "objects": {
+        ".olean": "1af6e5e875012689d16f133712aa5a2b9024b80b02a7f1a0611bcfee984d63f4",
+        ".olean.server": "f37407bb85862b8e663f77a0bcbe7ca5898fa5595ce86e913b527c452ac48182",
+        ".olean.private": "8cc5d1265e2e304947b7ccbead9251f7dca5ce352a040fd87844478b2fefbdbf",
+        ".ir.sig": "cb1f27383c3aaa7fcedc08cd569120cf6f27723963abde05f78c29f5cd9f35ee",
+        ".ir": "6d7d35b59f796b49c1189cfb2d9c503dfdcf36bf9cab7ca5fc6b29dea66fb8ae"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.LeftBinding.left_identity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedCrossProduct.Seed0003.LeftBinding.physical_left_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.85 peak_KiB=1692872 exit=0\n"
+    }
+  }
+}

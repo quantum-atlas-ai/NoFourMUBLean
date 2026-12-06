@@ -1,0 +1,15 @@
+{
+  "scope": "actual common-denominator integer Gram implies original ApproxGramCheck p=1; concrete rows and timings separate",
+  "source_sha256": "4da922560125f89209d43f3dd7ebc7ddb314974222b0af83a1dc9329691e8eae",
+  "setup_sha256": "e809205033da47f1c02c68c45761ab94a69fd55b4703f24e32a04ab247f40330",
+  "objects": {
+    "PackedAffineGram.olean": "6bda25bdfdca011830e6840d332087d72113f4d5931197be323c9c62f7ceda81",
+    "PackedAffineGram.olean.server": "3d8708523dccd9fc1dadd594110f537d4d4dc3ce3060f8ec582b1094b24f218b",
+    "PackedAffineGram.olean.private": "30c0043ea64d3ad404d2f23038abf11feec8aff6fd6972f337db13e89fd7980f",
+    "PackedAffineGram.ir.sig": "09fa6948704ff8e7cf9fb811e2bc0da911226fc0e7ac94e8461c7829131b93e5",
+    "PackedAffineGram.ir": "5ee995332adb7eab6e9f9717073777d7c1cfeb7ae8b4cc71d45e02d0417d7a5e"
+  },
+  "log": "Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.\nRunning as unit: qatlib-exec-3164050-c0c20bd7.scope; invocation ID: a2b812b2aa694caabb5b2234f0928b0f\n'QatlibOpenQuestions.OpenQuestions.MUB6.AtlasAffineTransfer.approx_of_packed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "time": "wall=7.35 peak_KiB=1052264 exit=0\n",
+  "source": "pursuits/mub6/formalization/packed-affine-gram-20261206/PackedAffineGram.lean"
+}

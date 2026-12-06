@@ -1,0 +1,100 @@
+{
+  "scope": "Exact old-lock project. PhysicalTransfer is verified under its stated hypotheses; OriginalTransfer and WholeBall are not yet verified.",
+  "modules": [
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346AffineResidual.RealBound",
+      "source_sha256": "ab71b243c0e27651e49e9974c3f008095635b5807ec75f60cba19806b5d2299c",
+      "olean_sha256": "46248fc4b22daa79f117b39e629da04874ce5e3626a6d068a4ef453dd839c65b",
+      "setup_sha256": "66e8cea29d85ba0a7ff689c4ec0ea2999f188d963bf60668d4c96ee754f083d8",
+      "source_inventory_sha256": "23a22bd212a432ec0efba7fc2d488e1e2363f12407923c7ba4109ee8719587a8",
+      "time": "wall=79.38 peak_KiB=3123104 exit=0",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.norm_sq_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.on_published_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346AffineResidual.PhysicalPrediction",
+      "source_sha256": "22236a6a7b7bb6a0f48ee258593c79eef69adc5ccf0f05cba369e52dde293220",
+      "olean_sha256": "fd0829084e2586d6bf098fc0211baea2d45a58745af1cc6770742f2241b67415",
+      "setup_sha256": "947374f8c1288762ba44171f5aea550d794ff32b25d4645f5b164077fa2702b4",
+      "source_inventory_sha256": "722daee60b647da18fda0a07905b3c94e83a30508bf7031028de268bd893c58f",
+      "time": "wall=6.22 peak_KiB=3127904 exit=0",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.predictor_diff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346AffineResidual.PredictorResidual",
+      "source_sha256": "f0e4fd22a9b214e9f3a64dae1e0678cd7e5b458e42442f789786ac92e1971217",
+      "olean_sha256": "001e95991fa344dd027e79077e0d85283e0b433c6802e95023db03ea2b05e11b",
+      "setup_sha256": "34c5162bd4afd5f0035bb183ead8bd3f537d95bb068cfb4dc0d4c02c1d1516dd",
+      "source_inventory_sha256": "5596692b83fcc46b352ac7ad79125cb556b1893da47e1c2a3ee4b3f3f87fde36",
+      "time": "wall=3.41 peak_KiB=3163512 exit=0",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.residual_at_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346AffineResidual.CenterDisplacement",
+      "source_sha256": "f2e0ef657f9d36a9f0f7355e5a3774d6ee8474313cd2bbb5cae204deb152eafe",
+      "olean_sha256": "2d4eb4a9d61ba3d64a9d83a88eaeb644bd9ba8590087e6b90e6369f1aace587c",
+      "setup_sha256": "e95d5d86870b148d1c464570300e588ecfe1258f2fcfea39e88dbd117c1224a6",
+      "source_inventory_sha256": "f76c26e0747e7b5d5f5d99429e150ba36b68d65a8cae901d4821c9cd7d2d2a62",
+      "time": "wall=4.28 peak_KiB=3160400 exit=0",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.center_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346AffineResidual.PhysicalTransfer",
+      "source_sha256": "2cae203e43ada36a1110a8b1790ef39796f01ef93ffdc969d7f59c2b0d8164ea",
+      "olean_sha256": "9793fa0f2ba6f8553e050c41888a054a2cc3371e8b0526d203af69e2324ac22a",
+      "setup_sha256": "ee52adc9e47b22022499f0112593e26f134b9ae2f7b0fa1b909b2b86da75658e",
+      "source_inventory_sha256": "f40f8f482b41e4a7bbeb63232d64ee8392ae2155eae5dd3d21e7f11a06fc0730",
+      "time": "wall=4.80 peak_KiB=3166776 exit=0",
+      "axioms": {
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.gram_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "MUB6Joint.PilotBox.Cap2346AffineResidual.transfer_inside": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "MUB6Joint.PilotBox.Cap2346WeightedQuartic.Data",
+      "source_sha256": "2aa7d927a0ca7845ada627c03796bd1dc4146aaa8eabd41727e47c0381eb3e44",
+      "olean_sha256": "3d459eb3c0f6396369ea85a1a30fc4594305e425576b5ba8a78d09a616f7c93f",
+      "setup_sha256": "228e3fae2317feed913a8f87cf2a9faff2c4ba53639eb6bc4a1fd911e5a927a5",
+      "source_inventory_sha256": "ed25c14dc6025c1f6f0ab470fa55a37a0f46027ce0dc329f5f8e2b9aaa609ce6",
+      "time": "wall=4.32 peak_KiB=3106212 exit=0",
+      "axioms": {}
+    }
+  ],
+  "cold_remaining_wholeball": 169
+}

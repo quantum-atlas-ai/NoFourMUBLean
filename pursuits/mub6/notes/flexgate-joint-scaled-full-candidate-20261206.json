@@ -1,0 +1,24 @@
+{
+  "scope": "FlexGate source repair and local exact finite parameter table generation, no Lean proof. Same lock setup-only passes; candidate still requires theorem compilation and actual arithmetic benchmark.",
+  "worker_result_sha256": "65c57045b73ed33f2d0ba039fd484105856192b13343d7bcb07e7cf62f233b9e",
+  "worker_report": "**已更新**\n- 修正 `jUInt`：U 项只乘 `zabs (jy h 12)`，不再误用包含第 13 分量的 `yL1`。见 `ScaledJoint.lean:115`\n- 修正 `jDU` 调用为无 `c` 参数；`jVXA/jVXB` 先 `.toNat` 再 `isqU`。见 `ScaledJoint.lean:107`\n- 显式化 `Q2 tb A B`，并修正 Q2 guard 的整数化。见 `ScaledJoint.lean:103`\n- 显式化 `jOOriginal/jUOriginal/jORhs/jURhs` 参数顺序，统一调用为 `tb c A B a b h`。见 `ScaledJoint.lean:128`\n- 修正 O/U `hlt` 的绝对值、Rat cast 和减法括号；U 侧新增 `hZ : 0 < (c.Z : ℚ)` 并用 `field_simp [hZ.ne']` 化除以 `Z`。见 `ScaledJoint.lean:232`、`ScaledJoint.lean:299`\n- 逐项核对原 `jRhs` 的 `6*dE`、EE、common correction 与 pair correction；PairValid 公式保持原结构。\n\n**待验风险**\n- 未运行 Lean，`field_simp` 后的规范化和证明语法仍需内核检查。\n- U/table/row 的 `hZ` 已改为正性；O 侧保留非负假设。见 `ScaledJoint.lean:387`、`ScaledJoint.lean:436`\n- 不宣称已 Lean 或内核验证；未使用 `sorry/admit`、新公理或弱化结论。",
+  "local_changes": [
+    "Parenthesize finite label and sum validity propositions",
+    "Remove universal Decidable instance on arbitrary bounded Nat membership; prove actual List.all checks instead",
+    "Add generic three-axiom audit and concrete original 32-pair consumer"
+  ],
+  "table": {
+    "scope": "actual original coefficient table and 32 pair candidate, no Lean proof",
+    "source_data_sha256": "769275a3c9effd17d653e46e163cc3866808132a717a04e176458292be7ef12b",
+    "worker_source_sha256": "fe0d781337a8320ba275bd6df8e799e4d40707a1a86194abbcf84991485829e0",
+    "modules": {
+      "KernelAtlas/X/SC175/UpperPairs/ScaledJoint.lean": "d4814bc0a80dd3ff19f998884ad2167159dbda67901503ca2eeb9004cb202c90",
+      "KernelAtlas/Seed2Check/ScaledJoint/JointTable.lean": "d724fc358daf116e332e14f93aadba17212864baf647782edc5dc688564a855b",
+      "PilotScaledJoint32.lean": "c8edf4e32d143a93b1952308fda6a83ddba09cddc78a3ca02afc02ff3f72d20c"
+    },
+    "radii": 8,
+    "sums": 36,
+    "original_pair_count": 32
+  },
+  "setup_preflight": "exact original 32-pair threshold and Seed3 C1 imports checked"
+}

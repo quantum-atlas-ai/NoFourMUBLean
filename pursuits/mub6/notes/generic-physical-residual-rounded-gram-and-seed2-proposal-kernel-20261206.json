@@ -1,0 +1,122 @@
+{
+  "scope": "Checked generic physical residual, dimension-independent rounded Gram certificate, arbitrary matrix tangent budget and actual Seed2 center tangent error/source_tangent_on_ball. Whole-ball C1 pending.",
+  "modules": {
+    "SeedAtlasGenericPhysicalResidual": {
+      "source_sha256": "b424e20531a36f95d095466ad315849dc120fdb09dc63b7dd04528b1a6c8fcaf",
+      "setup_sha256": "35daff71c130881191ae5b2135c5859cc07f88fc42acd6a2cf8d2f0701b5c0ff",
+      "objects": {
+        ".olean": "1ae73e1bdcb2186e1b57c414b5c0386f32db435b97bde32bb38a9ca774b8e0f2",
+        ".olean.server": "1b95bebc4be44c6ba0945b9ec111a70881e2224b78903cf1610bdad0efd0e9a4",
+        ".olean.private": "9e3554ec43dbabda3c5e6ead636ea85aff965da52f3e97352379a206c887b1c6",
+        ".ir.sig": "6b7b086eb92010db8c9dfe8f0d29dc9dac3d7619b613c9c6a0b00ee2d92d8b36",
+        ".ir": "435ee08fb5f549bdf7b79635a52dc315b9badc446fb15f7305a9d82981e6c9cb"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericPhysicalRay.full_ball_residual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.70 peak_KiB=1643068 exit=0\n"
+    },
+    "SeedAtlasGenericTangentBudget": {
+      "source_sha256": "af6ddde046907b2e90ae6b1dda46290d2650761cf82de47d132321213ad176bf",
+      "setup_sha256": "366e98c82f088ae3b8ad9b02cf4ca43c0d43cc7a015cab8172203990b6df601a",
+      "objects": {
+        ".olean": "6ccbea5a0e1dae5e44311072caff8ce900314fb4a5241d02b826c49cb637e530",
+        ".olean.server": "155a3621f510941389f3ca4b302538ff3b5a34cd5c4105d982e3615d36f5eb1e",
+        ".olean.private": "41ce6216281baafcf4272a5c99ef3bc13e6c149538fa43e1161ed6a92110100f",
+        ".ir.sig": "0b348cc68bd77ea460c3f59625baf85d0d5e58ff61ba0da7d1a0825ccedd554b",
+        ".ir": "d8806545d7b82662291ed9339204967a59d1925fbd3f251c6268151445eea024"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericTangent.use_proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.05 peak_KiB=1625128 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentBoxProof": {
+      "source_sha256": "31f0ce3ba4004a0b39e432c6c9915ade72ba23ee9a8e89664c4f1e20c1e49f7e",
+      "setup_sha256": "e7aa6bda984fa47722ba14fb25270a792a6ca3f6160e43b6dc3ecacead260e4e",
+      "objects": {
+        ".olean": "710f8d37158253f991a240632adf963670a6328cfb952ba9a3ab627630613a42",
+        ".olean.server": "ea8ed85d45f14395f2d7b3b22f86d64cc6b496a46336b9a1903f3531f1ef4dcb",
+        ".olean.private": "e0bf5bcb4f24674cb915b94151c5459273c61a60b3f9d71e1e761d05837986b3",
+        ".ir.sig": "157d6260a00b2d5513d51b7d861a4fe97364ecd6e936592d3982c4d2bbcdf60b",
+        ".ir": "028ecb35f384ff63fc3096ad3b557be47d84e5452276ede4c8032fc25938b0a5"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.tangent_error_from_box' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=2.95 peak_KiB=1661016 exit=0\n"
+    },
+    "SeedAtlasGenericSpectralDims": {
+      "source_sha256": "fd0521ce98d100dcee226b42342ea122f9dd66e782a1e1722748c18eb3a64e6e",
+      "setup_sha256": "28dc2b1cc923c88975aa86ef37131e77675abfad90083e611eea01b1d8afecd8",
+      "objects": {
+        ".olean": "9502daebb632ad605a6f04fc8d00779e460633d491b2b73d6772378c622edc62",
+        ".olean.server": "ad979d26f4a8d83c16f47ece008317501e77d90cd53157bd1c9fb0e0495bc6c3",
+        ".olean.private": "ab6beac10798048fd0fd4f6e8362df127aea8737e4537c93065d1ec821c989de",
+        ".ir.sig": "bcdaa3faf732da820b305509c256f0712b151865bde6d3ec3723ecb89f2f7d6a",
+        ".ir": "df96a382c0e10846eb467c2a0e03f34e83e020f01d53fc755b7739e9d13f11e0"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.GenericSpectralDims.spectral_operator' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.68 peak_KiB=1656424 exit=0\n"
+    },
+    "SeedAtlasRoundedGramCertificate": {
+      "source_sha256": "f6a65e70550eeb97b7cb8f25f74ab4940ef2177a048fc21e59749baf347045c2",
+      "setup_sha256": "4bcb766cd7b96b43a656f0d4f349a41532f58b9532a1ad1165e19c36b688d83c",
+      "objects": {
+        ".olean": "58c025535c05ff9a19fd4f47e83958bfd3c487be2bd96a69acdfb24a30555f42",
+        ".olean.server": "c953cc160df166ac02ab47228a35c814a0c653ae737b1ff856a1dd7ea1f36309",
+        ".olean.private": "a54a3cea90d08bfbce13f80f8281561354f5c5d85fa68f1b32b9eae1c66eeebd",
+        ".ir.sig": "b882c6b3ab16212c2b829c27a103956d675fa26c155edec19e13c8e73a597b61",
+        ".ir": "1414ccc5b6342b0d276900da06ad3d43a86a897a12935ae0bd728ed726eb5205"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedGramCertificate.Certificate.operator_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.68 peak_KiB=1679580 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentProposalError": {
+      "source_sha256": "f58e870c9ca53285598dc6b40fd5deead0d53241932d8e483b0c68b4f5468673",
+      "setup_sha256": "018133e749a8913054f823c3116e991515e3a327a100cefccc9dfd43c41da12f",
+      "objects": {
+        ".olean": "c44bff4156ba413f22fb174f899ccfa3750a8a6eb756a46b36bd540a531420f6",
+        ".olean.server": "f909a4ab3619ef6568d4f0b2a3c1f530befc1ebddd46731207ad23cb20d31da6",
+        ".olean.private": "ba03083e956c19a4e83c434739fce51760f7be606848f32cb6c0e34ad7aa04a5",
+        ".ir.sig": "437bfbfa218b448d81d680f1542d4775428034421d40142a69fba628e47171ed",
+        ".ir": "88d4daa4c607db7e02d67cbf18ad72463fa81f7a41edeeb752aa05590084a2fc"
+      },
+      "log": "Running as unit: qatlib-exec-1952746-864bd881.scope; invocation ID: 876e071090e442bca3ab7c74275334f2\n[diag] Diagnostics\n  [reduction] unfolded reducible declarations (max: 47, num: 1):\n    [reduction] outParam \u21a6 47\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n[diag] Diagnostics\n  [reduction] unfolded declarations (max: 198, num: 36):\n    [reduction] RatCast.ratCast \u21a6 198\n    [reduction] max \u21a6 162\n    [reduction] NatCast.natCast \u21a6 156\n    [reduction] Fin.cases \u21a6 132\n    [reduction] Fin.cons \u21a6 132\n    [reduction] Fin.induction \u21a6 132\n    [reduction] Fin.rec \u21a6 132\n    [reduction] vecCons \u21a6 132\n    [reduction] SemilatticeSup.sup \u21a6 90\n    [reduction] OfNat.ofNat \u21a6 79\n    [reduction] Div.div \u21a6 78\n    [reduction] HDiv.hDiv \u21a6 78\n    [reduction] HMul.hMul \u21a6 78\n    [reduction] Mul.mul \u21a6 78\n    [reduction] Rat.div \u21a6 78\n    [reduction] Rat.ofInt \u21a6 78\n    [reduction] nndist \u21a6 72\n    [reduction] CauSeq.const \u21a6 66\n    [reduction] dist \u21a6 66\n    [reduction] List.rec \u21a6 66\n    [reduction] Quotient.mk \u21a6 66\n    [reduction] CauSeq.Completion.mk \u21a6 66\n    [reduction] CauSeq.Completion.ofRat \u21a6 66\n    [reduction] rationalPoint \u21a6 66\n    [reduction] Seed0.horizontalCenter \u21a6 66\n    [reduction] horizontalCenter \u21a6 66\n    [reduction] abs \u21a6 60\n    [reduction] Add.add \u21a6 60\n    [reduction] HAdd.hAdd \u21a6 60\n    [reduction] HSub.hSub \u21a6 60\n    [reduction] Neg.neg \u21a6 60\n    [reduction] Sub.sub \u21a6 60\n    [reduction] Quot.lift \u21a6 48\n    [reduction] Multiset.map \u21a6 36\n    [reduction] Multiset.ofList \u21a6 31\n    [reduction] LE.le \u21a6 26\n  [reduction] unfolded reducible declarations (max: 240, num: 9):\n    [reduction] Fin.val \u21a6 240\n    [reduction] Rat.cast \u21a6 198\n    [reduction] Nat.cast \u21a6 156\n    [reduction] Nat.casesOn \u21a6 139\n    [reduction] Fin.casesOn \u21a6 132\n    [reduction] outParam \u21a6 67\n    [reduction] List.casesOn \u21a6 66\n    [reduction] Quotient.mk'' \u21a6 66\n    [reduction] Quot.liftOn \u21a6 54\n  [def_eq] heuristic for solving `f a =?= f b` (max: 99, num: 16):\n    [def_eq] Rat.cast \u21a6 99\n    [def_eq] Nat.cast \u21a6 78\n    [def_eq] Fin.cases \u21a6 66\n    [def_eq] Fin.cons \u21a6 66\n    [def_eq] Fin.induction \u21a6 66\n    [def_eq] vecCons \u21a6 66\n    [def_eq] Fin.induction.go \u21a6 66\n    [def_eq] Rat.div \u21a6 39\n    [def_eq] Rat.ofInt \u21a6 39\n    [def_eq] CauSeq.const \u21a6 33\n    [def_eq] Quotient.mk \u21a6 33\n    [def_eq] CauSeq.Completion.mk \u21a6 33\n    [def_eq] CauSeq.Completion.ofRat \u21a6 33\n    [def_eq] rationalPoint \u21a6 33\n    [def_eq] abs \u21a6 30\n    [def_eq] instHAdd \u21a6 30\n  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 32, num: 1):\n    [reduction] Real.instAdd \u21a6 32\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.true_tangent_proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[diag] Diagnostics\n  [reduction] unfolded reducible declarations (max: 68, num: 1):\n    [reduction] Lean.Elab.Command.CommandElabM \u21a6 68\n  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters\n",
+      "time": "wall=3.06 peak_KiB=1686012 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentErrors": {
+      "source_sha256": "8c5206391fc1879521b79360a30a5f6772d7b9b293ac00052ee169fbb19ceb91",
+      "setup_sha256": "805772b952f798ed1aa42899284a53ba09529fd1560ae16706da564c95c4c07c",
+      "objects": {
+        ".olean": "f623106637ae2710c8367433e718d7c6c99fffc4cf056324cf16d2b3b730ef5e",
+        ".olean.server": "cf277c21a546cd7a3dd16d6330fe5da04e7237e662263d9d2138c499080ee1d6",
+        ".olean.private": "ec5ede3dd1e2021ddd333fb4b8e90fb2640de526660b274577e7b9681db5a14b",
+        ".ir.sig": "e3ba3f451afa070725a4dec339d85552884bb561d6814e6f7fb6ef5e36ce7e14",
+        ".ir": "6634fb9912a485d70a224d4c58da31dac9a18609cc7f407d806b7f4b7ca76cdf"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.true_tangent_proposal_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.true_tangent_error' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=4.72 peak_KiB=1671684 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangent": {
+      "source_sha256": "65493d4f054367467a2ae1ea29d3bfad96e84ce4a1e38a51f888f628cd26a4d2",
+      "setup_sha256": "133e90b548ce685349f110529790d9d0e12336deecd87d72f61739db50fdf967",
+      "objects": {
+        ".olean": "adb0812ef8d4ff54aa673ae40986bceae018a4434955fa54b446f1589745cfca",
+        ".olean.server": "c2c050b699eb27887ce76fa3b46ecf2e29e04973782227f50267f759e8958b21",
+        ".olean.private": "309a5f6ffe53d7ff58e2f7769ff5bf656344f4f2506c3e4609cd3a405dd6b0cc",
+        ".ir.sig": "0b1c8c7fa31ebb6bfc36cb62156cebc8d9cd93a2470d869661a162238033cf33",
+        ".ir": "4a09492317034be0ee24956126ba92a597e3575c0382193fc530f6f97c48a85f"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.FirstTangent.Seed2.source_tangent_on_ball' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=5.82 peak_KiB=1668604 exit=0\n"
+    },
+    "SeedAtlasSeedTwoTangentSpectral": {
+      "source_sha256": "72a03bc4aa39d8b024f80955b6bb3e55100340e729ce1056c5a745c16c459d69",
+      "setup_sha256": "aa363b0d83a761d22c8b088c835ece63f691ef7f88ea69494ee88f17b03d49af",
+      "objects": {
+        ".olean": "b5d835d177ea995976d160806dfc9f389f71b9aa29161917e4930d7f6093859b",
+        ".olean.server": "c96aa37df5facbe26a984f9dcc63b31cc60a6a3edaf47a71e864143799fd98ea",
+        ".olean.private": "47cec128e7b0b3acfa4fadcff27fd097d7cfe222e4635b73c4b2fec03207869c",
+        ".ir.sig": "22718d243444abb0a97a5685d1f255979bf94ce2b21231e0d0d5e48c17067112",
+        ".ir": "973fa5177fc587912dd641d512f0abaabb1e6608ec4838a19fbe75cb3e3dca9c"
+      },
+      "log": "'QatlibOpenQuestions.MUB6.SeedAtlas.SeedTwoTangentSpectral.proposal_op' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=10.76 peak_KiB=1723968 exit=0\n"
+    }
+  }
+}

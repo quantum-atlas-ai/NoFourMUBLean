@@ -1,0 +1,261 @@
+{
+  "scope": "Seed1 original rows 360\u2013383, complete Block360 and independent consumer",
+  "source_lake_manifest_sha256": "1f55ff299f69ad23f71bac3db2ab4ec78d1bb7091a7ab228b420852a79d1058d",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "rows": {
+    "Row360": {
+      "source_sha256": "00a2a4eecf9ed417a5519ee6142fc9dfb3090cae1efb4af036b370824dcb1648",
+      "olean_sha256": "605e3fd8938ace7b2aefd0af5ee395d4566af6f779ec83eb59bcf9dace534b7a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=130.14 peak_KiB=2322436 exit=0"
+    },
+    "Row361": {
+      "source_sha256": "63b4a8bac5056bfd2ae38a94010d4e3758fc9abc6dface6edcebfd3ab3c80974",
+      "olean_sha256": "3f2a5c1f04397b029d0f3922f0283b1a2ec8d32bc93f56ca2cea25bb48a0f71c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=80.60 peak_KiB=2363204 exit=0"
+    },
+    "Row362": {
+      "source_sha256": "e5f2eba7738c33455dbf99beb9618f8284ffc9406415408138e8272a8ca96716",
+      "olean_sha256": "85c43c6caa9ee8db15ff8633ce4272e1acb3cebea83dc175cc7b65f1389c907a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=78.78 peak_KiB=2353316 exit=0"
+    },
+    "Row363": {
+      "source_sha256": "7e1e5d172af7c25f0f9112c50c9525fb53fb420b3f8e7335966c073254cd6f76",
+      "olean_sha256": "0a0504f058ae2f94c08ca822d76be127beb09aee36a7a7a2547547b52bcb32e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=85.00 peak_KiB=2309076 exit=0"
+    },
+    "Row364": {
+      "source_sha256": "955107abf14116fdfc80a29d99fcb2803cf2456e38255640ce525a3f2fdfaf18",
+      "olean_sha256": "1dd7a59301a65537e790e9157d3970324d81377f9814fdebff7f1e8f733cac28",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=82.89 peak_KiB=2393172 exit=0"
+    },
+    "Row365": {
+      "source_sha256": "6becad56c72e3d75a8f8f085b9330145b6b31028c4bdc0cc6664e5a309bfa512",
+      "olean_sha256": "a3fe5bd1702bd55905773cebc880f0ad4975d9b2d75ff6aedb7622cb1260d854",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=79.15 peak_KiB=2377780 exit=0"
+    },
+    "Row366": {
+      "source_sha256": "aa612873964ae789a65a40dbb7327cd7cd291fe808ca0219fb72702bb9022787",
+      "olean_sha256": "46fa36a24d5f3c264fcd6e60172a5819856897df55abc3f58eaa77ef1782eb9a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=77.40 peak_KiB=2390268 exit=0"
+    },
+    "Row367": {
+      "source_sha256": "9a226875262c4771952dc2d7174f9f799bf76475945fd01dc8b4dc3ac5e96bce",
+      "olean_sha256": "eadc0bc82ddd56e6377aa058cb426a3085c817ef43ab1918f7bce41f974054ba",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=78.99 peak_KiB=2439372 exit=0"
+    },
+    "Row368": {
+      "source_sha256": "482dedad7f2a75183d58a6d38c928c09b9aa1ee99f027c0f36ae6d9f806fc58c",
+      "olean_sha256": "bcc6f6c0a6222a546dc5dee26dcbf4c965e0b62549bbafccfe2776842702f1dc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=92.11 peak_KiB=2412844 exit=0"
+    },
+    "Row369": {
+      "source_sha256": "2fd89fccb8dc5ea6f97d4eee2a226df1a877ab46c3fa998efa2d6bdf27ce6e74",
+      "olean_sha256": "8fc59c171ead427ad3f63829b03dd071c205a11d605030f27a1c0ee18c7da3fa",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=85.88 peak_KiB=2398544 exit=0"
+    },
+    "Row370": {
+      "source_sha256": "5a449e90d4ebaca5732d7b624dc04c322fd215922440369a86b291a9ef91b242",
+      "olean_sha256": "aedba7eb0b6898fcc6d8b1f64388b924337cb1423a9cd7faf3088f66a115876b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=93.59 peak_KiB=2404064 exit=0"
+    },
+    "Row371": {
+      "source_sha256": "0f21eeb27daf5f15e03292d8ea82a592123fd42a46835a135f874ed0f0a28f84",
+      "olean_sha256": "e41484aeca2a339aafc5c349be736f09f796c5ac544b2a64b5bcbe0247805086",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=98.80 peak_KiB=2366084 exit=0"
+    },
+    "Row372": {
+      "source_sha256": "5c2c747ff620d7eb46ce26bfffaf19a69b4aa578dabca174cc994698c511ff31",
+      "olean_sha256": "d5c6aefb6089205501e8fcd86afafe3685d6d7a20d3e169db4e3ad78de04aabc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=76.80 peak_KiB=2272000 exit=0"
+    },
+    "Row373": {
+      "source_sha256": "8c6c02be6db19a143022a056208bb9fac80efd4e1ac6388107d03624cd8a698d",
+      "olean_sha256": "1837cd25fcbcc37e9aa45ffe03e0a06bcc2f4b1b02e29f294bcee02dc94ed4d7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=58.15 peak_KiB=2196052 exit=0"
+    },
+    "Row374": {
+      "source_sha256": "20e202a9f8c0242d9f7a38023f3fba34e221d8b4d146f4fbefec8bea2727085e",
+      "olean_sha256": "fb292be40b7d6c55253f8bf99a2ecd0b1dae83c5917b44c4c9c39a0687ef0706",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=70.39 peak_KiB=2276216 exit=0"
+    },
+    "Row375": {
+      "source_sha256": "090f26b923151f40871a61422cce656791ca69357024a04636d8d6628e37f107",
+      "olean_sha256": "f41954268172f5e3f36017ba79ea9cdbd21a7c951cdda6d4d2f342b9ad0f7260",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=68.29 peak_KiB=2245684 exit=0"
+    },
+    "Row376": {
+      "source_sha256": "b7858498421a18b38cddf257f75578147ce2a7d180eeca50461b9bb31519dd23",
+      "olean_sha256": "99d3f0844998ae923caecca22809e0ca6d301156fff74eacc5ff58efd291c494",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=80.32 peak_KiB=2331772 exit=0"
+    },
+    "Row377": {
+      "source_sha256": "eef8a47e4a567668124db04d5eb48e926f17116c14715d10f68be50e7459b261",
+      "olean_sha256": "60b695dacef76c539e93c429886dbb2a4bf3752455cd7360a3a070a9fcedb42a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=75.99 peak_KiB=2352356 exit=0"
+    },
+    "Row378": {
+      "source_sha256": "d144fb3de7a1bc7dc8a7809e332e11537ed3cc9f0a2a8d92fe17db5016bde633",
+      "olean_sha256": "e118553e929ca71c5c26051ac55b973e9270fc39bd248e4368a0b6a2f4693b1b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=81.81 peak_KiB=2321548 exit=0"
+    },
+    "Row379": {
+      "source_sha256": "fca5889dbe0d8a36b19d7643a3c1bba61f1332044a1e2049ee8e45da4c4544cd",
+      "olean_sha256": "afa6139dcbd6efa3fd4ceea8b6620f1fea0b633a70f02ebdd75da64b82d88e05",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=70.99 peak_KiB=2303080 exit=0"
+    },
+    "Row380": {
+      "source_sha256": "0da6217750f3cb4c9c55c4f696baa3a29faa59a708bb5293edff7798e56382f6",
+      "olean_sha256": "b136a61179095208a23f44c4eb3ec4e5eb690d6eaf49471e257009cf5d389e88",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=59.65 peak_KiB=2321808 exit=0"
+    },
+    "Row381": {
+      "source_sha256": "334438cc332d626041e165a4be3e76752078978a77bbdfb167cf25941769fbd7",
+      "olean_sha256": "025a9e081ab15ee7c270c7edd8c04a1b99629924eb430443cc0a196def57b73a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=64.88 peak_KiB=2303828 exit=0"
+    },
+    "Row382": {
+      "source_sha256": "62a92a2456c403fef93d0ad5b71bd800d8343a1dca12209e67f42aa2e92c94f1",
+      "olean_sha256": "0f1adb7259d4af305ddc2e604a9465d791bce6a064f65caae8ade9fc6f5f3399",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=61.09 peak_KiB=2272204 exit=0"
+    },
+    "Row383": {
+      "source_sha256": "e18e96d12fd23bb01b23389bf6ffb5ba9225b8c6fd9575bd2412222d74429e65",
+      "olean_sha256": "132d1d2eceb0cddc3247d857432096830e98b538041df2020c201451cc8e7f49",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "timing": "wall=60.59 peak_KiB=2287972 exit=0"
+    }
+  },
+  "block_source_sha256": "57931ee2782155b5c4dd6d8796ffadf29b4780e21dcd9909b420435b84ae3aac",
+  "block_olean_sha256": "df71a07855d6d866a5e66488d3f67ca4e210f2cf3e1e7565419a66b815a78f34",
+  "consumer_source_sha256": "3fad839807c5f0a0e38cc3a38e477f3fefa230102a282daada0f709c643e5004",
+  "consumer_olean_sha256": "d3cdc756d0458ad05408a9ab93cadfc464651e3ce20f0cdaf7767ada499f21f4",
+  "consumer": "Block360Audit.checked",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "distinct_rows_total": 424,
+  "blocks_total": 18,
+  "consumer_import_map_sha256": "542b4dba970ce5fdde2bf585d4f10100cae8e0a58155d1187a496d9e545f3e05",
+  "audit_log": "\u2139 [27/27] Built Seed1Rows.Block360Audit (2.3s)\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Block360.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: Block360Audit.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row360.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row361.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row362.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row363.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row364.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row365.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row366.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row367.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row368.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row369.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row370.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row371.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row372.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row373.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row374.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row375.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row376.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row377.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row378.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row379.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row380.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row381.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row382.checked uses [propext, Classical.choice, Quot.sound]\ninfo: Seed1Rows/Block360Audit.lean:10:0: NoFourMUBs.KernelAtlas.Seed1Check.PhysicalPairs.Row383.checked uses [propext, Classical.choice, Quot.sound]\nBuild completed successfully (27 jobs).\n"
+}

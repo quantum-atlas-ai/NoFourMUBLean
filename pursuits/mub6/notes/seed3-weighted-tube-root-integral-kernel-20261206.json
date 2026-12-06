@@ -1,0 +1,31 @@
+{
+  "scope": "generic true 21-output equation normal slice derivative and weighted root integration from jets; all separate jet/root/b0 hypotheses explicit, no fully instantiated G12 T0 yet",
+  "terminals": [
+    "QatlibOpenQuestions.MUB6.SeedAtlas.WeightedProjectedTransport.normal_slice_deriv",
+    "QatlibOpenQuestions.MUB6.SeedAtlas.WeightedProjectedTransport.weighted_root_from_jets"
+  ],
+  "module_count": 1,
+  "module": {
+    "module": "MUB6Joint.WeightedTubeRoot",
+    "deps": [
+      "WeightedJacobianTransport",
+      "WeightedRootIntegral"
+    ],
+    "source_sha256": "bab3ccd47526c3086020a5acc18e350a1e5d6084ea6c501a45bcc02278cdb8c2",
+    "identity": {
+      "source": "bab3ccd47526c3086020a5acc18e350a1e5d6084ea6c501a45bcc02278cdb8c2",
+      "setup": "61e38da80c544ec5d4cd5fb56dedb36af9bab365076b3176a9b2687e75b7cf67",
+      "base": "33ba5d027573fc2a7eceb177ad840b6eaaa6ef951a422b3c95644862dd4de364",
+      "deps": {
+        "WeightedJacobianTransport": "677fbfd72b1dc04d2b8f11d07d5e877d19ea39f73616c27599c89d8dc7c385c5",
+        "WeightedRootIntegral": "eebabed366a8de316d7d44aded3299e91325e1b1d2ee045bebb7cf80c2ad32ac"
+      }
+    },
+    "object": "c025217fa524ca37ab2c442a6807992a481912dffac9ee2038132831be0e85a6",
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "time": "wall=8.45 peak_KiB=3020312 exit=0\n",
+    "actual_return": 0
+  },
+  "archive": "seed3-weighted-tube-root-integral-kernel-20261206.tar.gz",
+  "archive_sha256": "104e4a46820c3f105ea26e23247cdbedc114bca1affb3475bae101e2fa8f77db"
+}

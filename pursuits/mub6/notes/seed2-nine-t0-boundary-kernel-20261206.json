@@ -1,0 +1,57 @@
+{
+  "scope": "Actual nine original Seed2 T0 boundary transfers and conditional remaining T1 cover, using original shell and cap match; still parameterized by LocalMethod and target ChartMatches, no unconditional complete cap",
+  "caps": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    15,
+    16,
+    17
+  ],
+  "modules": {
+    "MUB6Joint.Mixed.Seed2T0Boundary": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Seed2T0Boundary.lean",
+      "receipt": {
+        "inputs": {
+          "base_setup": "6ac4aa401af48058322cc38488769de6f804771b3cd84a64af28cb18cb245739",
+          "direct_objects": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-boundary-cover-candidate/private-build/objects/MUB6Joint/Seed2ShellHcover.olean": "2693df40912379c309c17fdf8657e0aaa132ae484f49e4f8e98f9b6ed66002c9",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/PhysicalT0Semantic.olean": "70eadec54e19bbf7f17d013a7638b4e97f20a9b3aa1a767d96089cca369687c4",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/RoundedT0Seed2.olean": "6bda313f444ae6f7e3acfd07818c514f71449bcbecaef4e8aa2b82595a4e7b53",
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/SelectedTargets/SeedBatch0000.olean": "81d3cb68f19d878d56fa20f115c472fc0e6887945c503b1b468fa78a6a66876f"
+          },
+          "setup": "57ee64a0ebd6e3dc00cff9fdf1ab020312198193ac7ab92626eba4fef4d86d4c",
+          "source": "3d7c55980dc553a22e5fbccd261ca4a9c47d2683c32c5daabc3335ba879f501a"
+        },
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/logs/MUB6Joint.Mixed.Seed2T0Boundary-1796512856429865762.log",
+        "outputs": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/Seed2T0Boundary.olean": "23b9a58bdcff60dab5bd678cf2330986f9ad3cd05cd43b91a81b4b4af75e8420"
+        },
+        "timing": "wall=343.53 max_rss_KiB=6667820 exit=0"
+      },
+      "log": "Running as unit: qatlib-exec-2804648-7cb6f203.scope; invocation ID: b331241eec1b436b92bdc37aefb45577\n"
+    },
+    "MUB6Joint.Mixed.Seed2T0BoundaryAudit": {
+      "source": "pursuits/mub6/formalization/joint/MUB6Joint/Mixed/Seed2T0BoundaryAudit.lean",
+      "receipt": {
+        "inputs": {
+          "base_setup": "6ac4aa401af48058322cc38488769de6f804771b3cd84a64af28cb18cb245739",
+          "direct_objects": {
+            "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/Seed2T0Boundary.olean": "23b9a58bdcff60dab5bd678cf2330986f9ad3cd05cd43b91a81b4b4af75e8420"
+          },
+          "setup": "1006cc8c08ac008aad3c7edb0eb0b7cb80fb8ccfaea7c85169fd6d84610547ea",
+          "source": "5ce929138b075d5888cb13f434fe2faa7d789e041c21e784c57ae9ae4cd8551a"
+        },
+        "log": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/logs/MUB6Joint.Mixed.Seed2T0BoundaryAudit-1796513209696592220.log",
+        "outputs": {
+          "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed2-t0-c2-candidate/private-build/objects/MUB6Joint/Mixed/Seed2T0BoundaryAudit.olean": "fd75f4671f72524c0aef91106e38f741b9be4b805f961b10041b521020a37ba2"
+        },
+        "timing": "wall=8.73 max_rss_KiB=6837436 exit=0"
+      },
+      "log": "Running as unit: qatlib-exec-2829868-01ecf059.scope; invocation ID: 415d318dc0664716a3bc3c0d8f3f9d57\n'MUB6Joint.Seed2T0Boundary.Audit.cap1_to2428' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MUB6Joint.Seed2T0Boundary.cover_of_remaining_t1' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "model": "glm-5.3-flash",
+  "provider": "zai-responses",
+  "note": "main",
+  "exit": 0,
+  "task_sha256": "1958c6667ba5a465656e230cc701c968e7a69b243ec49de3db93bc4c30976058",
+  "result_sha256": "a8d4e999103f62f17101b9fe6e7bf76d60a444d9819d6501edcb085eeee725ca",
+  "log_sha256": "9e2841b4102d7161b258bec35b4f035166a88e104badaede8f8954b15ce9aa0c",
+  "correct_items": [
+    "G40 target 501",
+    "operation 1 conj",
+    "original row/column and integer winding [0,-1,-1,-1]",
+    "typed ChartMatches missing"
+  ],
+  "rejected_items": [
+    "Review divides the exact original chart501 center/frame by 16; actual original RoundedT0Seed2.lean uses unscaled rationals, directly matched to mRef in independent Fraction check",
+    "Review says no rational offset; original offset0 and offsetPi both nonzero and separately checked M\u00b7offset0=-theta, M\u00b7offsetPi=2*winding; offset = offset0 + \u03c0\u00b7offsetPi",
+    "Review misstates Seed0 root; actual Seed3 graph and true G40 root still pending",
+    "LeadingT1 template is not original cap11 weighted opposite proof; actual source cap11 Endpoint.Action exact weighted residual route required"
+  ],
+  "adopted": "No unverified Lean code or erroneous chart from review adopted; local independently exact source candidate uses original untouched values."
+}

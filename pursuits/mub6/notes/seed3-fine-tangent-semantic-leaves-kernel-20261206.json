@@ -1,0 +1,345 @@
+{
+  "scope": "16 actual modules of 17-module alternative; proposal binding and physical residual passed, final tangent error theorem not yet completed",
+  "failed_original_semantic_process_return": 143,
+  "binding_time": "wall=11.86 peak_KiB=3103052 exit=0\n",
+  "residual_time": "wall=6.47 peak_KiB=3156952 exit=0\n",
+  "remaining": "Semantic (actual_tangent_error)",
+  "modules": {
+    "Data": {
+      "stem": "Data",
+      "name": "MUB6Joint.Seed3FineTangentTight.Data",
+      "deps": [],
+      "source_sha256": "eecbdc5467cbd547fbd215582079a5ef7ae8cdf04873dc2b462d0930f54fde66",
+      "identity": {
+        "source": "eecbdc5467cbd547fbd215582079a5ef7ae8cdf04873dc2b462d0930f54fde66",
+        "setup": "5f7ee5dc07b887d5a14e21b3e3d5b8bfa06e43475227cafe142938637bafbf48",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {}
+      },
+      "object": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=8.96 peak_KiB=3134080 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal00": {
+      "stem": "Proposal00",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal00",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "41e37cdde34e9a9fb4541c5116bb598b114ad634a2190f6d3796e591d0b65143",
+      "identity": {
+        "source": "41e37cdde34e9a9fb4541c5116bb598b114ad634a2190f6d3796e591d0b65143",
+        "setup": "769abc51be6c978d0d899184471e02cb8fcb7f9fd218d6e9ee9597c3569c49c0",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "b52ef41e9fdbb40b855f39756c344a3718abf0caf19fbf44d314b6199a3fc472",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.75 peak_KiB=3218804 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal01": {
+      "stem": "Proposal01",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal01",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "a5a0065b4567a234e548a98e6b10f1e50e3bcf8faaf1b623d5d7a1f3e25e2a16",
+      "identity": {
+        "source": "a5a0065b4567a234e548a98e6b10f1e50e3bcf8faaf1b623d5d7a1f3e25e2a16",
+        "setup": "69a65adb506b274b6dc96d32ffe7891c492491a97bc6c05dacf50c936ce836e7",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "18d0543f20ae0eb6b616910ab2d22310061f20613cda824e209b152986545af6",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.70 peak_KiB=3220920 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal02": {
+      "stem": "Proposal02",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal02",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "f2e6ac50784e089da244b2299a69e0a493305c4f993fa2e3aaa87d227fb936af",
+      "identity": {
+        "source": "f2e6ac50784e089da244b2299a69e0a493305c4f993fa2e3aaa87d227fb936af",
+        "setup": "1d7e060b2f7c6ad783d0cc8ca8f26f7ed5cd6d580059e572eed77d360e7c55ea",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "23b9fbd8a4c8ecec8883fb99e55d2d48fdf758d479d3412872689a6fdf4512e5",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.81 peak_KiB=3224992 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal03": {
+      "stem": "Proposal03",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal03",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "17808fd7bb11ebbfda3de9a11f4434575318e4b43f8b30900995bf9d15799f90",
+      "identity": {
+        "source": "17808fd7bb11ebbfda3de9a11f4434575318e4b43f8b30900995bf9d15799f90",
+        "setup": "470e9efca47d71bb96b605ededc95c87a91faf88b7a6a94fd27826a915d820d7",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "d72297dd897a6ba7b3320ed8c7f64e73e6ed82694991ef92c7386b9afc0ca47d",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.87 peak_KiB=3224864 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal04": {
+      "stem": "Proposal04",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal04",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "a412c89a3968db3b5bdca637c670908c9066215e8cfd6f16d197de598afb5e8a",
+      "identity": {
+        "source": "a412c89a3968db3b5bdca637c670908c9066215e8cfd6f16d197de598afb5e8a",
+        "setup": "a6e5e873393e7d460c2cedceff5c2ae10cfb73cf485b0c736a578759d5108fd9",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "60c76267b4bc89837652b0c1e9dc68aa4e1b0676e0c2d4b36b224ac017116c7d",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.63 peak_KiB=3229332 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Proposal05": {
+      "stem": "Proposal05",
+      "name": "MUB6Joint.Seed3FineTangentTight.Proposal05",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "78cf17797082ca4295abafdbb8331674f5a9e0bd2a95f67406184c2a8474cedb",
+      "identity": {
+        "source": "78cf17797082ca4295abafdbb8331674f5a9e0bd2a95f67406184c2a8474cedb",
+        "setup": "06e19eb1293dec7de30db6fbb85a942b551deecd4e5dd09e5872d6b4333e0157",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "60c759398d87ef0f3d1899aee12ce9c2069dad827d4a8785bb837556431d969c",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.73 peak_KiB=3229228 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual00": {
+      "stem": "Residual00",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual00",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "f3b49ba55a5fa25036c35a178a93ebfb30f634aeb62678d1ed0fb35b4ae68b19",
+      "identity": {
+        "source": "f3b49ba55a5fa25036c35a178a93ebfb30f634aeb62678d1ed0fb35b4ae68b19",
+        "setup": "6aa4f940c45c1190e95c94a760fcf78ab35ef54ef3d4cfa62aec78166f8c95bb",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "95212c7f03146593e66d0a0b3a06470b5df2dd40735672aa81f6bb44d4d7fb48",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.71 peak_KiB=3150700 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual01": {
+      "stem": "Residual01",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual01",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "e3385c8689b0fbcc1c929408cd4e45984ae7d7860aefccd29f8c7b5c5149e24a",
+      "identity": {
+        "source": "e3385c8689b0fbcc1c929408cd4e45984ae7d7860aefccd29f8c7b5c5149e24a",
+        "setup": "1e9f2dd72d341fedc951ee28d41c9173b2fd22cbdbbded0f714cb15b2d12a73e",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "4e98990d0a985a3dcb2d4b811d60c7c186fdb11530f1d912d525a116aed181c2",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.33 peak_KiB=3129628 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual02": {
+      "stem": "Residual02",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual02",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "a78d60f00e76d2f2707189b34464978582f2ed9c0d6b7369d5d52f2e87a0fc53",
+      "identity": {
+        "source": "a78d60f00e76d2f2707189b34464978582f2ed9c0d6b7369d5d52f2e87a0fc53",
+        "setup": "a321a11b27f2ada63af8fe6f4a73865aab99b01b05a61d4e097420602d77b7ef",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "90ee5dca5fad588a25dc114bd04921c01cb96756d308a78a03ef53bf15b5274b",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.97 peak_KiB=3155944 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual03": {
+      "stem": "Residual03",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual03",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "4634a0d60baf5f928aac48e8c1a760a3ed3a000708401d65f4fa13b0932ae7b1",
+      "identity": {
+        "source": "4634a0d60baf5f928aac48e8c1a760a3ed3a000708401d65f4fa13b0932ae7b1",
+        "setup": "2448e3a33d1f98294200eeb6b10d9810697187bd9d51a44d0c51e33c35adf926",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "dfb900f7af204510bec125df6ba098a47b2e2a7043de5165a2a40d2f6d7a5117",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.17 peak_KiB=3143660 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual04": {
+      "stem": "Residual04",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual04",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "95f325a1929ab2ed41d07b53908115043c429aa4a316723475de8cd7d5b16d91",
+      "identity": {
+        "source": "95f325a1929ab2ed41d07b53908115043c429aa4a316723475de8cd7d5b16d91",
+        "setup": "af2003d31c9dd0b723e8d25bd567ebc8c8b49eb8d3d73f8d58848fc0979d8e96",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "f2abf29a3d77107c786db146b3b2d6e26c7403c1feacd322b41d04eb389f316f",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.91 peak_KiB=3150816 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual05": {
+      "stem": "Residual05",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual05",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "e3dd3e8d68a10645bfebd4d125fdcae0ef679b66580f46f693728e659cc245e0",
+      "identity": {
+        "source": "e3dd3e8d68a10645bfebd4d125fdcae0ef679b66580f46f693728e659cc245e0",
+        "setup": "3ee40f588598943d13ef4a6dff29c19a7cead1c664a25521e0b9e099de0b897a",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "2aa442e8e6c4e670ff6cfccfc0d57f3b19114d9985f19165202d469b75faf5bd",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=5.19 peak_KiB=3149452 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Gap": {
+      "stem": "Gap",
+      "name": "MUB6Joint.Seed3FineTangentTight.Gap",
+      "deps": [
+        "Data"
+      ],
+      "source_sha256": "dc1af56c1acd2d5e78824c0716f682fff92b10d418aab401e3e0166cc9556a73",
+      "identity": {
+        "source": "dc1af56c1acd2d5e78824c0716f682fff92b10d418aab401e3e0166cc9556a73",
+        "setup": "0f7d1f282ac554bcaa8c313107163f8296ac1dc64cb5d864533a1d9bb34842e6",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Data": "e963483e8dcad7c79f93e07927ed2bdb833629a44e499d3e293ce8ae6653d975"
+        }
+      },
+      "object": "25b85a8041dcd8b2f3f5a73b169cc5a91a2ba770d345ce0d6b6ff76be655b143",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=4.30 peak_KiB=3173576 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Binding": {
+      "stem": "Binding",
+      "name": "MUB6Joint.Seed3FineTangentTight.Binding",
+      "deps": [
+        "Proposal00",
+        "Proposal01",
+        "Proposal02",
+        "Proposal03",
+        "Proposal04",
+        "Proposal05"
+      ],
+      "source_sha256": "11e42304654f40372bee3c46a698ef8f9918dfc1051e2a99fd08bddf5450c110",
+      "identity": {
+        "source": "11e42304654f40372bee3c46a698ef8f9918dfc1051e2a99fd08bddf5450c110",
+        "setup": "7a6667a47f90a9982f57586c675420174362201473499c39d315a05627d7f3e3",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Proposal00": "b52ef41e9fdbb40b855f39756c344a3718abf0caf19fbf44d314b6199a3fc472",
+          "Proposal01": "18d0543f20ae0eb6b616910ab2d22310061f20613cda824e209b152986545af6",
+          "Proposal02": "23b9fbd8a4c8ecec8883fb99e55d2d48fdf758d479d3412872689a6fdf4512e5",
+          "Proposal03": "d72297dd897a6ba7b3320ed8c7f64e73e6ed82694991ef92c7386b9afc0ca47d",
+          "Proposal04": "60c76267b4bc89837652b0c1e9dc68aa4e1b0676e0c2d4b36b224ac017116c7d",
+          "Proposal05": "60c759398d87ef0f3d1899aee12ce9c2069dad827d4a8785bb837556431d969c"
+        }
+      },
+      "object": "30139222787de18874c61b78b9957ad4130b926cdcccbcbaf13dc8aa97f6d544",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=11.86 peak_KiB=3103052 exit=0\n",
+      "actual_return_code": 0
+    },
+    "Residual": {
+      "stem": "Residual",
+      "name": "MUB6Joint.Seed3FineTangentTight.Residual",
+      "deps": [
+        "Residual00",
+        "Residual01",
+        "Residual02",
+        "Residual03",
+        "Residual04",
+        "Residual05"
+      ],
+      "source_sha256": "601ebf989fe920b6bc80a6c29d6a14ee1ba4bb78a753aeac29a8ae6b775f0973",
+      "identity": {
+        "source": "601ebf989fe920b6bc80a6c29d6a14ee1ba4bb78a753aeac29a8ae6b775f0973",
+        "setup": "c55014fa3655546dec876699844c4f86afaa6eff56c6bb0693af924f62677c11",
+        "base": "1b2c0fcf844ff943777e87f850fbe133b3a39a757ecaa51370193f10f2a4f58a",
+        "deps": {
+          "Residual00": "95212c7f03146593e66d0a0b3a06470b5df2dd40735672aa81f6bb44d4d7fb48",
+          "Residual01": "4e98990d0a985a3dcb2d4b811d60c7c186fdb11530f1d912d525a116aed181c2",
+          "Residual02": "90ee5dca5fad588a25dc114bd04921c01cb96756d308a78a03ef53bf15b5274b",
+          "Residual03": "dfb900f7af204510bec125df6ba098a47b2e2a7043de5165a2a40d2f6d7a5117",
+          "Residual04": "f2abf29a3d77107c786db146b3b2d6e26c7403c1feacd322b41d04eb389f316f",
+          "Residual05": "2aa442e8e6c4e670ff6cfccfc0d57f3b19114d9985f19165202d469b75faf5bd"
+        }
+      },
+      "object": "400c117ebe9c4a46c6d8bfe9718e3286eb01a5285ec7712d2b1d658f47458565",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "time": "wall=6.47 peak_KiB=3156952 exit=0\n",
+      "actual_return_code": 0
+    }
+  }
+}

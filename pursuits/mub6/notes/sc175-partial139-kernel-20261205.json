@@ -1,0 +1,38 @@
+{
+  "scope": "139 finite roots jointly imported in an exact project-artifact closure, with five explicit remaining finite root hypotheses; no unconditional all-roots result",
+  "theorem": "NoFourMUBs.KernelAtlas.X.SC175.ReplayRoots.Partial139.all_roots_of_remaining",
+  "hypotheses": [
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      10,
+      3
+    ]
+  ],
+  "source_sha256": "314fb41df94c74006d3b61925b56a70dfa721b2f18ab42e69c57fdb52a7b1dee",
+  "olean_sha256": "82f955de7701bb8868bc1bd8f923d0615e9184b6b9ca69e2179f8cf4fcc8aeae",
+  "setup_sha256": "80f815c58727e1d6e262a357082470c644703647be5d7b12953869de7b93dc01",
+  "closure_manifest": "pursuits/mub6/notes/sc175-partial139-closure-20261205.json.gz",
+  "closure_manifest_sha256": "1913a7c0695a623e487bc69e1ff050182fc0c6e5b4fd1738ed55dbac06697938",
+  "inputs": 3416,
+  "log": "Running as unit: qatlib-exec-1084805-6965fbde.scope; invocation ID: 8e4ec8a8ae7143b383ff198b68ef7e00\n'NoFourMUBs.KernelAtlas.X.SC175.ReplayRoots.Partial139.all_roots_of_remaining' depends on axioms: [propext]\n",
+  "time": "wall=169.10 peak_KiB=1719668 exit=0\n",
+  "lock": {
+    "lake-manifest.json": "38c87af611c0f223fd9982142151d8b993ecada16bd34f4f211b9eea450d6668",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

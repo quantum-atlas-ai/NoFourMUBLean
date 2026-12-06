@@ -1,0 +1,51 @@
+{
+  "scope": "three actual common original Seed3 Stage-C modules with independent import audits, Data/Tangent/Labels; not window proof or LocalMethod",
+  "trace_sha256": "f1f18ac04fea1fb1a9f9224236dec4cd2e97dc9c46d3eb3b561c2ed0b0875b03",
+  "numerics": {
+    "module": "KernelAtlas.SC175Replay.Numerics",
+    "path": "/home/agony/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache/artifacts/9b6db14fc7fce34c.olean",
+    "sha256": "36f36709e38ad700dc917bd9b7be18f42dfeefc9f0c53d4f63c6a3f1c6791256"
+  },
+  "modules": {
+    "MUB6Joint.SeedReplay.Seed0003.Data": {
+      "source_sha256": "503e8d60eab609077cf11e780d14b00c531f5f67a10da15a3353ed601f44e7b5",
+      "setup_sha256": "b520eb95452c33216e875c6fa91e448d5b2f3f3326335ed78aa7f55c3970e9cb",
+      "olean": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Data.olean",
+      "olean_sha256": "3b1c7fbeeed4d81f8095d2e3e580cd75197ff96e550383aa1c1d49eb054f6a49",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Check.cfg": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L1": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L3": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L4": [],
+        "NoFourMUBs.KernelAtlas.Seed3Check.L5": []
+      },
+      "receipt_sha256": "6b79ae8946a388caa90cb601f9c4f6f245e0cd8f2e8b64cb0f6c8ba021a5c143"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Tangent": {
+      "source_sha256": "5cee61b69ef6b8d01c0e9d9da522552ab2d8b3092688d0bf37a7a52ec6d78aac",
+      "setup_sha256": "1efb16ef770f9717b3ba18ed0b7ac5586bd5ac337d4d9c5e2c0ec0b296952bd8",
+      "olean": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Tangent.olean",
+      "olean_sha256": "d0c9771136d543b3d14d7d9d16fc7315de2ffe933e725684b64d081049570547",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.tcfg2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.t2cfg": []
+      },
+      "receipt_sha256": "55215a45bf68ed3950d9a565e9a200d065471dfd3ce7c0169da1e540b53d3176"
+    },
+    "MUB6Joint.SeedReplay.Seed0003.Precision96.Labels": {
+      "source_sha256": "866826d4834af18d01389bbac38ec801a4e4bd1be39a0b17a235cd97d36d4ea5",
+      "setup_sha256": "cd823ad56ecfc031e2b52f666c7ed5b8d152c8e4be84c619e9f251b60c584b75",
+      "olean": "/home/agony/projects/qatlas-lean-lib-dev/NoFourMUBLean/.replay/flexgate-development-20261205/seed3-geometry-candidate/runner/objects/MUB6Joint/SeedReplay/Seed0003/Precision96/Labels.olean",
+      "olean_sha256": "b747a76de5fd3c988f82fc13a7c04bfcc9d4ae33088e959324280541c2872158",
+      "axioms": {
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.labs2": [],
+        "NoFourMUBs.KernelAtlas.Seed3Precision96.labT2": []
+      },
+      "receipt_sha256": "f501fdeea2ee68c92886801a7be108cc62d3f621a96ce2660049e33c96636169"
+    }
+  },
+  "module_count": 3,
+  "archive": "seed3-stagec-common-kernel-20261206.tar.gz",
+  "archive_sha256": "e1a7b49f425919f3c10125c3e84fff31b2a06b854ad7c411951d243b32870ab4"
+}

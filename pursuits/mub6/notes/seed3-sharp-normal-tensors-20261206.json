@@ -1,0 +1,81 @@
+{
+  "status": "exact independent integer endpoint multiplication intersection and source numeric replay; not a kernel bound",
+  "packet_sha256": "51e7ed887a3b802fb9fa88995789d2f7877455d10a23672dd12e5ddbeedce9e6",
+  "generator_sha256": "0f6bc8da5c7efaa43b2d7baff0c187870dadce82bb9c46036ba542a2077c7db0",
+  "upstream": "827b48379bf52fc0272654afe54f682f7eb77036",
+  "source_sha256": "0ed34421ccae9400dcd60cc58e34cc44a46575692748294e02b1de622f70e896",
+  "raw_counts": {
+    "c": 2520,
+    "d": 13230,
+    "a2": 10080
+  },
+  "independent_projection_counts": {
+    "c": 1764,
+    "d": 9261,
+    "a2": 7056
+  },
+  "original_exact_scalar_endpoints_equal": {
+    "c": [
+      [
+        23084958953660518945165019196316107027713927529615407485379809053891,
+        -223
+      ],
+      [
+        23084958953660518945165019196316107027713927529615407485379809053893,
+        -223
+      ]
+    ],
+    "d": [
+      [
+        21013096465186376173798727417051554418253862089753747268741712026839,
+        -222
+      ],
+      [
+        21013096465186376173798727417051554418253862089753747268741712026841,
+        -222
+      ]
+    ],
+    "a2": [
+      [
+        14045938235892385014055606126106101649729500833797041165128785619309,
+        -222
+      ],
+      [
+        14045938235892385014055606126106101649729500833797041165128785619311,
+        -222
+      ]
+    ],
+    "L3a": [
+      [
+        9932921480965974306794861804083349761859651763610437182762674443151,
+        -217
+      ],
+      [
+        9932921480965974306795571228701738313874770854278895059800859235215,
+        -217
+      ]
+    ]
+  },
+  "rates_upper": {
+    "c": 1.7125374347856852,
+    "d": 3.117676266146297,
+    "a2": 2.0839712198699067,
+    "L3a": 47.15936441791258
+  },
+  "original_q_upper": 0.19219529835251373,
+  "original_tau_upper": 0.0006936989815110952,
+  "L3a_terms": 90,
+  "sum_intersects_original": true,
+  "scope": "raw and projected numerical source packet; real tensor bound and physical source Lean binding remain",
+  "packet": "pursuits/mub6/formalization/sharp-normal-rate-20261206/seed3-sharp-normal-tensors.json.gz",
+  "check_script": "pursuits/mub6/experiments/check_sharp_normal_tensors.py",
+  "check_sha256": "6c91638b4240352e98374617bf01a4a20e47e5f50f02b0896b7e3611d1e0b8ea",
+  "check_exit": 0,
+  "independent_raw_counts": {
+    "center_products": 90,
+    "c": 2520,
+    "d": 13230,
+    "a2": 10080
+  },
+  "raw_origin": "recomputed lexicographic row-pair differences from original H/U/H2/X and complex products; integer exact interval overlap only"
+}

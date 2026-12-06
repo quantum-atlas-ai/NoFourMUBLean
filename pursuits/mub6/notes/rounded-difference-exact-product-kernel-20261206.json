@@ -1,0 +1,18 @@
+{
+  "scope": "Generic mixed-scale integer matrix difference and exact list product entry; standard axiom audited.",
+  "modules": {
+    "SeedAtlasRoundedDifference": {
+      "source_sha256": "18e234f7825edee5d6bb6664521a26e35ee1776079ed720750fdbdd1fabb5ca0",
+      "setup_sha256": "9e706b665852c5051f22b10a0376a95a0dc612276598f497a3cc465e98cba14d",
+      "objects": {
+        ".olean": "e9bc6cb6ae0630b5fc0a7589886b01752bd9b3883cb97b5ab63574afec3ab63b",
+        ".olean.server": "b3fe92c9b0708340d0293d7dd72015e836a61c24e93c1c2cfee238159fb1ac30",
+        ".olean.private": "455d6b704da2ab0e10c688810b2e2cc082fa6b7a34c32165246324b57b7147cd",
+        ".ir.sig": "79533b897d3be492e527657c272c22ba182b53614d6081569cb84e2c352b0059",
+        ".ir": "92986fafd007072ebd2c264f1000b0e389d9151ce649752baa00e0183c581742"
+      },
+      "log": "Running as unit: qatlib-exec-2151503-63432e5e.scope; invocation ID: 8c31c685eab544bba3a368f1ac86de1c\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedDifference.exact_product_entry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'QatlibOpenQuestions.MUB6.SeedAtlas.RoundedDifference.mixed_scale_difference_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "time": "wall=3.80 peak_KiB=1683924 exit=0\n"
+    }
+  }
+}
